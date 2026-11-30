@@ -1,3 +1,31 @@
+TIER III MOVED ON 2026-11-30 AND NOTHING ELSE DID. BACKDOOR_WORTH went
+from ("fork", "garbage") to ("garbage", "root") - the policy was claiming
+one card that is net NEGATIVE on its own, because the pair had been chosen
+off the gross prices in aos.py and those were measured with claiming free.
+See CARD_AUDIT.md section 4 and simulation/aosprice.txt.
+
+  rung        Tier III   was    change
+  Easy           54.9%  50.2%    +4.7
+  Standard       38.7%  36.1%    +2.6
+  Hard           25.0%  23.3%    +1.7
+  Nobulous       13.9%  13.5%    +0.4
+
+THE CONTROL IS THE REST OF THE GRID: the solo, Tier I and Tier II columns
+came back IDENTICAL to the cell at the same 120,000 games, which is what a
+Tier III-only change has to do. The off column and the steps are computed
+from the solo column, so peg.py does not move either: -4.1 / +1.9 / -0.3 /
++3.4 is what it was.
+
+AND STANDARD'S +2.6 IS THE FIGURE aosprice.py PREDICTED, measured
+separately at 15,000 games a cell on a different script. Two passes, one
+number.
+
+IT ALSO CLEARS AN INVERSION AT EASY. Tier III read 50.2% against a Tier II
+of 50.5% - the campaign tier sitting BELOW the one beneath it, which is a
+shape no tier should have - and it now reads 54.9%. Tier III is above Tier
+II at all four rungs and below its own solo cell at all four, which is the
+pair of shapes the tier structure asks for.
+
 AoS  Automaton of Shale - the whole grid, one run.
 20000 games per Technician per cell, mean of the six, seed 20 - so 120000 games
 a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2.
@@ -5,10 +33,10 @@ a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2
   difficulty = the Routine/Specialized/Unstable/Volatile mix
 
                                no NRJ    Tier I   Tier II  Tier III  deal-again
-  Easy  5/2/3/0                  66.4%     55.6%     50.5%     50.2%       25.7%
-  Standard  2/3/5/0              52.3%     39.9%     35.1%     36.1%       14.0%
-  Hard  0/4/4/2                  38.2%     26.2%     22.9%     23.3%        8.0%
-  Nobulous  0/2/3/5              24.6%     15.1%     13.2%     13.5%       25.6%
+  Easy  5/2/3/0                  66.4%     55.6%     50.5%     54.9%       25.7%
+  Standard  2/3/5/0              52.3%     39.9%     35.1%     38.7%       14.0%
+  Hard  0/4/4/2                  38.2%     26.2%     22.9%     25.0%        8.0%
+  Nobulous  0/2/3/5              24.6%     15.1%     13.2%     13.9%       25.6%
 
   target          70.5%     50.4%     38.5%     21.2%   simulation/peg.py, BAT's great third, normal wake
   off             -4.1      +1.9      -0.3      +3.4 
@@ -25,4 +53,4 @@ a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2
     compiler      51.2%   in band
                    5.2    spread, 50.0 to 55.1
 
-  Finished in 3424s.
+  Finished in 4024s.

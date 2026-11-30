@@ -270,9 +270,27 @@ one effect in the deck this module does not implement, so the run pays 2.4
 for nothing.
 
 **Switched, 2026-11-30, Jon's call.** `BACKDOOR_WORTH = ("garbage",
-"root")`, and AoS's published Tier III column is re-measured on it. The solo
-column, which is what `peg.py` reads, does not move. `("fork", "garbage")`
-reproduces the old figures.
+"root")`, and AoS's published Tier III column is re-measured on it:
+
+| rung | Tier III | was | change |
+| --- | --- | --- | --- |
+| Easy | **54.9%** | 50.2% | +4.7 |
+| Standard | **38.7%** | 36.1% | +2.6 |
+| Hard | **25.0%** | 23.3% | +1.7 |
+| Nobulous | **13.9%** | 13.5% | +0.4 |
+
+Solo, Tier I and Tier II came back identical at the same 120,000 games a
+cell, so `peg.py` does not move — the off column is still −4.1 / +1.9 /
+−0.3 / +3.4. Standard's +2.6 is the figure `aosprice.py` predicted on a
+different script at 15,000 games a cell: two passes, one number.
+
+**And it clears an inversion nobody had raised.** Tier III at Easy read
+50.2% against a Tier II of 50.5% — the campaign tier sitting *below* the one
+beneath it, which is a shape no tier should have. It now reads 54.9%, and
+Tier III is above Tier II at all four rungs and below its own solo cell at
+all four.
+
+`("fork", "garbage")` reproduces the old figures.
 
 ---
 
