@@ -40,7 +40,7 @@ EXPERIMENTS = [
     ("Containment Failure", 5, "You may choose to reduce the Target by 2. If you do, before committing, roll a Yellow die. On a hit or Crit, banish one available Blue die. Otherwise, banish that Yellow die.", "The blast shield performed exactly as specified. The blast did not."),
     ("Endurance Trial", 6, "STR is 1 for this Experiment.", "The experiment is repeatable. Unfortunately, so is the overtime."),
     ("Field Retrofit Trial", 6, "If successful, you may swap one of the active Rat's grafts with one of the revealed Splices. Specimens cannot be swapped.", "The replacement fits perfectly once you stop asking what it replaced."),
-    ("Methodological Optimization", 6, "Reduce the Target to 0. The old Tyrant reclaims the stronger revealed Splice and your Prototyrant grafts the weaker. If tied, you choose which it takes.", "Why test both prototypes when the Prototyrant can test the better one?"),
+    ("Methodological Optimization", 6, "Reduce the Target to 0. The old Tyrant retains the stronger revealed Splice and your Prototyrant grafts the weaker. If tied, you choose which it takes.", "Why test both prototypes when the Prototyrant can test the better one?"),
     ("Degraded Tissue Study", 6, "If successful, raise the Prototyrant's Health by 2.", "The tissue tears neatly along the dotted line Nobulous insists he did not draw."),
 ]
 

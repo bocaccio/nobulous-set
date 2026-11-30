@@ -45,10 +45,10 @@ NAP  Nobulous Apprenticeship Program
   simulation/peg.py now spells out which is which.
 
                             no NRJ    Tier I   Tier II  Tier III
-  Easy (3 Cr, 2 Sb)          64.5%     58.8%     46.4%     51.6%
-  Standard (4 Cr, 3 Sb) *     50.0%     48.1%     34.2%     40.9%
-  Hard (5 Cr, 4 Sb)          35.4%     33.3%     23.4%     30.2%
-  Nobulous (7 Cr, 5 Sb)      21.8%     20.0%     14.1%     20.7%
+  Easy (3 Cr, 2 Sb)          64.5%     58.8%     46.4%     52.0%
+  Standard (4 Cr, 3 Sb) *     50.0%     48.1%     34.2%     41.2%
+  Hard (5 Cr, 4 Sb)          35.4%     33.3%     23.4%     30.5%
+  Nobulous (7 Cr, 5 Sb)      21.8%     20.0%     14.1%     20.6%
 
     * Standard difficulty. Mean of the six Apprentices.
 
@@ -102,8 +102,10 @@ NAP  Nobulous Apprenticeship Program
     the answer either.  Tier I swaps one base Setback out per
     Following card in and FLOORS AT NONE, so Easy's NRJ cells are
     insensitive to its Setback count: 3/1 AND 3/2 ARE THE SAME RUNG
-    IN CAMPAIGN PLAY, both 58.8 / 46.4 / 51.6, and differ only in
-    solo - 68.8% against 64.5%.  Nothing swaps a Credit goal, so the
+    IN CAMPAIGN PLAY, both 58.8 and 46.4 at Tiers I and II, and
+    differ only in solo - 68.8% against 64.5%.  (Measured before
+    Tier III gained the Devious discard on 2026-11-30, so it is
+    quoted on the two columns it was measured on.)  Nothing swaps a Credit goal, so the
     Credit is the only axis that reaches the campaign on the soft
     half; this time the campaign was where movement was NOT wanted,
     so the axis that reaches it was the wrong one to touch.  3/1
@@ -135,10 +137,10 @@ NAP  Nobulous Apprenticeship Program
 
     WHAT IS THIN IS THE SHAPE MARGIN AT NOBULOUS, and it is the only
     thin thing left on the board.  Tier III is below its own solo
-    cell at every rung - 51.6 / 40.9 / 30.2 / 20.7 against
+    cell at every rung - 52.0 / 41.2 / 30.5 / 20.6 against
     64.5 / 50.0 / 35.4 / 21.8 - which is the one shape a tier must
-    have, but at Nobulous it clears by only 1.1 points.  The other
-    three margins are 12.9 / 9.1 / 5.2.  6/6 would have left 2.4
+    have, but at Nobulous it clears by only 1.2 points.  The other
+    three margins are 12.5 / 8.8 / 4.9.  6/6 would have left 2.4
     points there for 0.2 of a point more error against the target;
     the 7-Credit step buys the closer number and keeps the Setback
     card, and it spends most of the room above Tier III to do it.
@@ -1316,7 +1318,7 @@ CALIBRATION - published 20 Strong titles, community-recorded
   computed ones.  A re-run of table.py, once it is ported to
   batrev.py, is what makes them computed again.
     BAT  Standard in band (53.2% solo), Easy above the band.
-    NAP  Standard in band (50.0% solo, 40.9% at Tier III) as of
+    NAP  Standard in band (50.0% solo, 41.2% at Tier III) as of
          the 2026-11-25 Setback re-peg - mid-band for the first
          time; Hard and Nobulous below the band, and SLACKER 0.5
          below the floor at 46.5% on its own.

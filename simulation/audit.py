@@ -459,16 +459,21 @@ CONDITION_FLOOR = 5.0
 def audit_devious(games):
     """NAP Tier III: is each Devious coupon spent on what its card prints?
 
-    devious_coupons is a LIST OF PAYOUTS, but ignore_setback() and
-    move_setback() pop whichever one is on the end. So a coupon earned by
-    any of the six can be spent on an ability none of them prints. This
-    instruments the list itself - a subclass that records how each coupon
-    left the hand - so the off-card spend is a measured number rather than
-    a reading of the code.
+    devious_coupons is a LIST OF PAYOUTS, and ignore_setback() and
+    move_setback() used to pop whichever one was on the end, so a coupon
+    earned by any of the six could pay for either. This instruments the
+    list itself - a subclass that records how each coupon left the hand -
+    so the spend is a measured number rather than a reading of the code.
+
+    "OFF-CARD" MEANS MOVE-SETBACK NOW, AND NOTHING ELSE. Until 2026-11-30
+    this file printed that the setback-ignore was "printed on none of the
+    six", which was wrong from the day it was written: the four exam cards
+    print it on their footer and rules/nrj.html prints the rule. See
+    nap.DEVIOUS_IGNORE_SETBACK and CARD_AUDIT.md section 1.
     """
     earned = collections.Counter()
     printed = collections.Counter()    # removed by name, at an exam
-    offcard = collections.Counter()    # popped off the end
+    offcard = collections.Counter()    # discarded to ignore a Setback
     unused = collections.Counter()
 
     class Recording(list):
@@ -491,7 +496,24 @@ def audit_devious(games):
         real(self, apprentice, finf, rng, tier)
         self.devious_coupons = Recording()
 
+    # THE LEVER, NOT THE LIST. spend_devious() removes BY NAME, which is
+    # the method the exam path uses too, so Recording cannot tell a
+    # Setback discard from an exam spend - it counted the discards as
+    # printed spends on the first run after the clause went live, and the
+    # only sign was 'unused' falling two points. Wrapping the lever
+    # distinguishes them by WHICH set of names was offered.
     nap.Game.__init__ = init
+    real_spend = nap.Game.spend_devious
+
+    def spend(self, names):
+        got = real_spend(self, names)
+        if got is not None and tuple(names) == tuple(
+                nap.DEVIOUS_IGNORE_SETBACK):
+            offcard[got] += 1
+            printed[got] -= 1      # Recording.remove already counted it
+        return got
+
+    nap.Game.spend_devious = spend
     try:
         rng = random.Random(20)
         each = max(100, games // len(nap.APPRENTICES))
@@ -503,12 +525,14 @@ def audit_devious(games):
                     unused[key] += 1
     finally:
         nap.Game.__init__ = real
+        nap.Game.spend_devious = real_spend
 
     print()
     print("  NRJ/NAP - Devious Opportunities (6 cards, Tier III)")
     print("    A coupon is earned by finishing the card, then leaves the")
-    print("    hand three ways: spent on what the card PRINTS, popped for")
-    print("    the OFF-CARD setback-ignore, or never spent.")
+    print("    hand three ways: spent at an EXAM, DISCARDED during the")
+    print("    apprenticeship to ignore a Setback, or never spent. Both")
+    print("    of the first two are printed on the card.")
     print("    %-30s %7s %7s %7s %7s"
           % ("", "earned", "printed", "offcard", "unused"))
     for _, key in nap.DEVIOUS:
@@ -527,9 +551,12 @@ def audit_devious(games):
                  pct(offcard[key], e), pct(unused[key], e), flag))
     tot, off = sum(earned.values()), sum(offcard.values())
     if tot:
-        print("    %d coupons earned, %d (%.0f%%) spent on the off-card"
+        print("    %d coupons earned, %d (%.0f%%) discarded during the"
               % (tot, off, pct(off, tot)))
-        print("    setback-ignore - which is printed on none of the six.")
+        print("    apprenticeship to ignore a Setback, which the four exam")
+        print("    cards print and the policy spends only in surplus -")
+        print("    nap.DEVIOUS_KEEP_FOR_EXAM is %d."
+              % nap.DEVIOUS_KEEP_FOR_EXAM)
 
 
 def audit_backdoor(games):

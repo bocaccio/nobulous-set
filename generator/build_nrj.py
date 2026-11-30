@@ -161,12 +161,12 @@ MODS = [
 # prints, and it is what the name always suggested.
 # See RESILIENCE_TRIGGER in simulation/bat.py.
 NOTES = [
- ("Unexpected Resilience", "Claim after a Rat completes an Experiment without committing Red. Claiming gives up the next Upgrade a completed Experiment earns.", "Once per game, when a Rat has no available dice, recover all of them."),
- ("Successful Integration", "Claim when a Rat holds a Specimen. Claiming gives up the next Upgrade a completed Experiment earns.", "Once per game, ignore the +1 Target from revealing a Specimen."),
- ("Acceptable Losses", "Claim after failing 3 Experiments within the same four-Rat rotation. Claiming gives up the next Upgrade a completed Experiment earns.", "Once per game after another failure, choose which revealed Upgrade is Spliced."),
- ("Cross-Species Compatibility", "Claim after a Rat completes an Experiment using a borrowed die. Claiming gives up the next Upgrade a completed Experiment earns.", "Once during the Tyrant battle, the active Rat may tap an Upgrade held by another surviving Rat."),
- ("Controlled Failure", "Claim after deliberately committing zero dice to an Experiment. Claiming gives up the next Upgrade a completed Experiment earns.", "Once later, after revealing an Experiment, discard it and reveal the next one instead."),
- ("Red Means Go", "Claim after Red provides the success that completes an Experiment and another Rat's die also contributed. Claiming gives up the next Upgrade a completed Experiment earns.", "Once per game after using Red, place it directly on any non-active Rat rather than setting it aside."),
+ ("Unexpected Resilience", "Claim after a Rat completes an Experiment without committing Red. Claiming gives up your next earned Upgrade.", "Once per game, when a Rat has no available dice, recover all of them."),
+ ("Successful Integration", "Claim when a Rat holds a Specimen. Claiming gives up your next earned Upgrade.", "Once per game, ignore the +1 Target from revealing a Specimen."),
+ ("Acceptable Losses", "Claim after failing 3 Experiments within the same four-Rat rotation. Claiming gives up your next earned Upgrade.", "Once per game after another failure, choose which revealed Upgrade is Spliced."),
+ ("Cross-Species Compatibility", "Claim after a Rat completes an Experiment using a borrowed die. Claiming gives up your next earned Upgrade.", "Once during the Tyrant battle, the active Rat may tap an Upgrade held by another surviving Rat."),
+ ("Controlled Failure", "Claim after deliberately committing zero dice to an Experiment. Claiming gives up your next earned Upgrade.", "Once later, after revealing an Experiment, discard it and reveal the next one instead."),
+ ("Red Means Go", "Claim after Red provides the success that completes an Experiment and another Rat's die also contributed. Claiming gives up your next earned Upgrade.", "Once per game after using Red, place it directly on any non-active Rat rather than setting it aside."),
 ]
 NRJ_BLUE = '#1f4e6b'
 # Card backs first: the deck PnPs interleave them behind the fronts.
@@ -389,12 +389,12 @@ CORRUPT = [
 # meant to bite - and reads 19.9 / 17.4 / 15.7 / 13.9% up the ladder.
 # See simulation/RESULTS.txt and rules/RULES_CHANGELOG.txt.
 BACKDOOR = [
- ("Diagnostic Port", "Claim after completing a Program with at least two elements holding no more than their Target in dice. Claiming gives up the next Program Reward you would claim.", "Later, reroll one entire Strategy roll."),
- ("Privilege Escalation", "Claim after completing an Overheated Program without failing an element. Claiming gives up the next Program Reward you would claim.", "Later, ignore one Limitation."),
- ("Resource Fork", "Claim after completing a Program while committing no more than Target + 1 dice in total beyond its summed Targets. Claiming gives up the next Program Reward you would claim.", "Later, recover 2 exhausted dice."),
- ("Packet Sniffer", "Claim after completing a Program with Crits on at least two different elements. Claiming gives up the next Program Reward you would claim.", "Later, look at the next Limitation before selecting a Program."),
- ("Garbage Collection", "Claim after completing a Program while at least 4 dice are exhausted. Claiming gives up the next Program Reward you would claim.", "Later, recover one die of each of two different colors."),
- ("Root Access", "Claim after completing a Program with Optimal Implementation on at least two elements. Claiming gives up the next Program Reward you would claim.", "In the finale, treat one failed element as successful."),
+ ("Diagnostic Port", "Claim after completing a Program with at least two elements holding no more than their Target in dice. Claiming gives up your next Program Reward.", "Later, reroll one entire Strategy roll."),
+ ("Privilege Escalation", "Claim after completing an Overheated Program without failing an element. Claiming gives up your next Program Reward.", "Later, ignore one Limitation."),
+ ("Resource Fork", "Claim after completing a Program while committing no more than Target + 1 dice in total beyond its summed Targets. Claiming gives up your next Program Reward.", "Later, recover 2 exhausted dice."),
+ ("Packet Sniffer", "Claim after completing a Program with Crits on at least two different elements. Claiming gives up your next Program Reward.", "Later, look at the next Limitation before selecting a Program."),
+ ("Garbage Collection", "Claim after completing a Program while at least 4 dice are exhausted. Claiming gives up your next Program Reward.", "Later, recover one die of each of two different colors."),
+ ("Root Access", "Claim after completing a Program with Optimal Implementation on at least two elements. Claiming gives up your next Program Reward.", "In the finale, treat one failed element as successful."),
 ]
 intf = [C(n, "NRJ &middot; Nobulous Interference", '<div class="sub">Draw 1 at setup</div>' + T(e),
            'Tier I &mdash; Agenda.', acc=AOS_H) for n, e in INTF]
@@ -422,7 +422,12 @@ corr = [C(n, "NRJ &middot; Corrupted Limitation",
 bkd = [C(n, "NRJ &middot; Backdoor Routine",
             '<div class="sub">Maximum 2 Backdoor Routines claimed per game</div>' + T(c) +
             '<div class="sub" style="margin-top:2.5mm">Reward</div>' + T(r),
-            imp_ftr(n) + 'Once you have claimed 2, you cannot claim more. Tier III &mdash; Exploitation.',
+            # THE CAP IS PRINTED ONCE, in the sub-head above
+            # the condition, which is where a player reads it
+            # while deciding whether to claim. The footer
+            # said it again in different words until
+            # 2026-11-30 - see CARD_AUDIT.md section 5.
+            imp_ftr(n) + 'Tier III &mdash; Exploitation.',
             warn=True, acc=AOS_H) for n, c, r in BACKDOOR]
 print("Interference", render_deck('NRJ_AoS_Interference', intf, 'NRJ', back='CardBack_NRJ_Interference'))
 print("Corrupted Limitations", render_deck('NRJ_AoS_CorruptedLimitations', corr, 'NRJ', back='CardBack_AoS_Limitation'))

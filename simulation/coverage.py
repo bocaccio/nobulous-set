@@ -614,18 +614,24 @@ FUNGIBLE = [
      lambda: bat.NOTE_REWARDS,
      "the same, and worse: of the two rewards the pool implemented, one "
      "never fired, so the published Tier III column measured one card"),
-    ("NAP", "Devious Opportunities", "FIXED 2026-11-06",
-     lambda: not (nap.DEVIOUS_IGNORE_SETBACK or nap.DEVIOUS_MOVE_SETBACK
-                  or nap.DEVIOUS_CASH_EARLY),
+    ("NAP", "Devious Opportunities", "FIXED 2026-11-06, CORRECTED 2026-11-30",
+     lambda: (tuple(nap.DEVIOUS_IGNORE_SETBACK) == tuple(nap.EXAM_COUPONS)
+              and reads(nap, "if len(self.devious_coupons) <= "
+                             "DEVIOUS_KEEP_FOR_EXAM:")
+              and not (nap.DEVIOUS_MOVE_SETBACK or nap.DEVIOUS_CASH_EARLY)),
      "devious_coupons IS a list of payouts, but ignore_setback() and "
      "move_setback() called .pop(), which takes whichever coupon is on the "
      "end - so a coupon earned by any of the six bought \"ignore a "
-     "Setback\", an ability none of them prints, and 27% of every coupon "
-     "earned left the hand that way. This one ran the opposite way to the "
-     "other two: the pool OVER-delivered. The three off-card levers now "
-     "take a TUPLE OF NAMES rather than a boolean, so a lever has to name "
-     "the card paying for it and the fungible form cannot be written again "
-     "by accident; all three ship empty"),
+     "Setback\", and 27% of every coupon earned left the hand that way. "
+     "This one ran the opposite way to the other two: the pool "
+     "OVER-delivered. THE FIX THEN OVERSHOT, and this claim carried the "
+     "overshoot for three weeks: it said the ability was one no card "
+     "prints, and FOUR OF THE SIX PRINT IT - the exam cards' own footer "
+     "says \"or discard it during the apprenticeship to ignore one "
+     "Setback's restrictions\", as rules/nrj.html has since 2026-10-26. "
+     "So the setback-ignore ships NAMED to those four and the other two "
+     "levers ship empty, and the predicate pins the surplus-only policy "
+     "rather than the lever alone"),
 ]
 
 

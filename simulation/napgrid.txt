@@ -1,3 +1,32 @@
+TIER III MOVED ON 2026-11-30 AND NOTHING ELSE DID, which is the control
+as much as the result.  The four exam Devious Opportunities print "or
+discard it during the apprenticeship to ignore one Setback's
+restrictions", and rules/nrj.html prints the rule; the model had it
+switched off since 2026-11-06, set that way on the stated grounds that
+no card prints it.  Four of them do.  See CARD_AUDIT.md section 1 and
+nap.DEVIOUS_IGNORE_SETBACK.
+
+THE SOLO, TIER I AND TIER II COLUMNS CAME BACK IDENTICAL at the same
+20,004 games a cell, to the tenth, which is what a Tier III-only change
+has to do.  Tier III reads +0.4 / +0.3 / +0.3 / -0.1, and at this sample
+one standard error is about 0.35, so take it as worth a third of a point
+at most and nothing at Nobulous.
+
+IT IS A SAFETY VALVE AND IT IS MEASURED AS ONE.  audit.py: 13 of 814
+coupons, 2%, are discarded for the Setback, and they come almost
+entirely from the two cards that otherwise rot - Raid the Supply
+Cabinet, unused 69% of the time, and Helpful Test Subject, 61%.
+
+THE POLICY IS A DIAL AND THE DIAL MATTERS MORE THAN THE LEVER.
+nap.DEVIOUS_KEEP_FOR_EXAM is how many coupons the model banks before it
+will cash one, and ignore_setback runs at the end of every Time Slot, so
+at 0 it spends the first coupon it earns on whatever Setback is worst at
+the time.  Measured at Standard, 12,000 games a cell: keep 0 reads -2.6
+on Tier III, keep 1 reads -0.8, keep 2 reads +0.4 and keep 3 +0.1.  The
+card is worth nothing to a player who banks and up to two and a half
+points to one who does not, which is a thing worth knowing about the
+card rather than about the model.
+
 Measured 2026-11-27 by napgrid.py, which rebuilds the NAP third of
 RESULTS.txt cell for cell the way table.py builds it - the mean of the
 six Apprentices at FINF Reduce 1, four tiers.  table.py cannot be run
@@ -59,8 +88,11 @@ same evening.
 AND THE SETBACK AXIS IS DEAD AT EASY, which is why 3/1 was not the
 answer either.  Tier I swaps one base Setback out per Following card in
 and floors at none, so Easy's NRJ cells are insensitive to its Setback
-count: 3/1 and 3/2 are THE SAME RUNG in campaign play, both 58.8 / 46.4
-/ 51.6, and differ only in solo, 68.8% against 64.5%.  Nothing swaps a
+count: 3/1 and 3/2 are THE SAME RUNG in campaign play, both 58.8 and
+46.4 at Tiers I and II, and differ only in solo, 68.8% against 64.5%.
+(That comparison was measured before Tier III gained the Devious
+discard on 2026-11-30, so it is quoted here on the two columns it was
+measured on and not on the third.)  Nothing swaps a
 Credit goal, so the Credit is the only axis that reaches the campaign on
 the soft half - and this time the campaign was where the answer was NOT
 wanted.  3/1 also takes Tier I's bite at Easy to 9.9 points against
@@ -83,10 +115,10 @@ and napladder.txt has that day's candidate ladders.
   difficulty = the Credit goal and the Setbacks in the deck
 
                               no NRJ    Tier I   Tier II  Tier III
-  Easy  3 Cr / 2 Sb               64.5%     58.8%     46.4%     51.6%
-  Standard  4 Cr / 3 Sb           50.0%     48.1%     34.2%     40.9%
-  Hard  5 Cr / 4 Sb               35.4%     33.3%     23.4%     30.2%
-  Nobulous  7 Cr / 5 Sb           21.8%     20.0%     14.1%     20.7%
+  Easy  3 Cr / 2 Sb               64.5%     58.8%     46.4%     52.0%
+  Standard  4 Cr / 3 Sb           50.0%     48.1%     34.2%     41.2%
+  Hard  5 Cr / 4 Sb               35.4%     33.3%     23.4%     30.5%
+  Nobulous  7 Cr / 5 Sb           21.8%     20.0%     14.1%     20.6%
 
   solo steps  14.6  14.6  13.6
 

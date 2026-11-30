@@ -967,8 +967,18 @@ check("...and so does the overlay",
       and '"GRAFTS\\nDESTROYED"' not in _tmpl_bat
       and "Retained Splices" in _RULES["bat"]
       and '"REVEALED\\nPARTS"' not in _tmpl_bat
-      and '"TYRANT\\nRECLAIMED"' not in _tmpl_bat,
-      "the felt and the book disagree about what a card is called")
+      and '"TYRANT\\nRECLAIMED"' not in _tmpl_bat
+      # AND THE CARDS, 2026-11-30. This check read the overlay and the
+      # book and not the card data, so the Experiment Methodological
+      # Optimization went on printing "the old Tyrant reclaims the
+      # stronger revealed Splice" for four days after the word left
+      # every rulebook - found by the card audit, not by this. A
+      # comment ABOUT the rename is still allowed to use the old word;
+      # what may not appear is the phrase a card prints.
+      and "Tyrant reclaims" not in text("generator/build_bat.py")
+      and "reclaims" not in _RULES["bat"],
+      "the felt, the book and the cards disagree about what a card is "
+      "called")
 # ...AND THE HEALTH LABEL CLEARS THE DISC IT NAMES. It was two lines
 # 2.1 below the dial's centre until 2026-11-23 and the token sat over
 # the first of them - a thing no harness here could see, because the
@@ -1589,12 +1599,28 @@ check("aos.py caps it the same way (RECYCLE_LIMIT / RECYCLE_SCOPE)",
       "RECYCLE_LIMIT = 1" in text("simulation/aos.py")
       and 'RECYCLE_SCOPE = "program"' in text("simulation/aos.py"))
 
+# SHORTENED 2026-11-30, from ten words to seven, and still on the card.
+# The audit found both clauses printed six times each and the obvious
+# move - one rule in the book, as the Imposter Tasks' flip became on
+# 2026-11-12 - is the wrong one here: the cost is what a player weighs
+# while deciding whether to claim, so it belongs where the decision is.
+# What went was "the next Upgrade a completed Experiment earns", which
+# is how an Upgrade is earned and the rules already say so.
 check("the Tier III claim cost is printed on all 12 BAT and AoS cards",
       text("generator/build_nrj.py").count(
-          "Claiming gives up the next Upgrade a completed Experiment earns.")
-      == 6
+          "Claiming gives up your next earned Upgrade.") == 6
       and text("generator/build_nrj.py").count(
-          "Claiming gives up the next Program Reward you would claim.") == 6)
+          "Claiming gives up your next Program Reward.") == 6)
+
+# AND THE CAP IS PRINTED ONCE. It was in the sub-head above the condition
+# AND in the footer below the reward, in different words, on all six
+# Backdoor Routines - the same rule twice on one card. The sub-head is
+# the one a player reads while deciding; the footer sentence is gone.
+check("the Backdoor claim cap is printed once a card, not twice",
+      "Maximum 2 Backdoor Routines claimed per game"
+      in text("generator/build_nrj.py")
+      and "Once you have claimed 2, you cannot claim more"
+      not in text("generator/build_nrj.py"))
 
 check("the campaign is Tier III only in all four books",
       ("Tier III\nonly" in text("rules/nrj.html")

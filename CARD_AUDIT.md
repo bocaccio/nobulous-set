@@ -74,6 +74,45 @@ printed option switched off, and that is not a thing to leave unstated.
 the four cards and out of `rules/nrj.html`. The audit's job is to say that
 the three owners disagree, not to choose.
 
+### Resolved the same day: implemented
+
+Jon's call. `DEVIOUS_IGNORE_SETBACK = EXAM_COUPONS`, and the lever turned out
+to be the easy half.
+
+`ignore_setback()` was already written and runs at the **end of every Time
+Slot**, so switching it on with no guard spends the first coupon earned on
+whatever Setback is worst at the time, long before the exam it was banked
+for. That is what the old `.pop()` version did. Measured at Standard over
+12,000 games a cell:
+
+| banked before cashing | Tier III | against the clause off |
+| --- | --- | --- |
+| off | 40.9% | — |
+| keep 0 (greedy) | 38.2% | **−2.6** |
+| keep 1 | 40.1% | −0.8 |
+| **keep 2 (ships)** | 41.3% | +0.4 |
+| keep 3 | 41.0% | +0.1 |
+
+So the printed card is worth nothing to a player who banks and **up to two
+and a half points to one who does not** — which is a fact about the card,
+not about the model. `nap.DEVIOUS_KEEP_FOR_EXAM` is the dial.
+
+**At the published sample it is worth about a third of a point.** The
+20,004-game grid reads Tier III **52.0 / 41.2 / 30.5 / 20.6** against
+51.6 / 40.9 / 30.2 / 20.7, and one standard error there is 0.35. The control
+is the rest of the grid: solo, Tier I and Tier II came back **identical to
+the tenth**, which is what a Tier III-only change has to do.
+
+**It behaves like the safety valve it is.** `audit.py` measures 13 of 814
+coupons discarded, 2%, and they come almost entirely from the two cards that
+otherwise rot — Raid the Supply Cabinet, unused 69%, and Helpful Test
+Subject, 61%.
+
+**And `audit.py` could not see it at first.** `spend_devious()` removes by
+name, which is the same list method the exam path uses, so the instrument
+counted every discard as an exam spend; the only sign was `unused` falling
+two points. It wraps the lever rather than the list now.
+
 ---
 
 ## 2. One card still speaks the old language
@@ -93,7 +132,9 @@ four rulebooks, and one on a printed card.
 because it reads the overlay and the book and not the card data. Worth
 extending while fixing the word.
 
-**Fix:** "the old Tyrant **retains** the stronger revealed Splice".
+**Fix, done:** "the old Tyrant **retains** the stronger revealed Splice", and
+`check_app_sync.py`'s rename check now reads the card data as well as the
+overlay and the book — the gap that let this survive four days.
 
 ---
 
@@ -161,7 +202,15 @@ sub-head reads *"Maximum 2 Backdoor Routines claimed per game"* and the
 footer reads *"Once you have claimed 2, you cannot claim more."* Those are
 the same rule, eleven words apart, on all six cards.
 
-**There is precedent for moving a shared clause off the card**, set in this
+**Done, 2026-11-30**, without moving anything off the card: the cost is what
+a player weighs while deciding whether to claim, so it belongs where the
+decision is. It is seven words instead of ten — *"Claiming gives up your
+next earned Upgrade"* and *"Claiming gives up your next Program Reward"* —
+and the Backdoor Routines' duplicated cap is gone from the footer, leaving
+the sub-head above the condition. The three card sheets that changed are the
+three decks whose text changed, which the byte-reproducible render confirms.
+
+**There was precedent for moving it off the card entirely**, set in this
 repository on 2026-11-12 and recorded in `build_nrj.py`:
 
 > THE DEMAND SIDE NO LONGER REPEATS "If unresolved, flip to Demand". It

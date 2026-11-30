@@ -716,7 +716,45 @@ DEVIOUS_CASH_EARLY = ()
 # it to another Time Slot; the model has one row, so DEVIOUS_MOVE_SLOTS
 # counts only the distance bought.
 EXAM_COUPONS = ("exam_recover", "exam_reroll", "exam_target", "exam_ignore")
-DEVIOUS_IGNORE_SETBACK = ()
+
+# AND THE FOUR EXAM CARDS DO PRINT IT, which is what the paragraph above
+# got backwards. Found by the card audit of 2026-11-30, now CARD_AUDIT.md.
+#
+# Raid the Supply Cabinet, Helpful Test Subject, Nobulous Owes You One and
+# Definitely Curriculum-Approved carry this on their footer, and have since
+# 2026-10-26: "spend it once during the Final Exam, OR DISCARD IT DURING
+# THE APPRENTICESHIP TO IGNORE ONE SETBACK'S RESTRICTIONS FOR THE REST OF
+# THE GAME." rules/nrj.html prints the same rule at more length.
+#
+# SO HALF OF THE 2026-11-06 FIX WAS RIGHT AND HALF WAS BACKWARDS. The .pop()
+# was a real defect - a coupon from ANY of the six paid for it, including
+# the two that pay out immediately and are never held. The fix should have
+# named the four cards that print it. It named none, on the stated grounds
+# that none of them do, and the error then propagated into coverage.py's
+# own claim text and audit.py's own printed output: for three weeks both
+# audit tools told the reader that no card prints an ability four of them
+# print. EXAM_COUPONS is exactly those four payouts.
+#
+# EVERY PUBLISHED NAP TIER III FIGURE BEFORE 2026-11-30 WAS MEASURED WITH
+# THIS OFF. Set it back to () to reproduce one.
+DEVIOUS_IGNORE_SETBACK = EXAM_COUPONS
+# HOW MANY COUPONS THE POLICY KEEPS BACK FOR THE EXAMS, and this number is
+# a policy and not a rule - the card lets you discard it whenever you like.
+#
+# IT IS NOT ZERO BECAUSE GREEDY IS NOT THE CARD. ignore_setback runs at the
+# end of every Time Slot, so at 0 the model spends the first coupon it earns
+# on whatever Setback is worst at the time, months of apprenticeship before
+# the exam it was banked for. That is what the old .pop() version did and it
+# measured -0.7 points: the policy was spending on a Setback a coupon worth
+# more at an exam. The card is an escape valve for a coupon that will not
+# find its use, so the policy spends only the surplus.
+#
+# TWO IS THE SURPLUS LINE. A hand holds at most four, one of each payout,
+# and each is spent at the exam only if its own condition arises - audit.py
+# measures 71% of Raid the Supply Cabinet and 62% of Helpful Test Subject
+# never spent at all. Keeping two back leaves the exam its two likeliest
+# while cashing what was going to rot.
+DEVIOUS_KEEP_FOR_EXAM = 2
 DEVIOUS_MOVE_SETBACK = ()
 DEVIOUS_MOVE_SLOTS = 0
 
@@ -1047,10 +1085,14 @@ CREDITS_TO_LEAVE = 4      # Easy 3, Standard 4, Hard 5, Nobulous 7
 # MEASURED WHOLE, 20,004 games a cell, six Apprentices, napgrid.txt:
 #
 #     level        goal/sb   solo   tier I  tier II  tier III
-#     Easy          3 / 2    64.5    58.8     46.4     51.6
-#     Standard      4 / 3    50.0    48.1     34.2     40.9
-#     Hard          5 / 4    35.4    33.3     23.4     30.2
-#     Nobulous      7 / 5    21.8    20.0     14.1     20.7
+#     Easy          3 / 2    64.5    58.8     46.4     52.0
+#     Standard      4 / 3    50.0    48.1     34.2     41.2
+#     Hard          5 / 4    35.4    33.3     23.4     30.5
+#     Nobulous      7 / 5    21.8    20.0     14.1     20.6
+#
+# TIER III RE-MEASURED 2026-11-30 and nothing else moved: the other
+# three columns came back identical at the same sample, which is what a
+# Tier III-only change has to do. See DEVIOUS_IGNORE_SETBACK.
 #
 # Against simulation/peg.py's 70.5 / 50.4 / 38.5 / 21.2 - BAT's great third
 # on the normal wake - that is -6.0 / -0.4 / -3.1 / +0.6.
@@ -1103,7 +1145,9 @@ CREDITS_TO_LEAVE = 4      # Easy 3, Standard 4, Hard 5, Nobulous 7
 # answer either. The swap is one base Setback out per Following card in,
 # floored at none, so Easy's NRJ cells are insensitive to its Setback
 # count: 3/1 AND 3/2 ARE THE SAME RUNG IN CAMPAIGN PLAY, both 58.8 / 46.4
-# / 51.6, and differ only in solo - 68.8% against 64.5%. Nothing swaps a
+# at Tiers I and II, and differ only in solo - 68.8% against 64.5%. That
+# pair was measured before the Devious discard went live on 2026-11-30,
+# so it is quoted on those two columns and not on Tier III. Nothing swaps a
 # Credit goal, so the Credit is the only axis that reaches the campaign on
 # the soft half; this time the campaign was where movement was NOT wanted,
 # so the axis that reaches it was the wrong one to touch. 3/1 also takes
@@ -1115,8 +1159,8 @@ CREDITS_TO_LEAVE = 4      # Easy 3, Standard 4, Hard 5, Nobulous 7
 # for exactly this reason.
 #
 # WHAT IS THIN IS THE SHAPE MARGIN AT NOBULOUS, and it is the only thin
-# thing left. Tier III there is 20.7 against a solo 21.8, so it clears its
-# own solo cell by 1.1 points - the narrowest margin on the NAP board, and
+# thing left. Tier III there is 20.6 against a solo 21.8, so it clears its
+# own solo cell by 1.2 points - the narrowest margin on the NAP board, and
 # a tier standing ABOVE its solo cell is the one shape a tier may never
 # have. 6/6 would have left 2.4 points of margin at a cost of +0.8 rather
 # than +0.6; it was not chosen, and it would have spent the sixth Setback
@@ -1178,7 +1222,7 @@ CREDITS_TO_LEAVE = 4      # Easy 3, Standard 4, Hard 5, Nobulous 7
 # with 0 base Setbacks before and after this change, and their nine NRJ
 # cells are byte for byte the figures candidate A measured. Only Hard and
 # Nobulous feel it, which is also why the campaign axis keeps the shape it
-# had. Tier III standing ABOVE Tier II at Easy (51.6 against 46.4) is not
+# had. Tier III standing ABOVE Tier II at Easy (52.0 against 46.4) is not
 # new either - it reads that way in napage_confirm.txt too, because Tier
 # III's Devious Opportunities are a net help on a rung that can afford to
 # cash them.
@@ -2401,9 +2445,11 @@ class Game(object):
         The hand is six named cards and not a counter. The three levers below
         used to call devious_coupons.pop(), which takes whichever coupon is on
         the END of the list, so a coupon earned by any of the six paid for an
-        ability none of them prints - see DEVIOUS_IGNORE_SETBACK. Now a lever
-        has to name the cards entitled to pay for it, and the shipped answer
-        for all three is: none of them.
+        ability only FOUR of them print - see DEVIOUS_IGNORE_SETBACK. Now a
+        lever has to name the cards entitled to pay for it. The shipped
+        answer is the four exam coupons for the setback-ignore, which they
+        print, and none at all for the other two levers, which nothing
+        prints.
         """
         for want in names:
             if want in self.devious_coupons:
@@ -2425,8 +2471,20 @@ class Game(object):
         worst.away = DEVIOUS_MOVE_SLOTS
 
     def ignore_setback(self):
-        """Spend a coupon on the Setback that is costing the most."""
+        """Discard a banked exam coupon to ignore the worst Setback.
+
+        The four exam Devious Opportunities print this and rules/nrj.html
+        prints the rule; see DEVIOUS_IGNORE_SETBACK for why it took until
+        2026-11-30 to be played.
+
+        ONLY THE SURPLUS IS SPENT. The card is an escape valve for a coupon
+        that will not find a use at the exam, not a second payout, so the
+        policy keeps DEVIOUS_KEEP_FOR_EXAM of them back. At 0 this is the
+        greedy spend the old .pop() version measured -0.7 points on.
+        """
         if not DEVIOUS_IGNORE_SETBACK:
+            return
+        if len(self.devious_coupons) <= DEVIOUS_KEEP_FOR_EXAM:
             return
         live = [c for c in self.row if c.kind == "setback" and not c.ignored]
         if not live:

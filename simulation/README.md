@@ -256,10 +256,10 @@ diagonal, shifted, so each dial still moves one step a rung:
 >
 > | difficulty | goal / Setbacks | solo | Tier I | Tier II | Tier III |
 > | --- | --- | --- | --- | --- | --- |
-> | Easy | 3 / 2 | 64.5% | 58.8% | 46.4% | 51.6% |
-> | **Standard** | **4 / 3** | **50.0%** | 48.1% | 34.2% | 40.9% |
-> | Hard | 5 / 4 | 35.4% | 33.3% | 23.4% | 30.2% |
-> | Nobulous | 7 / 5 | 21.8% | 20.0% | 14.1% | 20.7% |
+> | Easy | 3 / 2 | 64.5% | 58.8% | 46.4% | 52.0% |
+> | **Standard** | **4 / 3** | **50.0%** | 48.1% | 34.2% | 41.2% |
+> | Hard | 5 / 4 | 35.4% | 33.3% | 23.4% | 30.5% |
+> | Nobulous | 7 / 5 | 21.8% | 20.0% | 14.1% | 20.6% |
 >
 > **NOBULOUS WENT 6 TO 7 CREDITS ON 2026-11-27 AND IT STANDS**: it was 4.5
 > points too easy and it lands at +0.6. **EASY WENT 3 TO 2 THE SAME DAY AND
