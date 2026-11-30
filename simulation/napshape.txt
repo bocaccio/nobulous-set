@@ -1,3 +1,34 @@
+IT SHIPPED THE SAME DAY.  nap.LEVELS deals Hard 5 Cr / 3 Sb as of
+2026-11-30, and the four live owners moved with it: the difficulty table
+in rules/nap.html and the setup sentence above it, NAP_DIFF in
+tts/lua.lua, the NAP quick reference in tts/build_mod.py, and the Tier I
+per-rung split in rules/nrj.html, which changed because base =
+max(0, sb - 3) is 0 at Hard now where it was 1.  check_app_sync.py
+derives all five from nap.LEVELS, so none of them can drift from it
+again.
+
+CONFIRMED AT THE PUBLISHED SAMPLE BEFORE SHIPPING, not at this file's
+18,000.  napgrid.py re-ran the whole grid at 20,004 games a cell and read
+Hard 40.0 / 38.2 / 25.7 / 33.4 against the 40.0 / 38.3 / 25.7 / 33.4
+below - the cheap surface predicted the shipped figure exactly.  THE
+CONTROL WAS BYTE FOR BYTE: Easy, Standard and Nobulous came back
+identical in all twelve of their cells, and so did all six Apprentices at
+Standard.  The shape error is 8.4 on those figures against the 8.5 here,
+which is the same rounding difference and not a disagreement.
+
+WHAT THE FILE IS NOW.  The question below is answered, so the tool checks
+the answer instead of asking: SHIPPED is read from nap.LEVELS, so reach()
+re-locates the nearest cell to the demanded 38.5% on every run and that
+cell is now the one the model plays.  CLAIMS pins both ladders, the
+before and the after, so "12.0 -> 8.4" cannot rot into a sentence about a
+ladder nobody plays.
+
+STILL OPEN, AND NOT ANSWERABLE BY A RUN: the Setback axis reads
+2 / 3 / 3 / 5, so Standard to Hard is a pure Credit step.  Play the two
+and say whether the step between them feels like one.
+
+==========================================================================
+
 WHAT BAT'S SHAPE WOULD COST NAP - the run of record, 2026-11-30.
 
   python napshape.py 3000

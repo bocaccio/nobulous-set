@@ -1,19 +1,40 @@
 # -*- coding: utf-8 -*-
-"""DOES NAP WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL?
+"""DOES NAP WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL?  YES, AND IT SHIPPED.
 
     python napshape.py           # 3000 games a cell, six Apprentices
     python napshape.py 6000      # slower, tighter
 
-THE LEVEL QUESTION CLOSED ON 2026-11-27 AND THIS IS THE OTHER HALF.  The
+ANSWERED 2026-11-30: HARD WENT 5 Cr / 4 Sb TO 5 Cr / 3 Sb, which is the
+one move BAT's shape asks for, and nap.LEVELS carries it.  So this file
+has changed job rather than finished.  It asked the question, and now
+that SHIPPED is the answer it CHECKS the answer: the demand arithmetic
+below is unchanged and still derives 38.5% for Hard, reach() still
+locates the nearest cell the two dials can build, and that cell is now
+the one the model plays - which is the only form the claim can take that
+a rename or a later re-peg cannot quietly break.  Run it after any NAP
+ladder change and the three ways of pinning the shape are re-derived
+from peg.py in front of you.
+
+WHAT THE MOVE DID, measured at the published 20,004 games a cell in
+napgrid.txt: Hard 35.4% -> 40.0%, shape error 12.0 -> 8.4, and Hard's
+off figure -3.1 -> +1.5.  THE PROMISED 6.6 WAS NEVER AVAILABLE and that
+is the one thing the arithmetic below cannot tell you: the demand is
+38.5% and the nearest cell overshoots it, because the board has no cell
+between 5/4's 35.4 and 5/3's 40.0.  The miss is recorded in
+peg.DELIBERATE so that nobody reads +1.5 as a rung wanting a tenth off.
+
+THE LEVEL QUESTION CLOSED ON 2026-11-27 AND THIS WAS THE OTHER HALF.  The
 target is simulation/peg.py - BAT's great third on the normal wake, and
 peg.py owns every figure - and the four rungs are pegged against it one at a
 time.  NOBODY HAS EVER BEEN ASKED ABOUT THE GAPS BETWEEN THEM.  BAT's rungs
 are the round limit 12/10/9/8, and a round is not worth the same at every
 rung, so the target steps 20.1 / 11.9 / 17.3 - a big step, a small one, a
-big one.  NAP steps 14.5 / 14.6 / 13.6 and AoS 14.1 / 14.1 / 13.6: both
-tuned families are nearly even ladders, 12.0 and 11.9 points from the
-target's shape summed over the three steps, and nothing chose that.  It is
-what pegging four rungs separately produces.
+big one.  NAP STEPPED 14.5 / 14.6 / 13.6 AND AoS STILL STEPS
+14.1 / 14.1 / 13.6: both tuned families were nearly even ladders, 12.0 and
+11.9 points from the target's shape summed over the three steps, and nothing
+chose that.  It is what pegging four rungs separately produces.  NAP now
+steps 14.5 / 10.0 / 18.2 at 8.4, which is a shape somebody chose; AoS has
+not been asked, and the same arithmetic would ask it the same question.
 
 WHAT THIS FILE IS FOR, and it is not for shipping a ladder.  It turns the
 question into something a table can answer in two sessions.  It does three
@@ -38,24 +59,22 @@ that land, at -0.4 and +0.6 - and the shape demands exactly one move:
 
 So shape and level want the same thing at the only rung either of them can
 still move, and the whole question reduces to whether Hard steps.  That
-halves the shape error, 12.0 to 6.6, and the 5.6 points left are the FIRST
-step, which is Easy's deliberate gap and not a defect - see peg.DELIBERATE.
+would halve the shape error, 12.0 to 6.6, and the 5.6 points left are the
+FIRST step, which is Easy's deliberate gap and not a defect - see
+peg.DELIBERATE.  It bought 8.4 rather than 6.6, for the reason at the top.
 
-AND IT COSTS ONE SETBACK CARD OUT OF A DECK.  The run locates the cell at
-5 Credits and 3 Setbacks against the shipped 5 and 4, and napshape.txt is
-that run - a MEASURED claim, which is why CLAIMS does not pin it the way
-it pins the arithmetic.  Measured, 5/3 puts Hard at 40.0% against its
-38.5% target and takes the shape error from 11.0 to 8.5; THE PROMISED 6.6
-IS NOT REACHABLE, because the board has no cell between 5/4's 35.4 and
-5/3's 40.0.
-Nothing is reprinted and nothing is added: a table plays the candidate rung
-by dealing one fewer Setback, and what_to_play() finds the cheaper route
-still - 3 Setbacks is Standard's own deck, so the candidate IS Standard
-played to 5 Credits, and all three places the mod reads a Credit goal only
-print it.
+AND IT COST ONE SETBACK CARD OUT OF A DECK.  The run locates the cell at
+5 Credits and 3 Setbacks, and napshape.txt is that run - a MEASURED claim,
+which is why CLAIMS does not pin it the way it pins the arithmetic.  It
+read 40.0% at 18,000 games a cell and the published grid read 40.0% at
+20,004, so the cheap surface predicted the shipped figure exactly.
+NOTHING WAS REPRINTED AND NOTHING WAS ADDED: the sixth printed Setback
+card is still unspent, the Credit goals did not move at all, and every
+"one more per Credit above the goal" line in the book and in the mod is
+derived from the goal and reads the same as it did.
 
-WHY IT HAS NEVER BEEN A CANDIDATE, and the caution is real.  HANDOFF.md
-says Hard has never been moved for anything and that moving one middle rung
+WHY IT HAD NEVER BEEN A CANDIDATE, and the caution was real.  HANDOFF.md
+said Hard had never been moved for anything and that moving one middle rung
 alone is what inverted the ladder on 2026-11-12.  That is exactly what
 verdict() below checks rather than eyeballs: a solo ladder that stays
 monotone, and Tier III below its own solo cell at every rung.  It also
@@ -66,11 +85,12 @@ own solo cell where the other three rungs hold 68 / 66 / 65, and a rung
 nearer the target had stopped behaving like a rung.  A reshaped Hard has to
 clear that bar too.
 
-IT ALSO FLATTENS THE SETBACK AXIS IN THE MIDDLE, which is the one thing
-against it that no percentage shows.  The ladder would read 2 / 3 / 3 / 5
-Setbacks, so Standard to Hard becomes a pure Credit step and Hard to
-Nobulous a two-and-two jump.  Whether that reads as a ladder at the table
-is a question for the table.
+IT ALSO FLATTENED THE SETBACK AXIS IN THE MIDDLE, which is the one thing
+against it that no percentage shows and the one thing still open.  The
+ladder now reads 2 / 3 / 3 / 5 Setbacks, so Standard to Hard is a pure
+CREDIT step and Hard to Nobulous a two-and-two jump.  Whether that reads as
+a ladder at the table is a question for the table, and it is the question
+to answer with the next two NAP sessions rather than with another run.
 
 THE SAMPLES.  The surface is Prodigy alone at 3000 games, a hundred times
 cheaper than the mean of six and about a point high at the soft end; it is
@@ -97,6 +117,15 @@ TARGET = peg.house_tuple()
 TARGET_STEPS = peg.ladder_steps(TARGET)
 NAP_NOW = peg.LADDERS["NAP"][0]
 
+# THE LADDER AS IT STOOD BEFORE THE MOVE, recorded because the argument
+# this file makes is a COMPARISON and half of it is now history.  It is a
+# dead figure by design and no owner reads it: peg.py owns the live
+# ladder, and CLAIMS asserts both so that "12.0 -> 8.4" cannot rot into a
+# sentence about ladders nobody plays.  Source: napgrid.txt as of
+# 2026-11-27, whose Easy, Standard and Nobulous cells came back byte for
+# byte in the 2026-11-30 re-run.
+BEFORE = (64.5, 50.0, 35.4, 21.8)
+
 # How near a demanded figure a real cell has to come to count as reachable.
 # A tenth of the smallest target step, rounded: closer than this and the
 # cell is the figure, further and the shape simply cannot be built.
@@ -118,8 +147,18 @@ def shape_error(steps):
 CLAIMS = (
     ("the target steps 20.1 / 11.9 / 17.3",
      lambda: [round(v, 1) for v in TARGET_STEPS] == [20.1, 11.9, 17.3]),
-    ("NAP's shape error is 12.0",
-     lambda: round(shape_error(peg.ladder_steps(NAP_NOW)), 1) == 12.0),
+    ("NAP's shape error was 12.0 before the move",
+     lambda: round(shape_error(peg.ladder_steps(BEFORE)), 1) == 12.0),
+    ("...and is 8.4 now, which is what the one move bought",
+     lambda: round(shape_error(peg.ladder_steps(NAP_NOW)), 1) == 8.4),
+    ("the move was Hard alone - the other three rungs did not budge",
+     lambda: NAP_NOW[0] == BEFORE[0] and NAP_NOW[1] == BEFORE[1]
+     and NAP_NOW[3] == BEFORE[3] and NAP_NOW[2] != BEFORE[2]),
+    ("and the shipped cell IS the one the shape demands, 5 Cr / 3 Sb",
+     lambda: SHIPPED["Hard"] == (5, 3)),
+    ("Hard overshoots its own target by 1.5, and peg.py records why",
+     lambda: round(NAP_NOW[2] - TARGET[2], 1) == 1.5
+     and ("NAP", "Hard") in peg.DELIBERATE),
     ("AoS's shape error is 11.9",
      lambda: round(shape_error(
          peg.ladder_steps(peg.LADDERS["AoS"][0])), 1) == 11.9),
@@ -128,12 +167,12 @@ CLAIMS = (
      and 0.0 < round(_demand_ends()[1] - peg.BAND[0], 1) <= 0.1),
     ("pinning Standard and Nobulous asks Hard for its own target, 38.5%",
      lambda: round(_demand_mid(), 1) == round(TARGET[2], 1) == 38.5),
-    ("that halves the shape error, 12.0 to 6.6",
+    ("the demanded 38.5% would have been 6.6, which no cell can build",
      lambda: round(shape_error(peg.ladder_steps(
          (NAP_NOW[0], NAP_NOW[1], _demand_mid(), NAP_NOW[3]))), 1) == 6.6),
-    ("and the 5.6 points left are the first step",
+    ("and the 5.6 points left over are the FIRST step, Easy's own gap",
      lambda: round(abs(peg.ladder_steps(NAP_NOW)[0] - TARGET_STEPS[0]), 1)
-     == 5.6),
+     == 5.6 and ("NAP", "Easy") in peg.DELIBERATE),
     ("pinning Easy and Standard wants Nobulous 28.9%, +7.7 off",
      lambda: round(_demand_soft()[3], 1) == 28.9
      and round(_demand_soft()[3] - TARGET[3], 1) == 7.7),
@@ -426,6 +465,19 @@ def what_to_play(cell, ok=True):
                    % (s, "" if s == 1 else "s", os_))
     if g != og:
         how.append("a Credit goal of %d instead of %d" % (g, og))
+    # ONCE THE CANDIDATE IS THE SHIPPED CELL there is nothing to set up,
+    # and the sentence this used to build came out as "...with ." - the
+    # cost of deriving prose from a difference that can be zero. It is a
+    # real state now rather than a hypothetical one: the move landed on
+    # 2026-11-30, so every run from here takes this branch until a later
+    # re-peg moves Hard again.
+    if not how:
+        print("Standard, then Hard, then NOBULOUS - this cell SHIPS.")
+        print("Nothing to set up: nap.LEVELS, rules/nap.html, NAP_DIFF in")
+        print("tts/lua.lua and the mod's quick reference all deal %d Cr / "
+              "%d Sb" % (g, s))
+        print("at Hard, so pick Hard on the panel and play it.")
+        return
     print("Standard, then Hard, then HARD AGAIN with %s." % " and ".join(how))
     print("")
     # If the candidate's deck is one the mod already deals, the whole

@@ -1,3 +1,57 @@
+HARD STEPPED TO 3 SETBACKS AND NOTHING ELSE MOVED, 2026-11-30.  This is
+the SHAPE question closing - the one still open in HANDOFF.md section 10
+since the level question closed on 2026-11-27 - and the whole argument is
+in simulation/napshape.py and napshape.txt.  Three ladder steps have two
+degrees of freedom, so pinning Standard and Nobulous, the two rungs that
+land, leaves exactly one move: BAT's shape demands Hard at 38.5%, WHICH
+IS HARD'S OWN TARGET.  Shape and level wanted the same thing at the only
+rung either could still move.
+
+  rung        solo    was    change
+  Easy       64.5%  64.5%     same
+  Standard   50.0%  50.0%     same
+  Hard       40.0%  35.4%     +4.6
+  Nobulous   21.8%  21.8%     same
+
+THE CONTROL IS EXACT, which is the only reason to trust the four new
+cells: Easy, Standard and Nobulous came back BYTE FOR BYTE in all twelve
+of their cells at the same 20,004 games, and so did all six Apprentices
+at Standard - same seed, same dials, one rung changed.  Standard is
+untouched at 50.0% and stays inside the 47-57% band.
+
+THE CHEAP SURFACE PREDICTED IT EXACTLY.  napshape.py measured this rung
+at 18,000 games a cell - the mean of six Apprentices at 3,000 each - and
+read 40.0 / 38.3 / 25.7 / 33.4 against the 40.0 / 38.2 / 25.7 / 33.4
+here.  Two samples, one number, which is what napends.py has done at both
+ends before.
+
+THE OVERSHOOT IS THE BOARD AND NOT A CHOICE.  Hard was asked for 38.5%
+and the nearest cell the two dials can build delivers 40.0%, so the shape
+error went 12.0 -> 8.4 and not the 6.6 the arithmetic promises: THERE IS
+NO CELL BETWEEN 5/4's 35.4 AND 5/3's 40.0.  The whole ladder now reads
+-6.0 / -0.4 / +1.5 / +0.6 against peg.py's 70.5 / 50.4 / 38.5 / 21.2, and
+peg.DELIBERATE records BOTH remaining gaps - Easy's -6.0 by Jon's call,
+Hard's +1.5 because the cell it wants does not exist.
+
+THE RIVAL CELL WAS 4 Cr / 5 Sb AND IT WAS REFUSED.  It measured 40.5%,
+half a point further out, and it moves TWO axes: it would hand Hard
+STANDARD'S Credit goal and NOBULOUS'S Setback count at once, which is a
+rung borrowing a number from each neighbour rather than sitting between
+them.
+
+WHAT IT COST: nothing is reprinted and nothing is added.  The sixth
+printed Setback card is still unspent and no Credit goal moved, so every
+"one more per Credit above the goal" line in the book and in the mod is
+derived from the goal and reads exactly as it did.
+
+WHAT TO WATCH AT THE TABLE, because no percentage shows it: THE SETBACK
+AXIS NOW READS 2 / 3 / 3 / 5.  Standard to Hard is a pure CREDIT step and
+Hard to Nobulous a two-and-two jump.  Whether that still reads as a
+ladder is the question the next NAP sessions answer, and it is not a
+question another run can settle.  Tier I also stops handing Hard a
+Setback back - base = max(0, sb - 3) is 0 there now, where it was 1 - so
+the per-rung split printed in rules/nrj.html moved with the table.
+
 TIER III MOVED ON 2026-11-30 AND NOTHING ELSE DID, which is the control
 as much as the result.  The four exam Devious Opportunities print "or
 discard it during the apprenticeship to ignore one Setback's
@@ -117,10 +171,10 @@ and napladder.txt has that day's candidate ladders.
                               no NRJ    Tier I   Tier II  Tier III
   Easy  3 Cr / 2 Sb               64.5%     58.8%     46.4%     52.0%
   Standard  4 Cr / 3 Sb           50.0%     48.1%     34.2%     41.2%
-  Hard  5 Cr / 4 Sb               35.4%     33.3%     23.4%     30.5%
+  Hard  5 Cr / 3 Sb               40.0%     38.2%     25.7%     33.4%
   Nobulous  7 Cr / 5 Sb           21.8%     20.0%     14.1%     20.6%
 
-  solo steps  14.6  14.6  13.6
+  solo steps  14.6  10.0  18.3
 
   EVERY APPRENTICE AT STANDARD, 20004 games each - the
   per-Apprentice band check the set applies.
@@ -133,4 +187,4 @@ and napladder.txt has that day's candidate ladders.
                        4.8    spread, 46.5 to 51.3
 
   Mean of the six Apprentices, FINF Reduce 1.
-  20004 games a cell. Finished in 354s.
+  20004 games a cell. Finished in 332s.

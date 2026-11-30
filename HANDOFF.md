@@ -1076,26 +1076,40 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
-- **THE LEVEL QUESTION IS CLOSED AND THE SHAPE QUESTION IS NOT - and nobody
-  has been asked about shape.** The target is `simulation/peg.py`, BAT's
+- **BOTH THE LEVEL AND THE SHAPE QUESTION ARE CLOSED FOR NAP, and AoS
+  has still not been asked.** NAP's Hard rung stepped to 3 Setbacks on
+  2026-11-30 - the one move BAT's shape asks for, and the arithmetic in
+  `simulation/napshape.py` is why it is only one. It took NAP's shape
+  error from 12.0 to 8.4. **AoS still steps 14.1 / 14.1 / 13.6 at 11.9
+  and the same question has never been put to it**; that is what is left
+  of this item. The target is `simulation/peg.py`, BAT's
   great third on the normal wake. `python peg.py` prints all of this,
   including the deliberate gaps; do not retype it.
 
   | family | Easy | Standard | Hard | Nobulous | steps |
   | --- | --- | --- | --- | --- | --- |
   | BAT (the target) | 70.5% | 50.4% | 38.5% | 21.2% | 20.1 / 11.9 / 17.3 |
-  | NAP | -6.0 * | -0.4 | -3.1 | +0.6 | 14.5 / 14.6 / 13.6 |
+  | NAP | -6.0 * | -0.4 | +1.5 * | +0.6 | 14.5 / 10.0 / 18.2 |
   | AoS | -4.1 | +1.9 | -0.3 | +3.4 | 14.1 / 14.1 / 13.6 |
 
-  \* deliberate, and recorded in `peg.DELIBERATE`. Not a rung waiting to be
-  fixed.
+  \* deliberate, and recorded in `peg.DELIBERATE`. Neither is a rung
+  waiting to be fixed: Easy is Jon's call on how Easy should feel, and
+  Hard's +1.5 is the nearest cell the two dials can build.
 
   **BAT's rungs are the round limit (12/10/9/8) and a round is not worth the
   same at every rung**, so the target steps unevenly where both tuned
-  families step nearly evenly. Summed over the three steps NAP is 12.0 points
-  from the target's shape and AoS 11.9. **Whether the set wants BAT's shape
-  as well as its level has never been asked.** It is the live question, and
-  answering "no" closes this item outright.
+  families stepped nearly evenly - NAP 12.0 points from the target's shape
+  summed over the three steps, AoS 11.9. **That question has now been put
+  once and answered once.** NAP took the one move its arithmetic allowed and
+  came down to 8.4; AoS has not been asked, and its answer is not NAP's,
+  because its dials are a 10-Program mix rather than two numbers and the
+  class floor in `check_app_sync.py` already refuses the cells that land.
+
+  **WHAT IS ACTUALLY LEFT HERE IS A TABLE QUESTION, NOT A RUN.** NAP's
+  Setback axis now reads **2 / 3 / 3 / 5**, so Standard to Hard is a pure
+  Credit step and Hard to Nobulous a two-and-two jump. No percentage shows
+  whether that still reads as a ladder; two sessions do. Play Standard, then
+  Hard, and say whether the step between them felt like one.
 
   **Every gap that is left is there for a reason**, so none is simply a cell
   nobody has tried:
@@ -1105,8 +1119,15 @@ Each of these only appears a few turns in.
       flattened Easy's campaign - Tier II held 81% of its own solo cell
       against 68 / 66 / 65 at the other three rungs. `peg.DELIBERATE` exists
       because nothing recorded any of that the first time.
-    - **NAP Hard -3.1** has never been a candidate for anything. Moving one
-      middle rung alone is what inverted the ladder on 2026-11-12.
+    - **NAP Hard +1.5** was moved for SHAPE on 2026-11-30, having never
+      been a candidate for anything before it. The caution was real - moving
+      one middle rung alone is what inverted the ladder on 2026-11-12 - so
+      `napshape.verdict()` checked what eyeballing had missed that day: the
+      solo ladder stays monotone, Tier III stays below its own solo cell at
+      all four rungs, and every tier keeps a sane fraction of its own solo
+      cell (96 / 64 / 83 at Hard against Standard's 96 / 69 / 82). **The
+      overshoot is the board**: Hard was asked for 38.5% and there is no
+      cell between 5/4's 35.4 and 5/3's 40.0.
     - **AoS Easy -4.1 and Nobulous +3.4** are the nearest cells that deal
       every class. The cells that LAND were refused for dealing no Unstable
       Program - see the class-floor check in `check_app_sync.py`.

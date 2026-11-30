@@ -1236,7 +1236,46 @@ CREDITS_TO_LEAVE = 4      # Easy 3, Standard 4, Hard 5, Nobulous 7
 # stood. "Every level plays with at least one" is now at least TWO, and the
 # mod's note that below 3 the tier ADDS rather than swaps describes only
 # Easy now, where it used to describe all but Nobulous.
-LEVELS = {"Easy": (3, 2), "Standard": (4, 3), "Hard": (5, 4), "Nobulous": (7, 5)}
+#
+# HARD STEPPED TO 3 SETBACKS, 2026-11-30, AND IT IS THE SHAPE QUESTION
+# CLOSING. Not a level decision on its own: the level question closed on
+# 2026-11-27 and HANDOFF.md section 10 has carried "whether the set wants
+# BAT's SHAPE as well as its LEVEL" as open ever since. simulation/
+# napshape.py answers it, and the arithmetic is why the answer is one
+# rung: three ladder steps have TWO degrees of freedom, so pinning two
+# rungs fixes the other two. Pin Standard and Nobulous - the two rungs
+# that land, at -0.4 and +0.6 - and BAT's shape demands Hard at 38.5%,
+# WHICH IS HARD'S OWN TARGET. Shape and level want the same thing at the
+# only rung either can still move.
+#
+# 5 Cr / 3 Sb is the nearest cell and it OVERSHOOTS: measured 40.0%
+# against a 35.4% before and a 38.5% asked for, so the shape error goes
+# 12.0 -> 8.5 and not the 6.6 the arithmetic promises. THE BOARD HAS NO
+# CELL BETWEEN 35.4 AND 40.0. napshape.txt is the run; the rival cell
+# 4 Cr / 5 Sb measured 40.5% and was refused for moving two axes at once,
+# handing Hard Standard's Credit goal and Nobulous's Setback count.
+#
+# WHAT IT COSTS: nothing is reprinted and nothing is added. The sixth
+# printed Setback card is still unspent, and the Credit goals do not move
+# at all - every "one more per Credit above the goal" line, in the book
+# and in the mod, is derived from the goal and so reads the same.
+#
+# WHAT IT CHANGES BESIDES HARD: the Setback axis now reads 2 / 3 / 3 / 5,
+# so Standard to Hard is a pure CREDIT step and Hard to Nobulous a
+# two-and-two jump. That is the one cost no percentage shows and it is
+# the thing to watch at the table. Tier I also stops handing Hard a
+# Setback back: base = max(0, sb - 3) is 0 at Hard now where it was 1, so
+# the per-rung split in rules/nrj.html moved with this table.
+#
+# THE INVERSION CHECK IS THE REASON TO TRUST IT. HANDOFF.md records that
+# moving one middle rung on its own is what inverted the ladder on
+# 2026-11-12, and napshape.verdict() checks exactly that rather than
+# eyeballing it: the solo ladder stays monotone, Tier III stays below its
+# own solo cell at all four rungs, and every tier keeps a sane fraction
+# of its own solo cell - 96 / 64 / 83 at Hard against Standard's
+# 96 / 69 / 82, which is the figure that caught the 2026-11-27 Easy step
+# after both the off column and the raw campaign columns had passed it.
+LEVELS = {"Easy": (3, 2), "Standard": (4, 3), "Hard": (5, 3), "Nobulous": (7, 5)}
 # End of Day burns one card off the Assignment deck, text ignored.
 # rules/nap.html prints it under "End of Day" - "Reveal and discard the top
 # card of the Assignment deck. Ignore all of its text, effects and Skulls" -

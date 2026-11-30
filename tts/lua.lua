@@ -89,7 +89,7 @@ BAT_DIFF = { Easy = {5, 12}, Standard = {7, 10}, Hard = {7, 9}, Nobulous = {8, 8
 -- and 3/2 are the same rung in campaign play and differ only in solo.
 -- The Credit is the only dial that reaches the campaign on the soft half,
 -- which is why it was the wrong one to touch this time.
-NAP_DIFF = { Easy = {3, 2}, Standard = {4, 3}, Hard = {5, 4}, Nobulous = {7, 5} }
+NAP_DIFF = { Easy = {3, 2}, Standard = {4, 3}, Hard = {5, 3}, Nobulous = {7, 5} }
 -- NAP's second dial, from rules/nap.html: Increase 1-3 shuffles that
 -- many of the 3 FINF cards INTO the Assignment deck, Reduce 1-3 lays
 -- them out face-up to spend. Standard is Reduce 1. The two directions

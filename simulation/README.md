@@ -258,13 +258,26 @@ diagonal, shifted, so each dial still moves one step a rung:
 > | --- | --- | --- | --- | --- | --- |
 > | Easy | 3 / 2 | 64.5% | 58.8% | 46.4% | 52.0% |
 > | **Standard** | **4 / 3** | **50.0%** | 48.1% | 34.2% | 41.2% |
-> | Hard | 5 / 4 | 35.4% | 33.3% | 23.4% | 30.5% |
+> | Hard | 5 / 3 | 40.0% | 38.2% | 25.7% | 33.4% |
 > | Nobulous | 7 / 5 | 21.8% | 20.0% | 14.1% | 20.6% |
+>
+> **HARD WENT 4 SETBACKS TO 3 ON 2026-11-30, AND IT IS THE SHAPE
+> QUESTION CLOSING** - the last open item in `HANDOFF.md` section 10.
+> Three ladder steps have two degrees of freedom, so pinning Standard
+> and Nobulous left exactly one move, and BAT's shape demanded Hard at
+> **38.5%, which is Hard's own target**. The nearest cell overshoots to
+> 40.0% - there is none between 5/4's 35.4 and 5/3's 40.0 - so the shape
+> error went **12.0 to 8.4** and not the 6.6 the arithmetic promises;
+> `peg.DELIBERATE` records the miss so nobody reads +1.5 as a rung
+> wanting a tenth off. The other three rungs came back byte for byte at
+> the same 20,004 games. **The Setback axis now reads 2 / 3 / 3 / 5**, so
+> Standard to Hard is a pure Credit step - the one cost no percentage
+> shows, and the thing to watch at the table. `napshape.txt`.
 >
 > **NOBULOUS WENT 6 TO 7 CREDITS ON 2026-11-27 AND IT STANDS**: it was 4.5
 > points too easy and it lands at +0.6. **EASY WENT 3 TO 2 THE SAME DAY AND
 > CAME BACK THE SAME EVENING.** Against `peg.py`'s 70.5 / 50.4 / 38.5 / 21.2
-> the ladder reads **-6.0 / -0.4 / -3.1 / +0.6**. Neither Setback count has
+> the ladder reads **-6.0 / -0.4 / +1.5 / +0.6**. Neither Setback count has
 > moved since 2026-11-25, so the sixth printed Setback card is still unspent
 > and no card is reprinted. The control was exact: Easy, Standard and Hard
 > came back byte for byte identical in all twelve of their cells, and so did

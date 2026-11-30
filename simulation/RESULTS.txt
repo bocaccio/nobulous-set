@@ -47,10 +47,25 @@ NAP  Nobulous Apprenticeship Program
                             no NRJ    Tier I   Tier II  Tier III
   Easy (3 Cr, 2 Sb)          64.5%     58.8%     46.4%     52.0%
   Standard (4 Cr, 3 Sb) *     50.0%     48.1%     34.2%     41.2%
-  Hard (5 Cr, 4 Sb)          35.4%     33.3%     23.4%     30.5%
+  Hard (5 Cr, 3 Sb) +         40.0%     38.2%     25.7%     33.4%
   Nobulous (7 Cr, 5 Sb)      21.8%     20.0%     14.1%     20.6%
 
     * Standard difficulty. Mean of the six Apprentices.
+    + Stepped 2026-11-30; see the note below.
+
+      HARD STEPPED TO 3 SETBACKS ON 2026-11-30 and the Hard row
+    above is newer than the other three.  It is the SHAPE question
+    closing: BAT's shape with Standard and Nobulous pinned demands
+    38.5% at Hard, which is Hard's own target, so shape and level
+    wanted the same thing at the only rung either could move.  The
+    nearest cell OVERSHOOTS - 40.0% against 38.5% asked for, because
+    there is no cell between 5/4's 35.4 and 5/3's 40.0 - so the shape
+    error went 12.0 to 8.4 rather than the 6.6 the arithmetic
+    promises, and peg.DELIBERATE records the miss.  THE OTHER THREE
+    RUNGS CAME BACK BYTE FOR BYTE in all twelve of their cells at the
+    same 20,004 games, which is the control.  simulation/napshape.txt
+    and napgrid.txt.
+
 
     ONE END WAS STEPPED ON 2026-11-27 AND THE OTHER WAS STEPPED AND
     PUT BACK.  Against the target in simulation/peg.py - BAT's great
@@ -58,7 +73,8 @@ NAP  Nobulous Apprenticeship Program
     had read 25.7% and been 4.5 points TOO EASY, so its Credit goal
     went 6 to 7 and it lands at +0.6.  EASY went 3 Credits to 2 an
     hour later, read 72.5% at +2.0, and CAME BACK THE SAME EVENING.
-    The ladder reads -6.0 / -0.4 / -3.1 / +0.6.
+    The ladder read -6.0 / -0.4 / -3.1 / +0.6 that day and reads
+    -6.0 / -0.4 / +1.5 / +0.6 since Hard stepped.
       THESE CELLS COME FROM THE NOBULOUS RUN, not from a run of
     their own, and the claim is checkable: the commit that stepped
     Easy changed exactly two lines of model code - nap.LEVELS and
@@ -137,20 +153,27 @@ NAP  Nobulous Apprenticeship Program
 
     WHAT IS THIN IS THE SHAPE MARGIN AT NOBULOUS, and it is the only
     thin thing left on the board.  Tier III is below its own solo
-    cell at every rung - 52.0 / 41.2 / 30.5 / 20.6 against
-    64.5 / 50.0 / 35.4 / 21.8 - which is the one shape a tier must
+    cell at every rung - 52.0 / 41.2 / 33.4 / 20.6 against
+    64.5 / 50.0 / 40.0 / 21.8 - which is the one shape a tier must
     have, but at Nobulous it clears by only 1.2 points.  The other
-    three margins are 12.5 / 8.8 / 4.9.  6/6 would have left 2.4
+    three margins are 12.5 / 8.8 / 6.6 - Hard's grew with the
+    2026-11-30 step, from 4.9.  6/6 would have left 2.4
     points there for 0.2 of a point more error against the target;
     the 7-Credit step buys the closer number and keeps the Setback
     card, and it spends most of the room above Tier III to do it.
-    TIER III IS STILL ABOVE TIER II AT EVERY RUNG - by 5.2 / 6.7 /
-    6.8 / 6.6 - and that is not new; Tier III's Devious
-    Opportunities are a net help.
+    TIER III IS STILL ABOVE TIER II AT EVERY RUNG - by 5.6 / 7.0 /
+    7.7 / 6.5 - and that is not new; Tier III's Devious
+    Opportunities are a net help.  (Those four were 5.2 / 6.7 /
+    6.8 / 6.6 when this paragraph was written and had been stale
+    since the Devious discard went live on 2026-11-30 earlier the
+    same day; recomputed from the cells above.)
 
-    AND SHAPE IS NOW THE ONLY OPEN QUESTION, with the level closed
-    by hand rather than by a number.  The solo steps are
-    14.6 / 14.6 / 13.6 where the TARGET steps 20.1 / 11.9 / 17.3,
+    AND SHAPE WAS THE ONLY OPEN QUESTION, with the level closed
+    by hand rather than by a number.  IT CLOSED ON 2026-11-30 and
+    the paragraph below is the state it closed FROM.  The solo
+    steps read 14.6 / 14.6 / 13.6 that day and read
+    14.6 / 10.0 / 18.3 now, where the TARGET steps
+    20.1 / 11.9 / 17.3,
     because BAT's rungs are the round limit 12/10/9/8 and a round is
     not worth the same at every rung.  Summed over the three steps
     NAP is 12.0 points from the target's shape and AoS 11.9.  BOTH

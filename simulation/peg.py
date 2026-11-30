@@ -97,7 +97,11 @@ PEG_COLUMN = "great third, normal wake"
 LADDERS = {
     "BAT": ((70.5, 50.4, 38.5, 21.2), "simulation/batpeg.txt",
             "20,000 games a rung, seed 20, great third on the normal wake"),
-    "NAP": ((64.5, 50.0, 35.4, 21.8), "simulation/napgrid.txt",
+    # HARD STEPPED 35.4 -> 40.0 ON 2026-11-30, the shape question
+    # closing: 5 Cr / 4 Sb became 5 Cr / 3 Sb. See nap.LEVELS and
+    # simulation/napshape.txt. Easy, Standard and Nobulous came back
+    # byte for byte at the same sample, which is the control.
+    "NAP": ((64.5, 50.0, 40.0, 21.8), "simulation/napgrid.txt",
             "20,004 games a cell TOTAL - 3,334 an Apprentice - overall"),
     "AoS": ((66.4, 52.3, 38.2, 24.6), "simulation/aosgrid.txt",
             "20,000 games a TECHNICIAN a cell - six of them, so 120,000 "
@@ -122,6 +126,15 @@ DELIBERATE = {
                      "for Easy, and this is the rung the target says least "
                      "about. Stepped to 2/2 (+2.0) earlier the same day and "
                      "reverted the same evening - the campaign went flat.",
+    ("NAP", "Hard"): "THE OVERSHOOT IS THE BOARD AND NOT A CHOICE OF LEVEL, "
+                     "2026-11-30. This rung was moved for SHAPE, not level - "
+                     "BAT's shape with Standard and Nobulous pinned demands "
+                     "38.5%, which is Hard's own target - and the nearest "
+                     "cell the two dials can build overshoots it. 5 Cr / 4 Sb "
+                     "reads 35.4% and 5 Cr / 3 Sb reads 40.0%; THERE IS "
+                     "NOTHING BETWEEN THEM. +1.5 is the smaller miss, so do "
+                     "not read it as a rung wanting a tenth off: it wants a "
+                     "cell this game does not have. simulation/napshape.txt.",
 }
 
 # DERIVED, NEVER TYPED. This is the structural half of the fix: there is
