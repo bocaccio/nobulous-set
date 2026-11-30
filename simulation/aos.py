@@ -836,9 +836,53 @@ BACKDOOR_CLAIMS = 2
 #
 # THE FIGURES ABOVE WERE MEASURED WITH CLAIMING FREE, which it is not - see
 # BACKDOOR_COSTS_REWARD. Each is the card's value against a floor, not its
-# value net of the Program Reward it costs, and four of the six do not cover
-# that cost at all. They are kept as the cards' gross worth, which is what
-# the spread question is about.
+# value net of the Program Reward it costs. They are kept as the cards'
+# gross worth, which is what the spread question is about.
+#
+# AND NET OF THE PRICE THE ORDER INVERTS, measured 2026-11-30 at Standard,
+# Tier III, 4000 games a Technician and six of them - 24,000 a cell, so one
+# standard error is 0.31. The floor is claiming nothing, 36.2%.
+#
+#   A PROGRAM REWARD COSTS 2.4 POINTS. Claim everything and claiming is
+#   free reads 42.2%; charge it and the same policy reads 37.5%. Two
+#   Rewards, 4.7 points. That is the bar, and it is a quarter of what the
+#   gross table makes the top two cards look worth.
+#
+#   card                   net    gross   claimed under "value"?
+#   Root Access           +2.2     +1.6   NO
+#   Garbage Collection    +1.0     +5.8   yes
+#   Resource Fork         +0.3     +6.2   yes
+#   Diagnostic Port       +0.3     +1.4   NO
+#   Privilege Escalation  -0.1     +1.0   NO
+#   Packet Sniffer        -2.0     +0.0   NO
+#
+# RESOURCE FORK IS SOLD AT ITS OWN WORST PRICE, which is why +6.2 becomes
+# +0.3. Its condition is completing a Program efficiently, so it is met on
+# exactly the Programs whose Reward you were about to collect; the card and
+# its price arrive together. Root Access's condition and payoff sit where
+# the forfeited Reward was worth least, so it keeps most of its gross.
+#
+# PACKET SNIFFER'S -2.0 IS THE PRICE TAG, not a measurement of the card.
+# Its reward is the one effect in the deck this module does not implement
+# (see coverage.py), so the run pays 2.4 for nothing and reads it back.
+#
+# SO BACKDOOR_WORTH IS CHOOSING THE WRONG TWO CARDS. Every pair, 3000 games
+# a Technician, against the same 36.2% floor:
+#
+#   garbage + root  +3.3      garbage + diag  +1.8      fork + diag      +0.6
+#   root + escalate +3.1      fork + garbage  +1.8 <-   fork + escalate  +0.5
+#   fork + root     +2.8      root + sniff    +1.7      diag + sniff     -0.4
+#   root + diag     +2.6      garbage+escal.  +1.6      fork + sniff     -0.4
+#                             diag + escalate +0.7      escal. + sniff   -1.4
+#
+# ALL FOUR OF THE BEST PAIRS CONTAIN ROOT ACCESS, and the shipped pair is
+# joint fifth of fifteen. The gap is 1.5 points, about four standard errors.
+# Both conditions are common - Root Access is met in 69% of games and
+# Garbage Collection in 63% - so this is a pair a player is offered and
+# would find, which is the standard this project sets for a policy.
+#
+# NOT CHANGED HERE. Switching BACKDOOR_WORTH moves a published column and
+# that is Jon's call, not a measurement's. See CARD_AUDIT.md section 4.
 #
 # Packet Sniffer's 0.0 is BY CONSTRUCTION, not by measurement, and the reason
 # survived a second look on 2026-11-06. The reward is information - "Later,

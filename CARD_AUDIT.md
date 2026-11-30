@@ -205,8 +205,59 @@ whether any deck is dealt at no rung at all. The dead-card line now says
 "never run AT STANDARD".
 
 **So the live item in this section is the Backdoor Routines**, where four of
-six are reachable, offered, and declined every time because claiming costs
-more than they pay. That is a design question about price, not about print.
+six are reachable, offered, and declined every time. Priced on 2026-11-30 —
+`simulation/aosprice.py`, recorded in `aosprice.txt` and in `aos.py` beside
+the gross table it corrects — and the answer is not the one the question
+assumed.
+
+### Priced: the policy is claiming the wrong two cards
+
+**A Program Reward costs 2.4 points.** Claim everything with claiming free
+and Tier III reads 42.2% against a 36.2% floor; charge it and the same
+policy reads 37.5%. Net of that price the order inverts:
+
+| card | net | gross | claimed today? |
+| --- | --- | --- | --- |
+| **Root Access** | **+2.2** | +1.6 | **no** |
+| Garbage Collection | +1.0 | +5.8 | yes |
+| Resource Fork | +0.3 | **+6.2** | yes |
+| Diagnostic Port | +0.3 | +1.4 | no |
+| Privilege Escalation | −0.1 | +1.0 | no |
+| Packet Sniffer | −2.0 | +0.0 | no |
+
+`BACKDOOR_WORTH` ships as `("fork", "garbage")`, chosen off the gross
+column — and `aos.py` says above that column that those figures "were
+measured with claiming free, which it is not". The caveat was written and
+the policy was set from the figures anyway.
+
+**Resource Fork is sold at its own worst price.** Its condition is
+completing a Program efficiently, so it is met on exactly the Programs whose
+Reward you were about to collect: the card and its bill arrive together.
+Root Access keeps most of its gross because its condition and payoff sit
+where the forfeited Reward was worth least.
+
+**Every one of the four best pairs contains Root Access**, and the shipped
+pair is joint fifth of fifteen:
+
+| | | | |
+| --- | --- | --- | --- |
+| garbage + root **+3.3** | root + escalate +3.1 | fork + root +2.8 | root + diag +2.6 |
+| garbage + diag +1.8 | **fork + garbage +1.8** (ships) | root + sniff +1.7 | garbage + escalate +1.6 |
+| diag + escalate +0.7 | garbage + sniff +0.6 | fork + diag +0.6 | fork + escalate +0.5 |
+| diag + sniff −0.4 | fork + sniff −0.4 | escalate + sniff −1.4 | |
+
+The gap is 1.5 points, about four standard errors at 18,000 games a cell,
+and both conditions are common — Root Access met in 69% of games, Garbage
+Collection in 63% — so this is a pair a player is offered and would find,
+which is the standard this project sets for a policy.
+
+**Packet Sniffer's −2.0 is the price tag, not the card.** Its reward is the
+one effect in the deck this module does not implement, so the run pays 2.4
+for nothing.
+
+**Not changed.** Switching `BACKDOOR_WORTH` raises AoS's published Tier III
+column by about 1.5 points and that is a call to make, not a measurement to
+apply. The solo column, which is what `peg.py` reads, does not move.
 
 ---
 
