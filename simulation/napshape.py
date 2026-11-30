@@ -1,0 +1,457 @@
+# -*- coding: utf-8 -*-
+"""DOES NAP WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL?
+
+    python napshape.py           # 3000 games a cell, six Apprentices
+    python napshape.py 6000      # slower, tighter
+
+THE LEVEL QUESTION CLOSED ON 2026-11-27 AND THIS IS THE OTHER HALF.  The
+target is simulation/peg.py - BAT's great third on the normal wake, and
+peg.py owns every figure - and the four rungs are pegged against it one at a
+time.  NOBODY HAS EVER BEEN ASKED ABOUT THE GAPS BETWEEN THEM.  BAT's rungs
+are the round limit 12/10/9/8, and a round is not worth the same at every
+rung, so the target steps 20.1 / 11.9 / 17.3 - a big step, a small one, a
+big one.  NAP steps 14.5 / 14.6 / 13.6 and AoS 14.1 / 14.1 / 13.6: both
+tuned families are nearly even ladders, 12.0 and 11.9 points from the
+target's shape summed over the three steps, and nothing chose that.  It is
+what pegging four rungs separately produces.
+
+WHAT THIS FILE IS FOR, and it is not for shipping a ladder.  It turns the
+question into something a table can answer in two sessions.  It does three
+things: works out which rungs BAT's shape would move and to what, checks
+whether a real (Credit goal, Setback count) cell exists at those values,
+and measures the one reshaped ladder that turns out to be reachable - all
+four tiers, six Apprentices - so the alternative can be PLAYED rather than
+argued about.
+
+SHAPE AND LEVEL ARE NOT INDEPENDENT, which is the first thing it prints and
+the reason the question is smaller than it looks.  Three steps have two
+degrees of freedom once the shape is fixed, so PINNING TWO RUNGS DETERMINES
+THE OTHER TWO.  Pin the two ends and the shape demands Standard 47.1% -
+0.1 above the 47% band floor, where the band is the only part of the target
+external to this repository and the thing Standard is actually for.  Pin
+Easy and Standard and the hard end is underdetermined; scaled off the first
+step it wants Nobulous at 28.9%, seven points softer than a rung called
+Nobulous has any business being.  PIN STANDARD AND NOBULOUS - the two rungs
+that land, at -0.4 and +0.6 - and the shape demands exactly one move:
+
+    HARD, FROM 35.4% TO 38.5%, WHICH IS HARD'S OWN TARGET.
+
+So shape and level want the same thing at the only rung either of them can
+still move, and the whole question reduces to whether Hard steps.  That
+halves the shape error, 12.0 to 6.6, and the 5.6 points left are the FIRST
+step, which is Easy's deliberate gap and not a defect - see peg.DELIBERATE.
+
+AND IT COSTS ONE SETBACK CARD OUT OF A DECK.  The run below locates the
+cell at 5 Credits and 3 Setbacks against the shipped 5 and 4 - a MEASURED
+claim, which is why CLAIMS does not pin it the way it pins the arithmetic.
+Nothing is reprinted and nothing is added: a table plays the candidate rung
+by dealing one fewer Setback, and what_to_play() finds the cheaper route
+still - 3 Setbacks is Standard's own deck, so the candidate IS Standard
+played to 5 Credits, and all three places the mod reads a Credit goal only
+print it.
+
+WHY IT HAS NEVER BEEN A CANDIDATE, and the caution is real.  HANDOFF.md
+says Hard has never been moved for anything and that moving one middle rung
+alone is what inverted the ladder on 2026-11-12.  That is exactly what
+verdict() below checks rather than eyeballs: a solo ladder that stays
+monotone, and Tier III below its own solo cell at every rung.  It also
+prints EACH TIER AS A FRACTION OF ITS OWN SOLO CELL, which is the figure
+that caught the 2026-11-27 Easy step after both the off column and the raw
+campaign columns had passed it: at 2 Credits Easy's Tier II held 81% of its
+own solo cell where the other three rungs hold 68 / 66 / 65, and a rung
+nearer the target had stopped behaving like a rung.  A reshaped Hard has to
+clear that bar too.
+
+IT ALSO FLATTENS THE SETBACK AXIS IN THE MIDDLE, which is the one thing
+against it that no percentage shows.  The ladder would read 2 / 3 / 3 / 5
+Setbacks, so Standard to Hard becomes a pure Credit step and Hard to
+Nobulous a two-and-two jump.  Whether that reads as a ladder at the table
+is a question for the table.
+
+THE SAMPLES.  The surface is Prodigy alone at 3000 games, a hundred times
+cheaper than the mean of six and about a point high at the soft end; it is
+used to LOCATE a cell and never quoted as a figure.  The ladders are the
+mean of six Apprentices at 3000 games each, 18,000 a cell, against the
+published 20,004 in napgrid.txt - napends.py read 21.7 and 72.5 against a
+published 21.8 and 72.5 at that sample, so it predicts to a tenth.  The
+shipped ladder is measured here as well as quoted from peg.py, so the two
+samples can be seen agreeing instead of being promised to.
+"""
+import statistics
+import sys
+
+import nap
+import napends
+import peg
+
+NAMES = ("Easy", "Standard", "Hard", "Nobulous")
+TIERS = ("none", "I", "II", "III")
+SHIPPED = dict(nap.LEVELS)
+
+# DERIVED, NOT TYPED - the whole point of peg.py.
+TARGET = peg.house_tuple()
+TARGET_STEPS = peg.ladder_steps(TARGET)
+NAP_NOW = peg.LADDERS["NAP"][0]
+
+# How near a demanded figure a real cell has to come to count as reachable.
+# A tenth of the smallest target step, rounded: closer than this and the
+# cell is the figure, further and the shape simply cannot be built.
+REACH_TOL = 1.5
+
+
+def shape_error(steps):
+    """Summed distance from the target's three steps - the shape, not level."""
+    return sum(abs(a - b) for a, b in zip(steps, TARGET_STEPS))
+
+
+# EVERY FIGURE THIS FILE'S DOCSTRING TYPES, AS A PREDICATE.  The docstring
+# above argues from numbers, and peg.py exists because a typed number goes
+# stale silently - its own step list was two ladders out of date when it was
+# found.  So the arithmetic half of the argument is asserted here and fails
+# loudly the moment a ladder moves.  The MEASURED half cannot be: the
+# candidate cell is whatever the surface locates, which is why the docstring
+# attributes it to the run rather than stating it.
+CLAIMS = (
+    ("the target steps 20.1 / 11.9 / 17.3",
+     lambda: [round(v, 1) for v in TARGET_STEPS] == [20.1, 11.9, 17.3]),
+    ("NAP's shape error is 12.0",
+     lambda: round(shape_error(peg.ladder_steps(NAP_NOW)), 1) == 12.0),
+    ("AoS's shape error is 11.9",
+     lambda: round(shape_error(
+         peg.ladder_steps(peg.LADDERS["AoS"][0])), 1) == 11.9),
+    ("pinning the two ends asks Standard for 47.1%, 0.1 above the band floor",
+     lambda: round(_demand_ends()[1], 1) == 47.1
+     and 0.0 < round(_demand_ends()[1] - peg.BAND[0], 1) <= 0.1),
+    ("pinning Standard and Nobulous asks Hard for its own target, 38.5%",
+     lambda: round(_demand_mid(), 1) == round(TARGET[2], 1) == 38.5),
+    ("that halves the shape error, 12.0 to 6.6",
+     lambda: round(shape_error(peg.ladder_steps(
+         (NAP_NOW[0], NAP_NOW[1], _demand_mid(), NAP_NOW[3]))), 1) == 6.6),
+    ("and the 5.6 points left are the first step",
+     lambda: round(abs(peg.ladder_steps(NAP_NOW)[0] - TARGET_STEPS[0]), 1)
+     == 5.6),
+    ("pinning Easy and Standard wants Nobulous 28.9%, +7.7 off",
+     lambda: round(_demand_soft()[3], 1) == 28.9
+     and round(_demand_soft()[3] - TARGET[3], 1) == 7.7),
+)
+
+
+def _demand_ends():
+    """BAT's shape with both ends pinned - the span is fixed, so both
+    middle rungs follow."""
+    span = NAP_NOW[0] - NAP_NOW[3]
+    out = [NAP_NOW[0]]
+    for s in TARGET_STEPS:
+        out.append(out[-1] - span * s / sum(TARGET_STEPS))
+    return tuple(out)
+
+
+def _demand_mid():
+    """BAT's shape with Standard and Nobulous pinned - only Hard moves."""
+    sub = TARGET_STEPS[1:]
+    return NAP_NOW[1] - (NAP_NOW[1] - NAP_NOW[3]) * sub[0] / sum(sub)
+
+
+def _demand_soft():
+    """BAT's shape scaled off the FIRST step - the hard end is otherwise
+    underdetermined, since any scale holds the shape."""
+    k = (NAP_NOW[0] - NAP_NOW[1]) / TARGET_STEPS[0]
+    out = [NAP_NOW[0]]
+    for s in TARGET_STEPS:
+        out.append(out[-1] - k * s)
+    return tuple(out)
+
+
+def claims():
+    """Assert the docstring against the live ladders.  Returns failures."""
+    bad = [t for t, p in CLAIMS if not p()]
+    for t in bad:
+        print("  DOCSTRING STALE: %s" % t)
+    if not bad:
+        print("Docstring checked: %d typed figures re-derived from peg.py "
+              "and agreed." % len(CLAIMS))
+    return bad
+
+
+def show(label, ladder):
+    """One ladder against the target, on both axes at once."""
+    st = peg.ladder_steps(ladder)
+    print("%-34s %s" % (label, " / ".join("%5.1f" % v for v in ladder)))
+    print("%-34s steps %s    shape %4.1f    off %s"
+          % ("", " / ".join("%4.1f" % v for v in st), shape_error(st),
+             " ".join("%+5.1f" % v for v in peg.off(ladder))))
+    return st
+
+
+def demanded():
+    """What BAT's shape asks for, by which two rungs you refuse to move.
+
+    Three steps, two free parameters: fixing the shape and two rungs fixes
+    the ladder.  So this is not a search, it is arithmetic, and it is where
+    the question gets small.
+    """
+    print("=" * 74)
+    print("WHAT BAT'S SHAPE DEMANDS - three steps, two degrees of freedom")
+    print("=" * 74)
+    show("the target (BAT, great third)", TARGET)
+    print("")
+    show("NAP as it ships", NAP_NOW)
+    print("")
+    print("the target's step proportions: %s"
+          % " / ".join("%.3f" % (s / sum(TARGET_STEPS))
+                       for s in TARGET_STEPS))
+    print("")
+    out = {}
+
+    # Pin the two ends: the span is fixed, so both middle rungs follow.
+    out["ends"] = _demand_ends()
+    show("pin EASY and NOBULOUS", out["ends"])
+    print("%-34s Standard %.1f%% (%s) - and the band is what Standard is for"
+          % ("", out["ends"][1], peg.in_band(out["ends"][1])))
+    print("")
+
+    # Pin Standard and Nobulous: only Hard is between them, so only Hard
+    # moves, and Easy's step is left where the DELIBERATE call put it.
+    out["mid"] = (NAP_NOW[0], NAP_NOW[1], _demand_mid(), NAP_NOW[3])
+    show("pin STANDARD and NOBULOUS", out["mid"])
+    print("%-34s Hard's own target is %.1f%%, so shape and level agree here"
+          % ("", TARGET[2]))
+    print("")
+
+    # Pin Easy and Standard: the hard end is underdetermined - any scale
+    # keeps the shape - so report the natural reading and why it fails.
+    out["soft"] = soft = _demand_soft()
+    show("pin EASY and STANDARD (scaled)", out["soft"])
+    print("%-34s underdetermined: any scale holds the shape.  This one is"
+          % "")
+    print("%-34s off the FIRST step, and Nobulous lands %+.1f."
+          % ("", soft[3] - TARGET[3]))
+    print("")
+    return out
+
+
+def window(rung):
+    """The cells a rung may legally hold, given the rungs either side of it.
+
+    BOTH AXES OF THE LADDER ARE NON-DECREASING and that is not a taste:
+    3/2, 4/3, 5/4, 7/5 climbs in Credits and in Setbacks together, so a
+    harder rung may not ask for fewer Credits or deal fewer Setback cards
+    than an easier one.  Without this a noisy surface will happily offer
+    7 Credits and 1 Setback as a middle rung, because a percentage does not
+    know which direction the cards went.  Outside the pair, napends.py's
+    two printed limits still bind: six Setback cards exist, and every rung
+    carries one for Tier I to swap out.
+    """
+    i = NAMES.index(rung)
+    lo = SHIPPED[NAMES[i - 1]] if i else (1, napends.MIN_SETBACKS)
+    hi = (SHIPPED[NAMES[i + 1]] if i + 1 < len(NAMES)
+          else (max(g for g, _ in SHIPPED.values()) + 1,
+                napends.PRINTED_SETBACKS))
+    return ((lo[0], hi[0]),
+            (max(lo[1], napends.MIN_SETBACKS),
+             min(hi[1], napends.PRINTED_SETBACKS)))
+
+
+def reach(value, games, bounds, rung):
+    """Which real cells sit near a demanded figure, on Prodigy.
+
+    A demanded percentage is not a rung until a (goal, Setbacks) pair
+    produces it, and until that pair is one the ladder may hold - see
+    window().  A cell another rung already ships is excluded outright: two
+    rungs dealing the identical deck for the identical goal is one rung
+    with two names, however near the figure it lands.
+    """
+    (glo, ghi), (slo, shi) = bounds
+    taken = set(gs for n, gs in SHIPPED.items() if n != rung)
+    here = SHIPPED[rung]
+    found = []
+    for g in range(glo, ghi + 1):
+        for s in range(slo, shi + 1):
+            if (g, s) in taken:
+                continue
+            d = abs(napends.cell(g, s, games=games) - value)
+            # TIES GO TO THE SMALLER MOVE, and this is not tidiness.
+            # 4 Cr / 5 Sb and 5 Cr / 3 Sb came out level at 0.7 on the
+            # first run of this file and the plain sort took the first
+            # of them, which hands Hard STANDARD'S Credit goal and
+            # NOBULOUS'S Setback count at once - legal on both axes,
+            # and a rung that borrows a number from each neighbour
+            # rather than sitting between them. The question being
+            # asked is what the SMALLEST change to the ladder's shape
+            # costs, so a cell one step from the shipped one beats a
+            # cell two steps away at the same distance from the
+            # figure, and a nearer figure still beats both.
+            axes = (g != here[0]) + (s != here[1])
+            steps = abs(g - here[0]) + abs(s - here[1])
+            found.append((round(d, 2), axes, steps, g, s))
+    found.sort()
+    return [(d, g, s) for d, _, _, g, s in found]
+
+
+def fractions(rows):
+    """Each tier as a fraction of its own solo cell.
+
+    The figure that caught the 2026-11-27 Easy step. Comparable across rungs
+    where the raw campaign cells are not: a rung whose campaign tiers keep
+    far more of their solo cell than the other three has stopped stepping
+    like them, and no column of the off table shows it.
+    """
+    print("%-10s %-9s %s" % ("level", "goal/sb",
+                             "".join("%10s" % ("tier " + t)
+                                     for t in TIERS[1:])))
+    for n in NAMES:
+        solo = rows[n][0]
+        print("%-10s %-9s %s"
+              % (n, "", "".join("%9.0f%%" % (100.0 * v / solo)
+                                for v in rows[n][1:])))
+
+
+def ladder(label, cells, games):
+    """Measure one ladder and say everything that has to be true of it."""
+    print("")
+    print("-" * 74)
+    print(label)
+    print("-" * 74)
+    rows = napends.confirm([(n, cells[n]) for n in NAMES], games)
+    ok = napends.verdict(rows, label.lower())
+    print("")
+    print("  each tier as a fraction of its own solo cell:")
+    fractions(rows)
+    solo = tuple(rows[n][0] for n in NAMES)
+    print("")
+    print("  shape error %.1f against the target's %s"
+          % (shape_error(peg.ladder_steps(solo)),
+             " / ".join("%.1f" % v for v in TARGET_STEPS)))
+    return rows, ok
+
+
+def main():
+    games = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
+    print("NAP'S SHAPE AGAINST THE TARGET - %s, %s"
+          % (peg.PEG_FAMILY, peg.PEG_COLUMN))
+    print("Shipped %s.  %d games a cell on the ladders, six Apprentices."
+          % (" / ".join("%d/%d" % SHIPPED[n] for n in NAMES), games * 6))
+    stale = claims()
+    print("")
+    want = demanded()
+
+    print("=" * 74)
+    print("IS THE ONE MOVE REACHABLE?  Prodigy, %d games, to LOCATE a cell"
+          % games)
+    print("=" * 74)
+    hard_want = want["mid"][2]
+    bounds = window("Hard")
+    near = reach(hard_want, games, bounds, "Hard")
+    print("Hard is asked for %.1f%%, and may hold %d-%d Credits with %d-%d "
+          "Setbacks" % ((hard_want,) + bounds[0] + bounds[1]))
+    print("without passing a neighbour on either axis.  The nearest cells:")
+    for d, g, s in near[:4]:
+        tag = "   SHIPS Hard" if (g, s) == SHIPPED["Hard"] else ""
+        print("  %d Cr / %d Sb   %6.1f%% on Prodigy   %4.1f away%s"
+              % (g, s, napends.cell(g, s, games=games), d, tag))
+    d, g, s = near[0]
+    if d > REACH_TOL:
+        print("")
+        print("NOT REACHABLE: the nearest cell is %.1f away and the "
+              "tolerance is %.1f." % (d, REACH_TOL))
+        print("The shape cannot be built out of the cells this game has.")
+        return 1
+    print("")
+    print("REACHABLE at %d Cr / %d Sb, %.1f away on Prodigy." % (g, s, d))
+    print("")
+
+    # And the other scenario's demand, stated against the same board, so
+    # the reader can see WHY only one of the three is pursued.
+    std_want = want["ends"][1]
+    std_near = reach(std_want, games, window("Standard"), "Standard")
+    print("For contrast, pinning the two ENDS asks Standard for %.1f%%:"
+          % std_want)
+    for dd, gg, ss in std_near[:3]:
+        print("  %d Cr / %d Sb   %6.1f%% on Prodigy   %4.1f away"
+              % (gg, ss, napends.cell(gg, ss, games=games), dd))
+    print("  the nearest is %.1f away, tolerance %.1f - and %s."
+          % (std_near[0][0], REACH_TOL,
+             "it is out of band" if not
+             peg.BAND[0] <= napends.cell(std_near[0][1], std_near[0][2],
+                                         games=games) <= peg.BAND[1]
+             else "it is in band"))
+    print("")
+
+    print("=" * 74)
+    print("THE TWO LADDERS, MEASURED - %d games a cell" % (games * 6))
+    print("=" * 74)
+    base, base_ok = ladder("AS IT SHIPS", SHIPPED, games)
+    print("")
+    print("  peg.py publishes %s for this ladder, from %s."
+          % (" / ".join("%.1f" % v for v in NAP_NOW), peg.LADDERS["NAP"][1]))
+    print("  measured here %s - the two samples agree to %.1f."
+          % (" / ".join("%.1f" % base[n][0] for n in NAMES),
+             max(abs(base[n][0] - v) for n, v in zip(NAMES, NAP_NOW))))
+
+    cand = dict(SHIPPED)
+    cand["Hard"] = (g, s)
+    rows, ok = ladder("HARD ON ITS OWN TARGET - %d Cr / %d Sb" % (g, s), cand,
+                      games)
+
+    what_to_play((g, s), ok)
+    return 0 if base_ok and not stale else 1
+
+
+def what_to_play(cell, ok=True):
+    """How to put the candidate rung on a table tonight, derived.
+
+    Separate from main() so it can be re-printed without re-measuring, and
+    because the cheapest route to the candidate depends on which axis moved.
+    """
+    g, s = cell
+    og, os_ = SHIPPED["Hard"]
+    print("")
+    print("=" * 74)
+    print("WHAT TO PLAY")
+    print("=" * 74)
+    how = []
+    if s != os_:
+        how.append("%d Setback%s in the deck instead of %d"
+                   % (s, "" if s == 1 else "s", os_))
+    if g != og:
+        how.append("a Credit goal of %d instead of %d" % (g, og))
+    print("Standard, then Hard, then HARD AGAIN with %s." % " and ".join(how))
+    print("")
+    # If the candidate's deck is one the mod already deals, the whole
+    # experiment is a rung already on the panel played to a different
+    # number - no card is touched and nothing is reconfigured.
+    twin = [n for n in NAMES if n != "Hard" and SHIPPED[n][1] == s]
+    if twin and g != SHIPPED[twin[0]][0]:
+        t = twin[0]
+        print("AND THE THIRD GAME NEEDS NO SETUP AT ALL.  %d Setbacks is"
+              % s)
+        print("%s's own deck, so the candidate rung IS %s dealt and played"
+              % (t, t))
+        print("to %d Credits instead of %d.  Pick %s on the panel and sit"
+              % (g, SHIPPED[t][0], t))
+        print("the Final Exam one Credit late.  THE MOD NEVER ENFORCES THE")
+        print("GOAL, IT ONLY PRINTS IT - all three places lua.lua reads")
+        print("NAP_DIFF's first number write it into text (the setup line,")
+        print("the Credit counter, the Preparation instruction) and the")
+        print("deck depends on the SETBACK count alone.  The exam pool is")
+        print("built from the Credits you actually earned, by subject, so")
+        print("it is right without being told the goal.")
+        print("")
+        print("ONE THING TO WATCH, because it hands out a free die: the")
+        print("Preparation panel will say 'one more per Credit ABOVE %d'."
+              % SHIPPED[t][0])
+        print("Read it as above %d.  Everything else can be ignored." % g)
+        print("")
+    print("THE QUESTION IS NOT WHICH CELL IS NEARER A NUMBER; both are")
+    print("measured above.  It is whether the step up from Standard should")
+    print("be SMALLER than the step up from Hard - which is what BAT's")
+    print("shape says, and what pegging four rungs separately never")
+    print("produced.  Play it and say which of the two felt like a ladder.")
+    if not ok:
+        print("")
+        print("NOTE: the candidate FAILED a shape check above.  Read that")
+        print("first - a reshaped ladder that inverts is not a candidate.")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
