@@ -1,0 +1,225 @@
+# Card audit, 2026-11-30
+
+Every card in the three games and the Imposter scenario, read against the
+ruleset as it stands today, with the tiers looked at in particular.
+
+**What was run:** `coverage.py` (is every printed effect implemented?),
+`audit.py` (does every card reach the table and fire?, 1500 games a deck),
+a terminology sweep of the card data against the four rulebooks, and a
+length and repetition ranking of all 408 printed strings.
+
+**Scale:** 273 printed card effects in 32 decks — BAT 56 cards, NAP 59,
+AoS 54, NRJ 51, Imposter scenario 29.
+
+**Headline:** nothing is broken at the table, but one printed Tier III
+ability is switched off in the model and three places say in their own
+output that no card prints it. That is the finding worth acting on.
+
+---
+
+## 1. A printed Tier III ability nothing implements
+
+**Severity: high. It is a rule a player can use and no published figure
+includes.**
+
+The four Devious Opportunities that bank for the exam — Raid the Supply
+Cabinet, Helpful Test Subject, Nobulous Owes You One, Definitely
+Curriculum-Approved — print this on their footer, and have since
+2026-10-26:
+
+> When completed, keep this card: spend it once during the Final Exam, **or
+> discard it during the apprenticeship to ignore one Setback's restrictions
+> for the rest of the game.**
+
+`rules/nrj.html` prints the same rule, in more detail, in the same commit.
+
+`simulation/nap.py` has:
+
+```python
+DEVIOUS_IGNORE_SETBACK = ()
+```
+
+set empty on 2026-11-06, in the commit *"Implement every printed effect the
+audit found unmodelled"*, with this reasoning above it:
+
+> So a coupon earned by any of the six bought "ignore a Setback" - an
+> ability NONE OF THE SIX PRINTS
+
+**Half of that is right and half of it is backwards.** The defect being
+fixed was real: `ignore_setback()` called `.pop()` and took whichever coupon
+was on the end, so a coupon from any of the six could pay for it. The fix
+should have named the four cards that print it. Instead the lever was
+emptied on the grounds that no card prints it — and four of them do.
+
+It has propagated. Both of the repository's own audit tools now assert it in
+their printed output:
+
+- `coverage.py`: *"an ability none of them prints"*
+- `audit.py`: *"0 (0%) spent on the off-card setback-ignore - which is
+  printed on none of the six"*
+
+`EXAM_COUPONS` already names exactly the four payouts in question, so the
+correction is `DEVIOUS_IGNORE_SETBACK = EXAM_COUPONS` — which is also what
+the comment offers as "reproduce the old model", because for these four
+cards the old fungible behaviour and the correct behaviour coincide in
+population, differing only in that `.pop()` chose the wrong card.
+
+**What it is worth is unmeasured.** The old fungible version measured −0.7
+points, because the policy spent on a Setback a coupon that was worth more
+at an exam. So the correct version may be worth very little — but NAP's
+published Tier III column (51.6 / 40.9 / 30.2 / 20.7) was measured with a
+printed option switched off, and that is not a thing to leave unstated.
+
+**Decide which way to fix it.** Either implement it, or take the clause off
+the four cards and out of `rules/nrj.html`. The audit's job is to say that
+the three owners disagree, not to choose.
+
+---
+
+## 2. One card still speaks the old language
+
+**Severity: low, and it is one word.**
+
+`generator/build_bat.py`, the Experiment *Methodological Optimization*:
+
+> Reduce the Target to 0. The old Tyrant **reclaims** the stronger revealed
+> Splice and your Prototyrant grafts the weaker.
+
+The felt stopped saying RECLAIMED on 2026-11-26 and the book stopped on
+2026-11-30. There are now **zero** occurrences of "reclaim" in any of the
+four rulebooks, and one on a printed card.
+
+`check_app_sync.py` has a check for exactly this rename and it passes,
+because it reads the overlay and the book and not the card data. Worth
+extending while fixing the word.
+
+**Fix:** "the old Tyrant **retains** the stronger revealed Splice".
+
+---
+
+## 3. coverage.py counts its cards out of the frozen lab
+
+**Severity: medium, structural.**
+
+`coverage.py` — the tool `AGENTS.md` says to run before trusting any
+statement about what is modelled — takes its card inventory from
+`playtest/dist/catalog.json`. The lab was frozen on 2026-11-25 and that file
+has not been regenerated since; all 32 Program cards in it still read
+`"kind": "Routine Program · Stable side"`, and the class was renamed
+**Regulated** on 2026-11-26.
+
+The card *names* are all current, so every count coverage prints is right
+and its conclusions hold today. What does not hold is the guarantee: a card
+added, dropped or renamed after the freeze would not appear, and coverage
+would go on reporting a full house.
+
+**Fix:** move the inventory off `catalog.json` and onto the generator's own
+tables, or regenerate `catalog.json` as part of the build and accept that
+one file in the frozen tree is not frozen.
+
+---
+
+## 4. Cards that never reach the table
+
+Measured, not guessed — `audit.py`, 1500 games a deck.
+
+| what | reading | reason |
+| --- | --- | --- |
+| **AoS Volatile Programs**, all 8 | run in **0%** of Standard games | the Standard mix is 2 Routine / 3 Specialized / 5 Unstable / **0 Volatile**, so a whole printed deck of 8 is absent from the default game |
+| **AoS Backdoor Routines**, 4 of 6 | claimed in **0%** of games | Root Access, Diagnostic Port, Privilege Escalation and Packet Sniffer. Claiming costs the next Program Reward and the policy values all four below one Reward. Their printed *conditions* are met 69% / 13% / 22% / 65% of the time — they are declined, not unreachable |
+| **BAT Unexpected Resilience** | claimed 18%, **spent 0%** | the timing clause added when the unrestricted card measured +10.2 now makes it a card you hold and never get to use. Its finale clause bites 7.5%, the lowest of the eighteen |
+| **BAT Controlled Failure** | condition met **0%** | it asks you to commit zero dice deliberately. No policy in the model does that; a player at a table might, so this is a model gap rather than a dead card |
+| **NAP Raid the Supply Cabinet** | coupon unused **71%** | and Helpful Test Subject 62%. See §1 — the printed escape valve for an unspendable coupon is the one the model cannot use |
+
+Two effects are unmodelled by declaration and both are fair: BAT's
+*Diagnostic Trial* buys a look at the next Experiment and the policy has no
+lookahead to spend it on; AoS's *Packet Sniffer* informs a Program selection
+the model does not make.
+
+**Volatile is the one to look at.** Four of these are policy declining a
+card, which is a design question. A deck of eight that a Standard game never
+deals is a different thing: it is eight cards of art, text and print cost
+that most players will never see.
+
+---
+
+## 5. Text: what is long, and what is said twice
+
+408 printed strings ranked. The set is mostly tight; the weight is
+concentrated in a few places.
+
+### The duplicated sentences
+
+| printed | times | where |
+| --- | --- | --- |
+| "Claiming gives up the next Upgrade a completed Experiment earns." | **6** | every BAT Research Note |
+| "Claiming gives up the next Program Reward you would claim." | **6** | every AoS Backdoor Routine |
+| "…Purple first; if it holds no Purple, exhaust its weakest." | 3 | Accelerated Trials, Hypermetabolism, and Independent Funding with Blue |
+
+**And the Backdoor Routines say one thing twice on the same card.** The
+sub-head reads *"Maximum 2 Backdoor Routines claimed per game"* and the
+footer reads *"Once you have claimed 2, you cannot claim more."* Those are
+the same rule, eleven words apart, on all six cards.
+
+**There is precedent for moving a shared clause off the card**, set in this
+repository on 2026-11-12 and recorded in `build_nrj.py`:
+
+> THE DEMAND SIDE NO LONGER REPEATS "If unresolved, flip to Demand". It
+> printed that on the Demand face, where it is either already done or
+> nonsense, and the flip is now one rule in `rules/nrj.html` for all four.
+
+The claim cost is the same shape: a rule that is true of every card in the
+deck, printed once per card.
+
+### The longest cards
+
+| words | card | what makes it long |
+| --- | --- | --- |
+| **58** | Independent Funding (Protocol, Tier I) | two unrelated mechanics and a line of flavour — *"The grant funds ambitious work only."* — inside the rules text. Nearly double the next longest card in the set |
+| 36 | the exam Devious Opportunity footer | printed on four cards; half of it is the clause from §1 |
+| 33 | Cross-Contamination (Protocol) | two mechanics, the second conditional on the first |
+| 33 | BAT Experiment, "reduce the Target by 2…" | a choice, a roll, and two outcomes |
+| 32 | Shared Equipment Budget (Protocol) | a setup step and a per-Experiment step |
+| 32 | BAT Attack, greatest Upgrade Value | a target rule with two tie-breaks |
+| 31 | Redundant Organs (Modification) | a save and an unrelated restriction |
+| 30 | Accelerated Trials (Protocol) | a Target change and a dice tax |
+
+**Four of the top eight are Tier I Experimental Protocols.** That deck is
+the wordiest thing in the set by a clear margin, and it is a deck you read
+once at setup and then have to remember all game.
+
+---
+
+## 6. What is sound
+
+Worth saying, because an audit that only lists faults misleads.
+
+- **271 of 273 printed effects are implemented**, and the two that are not
+  are declared with reasons in the source.
+- **Every NAP card is modelled** — 26 Assignments, 6 Opportunities, 6
+  Setbacks, 12 Final Exams, 6 Apprentice sides, 6 Time Slot and FINF cards.
+- **All 12 Final Exam restrictions** are honoured by `exam_commit` and by
+  the scoring step.
+- **All 18 Imposter clauses** fire in the finale, and 17 of the 18 bite
+  often enough to matter; the one that does not is declared.
+- **Corrupted Limitations draw evenly** — 16.3% to 17.1% against a 16.7%
+  ideal over 8221 draws.
+- **The AoS Program decks are evenly used** within the mix that deals them:
+  Routine 20-23%, Specialized 30-36%, Unstable 52-57%.
+- **Tyrant Attacks all appear** in 83-89% of games.
+- **The finale is reproducible** across hash seeds, so nothing in it depends
+  on set or dict ordering.
+
+---
+
+## Recommended order
+
+1. **Settle §1** — implement the clause or unprint it. It is the only
+   finding where a player and the model disagree about what a card does.
+2. **Fix §2** — one word, and extend the rename check to the card data.
+3. **Do the §5 text pass** — the two six-times clauses, the doubled claim
+   cap, and Independent Funding. Nothing else in the set needs cutting.
+4. **Raise §4 Volatile** as a design question: eight cards the default game
+   never deals.
+5. **§3 when convenient** — coverage.py's inventory wants moving off the
+   frozen catalog.
