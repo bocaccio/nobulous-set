@@ -840,49 +840,70 @@ BACKDOOR_CLAIMS = 2
 # gross worth, which is what the spread question is about.
 #
 # AND NET OF THE PRICE THE ORDER INVERTS, measured 2026-11-30 at Standard,
-# Tier III, 4000 games a Technician and six of them - 24,000 a cell, so one
-# standard error is 0.31. The floor is claiming nothing, 36.2%.
+# Tier III, 3000 games a Technician and six of them - 18,000 a cell, so one
+# standard error is 0.35. The floor is claiming nothing, 34.0%.
 #
-#   A PROGRAM REWARD COSTS 2.4 POINTS. Claim everything and claiming is
-#   free reads 42.2%; charge it and the same policy reads 37.5%. Two
-#   Rewards, 4.7 points. That is the bar, and it is a quarter of what the
+#   A PROGRAM REWARD COSTS 2.0 POINTS. Claim everything and claiming is
+#   free reads 40.0%; charge it and the same policy reads 35.9%. Two
+#   Rewards, 4.1 points. That is the bar, and it is a third of what the
 #   gross table makes the top two cards look worth.
 #
-#   card                   net    gross   claimed under "value"?
-#   Root Access           +2.2     +1.6   NO
-#   Garbage Collection    +1.0     +5.8   yes
-#   Resource Fork         +0.3     +6.2   yes
-#   Diagnostic Port       +0.3     +1.4   NO
-#   Privilege Escalation  -0.1     +1.0   NO
-#   Packet Sniffer        -2.0     +0.0   NO
+#   card                   net    gross   claimed before 2026-11-30?
+#   Root Access           +1.9     +1.6   NO
+#   Garbage Collection    +0.7     +5.8   yes
+#   Privilege Escalation  -0.3     +1.0   NO
+#   Resource Fork         -0.5     +6.2   YES
+#   Diagnostic Port       -0.7     +1.4   NO
+#   Packet Sniffer        -2.2     +0.0   NO
 #
 # RESOURCE FORK IS SOLD AT ITS OWN WORST PRICE, which is why +6.2 becomes
-# +0.3. Its condition is completing a Program efficiently, so it is met on
-# exactly the Programs whose Reward you were about to collect; the card and
-# its price arrive together. Root Access's condition and payoff sit where
-# the forfeited Reward was worth least, so it keeps most of its gross.
+# NEGATIVE. Its condition is completing a Program efficiently, so it is met
+# on exactly the Programs whose Reward you were about to collect; the card
+# and its bill arrive together. Root Access's condition and payoff sit where
+# the forfeited Reward was worth least, so it keeps all of its gross.
 #
-# PACKET SNIFFER'S -2.0 IS THE PRICE TAG, not a measurement of the card.
+# PACKET SNIFFER'S -2.2 IS THE PRICE TAG, not a measurement of the card.
 # Its reward is the one effect in the deck this module does not implement
-# (see coverage.py), so the run pays 2.4 for nothing and reads it back.
+# (see coverage.py), so the run pays 2.0 for nothing and reads it back.
 #
-# SO BACKDOOR_WORTH IS CHOOSING THE WRONG TWO CARDS. Every pair, 3000 games
-# a Technician, against the same 36.2% floor:
+# SINGLES DO NOT ADD UP TO PAIRS and the gap is not small: root alone is
+# +1.9 and garbage alone +0.7, and the two together are +4.5. A single-card
+# run claims once and forfeits one Reward; a pair uses the cap of two. The
+# figures are reported as measured rather than reconciled.
 #
-#   garbage + root  +3.3      garbage + diag  +1.8      fork + diag      +0.6
-#   root + escalate +3.1      fork + garbage  +1.8 <-   fork + escalate  +0.5
-#   fork + root     +2.8      root + sniff    +1.7      diag + sniff     -0.4
-#   root + diag     +2.6      garbage+escal.  +1.6      fork + sniff     -0.4
-#                             diag + escalate +0.7      escal. + sniff   -1.4
+# SO BACKDOOR_WORTH WAS CHOOSING THE WRONG TWO CARDS. Every pair, 2500 games
+# a Technician, against the same 34.2% floor:
 #
-# ALL FOUR OF THE BEST PAIRS CONTAIN ROOT ACCESS, and the shipped pair is
-# joint fifth of fifteen. The gap is 1.5 points, about four standard errors.
+#   garbage + root  +4.5      garbage + diag  +1.6      fork + diag      -0.2
+#   fork + root     +3.1      garbage+escal.  +1.4      diag + escalate  -0.2
+#   root + escalate +2.9      garbage + sniff +0.7      fork + sniff     -0.6
+#   root + diag     +2.8      fork + escalate -0.1      escal. + sniff   -0.6
+#   root + sniff    +1.9      fork + garbage  +1.9 <-   diag + sniff     -0.9
+#
+# EVERY PAIR CONTAINING ROOT ACCESS IS AT OR ABOVE THE OLD ONE, and the gap
+# from the old pair to the new is 2.6 points, about seven standard errors.
 # Both conditions are common - Root Access is met in 69% of games and
 # Garbage Collection in 63% - so this is a pair a player is offered and
 # would find, which is the standard this project sets for a policy.
 #
-# NOT CHANGED HERE. Switching BACKDOOR_WORTH moves a published column and
-# that is Jon's call, not a measurement's. See CARD_AUDIT.md section 4.
+# THE CONTROL IS THAT THE OLD PAIR REPRODUCES THE PUBLISHED FIGURE. fork +
+# garbage reads 36.1% and aosgrid.txt publishes 36.1% at Standard, so the
+# other fourteen rows are read against a harness that lands on the figure of
+# record.
+#
+# AND THE FIRST RUN OF THIS WAS WRONG, which is worth more than the result.
+# It called aos.run("Specialized"), and in that function ONLY A NAME FROM
+# LEVELS SELECTS A MIX - anything else runs that whole deck. So the first
+# pass priced every card on a pure eight-card Specialized deck rather than
+# on Standard's 2/3/5/0, and read a floor of 36.2% that sat on top of the
+# published 36.1% by coincidence. The conclusion survived; Resource Fork
+# went from +0.3 to -0.5 and the gap from 1.5 to 2.6. CHECK THE FLOOR
+# AGAINST aosgrid.txt BEFORE TRUSTING ANY FIGURE FROM aosprice.py.
+#
+# SWITCHED 2026-11-30, Jon's call: BACKDOOR_WORTH is garbage + root. The
+# published Tier III column was re-measured on it - the old pair is
+# reproduced by setting BACKDOOR_WORTH = ("fork", "garbage"). See
+# CARD_AUDIT.md section 4.
 #
 # Packet Sniffer's 0.0 is BY CONSTRUCTION, not by measurement, and the reason
 # survived a second look on 2026-11-06. The reward is information - "Later,
@@ -962,7 +983,7 @@ BACKDOOR_COSTS_REWARD = True
 #   "always" every condition met, best card first, to the cap.
 #   "never"  decline everything.
 BACKDOOR_WHEN = "value"
-BACKDOOR_WORTH = ("fork", "garbage")
+BACKDOOR_WORTH = ("garbage", "root")
 # Program Rewards no Routine is worth giving up. Both are permanent AND
 # retire the Program, so each is worth more than one use of anything in the
 # Backdoor deck. Under "value" the policy keeps these and claims nothing.
@@ -1050,12 +1071,16 @@ BACKDOOR_POLICY = "greedy"
 # anything: Resource Fork co-fired on 77.7% of the Programs that met it,
 # which leaves a fifth of them where only this card was earned.
 #
-# NO WIN RATE MOVES, and that is a finding rather than a relief.
-# BACKDOOR_WHEN = "value" claims only BACKDOOR_WORTH, and the two recovery
-# Routines are worth four times the other four, so this card was not being
-# claimed when it was free and is not claimed now that it is reachable. The
-# spread is the open design question recorded above, and this fix does not
-# touch it. DIAG_RESTRAINT = None restores the printed condition.
+# NO WIN RATE MOVED WHEN THAT WAS WRITTEN, because BACKDOOR_WHEN = "value"
+# claimed only BACKDOOR_WORTH and Diagnostic Port was not in it. It still is
+# not: priced net of the Program Reward it costs, Diagnostic Port reads +0.3
+# against Root Access's +2.2 and Garbage Collection's +1.0 - so the card is
+# reachable, offered, and declined, which is a design question and not a
+# defect. What HAS changed since is the pair: the sentence above used to say
+# "the two recovery Routines are worth four times the other four", which was
+# true of the GROSS figures and false of the net ones. Root Access replaced
+# Resource Fork on 2026-11-30. DIAG_RESTRAINT = None restores the printed
+# condition.
 #
 # NAP does not have that problem, because a Devious
 # Opportunity has to be WORKED like an Assignment before it is yours.

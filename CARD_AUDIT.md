@@ -212,18 +212,26 @@ assumed.
 
 ### Priced: the policy is claiming the wrong two cards
 
-**A Program Reward costs 2.4 points.** Claim everything with claiming free
-and Tier III reads 42.2% against a 36.2% floor; charge it and the same
-policy reads 37.5%. Net of that price the order inverts:
+**A Program Reward costs 2.0 points.** Claim everything with claiming free
+and Tier III reads 40.0% against a 34.0% floor; charge it and the same
+policy reads 35.9%. Net of that price the order inverts:
 
-| card | net | gross | claimed today? |
+| card | net | gross | claimed before? |
 | --- | --- | --- | --- |
-| **Root Access** | **+2.2** | +1.6 | **no** |
-| Garbage Collection | +1.0 | +5.8 | yes |
-| Resource Fork | +0.3 | **+6.2** | yes |
-| Diagnostic Port | +0.3 | +1.4 | no |
-| Privilege Escalation | −0.1 | +1.0 | no |
-| Packet Sniffer | −2.0 | +0.0 | no |
+| **Root Access** | **+1.9** | +1.6 | **no** |
+| Garbage Collection | +0.7 | +5.8 | yes |
+| Privilege Escalation | −0.3 | +1.0 | no |
+| **Resource Fork** | **−0.5** | **+6.2** | **yes** |
+| Diagnostic Port | −0.7 | +1.4 | no |
+| Packet Sniffer | −2.2 | +0.0 | no |
+
+**One of the two cards the policy claimed is net negative on its own.**
+
+*These figures replace a first pass that called `aos.run("Specialized")` —
+which runs the whole Specialized deck, because only a name from `LEVELS`
+selects a mix. Everything was measured on the wrong game. The conclusion
+survived the correction and got larger; the numbers did not, so they were
+re-measured before anything was committed.*
 
 `BACKDOOR_WORTH` ships as `("fork", "garbage")`, chosen off the gross
 column — and `aos.py` says above that column that those figures "were
@@ -241,23 +249,30 @@ pair is joint fifth of fifteen:
 
 | | | | |
 | --- | --- | --- | --- |
-| garbage + root **+3.3** | root + escalate +3.1 | fork + root +2.8 | root + diag +2.6 |
-| garbage + diag +1.8 | **fork + garbage +1.8** (ships) | root + sniff +1.7 | garbage + escalate +1.6 |
-| diag + escalate +0.7 | garbage + sniff +0.6 | fork + diag +0.6 | fork + escalate +0.5 |
-| diag + sniff −0.4 | fork + sniff −0.4 | escalate + sniff −1.4 | |
+| garbage + root **+4.5** | fork + root +3.1 | root + escalate +2.9 | root + diag +2.8 |
+| root + sniff +1.9 | **fork + garbage +1.9** (was shipping) | garbage + diag +1.6 | garbage + escalate +1.4 |
+| garbage + sniff +0.7 | fork + escalate −0.1 | fork + diag −0.2 | diag + escalate −0.2 |
+| fork + sniff −0.6 | escalate + sniff −0.6 | diag + sniff −0.9 | |
 
-The gap is 1.5 points, about four standard errors at 18,000 games a cell,
-and both conditions are common — Root Access met in 69% of games, Garbage
-Collection in 63% — so this is a pair a player is offered and would find,
-which is the standard this project sets for a policy.
+**Every pair containing Root Access is at or above the old one.** The gap is
+2.6 points, about seven standard errors at 15,000 games a cell, and both
+conditions are common — Root Access met in 69% of games, Garbage Collection
+in 63% — so this is a pair a player is offered and would find, which is the
+standard this project sets for a policy.
+
+**The control is that the old pair reproduces the published figure**: fork +
+garbage reads 36.1% and `aosgrid.txt` publishes 36.1% at Standard, so the
+other fourteen rows are read against a harness that lands on the figure of
+record.
 
 **Packet Sniffer's −2.0 is the price tag, not the card.** Its reward is the
 one effect in the deck this module does not implement, so the run pays 2.4
 for nothing.
 
-**Not changed.** Switching `BACKDOOR_WORTH` raises AoS's published Tier III
-column by about 1.5 points and that is a call to make, not a measurement to
-apply. The solo column, which is what `peg.py` reads, does not move.
+**Switched, 2026-11-30, Jon's call.** `BACKDOOR_WORTH = ("garbage",
+"root")`, and AoS's published Tier III column is re-measured on it. The solo
+column, which is what `peg.py` reads, does not move. `("fork", "garbage")`
+reproduces the old figures.
 
 ---
 

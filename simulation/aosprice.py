@@ -36,7 +36,7 @@ def run(games, **dials):
         setattr(aos, k, v)
     try:
         return statistics.mean(
-            100.0 * aos.run("Specialized", games=games, seed=20, tier="III",
+            100.0 * aos.run("Standard", games=games, seed=20, tier="III",
                             tech=t)
             for t in aos.TECHS)
     finally:
