@@ -955,8 +955,16 @@ check("...and so does the overlay",
       # did not graft to the bottom of the carcass, so the only cards
       # that reach the lower pile are kept for good. The book has to
       # use the same word, and the old one must be gone from both.
-      and '"RETAINED\\nSPLICE"' in _tmpl_bat
-      and '"RECLAIMED\\nSPLICE"' not in _tmpl_bat
+      and '"RETAINED\\nSPLICES"' in _tmpl_bat
+      and '"RECLAIMED\\n' not in _tmpl_bat
+      # AND THE OTHER WAY A SPLICE LEAVES THE WALL, 2026-11-30: the
+      # Rats destroy it. Both piles are named on the felt now and
+      # the pair is what makes either name mean anything - one pile
+      # called RETAINED, with the destroyed ones going wherever
+      # there was room, is the half-rename this check exists for.
+      and '"DESTROYED\\nSPLICES"' in _tmpl_bat
+      and '"DESTROYED\\nGRAFTS"' in _tmpl_bat
+      and '"GRAFTS\\nDESTROYED"' not in _tmpl_bat
       and "Retained Splices" in _RULES["bat"]
       and '"REVEALED\\nPARTS"' not in _tmpl_bat
       and '"TYRANT\\nRECLAIMED"' not in _tmpl_bat,
@@ -1115,7 +1123,9 @@ check("rules/nrj.html: 5 Knowledge, 5 Physical and 5 Cover-Up Exhibits",
 check("rules/bat.html prints the Research Note claim cost, and batrev.py "
       "charges it",
       "Claiming one costs you the choice" in _RULES["bat"]
-      and "the old Tyrant picks the Splice it reclaims" in _RULES["bat"]
+      # RETAINS, since 2026-11-30: the last "reclaim" a player
+      # could read. The felt has said RETAINED since 2026-11-26.
+      and "the old Tyrant picks the Splice it retains" in _RULES["bat"]
       and _brev["NOTE_PRICE"] == "choice",
       "NOTE_PRICE=%r" % (_brev.get("NOTE_PRICE"),))
 check("rules/aos.html prints the Backdoor Routine claim cost, and aos.py "
@@ -2873,10 +2883,16 @@ check("...and draws as many Final Exams as the book says",
 # and the mod, each read for what it does rather than for a word.
 check("the exams are turned over one at a time, in the book and the mod",
       _says("turning each over only as you come to it")
-      and "are dealt FACE-DOWN on the" in _lua
+      and "are dealt FACE-DOWN, one" in _lua
       and "rotation = FACEDOWN, smooth = false" in _lua
-      and "snapFirst(CARD_NAME['Final Exams'] or 'Final Exam', x1, ROW_CHAR,"
-          " FACEDOWN)" in _lua)
+      and "snapFirst(CARD_NAME['Final Exams'] or 'Final Exam', ex,"
+          " napRowZ(1)," in _lua
+      # ONE TO A TIME SLOT, 2026-11-30: face-down in the first
+      # Assignment space of each row, with the session cards left
+      # out beside them. They lay in a row of their own above
+      # until then, and the sessions went back in the box.
+      and "for r = rows, 2, -1 do" in _lua
+      and "box(ASSIGN_X, FINF_Z - r * NAP_GAP)" not in _lua)
 # AND THE POOL IS BUILT FROM THE PILE, not from a count the script
 # kept for itself. STATE.credits is a total and the pool is per
 # subject, so reading it would quietly build the same pool for a
@@ -3901,7 +3917,13 @@ check("...and both stand on the bottom card row, clear of the dice band",
       "BAT rows %r, ROW_TIER %.2f" % (_rows, _num("ROW_TIER")))
 check("...and the exhausted corner's ends are measured, not typed",
       "BAT_EXHAUST_X0 = batGraftShowX() - BAT_SHOW_HW" in _lua
-      and "BAT_EXHAUST_X1 = FELT.x1 - 0.75" in _lua)
+      # ITS RIGHT-HAND END IS THE BANISHED CORNER NOW, 2026-11-30,
+      # and that is the whole reason to check it: the two share one
+      # band, so a typed end is a sweep that takes dice out of the
+      # game or a corner the sweep reaches into.
+      and "BAT_EXHAUST_X1 = BAT_BANISH_X0 - 0.6" in _lua
+      and "BAT_BANISH_X1 = FELT.x1 - 0.75" in _lua
+      and "BAT_BANISH_X0 = BAT_BANISH_X1 - 6.5" in _lua)
 check("the readout's width has one owner",
       bool(re.search(r"^READOUT_HW = ", _mod, re.M))
       and not re.search(r"^BAT_READOUT_HW = [\d.]", _lua, re.M)

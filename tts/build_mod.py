@@ -7,7 +7,8 @@ Set BASE_URL below to the folder that will contain them, keeping the filenames.
     python3 build_mod.py                 -> NobulousSet.json using BASE_URL
     python3 build_mod.py --local /path   -> file:/// URLs, for solo testing only
 """
-import ast, hashlib, io, json, os, sys, random
+import ast, hashlib, io, json, os, subprocess, sys, random
+import time
 
 sys.path.insert(0, os.path.dirname(__file__))
 from decks import DECKS, GAME_COLOR
@@ -118,7 +119,19 @@ ROW_TIER = ROW_CHAR - 3 * ROW_PITCH
 # bottom of the lowest card row to the back edge of the felt, and
 # right of everything the dice row uses. It ran to -18.5 when the felt
 # was thought to end at -18.6; the felt ends at -18.21.
-EXHAUSTED = (10.0, 27.5, ROW_TIER - CARD_LONG * CARD_SCALE / 2.0,
+#
+# IT STARTED AT 10.0 UNTIL 2026-11-30, which made it 17.5 across - and
+# on AoS that is the one place every die ends up, because a Program
+# exhausts the dice it was allocated. Jon asked for more of it. 0.0 is
+# the widest it can be without reaching under the left-hand end of a
+# row, and the band is below the lowest card row on every felt, so
+# nothing above it moves.
+#
+# BAT DOES NOT USE THIS PAIR. Its corner stops short of the Chip at one
+# end and of the banished dice at the other, and lua.lua owns both ends
+# (BAT_EXHAUST_X0, BAT_EXHAUST_X1) because they are read off its own
+# spaces; make_template swaps them in for that game alone.
+EXHAUSTED = (0.0, 27.5, ROW_TIER - CARD_LONG * CARD_SCALE / 2.0,
              FELT_Z0 + 0.1)
 
 # How big a die is. TTS scales an object by 0.1 a press, so this is the
@@ -1415,10 +1428,11 @@ def notebook():
          "\n"
          "ONE SPLICE EACH, EVERY TIME. Success means YOU choose which Splice\n"
          "your Prototyrant grafts; failure, or a zero-dice pass, means the old\n"
-         "Tyrant takes the higher-Value one and you graft the other. Either way\n"
-         "both leave the deck: your graft stays with the Prototyrant and the\n"
-         "reclaimed Splice goes to the old Tyrant's discard, to be shuffled back\n"
-         "in and revealed again.\n"
+         "Tyrant takes the higher-Value one and you graft the other.\n"
+         "WHERE THE OTHER ONE GOES IS NOT THE SAME EITHER WAY. On a\n"
+         "SUCCESS the old Tyrant retains it at the BOTTOM OF THE CARCASS\n"
+         "deck, where it can be revealed again. On a FAILURE it goes to\n"
+         "the Retained Splices pile and never comes back.\n"
          "\n"
          "A zero-dice Experiment is a legal choice: it fails, the old Tyrant\n"
          "takes the better Splice, recovery still happens, and it earns no\n"
@@ -1784,6 +1798,38 @@ def notebook():
     return tabs
 
 
+
+def save_epoch():
+    """When the pinned commit was made, as TTS's EpochTime.
+
+    THE COMMIT AND NOT THE CLOCK. A save built twice from one tree has
+    to come out the same both times - check_published compares bytes,
+    and a build that differs every run makes that comparison useless.
+    Falls back to the tree's newest source file, then to zero, so a
+    checkout with no git still builds.
+    """
+    try:
+        out = subprocess.check_output(
+            ["git", "-c", "safe.directory=*", "log", "-1", "--format=%ct"],
+            cwd=os.path.dirname(os.path.abspath(__file__)),
+            stderr=subprocess.DEVNULL)
+        return int(out.strip())
+    except Exception:
+        try:
+            return int(os.path.getmtime(os.path.join(
+                os.path.dirname(os.path.abspath(__file__)), "lua.lua")))
+        except Exception:
+            return 0
+
+
+def save_date():
+    """The same instant, in the format TTS writes."""
+    t = save_epoch()
+    if not t:
+        return ""
+    return time.strftime("%m/%d/%Y %I:%M:%S %p", time.localtime(t))
+
+
 def main():
     global BASE_URL, RULES_URL, GH_USER, GH_REPO, GH_REF
     a = sys.argv
@@ -1837,9 +1883,32 @@ def main():
     objects += dice_objects()
 
     save = {
+        # THE NAME UNDER THE THUMBNAIL on Games -> Save & Load. Jon
+        # reported it blank on 2026-11-30 with the picture fine, which
+        # is the shape of a save TTS could not read a name out of
+        # rather than one with no name: SaveName has said "The
+        # Nobulous Set" since the first build.
+        #
+        # SO THE THREE EMPTY FIELDS ARE FILLED NOW. TTS writes
+        # SaveName, GameMode, Date, EpochTime and VersionNumber into
+        # every save of its own and this one wrote two and a half -
+        # Date was the empty string and the other two were absent
+        # altogether. A reader that expects all five and gives up on
+        # the first one missing would show exactly what Jon saw.
+        # It is a guess, and it is the cheap one; if the caption is
+        # still blank the name is coming from TTS's own index of the
+        # Saves folder and nothing in this file can reach it.
+        #
+        # NOT THE CLOCK, though, because then no two builds of the
+        # same tree would match: the date is the commit the art is
+        # pinned to, which is the thing a player would want to read
+        # off a save anyway.
         "SaveName": "The Nobulous Set",
         "GameMode": "The Nobulous Set - BAT / NAP / AoS / NRJ",
-        "Gravity": 0.5, "PlayArea": 0.8, "Date": "",
+        "VersionNumber": "v13.2.3",
+        "EpochTime": save_epoch(),
+        "Gravity": 0.5, "PlayArea": 0.8,
+        "Date": save_date(),
         # THE RECTANGLE TABLE IS CALLED Table_RPG in the save format.
         # Table_Custom made TTS offer to import a custom table on every
         # load, because the save carries no URL for one; "Table_Rectangle"

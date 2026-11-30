@@ -1893,10 +1893,23 @@ def bat_assertions():
     # "Thirteen parts go in and thirteen come out: every part is either
     # grafted onto your Prototyrant or reclaimed by the old Tyrant."
     # Every box on the left has a twin at the same z and the opposite x.
+    #
+    # EXCEPT FOR ONE BOX, SINCE 2026-11-30, and the exception is the
+    # rule being read more carefully rather than broken. A Splice
+    # leaves the wall TWO ways - destroyed by the Rats, or retained by
+    # the old Tyrant when they fail - and a graft leaves the
+    # Prototyrant only one. So the Tyrant's half carries two trash
+    # piles where the Prototyrant's carries one, and the twin this box
+    # would need is a pile the game has no cards for.
+    twinless = round(float(g.batSpliceTrashX()), 2)
     lone = [b for b in boxes if abs(b[0]) > 9.0
+            and round(b[0], 2) != twinless
             and not any(abs(a[0] + b[0]) < 0.01 and abs(a[1] - b[1]) < 0.01
                         and abs(a[2] - b[2]) < 0.01 for a in boxes)]
-    want("...and the two halves are mirror images", lone[:2], [])
+    want("...and the two halves are mirror images but for the one",
+         lone[:2], [])
+    want("...and the one is the destroyed-Splice pile",
+         sum(1 for b in boxes if round(b[0], 2) == twinless), 1)
     over = [(a, b) for i, a in enumerate(boxes) for b in boxes[i + 1:]
             if abs(a[0] - b[0]) < a[2] + b[2] - 0.02
             and abs(a[1] - b[1]) < a[3] + b[3] - 0.02]
@@ -1949,17 +1962,31 @@ def bat_assertions():
          sorted([round(float(g.batGraftDeckX()), 2),
                  round(float(g.batTyrantDeckX()), 2)]))
 
-    # The banished-dice space is clear of everything the grid draws.
+    # THE BANISHED-DICE SPACE IS THE BOTTOM RIGHT-HAND CORNER, since
+    # 2026-11-30. It was a card space on the battle's row before that,
+    # and a wide corner before THAT - Jon asked for the card in the
+    # first place and has asked for the corner back, so what this pins
+    # is where it is now and not which shape is right.
     bq = [float(v) for v in g.batBanished().values()]
-    want("the banished-dice space is in the middle, on the battle's row",
-         (bq[1] <= float(felt.x1), bq[3] >= float(felt.z0),
-          round((bq[2] + bq[3]) / 2, 2) == round(float(g.batRowZ(2)), 2)),
-         (True, True, True))
-    # ONE SPACE, THE SAME SIZE AS EVERY OTHER. It began as a wide
-    # corner like the exhausted-dice one; Jon asked for a card.
-    want("...and is one space, the size of all the others",
-         (round((bq[1] - bq[0]) / 2, 3), round((bq[2] - bq[3]) / 2, 3)),
-         (round(float(g.BAT_BOX_HW), 3), round(float(g.BAT_BOX_HD), 3)))
+    want("the banished-dice space is on the felt",
+         (bq[1] <= float(felt.x1), bq[3] >= float(felt.z0)), (True, True))
+    # IN THE DICE BAND, which is the point of the move: dice that are
+    # out of the game lie with the dice, not in a card space.
+    want("...in the band the exhausted dice lie in",
+         (round(bq[2], 3), round(bq[3], 3)),
+         (round(float(g.EXHAUST_Z[1]), 3), round(float(g.EXHAUST_Z[2]), 3)))
+    # AND HARD AGAINST THE RIGHT-HAND END OF IT, with the exhausted
+    # corner stopping short to leave the room. If these two ever
+    # overlap, a die swept as exhausted is a die taken out of the game.
+    want("...hard against the right-hand end, clear of the exhausted corner",
+         (round(bq[1], 2) == round(float(felt.x1) - 0.75, 2),
+          bq[0] > float(g.BAT_EXHAUST_X1)), (True, True))
+    # NO CARD SPACE REACHES INTO IT. The row above ends above the band;
+    # this is the check that says so rather than the eye.
+    want("...and no card space reaches into the corner",
+         [b for b in boxes
+          if abs(b[0] - (bq[0] + bq[1]) / 2) < b[2] + (bq[1] - bq[0]) / 2
+          and b[1] - b[3] < bq[2]][:2], [])
 
     # The active-Rat mark sits ON its Rat, in the top left corner, and
     # the Red die's corner is the opposite one. Two markings on one
@@ -3196,23 +3223,40 @@ def finale_assertions():
                 for o in w.table.values()
                 if o.name.startswith(names_of("Final Exams"))),
          [True, True, True])
-    # ON THE THREE PRINTED SPACES, which is the part a count cannot
-    # see. The row the day revealed into is where they go, and the
-    # third of them is the old discard space - the draw is laid out at
-    # ASSIGN_PITCH precisely so it lands in boxes the mat has drawn.
-    want("...one on each of the three spaces beside the old deck space",
+    # ONE TO A TIME SLOT, since 2026-11-30, and in the FIRST
+    # Assignment space of each row. They lay in a row of their own
+    # above until then, on the spaces the Assignment deck had just
+    # vacated; the day's three rows are the shape the game was played
+    # in, and the session card beside an exam is what names it.
+    want("...one in the first Assignment space of each row",
          sorted(round(o.pos[0], 2) for o in w.table.values()
                 if o.name.startswith(names_of("Final Exams"))),
-         sorted(round(float(g.DECK_X) + k * float(g.ASSIGN_PITCH), 2)
-                for k in (1, 2, 3)))
-    want("...and all three on the row the Assignments used",
-         sorted(set(round(o.pos[2], 2) for o in w.table.values()
-                    if o.name.startswith(names_of("Final Exams")))),
-         [round(float(g.ROW_CHAR), 2)])
-    for gone in ("Assignment", "Time Slot", "FINF"):
+         [round(float(g.examSlotX()), 2)] * 3)
+    want("...and one on each of the three Time Slot rows",
+         sorted(round(o.pos[2], 2) for o in w.table.values()
+                if o.name.startswith(names_of("Final Exams"))),
+         sorted(round(float(g.napRowZ(r)), 2)
+                for r in range(1, int(g.NAP_ROWS) + 1)))
+    for gone in ("Assignment", "FINF"):
         want("...and the %s cards are back in the box" % gone,
              [o.name for o in w.table.values()
               if o.name.startswith(gone)][:3], [])
+    # THE TIME SLOTS DO NOT GO. Jon's call of 2026-11-30: an exam sits
+    # in each row and the Morning, Afternoon and Evening card beside
+    # it says which session it is, so the day stays on the table.
+    #
+    # BY PLACE AND NOT BY NAME: the first of the three is the deck
+    # object itself, standing on row one and holding the one card it
+    # has left. That is what spread() does everywhere in this file and
+    # it is what the player sees in every other row of every game, so
+    # it is not the exam's business - but a name test would read it as
+    # a missing session.
+    want("...and the three Time Slot cards stay out, one to a row",
+         sorted(round(o.pos[2], 2) for o in w.table.values()
+                if o.name.startswith("Time Slot")
+                and abs(o.pos[0] - float(g.ASSIGN_X)) < 0.01),
+         sorted(round(float(g.napRowZ(r)), 2)
+                for r in range(1, int(g.NAP_ROWS) + 1)))
     # THE KEEPERS. The two piles and the Apprentice are what the exam
     # is played with, and all three sit inside the area being swept.
     want("...while the Apprentice stays on the table",

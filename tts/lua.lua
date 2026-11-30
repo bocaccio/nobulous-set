@@ -317,6 +317,13 @@ function batGraftShowX() return -BAT_SHOW_X end
 function batGraftDeckX() return -BAT_DECK_X end
 function batTyrantShowX() return BAT_SHOW_X end
 function batTyrantDeckX() return BAT_DECK_X end
+-- AND A SECOND PILE ON THE TYRANT'S HALF, 2026-11-30, Jon's call: the
+-- Splices the Rats DESTROY, beside the ones a failure retains. The two
+-- are the two ways a Splice leaves the wall and only one of them had a
+-- space, so the destroyed ones were going on the felt wherever there
+-- was room. Inboard of the retained pile, on the same row, because the
+-- row already reads outward as "what left the game this way".
+function batSpliceTrashX() return BAT_DECK_X - BAT_COL end
 
 -- AND A TRAY OF DICE UNDER EACH SIDE, as wide as the two card spaces
 -- above it: the shared battle pool under the Prototyrant's cards, the
@@ -345,7 +352,9 @@ BAT_EXPERIMENTS, BAT_EXP_UP, BAT_EXP_DISCARD = 1, 2, 3
 -- is face up and sets the commit colour, and the dice that are out of
 -- the game. "That dot is the commit colour. The one that counts is on
 -- the top card of the Attack discard."
-BAT_ATTACK_DECK, BAT_ATTACK_UP, BAT_BANISH_COL = 1, 2, 3
+-- Two of the middle's three columns on the battle row; the third
+-- was the banished dice until 2026-11-30 and is free now.
+BAT_ATTACK_DECK, BAT_ATTACK_UP = 1, 2
 -- ROW 3 IS WHAT A TIER DEALS - cards you keep in front of you for the
 -- whole game rather than cards that pass through a turn.
 --
@@ -425,7 +434,22 @@ BAT_READOUT_Z = BAT_CHIP_Z
 -- under the Prototyrant's reveal space to the right-hand edge, and
 -- the two spare stat dice stand off its left end.
 BAT_EXHAUST_X0 = batGraftShowX() - BAT_SHOW_HW
-BAT_EXHAUST_X1 = FELT.x1 - 0.75
+
+-- BANISHED DICE TOOK THE CORNER, 2026-11-30, Jon's call. They had a
+-- whole card space at the right-hand end of the battle's row, which is
+-- a card of the middle spent on a handful of dice that are out of the
+-- game - and the middle row is where the battle's own cards go. The
+-- corner costs the exhausted band its right-hand seven units and
+-- nothing else: that band ran the width of the felt and was never
+-- close to full.
+--
+-- IN THE DICE BAND AND NOT ON A CARD ROW, because dice are what go in
+-- it. The z band comes from build_mod (EXHAUST_Z), the way the stat
+-- dice column at the other end does, so a band that moves takes the
+-- corner with it instead of leaving it behind in the old place.
+BAT_BANISH_X1 = FELT.x1 - 0.75
+BAT_BANISH_X0 = BAT_BANISH_X1 - 6.5
+BAT_EXHAUST_X1 = BAT_BANISH_X0 - 0.6
 
 -- BAT'S TWO SPARE STAT DICE, in a column off the exhausted corner's
 -- left edge. Jon's placing: they were left in the shared dice band at
@@ -506,19 +530,21 @@ function batDieZ(_, i)
   return ROW_CHAR + BAT_DIE_PITCH / 2 - row * BAT_DIE_PITCH
 end
 
--- SOMEWHERE FOR DICE THAT ARE OUT FOR GOOD: one space, the same size
--- as every other, at the right-hand end of the battle's row. It is
--- beside the Attack discard rather than away in a corner, because the
--- battle has to look at it - "if a colour is short, take dice of that
--- colour back off the Rats they were banished on."
+-- SOMEWHERE FOR DICE THAT ARE OUT FOR GOOD: the bottom right-hand
+-- corner, at the far end of the band the exhausted dice lie in.
 --
--- A function rather than a table so it cannot be read before
--- batRightX exists, and derived from the grid so it stays a card
--- the day the card scale changes.
+-- IT WAS A CARD SPACE beside the Attack discard until 2026-11-30, on
+-- the grounds that the battle has to look at it - "if a colour is
+-- short, take dice of that colour back off the Rats they were banished
+-- on." It still has to, and a corner of the dice band is no harder to
+-- look at than a card space was; what the move buys is the card space
+-- back for the row the battle's own cards are dealt on.
+--
+-- A function rather than a table so it cannot be read before the
+-- constants exist, and built from the same EXHAUST_Z the band is, so
+-- the two cannot drift apart.
 function batBanished()
-  local x, z = batRightX(BAT_BANISH_COL), batRowZ(2)
-  return { x - BAT_BOX_HW, x + BAT_BOX_HW,
-           z + BAT_BOX_HD, z - BAT_BOX_HD }
+  return { BAT_BANISH_X0, BAT_BANISH_X1, EXHAUST_Z[1], EXHAUST_Z[2] }
 end
 
 -- IS THIS DIE OUT OF THE GAME? Asked of the position rather than of a
@@ -797,6 +823,17 @@ ASSIGN_PITCH = ROW_PITCH
 -- two cards it reveals each turn beside it.
 DECK_X = ASSIGN_X + ASSIGN_PITCH
 REVEAL_SLOTS = 2
+
+-- THE DAY'S THREE ROWS, named once. Morning, Afternoon and Evening
+-- run down from the FINF card a NAP_GAP apart, and three places in
+-- this file were working that out from r = 0, 1, 2 on their own.
+-- The exam deals into them now, so there is one owner of the sum.
+NAP_ROWS = 3
+function napRowZ(r) return FINF_Z - (r - 1) * NAP_GAP end
+
+-- AND THE SPACE AN EXAM SITS IN: the FIRST Assignment space of a row,
+-- the one nearest its Time Slot card.
+function examSlotX() return ASSIGN_X + ASSIGN_PITCH end
 
 -- AND THE ONE YOU DID NOT TAKE, next along the same row. "Reveal 2
 -- Assignments and take one into the row as your Primary. Discard the
@@ -1955,6 +1992,29 @@ function cutTo(deck, n)
 end
 
 -- Pull one named card out of a deck and send it home.
+-- TAKE ONE NAMED CARD TO A PLACE ON THE TABLE. dropCard below is the
+-- same lookup with the card's box as the destination; this is what a
+-- row that has to come out IN ORDER needs, because spread() deals off
+-- the top and the order on the felt is then whatever order the deck
+-- was built and shuffled into.
+--
+-- IT NEVER TAKES THE LAST CARD. A deck of one is destroyed by a take
+-- and TTS respawns the card near where the deck stood rather than
+-- where the take asked for, which is the trap startExam's comment
+-- describes. Callers deal from the far end back and leave the deck
+-- itself standing on the first space, holding the one card that
+-- belongs there.
+function takeNamed(deck, nick, pos, rot)
+  if not deck then return nil end
+  for _, e in ipairs(deck.getObjects()) do
+    if e.nickname == nick then
+      return deck.takeObject({guid = e.guid, position = pos,
+                              rotation = rot or FACEUP, smooth = false})
+    end
+  end
+  return nil
+end
+
 function dropCard(deck, nick)
   if not deck then return end
   for _, e in ipairs(deck.getObjects()) do
@@ -2149,7 +2209,6 @@ function batBoxes()
   box(batRightX(BAT_EXP_DISCARD), batRowZ(1))
   box(batRightX(BAT_ATTACK_DECK), batRowZ(2))
   box(batRightX(BAT_ATTACK_UP), batRowZ(2))
-  box(batRightX(BAT_BANISH_COL), batRowZ(2))
   box(batRightX(BAT_PROTOCOL), batRowZ(3))
   box(batRightX(BAT_NOTES), batRowZ(3))
   -- RIGHT, the old Tyrant: the two Splices its carcass reveals - and
@@ -2157,6 +2216,7 @@ function batBoxes()
   -- Splices it has reclaimed, waiting to be shuffled back in.
   wide(batTyrantShowX(), batRowZ(BAT_DECK_ROW))
   box(batTyrantDeckX(), batRowZ(BAT_DECK_ROW))
+  box(batSpliceTrashX(), batRowZ(BAT_TRASH_ROW))
   tray(BAT_TRAY_X)
   box(batTyrantDeckX(), batRowZ(BAT_TRASH_ROW))
   return out
@@ -3073,8 +3133,29 @@ function setupAoS()
     lim = deckOut('Limitations', {aosCol(AOS_LIMITS), 3, AOS_ROW1})
     if STATE.tier >= 2 then lim = merge(lim, deckOut('Corrupted Limitations', pad(2))) end
     if lim then lim.shuffle() end
-    spread(deckOut('Element Mats', {0, 3, AOS_ROW3}, FACEUP), AOS_MATS,
-           AOS_ROW3, FACEUP, AOS_COL)
+    -- THE FIVE MATS IN THEIR PRINTED ORDER, 1 to 5 left to right,
+    -- Jon's call 2026-11-30. spread() put them out in deck order,
+    -- which came out 5, 1, 2, 3, 4: it deals off the top from the
+    -- second space rightwards and leaves the deck's own last card
+    -- standing on the first. Numbered mats are the one row on this
+    -- felt where that is visible and wrong - every element must
+    -- receive a die, so the row is read along, and a player counting
+    -- 1 to 5 found the 5 at the near end.
+    --
+    -- Dealt from the far end back for the reason takeNamed gives: the
+    -- deck keeps its last card, so mat 1 is the one left standing.
+    local mats = deckOut('Element Mats',
+                         {aosMid(1, AOS_MATS), 3, AOS_ROW3}, FACEUP)
+    if mats then
+      for k = AOS_MATS, 2, -1 do
+        takeNamed(mats, 'Element Mat ' .. k,
+                  {aosMid(k, AOS_MATS), 3, AOS_ROW3}, FACEUP)
+      end
+      mats.setPosition({aosMid(1, AOS_MATS), 3, AOS_ROW3})
+      mats.setRotation(FACEUP)
+      snapFirst(CARD_NAME['Element Mats'] or 'Element Mat',
+                aosMid(1, AOS_MATS), AOS_ROW3, FACEUP)
+    end
   end)
   -- THE ASSEMBLY OFFER. Six of the eight, design side up, there for the
   -- whole game: the other two go back in the bag UNTURNED, because their
@@ -3678,10 +3759,19 @@ function napExamBoxes()
   end
   box(NAP_DISCARD_X, ROW_CHAR)                -- the one you did not take
   box(NAP_X, FINF_Z)                          -- the FINF cards
-  for r = 0, 2 do
-    box(ASSIGN_X, FINF_Z - r * NAP_GAP)       -- the Time Slot itself
+  -- THE TIME SLOT CARDS STAY OUT, 2026-11-30, Jon's call. They used
+  -- to go back in the box with everything else, and the exam then had
+  -- no shape on the felt at all - three cards in a row above, on the
+  -- spaces the Assignment deck had just left. One exam is dealt into
+  -- the first Assignment space of each row now, so Morning, Afternoon
+  -- and Evening are what say which exam is which, and the day the
+  -- game was played in is still on the table while you sit them.
+  --
+  -- The Assignment spaces beside them are still cleared: an exam goes
+  -- in the first of them.
+  for r = 1, NAP_ROWS do
     for k = 1, ASSIGN_SLOTS do
-      box(ASSIGN_X + k * ASSIGN_PITCH, FINF_Z - r * NAP_GAP)
+      box(ASSIGN_X + k * ASSIGN_PITCH, napRowZ(r))
     end
   end
   return out
@@ -3792,25 +3882,43 @@ function startExam()
     -- exam it is sitting, with no lookahead at all, so the face-up
     -- row was an easier game than the one every published NAP figure
     -- was measured through. rules/nap.html prints the reveal now.
+    -- ONE EXAM TO A TIME SLOT, 2026-11-30, Jon's call: face-down in
+    -- the first Assignment space of each row, beside the Morning,
+    -- Afternoon and Evening card that names it. They lay in a row of
+    -- their own above until then, on spaces the Assignment deck had
+    -- just vacated, which is nowhere in particular.
+    --
+    -- AS MANY ROWS AS EXAMS, and the deal says so rather than trusting
+    -- it: NAP_ROWS is the three Time Slots and EXAM_DRAW is the three
+    -- "Shuffle the pool and draw 3 Final Exams" asks for. They have
+    -- been the same number since the exam was written and nothing
+    -- makes them stay that way, so this is where it would be caught.
+    if EXAM_DRAW ~= NAP_ROWS then
+      say('The exam draws ' .. EXAM_DRAW .. ' cards for ' .. NAP_ROWS ..
+          ' Time Slots -- dealing what rows there are.')
+    end
     exams.shuffle()
-    local x1 = DECK_X + ASSIGN_PITCH
-    exams.setPosition({x1, 3, ROW_CHAR})
+    local ex, rows = examSlotX(), math.min(EXAM_DRAW, NAP_ROWS)
+    exams.setPosition({ex, 3, napRowZ(1)})
     exams.setRotation(FACEDOWN)
-    for k = EXAM_DRAW, 2, -1 do
-      exams.takeObject({position = {DECK_X + k * ASSIGN_PITCH, 3, ROW_CHAR},
+    for r = rows, 2, -1 do
+      exams.takeObject({position = {ex, 3, napRowZ(r)},
                         rotation = FACEDOWN, smooth = false})
     end
-    snapFirst(CARD_NAME['Final Exams'] or 'Final Exam', x1, ROW_CHAR, FACEDOWN)
+    snapFirst(CARD_NAME['Final Exams'] or 'Final Exam', ex, napRowZ(1),
+              FACEDOWN)
   end)
   step(function()
-    say('FINAL EXAM. The Assignment deck, the Time Slots and FINF are' ..
-        ' back in the box -- FINF is not used in the exam, in either' ..
-        ' direction. The Completed Credits pile stays out: it is the' ..
+    say('FINAL EXAM. The Assignment deck and FINF are back in the box' ..
+        ' -- FINF is not used in the exam, in either direction.' ..
+        ' THE TIME SLOTS STAY OUT: one exam lies face-down in the' ..
+        ' first space of each, so Morning, Afternoon and Evening name' ..
+        ' the three you sit. The Completed Credits pile stays out: it is the' ..
         ' record of what you studied and the pool was built from it,' ..
         ' and so do your unspent coupons.' ..
         ' POOL, Credits->cards by subject: ' .. line .. ' = ' .. pool ..
-        ' cards, of which ' .. EXAM_DRAW .. ' are dealt FACE-DOWN on the' ..
-        ' row above -- turn each one over only when you come to it. BY HAND: discard unresolved Assignments and exhaust their' ..
+        ' cards, of which ' .. EXAM_DRAW .. ' are dealt FACE-DOWN, one' ..
+        ' to a Time Slot -- turn each one over only when you come to it. BY HAND: discard unresolved Assignments and exhaust their' ..
         ' stored dice; short of ' .. goal .. ' Credits, exhaust 1' ..
         ' available die per missing Credit in the order Red, Purple,' ..
         ' Blue, Green, Yellow, looping as needed. Then recover 1 die,' ..

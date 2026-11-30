@@ -302,7 +302,7 @@ def draw_bat(d, lua):
           float(g.batGraftShowX()), rz(deck_row), fit=wide)
     label(d, "BATTLE POOL", -float(g.BAT_TRAY_X), float(g.batTrayZ()),
           fit=float(g.BAT_TRAY_HW) * 1.6)
-    label(d, "GRAFTS\nDESTROYED", float(g.batGraftDeckX()), rz(trash_row),
+    label(d, "DESTROYED\nGRAFTS", float(g.batGraftDeckX()), rz(trash_row),
           fit=half * 1.8)
 
     # ---- THE MIDDLE: the lab's clock on top, the battle below it, and
@@ -323,8 +323,6 @@ def draw_bat(d, lua):
     # it, which is the reminder.
     label(d, "ATTACK\nDISCARD", rx(int(g.BAT_ATTACK_UP)),
           rz(2), fit=half * 1.8)
-    label(d, "BANISHED\nDICE", rx(int(g.BAT_BANISH_COL)), rz(2),
-          fit=half * 1.8)
     # What the NRJ tiers put out and you keep in front of you: the
     # Tier I Protocol, and the six Tier III Research Notes as one
     # face-up stack rather than a row this table has no room for.
@@ -364,8 +362,26 @@ def draw_bat(d, lua):
     # to make the wall. Named for what lies here rather than for whose
     # half it is on - Jon's call, 2026-11-23 - because the half is
     # obvious and the word SPLICE is the one the battle uses.
-    label(d, "RETAINED\nSPLICE", float(g.batTyrantDeckX()), rz(trash_row),
+    label(d, "RETAINED\nSPLICES", float(g.batTyrantDeckX()),
+          rz(trash_row),
           fit=half * 1.8)
+    # AND THE OTHER WAY A SPLICE LEAVES THE WALL, 2026-11-30: the
+    # ones the Rats destroy, beside the ones a failure hands over.
+    label(d, "DESTROYED\nSPLICES", float(g.batSpliceTrashX()),
+          rz(trash_row), fit=half * 1.8)
+
+    # ---- AND THE CORNER, which is dice and not a card: the
+    # banished pile moved out of the battle row on 2026-11-30 and
+    # into the right-hand end of the band the exhausted dice lie
+    # in. Drawn here rather than coming out of batBoxes(), because
+    # batBoxes() is a list of CARD spaces and this is not one.
+    bz0, bz1 = EXHAUSTED[2], EXHAUSTED[3]
+    bx0, bx1 = float(g.BAT_BANISH_X0), float(g.BAT_BANISH_X1)
+    ba, bb = px(bx0, bz0), px(bx1, bz1)
+    d.rounded_rectangle([ba[0], ba[1], bb[0], bb[1]], RADIUS * 2,
+                        outline=PEN["snap"], width=4)
+    label(d, "BANISHED\nDICE", (bx0 + bx1) / 2.0,
+          (bz0 + bz1) / 2.0, fit=(bx1 - bx0) * 0.8)
 
     # ---- AND ONE NUMBER ON TWO FACES, under the battle pool: the disc
     # and the plate beside it are both the Prototyrant's Health, so they
@@ -444,8 +460,8 @@ def draw_aos(d, lua):
     # The space a tier lays its one face-up card on, which is empty
     # and unexplained at tier 0.
     label(d, "TIER CARD", float(g.AOS_RIGHT), r1, fit=fit)
-    label(d, "DISCARD", float(g.AOS_DISCARD_X), float(g.AOS_DISCARD_Z),
-          fit=fit)
+    label(d, "PROGRAM\nDISCARD", float(g.AOS_DISCARD_X),
+          float(g.AOS_DISCARD_Z), fit=fit)
     label(d, "SET ASIDE", float(g.AOS_TECH_X), r3, fit=fit)
     label(d, "BANISHED\nDICE", float(g.AOS_RIGHT), r3, fit=fit)
     # THE SIX ASSEMBLY SPACES ARE LABELLED, unlike the five element mats
