@@ -41,9 +41,13 @@ still move, and the whole question reduces to whether Hard steps.  That
 halves the shape error, 12.0 to 6.6, and the 5.6 points left are the FIRST
 step, which is Easy's deliberate gap and not a defect - see peg.DELIBERATE.
 
-AND IT COSTS ONE SETBACK CARD OUT OF A DECK.  The run below locates the
-cell at 5 Credits and 3 Setbacks against the shipped 5 and 4 - a MEASURED
-claim, which is why CLAIMS does not pin it the way it pins the arithmetic.
+AND IT COSTS ONE SETBACK CARD OUT OF A DECK.  The run locates the cell at
+5 Credits and 3 Setbacks against the shipped 5 and 4, and napshape.txt is
+that run - a MEASURED claim, which is why CLAIMS does not pin it the way
+it pins the arithmetic.  Measured, 5/3 puts Hard at 40.0% against its
+38.5% target and takes the shape error from 11.0 to 8.5; THE PROMISED 6.6
+IS NOT REACHABLE, because the board has no cell between 5/4's 35.4 and
+5/3's 40.0.
 Nothing is reprinted and nothing is added: a table plays the candidate rung
 by dealing one fewer Setback, and what_to_play() finds the cheaper route
 still - 3 Setbacks is Standard's own deck, so the candidate IS Standard
@@ -281,9 +285,16 @@ def reach(value, games, bounds, rung):
             # costs, so a cell one step from the shipped one beats a
             # cell two steps away at the same distance from the
             # figure, and a nearer figure still beats both.
+            # BUCKETED TO HALF A POINT, because the surface cannot tell
+            # finer than that and the first attempt at this tie-break
+            # rounded to a HUNDREDTH - so 4 Cr / 5 Sb at 0.69 away and
+            # 5 Cr / 3 Sb at 0.73 never tied, the smaller-move rule never
+            # fired, and the run picked the two-axis cell again. At 3000
+            # Prodigy games one standard error is about 0.9, so a third
+            # of a point of "nearer" is noise being sorted on.
             axes = (g != here[0]) + (s != here[1])
             steps = abs(g - here[0]) + abs(s - here[1])
-            found.append((round(d, 2), axes, steps, g, s))
+            found.append((round(d * 2) / 2.0, axes, steps, g, s))
     found.sort()
     return [(d, g, s) for d, _, _, g, s in found]
 
