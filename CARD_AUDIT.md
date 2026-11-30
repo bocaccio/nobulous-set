@@ -166,7 +166,7 @@ Measured, not guessed — `audit.py`, 1500 games a deck.
 
 | what | reading | reason |
 | --- | --- | --- |
-| **AoS Volatile Programs**, all 8 | run in **0%** of Standard games | the Standard mix is 2 Routine / 3 Specialized / 5 Unstable / **0 Volatile**, so a whole printed deck of 8 is absent from the default game |
+| **AoS Volatile Programs**, all 8 | run in **0%** of Standard games | the Standard mix is 2 Routine / 3 Specialized / 5 Unstable / **0 Volatile**. **See the correction below — this one was my misreading, not a fault** |
 | **AoS Backdoor Routines**, 4 of 6 | claimed in **0%** of games | Root Access, Diagnostic Port, Privilege Escalation and Packet Sniffer. Claiming costs the next Program Reward and the policy values all four below one Reward. Their printed *conditions* are met 69% / 13% / 22% / 65% of the time — they are declined, not unreachable |
 | **BAT Unexpected Resilience** | claimed 18%, **spent 0%** | the timing clause added when the unrestricted card measured +10.2 now makes it a card you hold and never get to use. Its finale clause bites 7.5%, the lowest of the eighteen |
 | **BAT Controlled Failure** | condition met **0%** | it asks you to commit zero dice deliberately. No policy in the model does that; a player at a table might, so this is a model gap rather than a dead card |
@@ -177,10 +177,36 @@ Two effects are unmodelled by declaration and both are fair: BAT's
 lookahead to spend it on; AoS's *Packet Sniffer* informs a Program selection
 the model does not make.
 
-**Volatile is the one to look at.** Four of these are policy declining a
-card, which is a design question. A deck of eight that a Standard game never
-deals is a different thing: it is eight cards of art, text and print cost
-that most players will never see.
+### Correction, same day: Volatile is not a dead deck
+
+Checked on Jon's say-so, and the finding does not survive it. `aos.LEVELS`
+is the whole mix:
+
+| | Routine | Specialized | Unstable | Volatile |
+| --- | --- | --- | --- | --- |
+| Easy | 5 of 10 | 2 | 3 | — |
+| Standard | 2 of 10 | 3 | 5 | — |
+| Hard | — | 4 | 4 | **2 of 10** |
+| Nobulous | — | 2 | 3 | **5 of 10** |
+
+**Volatile is dealt at Hard and Nobulous, and Routine is not dealt there at
+all.** Those are the same decision seen from opposite ends — the mix *is* the
+difficulty — and it was made on 2026-11-25 off a 101-mix sweep in
+`aosvol.py`, confirmed at 20,000 games a cell in `aosvol_finals.txt`. Every
+printed Program deck is dealt at some rung. Nothing is wasted print.
+
+**What was actually wrong is the instrument, and it is worth fixing.**
+`audit.py` runs AoS at `aos.LEVELS["Standard"]` everywhere, so a deck the
+Standard mix does not deal reads "never run" — and the line it printed said
+"at this mix", which I read past. **No difficulty-gated card in the set was
+ever measured for firing.** The fix is in: `audit.py` now prints which rung
+deals which Program deck, reads it from `aos.LEVELS`, and says outright
+whether any deck is dealt at no rung at all. The dead-card line now says
+"never run AT STANDARD".
+
+**So the live item in this section is the Backdoor Routines**, where four of
+six are reachable, offered, and declined every time because claiming costs
+more than they pay. That is a design question about price, not about print.
 
 ---
 
@@ -268,7 +294,8 @@ Worth saying, because an audit that only lists faults misleads.
 2. **Fix §2** — one word, and extend the rename check to the card data.
 3. **Do the §5 text pass** — the two six-times clauses, the doubled claim
    cap, and Independent Funding. Nothing else in the set needs cutting.
-4. **Raise §4 Volatile** as a design question: eight cards the default game
-   never deals.
+4. ~~**Raise §4 Volatile**~~ — withdrawn. Volatile deals at Hard and
+   Nobulous; the finding was the audit tool reading one rung. `audit.py`
+   reports per rung now. The live §4 item is the Backdoor Routines' price.
 5. **§3 when convenient** — coverage.py's inventory wants moving off the
    frozen catalog.

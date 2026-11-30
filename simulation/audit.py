@@ -420,10 +420,33 @@ def audit_aos(games):
             # now that Volatile exists, and "%d/%d/%d" raised TypeError
             # rather than printing one short. The deck count is read too,
             # for the same reason "8" was wrong the moment it was typed.
-            print("    NOTE: %d of %d never run at this mix (Standard is"
-                  " %s, so whole decks are thinned)"
+            print("    NOTE: %d of %d never run AT STANDARD (the mix is"
+                  " %s, so whole decks are thinned). Whether the deck is"
+                  " dealt anywhere is the table below."
                   % (dead, sum(aos.LEVELS["Standard"]),
                      "/".join(str(n) for n in aos.LEVELS["Standard"])))
+
+    # WHICH RUNGS DEAL WHICH DECK, because the line above has been read
+    # the wrong way. Everything in this file runs at Standard, so a deck
+    # the Standard mix does not deal reads "never run" - and on
+    # 2026-11-30 a card audit took that for eight dead cards. Volatile
+    # is dealt at Hard and Nobulous, Routine at Easy and Standard, and
+    # the two are the same decision seen from opposite ends: the mix IS
+    # the difficulty. aos.LEVELS is the owner and this reads it.
+    print()
+    print("  AoS - which rung deals which Program deck")
+    print("    %-14s%s" % ("", "".join("%12s" % d for d in aos.DECKS)))
+    for lvl in ("Easy", "Standard", "Hard", "Nobulous"):
+        mix = aos.LEVELS[lvl]
+        print("    %-14s%s" % (lvl, "".join(
+            "%11s " % (("%d of 10" % n) if n else "-") for n in mix)))
+    never = [d for i, d in enumerate(aos.DECKS)
+             if not any(aos.LEVELS[l][i]
+                        for l in ("Easy", "Standard", "Hard", "Nobulous"))]
+    if never:
+        print("    DEALT AT NO RUNG AT ALL: %s" % ", ".join(never))
+    else:
+        print("    Every printed Program deck is dealt at some rung.")
 
     print()
     print("  AoS - Limitations (%d cards)" % len(aos.LIMITATIONS))
