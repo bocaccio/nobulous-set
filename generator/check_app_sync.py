@@ -1017,7 +1017,10 @@ check("...and the overlay proves its Health label clears the dial",
 # day; a deck card is a whole Splice, which is a whole attack out of ten
 # rounds, so the rungs could not be spaced with it.
 _parts = set(_brev["PARTS_AT_SETUP"].values())
-rulenum("bat", r"deal (\d+) at random", sorted(_parts)[0],
+# CASE-INSENSITIVE ON THE VERB SINCE 2026-12-01: the sentence was
+# split in two and "deal" became "Deal", which is a full stop and not a
+# rules change. The number and its sentence are what this reads.
+rulenum("bat", r"[Dd]eal (\d+) at random", sorted(_parts)[0],
         "the old Tyrant's Splice deck")
 check("...and that deck is the same size on every rung",
       len(_parts) == 1, "%r" % (_brev["PARTS_AT_SETUP"],))
@@ -2021,7 +2024,15 @@ check("rules/bat.html: no commit cap left",
 # offered its fifteenth space all went; what is left is a number you
 # keep, which is what every other count in the set already is.
 check("rules/bat.html: one shared Health, and the Tyrant's own Health is retired",
-      "Prototyrant&rsquo;s <b>Health</b> at <b>12</b>" in hb
+      # EITHER PREPOSITION, AND THE NUMBER IS DERIVED, 2026-12-01.
+      # "at 12" became "to 12" when the sentence moved to the chip
+      # dial - and tts/build_mod.py's notebook has said "Health to 12"
+      # all along, so the book now matches the mod rather than
+      # disagreeing with it. The 12 used to be typed right here while
+      # the rulenum below read it out of batrev; it is derived now, so
+      # there is one fewer copy of a number this file exists to own.
+      re.search(r"Prototyrant&rsquo;s <b>Health</b> (?:at|to) <b>%d</b>"
+                % _brev["SHARED_HP_START"], hb)
       and "Health track card" not in hb
       and "Health track has 15 spaces" not in hb
       # THE RETIRED NAMES, not the live one. A blind rename turned this
@@ -2033,8 +2044,8 @@ check("rules/bat.html: one shared Health, and the Tyrant's own Health is retired
       and not re.search(r"\blayers?\b", hb, re.I))
 # ...AND IT IS THE NUMBER batrev STARTS IT AT. Read out of the Wake-Up
 # step, which is the one sentence in the book that sets it.
-rulenum("bat", r"Prototyrant.s Health at (\d+)", _brev["SHARED_HP_START"],
-        "the Prototyrant's starting Health")
+rulenum("bat", r"Prototyrant.s Health (?:at|to) (\d+)",
+        _brev["SHARED_HP_START"], "the Prototyrant's starting Health")
 check("...and batrev pools it rather than tracking a Health per Rat",
       _brev["SHARED_HP"] is True, "SHARED_HP=%r" % (_brev.get("SHARED_HP"),))
 # AND THE ORDER IS PRINTED, in the sentence that lists the track. Read out of
@@ -5370,7 +5381,18 @@ check("nothing is turned up out of the Tyrant Attack deck",
       _atk_block is not None
       and "d.shuffle()" in _atk_block.group(0)
       and "takeObject" not in _atk_block.group(0)
-      and "leave them that way" in _RULES["bat"]
+      # REPOINTED 2026-12-01. The book used to say the cards are
+      # shuffled face-down "and leave them that way"; that clause went
+      # in a copyedit. What replaced it carries the property BETTER,
+      # because it states the consequence rather than the handling: a
+      # card turned up at setup would either sit in the discard or
+      # restrict the first attack, so "the Attack discard starts empty,
+      # so the Rats' first attack is unrestricted" cannot be true of a
+      # deck that was flipped. Both halves are read, plus the
+      # face-down setup itself, so this is three statements where the
+      # deleted clause was one.
+      and "cards face-down" in _RULES["bat"]
+      and "discard starts empty" in _RULES["bat"]
       and "first attack is unrestricted" in _RULES["bat"]
       and "FIRST_ATTACK_FREE = True" in _satk,
       "the battle still flips a card, or one of the three disagrees")
@@ -5410,7 +5432,12 @@ check("rules/bat.html's borrow table reads the Prototyrant's grafts, and "
       # REWORDED 2026-11-25: the old lead-in explained WHY the table
       # narrows, which is rationale. What has to stay is that the book
       # reads the Prototyrant's grafts and not something else.
-      and "how many grafts the Prototyrant holds" in _RULES["bat"]
+      # REWORDED AGAIN 2026-12-01, "how many grafts the Prototyrant
+      # holds" -> "the number of grafts the Prototyrant has". Matched on
+      # the words that carry the rule - it is the PROTOTYRANT'S GRAFTS
+      # the row reads - so a third rewrite of the rationale passes and
+      # swapping in a different subject still fails.
+      and "grafts the Prototyrant" in _RULES["bat"]
       # BANDED 2026-11-26, two grafts to a row. The old table saturated
       # at "3 or more" while the Prototyrant finishes the lab holding
       # six to eight, so the rule spent most of every game on its bottom
@@ -5495,7 +5522,10 @@ check("one Value still serves both the Rat and the Tyrant",
 check("rules/bat.html prints Value's three jobs, and batrev reads it at "
       "all three",
       "Value is the stake" in _RULES["bat"]
-      and "the dice cap for the round it is exposed in" in _RULES["bat"]
+      # TRIMMED 2026-12-01: "exposed in," became "exposed during the
+      # battle", so the tail is gone and the three jobs are not. This
+      # reads up to "exposed", which is the job itself.
+      and "dice cap for the round it is exposed" in _RULES["bat"]
       and "the damage you must land in one blow" in _RULES["bat"]
       and "cap = graft.value if graft is not None else NO_GRAFT_CAP" in _satr
       and "need = splice.value - splice.dmg if PARTIAL_DAMAGE" in _satr
