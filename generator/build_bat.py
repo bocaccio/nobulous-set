@@ -236,4 +236,12 @@ CARD_SIZE = PORTRAIT
 #      set is a number the table keeps, and two things showing one
 #      number is how the printed game's core Health and its Buff HP
 #      came to be confused for each other in the first place.
+#
+#      THE NAME IS NOT RETIRED, THOUGH - only the component. Jon's call
+#      of 2026-12-01: the book may call the dial BUFF HP, and the
+#      simulation may call it anything. What went wrong in 2026-11-12
+#      was two STATS, not two names for one, and there is one stat now.
+#      check_app_sync stopped banning the string that day. This
+#      paragraph still stands: no card, no sheet, no deck entry. A name
+#      on a dial is not a component.
 

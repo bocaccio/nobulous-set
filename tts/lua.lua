@@ -402,6 +402,14 @@ BAT_TYRANT_BAG = { Purple = 2, Blue = 2, Green = 1, Yellow = 1 }
 -- confused for each other. TRACK_PITCH, TRACK_CELL, trackSpace() and
 -- trackPark() went with it.
 --
+-- THE NAME CAME BACK, THE CARD DID NOT, 2026-12-01. Jon's call is that
+-- the book may call this dial BUFF HP; what was confused in 2026-11-12
+-- was two STATS and there is one now, so check_app_sync no longer bans
+-- the string in either the book or this notebook. Nothing is renamed
+-- yet - the quoted sentence above is also out of date, because the
+-- "All four Rats share it" clause left the book in Jon's copyedits of
+-- 2026-12-01 and only the one number survives there.
+--
 -- AND THE CARD IS GONE EVERYWHERE NOW, 2026-11-23. It left the
 -- rulebook's components on 2026-11-22 and build_bat.py the day
 -- after, so there is no sheet to serve, no deck in decks.py and

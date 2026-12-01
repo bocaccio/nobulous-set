@@ -2054,7 +2054,24 @@ check("rules/bat.html: one shared Health, and the Tyrant's own Health is retired
       # into "Health" not in hb, which can never pass in a book whose
       # subject is a Health track - and a check that cannot pass is worse
       # than none, because it hides the ones that can.
-      and "Buff HP" not in hb and "core Health" not in hb
+      #   "Buff HP" CAME OFF THIS LIST ON 2026-12-01, Jon's call: the
+      # book may call the dial Buff HP, and the simulation may call it
+      # whatever it likes, because those are two different layers and
+      # banning the string conflated them. WHAT THIS CHECK IS ACTUALLY
+      # FOR SURVIVES: the confusion of 2026-11-12 was between TWO STATS,
+      # the printed game's core Health and the Tyrant's Buff HP, not
+      # between two names for one stat - and the arms around this one
+      # still pin that there is exactly one. The single derived number,
+      # the absent track card, the absent 15-space track, "core Health",
+      # the Tyrant Health column and "layers" are all still refused.
+      #   WHAT IS NOT PINNED YET is the rename itself, because it has
+      # nothing to rename: the book still says Health and the dial only
+      # BECOMES Buff HP alongside the Prototyrant ability cards, which
+      # are not built. When they are, this check wants a new arm saying
+      # the book names that number ONCE - and that arm cannot be written
+      # against a mechanism that does not exist, so it is not guessed at
+      # here.
+      and "core Health" not in hb
       and "Tyrant Health</th>" not in hb
       and not re.search(r"\blayers?\b", hb, re.I))
 # ...AND IT IS THE NUMBER batrev STARTS IT AT. Read out of the Wake-Up
@@ -3462,12 +3479,20 @@ _bat_line = "   ".join("%s %d and %d" % (l, _brev["SPECIMENS_IN_POOL"][l],
 check("the TTS notebook prints BAT's Specimens and rounds",
       _bat_line in _mod, "wanted %r" % _bat_line)
 # ...AND THE ONE HEALTH IN THE GAME IS THE PROTOTYRANT'S, at the one
-# number every rung uses. The notebook used to print a per-difficulty
+# number every rung uses. The notebook used to print a PER-DIFFICULTY
 # Buff HP here and called the card optional; both are retired, and a
 # notebook still saying either would teach a rule no card has.
+#   THE NAME BAN CAME OFF ON 2026-12-01 with the book's, same call and
+# same reason - see the shared-Health check far above. It had to come off
+# HERE TOO rather than in the book alone: this file pins the book and the
+# notebook against each other, so a name the book may print and the
+# notebook may not is a contradiction waiting to be tripped over. What
+# still holds is the part that matters - ONE number, not per-difficulty:
+# "Health to 12" is read literally, so a notebook that went back to a
+# Buff HP ladder could not also satisfy it.
 check("...and the Prototyrant's Health, which no rung varies",
       "Health to 12" in _mod
-      and "Buff HP" not in _mod and "core Health" not in _mod
+      and "core Health" not in _mod
       and "Health track at" not in _mod
       and "Health track card is optional" not in _mod
       # ...AND IT DOES NOT TELL THEM TO COUNT ROUNDS ON THE DIAL. The
