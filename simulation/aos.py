@@ -422,9 +422,13 @@ ELEMENT_COST = 0         # dice exhausted per resolved element, win or lose:
 # round limit 12/10/9/8 and a round is not worth the same at every rung. So
 # AoS is now a more regular ladder than the thing it is pegged to.
 #
-# THAT QUESTION WAS PUT ON 2026-11-30 AND THE ANSWER IS NOT SHIPPED HERE.
+# THAT QUESTION WAS PUT ON 2026-11-30 AND ANSWERED ON 2026-12-01 - the
+# answer is the note at LEVELS above, Standard 2/3/5/0 -> 1/4/5/0, and this
+# paragraph is what it was asked from. THE LADDER NOW SITS ON THE 7.5 FLOOR
+# derived below, with peg.over_budget() empty.
 # simulation/aosshape.py and aosshape.txt; nap.LEVELS took the same
-# question's answer the same day. The arithmetic is smaller than it looks:
+# question's answer the day it was put. The arithmetic is smaller than it
+# looks:
 # the three steps sum to the SPAN, so a ladder shorter than the target is
 # short of its steps in total however they are arranged, and
 #
@@ -443,11 +447,16 @@ ELEMENT_COST = 0         # dice exhausted per resolved element, win or lose:
 # to 0.3:
 #
 #   R/S/U/V      solo    deal-again   Standard off   Hard off
-#   2/3/5/0     52.3%        14.0%           +1.9       -0.3   SHIPS
-#   1/4/5/0     49.6%         6.0%           -0.8       -0.3
+#   2/3/5/0     52.3%        14.0%           +1.9       -0.3   was
+#   1/4/5/0     49.6%         6.0%           -0.8       -0.3   SHIPS
 #   2/5/1/2     50.1%         2.9%           -0.3       -0.3
 #   1/6/1/2     48.5%         0.0%           -1.9       -0.3
 #   0/5/3/2     40.5%         2.6%           +1.9       +2.0   at HARD
+#
+# THOSE ARE THE SURFACE'S FIGURES, 24,000 games a cell. Placed at the
+# published 120,000 the shipped cell reads 49.7% and -0.7 and the rival
+# 50.3% and -0.1 - the rival 0.2 ABOVE the window it had to stay inside,
+# which cost it the floor. The surface ranks; it does not place.
 #
 # EVERY STANDARD CELL ALSO CUTS THE DEAL-AGAIN RATE, which the shape
 # arithmetic had no way to predict: a mix that buys difficulty by ADDING
@@ -464,7 +473,38 @@ LEVELS = {
     # every rung - see the note above for what that costs. Standard and
     # Hard are untouched: they land on the target at +1.9 and -0.3.
     "Easy": (5, 2, 3, 0),
-    "Standard": (2, 3, 5, 0),
+    # STANDARD STEPPED 2/3/5/0 -> 1/4/5/0 ON 2026-11-30, for SHAPE, and
+    # it is the shape question closing for the second family that day.
+    # One card: a Routine out, a Specialized in. Easy, Hard and Nobulous
+    # are untouched. simulation/aosshape.py and aosshape.txt have the
+    # argument; the short form is that the three ladder steps sum to the
+    # SPAN, so a ladder shorter than the target is short of its steps in
+    # total however they are arranged - no AoS ladder with these two ends
+    # can score better than 7.5 - and AoS sat at 11.9 with THE WHOLE 4.4
+    # IN THE MIDDLE STEP, 14.1 where the target allows 11.9. Four cells
+    # closed it completely and every one landed on 7.5 exactly, so shape
+    # could not choose between them and LEVEL did.
+    #   WHY THIS ONE. It is one card off the shipped mix, keeps Unstable
+    # at 5 and Volatile at 0 so the rung keeps its character and the
+    # ladder's Volatile run stays 0/0/2/5, and sits 0.5 inside the window
+    # with room for the placement tolerance. The rival 2/5/1/2 landed
+    # dead on target at -0.3 and matched the shipped campaign shape to a
+    # point, but changes four cards, drops Unstable to 1 and puts as much
+    # Volatile at Standard as at Hard, and stands ON the window's top
+    # edge - the worst place to stand when the placement tolerance is 0.3.
+    #   AND IT CUTS THE DEAL-AGAIN RATE, 14.0% to 6.0%, which the shape
+    # arithmetic had no way to predict. COLOR_FLOOR throws away any setup
+    # leaving a colour on fewer than two of the ten Programs, and
+    # Specialized carries TWO required-colour dots where the others carry
+    # one - so a mix that buys difficulty by ADDING Specialized buys fewer
+    # re-deals at the same time. The shipped Standard threw away one setup
+    # in seven. Both ends still sit at one in four; that was the price of
+    # the class floor and this does not add to it.
+    #   WHAT IT COSTS ON LEVEL: Standard goes +1.9 -> -0.8 against its own
+    # target, so it moves TOWARD the target, and stays inside the 47-57%
+    # band that is the only part of the target external to this
+    # repository. Hard is untouched and still lands at -0.3.
+    "Standard": (1, 4, 5, 0),
     "Hard": (0, 4, 4, 2),
     "Nobulous": (0, 2, 3, 5),
 }

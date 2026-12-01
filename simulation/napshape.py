@@ -199,9 +199,18 @@ CLAIMS = (
     ("Hard overshoots its own target by 1.5, and peg.py records why",
      lambda: round(NAP_NOW[2] - TARGET[2], 1) == 1.5
      and ("NAP", "Hard") in peg.DELIBERATE),
-    ("AoS's shape error is 11.9",
-     lambda: round(shape_error(
-         peg.ladder_steps(peg.LADDERS["AoS"][0])), 1) == 11.9),
+    # THIS CROSS-CHECK READ AoS's LIVE LADDER AND AoS MOVED, 2026-12-01:
+    # Standard went 2/3/5/0 -> 1/4/5/0 and the 11.9 became 7.5. Rather
+    # than retype the old figure here - a second copy of a ladder, which
+    # is what peg.py exists to prevent - the claim now checks the thing
+    # that is actually true of AoS and stays true: it is ON its floor,
+    # which NAP is not. aosshape.py owns the before-and-after.
+    ("AoS is ON its shape floor and NAP is 1.8 above its own",
+     lambda: round(peg.shape_error(peg.LADDERS["AoS"][0]), 1)
+     == round(peg.shape_floor(peg.LADDERS["AoS"][0]), 1)
+     and peg.over_budget(peg.LADDERS["AoS"][0]) == []
+     and round(shape_error(peg.ladder_steps(NAP_NOW))
+               - floor_error(), 1) == 1.8),
     ("pinning the two ends asks Standard for 47.1%, 0.1 above the band floor",
      lambda: round(_demand_ends()[1], 1) == 47.1
      and 0.0 < round(_demand_ends()[1] - peg.BAND[0], 1) <= 0.1),

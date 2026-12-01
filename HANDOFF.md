@@ -1076,43 +1076,65 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
-- **THE SHAPE QUESTION HAS NOW BEEN PUT TO BOTH FAMILIES. NAP TOOK ITS
-  ANSWER; AoS'S IS WAITING ON A DECISION THAT IS NOT A NUMBER.** NAP's
-  Hard rung stepped to 3 Setbacks on 2026-11-30 - the one move BAT's
-  shape asks for - taking its shape error from 12.0 to 8.4.
-  `simulation/aosshape.py` and `aosshape.txt` put the same question to
-  AoS the same day, and the answer is sharper than NAP's was:
-  **AoS's shape error cannot go below 7.5 while its two ends stand** (the
-  three steps sum to the span, so a shorter ladder is short of the
-  target's steps in total however they are arranged - `peg.shape_floor`),
-  it sits at 11.9, and **the whole 4.4-point gap is the MIDDLE step** -
-  14.1 where the target allows 11.9. The other two are under.
-  **Four cells close it completely**, all landing on 7.5 exactly, so
-  shape cannot choose between them and level has to - and on level the
-  answer is a slightly harder Standard, which is the rung the band pins.
-  The table is in `aosshape.txt`; the decision is Jon's and nothing was
-  shipped. The target is `simulation/peg.py`, BAT's
-  great third on the normal wake. `python peg.py` prints all of this,
-  including the deliberate gaps; do not retype it.
+- **THE SHAPE QUESTION IS CLOSED FOR BOTH TUNED FAMILIES, AND AoS IS ON
+  ITS FLOOR.** NAP's Hard rung stepped to 3 Setbacks on 2026-11-30,
+  taking its shape error 12.0 to 8.4; AoS's Standard stepped 2/3/5/0 to
+  1/4/5/0 on 2026-12-01, taking its 11.9 to **7.5, which is exactly the
+  floor its own span allows** - `peg.over_budget()` is empty, every step
+  at or under its target step, so **no AoS mix with these two ends can
+  score better**. AoS is the only family of the three of which that can
+  be said: NAP sits 1.8 above its floor because the cell it wanted does
+  not exist, and BAT is the target. The arithmetic is one line and lives
+  in `peg.shape_floor` - the three steps sum to the span, so a ladder
+  shorter than the target is short of its steps in total however they
+  are arranged. **Nothing on either ladder is left to spend on shape.**
+  The target is `simulation/peg.py`, BAT's great third on the normal
+  wake. `python peg.py` prints all of this, including the deliberate
+  gaps; do not retype it.
+
+- **AoS'S SHAPE MOVE COST A TECHNICIAN AT THE BAND, and that is the live
+  number it leaves.** Engineer reads **46.2% at Standard, 0.8 below the
+  47% floor**, where it read 50.0%. The per-Technician spread WIDENED
+  rather than translating - 5.2 to 7.1 - so it was not predictable from
+  the mean, which is 49.7% and inside the band the band actually pins.
+  **The set now carries two characters below that floor**: this and NAP's
+  Slacker at 46.5%. The rival `2/5/1/2` keeps all six in band, is nearer
+  the target at -0.1 and re-deals least at 2.9%, and was refused because
+  it misses the floor at 7.9 (it measured 50.3% against a window ending
+  at 50.1 - predicted, because it stood on the edge), moves four cards
+  rather than one, and drops Unstable from 5 to 1 at the rung whose
+  character is Unstable-heavy while giving Standard as much Volatile as
+  Hard. If the band matters more than the floor, that cell is the swap
+  and it needs a fresh grid for its campaign columns - about an hour.
+  `simulation/aosshape.txt` section one is the whole comparison.
 
   | family | Easy | Standard | Hard | Nobulous | steps |
   | --- | --- | --- | --- | --- | --- |
   | BAT (the target) | 70.5% | 50.4% | 38.5% | 21.2% | 20.1 / 11.9 / 17.3 |
   | NAP | -6.0 * | -0.4 | +1.5 * | +0.6 | 14.5 / 10.0 / 18.2 |
-  | AoS | -4.1 | +1.9 | -0.3 | +3.4 | 14.1 / 14.1 / 13.6 |
+  | AoS | -4.1 * | -0.7 | -0.3 | +3.4 * | 16.7 / 11.5 / 13.6 |
 
-  \* deliberate, and recorded in `peg.DELIBERATE`. Neither is a rung
-  waiting to be fixed: Easy is Jon's call on how Easy should feel, and
-  Hard's +1.5 is the nearest cell the two dials can build.
+  \* deliberate, and recorded in `peg.DELIBERATE`. None is a rung waiting
+  to be fixed: NAP's Easy is Jon's call on how Easy should feel and its
+  Hard is the nearest cell the two dials can build, and **AoS's two ends
+  are the class floor** - the cells that land, Easy `4/6/0/0` at +0.0 and
+  Nobulous `0/3/0/7` at +0.6, deal no Unstable Program and were refused
+  on 2026-11-27. Those two ends are also why AoS's shape floor is 7.5
+  rather than 0: they set its span at 41.8 against the target's 49.3,
+  and the floor is exactly that shortfall. **So the only AoS numbers left
+  to argue about are the two ends, and the argument is the class floor,
+  not the mix.**
 
   **BAT's rungs are the round limit (12/10/9/8) and a round is not worth the
   same at every rung**, so the target steps unevenly where both tuned
   families stepped nearly evenly - NAP 12.0 points from the target's shape
-  summed over the three steps, AoS 11.9. **That question has now been put
-  once and answered once.** NAP took the one move its arithmetic allowed and
-  came down to 8.4; AoS has not been asked, and its answer is not NAP's,
-  because its dials are a 10-Program mix rather than two numbers and the
-  class floor in `check_app_sync.py` already refuses the cells that land.
+  summed over the three steps, AoS 11.9. **Both have now been asked and
+  both have answered.** NAP took the one move its arithmetic allowed and
+  came down to 8.4; AoS's answer was not NAP's, because its dials are a
+  10-Program mix rather than two numbers - what its arithmetic hands back
+  is a floor and a budget rather than a cell, and four different mixes
+  reached the floor, so shape could not choose between them and level
+  had to.
 
   **WHAT IS ACTUALLY LEFT HERE IS TWO TABLE QUESTIONS, NEITHER A RUN.**
   NAP's Setback axis now reads **2 / 3 / 3 / 5**, so Standard to Hard is a
@@ -1120,29 +1142,36 @@ Each of these only appears a few turns in.
   shows whether that still reads as a ladder; two sessions do. Play
   Standard, then Hard, and say whether the step between them felt like one.
 
-  And for AoS: **should the step from Standard to Hard be the SMALL one?**
-  That is what BAT's shape says and what pegging four rungs separately
-  never produced. AoS is the family where that step is currently the same
-  size as the one before it where BAT's is barely half. Every candidate
-  makes Standard harder - 52.3% to about 50% - and 50.0 and 52.3 are both
-  well inside the band, one win in forty apart. The arithmetic says a
-  harder Standard is better shaped *and* better pegged; it does not say
-  the game is better.
+  And for AoS, where the step from Standard to Hard **is** now the small
+  one: **does a harder Standard still read as the rung a first-time player
+  should meet?** Standard went 52.3% to 49.7% on 2026-12-01 and the ladder
+  now front-loads its difficulty the way BAT's does - 16.7 then 11.5 then
+  13.6 - which is what pegging to BAT's *shape* means and is not what
+  pegging four rungs separately produced. Both figures sit well inside the
+  band, one win in forty apart, so no percentage answers it. Play Standard
+  and say whether it still feels like the default.
 
-  | AoS candidate | solo | deal-again | Standard off | Hard off |
-  | --- | --- | --- | --- | --- |
-  | ships, Standard 2/3/5/0 | 52.3% | 14.0% | +1.9 | -0.3 |
-  | Standard 1/4/5/0 | 49.6% | 6.0% | -0.8 | -0.3 |
-  | Standard 2/5/1/2 | 50.1% | 2.9% | -0.3 | -0.3 |
-  | Hard 0/5/3/2 | 40.5% | 2.6% | +1.9 | +2.0 |
+  | AoS candidate | solo | deal-again | Standard off | shape | Technicians |
+  | --- | --- | --- | --- | --- | --- |
+  | was, Standard 2/3/5/0 | 52.3% | 14.0% | +1.9 | 11.9 | all in band |
+  | **ships, Standard 1/4/5/0** | **49.7%** | **6.0%** | **-0.7** | **7.5 = floor** | engineer 46.2% |
+  | Standard 2/5/1/2 | 50.3% | 2.9% | -0.1 | 7.9 | all in band |
+  | Hard 0/5/3/2 | 40.5% | 2.6% | +1.9 | 7.5 | not measured |
 
-  **Every Standard candidate also cuts the deal-again rate**, which the
-  shape arithmetic had no way to predict and is not a small thing: the
-  shipped Standard throws away one setup in seven to the colour floor, and
-  a mix that buys difficulty by *adding* Specialized buys fewer re-deals
-  at the same time, because Specialized is the colour carrier. Shipping
-  any of them is three owners and no print run - `aos.LEVELS`, the printed
-  table in `rules/aos.html`, `AOS_MIX` in `tts/lua.lua`.
+  The first three rows are measured at the published 120,000 games a
+  cell; the Hard route is surface only and was never placed.
+  **The shipped move also cut the deal-again rate by more than half**,
+  which the shape arithmetic had no way to predict and is not a small
+  thing: the old Standard threw away one setup in seven to the colour
+  floor, and a mix that buys difficulty by *adding* Specialized buys
+  fewer re-deals at the same time, because Specialized is the colour
+  carrier - it carries two required-colour dots where the other three
+  classes carry one, so difficulty is **not monotone** in Specialized.
+  The mix has **four** owners and no print run - `aos.LEVELS`, the
+  printed table in `rules/aos.html`, `AOS_MIX` in `tts/lua.lua`, and the
+  notebook line in `tts/build_mod.py`. This paragraph said three until
+  2026-12-01, which is the second time that undercount has been written
+  down here; `check_app_sync.py` pins all four and caught it.
 
   **Every gap that is left is there for a reason**, so none is simply a cell
   nobody has tried:

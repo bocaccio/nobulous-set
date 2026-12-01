@@ -108,7 +108,7 @@ FINF_SET = { {'Increase', 1}, {'Increase', 2}, {'Increase', 3},
 -- because Specialized is what satisfies the colour floor - the whole grid
 -- is simulation/aosgrid.py. aos.LEVELS is the owner and check_app_sync.py
 -- holds this against it.
-AOS_MIX = { Easy = {5, 2, 3, 0}, Standard = {2, 3, 5, 0},
+AOS_MIX = { Easy = {5, 2, 3, 0}, Standard = {1, 4, 5, 0},
             Hard = {0, 4, 4, 2}, Nobulous = {0, 2, 3, 5} }
 -- The finale: dice that START exhausted, Yellow / Green / Blue / Purple.
 -- Red is never one of them - session 5 allows only Red and Yellow.

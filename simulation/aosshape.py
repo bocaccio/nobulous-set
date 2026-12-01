@@ -1,8 +1,37 @@
 # -*- coding: utf-8 -*-
-"""DOES AoS WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL?
+"""DOES AoS WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL?  YES, AND IT SHIPPED.
 
     python aosshape.py            # 400 games a Technician on the surface
     python aosshape.py 800        # slower, tighter
+
+ANSWERED AND SHIPPED ON 2026-12-01: STANDARD'S PROGRAM MIX WENT 2/3/5/0 ->
+1/4/5/0, one card, a Routine out and a Specialized in.  Standard reads
+49.7% where it read 52.3%, and
+
+    THE LADDER NOW SITS EXACTLY ON THE FLOOR THIS FILE DERIVED - 7.5,
+    with peg.over_budget() EMPTY, so no AoS mix with these two ends can
+    score better and there is nothing left here to spend.
+
+Easy, Hard and Nobulous did not move and came back byte for byte.  The
+whole run of record is simulation/aosgrid.txt and the decision narrative
+is aosshape.txt; peg.LADDERS["AoS"] carries the figures.
+
+IT COST A TECHNICIAN AT THE BAND, which none of the arithmetic below could
+see coming: ENGINEER READS 46.2%, 0.8 BELOW THE 47% FLOOR, where it read
+50.0% before.  The per-Technician spread WIDENED rather than translating -
+5.2 to 7.1 - so the cost was not extrapolable from the mean and had to be
+measured.  The band pins the MEAN, which is 49.7% and inside it.  The
+rival 2/5/1/2 keeps all six in band and was refused anyway: it measured
+50.3% against a window ending at 50.1, so it MISSES THE FLOOR at 7.9, it
+moves four cards, and it would drop Unstable from 5 to 1 at the rung whose
+character is Unstable-heavy while giving Standard as much Volatile as
+Hard.  That overshoot was predicted here before it was measured, because
+the cell stood on the window's top edge.
+
+EVERYTHING BELOW IS THE ARGUMENT AS IT STOOD WHEN THE QUESTION WAS OPEN,
+and it is kept because the floor and the budget are why the answer is one
+sentence instead of a search.  Where it says AoS "sits at 11.9" or has
+"4.4 points available", that was the ladder named BEFORE in the constants.
 
 THE SAME QUESTION NAP ANSWERED ON 2026-11-30, PUT TO THE OTHER TUNED
 FAMILY.  simulation/napshape.py closed it for NAP - Hard went 5 Cr / 4 Sb
@@ -174,6 +203,27 @@ TARGET_STEPS = peg.ladder_steps(TARGET)
 AOS_NOW = peg.LADDERS["AoS"][0]
 NAP_NOW = peg.LADDERS["NAP"][0]
 
+# THE LADDER THIS FILE'S ARGUMENT WAS MADE ABOUT, 2026-11-30 to 2026-12-01.
+# Standard shipped 2/3/5/0 -> 1/4/5/0 and peg.LADDERS moved with it, so
+# every claim about the 11.9 and the 4.4-point budget reads this and not
+# the live ladder - five of them went stale the moment peg did, which is
+# the behaviour wanted: the figures are derived and the history is typed
+# ONCE, here, where a claim below asserts the three unmoved rungs against
+# the live ladder.
+BEFORE = (66.4, 52.3, 38.2, 24.6)
+
+# WHAT THE ANSWER COST, measured by aosgrid.py and recorded in
+# aosgrid.txt - this file does not publish figures, and these two are
+# typed so the cost cannot be lost. The mean moved 2.6 down and the
+# per-Technician SPREAD WIDENED, 5.2 to 7.1, so the weakest Technician
+# left the band the mean stays inside.
+ENGINEER = 46.2
+
+# And the rival that was refused: 2/5/1/2, measured at the same sample.
+# It keeps all six Technicians in band - engineer 47.8%, spread 5.3 -
+# and it is nearer the target at -0.1. It still misses the floor.
+RIVAL_STD = 50.3
+
 # How near a demanded window a surface cell has to land to be worth
 # measuring properly. One standard error of the six-Technician mean at the
 # default sample is about a point, so half of that is as fine as the
@@ -233,37 +283,95 @@ def window(ladder, rung):
 CLAIMS = (
     ("the target steps 20.1 / 11.9 / 17.3",
      lambda: [round(v, 1) for v in TARGET_STEPS] == [20.1, 11.9, 17.3]),
-    ("AoS's shape error is 11.9",
-     lambda: round(shape_error(peg.ladder_steps(AOS_NOW)), 1) == 11.9),
-    ("AoS's span is 41.8 against the target's 49.3",
-     lambda: round(AOS_NOW[0] - AOS_NOW[3], 1) == 41.8
+    # THESE TEN DESCRIBE THE LADDER THE QUESTION WAS ASKED ABOUT, so they
+    # read BEFORE. They are not history for its own sake: the floor and
+    # the budget are the whole reason the answer is one sentence, and a
+    # claim that silently followed peg.LADDERS would stop checking the
+    # argument the moment the argument succeeded.
+    ("the ladder asked about was 66.4 / 52.3 / 38.2 / 24.6",
+     lambda: BEFORE == (66.4, 52.3, 38.2, 24.6)),
+    ("...and ONLY Standard has moved since: the other three are live",
+     lambda: (BEFORE[0], BEFORE[2], BEFORE[3])
+     == (AOS_NOW[0], AOS_NOW[2], AOS_NOW[3])
+     and BEFORE[1] != AOS_NOW[1]),
+    ("AoS's shape error was 11.9",
+     lambda: round(shape_error(peg.ladder_steps(BEFORE)), 1) == 11.9),
+    ("AoS's span is 41.8 against the target's 49.3, both ends unmoved",
+     lambda: round(BEFORE[0] - BEFORE[3], 1) == 41.8
+     and round(AOS_NOW[0] - AOS_NOW[3], 1) == 41.8
      and round(sum(TARGET_STEPS), 1) == 49.3),
     ("so no AoS ladder with these ends can score better than 7.5",
-     lambda: round(floor_error(AOS_NOW), 1) == 7.5),
-    ("which leaves 4.4 points available and not a tenth more",
-     lambda: round(shape_error(peg.ladder_steps(AOS_NOW))
-                   - floor_error(AOS_NOW), 1) == 4.4),
-    ("exactly one step breaks its target step, the MIDDLE one, by 2.2",
-     lambda: [(i, round(d, 1)) for i, d in over_budget(AOS_NOW)]
+     lambda: round(floor_error(BEFORE), 1) == 7.5
+     and round(floor_error(AOS_NOW), 1) == 7.5),
+    ("which left 4.4 points available and not a tenth more",
+     lambda: round(shape_error(peg.ladder_steps(BEFORE))
+                   - floor_error(BEFORE), 1) == 4.4),
+    ("exactly one step broke its target step, the MIDDLE one, by 2.2",
+     lambda: [(i, round(d, 1)) for i, d in over_budget(BEFORE)]
      == [(1, 2.2)]),
-    ("Standard's route runs 46.3% to 50.1%",
-     lambda: [round(v, 1) for v in window(AOS_NOW, "Standard")[:2]]
+    ("Standard's route ran 46.3% to 50.1%",
+     lambda: [round(v, 1) for v in window(BEFORE, "Standard")[:2]]
      == [46.3, 50.1]),
-    ("...and the BAND clips its bottom by 0.7, leaving 47.0% to 50.1%",
-     lambda: round(peg.BAND[0] - window(AOS_NOW, "Standard")[0], 1) == 0.7
-     and window(AOS_NOW, "Standard")[1] <= peg.BAND[1]),
-    ("...so only the TOP of it beats where Standard ships, +1.9 to -0.3",
-     lambda: round(AOS_NOW[1] - TARGET[1], 1) == 1.9
-     and round(window(AOS_NOW, "Standard")[1] - TARGET[1], 1) == -0.3
-     and abs(peg.BAND[0] - TARGET[1]) > abs(AOS_NOW[1] - TARGET[1])),
-    ("Hard's route runs 40.4% to 41.9%, every cell of it +1.9 or worse",
-     lambda: [round(v, 1) for v in window(AOS_NOW, "Hard")[:2]]
+    ("...and the BAND clipped its bottom by 0.7, leaving 47.0% to 50.1%",
+     lambda: round(peg.BAND[0] - window(BEFORE, "Standard")[0], 1) == 0.7
+     and window(BEFORE, "Standard")[1] <= peg.BAND[1]),
+    ("...so only the TOP of it beat where Standard shipped, +1.9 to -0.3",
+     lambda: round(BEFORE[1] - TARGET[1], 1) == 1.9
+     and round(window(BEFORE, "Standard")[1] - TARGET[1], 1) == -0.3
+     and abs(peg.BAND[0] - TARGET[1]) > abs(BEFORE[1] - TARGET[1])),
+    ("Hard's route ran 40.4% to 41.9%, every cell of it +1.9 or worse",
+     lambda: [round(v, 1) for v in window(BEFORE, "Hard")[:2]]
      == [40.4, 41.9]
-     and round(window(AOS_NOW, "Hard")[0] - TARGET[2], 1) >= 1.9),
-    ("...where Hard lands today, at -0.3",
-     lambda: round(AOS_NOW[2] - TARGET[2], 1) == -0.3),
+     and round(window(BEFORE, "Hard")[0] - TARGET[2], 1) >= 1.9),
+    ("...where Hard still lands, at -0.3, because Standard moved instead",
+     lambda: round(AOS_NOW[2] - TARGET[2], 1) == -0.3
+     and SHIPPED["Hard"] == (0, 4, 4, 2)),
+
+    # ------------------------------------------------ AND THIS IS THE ANSWER
+    ("STANDARD SHIPS 1/4/5/0, reads 49.7% and is -0.7 off",
+     lambda: SHIPPED["Standard"] == (1, 4, 5, 0)
+     and AOS_NOW[1] == 49.7
+     and round(AOS_NOW[1] - TARGET[1], 1) == -0.7),
+    ("...one card off the mix it replaced, a Routine out for a Specialized",
+     lambda: sum(abs(a - b) for a, b
+                 in zip(SHIPPED["Standard"], (2, 3, 5, 0))) == 2
+     and SHIPPED["Standard"][2:] == (5, 0)),
+    ("THE LADDER IS ON ITS FLOOR - 7.5, with nothing over budget",
+     lambda: round(shape_error(peg.ladder_steps(AOS_NOW)), 1) == 7.5
+     and round(floor_error(AOS_NOW), 1) == 7.5
+     and over_budget(AOS_NOW) == []),
+    ("...which is the EQUALITY CASE: every step at or under its target",
+     lambda: all(s <= t + 0.05 for s, t
+                 in zip(peg.ladder_steps(AOS_NOW), TARGET_STEPS))),
+    ("...so the shipped cell landed INSIDE the window it was picked from",
+     lambda: window(BEFORE, "Standard")[0] <= AOS_NOW[1]
+     <= window(BEFORE, "Standard")[1]),
+    ("the rival 2/5/1/2 read 50.3%, OVER the window's top, and so is 7.9",
+     lambda: RIVAL_STD > window(BEFORE, "Standard")[1]
+     and round(shape_error(peg.ladder_steps(
+         (BEFORE[0], RIVAL_STD, BEFORE[2], BEFORE[3]))), 1) == 7.9
+     and [(i, round(d, 1)) for i, d in over_budget(
+         (BEFORE[0], RIVAL_STD, BEFORE[2], BEFORE[3]))] == [(1, 0.2)]),
+    ("AND IT COST A TECHNICIAN: engineer 46.2%, 0.8 below the band floor",
+     lambda: round(peg.BAND[0] - ENGINEER, 1) == 0.8
+     and not (peg.BAND[0] <= ENGINEER <= peg.BAND[1])
+     and peg.BAND[0] <= AOS_NOW[1] <= peg.BAND[1]),
     ("the class-floor ruling still holds in aos.LEVELS, so the ends are pinned",
      lambda: all(SHIPPED[n][1] >= 1 and SHIPPED[n][2] >= 1 for n in NAMES)),
+    # THIS FILE KEPT A SECOND COPY OF THE ARITHMETIC AND NOTHING CHECKED
+    # IT, 2026-12-01. shape_error() above takes steps where peg's takes a
+    # ladder, which is allowed - but napshape.py has asserted the two
+    # agree since the day the shim was written and this file never did.
+    # It only NAMED peg.shape_error, in a docstring, and the one-owner
+    # check in check_app_sync.py was satisfied by that mention: the
+    # predicate tested for the string and a docstring carries the string.
+    # The same lesson as the three coverage claims in AGENTS.md, inside
+    # the check that was added to stop it.
+    ("peg.py owns the shape arithmetic and agrees with this file",
+     lambda: round(peg.shape_error(AOS_NOW), 1)
+     == round(shape_error(peg.ladder_steps(AOS_NOW)), 1)
+     and round(peg.shape_error(NAP_NOW), 1)
+     == round(shape_error(peg.ladder_steps(NAP_NOW)), 1)),
     # AND THE SAME ARITHMETIC EXPLAINS NAP'S OWN NUMBER, which is the one
     # external check this file has: napshape.py's docstring promised 6.6
     # and measured 8.4, and 6.6 is exactly NAP's floor by the formula

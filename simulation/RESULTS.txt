@@ -179,8 +179,13 @@ NAP  Nobulous Apprenticeship Program
     NAP is 12.0 points from the target's shape and AoS 11.9.  BOTH
     OF THE CELLS REFUSED ON 2026-11-27 WERE BETTER ON SHAPE THAN THE
     ONE THAT SHIPS - 3/1 would have been 7.7 and 2/2 was 8.8 - so
-    the trade was shape for feel, taken knowingly.  WHETHER THE SET
-    WANTS BAT'S SHAPE AS WELL AS ITS LEVEL HAS STILL NOT BEEN ASKED.
+    the trade was shape for feel, taken knowingly.
+    WHETHER THE SET WANTS BAT'S SHAPE AS WELL AS ITS LEVEL WAS ASKED
+    OF BOTH FAMILIES AND BOTH ANSWERED: NAP's Hard stepped to 3
+    Setbacks on 2026-11-30 and came to 8.4, AoS's Standard stepped to
+    1/4/5/0 on 2026-12-01 and came to 7.5, WHICH IS ITS FLOOR.  The
+    12.0 and the 11.9 above are the figures the question was asked
+    about.  simulation/napshape.txt and aosshape.txt.
 
     ONE APPRENTICE IS OUT OF BAND at Standard, unchanged by any of
     this because Standard is: 20,004 games each, Prodigy 50.1,
@@ -452,11 +457,30 @@ AoS  Automaton of Shale
   Nobulous 0/3/3/4 -> 0/2/3/5.  What that cost is the deal-again
   column, which is published here from the same date for that reason.
 
+  AND STANDARD STEPPED ON 2026-12-01, 2/3/5/0 -> 1/4/5/0, FOR SHAPE:
+  one card, a Routine out and a Specialized in.  THE LADDER NOW SITS
+  EXACTLY ON ITS SHAPE FLOOR - shape error 11.9 -> 7.5 with
+  peg.over_budget() EMPTY, so no AoS mix with these two ends can score
+  better.  Easy, Hard and Nobulous came back byte for byte in all
+  twelve of their cells.  It also cut the deal-again rate from 14.0% to
+  6.0%, which the shape arithmetic could not predict: Specialized
+  carries TWO required-colour dots where the other classes carry one,
+  so buying difficulty by ADDING it buys fewer re-deals.
+    AND IT COST A TECHNICIAN AT THE BAND.  Engineer reads 46.2%, 0.8
+  below the 47% floor, where it read 50.0%; the per-Technician spread
+  WIDENED rather than translating, 5.2 to 7.1, so the mean moving 2.6
+  does not describe it.  The mean is 49.7% and in band, which is what
+  the band pins.  The rival 2/5/1/2 keeps all six in band and was
+  refused: it measured 50.3% against a window ending at 50.1, so it
+  misses the floor at 7.9, moves four cards, and drops Unstable from 5
+  to 1 at the rung whose character is Unstable-heavy.
+  See simulation/aosshape.txt and aosgrid.txt.
+
   difficulty = the Routine/Specialized/Unstable/Volatile mix
 
                          no NRJ   Tier I  Tier II Tier III deal-again
   Easy  5/2/3/0           66.4%    55.6%    50.5%    54.9%      25.7%
-  Standard  2/3/5/0       52.3%    39.9%    35.1%    38.7%      14.0%
+  Standard  1/4/5/0       49.7%    37.1%    32.8%    35.8%       6.0%
   Hard  0/4/4/2           38.2%    26.2%    22.9%    25.0%       8.0%
   Nobulous  0/2/3/5       24.6%    15.1%    13.2%    13.9%      25.6%
 
@@ -471,7 +495,10 @@ AoS  Automaton of Shale
   The control paragraph below predates it and describes the three
   columns that did not move.
 
-  THE CONTROL REPRODUCES, and it is a strong one.  Standard and Hard
+  THE CONTROL REPRODUCES, and it is a strong one.  THIS PARAGRAPH
+  PREDATES THE 2026-12-01 STANDARD STEP and describes the mix that rung
+  dealt then, 2/3/5/0; Hard is unchanged and Standard was re-measured
+  with the same exactness on the day it moved.  Standard and Hard
   did not move, and this run - a different script, a separate pass -
   reads them at 52.3 / 39.9 / 35.1 / 36.1 and 38.2 / 26.2 / 22.9 /
   23.3 against a published 52.3 / 40.1 / 35.1 / 36.1 and 38.2 / 26.2 /
@@ -479,12 +506,18 @@ AoS  Automaton of Shale
   eighth is 0.2 out.  That is the only reason to trust the eight new
   cells beside them.
 
-  AGAINST THE TARGET: -4.1 / +1.9 / -0.3 / +3.4, where the ladder this
-  replaces read -8.1 / +1.9 / -0.3 / +7.9.  The target is
+  AGAINST THE TARGET: -4.1 / -0.7 / -0.3 / +3.4 since 2026-12-01,
+  where before Standard stepped it read -4.1 / +1.9 / -0.3 / +3.4 and
+  the ladder before the ends stepped read -8.1 / +1.9 / -0.3 / +7.9.  The target is
   simulation/peg.py - BAT's great third on the normal wake, 70.5 /
   50.4 / 38.5 / 21.2.  BOTH ENDS CLOSED ABOUT HALF THEIR GAP, Easy by
   4.0 points and Nobulous by 4.5, and NEITHER LANDS.  Standard is
-  +1.9 and in the community band at 52.3%, and Hard is -0.3.
+  -0.7 and in the community band at 49.7%, and Hard is -0.3.  BOTH
+  ENDS ARE NOW THE FAMILY'S ONLY GAPS and both are in peg.DELIBERATE:
+  the class floor refused the cells that land, Easy 4/6/0/0 at +0.0 and
+  Nobulous 0/3/0/7 at +0.6.  They are also WHY the shape floor is 7.5
+  rather than 0 - they set the span at 41.8 against the target's 49.3,
+  and the floor is exactly that shortfall.
 
   AND THE SIZING SAMPLE WAS A POINT OUT AT BOTH ENDS, which is the
   whole argument for paying for the big run.  simulation/aosends.py

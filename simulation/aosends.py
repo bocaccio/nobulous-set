@@ -12,6 +12,10 @@ after the table says to what, so do not read this as the shipped mix.
     rung       shipped mix   win    target   off
     Easy        4/3/3/0     62.4     70.5   -8.1    eight points TOO HARD
     Standard    2/3/5/0     52.3     50.4   +1.9    lands
+    (Standard stepped to 1/4/5/0 on 2026-12-01 and now reads 49.7,
+     -0.7, for SHAPE and not for level - see simulation/aosshape.txt.
+     This table is the ENDS study of 2026-11-27 and the row above is
+     what Standard dealt then; the ends themselves are unchanged.)
     Hard        0/4/4/2     38.2     38.5   -0.3    lands
     Nobulous    0/3/3/4     29.1     21.2   +7.9    eight points TOO EASY
 

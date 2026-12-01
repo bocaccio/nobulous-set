@@ -675,11 +675,29 @@ Specimens are the Value-5 cards).
 > **SUPERSEDED 2026-11-25.** The table below is the EIGHT-card AoS with a
 > clean-run install rule, and is kept as the evidence for the Tier I repair
 > the prose under it analyses. The ladder that ships is ten cards over four
-> decks - Easy `5/2/3/0`, Standard `2/3/5/0`, Hard `0/4/4/2`, Nobulous
+> decks - Easy `5/2/3/0`, Standard `1/4/5/0`, Hard `0/4/4/2`, Nobulous
 > `0/2/3/5` - and installing now needs at most one failed element rather
-> than a clean run. It reads 66.4 / 52.3 / 38.2 / 24.6 solo, which is
-> -4.1 / +1.9 / -0.3 / +3.4 against `peg.py`. `aosgrid.txt` is the whole
+> than a clean run. It reads 66.4 / 49.7 / 38.2 / 24.6 solo, which is
+> -4.1 / -0.7 / -0.3 / +3.4 against `peg.py`. `aosgrid.txt` is the whole
 > grid in one run and `RESULTS.txt` carries a copy of it.
+>
+> **STANDARD STEPPED 2/3/5/0 TO 1/4/5/0 ON 2026-12-01, FOR SHAPE** - one
+> card, a Routine out and a Specialized in - and **the ladder now sits
+> exactly on its shape floor**: 11.9 to 7.5, with `peg.over_budget()`
+> empty, so no AoS mix with these two ends can score better. It is the
+> only one of the three families of which that is true; NAP sits 1.8
+> above its own floor because the cell it wanted does not exist, and BAT
+> is the target. Easy, Hard and Nobulous came back byte for byte. It also
+> cut the deal-again rate from 14.0% to 6.0%.
+> **It cost a Technician at the band**: Engineer reads 46.2%, 0.8 below
+> the 47% floor, where it read 50.0% - the per-Technician spread widened
+> rather than translating, 5.2 to 7.1. The mean is 49.7% and in band,
+> which is what the band pins, and the set already carries NAP's Slacker
+> 0.5 below the same floor. The rival `2/5/1/2` keeps all six in band
+> and was refused: it measured 50.3% against a window ending at 50.1, so
+> it misses the floor at 7.9, moves four cards, and drops Unstable from
+> 5 to 1 at the rung whose character is Unstable-heavy.
+> `aosshape.py` and `aosshape.txt` are the argument and the record.
 >
 > **THE TWO ENDS STEPPED 2026-11-27**, so that Specialized AND Unstable both
 > deal at all four rungs: Easy `4/3/3/0` to `5/2/3/0` and Nobulous `0/3/3/4`

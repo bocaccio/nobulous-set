@@ -1,5 +1,5 @@
 DOES AoS WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL - the run of record,
-2026-11-30.
+2026-11-30.  ANSWERED AND SHIPPED 2026-12-01.
 
     python aosshape.py 400
     python aosshape.py confirm 4000 <mixes...>
@@ -9,8 +9,69 @@ HANDOFF.md section 10 carried "whether the set wants BAT's SHAPE as well
 as its LEVEL" as the live question from the day the level question closed.
 NAP answered it on 2026-11-30 - Hard went 5 Cr / 4 Sb to 5 Cr / 3 Sb, see
 napshape.txt - and the item then read "AoS has still not been asked".
-THIS IS AoS BEING ASKED.  NOTHING HERE SHIPS.  The decision is Jon's and
-the last section says why it is not a decision a percentage can make.
+THIS IS AoS BEING ASKED.  The study below shipped nothing; the section
+immediately under this one is what Jon then chose, measured at the
+published sample, and it is the only part of this file that describes the
+game as it now stands.
+
+==========================================================================
+WHAT SHIPPED, 2026-12-01 - and what it cost
+==========================================================================
+
+  STANDARD'S MIX WENT 2/3/5/0 -> 1/4/5/0.  One card: a Routine out, a
+  Specialized in.  Standard reads 49.7% where it read 52.3%, Easy, Hard
+  and Nobulous did not move, and
+
+    THE LADDER NOW SITS EXACTLY ON THE 7.5 FLOOR DERIVED BELOW.
+    peg.over_budget() is EMPTY - every step at or under its target step,
+    which is the equality case - so no AoS mix with these two ends can
+    score better and there is nothing left here to spend.
+
+  66.4 / 49.7 / 38.2 / 24.6, stepping 16.7 / 11.5 / 13.6 against the
+  target's 20.1 / 11.9 / 17.3, off -4.1 / -0.7 / -0.3 / +3.4.  Shape
+  error 11.9 -> 7.5.  simulation/aosgrid.txt is the run.
+
+  THE CONTROL WAS EXACT, twice over.  Easy, Hard and Nobulous came back
+  byte for byte in all twelve of their cells, and a separate run of the
+  per-Technician check reproduced the OLD mix's six figures exactly -
+  53.2 / 55.1 / 51.8 / 50.0 / 52.7 / 51.2, mean 52.3, spread 5.2.
+
+  AND THE 24,000-GAME SURFACE PLACED IT RIGHT: it said 49.6% and 6.0%
+  deal-again, against 49.7% and 6.0% measured at 120,000 a cell.
+
+  IT COST A TECHNICIAN AT THE BAND, and nothing in the arithmetic below
+  could see it coming.  ENGINEER READS 46.2%, 0.8 BELOW THE 47% FLOOR,
+  where it read 50.0% before.  THE SPREAD WIDENED RATHER THAN
+  TRANSLATING - 5.2 to 7.1 - so this was not extrapolable from the mean
+  and had to be measured; the mean is 49.7% and inside the band, which is
+  what the band pins.  The set already carries NAP's Slacker at 46.5%,
+  0.5 below the same floor, as a live recorded number.  This is the
+  second and the worse of the two, and it is in peg terms the price of
+  the only cell that reaches the floor.
+
+  THE RIVAL 2/5/1/2 KEEPS ALL SIX IN BAND - engineer 47.8%, spread 5.3,
+  which is the shipped mix's own spread - and is nearer the target at
+  -0.1, and re-deals least of the three at 2.9%.  It was refused on three
+  counts, and the first was predicted here before it was measured:
+
+    IT MISSES THE FLOOR.  It measured 50.3% where window() put the top of
+    Standard's route at 50.1, so its middle step is 12.1 against the 11.9
+    allowed and its shape error is 7.9, not 7.5.  The section "WHICH OF
+    THE TWO" below says this cell "stands exactly ON the window's top
+    edge, which is the worst place to stand when the placement tolerance
+    is 0.3".  It stood there and it fell off, by 0.2.  A cell OVER the
+    top does not narrow the middle step all the way, which is the same
+    fact reach() got wrong in code - see TWO BUGS below.
+
+    It moves FOUR cards where the shipped answer moves one, and it drops
+    Unstable from 5 to 1 at the rung whose character is Unstable-heavy
+    while giving Standard as much Volatile as HARD deals, breaking the
+    ladder's 0 / 0 / 2 / 5 Volatile run.
+
+  SO EACH CELL FAILED EXACTLY THE TEST THE OTHER PASSED, and the
+  shape-floor cell was taken.  Both of this file's predictions about the
+  two cells held: the one 0.5 inside the window landed on the floor, and
+  the one on the edge went over it.
 
 ==========================================================================
 THE ANSWER IN FOUR LINES
@@ -165,12 +226,17 @@ WHICH OF THE TWO, IF EITHER
 WHAT SHIPPING EITHER WOULD COST
 ==========================================================================
 
-Three owners and no print run: aos.LEVELS, the printed difficulty table
-in rules/aos.html, and AOS_MIX in tts/lua.lua - check_app_sync.py pins
-all three against each other.  Then the AoS PDF, and a mod build pinned
-to the pushed commit.  NO CARD IS REPRINTED: the mix is a setup
-instruction, not card text, and all thirty-two Programs are already
-printed with eight per class.
+FOUR owners and no print run: aos.LEVELS, the printed difficulty table
+in rules/aos.html, AOS_MIX in tts/lua.lua, and the NOTEBOOK LINE in
+tts/build_mod.py.  check_app_sync.py pins all four.  Then the AoS PDF,
+and a mod build pinned to the pushed commit.  NO CARD IS REPRINTED: the
+mix is a setup instruction, not card text, and all thirty-two Programs
+are already printed with eight per class.
+  THIS SAID THREE WHEN IT WAS WRITTEN, because the comment in
+check_app_sync.py that counts the owners said three - and the notebook
+check sitting twenty lines further down had been passing quietly all
+along.  The mix was changed in three places on 2026-11-30 and the check
+caught the fourth.  A comment that counts owners is itself an owner.
 
 ==========================================================================
 WHAT THE SURFACE GOT WRONG, AND IT IS THE REAL LESSON

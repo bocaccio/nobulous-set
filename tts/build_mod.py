@@ -1704,7 +1704,7 @@ def notebook():
          "installed again, and may take either eligible color the second\n"
          "time.\n\n"
          "DIFFICULTY is the 10-card Program mix, Routine / Specialized /\n"
-         "Unstable / Volatile: Easy 5-2-3-0, Standard 2-3-5-0, Hard\n"
+         "Unstable / Volatile: Easy 5-2-3-0, Standard 1-4-5-0, Hard\n"
          "0-4-4-2, Nobulous 0-2-3-5. CHECK THE COLORS after dealing\n"
          "it: each of the four must be a required-color dot on at least\n"
          "two of the 10 Programs, or reshuffle and deal again.\n\n"

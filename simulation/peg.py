@@ -103,7 +103,18 @@ LADDERS = {
     # byte for byte at the same sample, which is the control.
     "NAP": ((64.5, 50.0, 40.0, 21.8), "simulation/napgrid.txt",
             "20,004 games a cell TOTAL - 3,334 an Apprentice - overall"),
-    "AoS": ((66.4, 52.3, 38.2, 24.6), "simulation/aosgrid.txt",
+    # STANDARD STEPPED 52.3 -> 49.7 ON 2026-12-01, the shape question
+    # closing for the second family: the Program mix went 2/3/5/0 ->
+    # 1/4/5/0, one Routine out and one Specialized in. See aos.LEVELS
+    # and simulation/aosshape.txt. Easy, Hard and Nobulous came back
+    # byte for byte in all twelve of their cells, and so did all six
+    # Technicians at the OLD mix, which is the control.
+    #   THIS LADDER IS NOW ON ITS SHAPE FLOOR. shape_error is 7.5 and
+    # shape_floor is 7.5, so over_budget() is empty and no mix with
+    # these two ends can score better - the one family of the three
+    # that can be said of. NAP sits 1.8 above its own floor and BAT is
+    # the target.
+    "AoS": ((66.4, 49.7, 38.2, 24.6), "simulation/aosgrid.txt",
             "20,000 games a TECHNICIAN a cell - six of them, so 120,000 "
             "games - overall"),
 }
@@ -135,6 +146,23 @@ DELIBERATE = {
                      "NOTHING BETWEEN THEM. +1.5 is the smaller miss, so do "
                      "not read it as a rung wanting a tenth off: it wants a "
                      "cell this game does not have. simulation/napshape.txt.",
+    ("AoS", "Easy"): "THE CLASS FLOOR REFUSED THE CELL THAT LANDS, "
+                     "2026-11-27. Jon's ruling is that Specialized AND "
+                     "Unstable deal at all four rungs; 4/6/0/0 reads +0.0 "
+                     "- dead on - and deals no Unstable Program at all, so "
+                     "it was refused and 5/2/3/0 ships at -4.1. Recorded "
+                     "here on 2026-12-01, when the shape question closed "
+                     "and these two ends became the family's only "
+                     "remaining gaps. simulation/aosclass.txt.",
+    ("AoS", "Nobulous"): "THE SAME RULING, the same day: 0/3/0/7 reads "
+                     "+0.6 and deals no Unstable Program, so 0/2/3/5 "
+                     "ships at +3.4. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
+                     "SHAPE FLOOR OF 7.5 rather than 0 - they set the "
+                     "span at 41.8 against the target's 49.3, and "
+                     "shape_floor() is exactly that shortfall. The ladder "
+                     "now sits ON that floor, so these two are the only "
+                     "AoS numbers left to argue about and the argument is "
+                     "the class floor, not the mix.",
 }
 
 # DERIVED, NEVER TYPED. This is the structural half of the fix: there is
@@ -156,17 +184,22 @@ def ladder_steps(figures):
     """The three gaps between rungs - the SHAPE, as against the level.
 
     Worth printing beside the target because the two ends are chased on it.
-    BAT's great third steps 20.1 / 11.9 / 17.3 where NAP steps 14.5 / 14.6 /
-    13.6 and AoS 14.1 / 14.1 / 13.6: BAT's rungs are set by the ROUND LIMIT
-    (12/10/9/8) and a round is not worth the same at every rung, so the
-    ladder it hands the other two to copy is an irregular one. Pegging a
-    LEVEL to it is a different proposition from pegging a SHAPE to it.
-      NOBODY HAS BEEN ASKED WHICH OF THE TWO THE SET WANTS. Summed over the
-    three steps NAP is 12.0 points from the target's shape and AoS 11.9, and
-    both are nearly even ladders where the target is not. The figures above
-    were last wrong on 2026-11-27, when they still described ladders two
-    steps old; a stale step list in a docstring is the same failure this
-    file was written to end, one order of magnitude smaller.
+    BAT's great third steps 20.1 / 11.9 / 17.3, and its rungs are set by the
+    ROUND LIMIT (12/10/9/8) - a round is not worth the same at every rung,
+    so the ladder it hands the other two to copy is an irregular one.
+    Pegging a LEVEL to it is a different proposition from pegging a SHAPE
+    to it.
+      BOTH TUNED FAMILIES HAVE NOW BEEN ASKED WHICH THE SET WANTS, and both
+    answered by moving one rung: NAP's Hard on 2026-11-30 (12.0 -> 8.4) and
+    AoS's Standard on 2026-12-01 (11.9 -> 7.5). Both were nearly even
+    ladders where the target is not, and both now step unevenly after it.
+    AoS IS ON ITS FLOOR and NAP IS 1.8 ABOVE ITS OWN, which shape_floor()
+    below explains; see simulation/napshape.py and aosshape.py.
+      NO STEP LIST IS TYPED HERE ANY MORE, which is the point. It used to
+    carry NAP's and AoS's and they were last wrong on 2026-11-27, when they
+    described ladders two steps old - a stale step list in the docstring of
+    the function that computes step lists. `python peg.py` prints the live
+    ones under every family.
     """
     return tuple(a - b for a, b in zip(figures, figures[1:]))
 

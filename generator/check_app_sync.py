@@ -671,10 +671,19 @@ def options(select_id):
 # lab checks have now outlived the cull by being quiet rather than by being
 # live, and both were found by a ladder moving under them.
 #
-# THE MIX HAS THREE LIVE OWNERS and all three are checked: aos.LEVELS above,
-# the printed table in rules/aos.html above that, and AOS_MIX in
-# tts/lua.lua further down. The options() helper stays because the NRJ arm
-# below still uses it.
+# THE MIX HAS FOUR LIVE OWNERS and all four are checked: aos.LEVELS above,
+# the printed table in rules/aos.html above that, AOS_MIX in tts/lua.lua
+# further down, and THE NOTEBOOK LINE in tts/build_mod.py - "Easy 5-2-3-0,
+# Standard 1-4-5-0, ..." - whose check is beside the NAP one at the mod
+# arm. This paragraph said THREE until 2026-11-30 and was wrong the whole
+# time: the notebook arm was already written and already passing, so
+# nothing failed, and the count in the prose was simply out by one. It cost
+# a Standard mix shipped in three places while the notebook taught the
+# fourth, caught by the check rather than by the comment. THE COMMENT THAT
+# COUNTS OWNERS IS ITSELF AN OWNER; this is the second time that has bitten
+# here - see the FOURTH COPY note above, which was written about exactly
+# this failure and then undercounted in the same breath.
+# The options() helper stays because the NRJ arm below still uses it.
 
 # THE NAP DIFFICULTY LABELS IN THE LAB WERE CHECKED HERE UNTIL 2026-11-25,
 # against a derived "Easy - 4 Cr, 1 Setback" string. The lab is frozen and is
@@ -5738,10 +5747,18 @@ check("no sweep types its own copy of the ladder it is measuring against",
 # of NAP's span, and nothing anywhere could say so.
 #   THE PREDICATE IS A CALL SITE, NOT A NAME. A file satisfies this by
 # CALLING peg's version - assigning it, or invoking it - and fails by
-# carrying a def of its own. napshape's shape_error(steps) is allowed to
-# exist because it takes a step list where peg's takes a ladder, and its
-# CLAIMS assert the two agree; nothing may redefine the floor or the
-# budget.
+# carrying a def of its own. The shape_error(steps) shims are allowed to
+# exist because they take a step list where peg's takes a ladder, and
+# each file's CLAIMS must assert the two agree; nothing may redefine the
+# floor or the budget.
+#   AND "ASSERT THE TWO AGREE" WAS A CLAIM THIS CHECK DID NOT MAKE until
+# 2026-12-01. The sentence above said both files asserted it. napshape.py
+# did; aosshape.py only MENTIONED peg.shape_error, in the docstring of
+# its own copy, and this check asked for neither - so a file could carry
+# a second copy of the arithmetic and pass on a comment. The test below
+# now wants "peg.shape_error(" - an open paren, which a prose mention
+# does not have - which is the whole difference between a name and a
+# call site.
 _shape = []
 for _rel in ("simulation/napshape.py", "simulation/aosshape.py"):
     _src = text(_rel)
@@ -5752,6 +5769,11 @@ for _rel in ("simulation/napshape.py", "simulation/aosshape.py"):
         _shape.append("%s does not call peg.shape_floor" % _rel)
     if "peg.over_budget" not in _src:
         _shape.append("%s does not call peg.over_budget" % _rel)
+    # the open paren is the point: a docstring says peg.shape_error, a
+    # claim says peg.shape_error(LADDER).
+    if "peg.shape_error(" not in _src:
+        _shape.append("%s defines shape_error but never checks it against "
+                      "peg's" % _rel)
 check("the shape arithmetic has one owner as well, and both files call it",
       not _shape, "; ".join(_shape))
 for _fn in ("shape_error", "shape_floor", "over_budget"):

@@ -1,3 +1,83 @@
+STANDARD STEPPED TO 1/4/5/0 AND NOTHING ELSE MOVED, 2026-12-01.  This is
+the SHAPE question closing for AoS - the one HANDOFF.md section 10 carried
+as open after NAP took its own answer on 2026-11-30 - and the argument is
+in simulation/aosshape.py and aosshape.txt.  One card: a Routine out, a
+Specialized in.
+
+  rung        solo    was    change
+  Easy       66.4%  66.4%     same
+  Standard   49.7%  52.3%     -2.6
+  Hard       38.2%  38.2%     same
+  Nobulous   24.6%  24.6%     same
+
+THE LADDER IS NOW ON ITS SHAPE FLOOR, which is the result and is stronger
+than a number: shape_error is 7.5 and peg.shape_floor is 7.5, so
+peg.over_budget() is EMPTY.  The three steps sum to the span, so against
+a target with a wider span they are short in total however they are
+arranged - and summed absolute error equals that shortfall exactly when
+no step exceeds its own target step.  That is now the case: 16.7 / 11.5 /
+13.6 against 20.1 / 11.9 / 17.3, all three at or under.  NO AoS MIX WITH
+THESE TWO ENDS CAN SCORE BETTER THAN THIS, and AoS is the only one of the
+three families of which that can be said - NAP sits 1.8 above its own
+floor because the cell it wanted does not exist, and BAT is the target.
+
+THE CONTROL IS EXACT, which is the only reason to trust the new cells:
+Easy, Hard and Nobulous came back BYTE FOR BYTE in all twelve of their
+cells at the same 20,000 games a Technician, and a separate run of the
+per-Technician check reproduced the OLD mix's six figures exactly too -
+53.2 / 55.1 / 51.8 / 50.0 / 52.7 / 51.2, mean 52.3, spread 5.2.  Same
+seed, same dials, one rung changed.
+
+THE CHEAP SURFACE PREDICTED IT.  aosshape.py measured this mix at 24,000
+games a cell and read 49.6% and 6.0% deal-again against the 49.7% and
+6.0% here.  That surface had also been wrong by a whole band earlier in
+the same study - see aosshape.txt - because aos.run reseeds per call, so
+every mix plays one shared stream and the errors are correlated.  It
+ranks reliably and it cannot place.
+
+AND IT COST A TECHNICIAN AT THE BAND, which is the one thing the shape
+arithmetic could not see coming: ENGINEER READS 46.2%, 0.8 BELOW THE 47%
+FLOOR, where it read 50.0% before.  The spread WIDENED rather than
+translating - 5.2 to 7.1 - so this was not extrapolable from the mean and
+had to be run.  The band pins the MEAN and the mean is 49.7% and inside
+it; the set already carries NAP's Slacker 0.5 below the same floor as a
+live recorded number.  This is the second, and it is the worse of the two.
+
+THE RIVAL WAS 2/5/1/2 AND IT WAS REFUSED KNOWING THAT IT KEEPS ALL SIX
+TECHNICIANS IN BAND - engineer 47.8%, spread 5.3, which is the shipped
+mix's own spread.  It is better on level too, -0.1 against -0.7, and it
+re-deals least of the three at 2.9%.  It was refused on three counts.
+It MISSES THE FLOOR: it measured 50.3% where aosshape.window() put the
+top of Standard's route at 50.1, so its middle step is 12.1 against the
+11.9 allowed and its shape error is 7.9.  That overshoot was PREDICTED -
+the cell stood on the window's top edge with the placement tolerance at
+0.3 and the note shortlisting it said so.  It changes FOUR cards where
+this changes one.  And it costs the rung its character: Unstable drops
+from 5 to 1 at the rung whose identity is Unstable-heavy, and Standard
+would deal as much Volatile as Hard, breaking the ladder's 0/0/2/5
+Volatile run.
+
+WHAT IT COST BESIDES: nothing is reprinted.  All thirty-two Programs are
+already printed eight to a class and the mix is a setup instruction, so
+no card, no PDF page and no overlay changes shape.
+
+AND IT CUT THE DEAL-AGAIN RATE BY MORE THAN HALF, 14.0% to 6.0%, which
+the shape arithmetic had no way to predict and is not a small thing: the
+shipped Standard threw away one setup in seven to COLOR_FLOOR.
+Specialized carries TWO required-colour dots where the other three
+classes carry one, so a mix that buys difficulty by ADDING Specialized
+buys fewer re-deals at the same time.  Difficulty is NOT monotone in
+Specialized and this is why.  Both ends still sit at about one setup in
+four; that is the price of the class floor and this does not add to it.
+
+WHAT TO WATCH AT THE TABLE, because no percentage shows it: STANDARD IS
+NOW THE HARDER HALF OF A SMALL STEP.  Standard to Hard is 11.5 points
+where Easy to Standard is 16.7, so the ladder front-loads its difficulty
+the way BAT's does - that is what pegging to BAT's SHAPE means and it is
+not what pegging four rungs separately produced.  Whether Standard still
+reads as the rung a first-time player should meet is the question the
+next AoS sessions answer, and no run settles it.
+
 TIER III MOVED ON 2026-11-30 AND NOTHING ELSE DID. BACKDOOR_WORTH went
 from ("fork", "garbage") to ("garbage", "root") - the policy was claiming
 one card that is net NEGATIVE on its own, because the pair had been chosen
@@ -34,23 +114,24 @@ a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2
 
                                no NRJ    Tier I   Tier II  Tier III  deal-again
   Easy  5/2/3/0                  66.4%     55.6%     50.5%     54.9%       25.7%
-  Standard  2/3/5/0              52.3%     39.9%     35.1%     38.7%       14.0%
+  Standard  1/4/5/0              49.7%     37.1%     32.8%     35.8%        6.0%
   Hard  0/4/4/2                  38.2%     26.2%     22.9%     25.0%        8.0%
   Nobulous  0/2/3/5              24.6%     15.1%     13.2%     13.9%       25.6%
 
   target          70.5%     50.4%     38.5%     21.2%   simulation/peg.py, BAT's great third, normal wake
-  off             -4.1      +1.9      -0.3      +3.4 
-  steps           14.1      14.1      13.6    target steps 20.1 / 11.9 / 17.3
-  Standard against the community band: 52.3% (in band)
+  off             -4.1      -0.7      -0.3      +3.4 
+  steps           16.7      11.5      13.6    target steps 20.1 / 11.9 / 17.3
+  Standard against the community band: 49.7% (in band)
   the solo ladder is monotone, which is the one shape it must have.
 
   EVERY TECHNICIAN AT STANDARD, 20000 games each.
-    architect     53.2%   in band
-    debugger      55.1%   in band
-    optimizer     51.8%   in band
-    engineer      50.0%   in band
-    operator      52.7%   in band
-    compiler      51.2%   in band
-                   5.2    spread, 50.0 to 55.1
+    architect     51.5%   in band
+    debugger      53.3%   in band
+    optimizer     49.7%   in band
+    engineer      46.2%   0.8 below
+    operator      49.5%   in band
+    compiler      48.3%   in band
+                   7.1    spread, 46.2 to 53.3
 
-  Finished in 4024s.
+  Finished in 3797s.
+exit=0
