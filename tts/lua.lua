@@ -406,9 +406,12 @@ BAT_TYRANT_BAG = { Purple = 2, Blue = 2, Green = 1, Yellow = 1 }
 -- the book may call this dial BUFF HP; what was confused in 2026-11-12
 -- was two STATS and there is one now, so check_app_sync no longer bans
 -- the string in either the book or this notebook. Nothing is renamed
--- yet - the quoted sentence above is also out of date, because the
--- "All four Rats share it" clause left the book in Jon's copyedits of
--- 2026-12-01 and only the one number survives there.
+-- yet. The quoted sentence above is still worded as it was: the "All
+-- four Rats share it" clause left the book in Jon's copyedits of
+-- 2026-12-01 and came back the same day in one clause instead of
+-- three, now reading "All four Rats share it: there is no Health per
+-- Rat, and no Rat is ever knocked out." The loss condition it used to
+-- carry lives under "The Tyrant battle" and is not repeated there.
 --
 -- AND THE CARD IS GONE EVERYWHERE NOW, 2026-11-23. It left the
 -- rulebook's components on 2026-11-22 and build_bat.py the day
