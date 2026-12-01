@@ -124,6 +124,24 @@ LADDERS = {
 # failure was one being read as the other.
 BAT_OVERALL = (40.4, 23.3, 15.4, 7.6)
 
+# AND ONE LADDER IN THE SET IS DELIBERATELY NOT PEGGED HERE, recorded so
+# that nobody applies HOUSE or BAND to it by reflex. The Imposter finale
+# aims at a ladder of its own, because a finale is replayed on its own and
+# the band was set for a campaign game. It is NOT in LADDERS: everything
+# there is printed against HOUSE and off() would be misleading for this
+# one. Asked against BAT it scores 22.7 with a floor of 22.7, which says
+# nothing about the finale and everything about its span - 26.6 where
+# BAT's is 49.3.
+#   aim, measured, where the measurement lives, how, and why not HOUSE.
+UNPEGGED = {
+    "NRJ finale": ((50.0, 40.0, 30.0, 20.0), (48.7, 39.6, 33.0, 22.1),
+                   "simulation/finale.txt",
+                   "6,000 games x 5 seeds = 30,000 a cell, finale.py "
+                   "section 8",
+                   "a finale is replayed on its own, so it is allowed to "
+                   "be a harder thing than a campaign game"),
+}
+
 # RUNGS WHERE A GAP IS DELIBERATE, and the reason it is. The target is a
 # GUIDE AND NOT AN EQUIVALENCE - see the docstring - and it says least at
 # EASY, where an unconditional rate is read against BAT's BEST third and
@@ -204,19 +222,32 @@ def ladder_steps(figures):
     return tuple(a - b for a, b in zip(figures, figures[1:]))
 
 
-def shape_error(figures):
+def _target(target):
+    """The step list to measure a shape against: HOUSE unless one is named.
+
+    ONLY THE FINALE NAMES ONE. It is pegged to its own 50/40/30/20 and not
+    to BAT - see UNPEGGED above - so the three functions below take a
+    target rather than being copied into nrjshape.py with a different
+    constant. The default is None rather than house_tuple() so that HOUSE
+    is read when the function RUNS and never frozen at import time.
+    """
+    return ladder_steps(house_tuple() if target is None else tuple(target))
+
+
+def shape_error(figures, target=None):
     """How far a ladder's three steps are from the target's, summed.
 
     The SHAPE measure, as against off() which is the LEVEL one. Lives here
-    rather than in napshape.py and aosshape.py because both compute it and
-    a second copy of an arithmetic that reads peg.LADDERS is the same
-    failure mode as a second copy of the ladder.
+    rather than in napshape.py, aosshape.py and nrjshape.py because all
+    three compute it, and a second copy of an arithmetic that reads
+    peg.LADDERS is the same failure mode as a second copy of the ladder.
+    `target` defaults to HOUSE; the finale passes its own aim.
     """
     return sum(abs(a - b) for a, b in
-               zip(ladder_steps(figures), ladder_steps(house_tuple())))
+               zip(ladder_steps(figures), _target(target)))
 
 
-def shape_floor(figures):
+def shape_floor(figures, target=None):
     """The best shape_error any ladder with THESE TWO ENDS can reach.
 
     THIS IS WHY A FAMILY CAN BE OUT OF SHAPE WITH NOTHING LEFT TO SPEND,
@@ -239,12 +270,20 @@ def shape_floor(figures):
     which no single move was obliged to reach. Nobody noticed because
     nothing computed the floor until AoS was asked the same question on
     2026-11-30 and its answer turned out to be the floor itself.
+
+    AND IT SETTLES A QUESTION BY MAKING IT EMPTY, 2026-12-01. Asked
+    against HOUSE, the NRJ finale scores 22.7 and its floor is 22.7 - the
+    whole of it is the span gap, 26.6 against 49.3 - so there is no move
+    in that reading at all and the figure is not a defect. Against the aim
+    the finale is actually pegged to, it scores 5.2 with a floor of 3.4.
+    A SHAPE ERROR IS ONLY EVER A STATEMENT ABOUT A PAIR, ladder and
+    target, which is why `target` is a parameter and not a constant.
     """
-    return max(0.0, sum(ladder_steps(house_tuple()))
+    return max(0.0, sum(_target(target))
                - (figures[0] - figures[-1]))
 
 
-def over_budget(figures, tol=0.05):
+def over_budget(figures, tol=0.05, target=None):
     """Which steps exceed their own target step, and by how much.
 
     The whole of the distance from shape_floor(): a ladder is on its floor
@@ -254,8 +293,7 @@ def over_budget(figures, tol=0.05):
     the first or third.
     """
     return [(i, s - t) for i, (s, t)
-            in enumerate(zip(ladder_steps(figures),
-                             ladder_steps(house_tuple())))
+            in enumerate(zip(ladder_steps(figures), _target(target)))
             if s - t > tol]
 
 
@@ -285,7 +323,12 @@ def provenance():
         if lvl not in LEVELS:
             bad.append("DELIBERATE names rung %s, which is not a level"
                        % lvl)
-    for name, (figs, rel, _how) in sorted(LADDERS.items()):
+    checkable = [(n, f, r) for n, (f, r, _h) in LADDERS.items()]
+    # THE UNPEGGED LADDERS ARE CHECKED ON THEIR MEASURED FIGURES, not on
+    # their aims: an aim is a decision and belongs here, a measurement is
+    # a reading and belongs in the file that took it.
+    checkable += [(n, m, r) for n, (_a, m, r, _h, _w) in UNPEGGED.items()]
+    for name, figs, rel in sorted(checkable):
         path = os.path.join(root, rel.replace("/", os.sep))
         if not os.path.exists(path):
             bad.append("%s: %s is missing" % (name, rel))
@@ -337,6 +380,29 @@ def main():
             print("  %s %s, %+.1f: %s"
                   % (fam, lvl, off(LADDERS[fam][0])[LEVELS.index(lvl)],
                      DELIBERATE[(fam, lvl)]))
+        print("")
+    if UNPEGGED:
+        print("NOT PEGGED HERE - and the band does not apply to these:")
+        for name in sorted(UNPEGGED):
+            aim, got, rel, how, why = UNPEGGED[name]
+            print("  %s aims at %s, measured in %s"
+                  % (name, " / ".join("%.0f%%" % v for v in aim), rel))
+            print("    reads    %s      %s"
+                  % (" / ".join("%.1f%%" % v for v in got), how))
+            print("    off      %s"
+                  % " / ".join("%+.1f" % (g - a) for g, a in zip(got, aim)))
+            print("    steps of %4.1f / %4.1f / %4.1f  against its own "
+                  "%4.1f / %4.1f / %4.1f"
+                  % (ladder_steps(got) + ladder_steps(aim)))
+            print("    shape %.1f, floor %.1f, over budget %s"
+                  % (shape_error(got, aim), shape_floor(got, aim),
+                     [(i, round(d, 1))
+                      for i, d in over_budget(got, target=aim)] or "none"))
+            print("    asked against HOUSE instead: shape %.1f, floor "
+                  "%.1f - the whole of it is the span, so there is no "
+                  "move in that reading"
+                  % (shape_error(got), shape_floor(got)))
+            print("    why not HOUSE: %s" % why)
         print("")
     print("Standard against the band: " + ", ".join(
         "%s %.1f%% (%s)" % (n, LADDERS[n][0][1], in_band(LADDERS[n][0][1]))

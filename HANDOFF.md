@@ -1076,21 +1076,70 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
-- **THE SHAPE QUESTION IS CLOSED FOR BOTH TUNED FAMILIES, AND AoS IS ON
-  ITS FLOOR.** NAP's Hard rung stepped to 3 Setbacks on 2026-11-30,
-  taking its shape error 12.0 to 8.4; AoS's Standard stepped 2/3/5/0 to
-  1/4/5/0 on 2026-12-01, taking its 11.9 to **7.5, which is exactly the
-  floor its own span allows** - `peg.over_budget()` is empty, every step
-  at or under its target step, so **no AoS mix with these two ends can
-  score better**. AoS is the only family of the three of which that can
-  be said: NAP sits 1.8 above its floor because the cell it wanted does
-  not exist, and BAT is the target. The arithmetic is one line and lives
-  in `peg.shape_floor` - the three steps sum to the span, so a ladder
-  shorter than the target is short of its steps in total however they
-  are arranged. **Nothing on either ladder is left to spend on shape.**
-  The target is `simulation/peg.py`, BAT's great third on the normal
-  wake. `python peg.py` prints all of this, including the deliberate
-  gaps; do not retype it.
+- **THE SHAPE QUESTION HAS NOW BEEN PUT TO ALL THREE FAMILIES AND IS
+  CLOSED, AND AoS IS ON ITS FLOOR.** NAP's Hard rung stepped to 3
+  Setbacks on 2026-11-30, taking its shape error 12.0 to 8.4; AoS's
+  Standard stepped 2/3/5/0 to 1/4/5/0 on 2026-12-01, taking its 11.9 to
+  **7.5, which is exactly the floor its own span allows** -
+  `peg.over_budget()` is empty, every step at or under its target step,
+  so **no AoS mix with these two ends can score better**. AoS is the only
+  pegged family of which that can be said: NAP sits 1.8 above its floor
+  because the cell it wanted does not exist, and BAT is the target. The
+  arithmetic is one line and lives in `peg.shape_floor` - the three steps
+  sum to the span, so a ladder shorter than the target is short of its
+  steps in total however they are arranged. **Nothing on either pegged
+  ladder is left to spend on shape.** The target is `simulation/peg.py`,
+  BAT's great third on the normal wake. `python peg.py` prints all of
+  this, including the deliberate gaps; do not retype it.
+
+- **NRJ WAS ASKED THE SAME QUESTION ON 2026-12-01 AND ITS ANSWER IS A
+  RULES QUESTION, NOT A NUMBER. Nothing shipped.**
+  `simulation/nrjshape.py` and `nrjshape.txt`. Three things came out of
+  it and the third is the one that needs you:
+  - **Most of NRJ cannot be asked.** The campaign TIERS have no declared
+    win-rate aim anywhere - only structural constraints (monotone, every
+    tier below its own solo cell, Tier III above Tier II). A shape error
+    is the distance between one ladder's steps and *a target's*, so with
+    no target the question is ill-posed, and inventing a target to
+    measure against is the failure `peg.py` exists to prevent. **Do not
+    quote a tier figure as a shape error.**
+  - **The finale is already ON BAT's floor, at 22.7, and that is not a
+    defect.** It aims at **50/40/30/20 by decision**, not at the 47-57%
+    band, because a finale is replayed on its own. Every one of its steps
+    is already under its BAT step, so the whole 22.7 is the SPAN - 26.6
+    against 49.3 - and asking it for BAT's shape is asking it to stop
+    being a 50/40/30/20 ladder. `peg.UNPEGGED` now records the aim, the
+    sample and that reason, because `peg.py` said nothing about the
+    finale at all and the band could have been applied to it by reflex.
+  - **Against its own aim it is 1.8 above its floor, all of it in step
+    three** - Hard to Nobulous is 10.9 where 10.0 is allowed - and
+    **whether that 1.8 can be spent depends on a rule whose code and
+    comment disagree.** `check_app_sync.py`'s "no rung starts with
+    nothing the opening window can apply" ASSERTS `y <= 3 and g <= 3`
+    (keep a yellow **and** a green) while its comment justifies only
+    forbidding **both** being gone. The attention opens on Yellow with a
+    Yellow+Green window, so emptying all four green while keeping yellows
+    still leaves something to apply - **the code is stricter than the
+    harm it cites, and that is what decides the answer:**
+
+    | rule | dice cap | spreads at 14 | cells in Hard's window |
+    | --- | --- | --- | --- |
+    | code (keep a yellow AND a green) | 14 | 1, `3/3/4/4` | **none** |
+    | comment (only both gone is bad) | 15 | 7 | **five** |
+
+    Under the code there is **no move**: `3/3/4/4` is the only 14-dice
+    spread, 14 is the cap, a rung cannot take fewer dice to get harder,
+    so Hard's only axis is Health - whose step there is **10.9**, twelve
+    times the 0.9 wanted. The 1.8 is then granularity, exactly as NAP's
+    +1.5 is. Under the comment, five 14-dice spreads land in Hard's
+    window of 29.6-32.1%. **The recommendation is to leave it** - 0.9
+    points of shape against a rules change, a broken shared dice row and
+    a second dice row in four files - **but the question is yours.** If
+    the rule ever loosens, the cell is `3/4/4/3` at 31.9%: one die moved
+    purple to green, it empties green rather than the yellow the wheel
+    opens on, and it sits 1.2 inside the window instead of on an edge.
+    Measured at the published 30,000 games a cell; the harness reproduced
+    the shipped Hard at 33.0% to the tenth.
 
 - **AoS'S SHAPE MOVE COST A TECHNICIAN AT THE BAND, and that is the live
   number it leaves.** Engineer reads **46.2% at Standard, 0.8 below the

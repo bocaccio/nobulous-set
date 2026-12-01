@@ -1,0 +1,254 @@
+DOES NRJ WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL - the run of record,
+2026-12-01.  NOTHING HERE SHIPS.
+
+    python nrjshape.py
+    python nrjshape.py cells        # re-measure Hard's reachable cells
+
+The third and last family to be asked.  napshape.txt closed it for NAP on
+2026-11-30 and aosshape.txt for AoS on 2026-12-01, both by moving one
+rung.  NRJ's answer is of a different kind: most of NRJ cannot be asked
+at all, the part that can has no move under the rule as written, and
+whether a move exists is a RULES question rather than a measurement.
+
+==========================================================================
+THE ANSWER IN FIVE LINES
+==========================================================================
+
+  Most of NRJ has no target, so the question is ILL-POSED there - the
+  campaign tiers have structural constraints and no win-rate aim.  The
+  ONE NRJ ladder with an aim is the Imposter finale, and it aims at
+  50/40/30/20 by decision, NOT at BAT.  Against BAT it is already ON its
+  floor at 22.7, so that reading has no move in it.  Against its own aim
+  1.8 is available and all of it is step three.  WHETHER A CELL EXISTS TO
+  SPEND IT ON DEPENDS ON A RULE WHOSE CODE AND COMMENT DISAGREE: under the
+  code, no; under the comment, five cells.  That is the question for Jon.
+
+==========================================================================
+WHY MOST OF NRJ CANNOT BE ASKED
+==========================================================================
+
+"NRJ" is the campaign supplement and covers two different things.
+
+THE TIER STRUCTURE - Tier I / II / III over NAP, AoS and BAT - has NO
+declared win-rate aim anywhere in the repository.  What it has is
+STRUCTURAL constraints, and they are real but they are not a target:
+monotone, every tier below its own solo cell, Tier III above Tier II, and
+"a tier standing ABOVE its solo cell is the one shape a tier may never
+have" (nap.py).  A shape error is the summed distance between one
+ladder's three steps and ANOTHER'S, so with no target step list there is
+nothing to subtract.  The question would have to begin by inventing a
+target, and inventing a target to measure against is the exact failure
+peg.py was written to end.  SO IT IS NOT ASKED HERE, and a tier figure
+should not be quoted as a shape error.
+
+THE IMPOSTER FINALE has four difficulties and an explicit four-rung aim,
+so it is the one NRJ ladder the question fits.  Note that nrj.py is
+SUPERSEDED - its own docstring says so - and finale.py is the shipping
+model; a shape figure computed off nrj.py would describe the nine-attempt
+Suspicion finale that was replaced on 2026-10-29.
+
+==========================================================================
+AND THE FINALE IS NOT PEGGED TO BAT, BY DECISION
+==========================================================================
+
+It aims at 50 / 40 / 30 / 20 and not at the 47-57% community band,
+because a finale is replayed on its own and the band was set for a
+campaign game.  peg.py said NOTHING about the finale until today, so a
+reader could have applied HOUSE or BAND to it by reflex; peg.UNPEGGED now
+records the aim, the measurement, the sample and that reason, and
+provenance() checks the measured figures against finale.txt the same way
+it checks the three pegged ladders.  It is deliberately NOT in LADDERS,
+because everything there is printed against HOUSE and off() would be
+misleading for this one.
+
+  aim      50%   / 40%   / 30%   / 20%     steps 10.0 / 10.0 / 10.0
+  reads    48.7% / 39.6% / 33.0% / 22.1%   steps  9.1 /  6.6 / 10.9
+  off      -1.3  / -0.4  / +3.0  / +2.1    finale.txt section 8
+
+==========================================================================
+READING ONE - BAT'S SHAPE.  NO MOVE, AND NO GAMES NEEDED
+==========================================================================
+
+  shape 22.7, floor 22.7, available 0.0, over budget NONE.
+
+The finale is ALREADY on its floor against BAT, and that is not a
+compliment - it is what the arithmetic says whenever a ladder is simply
+shorter than its target in every step.  The three steps sum to the span,
+so against a wider-spanned target they are short in total however they
+are arranged, with equality exactly when no step exceeds its own target
+step.  Every finale step is under its BAT step (9.1 against 20.1, 6.6
+against 11.9, 10.9 against 17.3), so the 22.7 is the span and nothing
+else: 26.6 against 49.3, and 49.3 - 26.6 = 22.7 exactly.
+
+SO ASKING THE FINALE FOR BAT'S SHAPE IS NOT ASKING IT TO REARRANGE
+ANYTHING.  It is asking it to stop being a 50/40/30/20 ladder and become
+a 49-point one, which is a RE-PEG and not a shape move.  That is refused
+on the grounds already recorded: a finale is replayed on its own.
+THE 22.7 IS NOT A DEFECT and should never be quoted as one.
+
+==========================================================================
+READING TWO - ITS OWN SHAPE.  1.8 AVAILABLE, ALL OF IT STEP THREE
+==========================================================================
+
+  shape 5.2, floor 3.4, available 1.8, over budget [(step three, 0.9)]
+
+The aim steps EVENLY, 10 / 10 / 10, where BAT does not - so unlike NAP
+and AoS, which were even ladders chasing an uneven target, the finale is
+an uneven ladder chasing an even one.  Steps one and two are 9.1 and 6.6,
+both under.  Step three is 10.9 where 10.0 is allowed.  So:
+
+    THE ONLY SHAPE QUESTION THE FINALE HAS IS WHETHER HARD AND NOBULOUS
+    COME 0.9 POINTS CLOSER TOGETHER.
+
+The floor of 3.4 is the span again - 26.6 against the aim's 30.0 - and
+the ends are not part of the question.
+
+HARD'S WINDOW IS 29.6% TO 32.1%, and only Hard can carry this budget
+because it is the only rung that is a neighbour of the over-budget step
+on both sides.  Holding the other three still, Hard must fall by between
+0.9 and 3.4 to put every step at or under its aim.  Hard reads 33.0%,
+which is 0.9 above the top.
+  AND HARD'S OWN AIM OF 30.0% IS INSIDE THAT WINDOW, so shape and level
+want the same thing at the same rung.  That is now three for three - NAP's
+Hard, AoS's Standard by the same logic, and this - and all three times it
+has been a middle rung, because a middle rung is the only kind that both
+an end's step and its own step can be argued from.
+
+==========================================================================
+AND THEN THE RULE DECIDES IT, WHICH IS THE PART THAT IS NOT A NUMBER
+==========================================================================
+
+generator/check_app_sync.py, "no rung starts with nothing the opening
+window can apply".  Its CODE and its COMMENT do not say the same thing:
+
+  the code     all(c[0] < 4 and c[1] < 4 ...)
+               -> y <= 3 AND g <= 3: every rung keeps a yellow AND a
+                  green.  Dice cap 14, and (3,3,4,4) is the ONLY spread
+                  at 14.
+  the comment  "a rung that exhausts all four yellow AND all four green
+               begins holding only the red die and session 1 is skipped
+               rather than hard"
+               -> only y = 4 AND g = 4 is harmful.  Cap 15, with SEVEN
+                  spreads at 14 and two at 15.
+
+THE CODE IS STRICTER THAN THE HARM IT CITES.  The attention opens on
+Yellow with a Yellow+Green window, so a rung that empties all four GREEN
+while keeping yellows still has something it may apply; the harm the
+paragraph describes needs BOTH colours gone.  The stronger rule may well
+be the one wanted - it is cleaner to state, it is what the ladder was cut
+under on 2026-11-16, and it is what ships - but it is not free, because
+
+    THE RULE IS WHAT DECIDES WHETHER THE FINALE CAN REACH ITS OWN FLOOR.
+
+  UNDER THE CODE'S RULE THERE IS NO MOVE.  14 is the cap, (3,3,4,4) is
+  the only spread there, and a rung cannot take FEWER dice to get harder.
+  So Hard's only remaining axis is Health, and its step there is 10.9 -
+  33.0% at 4 HP, 22.1% at 3 - which is TWELVE TIMES the 0.9 wanted.  The
+  1.8 is then granularity and not a design choice, exactly as NAP's +1.5
+  overshoot is, and it should be recorded the same way rather than read as
+  a rung waiting to be fixed.
+
+  UNDER THE COMMENT'S RULE FIVE CELLS REACH IT.  Measured at the
+  published 30,000 games a cell:
+
+    y  g  b  p      n      win  strict? in window?
+    3  4  3  4     14    31.6%       NO YES
+    2  4  4  4     14    31.7%       NO YES
+    3  4  4  3     14    31.9%       NO YES
+    4  3  4  3     14    32.0%       NO YES
+    4  2  4  4     14    32.1%       NO YES
+    4  3  3  4     14    32.2%       NO
+    3  3  4  4     14    33.0%      yes          <- ships
+    4  3  4  4     15    27.1%       NO
+    3  4  4  4     15    27.3%       NO
+
+  THE SHIPPED SPREAD IS THE EASIEST OF THE SEVEN AT 14 DICE, which is the
+  rule's own argument arriving as a measurement: keeping one yellow AND
+  one green - exactly the opening window - is worth about 1.1 points over
+  the next-easiest spread.  And the 15-dice cells overshoot the window's
+  BOTTOM by more than two points, so even the looser cap does not offer a
+  total-dice move; every cell that reaches the window does it by moving a
+  die BETWEEN colours at 14.
+
+==========================================================================
+IF THE RULE EVER LOOSENS, (3,4,4,3) IS THE CELL - AND IT HAS A COST
+==========================================================================
+
+THE FIVE ARE NOT INTERCHANGEABLE, which no win rate shows.  Three empty
+all four GREEN and two empty all four YELLOW, and the attention wheel
+OPENS on yellow - so the two that empty yellow are the more dangerous
+pair whatever they measure, and they should not be chosen on a tenth of a
+point.  Of the three that empty green, (3,4,4,3) at 31.9% is the one to
+take: it is ONE DIE moved from purple to green off the shipped spread,
+same total, and it sits 1.2 points inside the window rather than on an
+edge - which is the mistake aosshape.txt records its rival making.
+It would take Hard from +3.0 to +1.9 on level as well.
+
+BUT IT BREAKS THE DICE ROW THE TOP THREE RUNGS SHARE, and that is a real
+cost the arithmetic cannot see.  Standard, Hard and Nobulous all deal
+(3,3,4,4) today and that is deliberate: the table's story is that the
+dice run out and after that it costs you Health.  Giving Hard a spread of
+its own muddies that story for 0.9 points of shape and 1.1 of level, and
+it would also put a SECOND dice row into the four files that carry the
+ladder - the rulebook's own table, finale.py, tts/lua.lua and
+check_app_sync.py's typed copy.
+
+SO THE RECOMMENDATION IS: LEAVE IT, AND RECORD THE 1.8 AS GRANULARITY,
+unless the y/g rule is loosened for reasons of its own.  The shape gain
+is 0.9 points on a 10-point step, against a rules change, a broken shared
+row and a new dice row in four files.  If the rule does loosen later, the
+cell is already measured and named here.
+
+==========================================================================
+ONE BUG FOUND IN THE CHECK ITSELF, AND FIXED
+==========================================================================
+
+The same code-versus-comment confusion was in that check TWICE.  Its
+assertion is strict - all(c[0] < 4 and c[1] < 4) - and fails if EITHER
+colour is gone.  Its failure MESSAGE listed only rungs with BOTH gone:
+
+    [l for l, c in LADDER if c[0] >= 4 and c[1] >= 4]
+
+So a rung at (4,3,4,3) failed the check and reported "y/g fully exhausted
+at: []" - an empty list, naming nothing, on a check that had just failed.
+The message is now the negation of its own assertion and prints the
+offending rungs with their spreads.  NO RULE CHANGED: the test asserts
+exactly what it asserted before, and which rule it SHOULD assert is the
+open question above.
+
+==========================================================================
+WHAT WAS DONE TO peg.py, AND WHY IT WAS NECESSARY
+==========================================================================
+
+peg.shape_error, peg.shape_floor and peg.over_budget now take an OPTIONAL
+target, defaulting to HOUSE exactly as before.  Without it there was no
+way to ask the finale the shape question except by writing a second copy
+of the arithmetic into nrjshape.py with a different constant in it - and
+a second copy of an arithmetic that reads peg.LADDERS is the failure
+peg.shape_floor's own docstring forbids, the one that hid NAP's floor for
+a day.  check_app_sync.py's one-owner check already demands that every
+shape file CALL peg's versions rather than define its own, and nrjshape.py
+is now in that check and in the no-typed-ladder table beside it.
+
+A SHAPE ERROR IS ONLY EVER A STATEMENT ABOUT A PAIR, ladder and target.
+That was implicit while all three families shared one target and it stops
+being implicit the moment a fourth ladder has its own - which is why the
+22.7 against BAT and the 5.2 against its own aim are both correct and
+describe different questions.
+
+==========================================================================
+WHAT IS NOT SETTLED
+==========================================================================
+
+THE y/g RULE, which is a rules question and not a measurement.  Should a
+rung be allowed to exhaust all four of one colour so long as the other
+remains?  The harm on record needs both gone.  The answer decides whether
+the finale can reach its own shape floor, and nothing else in the set
+depends on it.
+
+AND WHETHER 0.9 POINTS IS WORTH ASKING ABOUT AT ALL.  The finale's aim is
+a round 50/40/30/20 and its rungs land -1.3 / -0.4 / +3.0 / +2.1; the
+worst of those is Hard at +3.0, and the shape move would take it to
++1.9.  A ladder whose largest miss is three points on a replayable
+finale may simply be finished.  The arithmetic says where the 1.8 is; it
+does not say the 1.8 matters.

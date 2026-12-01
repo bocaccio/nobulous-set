@@ -1703,10 +1703,25 @@ check("nrj.html prints the Health column",
 # is skipped rather than hard. This is the same argument the rulebook
 # already makes for the red die one session further on, and it is what
 # caps the dice at fourteen and pushes the last two rungs onto Health.
+#   WHAT THIS ENFORCES IS STRICTER THAN WHAT THAT PARAGRAPH ARGUES, and
+# the difference is a live rules question raised on 2026-12-01 - see
+# simulation/nrjshape.txt. The harm described needs BOTH colours gone;
+# the test below rejects EITHER being gone, which is the stronger rule
+# "every rung keeps a yellow and a green". The stronger rule is what the
+# ladder was cut under and what ships, so it stands here unchanged until
+# Jon says otherwise - but it is not a free choice: it caps the dice at
+# FOURTEEN, which makes (3,3,4,4) the only 14-dice spread there is, which
+# leaves Hard nothing but Health, whose step there is 10.9. Under the
+# looser reading four 14-dice spreads land inside the window that would
+# put the finale on its own shape floor. The rule decides the answer.
+#   AND THE MESSAGE USED TO CONTRADICT THE TEST: it listed only rungs
+# with BOTH colours gone, so a rung at (4,3,4,3) failed this check and
+# reported an EMPTY list, naming nothing. The predicate below is now the
+# negation of the assertion, which is what a diagnostic has to be.
 check("no rung starts with nothing the opening window can apply",
       all(c[0] < 4 and c[1] < 4 for _lvl, c in LADDER),
-      "y/g fully exhausted at: %r"
-      % ([l for l, c in LADDER if c[0] >= 4 and c[1] >= 4],))
+      "every rung must keep a yellow AND a green; exhausted at: %r"
+      % ([(l, c) for l, c in LADDER if not (c[0] < 4 and c[1] < 4)],))
 check("and nobody exhausts the single red die",
       "red" not in sim[sim.index("TIRED_COLOURS"):
                        sim.index("START_TIRED = ")])
@@ -5759,7 +5774,14 @@ for _rel, _name, _want in (
         # outside this table.
         ("simulation/napshape.py", "SHIPPED", "SHIPPED = dict(nap.LEVELS)"),
         ("simulation/aosshape.py", "SHIPPED", "SHIPPED = dict(aos.LEVELS)"),
-        ("simulation/aosgrid.py", "ORDER", "ORDER = tuple(aos.LEVEL_NAMES)")):
+        ("simulation/aosgrid.py", "ORDER", "ORDER = tuple(aos.LEVEL_NAMES)"),
+        # ADDED 2026-12-01 with the NRJ shape question. nrjshape.py reads
+        # the finale's dice rows to decide which spreads a rung MAY deal,
+        # and a typed copy there would widen or narrow the legal set
+        # silently - the same risk the two shape files above carry, with
+        # a different owner: finale.LADDER, not a LEVELS dict.
+        ("simulation/nrjshape.py", "SHIPPED",
+         "SHIPPED = dict(finale.LADDER)")):
     if py_tables(_rel).get(_name) is not None:
         _copies.append("%s types %s" % (_rel, _name))
     elif _want not in text(_rel):
@@ -5790,7 +5812,14 @@ check("no sweep types its own copy of the ladder it is measuring against",
 # does not have - which is the whole difference between a name and a
 # call site.
 _shape = []
-for _rel in ("simulation/napshape.py", "simulation/aosshape.py"):
+for _rel in ("simulation/napshape.py", "simulation/aosshape.py",
+             # ADDED 2026-12-01. nrjshape.py aliases peg's three
+             # functions outright rather than keeping a shim, so for it
+             # the claim is identity and not agreement - but it is in
+             # this check for the same reason: the day it grows a local
+             # def is the day the finale's floor can drift from the
+             # other three families' without anything failing.
+             "simulation/nrjshape.py"):
     _src = text(_rel)
     for _fn in ("shape_floor", "over_budget"):
         if ("def %s(" % _fn) in _src and ("peg.%s" % _fn) not in _src:
@@ -5804,7 +5833,7 @@ for _rel in ("simulation/napshape.py", "simulation/aosshape.py"):
     if "peg.shape_error(" not in _src:
         _shape.append("%s defines shape_error but never checks it against "
                       "peg's" % _rel)
-check("the shape arithmetic has one owner as well, and both files call it",
+check("the shape arithmetic has one owner as well, and all three files call it",
       not _shape, "; ".join(_shape))
 for _fn in ("shape_error", "shape_floor", "over_budget"):
     check("...and peg.py still defines %s" % _fn,
