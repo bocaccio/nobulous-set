@@ -171,6 +171,61 @@ def ladder_steps(figures):
     return tuple(a - b for a, b in zip(figures, figures[1:]))
 
 
+def shape_error(figures):
+    """How far a ladder's three steps are from the target's, summed.
+
+    The SHAPE measure, as against off() which is the LEVEL one. Lives here
+    rather than in napshape.py and aosshape.py because both compute it and
+    a second copy of an arithmetic that reads peg.LADDERS is the same
+    failure mode as a second copy of the ladder.
+    """
+    return sum(abs(a - b) for a, b in
+               zip(ladder_steps(figures), ladder_steps(house_tuple())))
+
+
+def shape_floor(figures):
+    """The best shape_error any ladder with THESE TWO ENDS can reach.
+
+    THIS IS WHY A FAMILY CAN BE OUT OF SHAPE WITH NOTHING LEFT TO SPEND,
+    and it is one line of arithmetic. The three steps sum to the SPAN -
+    Easy minus Nobulous - so against a target with a wider span they are
+    short by (target span - span) in total however they are arranged.
+    Summed absolute error is at least that shortfall, with equality
+    exactly when no step exceeds its own target step. So:
+
+      * a ladder shorter than the target has a shape error it cannot beat
+        without moving an END, and
+      * the floor is a PLATEAU, not a point - every arrangement with each
+        step at or under its target step scores the same.
+
+    IT EXPLAINS A FIGURE THAT WAS ALREADY PUBLISHED. napshape.py's
+    arithmetic promised NAP 6.6 if Hard stepped and the move measured 8.4,
+    which read as the surface overshooting a cell - and it was that, but
+    6.6 is ALSO exactly NAP's floor by this formula. The promise was never
+    "the shape error after this move"; it was "the best this span allows",
+    which no single move was obliged to reach. Nobody noticed because
+    nothing computed the floor until AoS was asked the same question on
+    2026-11-30 and its answer turned out to be the floor itself.
+    """
+    return max(0.0, sum(ladder_steps(house_tuple()))
+               - (figures[0] - figures[-1]))
+
+
+def over_budget(figures, tol=0.05):
+    """Which steps exceed their own target step, and by how much.
+
+    The whole of the distance from shape_floor(): a ladder is on its floor
+    when this is empty. Printing it is usually more useful than printing
+    the error, because it says WHICH step to argue about - AoS's 4.4 points
+    of available improvement are entirely its middle step, and no part of
+    the first or third.
+    """
+    return [(i, s - t) for i, (s, t)
+            in enumerate(zip(ladder_steps(figures),
+                             ladder_steps(house_tuple())))
+            if s - t > tol]
+
+
 def in_band(pct):
     """Where one win rate sits against the community band."""
     lo, hi = BAND

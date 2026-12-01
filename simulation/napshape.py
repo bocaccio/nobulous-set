@@ -17,11 +17,23 @@ from peg.py in front of you.
 
 WHAT THE MOVE DID, measured at the published 20,004 games a cell in
 napgrid.txt: Hard 35.4% -> 40.0%, shape error 12.0 -> 8.4, and Hard's
-off figure -3.1 -> +1.5.  THE PROMISED 6.6 WAS NEVER AVAILABLE and that
-is the one thing the arithmetic below cannot tell you: the demand is
-38.5% and the nearest cell overshoots it, because the board has no cell
-between 5/4's 35.4 and 5/3's 40.0.  The miss is recorded in
-peg.DELIBERATE so that nobody reads +1.5 as a rung wanting a tenth off.
+off figure -3.1 -> +1.5.  The demand was 38.5% and the nearest cell
+overshoots it, because the board has no cell between 5/4's 35.4 and
+5/3's 40.0; the miss is recorded in peg.DELIBERATE so that nobody reads
++1.5 as a rung wanting a tenth off.
+
+AND THE 6.6 MEANT SOMETHING ELSE, found on 2026-11-30 when AoS was asked
+the same question and peg.shape_floor() was written to answer it.  6.6 IS
+NAP'S FLOOR - the best shape error this span allows, whatever the cells -
+and not a prediction that one move would reach it.  Both readings fit the
+sentence "that would halve the shape error, 12.0 to 6.6", only one is
+what the formula says, and nothing computed the formula until the other
+family needed it.  So the 8.4 is a rung sitting 1.8 above a bound, not a
+promise broken: floor_error() derives the 6.6 and over_budget() puts the
+whole 1.8 on the THIRD step, Hard to Nobulous at 18.2 against a target
+17.3, which is the overshoot showing up in the one place it can.  The
+first two steps are under their target steps, so NO FURTHER MOVE AT HARD
+CAN HELP - the next point of shape would have to come from an END.
 
 THE LEVEL QUESTION CLOSED ON 2026-11-27 AND THIS WAS THE OTHER HALF.  The
 target is simulation/peg.py - BAT's great third on the normal wake, and
@@ -112,6 +124,10 @@ NAMES = ("Easy", "Standard", "Hard", "Nobulous")
 TIERS = ("none", "I", "II", "III")
 SHIPPED = dict(nap.LEVELS)
 
+# peg.py owns the shape arithmetic as of 2026-11-30 - see its
+# shape_floor() - so this file calls it rather than keeping a second copy.
+over_budget = peg.over_budget
+
 # DERIVED, NOT TYPED - the whole point of peg.py.
 TARGET = peg.house_tuple()
 TARGET_STEPS = peg.ladder_steps(TARGET)
@@ -133,8 +149,32 @@ REACH_TOL = 1.5
 
 
 def shape_error(steps):
-    """Summed distance from the target's three steps - the shape, not level."""
+    """Summed distance from the target's three steps - the shape, not level.
+
+    peg.shape_error is the owner and takes a LADDER; this takes STEPS,
+    because the ladders measured here are built step-wise.  The two agree
+    by construction, and CLAIMS asserts the figure either way.
+    """
     return sum(abs(a - b) for a, b in zip(steps, TARGET_STEPS))
+
+
+def floor_error():
+    """The best shape error NAP's span allows, and WHERE 6.6 CAME FROM.
+
+    Added 2026-11-30, after AoS was asked the same question this file
+    asked and the answer turned out to be its floor.  peg.shape_floor has
+    the arithmetic; the point for this file is that THE 6.6 ITS DOCSTRING
+    PROMISED IS NAP'S FLOOR, not a prediction that one move would reach
+    it.  Both readings fit the sentence "that would halve the shape error,
+    12.0 to 6.6" and only one of them is what the formula says, which is
+    why the measured 8.4 read as a disappointment rather than as a rung
+    landing 1.8 above a bound nobody had computed.
+      WHAT IS LEFT IS THE THIRD STEP.  over_budget() puts the whole 1.8 on
+    Hard to Nobulous, 18.2 against a target 17.3 - the overshoot, in the
+    one place it can show up - and the first and second steps are under
+    their target steps, so no further move at Hard can help.
+    """
+    return peg.shape_floor(NAP_NOW)
 
 
 # EVERY FIGURE THIS FILE'S DOCSTRING TYPES, AS A PREDICATE.  The docstring
@@ -173,6 +213,16 @@ CLAIMS = (
     ("and the 5.6 points left over are the FIRST step, Easy's own gap",
      lambda: round(abs(peg.ladder_steps(NAP_NOW)[0] - TARGET_STEPS[0]), 1)
      == 5.6 and ("NAP", "Easy") in peg.DELIBERATE),
+    ("6.6 was NAP'S FLOOR, which is why one move could not reach it",
+     lambda: round(floor_error(), 1) == 6.6),
+    ("and the 1.8 it sits above that floor is all the THIRD step",
+     lambda: [(i, round(d, 1)) for i, d in over_budget(NAP_NOW)]
+     == [(2, 0.9)]
+     and round(shape_error(peg.ladder_steps(NAP_NOW)) - floor_error(), 1)
+     == 1.8),
+    ("peg.py owns the shape arithmetic and agrees with this file",
+     lambda: round(peg.shape_error(NAP_NOW), 1)
+     == round(shape_error(peg.ladder_steps(NAP_NOW)), 1)),
     ("pinning Easy and Standard wants Nobulous 28.9%, +7.7 off",
      lambda: round(_demand_soft()[3], 1) == 28.9
      and round(_demand_soft()[3] - TARGET[3], 1) == 7.7),

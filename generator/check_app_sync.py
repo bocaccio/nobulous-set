@@ -5712,6 +5712,14 @@ for _rel, _name, _want in (
         # two re-pegs stale by the time anyone looked.
         ("simulation/napladder.py", "SHIPPED", "SHIPPED = dict(nap.LEVELS)"),
         ("simulation/aosends.py", "SHIPPED", "SHIPPED = dict(aos.LEVELS)"),
+        # ADDED 2026-11-30 with the shape question. Both shape files read
+        # the shipped ladder to decide what a rung MAY hold - napshape's
+        # window() and aosshape's candidates() - so a typed copy there
+        # would not merely go stale, it would silently widen or narrow the
+        # legal set. napshape.py was written on 2026-11-29 and spent a day
+        # outside this table.
+        ("simulation/napshape.py", "SHIPPED", "SHIPPED = dict(nap.LEVELS)"),
+        ("simulation/aosshape.py", "SHIPPED", "SHIPPED = dict(aos.LEVELS)"),
         ("simulation/aosgrid.py", "ORDER", "ORDER = tuple(aos.LEVEL_NAMES)")):
     if py_tables(_rel).get(_name) is not None:
         _copies.append("%s types %s" % (_rel, _name))
@@ -5719,6 +5727,36 @@ for _rel, _name, _want in (
         _copies.append("%s does not derive %s from LEVELS" % (_rel, _name))
 check("no sweep types its own copy of the ladder it is measuring against",
       not _copies, "; ".join(_copies))
+
+# AND THE SHAPE ARITHMETIC HAS ONE OWNER TOO, for the same reason the
+# target does. peg.shape_error, peg.shape_floor and peg.over_budget all
+# read peg.LADDERS, and a second copy of an arithmetic over the ladders is
+# the same failure as a second copy of the ladders - it just takes longer
+# to notice, because it keeps agreeing until a ladder moves. Both shape
+# files had their own until 2026-11-30, which is how NAP's floor went
+# uncomputed while its docstring quoted the figure: 6.6 is peg.shape_floor
+# of NAP's span, and nothing anywhere could say so.
+#   THE PREDICATE IS A CALL SITE, NOT A NAME. A file satisfies this by
+# CALLING peg's version - assigning it, or invoking it - and fails by
+# carrying a def of its own. napshape's shape_error(steps) is allowed to
+# exist because it takes a step list where peg's takes a ladder, and its
+# CLAIMS assert the two agree; nothing may redefine the floor or the
+# budget.
+_shape = []
+for _rel in ("simulation/napshape.py", "simulation/aosshape.py"):
+    _src = text(_rel)
+    for _fn in ("shape_floor", "over_budget"):
+        if ("def %s(" % _fn) in _src and ("peg.%s" % _fn) not in _src:
+            _shape.append("%s defines its own %s" % (_rel, _fn))
+    if "peg.shape_floor" not in _src:
+        _shape.append("%s does not call peg.shape_floor" % _rel)
+    if "peg.over_budget" not in _src:
+        _shape.append("%s does not call peg.over_budget" % _rel)
+check("the shape arithmetic has one owner as well, and both files call it",
+      not _shape, "; ".join(_shape))
+for _fn in ("shape_error", "shape_floor", "over_budget"):
+    check("...and peg.py still defines %s" % _fn,
+          ("def %s(" % _fn) in _peg)
 
 # AND THE MEASUREMENT HAS TO BE OF THE GAME THAT SHIPS. batpeg.py asserts
 # every dial it could be wrong about rather than assuming it - the retired
