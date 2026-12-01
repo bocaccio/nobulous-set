@@ -420,8 +420,45 @@ ELEMENT_COST = 0         # dice exhausted per resolved element, win or lose:
 # where the old ladder stepped 10.1 / 14.1 / 9.1. The target does not -
 # BAT's great third steps 20.1 / 11.9 / 17.3, because its rungs are the
 # round limit 12/10/9/8 and a round is not worth the same at every rung. So
-# AoS is now a more regular ladder than the thing it is pegged to, and
-# whether the set wants BAT's SHAPE as well as its LEVEL has not been asked.
+# AoS is now a more regular ladder than the thing it is pegged to.
+#
+# THAT QUESTION WAS PUT ON 2026-11-30 AND THE ANSWER IS NOT SHIPPED HERE.
+# simulation/aosshape.py and aosshape.txt; nap.LEVELS took the same
+# question's answer the same day. The arithmetic is smaller than it looks:
+# the three steps sum to the SPAN, so a ladder shorter than the target is
+# short of its steps in total however they are arranged, and
+#
+#   NO AoS LADDER WITH THESE TWO ENDS CAN SCORE BETTER THAN 7.5.
+#
+# AoS sits at 11.9, so 4.4 points are available - AND THE WHOLE 4.4 IS THE
+# MIDDLE STEP, 14.1 where the target allows 11.9. Step one is 14.1 against
+# 20.1 and step three 13.6 against 17.3, both under. So the only shape
+# question AoS has is whether STANDARD AND HARD COME 2.2 POINTS CLOSER
+# TOGETHER, and the ends - pinned by the class floor above - are not part
+# of it.
+#
+# FOUR CELLS CLOSE IT COMPLETELY, every one landing on 7.5 exactly, so
+# shape cannot choose between them and level has to. Placed at 24,000 games
+# a cell with the four shipped rungs as a control that came back on peg.py
+# to 0.3:
+#
+#   R/S/U/V      solo    deal-again   Standard off   Hard off
+#   2/3/5/0     52.3%        14.0%           +1.9       -0.3   SHIPS
+#   1/4/5/0     49.6%         6.0%           -0.8       -0.3
+#   2/5/1/2     50.1%         2.9%           -0.3       -0.3
+#   1/6/1/2     48.5%         0.0%           -1.9       -0.3
+#   0/5/3/2     40.5%         2.6%           +1.9       +2.0   at HARD
+#
+# EVERY STANDARD CELL ALSO CUTS THE DEAL-AGAIN RATE, which the shape
+# arithmetic had no way to predict: a mix that buys difficulty by ADDING
+# Specialized buys fewer re-deals at the same time, because Specialized is
+# the colour carrier. The shipped Standard throws away one setup in seven.
+#   WHAT IS NOT SETTLED is that every candidate makes STANDARD HARDER, and
+# Standard is the rung the community band pins and the one a first-time
+# player meets. The arithmetic says a harder Standard is both better shaped
+# and better pegged; it does not say the game is better. The Hard route
+# costs the opposite thing - it leaves Standard alone and pushes the one
+# landing rung to +2.0. RAISED, NOT TOUCHED.
 LEVELS = {
     # EASY AND NOBULOUS STEPPED 2026-11-27, holding Unstable at three on
     # every rung - see the note above for what that costs. Standard and

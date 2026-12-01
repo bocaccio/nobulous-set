@@ -1,0 +1,266 @@
+DOES AoS WANT BAT'S SHAPE AS WELL AS BAT'S LEVEL - the run of record,
+2026-11-30.
+
+    python aosshape.py 400
+    python aosshape.py confirm 4000 <mixes...>
+    python aosshape.py tiers Standard 4000 1/4/5/0 2/5/1/2
+
+HANDOFF.md section 10 carried "whether the set wants BAT's SHAPE as well
+as its LEVEL" as the live question from the day the level question closed.
+NAP answered it on 2026-11-30 - Hard went 5 Cr / 4 Sb to 5 Cr / 3 Sb, see
+napshape.txt - and the item then read "AoS has still not been asked".
+THIS IS AoS BEING ASKED.  NOTHING HERE SHIPS.  The decision is Jon's and
+the last section says why it is not a decision a percentage can make.
+
+==========================================================================
+THE ANSWER IN FOUR LINES
+==========================================================================
+
+  AoS's shape error cannot go below 7.5 while its two ends stand, and it
+  sits at 11.9.  The whole 4.4-point gap is ONE step - the middle one,
+  Standard to Hard, 14.1 where the target allows 11.9.  FOUR DIFFERENT
+  CELLS CLOSE IT COMPLETELY, all landing on 7.5 exactly, so shape cannot
+  choose between them and LEVEL has to.  On level the answer is a
+  slightly harder STANDARD, and that is a question about the band rung.
+
+==========================================================================
+THE FLOOR - arithmetic, no games, and it is why this was answerable
+==========================================================================
+
+  the target                  70.5 /  50.4 /  38.5 /  21.2
+                              20.1 /  11.9 /  17.3   span 49.3
+  AoS as it ships             66.4 /  52.3 /  38.2 /  24.6
+                              14.1 /  14.1 /  13.6   span 41.8
+
+THE THREE STEPS SUM TO THE SPAN, so against a target with a wider span
+they are short by (target span - span) in total HOWEVER THEY ARE
+ARRANGED.  Summed absolute error is at least that shortfall, with
+equality exactly when no step exceeds its own target step.  AoS's span is
+41.8 against 49.3, so
+
+    NO AoS LADDER WITH THESE TWO ENDS CAN SCORE BETTER THAN 7.5.
+
+It sits at 11.9, so 4.4 points are available and not a tenth more.  The
+bound is peg.shape_floor() now, not a figure typed here; BAT against
+itself reads 0.0 and no steps over budget, which is the check the formula
+has to pass.
+
+AND THE FLOOR IS A PLATEAU, NOT A POINT.  Any arrangement with every step
+at or under its target step reaches it, which is the whole reason this
+question did not need a search over four rungs - and it is borne out
+below, where four different cells all land on 7.5.
+
+THE ENDS ARE NOT FREE, which is what makes the floor a floor.  Easy
+5/2/3/0 and Nobulous 0/2/3/5 are the nearest cells that carry every
+class, under Jon's ruling of 2026-11-27 that Specialized and Unstable
+must appear at all four rungs.  The cells that would WIDEN the span are
+exactly the ones that ruling refused - aosends.py found Easy 4/6/0/0 at
++0.0 and Nobulous 0/3/0/7 at +0.6, both dealing no Unstable at all - so
+the span is a decision already taken and this file takes it as given.
+
+==========================================================================
+THE BUDGET - and it is the result
+==========================================================================
+
+  STEP 2 IS 2.2 OVER ITS TARGET STEP: 14.1 against 11.9, Standard to Hard.
+
+Step 1 is 14.1 against 20.1 and step 3 is 13.6 against 17.3, both
+comfortably under.  So the entire 4.4 is one statement:
+
+    AoS'S TWO MIDDLE RUNGS ARE 2.2 POINTS TOO FAR APART.
+
+Nothing else about the ladder's shape is wrong.  Not the ends, not the
+first step, not the third.  THAT IS A MUCH SMALLER QUESTION than "does
+the set want BAT's shape", and it is the only one AoS has left.
+
+TWO WAYS TO SPEND IT, and window() derives what each needs:
+
+  Standard  may hold  46.3% to  50.1%   (ships 52.3%, target 50.4%)
+            THE BAND CLIPS THE BOTTOM BY 0.7 - the community band is
+            47-57% and it pins THIS rung - so the usable interval is
+            47.0% to 50.1%.  The top of it reads -0.3 against Standard's
+            own target where the shipped rung reads +1.9, so the top of
+            this window is an improvement on BOTH axes.  The bottom is
+            not: 47.0% is -3.4.  This route wants the top specifically.
+  Hard      may hold  40.4% to  41.9%   (ships 38.2%, target 38.5%)
+            every cell of it +1.9 or worse against Hard's own target,
+            where Hard LANDS today at -0.3.  This route pays level for
+            shape at the one rung in the family that lands.
+
+That is the mirror of NAP, where shape and level wanted the same thing at
+the only rung either could move.
+
+==========================================================================
+THE CELLS, PLACED AT 24,000 GAMES A CELL
+==========================================================================
+
+The surface located them at 2,400 a cell over all 95 legal mixes at each
+middle rung; the placements below are 4,000 games a Technician, six of
+them.  THE FOUR SHIPPED RUNGS ARE THE CONTROL and they come back on
+peg.py's published figures - Easy +0.1, Standard +0.1, Hard -0.3,
+Nobulous -0.2, worst 0.3 against a sample six times this one.  Nothing
+else in the table would mean anything without that.
+
+  R/S/U/V      solo    deal-again   shape   Standard   Hard
+  2/3/5/0     52.3%        14.0%     11.9       +1.9   -0.3   SHIPS
+  1/4/5/0     49.6%         6.0%      7.5       -0.8   -0.3
+  2/5/1/2     50.1%         2.9%      7.5       -0.3   -0.3
+  1/6/1/2     48.5%         0.0%      7.5       -1.9   -0.3
+  0/5/3/2     40.5%         2.6%      7.5       +1.9   +2.0   at HARD
+
+ALL FOUR REACH 7.5 EXACTLY.  The plateau is not a prediction any more.
+
+EVERY STANDARD CELL ALSO IMPROVES THE DEAL-AGAIN RATE, which was not
+expected and is not a small thing - COLOR_FLOOR throws away any setup
+leaving a colour on fewer than two of the ten Programs, and the shipped
+Standard throws away one in seven.  Specialized carries two
+required-colour dots where the other classes carry one, so a mix that
+buys difficulty by ADDING Specialized buys fewer re-deals at the same
+time.  Both ends already sit at one setup in four, which was the price of
+the class floor; this route does not add to it, it subtracts.
+
+THE CAMPAIGN AXIS, measured at the same 24,000 a cell.  The other three
+rungs are not re-measured: a single-rung move leaves them alone and
+aosgrid.txt has them at 120,000.
+
+  R/S/U/V      solo   tier I  tier II  tier III     as a fraction of solo
+  2/3/5/0     52.4%    40.2%    35.2%    38.6%        77% / 67% / 74%
+  1/4/5/0     49.6%    37.1%    32.7%    35.3%        75% / 66% / 71%
+  2/5/1/2     50.1%    38.7%    34.1%    37.0%        77% / 68% / 74%
+
+Every tier is below its own solo cell for both candidates, and the
+fraction test - the figure that caught NAP's 2026-11-27 Easy step after
+both the off column and the raw campaign columns had passed it - puts
+both of them beside the shipped rung rather than away from it.  2/5/1/2
+reproduces the shipped rung's campaign shape to a point, which is a mark
+in its favour that the shape arithmetic had no way to predict.
+
+==========================================================================
+WHICH OF THE TWO, IF EITHER
+==========================================================================
+
+  1/4/5/0 is ONE CARD SWAPPED from what ships - a Routine out, a
+  Specialized in.  Unstable stays at 5 and Volatile at 0, so the rung
+  keeps its character and the ladder's Volatile run stays 0 / 0 / 2 / 5.
+  It sits 0.5 inside the window with room for the placement tolerance,
+  reads -0.8 on level against the shipped +1.9, and more than halves the
+  deal-again rate.  Its campaign column bites slightly harder relative to
+  its own solo cell, 75 / 66 / 71 against 77 / 67 / 74.
+
+  2/5/1/2 lands DEAD ON TARGET at -0.3 with the lowest deal-again of the
+  two, and matches the shipped rung's campaign shape exactly.  Against
+  it: four cards change, Unstable drops to 1, Volatile rises to 2 - as
+  much as HARD deals - and it stands exactly ON the window's top edge,
+  which is the worst place to stand when the placement tolerance is 0.3.
+
+  THE ONE TRAP CHECKED AND CLEARED: tts/lua.lua builds the Program deck
+  by cutting ONE class down and moving the others into it, and a one-card
+  "deck" in TTS is a loose card, so a class count of 1 looked like it
+  might be undealable.  It is not - the rule is max(mix[:3]) >= 2, at
+  least one of Routine / Specialized / Unstable at two or more, and every
+  cell here passes.  candidates() now enforces it anyway, because it had
+  been passing by luck rather than by construction.
+
+==========================================================================
+WHAT SHIPPING EITHER WOULD COST
+==========================================================================
+
+Three owners and no print run: aos.LEVELS, the printed difficulty table
+in rules/aos.html, and AOS_MIX in tts/lua.lua - check_app_sync.py pins
+all three against each other.  Then the AoS PDF, and a mod build pinned
+to the pushed commit.  NO CARD IS REPRINTED: the mix is a setup
+instruction, not card text, and all thirty-two Programs are already
+printed with eight per class.
+
+==========================================================================
+WHAT THE SURFACE GOT WRONG, AND IT IS THE REAL LESSON
+==========================================================================
+
+A SHAPE ERROR IS WORSE OFF ON A CHEAP SAMPLE THAN A WIN RATE IS.  The
+surface measured the SHIPPED ladder at 65.0 / 52.5 / 37.3 / 23.9 against
+peg.py's 66.4 / 52.3 / 38.2 / 24.6 - up to 1.4 out, which at 2,400 games
+a cell is perfectly ordinary.  But a shape error is computed from the
+SPAN, and a span 1.4 wrong moves the FLOOR with it: the surface put AoS's
+floor at 8.3 against the real 7.5 and its error at 14.8 against 11.9.  So
+none of its shape figures were comparable to peg's, only to each other -
+and on its own figures it RANKED THE HARD ROUTE AHEAD OF THE STANDARD
+ONE, 9.0 against 11.0, reversing the arithmetic's conclusion.
+
+AND ITS ERRORS ARE CORRELATED ACROSS MIXES, which is the part that
+actually bit and is not a sample-size problem at all.  aos.run takes
+seed=20 and builds random.Random(seed) fresh every call, so EVERY MIX AT
+A GIVEN SAMPLE IS PLAYED AGAINST THE IDENTICAL RANDOM STREAM.  Measured
+here at 400 games a Technician under three seeds:
+
+    mix        seed 20  seed 21  seed 22
+    2/3/5/0      52.5     52.1     54.3
+    0/7/2/1      49.8     51.2     51.3
+    1/5/4/0      50.5     51.0     52.3
+    0/5/3/2      40.2     41.1     39.5
+
+Three of the four move +1.8 / +1.5 / +1.8 TOGETHER from seed 20 to 22,
+and one mix spans 1.5 to 2.2 points across three seeds on its own.  That
+is a good property for COMPARING two mixes - the comparison is paired, so
+a difference is far less noisy than either level - and a trap for asking
+whether a mix sits inside an ABSOLUTE window, because one lucky stream
+shifts the whole shortlist the same way.
+
+IT BIT FOR REAL.  The first placement run took the four Standard cells
+the surface had put inside the window and found ALL FOUR ABOVE IT, by 0.9
+to 2.1, every one in the same direction:
+
+    mix        surface   placed    moved
+    0/7/2/1       49.8     50.7     +0.9
+    0/6/4/0       49.6     51.1     +1.5
+    1/6/2/1       49.6     51.7     +2.1
+    1/5/4/0       50.5     52.3     +1.8
+
+Four draws the same way reads as a systematic bias and is one shared
+stream.  The cells that actually land in the window were the ones the
+surface had put at 46 to 49, a whole band lower - which is where the
+second placement run found them.  USE A CHEAP SWEEP TO RANK AND TO
+LOCATE, NEVER TO DECIDE WHETHER A CELL MEETS AN ABSOLUTE THRESHOLD.
+
+==========================================================================
+TWO BUGS IN THIS FILE, BOTH CAUGHT BY READING ITS OWN OUTPUT
+==========================================================================
+
+  reach() WIDENED THE WINDOW BY ITS NOISE TOLERANCE AND THEN RANKED BY
+  DISTANCE TO THE RUNG'S OWN TARGET.  Standard's target sits above the
+  window's top, so the ranking walked straight to the boundary and picked
+  1/5/4/0 at 50.5% against a window ending at 50.1.  A cell over the top
+  does not narrow the middle step at all, which is the entire job: it
+  scored best on level while failing the shape outright.  There are two
+  bands now - the tolerance widens what is REPORTED and measured
+  properly, never what is picked.  This is the same class of mistake as
+  napshape.py's tie-break: a ranking rule quietly defeating the
+  constraint it was meant to respect, twice in two files.
+
+  AND THE BAND WAS CLIPPED ONTO HARD'S WINDOW TOO, where the band says
+  nothing.  The printed line came out as "47.0% - 41.9%" - an interval
+  with its ends crossed, which is what a constraint that does not apply
+  looks like when it is applied anyway.  The SEARCH was right and only
+  the line was wrong, which is the dangerous way round; the run above
+  still has it.
+
+==========================================================================
+WHAT IS NOT SETTLED, AND IT IS NOT A NUMBER
+==========================================================================
+
+Every candidate here makes STANDARD HARDER.  Standard is the rung the
+community band pins - the only part of the target external to this
+repository - and it is the rung a first-time player meets.  The
+arithmetic says a harder Standard is both better shaped and better
+pegged; it does not say the game is better.  50.0% and 52.3% are both
+well inside the band, and the difference between them is one win in
+forty.
+
+The Hard route exists and costs the opposite thing: it leaves Standard
+alone and pushes the one landing rung to +2.0.
+
+SO THE QUESTION FOR THE TABLE IS WHETHER THE STEP FROM STANDARD TO HARD
+SHOULD BE THE SMALL ONE, which is what BAT's shape says and what pegging
+four rungs separately never produced.  AoS is the family where that step
+is currently the SAME SIZE as the one before it; BAT's is barely half.
+
+Nothing here ships a mix.  aosgrid.py measures what does.

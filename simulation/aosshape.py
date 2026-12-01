@@ -115,6 +115,47 @@ Technician is not a surface here at all whatever its sample: it can sit
 Everything below is therefore the mean of all six, cheaply on the surface
 and properly on the ladder, and NO FIGURE FROM THIS FILE SHOULD BE
 PUBLISHED - it locates cells.  aosgrid.py measures what ships.
+
+AND A SHAPE ERROR IS WORSE OFF ON A CHEAP SAMPLE THAN A WIN RATE IS,
+which the 2026-11-30 run found out the hard way and confirm() exists to
+answer.  The surface measured the SHIPPED ladder at 1.4 points under
+peg.py at Easy - ordinary at that sample - but the shape error is
+computed from the SPAN, so a span 1.4 wrong moves the FLOOR with it: the
+surface put AoS's floor at 8.3 against the real 7.5 and its error at
+14.8 against 11.9.  Every shape figure a surface prints is therefore
+against a ladder that is not the shipped one, while the whole budget
+being argued over is 2.2 points.  So the surface's own shape numbers are
+not comparable to peg's, only to each other, and placing a candidate is
+a separate job from locating it: `python aosshape.py confirm 4000
+0/7/2/1 ...` measures the shipped rungs and the named candidates
+TOGETHER at one tighter sample, with the four published cells as the
+control.
+
+AND THE SURFACE'S ERRORS ARE CORRELATED ACROSS MIXES, which is the part
+that actually bit and is not a sampling-size problem at all.  aos.run
+takes seed=20 and builds `random.Random(seed)` fresh every call, so
+EVERY MIX AT A GIVEN SAMPLE IS PLAYED AGAINST THE IDENTICAL RANDOM
+STREAM.  That is a good property for comparing two mixes - the
+comparison is paired, so a difference is far less noisy than either
+level - and a trap for asking whether a mix sits inside an ABSOLUTE
+window, because one lucky stream shifts the whole shortlist the same
+way.  Measured 2026-11-30 at 400 games a Technician, re-running four
+mixes under seeds 20, 21 and 22:
+
+    mix        seed 20  seed 21  seed 22
+    2/3/5/0      52.5     52.1     54.3
+    0/7/2/1      49.8     51.2     51.3
+    1/5/4/0      50.5     51.0     52.3
+    0/5/3/2      40.2     41.1     39.5
+
+Three of the four move +1.8 / +1.5 / +1.8 together from seed 20 to 22,
+and ONE MIX SPANS 1.5 TO 2.2 POINTS ACROSS THREE SEEDS ON ITS OWN.  So
+the surface's resolution here is about two points and the budget being
+spent is 2.2.  THE WINDOW TEST IS THE ONE QUESTION THIS SAMPLE CANNOT
+ANSWER, and the first placement run proved it: all four Standard cells
+the surface had put inside the window came back ABOVE it at 24,000
+games, by 0.9 to 2.1, every one in the same direction.  Locating a cell
+is still worth doing cheaply; confirm() is not optional.
 """
 import statistics
 import sys
@@ -269,6 +310,22 @@ def candidates(rung):
                     continue
                 if m[1] < 1 or m[2] < 1:
                     continue
+                # AND THE MOD HAS TO BE ABLE TO DEAL IT. tts/lua.lua builds
+                # the Program deck by cutting ONE class down and moving the
+                # others into it, so the class it starts from must be a real
+                # Deck - two cards at least, since a one-card "deck" in TTS
+                # is a loose card and cutTo(0) does nothing. It picks the
+                # largest of the first three counts at runtime, and VOLATILE
+                # IS EXCLUDED because pad(2) is the pad the Corrupted
+                # Limitations borrow back at Tier II. check_app_sync.py pins
+                # exactly this, and the sweep it was written for had a
+                # Nobulous floor of 0/1/5/4 that would have been dealt as a
+                # single Specialized card. Added here 2026-11-30 so a
+                # candidate cannot be proposed that the table cannot set up;
+                # every cell this file has located happens to pass it, which
+                # is why it had not been noticed as missing.
+                if max(m[:3]) < 2:
+                    continue
                 if up and not (m[0] <= up[0] and m[3] >= up[3]):
                     continue
                 if dn and not (m[0] >= dn[0] and m[3] <= dn[3]):
@@ -294,15 +351,30 @@ def reach(rung, win, games):
     for m in candidates(rung):
         da = aosends.dealagain(m)
         w = aosends.winrate(m, games)
-        rows.append((m, w, da, lo - REACH_TOL <= w <= hi + REACH_TOL,
+        # TWO BANDS, NOT ONE, AND THE PICK COMES FROM THE INNER ONE.
+        # The first version of this had a single test widened by
+        # REACH_TOL both ways and then RANKED BY DISTANCE TO THE RUNG'S
+        # OWN TARGET - and since the target sits at the top of Standard's
+        # window, the ranking walked straight to the boundary and picked
+        # 1/5/4/0 at 50.5% against a window ending at 50.1. A cell over
+        # the top does not narrow the middle step at all, which is the
+        # entire job: it scored best on level while failing the shape.
+        # The tolerance is there because the surface is noisy, so it may
+        # widen what gets REPORTED and measured properly - never what
+        # gets picked.
+        rows.append((m, w, da, lo <= w <= hi,
+                     lo - REACH_TOL <= w <= hi + REACH_TOL,
                      da <= ship_da + 0.05))
         print("  %-10s %6.1f%%  deal-again %5.1f%%  %s"
               % ("%d/%d/%d/%d" % m, w, da,
-                 "IN WINDOW" if lo - REACH_TOL <= w <= hi + REACH_TOL
-                 else ""), flush=True)
-    inside = [r for r in rows if r[3] and r[4]]
+                 "IN WINDOW" if lo <= w <= hi
+                 else ("on the edge" if lo - REACH_TOL <= w <= hi + REACH_TOL
+                       else "")), flush=True)
+    inside = [r for r in rows if r[3] and r[5]]
+    edge = [r for r in rows if r[4] and not r[3] and r[5]]
     inside.sort(key=lambda r: abs(r[1] - TARGET[NAMES.index(rung)]))
-    return rows, inside
+    edge.sort(key=lambda r: abs(r[1] - TARGET[NAMES.index(rung)]))
+    return rows, inside, edge
 
 
 def fractions(rows):
@@ -364,7 +436,115 @@ def ladder(label, mixes, games):
     return rows, ok
 
 
+def confirm(mixes, games):
+    """Place a handful of cells on ONE solo column at a tighter sample.
+
+    WHY THIS EXISTS, and it is the lesson of the 2026-11-30 run.  The
+    surface measured the SHIPPED ladder at 65.0 / 52.5 / 37.3 / 23.9 where
+    peg.py publishes 66.4 / 52.3 / 38.2 / 24.6 - up to 1.4 out, which at
+    2400 games a cell is one and a half standard errors and perfectly
+    ordinary.  But a shape error is computed from the SPAN, and a span
+    1.4 points wrong moves the floor with it: the surface put AoS's floor
+    at 8.3 against the real 7.5 and its error at 14.8 against 11.9.  SO
+    EVERY SHAPE FIGURE THE SURFACE PRINTS IS AGAINST A LADDER THAT IS NOT
+    THE SHIPPED ONE, and the whole budget being argued over is 2.2.
+      A surface that locates a cell cannot also place it.  This measures
+    the shipped rungs and the candidates TOGETHER, at one sample, so the
+    comparison is internal and the published ladder is the control: if
+    the four shipped cells come back on peg.py's figures, the candidates
+    beside them can be trusted to the same tolerance.
+    """
+    print("=" * 74)
+    print("PLACING THE CANDIDATES - %d games a Technician, %d a cell"
+          % (games, games * len(aos.TECHS)))
+    print("=" * 74)
+    print("The four shipped rungs are the CONTROL: they have to come back "
+          "on peg.py's")
+    print("figures or nothing else in this table means anything.")
+    print("")
+    print("%-12s %8s %9s %9s   %s"
+          % ("R/S/U/V", "solo", "published", "deal-again", ""))
+    print("-" * 74)
+    got = {}
+    for m in mixes:
+        w = aosends.winrate(m, games)
+        da = aosends.dealagain(m)
+        got[m] = w
+        ship = [n for n in NAMES if SHIPPED[n] == m]
+        pub = ("%8.1f%%" % AOS_NOW[NAMES.index(ship[0])]) if ship else "       -"
+        print("%-12s %7.1f%% %s %9.1f%%   %s"
+              % ("%d/%d/%d/%d" % m, w, pub, da,
+                 ("SHIPS %s" % ship[0]) if ship else ""), flush=True)
+    drift = [(n, got[SHIPPED[n]] - AOS_NOW[i])
+             for i, n in enumerate(NAMES) if SHIPPED[n] in got]
+    if drift:
+        print("")
+        print("  control: %s"
+              % "  ".join("%s %+.1f" % d for d in drift))
+        print("  worst %.1f against a published sample six times this one."
+              % max(abs(d) for _, d in drift))
+    return got
+
+
+def campaign(rung, mixes, games):
+    """One rung's four tiers, for each candidate mix, against what ships.
+
+    THE OTHER THREE RUNGS DO NOT NEED RE-MEASURING and are not measured
+    here: a single-rung move leaves them alone, and aosgrid.txt already
+    has them at 120,000 games a cell against this file's 24,000.  What a
+    candidate has to clear is its OWN column - every tier below its solo
+    cell - and the fraction test, which is comparable across rungs where
+    the raw cells are not.  Printing the shipped row first makes the
+    comparison internal, which is the only kind this sample supports.
+    """
+    print("=" * 74)
+    print("%s ON THE CAMPAIGN AXIS - %d games a Technician, %d a cell"
+          % (rung.upper(), games, games * len(aos.TECHS)))
+    print("=" * 74)
+    print("%-12s %9s %9s %9s %9s   %s"
+          % ("R/S/U/V", "solo", "tier I", "tier II", "tier III", ""))
+    print("-" * 74)
+    out = {}
+    for m in [SHIPPED[rung]] + [x for x in mixes if x != SHIPPED[rung]]:
+        cells = [aosends.winrate(m, games, tier=t) for t in TIERS]
+        out[m] = cells
+        bad = [t for t, v in zip(TIERS[1:], cells[1:]) if v >= cells[0]]
+        print("%-12s %s   %s"
+              % ("%d/%d/%d/%d" % m,
+                 "".join("%8.1f%%" % v for v in cells),
+                 ("TIER %s ABOVE SOLO" % ", ".join(bad)) if bad
+                 else ("SHIPS" if m == SHIPPED[rung] else "ok")), flush=True)
+    print("")
+    print("  each tier as a fraction of its own solo cell:")
+    print("%-12s %9s %9s %9s" % ("R/S/U/V", "tier I", "tier II", "tier III"))
+    for m, cells in out.items():
+        print("%-12s %s"
+              % ("%d/%d/%d/%d" % m,
+                 "".join("%8.0f%%" % (100.0 * v / cells[0])
+                         for v in cells[1:])))
+    return out
+
+
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "tiers":
+        rung = sys.argv[2]
+        games = int(sys.argv[3])
+        mixes = [tuple(int(c) for c in a.split("/")) for a in sys.argv[4:]]
+        for m in mixes:
+            assert aosends.legal(m), m
+        claims()
+        print("")
+        campaign(rung, mixes, games)
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] == "confirm":
+        games = int(sys.argv[2]) if len(sys.argv) > 2 else 4000
+        extra = [tuple(int(c) for c in a.split("/")) for a in sys.argv[3:]]
+        for m in extra:
+            assert aosends.legal(m), m
+        claims()
+        print("")
+        confirm([SHIPPED[n] for n in NAMES] + extra, games)
+        return 0
     games = int(sys.argv[1]) if len(sys.argv) > 1 else 400
     print("AoS'S SHAPE AGAINST THE TARGET - %s, %s"
           % (peg.PEG_FAMILY, peg.PEG_COLUMN))
@@ -421,14 +601,25 @@ def main():
         # shape - and Standard's window runs 0.7 below the floor. Clipped
         # here rather than inside window(), because window() answers an
         # arithmetic question and this is a different constraint.
-        clip = (max(win[0], peg.BAND[0]), min(win[1], peg.BAND[1]))
+        #   AND ONLY AT STANDARD. The band pins the STANDARD rung and says
+        # nothing about the other three - peg.py's docstring is explicit -
+        # so clipping Hard's window with it is not a weaker constraint, it
+        # is the wrong one. The first version of this loop computed the
+        # clip for both rungs to PRINT it, while using it only at
+        # Standard, and the Hard line came out as "47.0% - 41.9%": an
+        # interval with its ends crossed, which is what a constraint that
+        # does not apply looks like when it is applied anyway. The search
+        # was right and the line was wrong, which is the dangerous way
+        # round. See aosshape.txt, where the run of record still has it.
+        clip = ((max(win[0], peg.BAND[0]), min(win[1], peg.BAND[1]))
+                if rung == "Standard" else win)
         if clip != win:
-            print("%-9s THE BAND CLIPS IT to %.1f%% - %.1f%%: %s"
-                  % ("", clip[0], clip[1],
-                     "the band pins Standard and nothing else"
-                     if rung == "Standard" else "outside Standard the band "
-                     "says nothing, so this is a guide"))
-        routes[rung] = clip if rung == "Standard" else win
+            print("%-9s THE BAND CLIPS IT to %.1f%% - %.1f%%, and the band "
+                  "pins this rung" % ("", clip[0], clip[1]))
+        elif rung != "Standard":
+            print("%-9s the band says nothing here, so the window stands "
+                  "as a guide" % "")
+        routes[rung] = clip
     print("")
 
     print("=" * 74)
@@ -442,21 +633,34 @@ def main():
               "deal-again %.1f%%"
               % ((rung,) + routes[rung] + SHIPPED[rung]
                  + (aosends.dealagain(SHIPPED[rung]),)))
-        rows, inside = reach(rung, routes[rung], games)
+        rows, inside, edge = reach(rung, routes[rung], games)
         print("")
+        over = [r for r in rows if r[3] and not r[5]]
+        if over:
+            print("  %d cell(s) land in the window and are REFUSED for "
+                  "re-dealing more" % len(over))
+            print("  often than the rung already does: %s"
+                  % ", ".join("%d/%d/%d/%d at %.1f%%" % (r[0] + (r[2],))
+                              for r in over[:4]))
         if not inside:
-            over = [r for r in rows if r[3] and not r[4]]
-            print("  NOTHING REACHABLE at %s: %d of %d cells land in the "
+            print("  NOTHING REACHABLE at %s: %d of %d cells land inside the "
                   "window" % (rung, len([r for r in rows if r[3]]), len(rows)))
-            if over:
-                print("  and %d of those are refused for re-dealing more "
-                      "often than the rung does." % len(over))
+            if edge:
+                print("  %d sit on its edge within the %.1f tolerance, "
+                      "nearest %d/%d/%d/%d at %.1f%% - which the surface "
+                      "cannot separate" % ((len(edge), REACH_TOL)
+                                           + edge[0][0] + (edge[0][1],)))
             continue
         print("  REACHABLE at %s.  The nearest to its own target, of the %d "
-              "in window:" % (rung, len(inside)))
-        for m, w, da, _, _ in inside[:4]:
+              "inside:" % (rung, len(inside)))
+        for r in inside[:4]:
             print("    %-10s %6.1f%%  %+5.1f off target  deal-again %5.1f%%"
-                  % ("%d/%d/%d/%d" % m, w, w - TARGET[NAMES.index(rung)], da))
+                  % ("%d/%d/%d/%d" % r[0], r[1],
+                     r[1] - TARGET[NAMES.index(rung)], r[2]))
+        if edge:
+            print("  and on the edge, needing a proper sample to tell: %s"
+                  % ", ".join("%d/%d/%d/%d at %.1f%%" % (r[0] + (r[1],))
+                              for r in edge[:3]))
         picks[rung] = inside[0]
     print("")
 

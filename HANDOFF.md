@@ -1076,13 +1076,22 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
-- **BOTH THE LEVEL AND THE SHAPE QUESTION ARE CLOSED FOR NAP, and AoS
-  has still not been asked.** NAP's Hard rung stepped to 3 Setbacks on
-  2026-11-30 - the one move BAT's shape asks for, and the arithmetic in
-  `simulation/napshape.py` is why it is only one. It took NAP's shape
-  error from 12.0 to 8.4. **AoS still steps 14.1 / 14.1 / 13.6 at 11.9
-  and the same question has never been put to it**; that is what is left
-  of this item. The target is `simulation/peg.py`, BAT's
+- **THE SHAPE QUESTION HAS NOW BEEN PUT TO BOTH FAMILIES. NAP TOOK ITS
+  ANSWER; AoS'S IS WAITING ON A DECISION THAT IS NOT A NUMBER.** NAP's
+  Hard rung stepped to 3 Setbacks on 2026-11-30 - the one move BAT's
+  shape asks for - taking its shape error from 12.0 to 8.4.
+  `simulation/aosshape.py` and `aosshape.txt` put the same question to
+  AoS the same day, and the answer is sharper than NAP's was:
+  **AoS's shape error cannot go below 7.5 while its two ends stand** (the
+  three steps sum to the span, so a shorter ladder is short of the
+  target's steps in total however they are arranged - `peg.shape_floor`),
+  it sits at 11.9, and **the whole 4.4-point gap is the MIDDLE step** -
+  14.1 where the target allows 11.9. The other two are under.
+  **Four cells close it completely**, all landing on 7.5 exactly, so
+  shape cannot choose between them and level has to - and on level the
+  answer is a slightly harder Standard, which is the rung the band pins.
+  The table is in `aosshape.txt`; the decision is Jon's and nothing was
+  shipped. The target is `simulation/peg.py`, BAT's
   great third on the normal wake. `python peg.py` prints all of this,
   including the deliberate gaps; do not retype it.
 
@@ -1105,11 +1114,35 @@ Each of these only appears a few turns in.
   because its dials are a 10-Program mix rather than two numbers and the
   class floor in `check_app_sync.py` already refuses the cells that land.
 
-  **WHAT IS ACTUALLY LEFT HERE IS A TABLE QUESTION, NOT A RUN.** NAP's
-  Setback axis now reads **2 / 3 / 3 / 5**, so Standard to Hard is a pure
-  Credit step and Hard to Nobulous a two-and-two jump. No percentage shows
-  whether that still reads as a ladder; two sessions do. Play Standard, then
-  Hard, and say whether the step between them felt like one.
+  **WHAT IS ACTUALLY LEFT HERE IS TWO TABLE QUESTIONS, NEITHER A RUN.**
+  NAP's Setback axis now reads **2 / 3 / 3 / 5**, so Standard to Hard is a
+  pure Credit step and Hard to Nobulous a two-and-two jump. No percentage
+  shows whether that still reads as a ladder; two sessions do. Play
+  Standard, then Hard, and say whether the step between them felt like one.
+
+  And for AoS: **should the step from Standard to Hard be the SMALL one?**
+  That is what BAT's shape says and what pegging four rungs separately
+  never produced. AoS is the family where that step is currently the same
+  size as the one before it where BAT's is barely half. Every candidate
+  makes Standard harder - 52.3% to about 50% - and 50.0 and 52.3 are both
+  well inside the band, one win in forty apart. The arithmetic says a
+  harder Standard is better shaped *and* better pegged; it does not say
+  the game is better.
+
+  | AoS candidate | solo | deal-again | Standard off | Hard off |
+  | --- | --- | --- | --- | --- |
+  | ships, Standard 2/3/5/0 | 52.3% | 14.0% | +1.9 | -0.3 |
+  | Standard 1/4/5/0 | 49.6% | 6.0% | -0.8 | -0.3 |
+  | Standard 2/5/1/2 | 50.1% | 2.9% | -0.3 | -0.3 |
+  | Hard 0/5/3/2 | 40.5% | 2.6% | +1.9 | +2.0 |
+
+  **Every Standard candidate also cuts the deal-again rate**, which the
+  shape arithmetic had no way to predict and is not a small thing: the
+  shipped Standard throws away one setup in seven to the colour floor, and
+  a mix that buys difficulty by *adding* Specialized buys fewer re-deals
+  at the same time, because Specialized is the colour carrier. Shipping
+  any of them is three owners and no print run - `aos.LEVELS`, the printed
+  table in `rules/aos.html`, `AOS_MIX` in `tts/lua.lua`.
 
   **Every gap that is left is there for a reason**, so none is simply a cell
   nobody has tried:
