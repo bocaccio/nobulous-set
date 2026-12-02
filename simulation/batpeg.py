@@ -39,6 +39,7 @@ import random
 import sys
 
 import batrev
+import peg
 
 G = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 
@@ -120,6 +121,15 @@ for label, col in (("great third, normal wake", great_nml),
              else "%.1f above" % (v - 57.0))
     print("  %-26s %5.1f%%   %s the band" % (label, v, where))
 print("")
-print("THE SET'S OTHER TWO LADDERS, both overall win rates at 20,000 games:")
-print("  NAP  64.5 / 50.0 / 35.4 / 25.7   napgrid.txt, six Apprentices")
-print("  AoS  62.4 / 52.3 / 38.2 / 29.1   RESULTS.txt, six Technicians")
+# THE SET'S OTHER TWO LADDERS, READ FROM peg.py AND NOT RETYPED. Five of
+# the eight figures that stood here as literals were stale by 2026-12-01 -
+# NAP's Hard stepped on 2026-11-30 and AoS's Standard on 2026-12-01, each
+# with its neighbours re-measured - and they were printing into the very
+# file peg.LADDERS["BAT"] names as its own provenance.
+print("THE SET'S OTHER TWO LADDERS, as peg.py holds them:")
+for _name in sorted(peg.LADDERS):
+    if _name == peg.PEG_FAMILY:
+        continue
+    _figs, _rel, _how = peg.LADDERS[_name]
+    print("  %-4s %s   %s"
+          % (_name, " / ".join("%.1f" % v for v in _figs), _rel))

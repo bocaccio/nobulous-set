@@ -5814,6 +5814,44 @@ for _rel, _name, _want in (
 check("no sweep types its own copy of the ladder it is measuring against",
       not _copies, "; ".join(_copies))
 
+# AND THE ROSTER ABOVE IS A LIST WHERE ITS NAME IS A CLASS, which is the
+# failure this file keeps writing down and keeps repeating. It tests eight
+# named files for a named Python table, so three kinds of copy walk past it:
+# a file nobody added, a copy that is not a table, and a copy in a comment.
+# All three happened. batpeg.py - the file that MEASURES the peg - printed
+# NAP's and AoS's ladders as literals inside print() calls and five of the
+# eight figures were stale on 2026-12-01; aos.py and nap.py each carried
+# the TARGET as prose, right in the paragraph explaining what they are
+# pegged to, correct that day and stale the day BAT is re-measured.
+#   SO THE PREDICATE HERE IS A PROPERTY OF THE TREE, NOT A ROSTER. No file
+# under simulation/ except peg.py may carry all four of a published
+# ladder's figures on ONE LINE, because four on a line is what a printed
+# ladder looks like - one or two are an ordinary reading and are left
+# alone. The figures come from py_tables("simulation/peg.py"), like every
+# other peg check in this file, so a re-peg moves what this hunts for at
+# the same moment it moves the ladder.
+#   THIS MATTERS MOST RIGHT BEFORE A RE-PEG. BAT is peg.PEG_FAMILY, and
+# any change to its battle economy - a Prototyrant hero, say - moves the
+# target that NAP's and AoS's level and shape work closed against. The
+# copies that would go quietly wrong are exactly the ones in the files
+# being re-measured.
+_quoted = []
+_simdir = os.path.join(ROOT, "simulation")
+for _fam, (_lfigs, _, _) in sorted(_pegt["LADDERS"].items()):
+    _want = ["%.1f" % _v for _v in _lfigs]
+    for _base in sorted(os.listdir(_simdir)):
+        if not _base.endswith(".py") or _base == "peg.py":
+            continue
+        with io.open(os.path.join(_simdir, _base), encoding="utf-8",
+                     errors="replace") as _f:
+            for _i, _line in enumerate(_f, 1):
+                if all(re.search(r"(?<![\d.])%s(?![\d])" % re.escape(_w),
+                                 _line) for _w in _want):
+                    _quoted.append("simulation/%s:%d types %s's whole ladder"
+                                   % (_base, _i, _fam))
+check("no file but peg.py carries a published ladder on one line",
+      not _quoted, "; ".join(_quoted))
+
 # AND THE SHAPE ARITHMETIC HAS ONE OWNER TOO, for the same reason the
 # target does. peg.shape_error, peg.shape_floor and peg.over_budget all
 # read peg.LADDERS, and a second copy of an arithmetic over the ladders is

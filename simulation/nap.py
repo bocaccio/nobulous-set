@@ -1094,8 +1094,11 @@ CREDITS_TO_LEAVE = 4      # Easy 3, Standard 4, Hard 5, Nobulous 7
 # three columns came back identical at the same sample, which is what a
 # Tier III-only change has to do. See DEVIOUS_IGNORE_SETBACK.
 #
-# Against simulation/peg.py's 70.5 / 50.4 / 38.5 / 21.2 - BAT's great third
-# on the normal wake - that is -6.0 / -0.4 / -3.1 / +0.6.
+# Against peg.HOUSE - BAT's great third on the normal wake - that was
+# -6.0 / -0.4 / -3.1 / +0.6 AS peg.off() PRINTED IT ON 2026-11-30. The
+# target is named and not retyped here, and the offsets are dated,
+# because both move the day BAT is re-measured; `python peg.py` prints
+# the live row and the live offsets.
 #
 # EASY'S -6.0 IS DELIBERATE AND peg.DELIBERATE NOW SAYS SO. It is not a
 # rung waiting to be fixed. IT WAS STEPPED TWICE IN ONE DAY BECAUSE

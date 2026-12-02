@@ -358,7 +358,11 @@ ELEMENT_COST = 0         # dice exhausted per resolved element, win or lose:
 # Nobulous is +3.3". The book prints no percentage, that composite was never
 # one measurement, and it was BAT's OVERALL column where BAT is judged on
 # its GREAT THIRD - all three found on 2026-11-26. simulation/peg.py owns
-# the target now: 70.5 / 50.4 / 38.5 / 21.2, re-measured from BAT.
+# the target now - peg.HOUSE, re-measured from BAT - and this file does
+# not retype it. peg.provenance() asserts those four figures are findable
+# in the output file peg.LADDERS names for them, so a copy here would be a
+# second owner with no check behind it, stale the day BAT is re-measured.
+# Run `python peg.py` for the live row.
 #
 # THE LADDER THAT SHIPPED UNTIL 2026-11-27 read -8.1 / +1.9 / -0.3 / +7.9
 # against the real target. Hard landed at -0.3 where it had read +0.4, and
