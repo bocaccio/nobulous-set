@@ -916,7 +916,19 @@ RED_SET_ASIDE_IN_BATTLE = False
 # everywhere, exactly as the flat +3.4 / +2.6 / +3.4 / +2.9 lift says. What
 # tilts the ladder is the PAYMENT: Wake-Up 4 -> 3 is one number, but its
 # effect is -2.1 / -2.9 / -2.7 / -4.5, a spread of 2.4 and steepest at
-# Nobulous, the rung already running harsh. The three add up to within a
+# Nobulous, the rung already running harsh.
+#     AND THAT SPREAD IS TWO STREAMS, WHICH IS WHY IT IS WRITTEN DOWN. One
+# 20,000-game stream cannot carry it: a cost cell holds about 0.9 of a
+# point, four flat estimates spread 2.4 or more about a fifth of the time,
+# and a 4000-game ranking read the same cost at a spread of 0.8. So it was
+# re-drawn on seed 77 - batpay.txt and batpay.seed77.txt - and came back
+# -1.5 / -3.0 / -3.2 / -4.9. The two streams disagree on the middle rungs
+# and agree on the only thing claimed here: Nobulous is taken harder than
+# Easy, by 2.4 and 3.4, which is about 3 sigma on the mean of two. READ
+# THAT AS THE METHOD AND NOT AS A FOOTNOTE - the direction survives two
+# streams, the per-rung shape does not, and nothing above the Easy /
+# Nobulous gap should be read off either row.
+#   THE THREE ADD UP to within a
 # rounding step - baseline +2.0 / +2.7 / +0.1 / -0.3, plus the lift, plus
 # the cost, gives +3.3 / +2.4 / +0.8 / -1.9 against the placement's +3.2 /
 # +2.4 / +0.8 / -1.9, Easy 0.1 out because every term is printed to one

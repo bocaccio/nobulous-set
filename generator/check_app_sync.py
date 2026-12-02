@@ -6097,6 +6097,47 @@ else:
 check("every hero figure batrev claims is findable in the file it was "
       "measured in", not _hgone, "; ".join(_hgone))
 
+# ---- AND THE PAYMENT'S TILT, WHICH TOOK TWO RANDOM STREAMS TO EARN. The
+# R37 block says the Wake-Up recovery takes more at Nobulous than at Easy.
+# That is a SHAPE claim about a cost, and a cost cell at 20,000 games holds
+# about 0.9 of a point, so four flat estimates spread 2.4 or more about a
+# fifth of the time - one stream cannot tell the two apart. It was published
+# off one stream anyway, doubted on the strength of a 4000-game row that is
+# NOISIER and not a second opinion, and then settled by re-drawing it on
+# seed 77. So both rows have to stay findable in their own files, or the
+# claim is back to resting on one stream and nobody can see that it does.
+_pay = [_f for _f in ("simulation/batpay.py", "simulation/batpay.txt",
+                      "simulation/batpay.seed77.txt")
+        if not os.path.exists(os.path.join(ROOT, _f.replace("/", os.sep)))]
+_pbad = list("%s is missing" % _f for _f in _pay)
+if not _pay:
+    _p20, _p77 = text("simulation/batpay.txt"), text("simulation/batpay.seed77.txt")
+    # The two cost rows the comment prints, each against the stream that
+    # produced it. IT HAS TO BE THE TABLE ROW AND NOT THE FILE: batpay.py's
+    # docstring quotes the seed-20 row, and that docstring heads BOTH output
+    # files, so a plain substring test passes on the PROSE in the wrong file
+    # and checks nothing. Crossed over, the test below fails both ways.
+    # NOT anchored at the end: the row carries spread, |off| and shape
+    # after the four costs, which is what broke the first attempt here.
+    _prow = r"^\s+Wake-Up 4 -> 3\s+one-off\s+%s\s"
+    for _row, _src, _name in ((("-2.1", "-2.9", "-2.7", "-4.5"), _p20,
+                               "batpay.txt"),
+                              (("-1.5", "-3.0", "-3.2", "-4.9"), _p77,
+                               "batpay.seed77.txt")):
+        _pat = _prow % r"\s+".join(re.escape(_v) for _v in _row)
+        if not re.search(_pat, _src, re.M):
+            _pbad.append("%s does not measure the incumbent at %s"
+                         % (_name, " / ".join(_row)))
+    if "seed 77" not in _p77:
+        _pbad.append("batpay.seed77.txt is not the second stream")
+    for _src, _name in ((_p20, "batpay.txt"), (_p77, "batpay.seed77.txt")):
+        if "20000 games a cell" not in _src:
+            _pbad.append("%s is not the published sample" % _name)
+    if "--seed" not in text("simulation/batpay.py"):
+        _pbad.append("batpay.py can no longer re-draw on a second stream")
+check("the payment's tilt still has two streams behind it, each in its own "
+      "file", not _pbad, "; ".join(_pbad))
+
 
 # AND THE DOT RULE NAMES THE RIGHT CLASSES, derived from the cards rather
 # than from either sentence. Every check on this rule was about the NUMBER

@@ -1,0 +1,107 @@
+WHAT COULD PAY FOR THE PROTOTYRANT'S FACES, AND WITH WHAT SHAPE?
+
+    python batpay.py              # 4000 games a cell - RANKING, not placing
+    python batpay.py 20000        # the published sample, for the winner
+
+THE PROBLEM, from bathero.py section 2. With a face in play and the Wake-Up
+recovery left at 4, the four faces average
+
+    75.8 +5.3   55.7 +5.3   42.0 +3.5   23.8 +2.6      |off| 4.2  shape 2.8
+
+which is the best-SHAPED arm anywhere in BAT's files - better than the
+no-face baseline's 3.7 - and simply too high. So the ladder needs a payment
+worth about four points, and the payment it got was the Wake-Up recovery,
+4 -> 3, which cost
+
+    -2.1        -2.9        -2.7        -4.5           spread 2.4
+
+and left |off| 2.1 but shape 5.1. THE PAYMENT TILTED THE LADDER. It is one
+number, but one number is not a flat effect: a ONE-OFF recovery is worth
+more where the dice are tightest, which is the hard end, so it took most
+where the ladder was already harsh.
+
+WHAT THE LADDER ACTUALLY WANTS is peg.HOUSE minus that row:
+
+    -5.3        -5.3        -3.5        -2.6           spread 2.7
+
+A payment that takes MORE at Easy and LESS at Nobulous - the opposite tilt
+to the one it got. That is an unusual shape for a difficulty dial, and the
+reason to expect it from anything RECURRING: Easy runs a 12-round clock
+against Nobulous's 8, so a cost paid every round is paid half again as
+often at the easy end. A one-off is paid once wherever you are.
+
+SO THE CANDIDATES ARE SORTED BY THAT, NOT BY SIZE
+
+  recurring, so expected Easy-heavy
+    the battle pass pays 2 instead of 3     PROTO_HERO_REC 1 -> 0
+    no graft CHOICE, one revealed           GRAFT_REVEAL 2 -> 1
+    the dice cap floor                      PROTO_HERO_CAP_FLOOR 4 -> 3
+    the no-graft cap                        NO_GRAFT_CAP 3 -> 2
+  one-off or per-rung, expected flat or hard-heavy
+    the Wake-Up recovery                    the incumbent, for comparison
+    the Prototyrant's Health                SHARED_HP_START 12 -> 10
+    a round off every clock                 ROUND_LIMITS -1 at every rung
+
+TWO DIALS ARE NOT IN HERE because they are LAB dials and would move the
+GATE rather than pay for the battle: TARGET_FLOOR is read only in
+lab_turn and STR_PHASES only in attempt, so either would change which
+third of games the great third IS. PASS_RECOVERY_BONUS is not in here
+either, for a subtler version of the same reason - it is read in
+resilience(), a Tier III reward that fires in both phases - so the battle
+pass is moved through the hero's own REC, which start_battle flattens and
+the lab never sees.
+
+NOTHING IS PICKED HERE. The table is printed in full, with each cost read
+against the wanted row, so the choice is made on the numbers and not on an
+argmin. A cheap sweep RANKS; it never places - every arm shares one random
+stream and diverges after its first changed decision, so the ordering is
+worth more than any single figure in it.
+
+4000 games a cell, seed 20, mean of the four faces at every rung,
+great third on the normal wake. NOT THE PUBLISHED SAMPLE:
+a cell here carries about 0.7 of a point and a cost about
+1.0, so rank the shapes and re-run the winner at 20000.
+
+  THE COST THE LADDER WANTS           Easy      Standard          Hard      Nobulous   spread
+  peg.HOUSE minus the control          -5.3          -5.3          -3.5          -2.6      2.7
+
+  arm                        kind               Easy     Standard         Hard     Nobulous  spread  |off|  shape band
+  --------------------------------------------------------------------------------------------------------------------
+  control: Wake-Up 4         -                  +0.0         +0.0         +0.0         +0.0     0.0    4.0    3.3 in
+  pass pays 2 not 3          recurring         -17.9        -17.8        -18.6        -11.1     7.5   12.4    7.8 out
+  one graft, no choice       recurring          -3.1         -6.5         -8.5         -8.6     5.5    3.7    8.8 in
+  cap floor 4 -> 3           recurring          -6.8         -4.8         -4.9         +1.1     7.9    1.5    7.0 in
+  no-graft cap 3 -> 2        recurring          -0.9         +0.3         +1.3         +0.4     2.2    4.3    3.7 in
+  Wake-Up 4 -> 3             one-off            -2.6         -2.3         -2.8         -3.1     0.8    1.8    3.8 in
+  Buff HP 12 -> 10           one-off            +0.2         +0.8         -0.4         +0.0     1.2    4.2    3.9 in
+  a round off every clock    per-rung           -8.2        -13.0        -18.6        -14.7    10.4    9.6   14.0 out
+
+  (the control's own cost row is zero by construction; its
+   |off| 4.0 and shape 3.3 are the ladder being paid for)
+
+HOW CLOSE EACH COST COMES TO THE ONE THE LADDER WANTS. The first
+column is the mean miss per rung, which is what a payment is for;
+the second is how much of the miss is TILT rather than level, and
+is the whole reason this sweep exists.
+
+  arm                         mean miss  tilt miss       size
+  ------------------------------------------------------------
+  pass pays 2 not 3               12.2        1.8       16.4
+  one graft, no choice             3.6        3.0        6.6
+  cap floor 4 -> 3                 1.8        1.8        3.9
+  no-graft cap 3 -> 2              4.5        0.8       -0.3
+  Wake-Up 4 -> 3                   1.7        1.4        2.7
+  Buff HP 12 -> 10                 4.3        1.5       -0.1
+  a round off every clock          9.5        4.2       13.6
+
+READ THE TILT COLUMN FIRST. A payment whose SIZE is wrong can be
+re-dosed or combined; a payment whose TILT is wrong cannot be
+fixed by using less of it, because less of it tilts less AND pays
+less in the same proportion. That is what went wrong with the
+Wake-Up recovery, and it is why 'one number' and 'flat effect'
+are not the same claim.
+
+AND A DIAL WHOSE COST IS NEAR ZERO IS NOT A CHEAP PAYMENT, it is
+a dead dial: it cannot pay for anything at any dose. Check the
+size column before reading anything into its tilt, because the
+tilt of a cost that rounds to nothing is noise with a sign.
