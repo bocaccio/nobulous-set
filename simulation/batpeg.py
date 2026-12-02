@@ -47,9 +47,17 @@ G = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 # shipped value, or this measures a game nobody plays.  Asserted rather than
 # assumed, because every one of these is a dial whose whole purpose is to be
 # turned off, and the file this replaces was measured through four of them.
+# PROTO_HERO AND PROTO_FACE ARE IN HERE BECAUSE THIS FILE SETS THE PEG.
+# peg.LADDERS["BAT"] is what NAP's and AoS's level and shape work closed
+# against, and it is BAT's great third through the SHIPPED battle. Measured
+# with the Prototyrant hero on instead, this script would quietly re-peg the
+# whole set - the hero's own row is three points clear at Easy - and every
+# other family's offsets would move without anything being re-measured. See
+# bathero.py for the hero's ladder, which is a different measurement.
 SHIPPED = dict(RETAIN_NO_RESHUFFLE=True, BOTTOM_ON_SUCCESS=True,
                ZERO_DICE_NO_GRAFT=True, BORROW_BANDS=True,
-               CLOCK_AWARE_PASS=True, ROUND_LIMIT=0)
+               CLOCK_AWARE_PASS=True, ROUND_LIMIT=0,
+               PROTO_HERO=False, PROTO_FACE=None)
 for k, v in sorted(SHIPPED.items()):
     got = getattr(batrev, k)
     assert got == v, "%s is %r, not the shipped %r" % (k, got, v)
@@ -57,7 +65,7 @@ for k, v in sorted(SHIPPED.items()):
 print("THE PEG RE-MEASURED - %d games a rung, seed 20, batch() shape." % G)
 print("batrev.py as it ships: PARTS_AT_SETUP %s, SPECIMENS_IN_POOL %s,"
       % (sorted(set(batrev.PARTS_AT_SETUP.values())),
-         [batrev.SPECIMENS_IN_POOL[l] for l in batrev.LEVELS]))
+         [batrev.specimens_in_pool(l) for l in batrev.LEVELS]))
 print("ROUNDS %s, GRAFT_REVEAL %d, WAKEUP_PACKET %d.  Thirds are split by "
       "graft Value" % ([batrev.ROUND_LIMITS[l] for l in batrev.LEVELS],
                        batrev.GRAFT_REVEAL, batrev.WAKEUP_PACKET))

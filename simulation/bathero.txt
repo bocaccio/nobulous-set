@@ -1,0 +1,155 @@
+THE PROTOTYRANT HERO'S LADDER, re-derived from the module's own dial.
+
+    python bathero.py             # 20,000 games a cell, the published sample
+    python bathero.py 2000        # a smoke run; the asserts stand down
+
+This is batrev.HERO_PROVENANCE's script. Every figure the R37 and R38
+blocks publish about the hero is re-measured here and ASSERTED against what
+those comments claim, so a comment cannot go stale quietly: re-run this and
+it fails rather than drifting. peg.provenance() holds the three family
+ladders the same way and for the same reason.
+
+WHY IT EXISTS AT ALL. The hero was a harness monkeypatch of choose_rat,
+may_use_red and start_battle plus four dial assignments, re-typed in every
+scratch script that measured it, and PROTO_FACE was the only part of it
+inside batrev. So nothing in the repository could hold the placement to
+anything, and nothing could reproduce it without the scratch file.
+PROTO_HERO is now a module dial; this file proves the dial IS the harness.
+
+FOUR SECTIONS, AND THEY ARE NOT THE SAME MEASUREMENT
+
+  1  THE PLACEMENT, at the hero as it now ships - Wake-Up recovery 3. The
+     mean of the four faces is the row BAT is placed on, because every
+     composition gets a face and which one is READ OFF the Rats' A/B sides.
+  2  THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4. The faces were measured
+     BEFORE the recovery was paid down, and that measurement is what said
+     the error was a LEVEL one - the mean lift flat across the four rungs -
+     and so that the per-rung Specimen table was the wrong instrument.
+     Section 1 cannot show it, because by then the payment has been made.
+  3  THE SAME LIFT AT THE SHIPPED SETTING, which is NOT the same number,
+     because the faces and the Wake-Up recovery are paid in the same
+     currency and interact. No direction is claimed here; the table says
+     which way and by how much. It is not a contradiction either way: the
+     placement in section 1 was measured directly, never predicted from a
+     lift.
+  4  THE INERT GUARD. may_use_red's in_battle guard is asserted to change
+     nothing, exactly rather than within the noise - see R38.
+
+READ THE SPREADS CAUTIOUSLY. One cell at 20,000 games carries 0.63 of a
+point; a difference of two cells carries 0.89, so the max-minus-min of four
+PERFECTLY FLAT lift estimates runs to 2.6 about a fifth of the time. A
+four-rung spread near 2 is not evidence of a slope. Averaging the four
+faces drops a cell to about 0.45, which is why the mean row is the one the
+level-versus-shape question was answered on.
+
+20000 games a cell, seed 20, great third on the normal wake.
+PROTO_HERO's dials: REC 1, cap floor 4, Wake-Up recovery 3,
+Specimens 7 / 7 / 7 / 8, pass bonus 2 - so a recovery pass pays 3.
+peg.HOUSE = 70.5 / 50.4 / 38.5 / 21.2, BAT's great third - peg.py owns it.
+
+1. THE PLACEMENT, at PROTO_HERO as it ships.
+
+  arm                                 Easy      Standard          Hard      Nobulous  |off|  shape
+  ------------------------------------------------------------------------------------------------
+  no face (hero baseline)      70.0%  -0.5   52.4%  +2.0   36.7%  -1.8   17.2%  -4.0    2.1    8.4
+  PH1                          75.2%  +4.7   52.2%  +1.8   37.6%  -0.9   18.2%  -3.0    2.6    7.8
+  PH2                          72.5%  +2.0   52.9%  +2.5   40.4%  +1.9   21.1%  -0.1    1.6    3.1
+  PH3                          73.8%  +3.3   52.8%  +2.4   39.5%  +1.0   18.6%  -2.6    2.3    5.9
+  PH4                          73.2%  +2.7   53.2%  +2.8   39.6%  +1.1   19.2%  -2.0    2.2    5.0
+
+  mean of the four faces       73.7%  +3.2   52.8%  +2.4   39.3%  +0.8   19.3%  -1.9    2.1    5.1
+                             band at Standard: in band;  over budget: step 1 by 0.8, step 2 by 1.6, step 3 by 2.7
+
+Easy runs generous and Nobulous harsh, and that residual is a
+SHAPE error - which is what the Specimen table is for. R37 says
+why it is not closable with the dials BAT has: on the hero the
+dial reads -1.7 / -1.3 / -0.8 across 5->6->7->8, so Easy at 7 is
+past its useful part, and Nobulous 8 -> 7 reads +0.3, dead, and
+backwards besides - a Specimen count that FALLS as difficulty
+RISES reads wrong on a printed table however it measures.
+
+2. THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4 - the hero as it
+   stood BEFORE the faces were paid for. This is the measurement
+   that decided which dial pays, and section 1 cannot show it.
+
+  arm (Wake-Up 4)                     Easy      Standard          Hard      Nobulous  |off|  shape
+  ------------------------------------------------------------------------------------------------
+  no face (hero baseline)      72.5%  +2.0   53.1%  +2.7   38.6%  +0.1   20.9%  -0.3    1.3    3.7
+  PH1                          76.6%  +6.1   54.7%  +4.3   41.9%  +3.4   22.5%  +1.3    3.8    4.8
+  PH2                          75.1%  +4.6   56.4%  +6.0   41.8%  +3.3   25.5%  +4.3    4.6    5.1
+  PH3                          76.6%  +6.1   55.6%  +5.2   42.5%  +4.0   23.2%  +2.0    4.4    4.1
+  PH4                          75.0%  +4.5   55.9%  +5.5   41.7%  +3.2   23.8%  +2.6    3.9    3.9
+
+  mean of the four faces       75.8%  +5.3   55.7%  +5.3   42.0%  +3.5   23.8%  +2.6    4.2    2.8
+
+  the lift each face buys             Easy      Standard          Hard      Nobulous   spread
+  PH1                                 +4.2          +1.6          +3.3          +1.6      2.6
+  PH2                                 +2.6          +3.3          +3.2          +4.6      2.0
+  PH3                                 +4.2          +2.6          +3.9          +2.3      1.8
+  PH4                                 +2.5          +2.8          +3.1          +2.9      0.6
+
+  mean lift                           +3.4          +2.6          +3.4          +2.9      0.8
+
+THAT IS THE WHOLE ARGUMENT FOR THE WAKE-UP AND AGAINST THE
+SPECIMEN TABLE. A spread of 0.8 across four AVERAGED cells, each
+carrying about 0.45 of a point, is a LEVEL error - and a level
+error wants one number, not BAT's only per-rung dial. Do not read
+a slope off the four per-face rows above it: each of those is a
+difference of two single cells, so it carries 0.89, and four
+perfectly flat estimates spread 2.6 a fifth of the time.
+
+3. THE SAME LIFT AT THE SHIPPED SETTING, which is not the same.
+
+  arm                                 Easy      Standard          Hard      Nobulous   spread
+  mean lift, Wake-Up 4                +3.4          +2.6          +3.4          +2.9      0.8
+  mean lift, Wake-Up 3                +3.7          +0.4          +2.6          +2.0      3.3
+  difference                          +0.3          -2.2          -0.8          -0.8      2.5
+
+THE TWO ROWS ARE NOT THE SAME MEASUREMENT, and the difference is
+biggest at Standard, -2.2. That is what paying for dice with dice
+looks like: the faces and the Wake-Up recovery are the same
+currency, so what one is worth depends on how much of the other
+the Rats already have. Each row carries about 0.63 of a point and
+their difference about 0.89, so read nothing below that.
+
+IT IS NOT A REASON TO DOUBT SECTION 1 - that row was measured at
+the shipped setting directly and never predicted from a lift. It
+IS a reason never to place a ladder by adding a lift to a
+baseline, which is the arithmetic this table refutes.
+
+AND THE PRICE OF THE PAYMENT, which is the same two mean rows
+subtracted the other way round - what Wake-Up 4 -> 3 cost.
+
+  arm                                 Easy      Standard          Hard      Nobulous   spread
+  Wake-Up 4 -> 3                      -2.1          -2.9          -2.7          -4.5      2.4
+
+THE PAYMENT IS ONE NUMBER AND ITS EFFECT IS NOT FLAT: spread 2.4,
+steepest at Nobulous, which is the rung already running harsh. So
+THE PLACEMENT'S RESIDUAL TILT IS THE PAYMENT'S AND NOT THE FACES'.
+The faces at Wake-Up 4 are the best-SHAPED arm in this file -
+shape 2.8, better than the no-face baseline's 3.7 - and simply
+4.2 points too high everywhere; paying that down with the only
+dial that HAS four points in it traded shape 2.8 for shape 5.1.
+
+THAT IS NOT AN ARGUMENT FOR A FINER DIAL, because there is not
+one. Eight Specimen cards exist and the table is already 7/7/7/8,
+so the whole remaining range is 8/8/8/8 - worth about -0.8 at
+three rungs and nothing at the fourth, against the 4.2 that needs
+paying, and it would ADD tilt at the end that cannot move. Every
+coarser dial moves 8 to 27 points a step. The tilt is the price of
+the only instrument with the range, and it is recorded rather than
+closed.
+
+4. THE INERT GUARD, at 2000 games a cell. may_use_red guards the
+   seating on in_battle; both call sites are battle code, so the
+   guard cannot matter. This asserts it EXACTLY, which a priced
+   difference could never do.
+
+  face                                Easy      Standard          Hard      Nobulous
+  PH1                                 +0.0          +0.0          +0.0          +0.0
+  PH2                                 +0.0          +0.0          +0.0          +0.0
+  PH3                                 +0.0          +0.0          +0.0          +0.0
+  PH4                                 +0.0          +0.0          +0.0          +0.0
+
+Sixteen cells, every one exactly 0.0. The guard is documentation
+that the model enforces, which is the only kind worth writing.

@@ -5975,6 +5975,129 @@ check("RESULTS.txt still carries every figure peg.py publishes",
       not _rgone, "RESULTS.txt lost %s" % ", ".join(_rgone))
 
 
+# ---- R38. THE PROTOTYRANT HERO, WHOSE FIGURES USED TO LIVE ONLY IN A
+# COMMENT. The hero was a harness monkeypatch of choose_rat, may_use_red and
+# start_battle plus four dial assignments, re-typed in every scratch script
+# that measured it, and PROTO_FACE was the only part of it inside batrev. So
+# the placement in the R37 block - the row BAT is pegged against once every
+# composition gets a face - could not be re-derived from the repository and
+# nothing here could hold it to anything.
+#   IT IS A MODULE DIAL NOW, SO TIE THE THREE OWNERS TOGETHER. The comment
+# prints the rows, bathero.py measures them and asserts them, and
+# bathero.txt is what that run wrote. Each pair below is checked, so a
+# figure edited in one place fails in another instead of going quiet:
+#     comment <-> bathero.py        here, offline
+#     bathero.py <-> the model      bathero.py's own asserts, on re-run
+#     comment <-> bathero.txt       here, offline, the anti-rot one
+# This is the same shape as the peg provenance check above, and for the same
+# reason: a figure in a comment with no file behind it cannot be checked.
+_hero_prov = _brev.get("HERO_PROVENANCE")
+_hero_dials = ("PROTO_HERO_REC", "PROTO_HERO_CAP_FLOOR",
+               "PROTO_HERO_OPENING_RECOVERY", "PROTO_HERO_SPECIMENS_IN_POOL")
+
+# THE DIAL DEFAULTS OFF, which is what makes the nine pinned dials above
+# honest: every published figure is measured through the shipped battle, and
+# the hero moves three of them through accessors rather than by reassigning
+# a global the rulebook and the mod are checked against.
+check("batrev's hero dial is off by default and names its own figures",
+      _brev.get("PROTO_HERO") is False
+      and all(_d in _brev for _d in _hero_dials)
+      and isinstance(_hero_prov, str) and _hero_prov.endswith(".txt"),
+      "PROTO_HERO %r, provenance %r, missing %s"
+      % (_brev.get("PROTO_HERO"), _hero_prov,
+         ", ".join(_d for _d in _hero_dials if _d not in _brev) or "nothing"))
+
+# AND THE THREE MOVED DIALS ARE READ THROUGH ONE ACCESSOR EACH, which is
+# checked by WALKING THE SOURCE and not by looking for three def lines. The
+# alternative was for the hero to assign CAP_FLOOR, OPENING_RECOVERY and
+# SPECIMENS_IN_POOL - the first two of which are pinned to the rulebook and
+# the mod a few hundred lines above - and a harness that forgot to put one
+# back would leave the module lying about the SHIPPED battle for every
+# later import in that process. That is the failure this guards.
+#   SO THE PREDICATE NAMES THE OFFENDING FUNCTION. Every read of one of the
+# three, anywhere in batrev except the accessor that owns it and the shape()
+# sweep that saves and restores CAP_FLOOR deliberately, is reported with its
+# line - because a COUNT of occurrences is the shape AGENTS.md warns about,
+# and a new read site would keep a count passing if an old one went away.
+_brev_src = text("simulation/batrev.py")
+_moved = ("CAP_FLOOR", "OPENING_RECOVERY", "SPECIMENS_IN_POOL")
+_accessors = ("cap_floor", "opening_recovery", "specimens_in_pool")
+_btree = ast.parse(_brev_src)
+_raw, _called = [], set()
+for _nd in ast.walk(_btree):
+    if isinstance(_nd, ast.Call) and isinstance(_nd.func, ast.Name):
+        _called.add(_nd.func.id)
+for _fn in ast.walk(_btree):
+    if not isinstance(_fn, ast.FunctionDef):
+        continue
+    if _fn.name in _accessors or _fn.name == "shape":
+        continue
+    for _nd in ast.walk(_fn):
+        if isinstance(_nd, ast.Name) and _nd.id in _moved:
+            _raw.append("batrev.py:%d %s() reads %s itself"
+                        % (_nd.lineno, _fn.name, _nd.id))
+_missing = [_f for _f in _accessors
+            if ("def %s(" % _f) not in _brev_src or _f not in _called]
+check("every dial the hero moves is read through its accessor and nowhere "
+      "else", not _raw and not _missing,
+      "; ".join(_raw + ["%s is never called" % _f for _f in _missing]))
+
+# THE PLACEMENT ROWS, SCRAPED OUT OF THE COMMENT ITSELF and compared with
+# the table bathero.py asserts against. Five rows of four figures: the four
+# faces and the mean, which is the row that matters because which face is
+# in play is READ OFF the Rats' A/B composition rather than chosen.
+_hrows = dict((_m[0], tuple(float(_x) for _x in _m[1:])) for _m in
+              re.findall(r"^#\s+(PH\d|mean)\s+"
+                         r"([\d.]+) / ([\d.]+) / ([\d.]+) / ([\d.]+)",
+                         _brev_src, re.M))
+_ht = py_tables("simulation/bathero.py")
+_hwant = dict(_ht.get("PLACED") or {})
+_hwant["mean"] = _ht.get("PLACED_MEAN")
+_hbad = []
+for _k in sorted(_hrows):
+    _w = _hwant.get(_k)
+    if _w is None:
+        _hbad.append("bathero.py does not claim %s" % _k)
+    elif tuple(_w) != _hrows[_k]:
+        _hbad.append("%s: comment %s, bathero.py %s"
+                     % (_k, _hrows[_k], tuple(_w)))
+for _k in ("PH1", "PH2", "PH3", "PH4", "mean"):
+    if _k not in _hrows:
+        _hbad.append("the R37 block stopped printing %s" % _k)
+check("batrev's hero placement and bathero.py's table are the same figures",
+      not _hbad, "; ".join(_hbad))
+
+# AND THE ANTI-ROT ONE: every figure in those rows has to be FINDABLE in the
+# file HERO_PROVENANCE names. A comment cannot satisfy that and neither can
+# a rename - re-measure and the file changes, so the claim fails until the
+# claim is updated with it. The Nobulous column of the PRE-PAYMENT ladder is
+# in here too, because "PH1 is the low face, last by 3.0 points" is the one
+# asymmetry that sample resolves and it is a claim like any other.
+_hgone = []
+if not isinstance(_hero_prov, str):
+    _hgone.append("batrev names no provenance file")
+elif not os.path.exists(os.path.join(ROOT, _hero_prov.replace("/", os.sep))):
+    _hgone.append("%s is missing - run `python bathero.py > bathero.txt`"
+                  % _hero_prov)
+else:
+    _hsrc = text(_hero_prov)
+    for _k in sorted(_hrows):
+        for _v in _hrows[_k]:
+            if ("%.1f" % _v) not in _hsrc:
+                _hgone.append("%s lost %s's %.1f" % (_hero_prov, _k, _v))
+    for _v in re.findall(r"the four read ([\d.]+) / ([\d.]+) / "
+                         r"([\d.]+) / ([\d.]+)", _brev_src):
+        for _x in _v:
+            if _x not in _hsrc:
+                _hgone.append("%s lost the pre-payment Nobulous %s"
+                              % (_hero_prov, _x))
+    if "20000 games a cell" not in _hsrc:
+        _hgone.append("%s does not say it is the published sample"
+                      % _hero_prov)
+check("every hero figure batrev claims is findable in the file it was "
+      "measured in", not _hgone, "; ".join(_hgone))
+
+
 # AND THE DOT RULE NAMES THE RIGHT CLASSES, derived from the cards rather
 # than from either sentence. Every check on this rule was about the NUMBER
 # of dots - two for Specialized, one for the rest - and none about WHICH

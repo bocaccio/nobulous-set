@@ -908,17 +908,112 @@ RED_SET_ASIDE_IN_BATTLE = False
 # however it measures. ROUND_LIMITS is the only other per-rung dial and a
 # round is worth 7.7 to 16.2. The dial faded because the hero's binding
 # constraint is the DICE POOL and a Specimen moves the wall's TARGET.
-#   NONE OF THE HERO IS A MODULE DEFAULT YET. It is a harness monkeypatch
-# of choose_rat, may_use_red and start_battle plus four dial assignments,
-# and PROTO_FACE is the only part of it that lives in this module. Until
-# it has a dial of its own, check_app_sync cannot hold any figure above to
-# anything, and the nine batrev dials it pins to the frozen lab are
-# untouched by the hero for exactly that reason.
+#   AND THAT TILT IS THE PAYMENT'S, NOT THE FACES'. Measuring the Wake-Up
+# 4 arms properly - bathero.py section 2, which the scratch harness never
+# kept - the faces are the best-SHAPED arm in the whole file: mean 75.8 /
+# 55.7 / 42.0 / 23.8, shape 2.8, better than the no-face baseline's 3.7 and
+# much better than the placement's 5.1. They are simply 4.2 points too high
+# everywhere, exactly as the flat +3.4 / +2.6 / +3.4 / +2.9 lift says. What
+# tilts the ladder is the PAYMENT: Wake-Up 4 -> 3 is one number, but its
+# effect is -2.1 / -2.9 / -2.7 / -4.5, a spread of 2.4 and steepest at
+# Nobulous, the rung already running harsh. The three add up to within a
+# rounding step - baseline +2.0 / +2.7 / +0.1 / -0.3, plus the lift, plus
+# the cost, gives +3.3 / +2.4 / +0.8 / -1.9 against the placement's +3.2 /
+# +2.4 / +0.8 / -1.9, Easy 0.1 out because every term is printed to one
+# decimal - so "a level error wants a uniform
+# dial" was right about the faces and wrong about the dial: ONE NUMBER IS
+# NOT A FLAT EFFECT.
+#   IT IS STILL THE ONLY DIAL WITH THE RANGE, which is why the tilt is
+# recorded and not closed. Eight Specimen cards exist and the table is
+# already 7 / 7 / 7 / 8, so the entire remaining travel is 8 / 8 / 8 / 8 -
+# about -0.8 at three rungs and nothing at the fourth, against 4.2 to pay -
+# and it would ADD tilt at the end that cannot move. CAP_FLOOR 4 -> 3 fires
+# on 3.7% of rounds. Every other dial is a whole round or a whole deck card,
+# 8 to 27 points a step. So the shape error above is the price of the only
+# instrument that had four points in it, and the next attempt on it should
+# look for a flatter PAYMENT rather than a finer per-rung dial.
+#   THE HERO IS PROTO_HERO AND THE FIGURES ABOVE HAVE A FILE BEHIND
+# THEM. It was a harness monkeypatch of choose_rat, may_use_red and
+# start_battle plus four dial assignments, re-typed in every scratch script
+# that measured it, so nothing could hold a figure here to anything. See
+# R38 for the dial and bathero.py for the re-derivation: it ASSERTS each
+# row above and fails rather than drifting, and check_app_sync ties the
+# rows to bathero.py's table and to HERO_PROVENANCE's file offline.
+#   PROTO_HERO DEFAULTS OFF, so the nine dials check_app_sync pins to the
+# rulebook and the mod are the shipped battle's, as they were. The hero
+# moves three of them - the dice cap floor, the Wake-Up recovery and the
+# Specimen table - and moves them through cap_floor(), opening_recovery()
+# and specimens_in_pool(), never by reassigning the pinned global.
 #   None is the shipped battle and every published figure was measured
 # through it.
 PROTO_FACE = None          # None | "PH1" | "PH2" | "PH3" | "PH4"
 PROTO_FACES = ("PH1", "PH2", "PH3", "PH4")
 assert PROTO_FACE is None or PROTO_FACE in PROTO_FACES
+
+# R38. THE HERO: ONE RAT FIGHTS THE BATTLE. 20 Strong seats a hero against
+# the boss, and the Prototyrant battle had no equivalent - four Rats took
+# turns by the Experiment phase's sort, which is why the red die needed a
+# holder, a set-aside rule and a hand-off. PROTO_HERO replaces all of that
+# with one Rat and a seated die, and the Prototyrant's own dial becomes
+# Buff HP rather than the red die's bookkeeping.
+#   IT IS FOUR CHANGES AND NOT ONE, and all four are load-bearing:
+#     * choose_rat returns the same Rat every battle round
+#     * may_use_red drops the holder test, so the seated die is committable
+#     * the four printed RECs become one number for the battle
+#     * three economy dials move - see PROTO_HERO_* below
+# THE SECOND IS NOT A BUFF BOLTED ON. With one Rat active forever,
+# red_holder is by construction a NON-active Rat, so may_use_red's printed
+# "only while that Rat holds it" is false on every single round and Red -
+# the strongest die in the game, EV 1.17 against Purple's 1.00 - would be
+# uncommittable for the whole battle. Seating it is what keeps the hero
+# playing with a full pool, not what makes it strong.
+#   THE SEATING IS GUARDED ON in_battle AND THE GUARD IS INERT, which is
+# worth knowing rather than trusting. The harness that measured the R37
+# figures dropped the holder test unguarded, so it read as loosening Red in
+# the LAB phase too - but may_use_red has exactly two call sites,
+# best_commit and battle_round, and both are battle code: the lab phase has
+# its own Red path and never asks. The two forms measured +0.0 apart on
+# every one of sixteen cells, EXACTLY and not within the noise, because
+# where either is called they are the same function. The guard is in for
+# readability and bathero.py asserts the equality, so a lab-phase call site
+# added later breaks it instead of quietly moving a published figure.
+#   REC IS FLATTENED IN start_battle AND SO ONLY IN THE BATTLE. The lab
+# phase keeps the four printed RECs, which is what the A/B composition
+# rule reads to pick the face: see R37.
+#   AND IT IS NOT THE OTHER HERO. finale.py's HERO dial is NRJ's Imposter,
+# and README's "hero axis" is the finale's hero cards; neither has anything
+# to do with this. batpeg.py asserts PROTO_HERO is off before it measures,
+# because this file's ladder is peg.LADDERS["BAT"] and the hero's is not.
+PROTO_HERO = False
+PROTO_HERO_REC = 1               # battle REC, so a pass pays 1 + 2 = 3
+PROTO_HERO_CAP_FLOOR = 4         # the exposed graft's Value is 2, 3 or 4
+PROTO_HERO_OPENING_RECOVERY = 3  # the Wake-Up recovery, paid down from 4
+PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
+                                "Nobulous": 8}
+# Where the figures the R37 block publishes can be re-derived. peg.py keeps
+# its provenance the same way, and for the same reason: a figure in a
+# comment with no file behind it cannot be checked and cannot be rerun.
+HERO_PROVENANCE = "simulation/bathero.txt"
+
+
+# THE THREE MOVED DIALS ARE READ THROUGH THESE AND NOWHERE ELSE, so there
+# is one place to look for what the hero changes and the shipped dial keeps
+# its published value as a module default - which matters because
+# check_app_sync pins OPENING_RECOVERY to the rulebook and the mod.
+def cap_floor():
+    """R25's floor, as the hero or the shipped battle sets it."""
+    return PROTO_HERO_CAP_FLOOR if PROTO_HERO else CAP_FLOOR
+
+
+def opening_recovery():
+    """R14's one-off recovery at the Wake-Up transition."""
+    return PROTO_HERO_OPENING_RECOVERY if PROTO_HERO else OPENING_RECOVERY
+
+
+def specimens_in_pool(level):
+    """How many of the eight Specimens are seeded into the parts deck."""
+    return (PROTO_HERO_SPECIMENS_IN_POOL if PROTO_HERO
+            else SPECIMENS_IN_POOL)[level]
 
 # Experiment titles, in the order generator/build_bat.py prints them,
 # so the seeded playthrough can name its cards.
@@ -1223,7 +1318,7 @@ class Game(object):
                              else self.rng.choice(PROTOCOL_NAMES))
         extra_spec = (1 if self.protocol == "Questionable Procurement"
                       else 0)                      # the printed +1 Specimen
-        want = min(8, SPECIMENS_IN_POOL[difficulty] + extra_spec)
+        want = min(8, specimens_in_pool(difficulty) + extra_spec)
         specs = self.rng.sample(range(8), want)
         ords = list(range(16))
         mods = []
@@ -1513,6 +1608,15 @@ class Game(object):
         up = [r for r in self.rats if not r.down]
         if not up:
             return None
+        # R38: the hero fights the whole battle. `rounds` only exists once
+        # start_battle has run and is already incremented by the time
+        # battle_round asks, so this is false for every LAB turn and true
+        # for every BATTLE round - the hero does not change who works the
+        # Experiments. rats[0] and not up[0] because that is what was
+        # measured, and the two are the same list while SHARED_HP is on:
+        # the knockout at the end of resolve() returns before it fires.
+        if PROTO_HERO and getattr(self, "rounds", 0) > 0:
+            return self.rats[0]
         return max(up, key=lambda r: (
             r is self.red_holder and not self.red_aside,
             len(self.available(r)),
@@ -1953,8 +2057,17 @@ class Game(object):
             self.shared_hp -= 1
         self.last_stand = self.holds_mod(MOD_LAST_STAND)
 
+        # R38: one Rat fights, so the four printed RECs stop being a
+        # roster. Flattened HERE and not in Rat.__init__ so the lab phase
+        # keeps them - the A/B composition rule reads the statline pairs
+        # to pick the Prototyrant's face, and REC is half of each pair.
+        if PROTO_HERO:
+            for r in self.rats:
+                r.rec = PROTO_HERO_REC
+
         # R14: recover once at the transition.
-        for d in pick_order(self.shared_exhausted(), self.rng)[:OPENING_RECOVERY]:
+        for d in pick_order(self.shared_exhausted(),
+                            self.rng)[:opening_recovery()]:
             d.zone = "available"
         self.opening_dice = len(self.shared_available())
 
@@ -2056,10 +2169,22 @@ class Game(object):
         """The Experiment phase's rule, unchanged: the active Rat commits Red
         only while it holds it and it is neither set aside nor spent.
         The zone test covers both readings - set aside leaves Red
-        available, exhausting it does not."""
+        available, exhausting it does not.
+
+        R38 SEATS RED AND DROPS THE HOLDER TEST. It has to: with one Rat
+        active for the whole battle, red_holder is always one of the other
+        three, so the printed test would be false on every round and the
+        hero could never commit the strongest die in the game. The in_battle
+        guard is inert - both call sites are battle code - and is here so
+        the method reads as what it is; bathero.py asserts dropping it
+        changes nothing.
+        """
         if (self.exposed is not None
                 and self.exposed.name == MOD_NO_RED):
             return False                              # R34: Secondary Brain
+        if PROTO_HERO and self.in_battle:
+            return (RED_IN_BATTLE and not self.red_aside
+                    and self.red.zone == "available")
         return (RED_IN_BATTLE and self.red_holder is rat
                 and not self.red_aside and self.red.zone == "available")
 
@@ -2179,8 +2304,8 @@ class Game(object):
         if graft is not None:
             if CAP_FLAT:
                 cap = CAP_FLAT                                    # R27
-            elif CAP_FLOOR:
-                cap = max(cap, CAP_FLOOR)                         # R25
+            elif cap_floor():
+                cap = max(cap, cap_floor())                       # R25
         # R37. Arm this round's face effect for the two that have to be
         # decided before the hand is priced. commit_dice is called
         # speculatively, so neither is SPENT here - see the end of the
