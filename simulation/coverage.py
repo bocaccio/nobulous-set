@@ -34,6 +34,7 @@ import sys
 
 import aos
 import bat
+import batrev
 import finale
 import nap
 import nrj
@@ -269,6 +270,15 @@ class Claim(object):
         return True, ""
 
 
+# The eight Lab Rat ability keys, Side A and Side B alternating by Rat, as
+# batrev.RAT_ABILITY spells them. Named here so the Lab Rats claim below
+# can count FIRING SITES rather than printed card faces.
+RAT_SIDE_KEYS = ("careful_borrower", "tool_keeper",      # Rummage A / B
+                 "jury_rig", "fine_tuning",              # Fidget   A / B
+                 "self_sufficient", "prepared",          # Whiz     A / B
+                 "experimental", "specimen_adapt")       # Mottle   A / B
+
+
 # ---------------------------------------------------------------------------
 # BAT. The deck that carries the game is Experiments; the three effect tables
 # reduce each Upgrade, Specimen and Modification to a five-slot tuple
@@ -291,10 +301,26 @@ CLAIMS = [
           note="two carry deliberate changes agreed in testing and no longer "
                "match build_bat.py: Terrifying Roar exhausts 1 die not 2, "
                "and Adaptive Strike hits the next Rat clockwise"),
+    # LAB RATS: A CALL-SITE PREDICATE, NOT A COUNT OF PRINTED SIDES.
+    # This claim read `sum(len(r) for r in bat.RAT_SIDES)` until
+    # 2026-12-01 - len() of a card table, which AGENTS.md names as the
+    # wrong shape - so it reported 8/8 while batrev's own omission log
+    # named SIX, and Tool Keeper and Fine Tuning appeared nowhere in the
+    # module at all. Eight sides are printed, so the count was 8 and the
+    # claim passed; the honest docstring was overridden by it. A fourth
+    # instance of the documented bug, after Packet Sniffer, "banish" on
+    # three Programs, and Redundant Organs.
+    #   AND IT READS batrev, NOT bat. Every other BAT claim here asks
+    # bat.py, which AGENTS.md calls retired - "nothing else in it
+    # describes BAT any more" - so it cannot answer whether the model of
+    # record implements an ability. batrev.py is BAT's model of record and
+    # is the only module that can.
     Claim("BAT", "Lab Rats", 8,
-          lambda: sum(len(r) for r in bat.RAT_SIDES),
-          note="8 sides on 4 cards; silent during the Tyrant battle, which "
-               "is the printed rule"),
+          lambda: fires(batrev, 'ability == "%s"', RAT_SIDE_KEYS),
+          note="8 sides on 4 cards, each with a firing site in batrev.py; "
+               "silent during the Tyrant battle, which is the printed "
+               "rule, and RAT_ABILITY assigns Side A to every Rat so a B "
+               "side fires only when a caller assigns it"),
     # THE WAKE-UP CARD IS THE CLOCK, not an effect: it ends the lab
     # phase the instant it is turned, and batrev models that as the
     # None in its Experiment deck rather than as card text.

@@ -564,10 +564,18 @@ OMITTED CARD TEXT, declared rather than quietly dropped
   * Diagnostic Trial's look at the next Experiment: the policy has no
     lookahead to spend it on, as in bat.py.
   * Containment Failure's optional Target reduction is declined always.
-  * Baseline Calibration's side flip: all Rats use Side A and the flip is a
-    no-op. Side B abilities are therefore unmodelled.
-  * Rat abilities modelled: Jury-Rig, Self-Sufficient, Prepared,
-    Experimental Subject, Specimen Adaptation (per R11), Careful Borrower.
+  * Baseline Calibration's side flip: RAT_ABILITY assigns Side A to every
+    Rat, so the flip is a no-op and no run here plays a B side unless that
+    list is changed. The flip itself is still unmodelled as an EFFECT.
+  * Rat abilities modelled: ALL EIGHT, as of 2026-12-01. Side A - Careful
+    Borrower, Jury-Rig, Self-Sufficient, Experimental Subject. Side B -
+    Tool Keeper, Fine Tuning, Prepared, Specimen Adaptation (per R11).
+    Tool Keeper and Fine Tuning were added for the Prototyrant hero, whose
+    face is read off the Rats' A/B composition - which turned two
+    unmodelled B sides from flavour into ladder-relevant omissions.
+    coverage.py had claimed 8/8 since long before they existed, on
+    len(bat.RAT_SIDES), a count of PRINTED sides; it counts call sites in
+    this module now. This log was right and the claim was wrong.
 """
 import collections
 import random
@@ -837,6 +845,81 @@ RED_OR_ABILITY = True
 # the figures measured before 2026-11-19.
 RED_SET_ASIDE_IN_BATTLE = False
 
+# R37. THE PROTOTYRANT'S FACE. Two double-sided cards give four faces, and
+# which one is in play is READ OFF the Lab Rats' A/B composition rather
+# than chosen: Rummage and Fidget pick the card (same side / different),
+# Whiz and Mottle pick the face. Those are the statline pairs - Rummage
+# and Fidget are HP 1 / REC 2, Whiz and Mottle are HP 2 / REC 1 - and the
+# rule splits the sixteen compositions 4 / 4 / 4 / 4, which bucketing by
+# the NUMBER of B sides cannot do (C(4,k) is 1, 4, 6, 4, 1).
+#   EVERY GAME HAS A FACE, so the ladder is measured through the best one
+# and the four have to be close in value. All four sit on a lever that
+# BINDS - the commit colour, recovery, graft survival, the dice cap - and
+# none of them touches Health: whylose.py counted the great third's losses
+# at 0.0% Health on Hard and Nobulous, so a toughness face would be a dead
+# card on half the ladder.
+#   PH1 IS THE LOW FACE AND TWO REPLACEMENTS FAILED. As printed it waives
+# the commit colour on every attack and lifts the ladder +4.2 / +1.6 /
+# +3.3 / +1.6, against PH2's +3.3 and PH4's +2.8 at Standard; at Nobulous
+# the four read 22.5 / 25.5 / 23.2 / 23.8, PH1 last by 3.0 points, which is
+# 3.4 sigma on a pairwise difference and the one asymmetry this sample
+# resolves. Measured instead as
+#   a free Red die once a battle   +3.1 / +4.7 / +5.1 / +5.1
+# it overshoots by half again, because there is one red die in seventeen,
+# it rolls the best, and getting it back ready means committing it again
+# next round - "one die" understates it twice over. Measured as
+#   the Red/graft either/or suspended once   +1.6 / +1.2 / +1.8 / -0.3
+# it reads too small, AND THAT FIGURE IS NOT USABLE: GRAFT_DAMAGE carries
+# flat battle damage for 3 of the 16 Upgrades, so on 81% of grafts the
+# trade PH1 would suspend costs the Rats nothing here and suspending it
+# buys nothing. The printed card would be worth more than the model can
+# see, by an amount the model cannot say - so it was rejected for being
+# unmeasurable and not for the number.
+#   AND DO NOT READ A SLOPE OFF THOSE ROWS. A lift per rung is the
+# difference of two 20,000-game cells, so it carries 0.89 of a point of
+# noise, and the max-minus-min of four perfectly flat estimates runs to
+# 2.6 a fifth of the time - which is exactly PH1's. The measured spreads
+# were 2.6 / 2.0 / 1.8 / 0.6 and not one clears the 95% line for a flat
+# lift. What this sample resolves is a pairwise gap at one rung.
+#   THE LADDER, RE-PLACED WITH A FACE IN PLAY. Every composition gets a
+# face, so the figure the hero was placed at - PROTO_FACE None - is not the
+# game, and the faces add +3.1 on average. THAT IS A LEVEL ERROR AND NOT A
+# SHAPE ONE: the mean lift per rung is +3.4 / +2.6 / +3.4 / +2.9, a spread
+# of 0.8 where four averaged cells carry about 0.45 of a point of noise
+# apiece. A level error wants a uniform dial, so the Specimen table is the
+# wrong instrument for it and it is paid out of the Wake-Up recovery
+# instead, 4 -> 3, which costs -2.1 / -2.9 / -2.7 / -4.5 and makes the
+# hero's economy block read 3 in both places - the pass and the Wake-Up.
+# The four faces then place against peg.HOUSE at
+#   PH1   75.2 / 52.2 / 37.6 / 18.2      |off| 2.6   shape 7.8
+#   PH2   72.5 / 52.9 / 40.4 / 21.1      |off| 1.6   shape 3.1
+#   PH3   73.8 / 52.8 / 39.5 / 18.6      |off| 2.3   shape 5.9
+#   PH4   73.2 / 53.2 / 39.6 / 19.2      |off| 2.2   shape 5.0
+#   mean  73.7 / 52.8 / 39.3 / 19.3      |off| 2.1   shape 5.1
+# with Standard in band at 52.8 and SPECIMENS_IN_POOL at 7 / 7 / 7 / 8 -
+# the same table the faceless placement chose, so re-deriving it with a
+# face in play did not move it. 20,000 games a cell, seed 20.
+#   AND THE RESIDUAL TILT IS NOT CLOSABLE WITH THE DIALS BAT HAS. Easy is
+# +3.2 and Nobulous -1.9, which IS a shape error and IS what
+# SPECIMENS_IN_POOL is for - but on the hero that dial reads -1.7 / -1.3 /
+# -0.8 across 5->6->7->8, so Easy at 7 is already past its useful part,
+# and Nobulous 8 -> 7 reads +0.3, dead, and backwards besides: a setup
+# column whose Specimen count FALLS as the difficulty RISES reads wrong
+# however it measures. ROUND_LIMITS is the only other per-rung dial and a
+# round is worth 7.7 to 16.2. The dial faded because the hero's binding
+# constraint is the DICE POOL and a Specimen moves the wall's TARGET.
+#   NONE OF THE HERO IS A MODULE DEFAULT YET. It is a harness monkeypatch
+# of choose_rat, may_use_red and start_battle plus four dial assignments,
+# and PROTO_FACE is the only part of it that lives in this module. Until
+# it has a dial of its own, check_app_sync cannot hold any figure above to
+# anything, and the nine batrev dials it pins to the frozen lab are
+# untouched by the hero for exactly that reason.
+#   None is the shipped battle and every published figure was measured
+# through it.
+PROTO_FACE = None          # None | "PH1" | "PH2" | "PH3" | "PH4"
+PROTO_FACES = ("PH1", "PH2", "PH3", "PH4")
+assert PROTO_FACE is None or PROTO_FACE in PROTO_FACES
+
 # Experiment titles, in the order generator/build_bat.py prints them,
 # so the seeded playthrough can name its cards.
 EXPERIMENT_NAMES = [
@@ -853,7 +936,13 @@ EXPERIMENT_NAMES = [
 ]
 
 RAT_NAMES = ["Rummage", "Fidget", "Whiz", "Mottle"]
-# Side A only (see the omission log).
+# THE DEFAULT ASSIGNMENT IS SIDE A FOR EVERY RAT, and it is what every
+# published figure in this repository was measured through. All eight
+# abilities are implemented (see the omission log) - the four B sides are
+# "tool_keeper", "fine_tuning", "prepared" and "specimen_adapt" - so a
+# composition is played by changing this list and nothing else.
+#   DO NOT CHANGE IT TO MEASURE ONE. Assign per Game instead, or every
+# figure in the repository moves at once.
 RAT_ABILITY = ["careful_borrower", "jury_rig", "self_sufficient",
                "experimental"]
 
@@ -1175,6 +1264,11 @@ class Game(object):
 
         self.last_active = None
         self.banished = 0
+        self.tool_kept = 0         # Rummage B: borrowed dice returned ready
+        self.face_used = set()     # R37: which face effects are spent
+        self.face_armed = None     # R37: armed for THIS round, not yet spent
+        self.fine_tuned = 0        # Fidget B: basic hits rerolled
+        self.fine_gain = 0         # ...and successes those rerolls won
         self.shared_hp = SHARED_HP_START
         self.in_battle = False
         self.red_commits = 0
@@ -1582,6 +1676,7 @@ class Game(object):
         borrowed = None
         successes = 0
         committed = []
+        basics = []                # dice that rolled exactly 1, for R36
 
         for phase in range(phases):
             if successes >= target:
@@ -1607,6 +1702,8 @@ class Game(object):
                 if eff == "reroll_pb" and phase == 0 \
                         and d.color in ("purple", "blue") and v:
                     v = roll(d.color, self.rng)
+                if v == 1:
+                    basics.append(d)
                 successes += v
             if phase == 0 and not solo and eff != "no_red" \
                     and self.red_holder is rat and not self.red_aside \
@@ -1624,6 +1721,26 @@ class Game(object):
 
         if rat.ability == "jury_rig" and successes < target:
             successes += roll(committed[0].color, self.rng) if committed else 0
+
+        # R36. FINE TUNING, Fidget's Side B: reroll one of its own BASIC
+        # hits and keep the better, so the hit already rolled is the floor
+        # and the gain is max(0, reroll - 1) - exactly +1 when the reroll
+        # crits, which is one face in six on every colour including Red.
+        # Fidget's OWN dice only: Red is communal and a borrowed die
+        # belongs to its lender, so neither is "Fidget's basic hit".
+        #   IT IS STRICTLY WEAKER THAN JURY-RIG AS PRINTED, by a lot -
+        # rerolling a MISS is worth the die's whole EV, about 1.00 on
+        # Purple, where rerolling a basic hit under a floor is worth 1/6.
+        # Both are once an Experiment and neither has a downside, so no
+        # board state prefers Side B for the lab alone. RAISED, NOT
+        # CHANGED: with the Prototyrant face read off the composition, a
+        # lab-dominated side can still be worth taking for the face, which
+        # is a design answer and Jon's to give.
+        if rat.ability == "fine_tuning" and successes < target and basics:
+            gain = max(0, roll(basics[0].color, self.rng) - 1)
+            self.fine_tuned += 1
+            self.fine_gain += gain
+            successes += gain
 
         if borrowed is not None:
             self.resolve_borrow(*borrowed, rat=rat)
@@ -1652,6 +1769,16 @@ class Game(object):
                 self.contaminated = True
                 self.pick_debt += CONTAM_PICKS
                 self.say("    Cross-Contamination: the batch is spoiled - the next %d picks are the old Tyrant's (R33).", CONTAM_PICKS)
+        elif lender.ability == "tool_keeper":
+            # R36. TOOL KEEPER, Rummage's Side B: a die lent out and not
+            # banished comes back AVAILABLE rather than exhausted.
+            # attempt() exhausted it before calling here, so this is the
+            # surviving case, and it is keyed on the LENDER - the Rat whose
+            # die it is - which this signature already carries. The borrower
+            # is `rat`, and Careful Borrower above is keyed on that instead:
+            # the two sides of Rummage's card act on opposite ends of a loan.
+            die.zone = "available"
+            self.tool_kept += 1
 
     def assign(self, parts, ok, eff):
         """R5/R6/R8/R9: one graft, one reclaim, leftovers to the discard."""
@@ -1887,6 +2014,11 @@ class Game(object):
         if not self.attack_color or any(d.color == self.attack_color
                                         for d in pick):
             return pick
+        # R37 PH1, Matched Assembly: the commit colour is ignored for
+        # this attack. Reaching here means `pick` does not hold the commit
+        # colour, which is exactly when the rule costs the Rats something.
+        if self.face_armed == "PH1":
+            return pick
         swap = [d for d in avail if d.color == self.attack_color]
         if swap and pick:
             pick = pick[:-1] + swap[:1]
@@ -2049,6 +2181,16 @@ class Game(object):
                 cap = CAP_FLAT                                    # R27
             elif CAP_FLOOR:
                 cap = max(cap, CAP_FLOOR)                         # R25
+        # R37. Arm this round's face effect for the two that have to be
+        # decided before the hand is priced. commit_dice is called
+        # speculatively, so neither is SPENT here - see the end of the
+        # round, where a round that passed gives it back.
+        self.face_armed = (PROTO_FACE
+                           if PROTO_FACE in ("PH1", "PH4")
+                           and PROTO_FACE not in self.face_used
+                           else None)
+        if self.face_armed == "PH4":
+            cap += 1                  # Improvised Frame: one more die
         if self.tier >= 3 and not self.shared_available():
             self.resilience(rat)                      # R35
         avail = pick_order(self.shared_available(), self.rng)
@@ -2133,8 +2275,17 @@ class Game(object):
             used_red = any(d.color == "red" for d in pick)
             if used_red:
                 self.red_commits += 1
+            # R37 PH4, Improvised Frame: the additional die is thrown and
+            # NOT exhausted. Raising the cap alone measured -0.9, because a
+            # committed die is a spent die and the pool binds before the
+            # cap does - the same reason CAP_FLOOR drove forced passes from
+            # 2.53 to 3.40. Making the die free turns a cap effect into a
+            # DICE effect, which is the only currency this battle pays in.
+            free = pick[-1] if (self.face_armed == "PH4" and pick) else None
             for d in pick:
-                if d is self.red and RED_SET_ASIDE_IN_BATTLE:
+                if d is free:
+                    pass                      # stays available
+                elif d is self.red and RED_SET_ASIDE_IN_BATTLE:
                     self.red_aside = True     # set aside, not exhausted
                 else:
                     d.zone = "exhausted"
@@ -2181,6 +2332,23 @@ class Game(object):
                 if not self.splices:
                     self.say("  The last Splice is down. The Rats win.")
                     return "win"
+
+        # R37. A face armed for this round is SPENT only if the Rats
+        # actually attacked. A round that passed threw no hand, so the
+        # waived colour and the extra die were never used and the effect
+        # is still available - which is what "once per battle" means on a
+        # card, and what a one-shot consumed inside commit_dice would have
+        # got wrong, since best_commit prices two hands and throws one.
+        if self.face_armed and not want_pass and self.face_armed != "PH1":
+            # R37. PH1 IS STANDING AND IS NEVER SPENT - it arms every round
+            # because it is never added here. Waiving the commit colour is
+            # worth about 0.6 of a point an attack, so once a battle it
+            # measured +0.6 against PH3's +2.6; over a battle's four or
+            # five attacks it reaches the others. The four faces have to
+            # match in VALUE, not in wording, so one standing face among
+            # three one-shots is not a defect.
+            self.face_used.add(self.face_armed)
+        self.face_armed = None
 
         # ---- counterattack. R20: a destroyed Splice still sets the count.
         card = self.draw_attack()
@@ -2232,6 +2400,17 @@ class Game(object):
                     n -= 1                            # Bone Plating, -1 REC
                 elif graft.name == MOD_RECOVER:
                     n += MOD_RECOVER_BONUS            # Hypermetabolism
+            if PROTO_FACE == "PH2" and "PH2" not in self.face_used:
+                # R37 PH2, Flush Reserve: this pass pays 4 rather than 3.
+                # Spent where it fires - a recovery pass happens once a
+                # round and is never priced speculatively.
+                #   IT PAID 5 UNTIL IT WAS MEASURED, and two dice on the
+                # first pass came in at +5.5 points against PH3's +2.6 -
+                # because a die in the pool early is worth about 2.4
+                # points, so a two-dice face is a two-face design. One.
+                n += 1
+                self.face_used.add("PH2")
+                self.say("  Flush Reserve: this pass recovers %d (R37).", n)
             n = max(0, n)
             got = pick_order(self.shared_exhausted(), self.rng)[:n]
             for d in got:
@@ -2302,6 +2481,17 @@ class Game(object):
             if not no_ability:
                 hits = max(0, hits - GRAFT_SOAK.get(graft.name, 0))
             thresh = DEFENCE_FLAT or graft.value            # R28
+            if (hits >= thresh and PROTO_FACE == "PH3"
+                    and "PH3" not in self.face_used):
+                # R37 PH3, Welded Mounts: once a battle a graft that would
+                # be destroyed holds instead. Spent only when it actually
+                # saves one, so a battle whose grafts all survive on their
+                # own keeps it - which is the printed reading of "once per
+                # battle" and not a per-battle discount.
+                self.face_used.add("PH3")
+                self.say("  Welded Mounts: %s should have broken and holds "
+                         "(R37).", graft.name)
+                hits = max(0, thresh - 1)
             if hits >= thresh:
                 self.grafts = [g for g in self.grafts if g is not graft]
                 self.say("  graft %s destroyed (took %d vs threshold %d).",
