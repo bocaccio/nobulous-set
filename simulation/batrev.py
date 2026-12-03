@@ -939,11 +939,26 @@ RED_SET_ASIDE_IN_BATTLE = False
 # recorded and not closed. Eight Specimen cards exist and the table is
 # already 7 / 7 / 7 / 8, so the entire remaining travel is 8 / 8 / 8 / 8 -
 # about -0.8 at three rungs and nothing at the fourth, against 4.2 to pay -
-# and it would ADD tilt at the end that cannot move. CAP_FLOOR 4 -> 3 fires
-# on 3.7% of rounds. Every other dial is a whole round or a whole deck card,
-# 8 to 27 points a step. So the shape error above is the price of the only
-# instrument that had four points in it, and the next attempt on it should
-# look for a flatter PAYMENT rather than a finer per-rung dial.
+# and it would ADD tilt at the end that cannot move. Every other dial is a
+# whole round or a whole deck card, 8 to 27 points a step. So the shape
+# error above is the price of the only instrument that had four points in
+# it.
+#   AND THE FLATTER PAYMENT WAS LOOKED FOR - batpay.py, eight candidates,
+# two streams - SO DO NOT LOOK AGAIN WITHOUT READING IT. The search found
+# one that beats this payment on level AND shape, Wake-Up 3 plus all eight
+# Specimens, and it was refused on 2026-12-02 because this payment already
+# puts the hero at the same |off| as NAP and AoS. See the decision at the
+# PROTO_HERO dials below: the gap left is the SET's gap.
+#   AND CAP_FLOOR 4 -> 3 IS NOT THE ROUNDING ERROR THIS BLOCK CALLED IT.
+# It said the move "fires on 3.7% of rounds", which is CAP_FLOOR 3's rate,
+# not 4's: the exposed graft's Value is 2 about 3.7% of the time and 3
+# about half the time, so the FLOOR AT 4 fires on roughly 54% of rounds and
+# dropping it to 3 withdraws the floor from half the battle. batpay.py
+# prices the move at 3.5 and 3.6 points on two streams - the best |off| of
+# any candidate, 1.8 - and rejects it on SHAPE, 8.8 and 9.0, the worst
+# figures in any BAT file, because a RECURRING cost is paid on Easy's
+# 12-round clock half again as often as on Nobulous's 8. Right conclusion,
+# wrong reason, and the wrong reason was a misread dial.
 #   THE HERO IS PROTO_HERO AND THE FIGURES ABOVE HAVE A FILE BEHIND
 # THEM. It was a harness monkeypatch of choose_rat, may_use_red and
 # start_battle plus four dial assignments, re-typed in every scratch script
