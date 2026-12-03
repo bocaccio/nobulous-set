@@ -87,10 +87,130 @@ batpeg.py reproduces it by setting the hero dials off.  Re-pegging to the
 hero would put NAP at 3.8 and AoS at 4.2 and re-open two families that are
 each on or near their own shape floor.
 
-THIS FILE HAD STOPPED BEING KEPT.  The entry above this one is 2026-11-27,
-and NAP's Hard rung moved on 11-30 and AoS's Standard on 12-01 with
-nothing written here.  Those two are still missing; this entry covers only
-what shipped on 12-03.
+THIS FILE HAD STOPPED BEING KEPT, AND THE TWO ENTRIES BELOW ARE THE BACK
+PAY.  NAP's Hard rung moved on 11-30 and AoS's Standard on 12-01 with
+nothing written here; both were written up on 12-03, from the commits and
+from the grids they were measured in, and are dated when they shipped
+rather than when they were recorded.
+
+
+2026-12-01  AoS: STANDARD DEALS 1 ROUTINE, 4 SPECIALIZED, 5 UNSTABLE -
+            THE SHAPE QUESTION CLOSING, AND ON THE FLOOR
+The second and last family to answer it, the day after NAP's Hard.  One
+card changes in the Standard setup: a Routine out and a Specialized in.
+2 / 3 / 5 / 0 becomes 1 / 4 / 5 / 0.  Easy, Hard and Nobulous are
+untouched, and no card is reprinted - the mix is a setup instruction and
+all thirty-two Programs already print eight to a class.
+
+  difficulty = the Routine / Specialized / Unstable / Volatile mix
+
+                         no NRJ   Tier I  Tier II Tier III deal-again
+  Easy  5/2/3/0           66.4%    55.6%    50.5%    54.9%      25.7%
+  Standard  1/4/5/0       49.7%    37.1%    32.8%    35.8%       6.0%
+  Hard  0/4/4/2           38.2%    26.2%    22.9%    25.0%       8.0%
+  Nobulous  0/2/3/5       24.6%    15.1%    13.2%    13.9%      25.6%
+
+Standard was 52.3% and is 49.7%, so against the target in
+simulation/peg.py - 70.5 / 50.4 / 38.5 / 21.2 - the rung moves from +1.9
+to -0.7 and the ladder reads -4.1 / -0.7 / -0.3 / +3.4.  The mean is what
+the 47-57% community band pins, and it is inside it.
+
+THE LADDER NOW SITS EXACTLY ON ITS SHAPE FLOOR.  The shape error is 7.5
+and the floor is 7.5, so peg.over_budget() is empty: every step at or
+under the step the target asks for.  NO AoS MIX WITH THESE TWO ENDS CAN
+SCORE BETTER THAN THIS, because the three steps sum to the span and a
+ladder shorter than the target is short in total however its steps are
+arranged.  AoS is the only one of the three families of which that can be
+said - NAP sits 1.8 above its own floor because the cell it wanted does
+not exist, and BAT is the target.
+
+AND IT CUT THE RE-DEALS FROM ONE SETUP IN SEVEN TO ONE IN SEVENTEEN,
+14.0% to 6.0%, which is the one effect here a player feels directly and
+which no arithmetic predicted.  A setup is thrown away if it leaves a
+colour on fewer than two of the ten Programs, and a Specialized Program
+carries TWO required-colour dots where every other class carries one.  So
+a mix that buys difficulty by ADDING Specialized buys fewer re-deals at
+the same time: difficulty is not monotone in Specialized.
+
+IT COST A TECHNICIAN AT THE BAND, and that is the price this entry
+records.  THE ENGINEER NOW READS 46.2%, 0.8 BELOW THE 47% FLOOR, where it
+read 50.0%.  The spread across the six Technicians WIDENED rather than
+sliding, 5.2 to 7.1, so this could not be read off the mean and had to be
+measured per character.  The set now carries two characters below that
+floor, the Engineer and NAP's Slacker at 46.5%.
+
+THE RIVAL MIX KEPT ALL SIX IN BAND AND WAS STILL REFUSED.  2 / 5 / 1 / 2
+reads 47.8% for the Engineer, re-deals least at 2.9% and sits nearer the
+target - and it MISSES THE SHAPE FLOOR, at 7.9, which was predicted
+before it was measured.  It also moves four cards rather than one, and
+drops Unstable from 5 to 1 at the rung whose character is Unstable-heavy
+while giving Standard as much Volatile as Hard.  The floor was taken and
+the cost is the Engineer.
+
+WHAT IS STILL OPEN IS THE TWO ENDS, AND IT IS NOT A NUMBER.  Easy reads
+-4.1 and Nobulous +3.4, and the cells that would land - Easy 4 / 6 / 0 / 0
+and Nobulous 0 / 3 / 0 / 7 - were refused because neither deals a single
+Unstable Program.  Every rung deals at least one of every class, which is
+the rule that sets the span at 41.8 against the target's 49.3 and so sets
+the floor at 7.5 rather than 0.  simulation/peg.py records both gaps with
+their reason, beside NAP's two.
+
+FOUR OWNERS CARRY THE MIX: aos.LEVELS in the model, the printed table in
+rules/aos.html, AOS_MIX in tts/lua.lua, and the notebook line in
+tts/build_mod.py.  It was changed in three of them first, because the
+check that guards them said in its own comment that there were three.
+The fourth had been written and passing all along, so nothing had ever
+failed on it.  A COMMENT THAT COUNTS OWNERS IS ITSELF AN OWNER.
+
+
+2026-11-30  NAP: HARD DEALS 3 SETBACKS, DOWN FROM 4 - THE SHAPE
+            QUESTION CLOSING
+The level question closed on 2026-11-27; this is the shape one, and it
+moves exactly one number.  HARD IS 5 CREDITS AND 3 SETBACKS.  Easy,
+Standard and Nobulous are untouched.
+
+THE LADDER IS Easy 3/2, Standard 4/3, Hard 5/3, Nobulous 7/5:
+
+                            no NRJ    Tier I   Tier II  Tier III
+  Easy (3 Cr, 2 Sb)          64.5%     58.8%     46.4%     52.0%
+  Standard (4 Cr, 3 Sb)       50.0%     48.1%     34.2%     41.2%
+  Hard (5 Cr, 3 Sb)           40.0%     38.2%     25.7%     33.4%
+  Nobulous (7 Cr, 5 Sb)      21.8%     20.0%     14.1%     20.6%
+
+Hard was 35.4% and is 40.0%.  The shape error falls 12.0 to 8.4, and
+against the target in simulation/peg.py - 70.5 / 50.4 / 38.5 / 21.2 -
+Hard moves from -3.1 to +1.5 and the ladder reads -6.0 / -0.4 / +1.5 /
++0.6.  Standard is unchanged at 50.0% and in the community band.
+
+WHY THIS RUNG AND NO OTHER.  Three ladder steps have two degrees of
+freedom, so pinning the two rungs that already land - Standard at -0.4
+and Nobulous at +0.6 - leaves exactly one rung free, and the target's
+shape wants Hard at 38.5%, which is Hard's own level target as well.
+Shape and level asked for the same thing at the only rung either could
+still move, which is why one card's worth of Setback closed a question
+that had been open since 2026-11-27.
+
+THE OVERSHOOT IS THE BOARD AND NOT A CHOICE.  Hard was asked for 38.5%
+and there is no cell between 4 Setbacks' 35.4% and 3 Setbacks' 40.0%, so
+the 6.6 shape error the arithmetic promises was never on offer.  +1.5 is
+the nearer side of a gap the board does not divide, and simulation/peg.py
+records the miss beside Easy's so that neither reads as a rung wanting a
+tenth taken off it.
+
+NOTHING IS REPRINTED AND NOTHING IS ADDED.  Neither Setback count has
+moved since 2026-11-25, the sixth printed Setback card is still unspent,
+and the Credit goal has never been on a card.  One campaign number
+follows it: the Tier I per-rung split is max(0, Setbacks - 3), which is 0
+at Hard now where it was 1.  Five owners carry the rung - the difficulty
+table in rules/nap.html and the setup sentence above it, NAP_DIFF in
+tts/lua.lua, the NAP quick reference in tts/build_mod.py, and the Tier I
+split in rules/nrj.html.
+
+STILL OPEN, AND NO RUN CAN SETTLE IT: the Setback axis now reads
+2 / 3 / 3 / 5, so Standard to Hard is a pure Credit step and Hard to
+Nobulous a jump of two Credits and two Setbacks at once.  That is a
+question about how the rungs should FEEL, and two sessions at the table
+answer it where another grid does not.
 
 
 2026-11-27  AND NAP'S EASY RUNG GOES BACK TO 3 CREDITS THE SAME
