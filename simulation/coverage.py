@@ -321,6 +321,24 @@ CLAIMS = [
                "silent during the Tyrant battle, which is the printed "
                "rule, and RAT_ABILITY assigns Side A to every Rat so a B "
                "side fires only when a caller assigns it"),
+    # PROTOTYRANT SYSTEMS: 2 cards, 4 faces, and exactly ONE of them in
+    # play - the composition picks it, so all four have to be modelled or
+    # three quarters of the tables are a game nobody measured.
+    #   FOUR SITES, NOT A TABLE LOOKUP. Each face is named in PROTO_FACES
+    # and that list is the thing a claim must not be satisfiable by, so
+    # each reads the line that DOES the effect: PH1's branch in the
+    # commit-colour swap, PH2's and PH3's once-a-battle marks, and PH4's
+    # free die - which is the half of PH4 that measured, the cap alone
+    # having come in at -0.9. See batrev.py R37.
+    Claim("BAT", "Prototyrant Systems", 4,
+          lambda: (reads(batrev, 'if self.face_armed == "PH1":')
+                   + reads(batrev, 'self.face_used.add("PH2")')
+                   + reads(batrev, 'self.face_used.add("PH3")')
+                   + reads(batrev,
+                           'self.face_armed == "PH4" and pick')),
+          note="4 faces on 2 cards, one in play. PROTO_FACE selects it and "
+               "PROTO_HERO is the battle they are printed for; each claim "
+               "reads the site that acts, not the key in PROTO_FACES"),
     # THE WAKE-UP CARD IS THE CLOCK, not an effect: it ends the lab
     # phase the instant it is turned, and batrev models that as the
     # None in its Experiment deck rather than as card text.

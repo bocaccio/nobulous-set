@@ -177,6 +177,9 @@ CATALOG['bat']['decks'] += [
     # Two-sided decks print the odd-indexed entries on the back sheet.
     deck('Lab Rats', 'BAT_Rats_TTS.png', names(build_bat.RATS[0::2]), 'Lab Rat card · side A',
          'BAT_Rats_TTS_back.png', 'Lab Rat card · side B', names(build_bat.RATS[1::2])),
+    deck('Prototyrant Systems', 'BAT_Prototyrant_TTS.png', names(build_bat.PROTO[0::2]),
+         'Prototyrant Systems card · side A', 'BAT_Prototyrant_TTS_back.png',
+         'Prototyrant Systems card · side B', names(build_bat.PROTO[1::2])),
 ]
 
 # ---- NAP -------------------------------------------------------------------

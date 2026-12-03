@@ -1446,7 +1446,7 @@ def notebook():
          "\n"
          "DIFFICULTY sets the Specimens mixed into the old Tyrant's carcass and\n"
          "the ROUNDS you get in the battle:\n"
-         "  Easy 5 and 12   Standard 7 and 10   Hard 7 and 9   Nobulous 8 and 8\n"
+         "  Easy 7 and 12   Standard 7 and 10   Hard 7 and 9   Nobulous 8 and 8\n"
          "The carcass is 13 Splices on every rung.\n"
          "Nothing on the table counts the rounds, so keep the count\n"
          "yourselves: with a Splice still standing when they run out,\n"

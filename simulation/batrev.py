@@ -1011,7 +1011,7 @@ assert PROTO_FACE is None or PROTO_FACE in PROTO_FACES
 # and README's "hero axis" is the finale's hero cards; neither has anything
 # to do with this. batpeg.py asserts PROTO_HERO is off before it measures,
 # because this file's ladder is peg.LADDERS["BAT"] and the hero's is not.
-PROTO_HERO = False
+PROTO_HERO = True
 PROTO_HERO_REC = 1               # battle REC, so a pass pays 1 + 2 = 3
 PROTO_HERO_CAP_FLOOR = 4         # the exposed graft's Value is 2, 3 or 4
 PROTO_HERO_OPENING_RECOVERY = 3  # the Wake-Up recovery, paid down from 4

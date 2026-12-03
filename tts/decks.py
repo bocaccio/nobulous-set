@@ -17,6 +17,11 @@ DECKS = [
     # ---- BAT -------------------------------------------------------------
     dict(key='BAT_Rats', count=4, w=4, h=1, back='unique', land=True,
          game='BAT', label='Lab Rats (A / B)', card='Lab Rat'),
+    # PORTRAIT, unlike the Rats: the ability plus the shared economy block
+    # does not fit a landscape body. Four faces on two cards, one in play.
+    dict(key='BAT_Prototyrant', count=2, w=2, h=1, back='unique', land=False,
+         game='BAT', label='Prototyrant Systems (A / B)',
+         card='Prototyrant Systems card'),
     # LABELLED FOR THE CARD BACK, not for the sheet it is cut from.
     # The stem stays BAT_Encounters because that is a filename and
     # nobody sees it; the back prints 'Experiment', bat.html says

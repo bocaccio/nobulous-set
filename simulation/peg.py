@@ -92,11 +92,33 @@ BAND_MEAN = 53.0
 # getting the column wrong is the mistake this file was written to end.
 PEG_FAMILY = "BAT"
 PEG_COLUMN = "great third, normal wake"
+# ...measured through the PRE-HERO battle. See the note on LADDERS["BAT"]:
+# the hero shipped on 2026-12-03 and the target deliberately did not move.
 
+# THE TARGET IS BAT'S PRE-HERO BATTLE, AND THAT IS NOW A DECISION RATHER
+# THAN A FACT. The hero shipped on 2026-12-03 - the Lab Rats leave at the
+# Wake-Up, the Prototyrant fights alone, Red is seated on its Systems card -
+# and BAT's LIVE ladder is no longer the four figures below. It is
+# bathero.py's PLACED_MEAN, 73.7 / 52.8 / 39.3 / 19.3, which sits |off| 2.1
+# from them.
+#   THE TARGET DID NOT MOVE WITH IT, by Jon's call of 2026-12-02. That
+# decision - batpay.py's search, refused - was argued by holding the hero
+# against the families that SHIPPED, all three at |off| 2.1:
+#     shipped NAP   2.1      shipped AoS   2.1      hero BAT   2.1
+# Re-pegging to the hero would make BAT 0.0 by construction and put NAP at
+# 3.8 and AoS at 4.2, re-opening two families that are each on or near their
+# own shape floor. The refusal rests on the target staying still, so it does.
+#   SO THE FOUR BELOW ARE A TARGET, NOT A CURRENT MEASUREMENT, and the file
+# that reproduces them says so in its own dials: batpeg.py sets
+# PROTO_HERO=False explicitly, which is why batrev's dial survives the hero
+# shipping instead of being deleted into it. Re-measuring BAT will NOT
+# reproduce this row, and is not meant to.
+#
 # figures, the output file they must be findable in, how they were measured
 LADDERS = {
     "BAT": ((70.5, 50.4, 38.5, 21.2), "simulation/batpeg.txt",
-            "20,000 games a rung, seed 20, great third on the normal wake"),
+            "20,000 games a rung, seed 20, great third on the normal wake, "
+            "PROTO_HERO off - the pre-hero battle, kept as the target"),
     # HARD STEPPED 35.4 -> 40.0 ON 2026-11-30, the shape question
     # closing: 5 Cr / 4 Sb became 5 Cr / 3 Sb. See nap.LEVELS and
     # simulation/napshape.txt. Easy, Standard and Nobulous came back

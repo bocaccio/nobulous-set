@@ -111,6 +111,39 @@ RATS = [
 ]
 
 
+# R37/R38. PROTOTYRANT SYSTEMS - two portrait cards, four faces, and
+# EXACTLY ONE of them in play. The composition chooses it, so the four have
+# to match in VALUE: measured +1.6 / +3.3 / +2.6 / +2.8 at 20,000 games an
+# arm, a spread of 1.7 against sigma 0.6. See simulation/batrev.py R37 and
+# simulation/bathero.txt. If you retune one face, re-place all four - a
+# face with a better economy would simply be the only face anyone takes.
+#   THE PAIRS RULE FALLS ONTO THE PHYSICAL CARDS. Rummage and Fidget are
+# the HP 1 / REC 2 pair and Whiz and Mottle the HP 2 / REC 1 pair, so the
+# first pair picks the card and the second picks which way up. That splits
+# the sixteen compositions 4 / 4 / 4 / 4, which bucketing by the NUMBER of
+# B sides cannot do - C(4,k) is 1, 4, 6, 4, 1.
+#   AND THE ECONOMY BLOCK IS THE SAME ON ALL FOUR, deliberately. It is the
+# hero's battle economy, not a face effect: the seated Red die, the dice
+# cap's floor of 4 and the flat 3-dice recovery pass. Buff HP stays on the
+# dial and no face prints it.
+# ORDER IS LOAD-BEARING: [0::2] are the fronts and [1::2] the backs, so
+# Matched Assembly backs Flush Reserve and Welded Mounts backs Improvised
+# Frame. Reordering this list reshuffles which face each composition gets.
+PROTO = [
+    ("Matched Assembly", "Same &middot; Same",
+     "The Prototyrant ignores the <b>commit color</b>. Every attack it makes is "
+     "unrestricted, and it never commits two dice of another color instead."),
+    ("Flush Reserve", "Same &middot; Split",
+     "Once per battle, a <b>recovery pass</b> recovers <b>4</b> dice instead of 3."),
+    ("Welded Mounts", "Split &middot; Same",
+     "Once per battle, when the <b>exposed graft</b> would be destroyed, it "
+     "<b>holds</b> instead and cycles back into the Prototyrant&rsquo;s pile."),
+    ("Improvised Frame", "Split &middot; Split",
+     "Once per battle, commit <b>1 additional die</b>. That die is not exhausted: "
+     "return it to the shared pool available."),
+]
+
+
 CAT = {'Power': '#8a3d2e', 'Mobility': '#2c6e63', 'Defense': '#3c5a8a', 'Senses': '#6b4a8a'}
 # LIGHTER THAN THE #4a1f1f THIS REPLACES. Jon's call: the old
 # maroon was nearly black on the band and on the back. Not lighter
@@ -212,6 +245,34 @@ sides_a = [ratcard(*r) for r in RATS[0::2]]
 sides_b = [ratcard(*r) for r in RATS[1::2]]
 print("Rats", render_duplex('BAT_Rats', sides_a, sides_b, 'BAT', LANDSCAPE), 'two-sided')
 CARD_SIZE = PORTRAIT
+
+# The economy block every face prints, word for word the same. It is set in
+# the set's own small body class: it is reference, not the face's effect, and
+# at 9.4pt the three of them together overflowed the card and took the footer
+# with them.
+PROTO_BLOCK = (
+    '<div class="txt sm">The <b>Red die</b> sits on this card. Commit it on any '
+    'attack while it is available: it counts toward the cap, and forgoes the '
+    'exposed graft&rsquo;s effect.</div>'
+    '<div class="txt sm" style="margin-top:1.2mm">The dice cap is never below '
+    '<b>4</b>. A <b>recovery pass</b> recovers <b>3</b> dice.</div>')
+
+PROTO_FTR = ('Rummage &amp; Fidget choose the card, Whiz &amp; Mottle the side: '
+             'matching sides Same, mixed Split.')
+
+
+def protocard(n, pairs, at):
+    return C(n, 'Prototyrant Systems - %s' % pairs,
+             '<div class="txt" style="margin-top:.6mm">%s</div>'
+             '<div style="border-top:.6pt solid rgba(0,0,0,.22);margin:2.2mm 0 1.6mm"></div>'
+             '%s' % (at, PROTO_BLOCK),
+             PROTO_FTR)
+
+
+print("Prototyrant Systems",
+      render_duplex('BAT_Prototyrant', [protocard(*p) for p in PROTO[0::2]],
+                    [protocard(*p) for p in PROTO[1::2]], 'BAT', PORTRAIT),
+      'two-sided')
 
 
 # ---- NO HEALTH CARD. The Prototyrant's Health is a number you keep.

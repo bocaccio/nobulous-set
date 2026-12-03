@@ -886,6 +886,22 @@ _rulenum_missing = []
 # that bat.py cannot quietly become the model of record again.
 _bat = py_tables("simulation/bat.py")        # retired, card tables only
 _brev = py_tables("simulation/batrev.py")    # the model of record
+
+
+# WHICH BATTLE SHIPS IS A DIAL NOW, so a pin that reads the raw global is a
+# pin on whichever battle happens to be switched off. batrev reads its three
+# moved dials through cap_floor(), opening_recovery() and specimens_in_pool();
+# this is the same rule, offline, and it is the ONLY way this file is allowed
+# to ask for one of the three. PROTO_HERO shipped on 2026-12-03 - the Lab Rats
+# leave at the Wake-Up and the Prototyrant fights alone - so the hero's values
+# are the printed ones and the plain globals are the pre-hero battle that
+# batpeg.py still sets explicitly to reproduce the peg.
+def _shipped(name):
+    """batrev's value for a dial the hero moves, as the printed game has it."""
+    return (_brev["PROTO_HERO_" + name] if _brev.get("PROTO_HERO")
+            else _brev[name])
+
+
 _satr = text("simulation/batrev.py")
 _gbat = py_tables("generator/build_bat.py")
 check("simulation/bat.py says it is retired, and batrev.py says it is not",
@@ -918,7 +934,7 @@ _rows = re.findall(r"<tr><td>(?:<b>)?(Easy|Standard|Hard|Nobulous)"
                    r"(?:</b>)?</td><td>(\d+)</td><td>(\d+)</td></tr>",
                    text("rules/bat.html"))
 _book_rounds = [(a, int(b), int(c)) for a, b, c in _rows]
-_want_rounds = [(k, _brev["SPECIMENS_IN_POOL"][k], _brev["ROUND_LIMITS"][k])
+_want_rounds = [(k, _shipped("SPECIMENS_IN_POOL")[k], _brev["ROUND_LIMITS"][k])
                 for k in ("Easy", "Standard", "Hard", "Nobulous")]
 check("rules/bat.html prints batrev's Specimens and rounds per rung",
       _book_rounds == _want_rounds,
@@ -1994,7 +2010,6 @@ for _name, _want in (("PARTS_DECK", sorted(set(
                      ("NO_GRAFT_CAP", _brev["NO_GRAFT_CAP"]),
                      ("GRAFT_REVEAL", _brev["GRAFT_REVEAL"]),
                      ("TARGET_FLOOR", _brev["TARGET_FLOOR"]),
-                     ("OPENING_RECOVERY", _brev["OPENING_RECOVERY"]),
                      ("PASS_RECOVERY_BONUS",
                       _brev["PASS_RECOVERY_BONUS"])):
     _m = re.search(r"var %s = (\d+);" % _name, jr)
@@ -2002,6 +2017,24 @@ for _name, _want in (("PARTS_DECK", sorted(set(
           bool(_m) and int(_m.group(1)) == _want,
           "lab %s" % (_m and _m.group(1),))
 
+
+# OPENING_RECOVERY LEFT THAT LOOP ON 2026-12-03, and this is where it went.
+# The hero moved it - 2 dice at the Wake-Up became 3 - and playtest/dist is
+# FROZEN at 2026-11-25, so the lab's 2 is right for the game the lab plays
+# and wrong for the one that ships. A rule with live owners is pinned to the
+# live owners, which is what AGENTS.md says and what the lab's freeze means.
+#   THE EIGHT STILL IN THAT LOOP ARE A TRAP WITH A DATE ON IT. They agree
+# with the lab only because the hero did not move them; the next dial it
+# moves fails there as a LAB mismatch, which reads as the lab being wrong
+# rather than as the loop asking a file that stopped being an owner.
+_bat_src = text("rules/bat.html")
+check("rules/bat.html recovers batrev's dice at the Wake-Up transition",
+      "Recover <b>%d</b> exhausted dice" % _shipped("OPENING_RECOVERY")
+      in _bat_src,
+      "the book does not say Recover %d" % _shipped("OPENING_RECOVERY"))
+check("...and the mod's battle overlay says the same number",
+      "then recover %d." % _shipped("OPENING_RECOVERY") in text("tts/lua.lua"),
+      "the overlay does not say recover %d" % _shipped("OPENING_RECOVERY"))
 
 # THE ROUNDS ARE PER RUNG NOW, so the book cannot print one number. It has
 # to print the sentence that makes the clock a loss condition, and the
@@ -3394,7 +3427,7 @@ check("tts/lua.lua offers all four difficulties",
 # track belongs to the Prototyrant.
 check("tts/lua.lua BAT_DIFF is batrev's Specimens and rounds",
       _lua_rows("BAT_DIFF", _lvl) == dict(
-          (k, (_brev["SPECIMENS_IN_POOL"][k], _brev["ROUND_LIMITS"][k]))
+          (k, (_shipped("SPECIMENS_IN_POOL")[k], _brev["ROUND_LIMITS"][k]))
           for k in _lvl),
       "%r" % (_lua_rows("BAT_DIFF", _lvl),))
 # ...AND THE HEALTH LADDER IS THE ONE SOMEBODY MEASURED. It was 0 on every
@@ -3473,7 +3506,7 @@ check("...and the mod sets the Health die from it rather than from a 5",
 # The notebook quotes the same dials in words, so derive the words. BAT's
 # ladder is batrev's Specimens and ROUNDS now - there is no Tyrant Health
 # and no third column - so the quoted line is built from those two.
-_bat_line = "   ".join("%s %d and %d" % (l, _brev["SPECIMENS_IN_POOL"][l],
+_bat_line = "   ".join("%s %d and %d" % (l, _shipped("SPECIMENS_IN_POOL")[l],
                                          _brev["ROUND_LIMITS"][l])
                        for l in _lvl)
 check("the TTS notebook prints BAT's Specimens and rounds",
@@ -4089,8 +4122,14 @@ check("the mod marks the active Rat with the die rules/bat.html names",
       _marks and _mark_src and _marks.group(1) == _mark_src.group(1),
       "rulebook %r, setup %r"
       % (_marks and _marks.group(1), _mark_src and _mark_src.group(1)))
-check("...and the battle moves the same die the Splice Phase placed",
-      _marks and ("move the <b>%s die</b> to it" % _marks.group(1))
+# INVERTED ON 2026-12-03, when the hero shipped. The battle used to move
+# this die to an active Rat each round; there is no active Rat now, so the
+# book has to say the die is NOT used - and say it of the die the Splice
+# Phase placed, which is what still ties the two halves of the book
+# together. A battle that silently stopped naming it would pass a check
+# that only asked for the move to be absent.
+check("...and the battle says that same die is not used",
+      _marks and ("the <b>%s die</b> is not used" % _marks.group(1))
       in _bat_html,
       "the Splice Phase places %r" % (_marks and _marks.group(1),))
 check("...and the harness checks which die is really on the card",
@@ -4119,7 +4158,11 @@ _dealt_by_finale = [d for d in _bagged
 # put that may not land. It is named here so that staying in the bag is a
 # DECISION rather than a deck somebody forgot, and the setup has to say
 # so out loud.
-BY_HAND = {"Wake-Up"}
+# The Prototyrant Systems cards joined it on 2026-12-03. WHICH face is in
+# play is read off the sides the Lab Rats were set to in the lab, and the
+# script never saw those chosen - the same reason it cannot pick up the three
+# Assemblies at the AoS finale. So the battle overlay says it in words.
+BY_HAND = {"Wake-Up", "Prototyrant Systems (A / B)"}
 check("every deck that waits in a box is dealt by a finale or handed "
       "to the player in words",
       sorted(set(_bagged) - set(_dealt_by_finale) - BY_HAND) == [],
@@ -5995,15 +6038,18 @@ _hero_prov = _brev.get("HERO_PROVENANCE")
 _hero_dials = ("PROTO_HERO_REC", "PROTO_HERO_CAP_FLOOR",
                "PROTO_HERO_OPENING_RECOVERY", "PROTO_HERO_SPECIMENS_IN_POOL")
 
-# THE DIAL DEFAULTS OFF, which is what makes the nine pinned dials above
-# honest: every published figure is measured through the shipped battle, and
-# the hero moves three of them through accessors rather than by reassigning
-# a global the rulebook and the mod are checked against.
-check("batrev's hero dial is off by default and names its own figures",
-      _brev.get("PROTO_HERO") is False
+# THE DIAL DEFAULTS ON AS OF 2026-12-03, and what this guards changed with
+# it. It used to say the hero was switched off; now the hero IS the printed
+# battle, and the claim worth holding is that the dial SURVIVES - False still
+# reproduces every figure published before the hero, which is why batpeg.py
+# can set it explicitly and go on measuring the peg. The three moved dials
+# are still read through accessors and never by reassigning a global, so
+# _shipped() above can pin the rulebook and the mod to the right battle.
+check("batrev's hero dial is on by default and names its own figures",
+      _brev.get("PROTO_HERO") is True
       and all(_d in _brev for _d in _hero_dials)
       and isinstance(_hero_prov, str) and _hero_prov.endswith(".txt"),
-      "PROTO_HERO %r, provenance %r, missing %s"
+      "PROTO_HERO %r (want True), provenance %r, missing %s"
       % (_brev.get("PROTO_HERO"), _hero_prov,
          ", ".join(_d for _d in _hero_dials if _d not in _brev) or "nothing"))
 

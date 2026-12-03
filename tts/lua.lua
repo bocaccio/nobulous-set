@@ -63,7 +63,7 @@ LEVELS = { 'Easy', 'Standard', 'Hard', 'Nobulous' }
 -- fine enough to build four rungs out of: a great lab reads about
 -- 65 / 47 / 37 / 22 across these four. Nobulous lands on the eight
 -- rounds printed BAT used to give everybody.
-BAT_DIFF = { Easy = {5, 12}, Standard = {7, 10}, Hard = {7, 9}, Nobulous = {8, 8} }
+BAT_DIFF = { Easy = {7, 12}, Standard = {7, 10}, Hard = {7, 9}, Nobulous = {8, 8} }
 -- NAP: the Credit goal, and how many Setbacks are in the Assignment deck.
 -- (Credit goal, Setbacks shuffled in).  64.5 / 50.0 / 35.4 / 21.8 solo,
 -- six Apprentices, 20,004 games a cell, against the target in
@@ -777,7 +777,8 @@ ASSIGN_SLOTS = 4
 --
 -- Named here so that "every deck a setup can reach" stays a real check
 -- rather than one that quietly stopped covering a deck.
-IN_THE_BAG = { 'Final Exams', 'Tyrant Attacks', 'Wake-Up' }
+IN_THE_BAG = { 'Final Exams', 'Prototyrant Systems (A / B)',
+               'Tyrant Attacks', 'Wake-Up' }
 
 -- The printed layout under the cards. One per game, each its own tile
 -- in its own bag, which is what lets them be different felts.
@@ -4246,7 +4247,7 @@ function startBattle()
         ' never exhaust. ' .. swept .. ' dice are swept into the' ..
         ' shared pool in the tray under your own cards, from the' ..
         ' Rats blocks and the exhausted corner alike: available stay' ..
-        ' available, exhausted stay exhausted, then recover 2.' ..
+        ' available, exhausted stay exhausted, then recover 3.' ..
         (stayed > 0 and (' ' .. stayed .. ' left where they were, as' ..
                          ' banished: in the banished space or on the' ..
                          ' Rat each was borrowed from.') or '') ..
@@ -4255,11 +4256,20 @@ function startBattle()
                ' out of the game altogether, so the Tyrant goes without' ..
                ' and draws from a smaller bag.')
           or '') ..
-        ' Banished dice stay gone, and Red is not in the pool: it stays' ..
-        ' with its holder, counts toward the exposed graft\'s cap, and' ..
-        ' exhausts like any other committed die. Either use the' ..
-        ' exposed graft\'s effect or commit Red -- not both. Rat' ..
-        ' abilities are silent in the battle. A Splice never chips:' ..
+        ' Banished dice stay gone, and Red is not in the pool: it sits' ..
+        ' on the PROTOTYRANT SYSTEMS card, counts toward the exposed' ..
+        ' graft\'s cap, and exhausts like any other committed die --' ..
+        ' back to that card, with no holder and no hand-off. Either' ..
+        ' use the exposed graft\'s effect or commit Red -- not both.' ..
+        ' THE LAB RATS LEAVE THE TABLE: the Prototyrant fights alone,' ..
+        ' there is no active Rat, the Recovery die is not used, and Rat' ..
+        ' abilities are silent. Take the Prototyrant Systems card the' ..
+        ' sides they were set to in the lab call for -- Rummage and' ..
+        ' Fidget choose the card, Whiz and Mottle the side, matching' ..
+        ' sides Same and mixed Split -- and put the other back in the' ..
+        ' bag. Its face is the only printed ability in the battle. The' ..
+        ' dice cap is never below 4 whatever the exposed graft\'s Value,' ..
+        ' and a recovery pass recovers 3. A Splice never chips:' ..
         ' meet its printed Value in ONE attack or the whole attack' ..
         ' bounces, and nothing carries over to the next one. Step the' ..
         ' plate down one per round; at 0 with a Splice still standing' ..

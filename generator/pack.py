@@ -33,6 +33,7 @@ GAMES = {
         ('BAT_Specimens', 'Specimens'),
         ('BAT_TyrantAttacks', 'Tyrant Attacks'),
         ('BAT_Rats', 'Lab Rats (A / B)'),
+        ('BAT_Prototyrant', 'Prototyrant Systems (A / B)'),
     ],
     'NAP': [
         ('NAP_Tasks', 'Tasks'),

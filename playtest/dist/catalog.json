@@ -337,6 +337,34 @@
     "back": "BAT_Rats_TTS_back.png",
     "backIsSheet": true,
     "backLabel": "Lab Rat card · side B"
+   },
+   {
+    "title": "Prototyrant Systems",
+    "sheet": "BAT_Prototyrant_TTS.png",
+    "cols": 2,
+    "rows": 1,
+    "landscape": false,
+    "cell": [
+     750,
+     1050
+    ],
+    "gutter": 24,
+    "hdr": "",
+    "cards": [
+     {
+      "name": "Matched Assembly",
+      "kind": "Prototyrant Systems card · side A",
+      "backName": "Flush Reserve"
+     },
+     {
+      "name": "Welded Mounts",
+      "kind": "Prototyrant Systems card · side A",
+      "backName": "Improvised Frame"
+     }
+    ],
+    "back": "BAT_Prototyrant_TTS_back.png",
+    "backIsSheet": true,
+    "backLabel": "Prototyrant Systems card · side B"
    }
   ]
  },
@@ -718,35 +746,35 @@
     "cards": [
      {
       "name": "Maintain Balance",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      },
      {
       "name": "Lift a Heavy Object",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      },
      {
       "name": "Climb an Incline",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      },
      {
       "name": "Move at Speed",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      },
      {
       "name": "Navigate a Passage",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      },
      {
       "name": "Cross Uneven Ground",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      },
      {
       "name": "Manipulate an Object",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      },
      {
       "name": "Detect an Obstacle",
-      "kind": "Routine Program · Stable side"
+      "kind": "Routine Program · Regulated side"
      }
     ],
     "back": "AoS_Routine_TTS_back.png",
@@ -768,35 +796,35 @@
     "cards": [
      {
       "name": "Traverse Difficult Terrain",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      },
      {
       "name": "Move Without Detection",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      },
      {
       "name": "Track a Moving Subject",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      },
      {
       "name": "Climb a Vertical Surface",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      },
      {
       "name": "Clear an Obstacle",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      },
      {
       "name": "Operate in Low Light",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      },
      {
       "name": "Maintain a Pursuit",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      },
      {
       "name": "Carry a Moving Load",
-      "kind": "Specialized Program · Stable side"
+      "kind": "Specialized Program · Regulated side"
      }
     ],
     "back": "AoS_Specialized_TTS_back.png",
@@ -818,35 +846,35 @@
     "cards": [
      {
       "name": "Navigate Without Guidance",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      },
      {
       "name": "Evade Observation",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      },
      {
       "name": "Overcome a Barrier",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      },
      {
       "name": "Intercept a Moving Subject",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      },
      {
       "name": "Maintain Control of a Load",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      },
      {
       "name": "Adapt to Changing Terrain",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      },
      {
       "name": "Execute a Complex Route",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      },
      {
       "name": "Operate Autonomously",
-      "kind": "Unstable Program · Stable side"
+      "kind": "Unstable Program · Regulated side"
      }
     ],
     "back": "AoS_Unstable_TTS_back.png",
@@ -868,35 +896,35 @@
     "cards": [
      {
       "name": "Operate Past Tolerance",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      },
      {
       "name": "Arrest a Fall",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      },
      {
       "name": "Work Without Calibration",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      },
      {
       "name": "Brace a Collapsing Frame",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      },
      {
       "name": "Continue Through Damage",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      },
      {
       "name": "Act on Incomplete Data",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      },
      {
       "name": "Run at Full Extension",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      },
      {
       "name": "Stop Without Warning",
-      "kind": "Volatile Program · Stable side"
+      "kind": "Volatile Program · Regulated side"
      }
     ],
     "back": "AoS_Volatile_TTS_back.png",
@@ -918,42 +946,42 @@
     "cards": [
      {
       "name": "Drive Train",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Rapid Approach"
      },
      {
       "name": "Control Array",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Correct a Heading"
      },
      {
       "name": "Balance Gyro",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Recover from a Stumble"
      },
      {
       "name": "Sensor Array",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Unobserved Entry"
      },
      {
       "name": "Load Frame",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Carry a Moving Load"
      },
      {
       "name": "Power Regulator",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Sustain Peak Output"
      },
      {
       "name": "Articulated Arm",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Place a Fragile Load"
      },
      {
       "name": "Traction Module",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Cross Broken Ground"
      }
     ],
@@ -1456,7 +1484,7 @@
     "cards": [
      {
       "name": "Covert Sensor Array",
-      "kind": "Assembly · recipe side",
+      "kind": "Assembly · design side",
       "backName": "Erase the Audit Trail"
      }
     ],
