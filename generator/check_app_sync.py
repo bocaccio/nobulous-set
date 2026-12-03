@@ -5962,6 +5962,36 @@ check("batpeg.py asserts the shipped dials and takes its thirds from batrev",
       and "conservation broken" in _bp,
       "the peg measurement stopped pinning the game it measures")
 
+# ...AND EVERY DIAL IT ASSERTS HAS TO ALREADY HOLD, or the script does not
+# run at all. This is the check that was missing on 2026-12-03: PROTO_HERO
+# was in batpeg's asserted dict, the hero shipped, the default went True,
+# and batpeg.py died on its own first screenful - leaving peg.LADDERS["BAT"],
+# the figure the whole set is measured against, with no reproducer. The
+# check above passed throughout, because it looked for the WORD assert and
+# not for whether the assertion could hold. An assert about a dial is only a
+# guard while the dial's shipped value is the one being asserted; the moment
+# it is not, the right move is to SET it, which is what PRE_HERO now does.
+_bpa = re.search(r"SHIPPED = dict\((.*?)\)\n", _bp, re.S)
+_bpbad = []
+for _k, _v in re.findall(r"(\w+)=(True|False|None|-?\d+)",
+                         _bpa.group(1) if _bpa else ""):
+    _want = {"True": True, "False": False, "None": None}.get(_v, _v)
+    if _want == _v:
+        _want = int(_v)
+    if _k in _brev and _brev[_k] != _want:
+        _bpbad.append("%s: asserts %r, batrev ships %r"
+                      % (_k, _want, _brev[_k]))
+check("...and every dial it asserts still holds, so the script can run",
+      not _bpbad, "; ".join(_bpbad))
+# AND THE TWO THE HERO OWNS ARE SET RATHER THAN ASSERTED, which is what
+# makes "the target is the pre-hero battle" a thing this file ASKS FOR
+# instead of a thing it hopes nobody switched.
+check("...and batpeg SETS the pre-hero dials rather than demanding them",
+      "PRE_HERO = dict(PROTO_HERO=False, PROTO_FACE=None)" in _bp
+      and "setattr(batrev, k, v)" in _bp
+      and "PROTO_HERO=False" not in (_bpa.group(1) if _bpa else ""),
+      "batpeg does not set PROTO_HERO/PROTO_FACE itself")
+
 # EVERY AoS RUNG DEALS EVERY CLASS IT IS SUPPOSED TO, which is a ruling and
 # not a tuning preference. Jon settled on 2026-11-27 that Specialized AND
 # Unstable must appear at all four rungs, and the two ends were chosen under

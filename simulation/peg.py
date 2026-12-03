@@ -109,10 +109,15 @@ PEG_COLUMN = "great third, normal wake"
 # 3.8 and AoS at 4.2, re-opening two families that are each on or near their
 # own shape floor. The refusal rests on the target staying still, so it does.
 #   SO THE FOUR BELOW ARE A TARGET, NOT A CURRENT MEASUREMENT, and the file
-# that reproduces them says so in its own dials: batpeg.py sets
-# PROTO_HERO=False explicitly, which is why batrev's dial survives the hero
-# shipping instead of being deleted into it. Re-measuring BAT will NOT
-# reproduce this row, and is not meant to.
+# that reproduces them says so in its own dials: batpeg.py SETS
+# PROTO_HERO=False and PROTO_FACE=None before it measures, which is why
+# batrev's dial survives the hero shipping instead of being deleted into it.
+# Re-measuring BAT will NOT reproduce this row, and is not meant to.
+#   IT ASSERTED THOSE TWO UNTIL 2026-12-03 AND THAT WAS NOT THE SAME THING.
+# The assert was a guard while the hero defaulted off; the moment it shipped,
+# batpeg.py crashed on its own first screenful and this row had no runnable
+# reproducer for as long as it took somebody to run it. The six dials it
+# still asserts have no shipped-on counterpart and stay asserts.
 #
 # figures, the output file they must be findable in, how they were measured
 LADDERS = {

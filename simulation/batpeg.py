@@ -56,11 +56,30 @@ G = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 # bathero.py for the hero's ladder, which is a different measurement.
 SHIPPED = dict(RETAIN_NO_RESHUFFLE=True, BOTTOM_ON_SUCCESS=True,
                ZERO_DICE_NO_GRAFT=True, BORROW_BANDS=True,
-               CLOCK_AWARE_PASS=True, ROUND_LIMIT=0,
-               PROTO_HERO=False, PROTO_FACE=None)
+               CLOCK_AWARE_PASS=True, ROUND_LIMIT=0)
 for k, v in sorted(SHIPPED.items()):
     got = getattr(batrev, k)
     assert got == v, "%s is %r, not the shipped %r" % (k, got, v)
+
+# THE TWO HERO DIALS ARE SET HERE, NOT ASSERTED, AND THAT IS THE DIFFERENCE
+# BETWEEN A PEG THAT REPRODUCES AND ONE THAT DOES NOT.
+#   They were in the dict above until 2026-12-03, asserted alongside the six.
+# That was right while PROTO_HERO defaulted False: the assert said "nobody
+# has left a harness switched on". The hero SHIPPED that day and the default
+# went True, and the assert stopped being a guard and became a crash - this
+# script died on line one and the peg the whole set is measured against had
+# no runnable reproducer, which is exactly the failure peg.py's provenance
+# check exists to prevent and could not see, being offline.
+#   THE SIX ABOVE STAY ASSERTED. They have no shipped-on counterpart: each
+# is a sweep's dial whose only legitimate value here is the one it ships
+# with, so finding one moved means a harness leaked and the right answer is
+# to stop rather than to paper over it. The two below are different in kind:
+# peg.LADDERS["BAT"] IS the pre-hero battle by decision - see peg.py - so
+# this file has to ASK for that battle rather than demand the module already
+# be in it.
+PRE_HERO = dict(PROTO_HERO=False, PROTO_FACE=None)
+for k, v in sorted(PRE_HERO.items()):
+    setattr(batrev, k, v)
 
 print("THE PEG RE-MEASURED - %d games a rung, seed 20, batch() shape." % G)
 print("batrev.py as it ships: PARTS_AT_SETUP %s, SPECIMENS_IN_POOL %s,"
