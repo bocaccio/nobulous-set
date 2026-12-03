@@ -6138,6 +6138,68 @@ if not _pay:
 check("the payment's tilt still has two streams behind it, each in its own "
       "file", not _pbad, "; ".join(_pbad))
 
+# ---- AND THE HERO IS HELD TO WHAT THE SET ACTUALLY SHIPS, which is the
+# reason a better-measured payment was refused on 2026-12-02. batpay.py
+# found one - Wake-Up 3 plus all eight Specimens - that beats the incumbent
+# on level AND shape on two streams, and it was turned down because the
+# incumbent already puts the hero at the same |off| as NAP and AoS: the
+# remaining gap to peg.HOUSE is the SET's gap, not the hero's, and closing
+# it would have cost a printed Protocol clause and the Specimen pool's
+# existence as a per-rung dial.
+#   SO THE CLAIM TO DEFEND IS COMPARATIVE, NOT ABSOLUTE. "The hero is 2.1
+# off" rots the moment anything is re-pegged; "the hero is no further off
+# than the families that shipped" survives a re-peg, because every term
+# moves together. This check is the second one, computed from peg.py's
+# LADDERS and bathero.py's own mean - never from the figures in the comment,
+# which is what it is checking.
+# peg.py derives HOUSE rather than typing it, so take the target the same
+# way the file itself does: the pegged family's own ladder.
+_pegfam = _pegt.get("PEG_FAMILY")
+_phouse = (_pegt["LADDERS"].get(_pegfam) or (None,))[0]
+_fam_off = {}
+for _fam, (_figs, _r, _h) in sorted(_pegt["LADDERS"].items()):
+    _fam_off[_fam] = sum(abs(_figs[_i] - _phouse[_i])
+                         for _i in range(4)) / 4.0
+_hero_mean = (py_tables("simulation/bathero.py") or {}).get("PLACED_MEAN")
+_fbad = []
+if _phouse is None or len(_phouse) != 4:
+    _fbad.append("peg.py no longer publishes a ladder for PEG_FAMILY %r"
+                 % _pegfam)
+elif _hero_mean is None or len(_hero_mean) != 4:
+    _fbad.append("bathero.py no longer publishes PLACED_MEAN")
+elif len(_fam_off) < 2:
+    _fbad.append("peg.py publishes fewer than two ladders to compare against")
+else:
+    _hoff = sum(abs(_hero_mean[_i] - _phouse[_i]) for _i in range(4)) / 4.0
+    # The bar is the WORST shipped family, not the best: the hero only has
+    # to be in company, and 0.05 of slack is one printed decimal.
+    _bar = max(_v for _k, _v in _fam_off.items() if _k != _pegfam)
+    if _hoff > _bar + 0.05:
+        _fbad.append("the hero is %.1f off peg.HOUSE, worse than every "
+                     "shipped family (%s) - either re-run batpay.py or say "
+                     "in batrev why the hero may sit further out"
+                     % (_hoff, ", ".join("%s %.1f" % _i
+                                         for _i in sorted(_fam_off.items()))))
+    # AND THE COMMENT HAS TO AGREE WITH THE ARITHMETIC. batrev prints the
+    # whole comparison as the reason; a stale row there is a decision
+    # resting on a figure nothing produces any more.
+    _fclaim = dict((_m[0].strip(), float(_m[1])) for _m in re.findall(
+        r"^#\s+(shipped \w+|hero, this recovery alone)\s+\|off\|\s+([\d.]+)",
+        _brev_src, re.M))
+    for _k, _v in sorted(_fclaim.items()):
+        _real = (_hoff if _k.startswith("hero")
+                 else _fam_off.get(_k.split()[-1]))
+        if _real is None:
+            _fbad.append("batrev names %r, which peg.py does not publish" % _k)
+        elif abs(_real - _v) > 0.05:
+            _fbad.append("batrev says %s is %.1f off, the tables say %.1f"
+                         % (_k, _v, _real))
+    for _k in ("shipped NAP", "shipped AoS", "hero, this recovery alone"):
+        if _k not in _fclaim:
+            _fbad.append("batrev stopped printing %r in the refusal" % _k)
+check("the hero's ladder is no further off the peg than the families that "
+      "shipped", not _fbad, "; ".join(_fbad))
+
 
 # AND THE DOT RULE NAMES THE RIGHT CLASSES, derived from the cards rather
 # than from either sentence. Every check on this rule was about the NUMBER

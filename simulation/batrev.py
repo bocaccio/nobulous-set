@@ -1002,6 +1002,21 @@ PROTO_HERO_CAP_FLOOR = 4         # the exposed graft's Value is 2, 3 or 4
 PROTO_HERO_OPENING_RECOVERY = 3  # the Wake-Up recovery, paid down from 4
 PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
                                 "Nobulous": 8}
+#   THE RECOVERY IS THE WHOLE PAYMENT, AND THAT WAS A DECISION. batpay.py
+# priced eight candidates against the cost peg.HOUSE asks for and found one
+# that beats it on BOTH measures on BOTH streams - Wake-Up 3 plus all eight
+# Specimens at every rung, |off| 1.5 and shape 4.3 against 2.1 and 5.1. It
+# was REFUSED on 2026-12-02, and not for want of evidence:
+#     shipped NAP                   |off| 2.1   shape 8.4   floor 6.6
+#     shipped AoS                   |off| 2.1   shape 7.5   floor 7.5
+#     hero, this recovery alone     |off| 2.1   shape 5.1   floor 0.0
+# The hero is already at family standard on the measure the set is pegged by,
+# and better shaped than either family that shipped. So the Specimen arm buys
+# 0.6 of level past a bar NAP and AoS do not clear, and spends a printed
+# clause of the "Questionable Procurement" Protocol and the Specimen pool's
+# existence as a per-rung dial to do it.
+#   SO DO NOT TUNE THIS TABLE TO CLOSE A GAP TO peg.HOUSE. The gap is the
+# set's own gap. batpay.py has the full search and the two streams.
 # Where the figures the R37 block publishes can be re-derived. peg.py keeps
 # its provenance the same way, and for the same reason: a figure in a
 # comment with no file behind it cannot be checked and cannot be rerun.

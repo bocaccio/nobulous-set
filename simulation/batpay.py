@@ -93,15 +93,35 @@ incumbent's own figure on each stream, to the decimal. The three rungs it
 does change moved -0.9 / -0.7 / -0.8 and -1.1 / -0.1 / -0.7 against the
 incumbent. Each is about a sigma alone; six of six the same sign with the
 inert rung measuring inert is a structural prediction satisfied.
-    NOTHING IS ADOPTED ON THE STRENGTH OF THAT. PROTO_HERO_SPECIMENS_IN_POOL
-is still 7/7/7/8 in batrev, and the Specimen arm has a card question
-against it: BAT's "Questionable Procurement" Protocol prints "Shuffle 1
-additional random Specimen into the Upgrade deck", which at 8/8/8/8 is
-capped away by batrev's own min(8, ...) at every rung instead of only at
-Nobulous. Its SECOND clause - the first Specimen not counting against the
-3-Upgrade limit - is untouched, so the Protocol is halved and not killed,
-and whether halving it moves its measured -3.1 / -3.2 / -4.2 is a question
-for protocols.py and is not answered here.
+    AND IT WAS NOT ADOPTED. Jon's call, 2026-12-02: the Wake-Up recovery
+stays the hero's whole payment and the Specimen pool stays 7/7/7/8. THE
+REASON IS NOT IN THIS FILE'S TABLE, it is in what the set already ships:
+
+    ladder                      |off|   shape   shape floor
+    shipped NAP                   2.1     8.4           6.6
+    shipped AoS                   2.1     7.5           7.5
+    hero, Wake-Up recovery only   2.1     5.1           0.0
+    hero, + all 8 Specimens       1.5     4.3           0.0
+
+THE HERO WITH THE INCUMBENT ALONE IS ALREADY AT FAMILY STANDARD - the same
+|off| 2.1 as both shipped families, to the decimal, and better shaped than
+either of them. So the Specimen arm buys 0.6 of level past a bar NAP and
+AoS do not clear, and pays for it with a printed card clause and with the
+Specimen pool's whole existence as a per-rung dial: BAT's "Questionable
+Procurement" Protocol prints "Shuffle 1 additional random Specimen into the
+Upgrade deck", which at 8/8/8/8 batrev's own min(8, ...) caps away at every
+rung instead of only at Nobulous. Its SECOND clause - the first Specimen not
+counting against the 3-Upgrade limit - is untouched, so the Protocol is
+halved and not killed, and whether halving it moves its measured
+-3.1 / -3.2 / -4.2 is a question for protocols.py and is not answered here.
+    AND THE FACES ARE NOT DRAWN YET, which is the other half of the call. A
+payment is priced against four specific faces; PH1 is still the low one with
+two rejected replacements behind it, so a face that moves in drafting
+re-opens this whole file. DO NOT RE-RUN THIS SEARCH UNTIL THE FOUR FACES ARE
+FINAL - and when they are, re-run it rather than assuming this ordering
+survived them. check_app_sync holds the hero to the family-standard row
+above, so a re-tune that drifts the hero worse than NAP or AoS fails there
+instead of going quiet.
 
 NOTHING IS PICKED HERE. The table is printed in full, with each cost read
 against the wanted row, so the choice is made on the numbers and not on an
