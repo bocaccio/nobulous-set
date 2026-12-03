@@ -296,11 +296,35 @@ CLAIMS = [
           lambda: sum(1 for t in bat.UPGRADE_EFFECTS if t != bat.NO_EFFECT)),
     Claim("BAT", "Specimens", 8,
           lambda: sum(1 for t in bat.SPECIMEN_EFFECTS if t != bat.NO_EFFECT)),
+    # THE SEVEN ARE FIVE RIDERS AND TWO CARDS THAT PRINT NO RULE, rewritten
+    # 2026-12-03. This claim was `lambda: bat.ATTACK_COUNT` until then - a
+    # literal 7 assigned in the RETIRED module, which cannot fail for any
+    # reason whatever, let alone go stale. It is the shape AGENTS.md names,
+    # and it did the thing AGENTS.md warns about: it certified all seven as
+    # modelled for weeks while two of them could not reach anything, because
+    # batrev's hurt() ignores the Rat it is handed under SHARED_HP and
+    # rat.down is unreachable behind the same guard. Neutering both branches
+    # moved all four rungs by exactly +0.00 over 8,000 games.
+    #
+    # SO THE FIVE ARE COUNTED AT THE SITE THAT ACTS, in the model of record,
+    # and the two that now print no rule are counted through the site that
+    # resolves a plain attack - the whole of what they still do, besides the
+    # dot. Their own retarget branches are deliberately NOT read here: they
+    # are what a passing claim was built on last time.
     Claim("BAT", "Tyrant Attacks", 7,
-          lambda: bat.ATTACK_COUNT,
-          note="two carry deliberate changes agreed in testing and no longer "
-               "match build_bat.py: Terrifying Roar exhausts 1 die not 2, "
-               "and Adaptive Strike hits the next Rat clockwise"),
+          lambda: (reads(batrev, "hits += 3")
+                   + reads(batrev, "hits += len(self.splices)")
+                   + reads(batrev,
+                           "Terrifying Roar: no damage, one die exhausted.")
+                   + reads(batrev, "direct = 1")
+                   + reads(batrev, "if card == 6 and not target.down:")
+                   + 2 * reads(batrev, "card = self.draw_attack()")),
+          note="5 riders at their own call sites, plus Adaptive Strike and "
+               "Predatory Instinct, which print no rule since 2026-12-03 and "
+               "are covered by the plain attack every card resolves. Two "
+               "riders still differ from build_bat.py by a change agreed in "
+               "testing: Terrifying Roar exhausts 1 die not 2, and card 6 "
+               "draws 2 dice with no graft in front of them"),
     # LAB RATS: A CALL-SITE PREDICATE, NOT A COUNT OF PRINTED SIDES.
     # This claim read `sum(len(r) for r in bat.RAT_SIDES)` until
     # 2026-12-01 - len() of a card table, which AGENTS.md names as the

@@ -74,20 +74,54 @@ SPECIMENS = [
     ("Regenerator Newt", "Senses Specimen", "Recover 3 additional dice this turn.", "Nobulous stopped asking what grows back. The answer was \"yes.\""),
 ]
 
+# TWO OF THESE SEVEN NO LONGER DO ANYTHING, and as of 2026-12-03 they say
+# so. Adaptive Strike retargeted "the next Lab Rat clockwise" and Predatory
+# Instinct "the Rat holding the greatest total Upgrade Value" - both written
+# for the printed game, where the battle attacked Rats one at a time. The
+# Prototyrant fights alone and its Health is pooled, so there is nothing
+# left to retarget: batrev's hurt() ignores the Rat it is handed under
+# SHARED_HP, and rat.down is unreachable behind the same guard. Neutering
+# both branches on the same seeds moved all four rungs by EXACTLY +0.00
+# over 8,000 games - not "within noise", zero.
+#
+# THEY ARE KEPT BECAUSE THE DOT IS REAL WORK: ATTACK_DOTS below gives
+# Adaptive Strike the deck's only Blue, and the top of the discard sets the
+# commit color. So the text now names that dot and claims nothing else,
+# which puts a color WORD on two cards where only the dot used to carry
+# it - check_app_sync holds each word to its own index in ATTACK_DOTS, and
+# refuses any Attack card that names a Rat, an Upgrade or a knockout.
+#
+# CRUSHING BLOW IS LIVE and was only misworded: direct=1 reaches hurt()
+# before the graft defends, so the bypass really happens. It said "the
+# target Rat's Health" and "absorbed by Upgrades" - two referents this
+# design retired, where the Health is the Prototyrant's and the wall is the
+# one exposed graft.
+#
+# UNSTABLE GROWTH'S CONDITION WAS DEAD TEXT: "if the target was not knocked
+# out" can never fail, because nothing is ever knocked out. Its second
+# attack is live, and the card now prints what the rules imply and the
+# model already does - apply_attack is handed graft=None for it, because by
+# then the exposed graft has been destroyed or has cycled back, so the
+# second blow has nothing in front of it.
+#
+# NOT ONE OF THESE FOUR TOUCHED A MODEL, so every figure measured before
+# 2026-12-03 still stands. What the deck is POINTED at is a separate
+# question and still open: five of the seven riders push Health, and the
+# great third does not die to Health at Hard or Nobulous.
 ATTACKS = [
     ("Overwhelming Mass", "This attack deals +3 damage.",
      "The observation window is holding. Its frame is coming with it."),
-    ("Adaptive Strike", "This attack is made against the next Lab Rat clockwise from the active Rat instead of the active Rat, wrapping around the table. Skip any Rat that has been knocked out.",
-     "You were beginning to enjoy watching someone else get hit."),
-    ("Predatory Instinct", "This attack is made against the Rat holding the greatest total Upgrade Value instead of the active Rat. If tied, the player chooses. If only one Rat remains, it is the target.",
+    ("Adaptive Strike", "This card adds nothing to the attack &mdash; its <b>Blue</b> dot is the whole of it.",
+     "It changes its grip. The grip was never the problem."),
+    ("Predatory Instinct", "This card adds nothing to the attack &mdash; its <b>Yellow</b> dot is the whole of it.",
      "Your finest work has attracted professional interest."),
     ("Spliced Reflexes", "This attack deals +1 damage for each Splice the Tyrant still holds.",
      "It remembers what each donated limb was for."),
     ("Terrifying Roar", "The Tyrant deals no damage this attack. Instead, exhaust 1 die from the shared battle pool. The player chooses which die.",
      "Nobulous reaches for his notes. Everyone else reaches for Nobulous."),
-    ("Crushing Blow", "1 damage from this attack is dealt directly to the target Rat's Health and cannot be absorbed by Upgrades. Any remaining damage is absorbed normally.",
+    ("Crushing Blow", "1 damage from this attack goes directly to <b>Health</b> and cannot be absorbed by the exposed graft. Any remaining damage is absorbed normally.",
      "The armor holds its shape better than its occupant."),
-    ("Unstable Growth", "Resolve this attack. If the target was not knocked out, the Tyrant immediately attacks again, committing 2 dice. Do not reveal a Tyrant Attack card for the second attack.",
+    ("Unstable Growth", "Resolve this attack. The Tyrant attacks again at once, <b>drawing 2 dice</b>. The graft has already defended, so that damage goes straight to <b>Health</b>. Reveal no Attack card for it.",
      "The measurements need revising. Please hold the tape while it grows."),
 ]
 
@@ -224,7 +258,7 @@ print("Specimens", render_deck('BAT_Specimens', cards, 'BAT', back='CardBack_BAT
 ATTACK_DOTS = ['G', 'B', 'Y', 'G', 'Y', 'G', 'Y']
 
 cards = [C(n, "Tyrant Attack",
-           '<div class="sub">Reveal after Rat turn</div>'
+           '<div class="sub">Reveal on retaliation</div>'
            '<div class="txt">%s</div>' % e,
            'Discard after resolving. Reshuffle the discard when the deck is empty.',
            acc=ATTACK_ACC, tint='#f7f0ee', flavor=fl,

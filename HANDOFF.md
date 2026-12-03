@@ -1285,14 +1285,35 @@ Each of these only appears a few turns in.
   `batrev_*.txt` logs in the repository root are untracked working notes, not
   committed results.
 
-- **Three printed BAT strings still say "Upgrade" for the card on the Rats'
-  side that soaks a hit**: Piercing Horn (a Power Splice), Predatory Instinct
-  and Crushing Blow (both Tyrant Attacks). They are stale **rules**, not stale
-  vocabulary - the printed game let a Rat hold Upgrades and attacked Rats,
-  while here the Prototyrant holds grafts and one exposed graft defends
-  whether or not its effect was used. **Each needs a battle decision rather
-  than a rename**, and a check in `check_app_sync.py` pins that decision so it
-  is not quietly undone as tidying.
+- **ONE printed BAT string still says "Upgrade" for the card that soaks a
+  hit, down from three on 2026-12-03**: Piercing Horn, a Power Splice, whose
+  "bypass one Defense Upgrade" is a rule nobody can apply - `batrev` models
+  its +2 damage and not its bypass at all. It is the one that genuinely needs
+  a **battle decision rather than a rename**: what does it bypass when the
+  wall is grafts? The other two were Tyrant Attacks and both are settled -
+  Crushing Blow now names **the exposed graft**, and Predatory Instinct
+  prints no rule at all, because it had stopped doing anything. There was
+  never a check pinning any of this, contrary to what this bullet used to
+  claim; there is one now, and it reads the WORD rather than the sentence:
+  `check_app_sync` refuses any Tyrant Attack card whose effect names a Rat,
+  an Upgrade or a knockout, and holds each card's printed colour word to its
+  own index in `ATTACK_DOTS`.
+
+- **THE TYRANT ATTACK DECK IS POINTED AT THE WRONG RESOURCE, measured
+  2026-12-03, and that is still open.** Stripping every rider from all seven
+  cards is worth only **+1.85 / +1.00 / +0.85 / +0.45** on BAT's overall
+  column (shared-seed ranking sweep, 2,500 games a cell): the whole deck's
+  text is worth about a point. Five of the seven riders push **Health**, and
+  `whylose.py` has the great third losing to Health **0.0%** at Hard and
+  Nobulous while the clock takes **62.0%** and **77.7%**. Terrifying Roar is
+  the only card in the deck aimed at dice. Two replacement strengths were
+  priced on the same seeds, as deltas to the shipped deck: **exhaust a die**
+  on both cut cards reads -1.60 / -0.40 / -1.12 / -0.60 and **banish a die**
+  -3.56 / -0.84 / -1.24 / -0.64, the second tilting Easy because a 12-round
+  clock is where a permanently lost die compounds. **Nothing was
+  implemented.** A shared-seed sweep RANKS and does not PLACE, the hero's
+  placement needs 20,000 games on the GREAT THIRD, and any real effect here
+  re-opens the placement that closed on 2026-12-03.
 
 - **NAP'S SETBACK COUNTS CAME DOWN ONE AT EVERY RUNG on 2026-11-06: 4/4/5/6
   became 3/3/4/5.** The Credit goals did not move and no card was reprinted —

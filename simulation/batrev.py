@@ -2528,6 +2528,13 @@ class Game(object):
         if card == 0:
             hits += 3
         elif card == 1:
+            # INERT SINCE THE PROTOTYRANT BECAME THE ONE WHO FIGHTS, and the
+            # card stopped claiming otherwise on 2026-12-03. hurt() ignores
+            # the Rat it is handed under SHARED_HP, so `target` reaches
+            # nothing; neutering this branch and card 2's moved all four
+            # rungs by exactly +0.00 over 8,000 games on the same seeds.
+            # Kept, not deleted: SHARED_HP is a dial, and these two branches
+            # are the only thing that still plays the printed game's battle.
             up = [r for r in self.rats if not r.down]
             target = up[(up.index(rat) + 1) % len(up)]
             self.say("  Adaptive Strike retargets %s.", target.name)

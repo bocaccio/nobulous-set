@@ -1075,6 +1075,44 @@ check("rules/bat.html: 3 Green, 3 Yellow and 1 Blue Attack dots",
       _got == _want and "3 Green, 3 Yellow and 1 Blue" in _RULES["bat"],
       "%r" % (_got,))
 
+# AND SINCE 2026-12-03 TWO ATTACK CARDS PRINT A COLOUR WORD, so the dot is a
+# string in two places and nothing was holding them together. Adaptive Strike
+# and Predatory Instinct had stopped doing anything when the Prototyrant
+# became the one who fights - hurt() ignores the Rat it is handed under
+# SHARED_HP - so each was cut back to naming its own dot. Reorder ATTACK_DOTS
+# and both cards lie, in print, with every check above still passing.
+#
+# THE PREDICATE IS THE CARD'S OWN INDEX, not a tally: a card may name no
+# colour at all, but one that names any must name the colour its dot gives.
+_dotword = {"G": "Green", "B": "Blue", "Y": "Yellow"}
+_lie = []
+for _i, _a in enumerate(_gbat["ATTACKS"]):
+    _mine = _dotword[_gbat["ATTACK_DOTS"][_i]]
+    _named = sorted(w for w in _dotword.values() if w in _a[1])
+    if _named and _named != [_mine]:
+        _lie.append("%s has a %s dot and prints %r" % (_a[0], _mine, _named))
+check("no Tyrant Attack card names a commit colour that is not its own dot",
+      not _lie, "; ".join(_lie))
+_cut = ("Adaptive Strike", "Predatory Instinct")
+_blank = [_a[0] for _i, _a in enumerate(_gbat["ATTACKS"])
+          if _a[0] in _cut and _dotword[_gbat["ATTACK_DOTS"][_i]] not in _a[1]]
+check("...and the two that add nothing still point at the dot that is left",
+      not _blank, "%r" % (_blank,))
+
+# AND NO ATTACK CARD MAY NAME A REFERENT THE BATTLE NO LONGER HAS. Four did
+# until 2026-12-03 and every one of them read as live text: "the active Rat"
+# and "the next Lab Rat clockwise" on two cards that could not retarget
+# anything, "the greatest total Upgrade Value" where the wall is one exposed
+# graft, and "if the target was not knocked out" on a condition that can
+# never fail. THE WORD, not the sentence - a reworded retarget is the same
+# phantom rule - and the effect text only, because a flavour line may say
+# "Rat" and mean the people at the table.
+_gone = ("active Rat", "Lab Rat", "Upgrade", "knocked out")
+_ghost = ["%s: %r" % (_a[0], _w) for _a in _gbat["ATTACKS"]
+          for _w in _gone if _w in _a[1]]
+check("no Tyrant Attack card names a Rat, an Upgrade or a knockout",
+      not _ghost, "; ".join(_ghost))
+
 # "Take 2 Purple, 2 Blue, 1 Green and 1 Yellow out of the Rats' personal dice"
 check("rules/bat.html: the Tyrant's six dice match bat.TYRANT_NEED",
       "2 Purple, 2 Blue, 1 Green and 1 Yellow" in _RULES["bat"]
