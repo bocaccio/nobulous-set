@@ -1093,11 +1093,34 @@ for _i, _a in enumerate(_gbat["ATTACKS"]):
         _lie.append("%s has a %s dot and prints %r" % (_a[0], _mine, _named))
 check("no Tyrant Attack card names a commit colour that is not its own dot",
       not _lie, "; ".join(_lie))
-_cut = ("Adaptive Strike", "Predatory Instinct")
-_blank = [_a[0] for _i, _a in enumerate(_gbat["ATTACKS"])
-          if _a[0] in _cut and _dotword[_gbat["ATTACK_DOTS"][_i]] not in _a[1]]
-check("...and the two that add nothing still point at the dot that is left",
-      not _blank, "%r" % (_blank,))
+# AND THE THREE CARDS THAT TAKE A DIE SAY HOW, in the words the model can
+# actually honour. batrev.exh_pick returns av[-1], which metered where it
+# fires takes a die of mean EV 0.733 from a pool of 0.720 - a fair draw,
+# which is what "drawn at random" claims. Terrifying Roar printed "The
+# player chooses which die" until 2026-12-03, and that reading is worth
+# about +0.6 a rung to the player: the CARD moved to the model, so the
+# published figures stand, and this stops it drifting back.
+#   THE OTHER HALF IS THE DIAL. If ATTACK_DICE_RIDERS ever goes False the
+# two cards stop taking anything and the print is a lie, so the predicate
+# reads batrev and not only the generator.
+_dice_cards = ("Adaptive Strike", "Predatory Instinct", "Terrifying Roar")
+_dicebad = [_a[0] for _a in _gbat["ATTACKS"]
+            if _a[0] in _dice_cards
+            and not ("exhaust 1 die" in _a[1] and "drawn at random" in _a[1])]
+if _brev.get("ATTACK_DICE_RIDERS") is not True:
+    _dicebad.append("batrev.ATTACK_DICE_RIDERS is %r"
+                    % (_brev.get("ATTACK_DICE_RIDERS"),))
+if _brev.get("ATTACK_EXH_CHOICE") != "last":
+    _dicebad.append("batrev.ATTACK_EXH_CHOICE is %r, so the model lets the "
+                    "player choose and the cards do not say so"
+                    % (_brev.get("ATTACK_EXH_CHOICE"),))
+check("every Tyrant Attack that takes a die prints how, and the dial is on",
+      not _dicebad, "; ".join(_dicebad))
+# ...AND NO CARD MAY PROMISE THE PLAYER A CHOICE THE MODEL DOES NOT GIVE.
+# The word, not the sentence: a reworded choice is the same broken promise.
+_chose = [_a[0] for _a in _gbat["ATTACKS"] if "chooses which" in _a[1]]
+check("...and none of them offers a choice exh_pick cannot honour",
+      not _chose, "%r" % (_chose,))
 
 # AND NO ATTACK CARD MAY NAME A REFERENT THE BATTLE NO LONGER HAS. Four did
 # until 2026-12-03 and every one of them read as live text: "the active Rat"
@@ -6298,7 +6321,7 @@ else:
     # whole comparison as the reason; a stale row there is a decision
     # resting on a figure nothing produces any more.
     _fclaim = dict((_m[0].strip(), float(_m[1])) for _m in re.findall(
-        r"^#\s+(shipped \w+|hero, this recovery alone)\s+\|off\|\s+([\d.]+)",
+        r"^#\s+(shipped \w+|hero, as it ships)\s+\|off\|\s+([\d.]+)",
         _brev_src, re.M))
     for _k, _v in sorted(_fclaim.items()):
         _real = (_hoff if _k.startswith("hero")
@@ -6308,7 +6331,7 @@ else:
         elif abs(_real - _v) > 0.05:
             _fbad.append("batrev says %s is %.1f off, the tables say %.1f"
                          % (_k, _v, _real))
-    for _k in ("shipped NAP", "shipped AoS", "hero, this recovery alone"):
+    for _k in ("shipped NAP", "shipped AoS", "hero, as it ships"):
         if _k not in _fclaim:
             _fbad.append("batrev stopped printing %r in the refusal" % _k)
 check("the hero's ladder is no further off the peg than the families that "

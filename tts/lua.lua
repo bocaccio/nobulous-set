@@ -4247,7 +4247,7 @@ function startBattle()
         ' never exhaust. ' .. swept .. ' dice are swept into the' ..
         ' shared pool in the tray under your own cards, from the' ..
         ' Rats blocks and the exhausted corner alike: available stay' ..
-        ' available, exhausted stay exhausted, then recover 3.' ..
+        ' available, exhausted stay exhausted, then recover 4.' ..
         (stayed > 0 and (' ' .. stayed .. ' left where they were, as' ..
                          ' banished: in the banished space or on the' ..
                          ' Rat each was borrowed from.') or '') ..

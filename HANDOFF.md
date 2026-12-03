@@ -1299,21 +1299,56 @@ Each of these only appears a few turns in.
   an Upgrade or a knockout, and holds each card's printed colour word to its
   own index in `ATTACK_DOTS`.
 
-- **THE TYRANT ATTACK DECK IS POINTED AT THE WRONG RESOURCE, measured
-  2026-12-03, and that is still open.** Stripping every rider from all seven
-  cards is worth only **+1.85 / +1.00 / +0.85 / +0.45** on BAT's overall
-  column (shared-seed ranking sweep, 2,500 games a cell): the whole deck's
-  text is worth about a point. Five of the seven riders push **Health**, and
-  `whylose.py` has the great third losing to Health **0.0%** at Hard and
-  Nobulous while the clock takes **62.0%** and **77.7%**. Terrifying Roar is
-  the only card in the deck aimed at dice. Two replacement strengths were
-  priced on the same seeds, as deltas to the shipped deck: **exhaust a die**
-  on both cut cards reads -1.60 / -0.40 / -1.12 / -0.60 and **banish a die**
-  -3.56 / -0.84 / -1.24 / -0.64, the second tilting Easy because a 12-round
-  clock is where a permanently lost die compounds. **Nothing was
-  implemented.** A shared-seed sweep RANKS and does not PLACE, the hero's
-  placement needs 20,000 games on the GREAT THIRD, and any real effect here
-  re-opens the placement that closed on 2026-12-03.
+- **THE TYRANT ATTACK DECK WAS POINTED AT THE WRONG RESOURCE AND WAS
+  REPOINTED, 2026-12-03. Closed.** `simulation/whylose.py` is the
+  measurement, and it is not close. In the great third on the normal wake
+  the clock takes **99.8% / 100% / 100%** of the losses at Standard, Hard
+  and Nobulous while Health takes **0.2% / 0.0% / 0.0%**; a quarter of all
+  battle rounds - 25.2 / 26.5 / 26.2 / 27.9 per hundred - cannot break
+  their Splice at all, and in **100%** of those the lever that is short is
+  the **dice pool**. Never the commit colour (0.0%), never the dice cap
+  (0.0%). **Four** of the seven cards pushed Health, two did nothing at
+  all and one already took a die; stripping every rider off all seven
+  moves the pegged column by **-1.2 / -2.3 / -2.2 / -1.9**, so the deck's
+  whole text was worth about two points a rung - not nothing, but spent
+  on the resource that ends none of the games. The repointed deck is
+  worth **-3.2 / -3.8 / -5.3 / -5.1** by the same measure.
+  **That pair of rows needs the big sample and the per-face thirds**: a
+  1,200-game sweep that pooled the faces before cutting read the strip as
+  +1.2 / -1.7 / -0.1 / -0.4, sign wrong at two rungs, and that figure
+  stood in three files for part of a day.
+  **Adaptive Strike and Predatory Instinct now each exhaust 1 die**, drawn
+  at random, which costs **-2.5 / -2.6 / -3.0 / -2.9** - 2.7 points on
+  average at a spread of 0.6, against the Wake-Up step's 3.1 at a spread
+  of 2.4 - and the **Wake-Up
+  recovery goes back to 4** to pay for it. Net on BAT's live ladder:
+  **|off| 2.1 -> 1.5 and shape 5.1 -> 3.1**, with Nobulous coming up from
+  -1.9 to -0.3. 20,000 games a rung a face, four faces, seed 20 -
+  `bathero.py` / `bathero.txt`, and `peg.LADDERS["BAT"]` deliberately did
+  NOT move with it.
+
+- **WHY ONE RIDER ON TWO CARDS AND NOT MORE, since this will look timid.**
+  Heavier decks were measured and every one COMPRESSED the ladder: four of
+  seven on dice read -6.9 / -9.3 / -6.0 / -2.7, because at Nobulous eight
+  rounds against a six-Splice wall is already lost and more pressure has
+  nothing left to take. Denying the recovery pass reads **-17 to -21** and
+  is not printable at any strength. The pair that shipped is the one whose
+  cost is FLAT - spread 0.6, against the 2.4 of the Wake-Up step it
+  replaced - and that flatness is the whole of why the shape improved.
+  **The two cards print the same rule, deliberately**: the placement is of
+  two identical riders, and giving one a different lever needs its own
+  20,000-game run.
+
+- **AND "THE PLAYER CHOOSES WHICH DIE" WAS NEVER WHAT THE MODEL DID.**
+  Terrifying Roar printed it; `batrev` takes `av[-1]`, which metered where
+  it fires takes a die of mean EV 0.733 against the pool's own 0.720 - a
+  fair coin, not a choice. Letting the player really choose is worth about
+  **+0.6** to them on the pegged column, measured. **The card moved to the
+  model and not the other way**, so every figure published before that day
+  still stands, and all three dice cards now print "drawn at random" -
+  which is already this game's phrase for how the old Tyrant draws its own
+  attack dice. `batrev.ATTACK_EXH_CHOICE` keeps the player-chooses reading
+  so the gap can be re-measured rather than re-argued.
 
 - **NAP'S SETBACK COUNTS CAME DOWN ONE AT EVERY RUNG on 2026-11-06: 4/4/5/6
   became 3/3/4/5.** The Credit goals did not move and no card was reprinted —

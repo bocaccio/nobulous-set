@@ -18,20 +18,28 @@ PROTO_HERO is now a module dial; this file proves the dial IS the harness.
 
 FOUR SECTIONS, AND THEY ARE NOT THE SAME MEASUREMENT
 
-  1  THE PLACEMENT, at the hero as it now ships - Wake-Up recovery 3. The
-     mean of the four faces is the row BAT is placed on, because every
-     composition gets a face and which one is READ OFF the Rats' A/B sides.
-  2  THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4. The faces were measured
-     BEFORE the recovery was paid down, and that measurement is what said
-     the error was a LEVEL one - the mean lift flat across the four rungs -
-     and so that the per-rung Specimen table was the wrong instrument.
-     Section 1 cannot show it, because by then the payment has been made.
+  1  THE PLACEMENT, at the hero as it now ships - Wake-Up recovery 4 and
+     the Attack deck's dice riders ON (R39). The mean of the four faces is
+     the row BAT is placed on, because every composition gets a face and
+     which one is READ OFF the Rats' A/B sides.
+  2  THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4 with the riders OFF. The
+     faces were measured BEFORE anything paid for them, and that
+     measurement is what said the error was a LEVEL one - the mean lift
+     flat across the four rungs - and so that the per-rung Specimen table
+     was the wrong instrument. Section 1 cannot show it, because by then
+     the payment has been made.
+       WHO PAYS CHANGED ON 2026-12-03 AND THIS SECTION DID NOT. It was
+     the Wake-Up recovery, 4 -> 3; it is now the two Attack cards that
+     exhaust a die, and the recovery went back to 4. This arm is the same
+     configuration either way - no payment of any kind - so its figures
+     are the ones published before that day, unchanged, and that is worth
+     an assert rather than a note.
   3  THE SAME LIFT AT THE SHIPPED SETTING, which is NOT the same number,
-     because the faces and the Wake-Up recovery are paid in the same
-     currency and interact. No direction is claimed here; the table says
-     which way and by how much. It is not a contradiction either way: the
-     placement in section 1 was measured directly, never predicted from a
-     lift.
+     because the faces, the Wake-Up recovery and the deck's riders are all
+     paid in the same currency - dice - and interact. No direction is
+     claimed here; the table says which way and by how much. It is not a
+     contradiction either way: the placement in section 1 was measured
+     directly, never predicted from a lift.
   4  THE INERT GUARD. may_use_red's in_battle guard is asserted to change
      nothing, exactly rather than within the noise - see R38.
 
@@ -43,7 +51,7 @@ faces drops a cell to about 0.45, which is why the mean row is the one the
 level-versus-shape question was answered on.
 
 20000 games a cell, seed 20, great third on the normal wake.
-PROTO_HERO's dials: REC 1, cap floor 4, Wake-Up recovery 3,
+PROTO_HERO's dials: REC 1, cap floor 4, Wake-Up recovery 4,
 Specimens 7 / 7 / 7 / 8, pass bonus 2 - so a recovery pass pays 3.
 peg.HOUSE = 70.5 / 50.4 / 38.5 / 21.2, BAT's great third - peg.py owns it.
 
@@ -51,28 +59,39 @@ peg.HOUSE = 70.5 / 50.4 / 38.5 / 21.2, BAT's great third - peg.py owns it.
 
   arm                                 Easy      Standard          Hard      Nobulous  |off|  shape
   ------------------------------------------------------------------------------------------------
-  no face (hero baseline)      70.0%  -0.5   52.4%  +2.0   36.7%  -1.8   17.2%  -4.0    2.1    8.4
-  PH1                          75.2%  +4.7   52.2%  +1.8   37.6%  -0.9   18.2%  -3.0    2.6    7.8
-  PH2                          72.5%  +2.0   52.9%  +2.5   40.4%  +1.9   21.1%  -0.1    1.6    3.1
-  PH3                          73.8%  +3.3   52.8%  +2.4   39.5%  +1.0   18.6%  -2.6    2.3    5.9
-  PH4                          73.2%  +2.7   53.2%  +2.8   39.6%  +1.1   19.2%  -2.0    2.2    5.0
+  no face (hero baseline)      69.6%  -0.9   51.3%  +0.9   37.2%  -1.3   18.5%  -2.7    1.5    5.4
+  PH1                          72.9%  +2.4   51.7%  +1.3   37.3%  -1.2   20.0%  -1.2    1.5    3.5
+  PH2                          73.1%  +2.6   54.1%  +3.7   40.0%  +1.5   23.0%  +1.8    2.4    3.4
+  PH3                          74.2%  +3.7   53.3%  +2.9   38.9%  +0.4   20.2%  -1.0    2.0    4.7
+  PH4                          73.3%  +2.8   53.0%  +2.6   39.5%  +1.0   20.5%  -0.7    1.8    3.5
 
-  mean of the four faces       73.7%  +3.2   52.8%  +2.4   39.3%  +0.8   19.3%  -1.9    2.1    5.1
-                             band at Standard: in band;  over budget: step 1 by 0.8, step 2 by 1.6, step 3 by 2.7
+  mean of the four faces       73.3%  +2.8   53.0%  +2.6   38.9%  +0.4   20.9%  -0.3    1.5    3.1
+                             band at Standard: in band;  over budget: step 1 by 0.2, step 2 by 2.2, step 3 by 0.7
 
-Easy runs generous and Nobulous harsh, and that residual is a
-SHAPE error - which is what the Specimen table is for. R37 says
-why it is not closable with the dials BAT has: on the hero the
-dial reads -1.7 / -1.3 / -0.8 across 5->6->7->8, so Easy at 7 is
-past its useful part, and Nobulous 8 -> 7 reads +0.3, dead, and
-backwards besides - a Specimen count that FALLS as difficulty
-RISES reads wrong on a printed table however it measures.
+THE BOTTOM OF THE LADDER CAME BACK ON 2026-12-03. This row read
+73.7 / 52.8 / 39.3 / 19.3 while the Wake-Up recovery was paying
+for the faces - Easy generous and Nobulous harsh at -1.9, a SHAPE
+error this file called not closable with the dials BAT has. It
+was not closed with a dial. The Attack deck was pointed at the
+dice pool instead (batrev R39), the recovery went back to 4, and
+Nobulous came up to -0.3 with shape 5.1 -> 3.1. What is left is a
+LEVEL error of about +1.4 sitting mostly on Easy and Standard.
 
-2. THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4 - the hero as it
-   stood BEFORE the faces were paid for. This is the measurement
-   that decided which dial pays, and section 1 cannot show it.
+The Specimen table is still the wrong instrument for it, for the
+reason R37 gives: on the hero that dial reads -1.7 / -1.3 / -0.8
+across 5->6->7->8, so Easy at 7 is past its useful part, and
+Nobulous 8 -> 7 reads +0.3, dead, and backwards besides - a
+Specimen count that FALLS as difficulty RISES reads wrong on a
+printed table however it measures.
 
-  arm (Wake-Up 4)                     Easy      Standard          Hard      Nobulous  |off|  shape
+2. THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4 with the deck's
+   riders OFF - the hero as it stood before ANYTHING paid for
+   the faces. This is the measurement that decided which dial
+   pays, and section 1 cannot show it. The repoint of 2026-12-03
+   moved who pays and left this arm alone, so these figures
+   are the ones published before it.
+
+  arm (W4, riders off)                Easy      Standard          Hard      Nobulous  |off|  shape
   ------------------------------------------------------------------------------------------------
   no face (hero baseline)      72.5%  +2.0   53.1%  +2.7   38.6%  +0.1   20.9%  -0.3    1.3    3.7
   PH1                          76.6%  +6.1   54.7%  +4.3   41.9%  +3.4   22.5%  +1.3    3.8    4.8
@@ -101,12 +120,12 @@ perfectly flat estimates spread 2.6 a fifth of the time.
 3. THE SAME LIFT AT THE SHIPPED SETTING, which is not the same.
 
   arm                                 Easy      Standard          Hard      Nobulous   spread
-  mean lift, Wake-Up 4                +3.4          +2.6          +3.4          +2.9      0.8
-  mean lift, Wake-Up 3                +3.7          +0.4          +2.6          +2.0      3.3
-  difference                          +0.3          -2.2          -0.8          -0.8      2.5
+  mean lift, riders off W4            +3.4          +2.6          +3.4          +2.9      0.8
+  mean lift, as it ships              +3.8          +1.7          +1.7          +2.4      2.1
+  difference                          +0.4          -0.8          -1.7          -0.4      2.1
 
 THE TWO ROWS ARE NOT THE SAME MEASUREMENT, and the difference is
-biggest at Standard, -2.2. That is what paying for dice with dice
+biggest at Hard, -1.7. That is what paying for dice with dice
 looks like: the faces and the Wake-Up recovery are the same
 currency, so what one is worth depends on how much of the other
 the Rats already have. Each row carries about 0.63 of a point and
@@ -118,27 +137,32 @@ IS a reason never to place a ladder by adding a lift to a
 baseline, which is the arithmetic this table refutes.
 
 AND THE PRICE OF THE PAYMENT, which is the same two mean rows
-subtracted the other way round - what Wake-Up 4 -> 3 cost.
+subtracted the other way round - what the deck's two dice riders
+cost, where the Wake-Up recovery used to be what paid.
 
   arm                                 Easy      Standard          Hard      Nobulous   spread
-  Wake-Up 4 -> 3                      -2.1          -2.9          -2.7          -4.5      2.4
+  riders off -> on                    -2.5          -2.6          -3.0          -2.9      0.6
 
-THE PAYMENT IS ONE NUMBER AND ITS EFFECT IS NOT FLAT: spread 2.4,
-steepest at Nobulous, which is the rung already running harsh. So
-THE PLACEMENT'S RESIDUAL TILT IS THE PAYMENT'S AND NOT THE FACES'.
-The faces at Wake-Up 4 are the best-SHAPED arm in this file -
-shape 2.8, better than the no-face baseline's 3.7 - and simply
-4.2 points too high everywhere; paying that down with the only
-dial that HAS four points in it traded shape 2.8 for shape 5.1.
+THE PAYMENT IS NEARLY FLAT NOW: spread 0.6, against the 2.4 the
+Wake-Up step read when it was what paid. THAT IS THE WHOLE OF WHY
+THE PLACEMENT'S SHAPE IMPROVED, and it is worth being exact about
+what changed: the faces at this arm are the best-SHAPED row in
+this file - shape 2.8, better than the no-face baseline's 3.7 -
+and simply 4.2 points too high everywhere. Paying that down with
+the Wake-Up, the only DIAL with four points in it, traded shape
+2.8 for shape 5.1. Paying it with the Attack deck trades it for
+shape 3.1 instead.
 
-THAT IS NOT AN ARGUMENT FOR A FINER DIAL, because there is not
-one. Eight Specimen cards exist and the table is already 7/7/7/8,
-so the whole remaining range is 8/8/8/8 - worth about -0.8 at
-three rungs and nothing at the fourth, against the 4.2 that needs
-paying, and it would ADD tilt at the end that cannot move. Every
-coarser dial moves 8 to 27 points a step. The tilt is the price of
-the only instrument with the range, and it is recorded rather than
-closed.
+THE INSTRUMENT WAS NEVER A DIAL, which is the lesson and not the
+arithmetic. Eight Specimen cards exist and the table is already
+7/7/7/8, so that dial's whole remaining range is 8/8/8/8 - worth
+about -0.8 at three rungs and nothing at the fourth, against 4.2
+that needed paying - and every coarser dial moves 8 to 27 points
+a step. The file used to conclude from that that the tilt could
+not be closed. What closed it was CARD TEXT: four of the seven
+Tyrant Attacks pushed Health, which whylose.py shows ends 0.0% of
+games at Hard and Nobulous, and pointing two of them at the dice
+pool instead cost 2.7 on average with a spread of 0.6.
 
 4. THE INERT GUARD, at 2000 games a cell. may_use_red guards the
    seating on in_battle; both call sites are battle code, so the

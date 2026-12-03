@@ -318,13 +318,17 @@ CLAIMS = [
                            "Terrifying Roar: no damage, one die exhausted.")
                    + reads(batrev, "direct = 1")
                    + reads(batrev, "if card == 6 and not target.down:")
-                   + 2 * reads(batrev, "card = self.draw_attack()")),
-          note="5 riders at their own call sites, plus Adaptive Strike and "
-               "Predatory Instinct, which print no rule since 2026-12-03 and "
-               "are covered by the plain attack every card resolves. Two "
-               "riders still differ from build_bat.py by a change agreed in "
-               "testing: Terrifying Roar exhausts 1 die not 2, and card 6 "
-               "draws 2 dice with no graft in front of them"),
+                   + reads(batrev,
+                           "Adaptive Strike exhausts a %s die (R39).")
+                   + reads(batrev,
+                           "Predatory Instinct exhausts a %s die (R39).")),
+          note="7 riders at 7 call sites. Adaptive Strike and Predatory "
+               "Instinct were blank for weeks and are read HERE, at the "
+               "line that exhausts the die, not at the key that names "
+               "them - R39, 2026-12-03. Two riders still differ from "
+               "build_bat.py by a change agreed in testing: Terrifying "
+               "Roar exhausts 1 die not 2, and card 6 draws 2 dice with "
+               "no graft in front of them"),
     # LAB RATS: A CALL-SITE PREDICATE, NOT A COUNT OF PRINTED SIDES.
     # This claim read `sum(len(r) for r in bat.RAT_SIDES)` until
     # 2026-12-01 - len() of a card table, which AGENTS.md names as the

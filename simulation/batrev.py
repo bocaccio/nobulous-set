@@ -887,19 +887,42 @@ RED_SET_ASIDE_IN_BATTLE = False
 # SHAPE ONE: the mean lift per rung is +3.4 / +2.6 / +3.4 / +2.9, a spread
 # of 0.8 where four averaged cells carry about 0.45 of a point of noise
 # apiece. A level error wants a uniform dial, so the Specimen table is the
-# wrong instrument for it and it is paid out of the Wake-Up recovery
-# instead, 4 -> 3, which costs -2.1 / -2.9 / -2.7 / -4.5 and makes the
-# hero's economy block read 3 in both places - the pass and the Wake-Up.
-# The four faces then place against peg.HOUSE at
-#   PH1   75.2 / 52.2 / 37.6 / 18.2      |off| 2.6   shape 7.8
-#   PH2   72.5 / 52.9 / 40.4 / 21.1      |off| 1.6   shape 3.1
-#   PH3   73.8 / 52.8 / 39.5 / 18.6      |off| 2.3   shape 5.9
-#   PH4   73.2 / 53.2 / 39.6 / 19.2      |off| 2.2   shape 5.0
-#   mean  73.7 / 52.8 / 39.3 / 19.3      |off| 2.1   shape 5.1
-# with Standard in band at 52.8 and SPECIMENS_IN_POOL at 7 / 7 / 7 / 8 -
+# wrong instrument for it, and from 2026-12-02 it was paid out of the
+# Wake-Up recovery instead, 4 -> 3, costing -2.1 / -2.9 / -2.7 / -4.5.
+#   THE ATTACK DECK PAYS IT NOW, SINCE 2026-12-03, and the recovery has
+# gone back to 4. See R39: two of the seven Tyrant Attacks stopped pushing
+# Health - which whylose.py shows ends 0.0% of the great third's games at
+# Hard and Nobulous - and now exhaust a die each, the lever 100% of
+# unbreakable rounds are short of. That costs -2.5 / -2.6 / -3.0 / -2.9:
+# 2.7 points on average against the Wake-Up step's own 3.1, at a spread
+# of 0.6 against its 2.4. SLIGHTLY CHEAPER AND FAR FLATTER, which is the
+# whole shape of the trade - the level came up about +1.4 and the shape
+# error fell from 5.1 to 3.1. Take both rows off bathero.txt's own
+# measured line and not off these rounded means: subtracting the rounded
+# tuples reads -2.5 / -2.7 / -3.1 / -2.9, which is a tenth out at two
+# rungs. The four faces then place against peg.HOUSE at
+#   PH1   72.9 / 51.7 / 37.3 / 20.0      |off| 1.5   shape 3.5
+#   PH2   73.1 / 54.1 / 40.0 / 23.0      |off| 2.4   shape 3.4
+#   PH3   74.2 / 53.3 / 38.9 / 20.2      |off| 2.0   shape 4.7
+#   PH4   73.3 / 53.0 / 39.5 / 20.5      |off| 1.8   shape 3.5
+#   mean  73.3 / 53.0 / 38.9 / 20.9      |off| 1.5   shape 3.1
+# with Standard in band at 53.0 and SPECIMENS_IN_POOL at 7 / 7 / 7 / 8 -
 # the same table the faceless placement chose, so re-deriving it with a
 # face in play did not move it. 20,000 games a cell, seed 20.
-#   AND THE RESIDUAL TILT IS NOT CLOSABLE WITH THE DIALS BAT HAS. Easy is
+#   UNDER THE WAKE-UP PAYMENT THE SAME ROWS READ, face by face, PH1 75.2,
+# 52.2, 37.6, 18.2; PH2 72.5, 52.9, 40.4, 21.1; PH3 73.8, 52.8, 39.5,
+# 18.6; PH4 73.2, 53.2, 39.6, 19.2; and the mean 73.7, 52.8, 39.3, 19.3 at
+# |off| 2.1 and shape 5.1. Written with commas on purpose: check_app_sync
+# scrapes the rows above by their shape, and a second set in that format
+# would be scraped as a competing claim.
+#   THE RESIDUAL TILT WAS NOT CLOSABLE WITH THE DIALS BAT HAS, AND IT WAS
+# NOT CLOSED WITH ONE. Under the Wake-Up payment Easy ran +3.2 and
+# Nobulous -1.9; the paragraphs below are that argument and they still
+# hold for a DIAL. What closed most of it was card text - the deck's cost
+# is nearly flat where the Wake-Up step was steepest at the bottom - and
+# Nobulous now reads -0.3 with shape 3.1 against 5.1. What is left is
+# about +1.4 of LEVEL, mostly on Easy and Standard.
+#   READ THE REST OF THIS BLOCK AS THE HISTORY IT IS. Easy was
 # +3.2 and Nobulous -1.9, which IS a shape error and IS what
 # SPECIMENS_IN_POOL is for - but on the hero that dial reads -1.7 / -1.3 /
 # -0.8 across 5->6->7->8, so Easy at 7 is already past its useful part,
@@ -966,8 +989,9 @@ RED_SET_ASIDE_IN_BATTLE = False
 # R38 for the dial and bathero.py for the re-derivation: it ASSERTS each
 # row above and fails rather than drifting, and check_app_sync ties the
 # rows to bathero.py's table and to HERO_PROVENANCE's file offline.
-#   PROTO_HERO DEFAULTS OFF, so the nine dials check_app_sync pins to the
-# rulebook and the mod are the shipped battle's, as they were. The hero
+#   PROTO_HERO DEFAULTED OFF UNTIL 2026-12-03 and is on now, so the nine
+# dials check_app_sync pins to the rulebook and the mod are read through
+# _shipped() there rather than off the raw global. The hero
 # moves three of them - the dice cap floor, the Wake-Up recovery and the
 # Specimen table - and moves them through cap_floor(), opening_recovery()
 # and specimens_in_pool(), never by reassigning the pinned global.
@@ -1009,27 +1033,45 @@ assert PROTO_FACE is None or PROTO_FACE in PROTO_FACES
 # rule reads to pick the face: see R37.
 #   AND IT IS NOT THE OTHER HERO. finale.py's HERO dial is NRJ's Imposter,
 # and README's "hero axis" is the finale's hero cards; neither has anything
-# to do with this. batpeg.py asserts PROTO_HERO is off before it measures,
-# because this file's ladder is peg.LADDERS["BAT"] and the hero's is not.
+# to do with this. batpeg.py SETS the pre-hero dials itself before it
+# measures, because this file's ladder is peg.LADDERS["BAT"] and the
+# hero's is not - it ASSERTED them until 2026-12-03, which stopped being a
+# guard and became a crash the day the hero shipped.
 PROTO_HERO = True
 PROTO_HERO_REC = 1               # battle REC, so a pass pays 1 + 2 = 3
 PROTO_HERO_CAP_FLOOR = 4         # the exposed graft's Value is 2, 3 or 4
-PROTO_HERO_OPENING_RECOVERY = 3  # the Wake-Up recovery, paid down from 4
+PROTO_HERO_OPENING_RECOVERY = 4  # the Wake-Up recovery; see R39
 PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
                                 "Nobulous": 8}
-#   THE RECOVERY IS THE WHOLE PAYMENT, AND THAT WAS A DECISION. batpay.py
+#   THE RECOVERY WENT BACK TO 4 ON 2026-12-03, because the Attack deck
+# now pays for the faces instead. R39 has the measurement: the deck's two
+# dice riders cost what the Wake-Up step was costing, in the same currency,
+# and the pair reads |off| 1.5 / shape 3.1 against the 2.1 and 5.1 this
+# file carried until then. The hero's economy block consequently reads 4 at the Wake-Up and 3
+# at the pass, which is no longer the same number in both places - the
+# rulebook and the mod overlay both print it and check_app_sync pins all
+# three to opening_recovery().
+#   WHAT FOLLOWS IS THE 2026-12-02 DECISION AND IT STILL STANDS. batpay.py
 # priced eight candidates against the cost peg.HOUSE asks for and found one
 # that beats it on BOTH measures on BOTH streams - Wake-Up 3 plus all eight
 # Specimens at every rung, |off| 1.5 and shape 4.3 against 2.1 and 5.1. It
 # was REFUSED on 2026-12-02, and not for want of evidence:
 #     shipped NAP                   |off| 2.1   shape 8.4   floor 6.6
 #     shipped AoS                   |off| 2.1   shape 7.5   floor 7.5
-#     hero, this recovery alone     |off| 2.1   shape 5.1   floor 0.0
-# The hero is already at family standard on the measure the set is pegged by,
-# and better shaped than either family that shipped. So the Specimen arm buys
-# 0.6 of level past a bar NAP and AoS do not clear, and spends a printed
-# clause of the "Questionable Procurement" Protocol and the Specimen pool's
-# existence as a per-rung dial to do it.
+#     hero, as it ships             |off| 1.5   shape 3.1   floor 0.0
+# The hero was ALREADY at family standard when the arm was refused - 2.1 at
+# shape 5.1, the row this table carried until 2026-12-03, and better shaped
+# than either family that shipped. So the Specimen arm bought 0.6 of level
+# past a bar NAP and AoS do not clear, and spent a printed clause of the
+# "Questionable Procurement" Protocol and the Specimen pool's existence as
+# a per-rung dial to do it.
+#   THE REPOINT ONLY MADE THAT REFUSAL EASIER, which is why the row above
+# is the hero as it SHIPS and not the hero as it was refused against. At
+# 1.5 and shape 3.1 the arm's own 1.5 and 4.3 buy no level at all and are
+# worse shaped. Be exact about the limit of that, though: the arm was
+# measured through the OLD attack deck, so re-pricing it under R39 would
+# need its own 20,000-game run. Nobody has run one, and the decision does
+# not rest on it.
 #   SO DO NOT TUNE THIS TABLE TO CLOSE A GAP TO peg.HOUSE. The gap is the
 # set's own gap. batpay.py has the full search and the two streams.
 # Where the figures the R37 block publishes can be re-derived. peg.py keeps
@@ -1271,6 +1313,82 @@ ATTACK_NAMES = ["Overwhelming Mass", "Adaptive Strike", "Predatory Instinct",
                 "Spliced Reflexes", "Terrifying Roar", "Crushing Blow",
                 "Unstable Growth"]
 ATTACK_COLORS = bat.ATTACK_COLORS
+
+# R39. THE ATTACK DECK POINTED AT THE LEVER THAT KILLS, 2026-12-03.
+#   The R38 block below had already reasoned its way here - "the hero's
+# binding constraint is the DICE POOL and a Specimen moves the wall's
+# TARGET" - and whylose.py is that claim measured rather than argued. It
+# comes out stronger than the comment implies. In the great third on the
+# normal wake, the clock takes 99.8% / 100% / 100% of the losses at
+# Standard, Hard and Nobulous and Health takes 0.2% / 0.0% / 0.0%; a
+# quarter of every battle round - 25.2 / 26.5 / 26.2 / 27.9 per hundred -
+# cannot break its Splice at all, and in 100% of those the lever that was
+# short is the POOL. Not the commit colour, which reads 0.0%. Not the dice
+# cap, which reads 0.0% as well.
+#   AND FOUR OF THE SEVEN ATTACK CARDS PUSHED HEALTH: Overwhelming Mass,
+# Spliced Reflexes, Crushing Blow and Unstable Growth. Two of the seven did
+# nothing whatever - they retargeted a Rat, in a battle the Prototyrant
+# fights alone - and this is what they do instead. Terrifying Roar was
+# already on the pool.
+#   STRIPPING EVERY RIDER OFF ALL SEVEN moved the pegged column by
+# -1.2 / -2.3 / -2.2 / -1.9, so the deck's whole text was worth about two
+# points a rung - not nothing, but spent against a resource that ends 0.0%
+# of the games at Hard and Nobulous. The repointed deck is worth
+# -3.2 / -3.8 / -5.3 / -5.1 by the same measure: two cards roughly doubled
+# what the whole deck does.
+#   DO NOT TAKE THAT PAIR OF ROWS FROM A CHEAP SWEEP. A 1,200-game run that
+# pooled the four faces BEFORE cutting the great third read the strip as
+# +1.2 / -1.7 / -0.1 / -0.4 - the sign wrong at two rungs and the magnitude
+# wrong at all four - and that figure stood in three files until it was
+# re-measured at 20,000 with the thirds cut PER FACE, which is how bathero
+# places a ladder. Both control rows then reproduced bathero.PLACED_MEAN
+# exactly, which is what says the harness and not the arm was at fault.
+#   ONE RIDER, ON TWO CARDS, AND DELIBERATELY NOT MORE. Heavier arms were
+# measured and every one COMPRESSED the ladder: four of seven on dice read
+# -6.9 / -9.3 / -6.0 / -2.7, because at Nobulous eight rounds against a
+# six-Splice wall is already lost and more pressure has nothing left to
+# take. Denying the recovery pass reads -17 to -21 and is not printable at
+# any strength.
+#   THE PAYMENT IS THE WAKE-UP GOING BACK TO 4, and the pair is better than
+# either half. The riders cost and the recovery gives in the SAME currency,
+# dice, but with different per-rung profiles, so what was a residual tilt
+# the R38 block calls "not closable with the dials BAT has" largely closes:
+# |off| 2.1 -> 1.5 and shape 5.1 -> 3.1, with Nobulous -1.9 -> -0.3. That
+# is not a dial hunt of the kind batpay.py refused on 2026-12-02 - it is
+# where the deck landed once it was pointed at the pool, and the level
+# improvement is the by-product, not the aim.
+ATTACK_DICE_RIDERS = True
+
+# WHICH DIE A CARD TAKES, and the printed word for it. av[-1] is the last
+# AVAILABLE die in all_dice() order, which sounds biased and is not: metered
+# at the moment a card fires, over 2,000 games a rung, it takes a die of
+# mean EV 0.733 against the available pool's own 0.720. So "drawn at
+# random" is an honest description of this line and "the player chooses
+# which die" - which Terrifying Roar printed until 2026-12-03 - is not:
+# letting the player actually choose is worth about +0.6 to them on the
+# pegged column, measured. THE CARDS MOVED TO THE MODEL AND NOT THE OTHER
+# WAY, so every figure published before that day still stands, and "at
+# random, without looking" is already this game's own phrase for what the
+# old Tyrant does with its attack dice.
+#   DO NOT SAMPLE THIS AT THE END OF A GAME. Read after play() returns,
+# av[-1] is purple 95% of the time and looks like a card that always takes
+# your best die. That is an artefact of what is left in the pool when a
+# game ends, not of the line. whylose.py meters it where it fires.
+ATTACK_EXH_CHOICE = "last"
+
+
+def exh_pick(av, n):
+    """The dice a card exhausts, in the order it takes them.
+
+    "last" is what ships and what every published figure was measured
+    through. "weakest" is the player-chooses reading, kept so the gap can
+    be re-measured rather than re-argued.
+    """
+    if not av or n <= 0:
+        return []
+    if ATTACK_EXH_CHOICE == "weakest":
+        return sorted(av, key=lambda d: EV[d.color])[:n]
+    return av[-n:]
 
 
 # ------------------------------------------------------------ card helpers
@@ -2528,28 +2646,37 @@ class Game(object):
         if card == 0:
             hits += 3
         elif card == 1:
-            # INERT SINCE THE PROTOTYRANT BECAME THE ONE WHO FIGHTS, and the
-            # card stopped claiming otherwise on 2026-12-03. hurt() ignores
-            # the Rat it is handed under SHARED_HP, so `target` reaches
-            # nothing; neutering this branch and card 2's moved all four
-            # rungs by exactly +0.00 over 8,000 games on the same seeds.
-            # Kept, not deleted: SHARED_HP is a dial, and these two branches
-            # are the only thing that still plays the printed game's battle.
-            up = [r for r in self.rats if not r.down]
-            target = up[(up.index(rat) + 1) % len(up)]
-            self.say("  Adaptive Strike retargets %s.", target.name)
+            if ATTACK_DICE_RIDERS:
+                for d in exh_pick(self.shared_available(), 1):
+                    d.zone = "exhausted"
+                    self.say("  Adaptive Strike exhausts a %s die (R39).",
+                             d.color)
+            else:
+                # THE PRE-2026-12-03 CARD, kept because the dial has to be
+                # able to put it back. It is inert while SHARED_HP is on:
+                # hurt() ignores the Rat it is handed, so `target` reaches
+                # nothing, and neutering this branch and card 2's moved all
+                # four rungs by exactly +0.00 over 8,000 games.
+                up = [r for r in self.rats if not r.down]
+                target = up[(up.index(rat) + 1) % len(up)]
+                self.say("  Adaptive Strike retargets %s.", target.name)
         elif card == 2:
-            up = [r for r in self.rats if not r.down]
-            target = max(up, key=lambda r: len(self.available(r)))   # R16
-            self.say("  Predatory Instinct retargets %s (most dice, R16).",
-                     target.name)
+            if ATTACK_DICE_RIDERS:
+                for d in exh_pick(self.shared_available(), 1):
+                    d.zone = "exhausted"
+                    self.say("  Predatory Instinct exhausts a %s die (R39).",
+                             d.color)
+            else:
+                up = [r for r in self.rats if not r.down]
+                target = max(up, key=lambda r: len(self.available(r)))  # R16
+                self.say("  Predatory Instinct retargets %s (most dice, "
+                         "R16).", target.name)
         elif card == 3:
             hits += len(self.splices)
         elif card == 4:
             hits = 0
-            av = self.shared_available()
-            if av:
-                av[-1].zone = "exhausted"
+            for d in exh_pick(self.shared_available(), 1):
+                d.zone = "exhausted"
             self.say("  Terrifying Roar: no damage, one die exhausted.")
         elif card == 5:
             direct = 1

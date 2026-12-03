@@ -84,12 +84,41 @@ SPECIMENS = [
 # both branches on the same seeds moved all four rungs by EXACTLY +0.00
 # over 8,000 games - not "within noise", zero.
 #
-# THEY ARE KEPT BECAUSE THE DOT IS REAL WORK: ATTACK_DOTS below gives
-# Adaptive Strike the deck's only Blue, and the top of the discard sets the
-# commit color. So the text now names that dot and claims nothing else,
-# which puts a color WORD on two cards where only the dot used to carry
-# it - check_app_sync holds each word to its own index in ATTACK_DOTS, and
-# refuses any Attack card that names a Rat, an Upgrade or a knockout.
+# AND SINCE 2026-12-03 THEY TAKE A DIE INSTEAD, which is the lever that
+# actually kills. simulation/whylose.py measures what ends a game in the
+# column this set is pegged on: the clock takes 99.8% / 100% / 100% of the
+# great third's losses at Standard, Hard and Nobulous while Health takes
+# 0.2% / 0.0% / 0.0%, and of the quarter of all battle rounds that cannot
+# break their Splice at all, 100% are short of DICE - never the commit
+# color, never the cap. Four of these seven cards pushed Health -
+# Overwhelming Mass, Spliced Reflexes, Crushing Blow and Unstable
+# Growth - two did nothing at all, and Terrifying Roar already took a
+# die. Stripping every rider off all seven moved the pegged column by
+# -1.2 / -2.3 / -2.2 / -1.9: the deck's whole text was worth about two
+# points a rung, spent on a resource that ends none of the games.
+#   ONE RIDER, ON TWO CARDS, AND NOT MORE. Heavier decks were measured and
+# every one COMPRESSED the ladder, because at Nobulous eight rounds against
+# a six-Splice wall is already lost. This pair is worth -2.5 / -2.6 / -3.0 /
+# -2.9 on the pegged column, a spread of 0.6, and it is PAID for by the
+# Wake-Up recovery going back to 4 - see batrev.py R39. Net: |off| 2.1 ->
+# 1.5 and shape 5.1 -> 3.1.
+#   THE TWO CARDS PRINT THE SAME RULE. That is deliberate and not an
+# oversight: the measurement above is of two identical riders, and giving
+# one of them a different lever would need its own 20,000-game placement.
+# They are told apart by their dots, which are real work - ATTACK_DOTS
+# below gives Adaptive Strike the deck's only Blue, and the top of the
+# discard sets the commit color.
+#   AND THE REPOINTED DECK IS WORTH -3.2 / -3.8 / -5.3 / -5.1 by that
+# same stripped-deck measure, against the old deck's -1.2 / -2.3 /
+# -2.2 / -1.9. Two cards roughly doubled what the whole deck does,
+# which is the size of the resource it had been aiming at.
+#   "DRAWN AT RANDOM" IS WHAT THE MODEL DOES, and Terrifying Roar's old
+# "The player chooses which die" was not: metered where it fires, the line
+# takes a die of mean EV 0.733 against the pool's own 0.720, and letting
+# the player really choose is worth about +0.6 to them. The CARD moved to
+# the model, so every published figure stands. check_app_sync holds each
+# card's printed color word to its own index in ATTACK_DOTS and refuses
+# any Attack card that names a Rat, an Upgrade or a knockout.
 #
 # CRUSHING BLOW IS LIVE and was only misworded: direct=1 reaches hurt()
 # before the graft defends, so the bypass really happens. It said "the
@@ -104,20 +133,21 @@ SPECIMENS = [
 # then the exposed graft has been destroyed or has cycled back, so the
 # second blow has nothing in front of it.
 #
-# NOT ONE OF THESE FOUR TOUCHED A MODEL, so every figure measured before
-# 2026-12-03 still stands. What the deck is POINTED at is a separate
-# question and still open: five of the seven riders push Health, and the
-# great third does not die to Health at Hard or Nobulous.
+# NEITHER OF THESE LAST TWO TOUCHED A MODEL - the wording caught up with
+# what the code already did, so every figure measured before 2026-12-03
+# stands for them. Adaptive Strike and Predatory Instinct are the two
+# that did move one, and the ladder was re-placed for them at 20,000
+# games a rung a face; bathero.txt is that run.
 ATTACKS = [
     ("Overwhelming Mass", "This attack deals +3 damage.",
      "The observation window is holding. Its frame is coming with it."),
-    ("Adaptive Strike", "This card adds nothing to the attack &mdash; its <b>Blue</b> dot is the whole of it.",
+    ("Adaptive Strike", "Resolve this attack, then <b>exhaust 1 die</b> from the shared battle pool, drawn at random.",
      "It changes its grip. The grip was never the problem."),
-    ("Predatory Instinct", "This card adds nothing to the attack &mdash; its <b>Yellow</b> dot is the whole of it.",
+    ("Predatory Instinct", "Resolve this attack, then <b>exhaust 1 die</b> from the shared battle pool, drawn at random.",
      "Your finest work has attracted professional interest."),
     ("Spliced Reflexes", "This attack deals +1 damage for each Splice the Tyrant still holds.",
      "It remembers what each donated limb was for."),
-    ("Terrifying Roar", "The Tyrant deals no damage this attack. Instead, exhaust 1 die from the shared battle pool. The player chooses which die.",
+    ("Terrifying Roar", "The Tyrant deals no damage this attack. Instead, <b>exhaust 1 die</b> from the shared battle pool, drawn at random.",
      "Nobulous reaches for his notes. Everyone else reaches for Nobulous."),
     ("Crushing Blow", "1 damage from this attack goes directly to <b>Health</b> and cannot be absorbed by the exposed graft. Any remaining damage is absorbed normally.",
      "The armor holds its shape better than its occupant."),

@@ -1,0 +1,75 @@
+WHY THE GREAT THIRD LOSES - 4000 games a cell a face, seed 20, normal wake.
+Shares are of the LOSSES in that third, not of its games.
+
+rung         great overall  losses   health  of loss/game clock   of loss/game
+----------------------------------------------------------------------------
+Easy         73.4%   41.8%    1350      6.2% /   1.7%     93.8% /  25.0%
+Standard     53.4%   24.6%    2365      0.5% /   0.2%     99.5% /  46.4%
+Hard         38.9%   15.6%    3109      0.0% /   0.0%    100.0% /  61.1%
+Nobulous     21.3%    7.7%    3981      0.0% /   0.0%    100.0% /  78.7%
+
+PER FACE, the same column - great third, normal wake:
+rung       face                     great   health    clock
+(health and clock here are shares of that cell's LOSSES.)
+--------------------------------------------------------------
+Easy       PH1                      72.6%     5.8%    94.2%
+Easy       PH2                      73.7%    10.7%    89.3%
+Easy       PH3                      73.5%     0.6%    99.4%
+Easy       PH4                      73.8%     7.8%    92.2%
+Standard   PH1                      51.4%     0.8%    99.2%
+Standard   PH2                      54.3%     0.5%    99.5%
+Standard   PH3                      52.6%     0.0%   100.0%
+Standard   PH4                      55.3%     0.5%    99.5%
+Hard       PH1                      37.2%     0.0%   100.0%
+Hard       PH2                      40.1%     0.0%   100.0%
+Hard       PH3                      36.5%     0.0%   100.0%
+Hard       PH4                      41.9%     0.0%   100.0%
+Nobulous   PH1                      19.3%     0.0%   100.0%
+Nobulous   PH2                      24.9%     0.0%   100.0%
+Nobulous   PH3                      21.1%     0.0%   100.0%
+Nobulous   PH4                      20.0%     0.0%   100.0%
+
+AGAINST bathero.PLACED_MEAN, which is this column at 20,000 games a face:
+  here            73.4 / 53.4 / 38.9 / 21.3
+  bathero         73.3 / 53.0 / 38.9 / 20.9
+  widest gap      0.4 point(s)
+
+AND WHAT THE ROUND WAS SHORT OF, when it could not break the Splice at all.
+Per 100 battle rounds in that third, averaged over the four faces. `colour` means
+the commit colour was the binding constraint, `cap` the dice cap, `pool` the dice
+themselves - batrev's own forced_why, counted where it is raised.
+
+rung         rounds unbreakable   colour      cap     pool
+--------------------------------------------------------------
+Easy          51909     27.6%     0.0%     0.0%    27.6%
+Standard      47495     28.4%     0.0%     0.0%    28.4%
+Hard          44434     28.3%     0.0%     0.0%    28.3%
+Nobulous      40101     29.0%     0.0%     0.0%    29.0%
+
+AND THE SAME TABLE BEFORE THE REPOINT OF 2026-12-03 - the deck's
+dice riders off and the Wake-Up recovery back at 3, which is the
+game this change was diagnosed in. batrev R39 and HANDOFF.md
+both cite these figures; they are kept runnable here rather than
+quoted from a scratch script, which is how the hero's own peg
+lost its reproducer a day earlier.
+
+rung         great overall  losses   health  of loss/game clock   of loss/game
+----------------------------------------------------------------------------
+Easy         73.2%   42.5%    1366      6.7% /   1.8%     93.3% /  25.0%
+Standard     53.0%   24.0%    2389      0.2% /   0.1%     99.8% /  46.9%
+Hard         39.5%   15.4%    3078      0.0% /   0.0%    100.0% /  60.5%
+Nobulous     20.1%    7.0%    4044      0.0% /   0.0%    100.0% /  79.9%
+
+rung         rounds unbreakable   colour      cap     pool
+--------------------------------------------------------------
+Easy          52185     25.2%     0.0%     0.0%    25.2%
+Standard      47714     26.5%     0.0%     0.0%    26.5%
+Hard          44572     26.2%     0.0%     0.0%    26.2%
+Nobulous      40164     27.9%     0.0%     0.0%    27.9%
+
+WHAT A CARD TAKES WHEN IT EXHAUSTS A DIE - 5713 draws over 1000 games a rung.
+  taken     blue 27.0%  green 49.9%  purple 8.3%  yellow 14.9%
+  available blue 23.3%  green 53.1%  purple 8.8%  yellow 14.8%
+  mean EV taken 0.714 against the pool's own 0.710, gap +0.004 - 'drawn at random' is honest
+
+PROTO_FACE None is printed nowhere above: it is the no-face control, not a game anyone plays.

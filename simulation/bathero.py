@@ -18,20 +18,28 @@ PROTO_HERO is now a module dial; this file proves the dial IS the harness.
 
 FOUR SECTIONS, AND THEY ARE NOT THE SAME MEASUREMENT
 
-  1  THE PLACEMENT, at the hero as it now ships - Wake-Up recovery 3. The
-     mean of the four faces is the row BAT is placed on, because every
-     composition gets a face and which one is READ OFF the Rats' A/B sides.
-  2  THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4. The faces were measured
-     BEFORE the recovery was paid down, and that measurement is what said
-     the error was a LEVEL one - the mean lift flat across the four rungs -
-     and so that the per-rung Specimen table was the wrong instrument.
-     Section 1 cannot show it, because by then the payment has been made.
+  1  THE PLACEMENT, at the hero as it now ships - Wake-Up recovery 4 and
+     the Attack deck's dice riders ON (R39). The mean of the four faces is
+     the row BAT is placed on, because every composition gets a face and
+     which one is READ OFF the Rats' A/B sides.
+  2  THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4 with the riders OFF. The
+     faces were measured BEFORE anything paid for them, and that
+     measurement is what said the error was a LEVEL one - the mean lift
+     flat across the four rungs - and so that the per-rung Specimen table
+     was the wrong instrument. Section 1 cannot show it, because by then
+     the payment has been made.
+       WHO PAYS CHANGED ON 2026-12-03 AND THIS SECTION DID NOT. It was
+     the Wake-Up recovery, 4 -> 3; it is now the two Attack cards that
+     exhaust a die, and the recovery went back to 4. This arm is the same
+     configuration either way - no payment of any kind - so its figures
+     are the ones published before that day, unchanged, and that is worth
+     an assert rather than a note.
   3  THE SAME LIFT AT THE SHIPPED SETTING, which is NOT the same number,
-     because the faces and the Wake-Up recovery are paid in the same
-     currency and interact. No direction is claimed here; the table says
-     which way and by how much. It is not a contradiction either way: the
-     placement in section 1 was measured directly, never predicted from a
-     lift.
+     because the faces, the Wake-Up recovery and the deck's riders are all
+     paid in the same currency - dice - and interact. No direction is
+     claimed here; the table says which way and by how much. It is not a
+     contradiction either way: the placement in section 1 was measured
+     directly, never predicted from a lift.
   4  THE INERT GUARD. may_use_red's in_battle guard is asserted to change
      nothing, exactly rather than within the noise - see R38.
 
@@ -52,17 +60,26 @@ SEED = 20
 TOL = 0.05                 # the comments print one decimal, so this is exact
 TOL_ROUND = 0.15           # ...except a lift, which is a rounded difference
 
-# Section 1. The hero as it ships: PROTO_HERO's own dials, Wake-Up 3.
+# Section 1. The hero as it ships: PROTO_HERO's own dials, Wake-Up 4, and
+# the Attack deck's two dice riders on (batrev R39). RE-MEASURED
+# 2026-12-03. It read
+#     None (70.0, 52.4, 36.7, 17.2)   PH1 (75.2, 52.2, 37.6, 18.2)
+#     PH2  (72.5, 52.9, 40.4, 21.1)   PH3 (73.8, 52.8, 39.5, 18.6)
+#     PH4  (73.2, 53.2, 39.6, 19.2)   mean (73.7, 52.8, 39.3, 19.3)
+# while the Wake-Up recovery was the thing paying for the faces.
 PLACED = {
-    None: (70.0, 52.4, 36.7, 17.2),
-    "PH1": (75.2, 52.2, 37.6, 18.2),
-    "PH2": (72.5, 52.9, 40.4, 21.1),
-    "PH3": (73.8, 52.8, 39.5, 18.6),
-    "PH4": (73.2, 53.2, 39.6, 19.2),
+    None: (69.6, 51.3, 37.2, 18.5),
+    "PH1": (72.9, 51.7, 37.3, 20.0),
+    "PH2": (73.1, 54.1, 40.0, 23.0),
+    "PH3": (74.2, 53.3, 38.9, 20.2),
+    "PH4": (73.3, 53.0, 39.5, 20.5),
 }
-PLACED_MEAN = (73.7, 52.8, 39.3, 19.3)
+PLACED_MEAN = (73.3, 53.0, 38.9, 20.9)
 
-# Section 2. Wake-Up 4, where the faces were measured. None means the R37
+# Section 2. Wake-Up 4 with the deck's riders OFF, where the faces were
+# measured - no payment of any kind. UNCHANGED BY THE 2026-12-03 REPOINT,
+# which only moved WHO pays, and asserted so rather than assumed. None
+# means the R37
 # block does not print that cell, so there is nothing to hold it to - the
 # figures it DOES print are the no-face control, PH1 in full, the whole
 # Nobulous column, and PH2's and PH4's Standard through their lifts.
@@ -75,11 +92,17 @@ PRE_PAYMENT = {
 }
 PRE_PAYMENT_MEAN = (75.8, 55.7, 42.0, 23.8)
 PRE_PAYMENT_MEAN_LIFT = (3.4, 2.6, 3.4, 2.9)
-# What the Wake-Up recovery cost to pay for the faces, 4 -> 3, on the row
-# that matters. It is the difference of the two mean rows above and below,
-# so it is arithmetic on measured figures and not a measurement of its own -
-# but it is the reason the placement's shape is worse than the lift's.
-PAYMENT_COST = (-2.1, -2.9, -2.7, -4.5)
+# What the PAYMENT costs on the row that matters - the difference of the
+# two mean rows above and below, so arithmetic on measured figures and not
+# a measurement of its own.
+#   WHO PAYS CHANGED ON 2026-12-03 AND THE SHAPE CHANGED WITH IT. It was
+# the Wake-Up recovery, 4 -> 3, and that read -2.1 / -2.9 / -2.7 / -4.5:
+# spread 2.4, steepest at the rung already running harsh, which is why the
+# placement used to be worse shaped than the lift it answered. It is now
+# the Attack deck's two dice riders, and they read nearly flat. The faces
+# and the payment are still the same currency; the new payer simply spends
+# it evenly.
+PAYMENT_COST = (-2.5, -2.6, -3.0, -2.9)
 
 
 def unguarded_red(self, rat):
@@ -100,14 +123,17 @@ def unguarded_red(self, rat):
             and not self.red_aside and self.red.zone == "available")
 
 
-def ladder(face, games, wakeup=None, red=None):
+def ladder(face, games, wakeup=None, red=None, riders=None):
     """One four-rung ladder through the module dial, nothing else patched."""
     was = (batrev.PROTO_FACE, batrev.PROTO_HERO,
-           batrev.PROTO_HERO_OPENING_RECOVERY, batrev.Game.may_use_red)
+           batrev.PROTO_HERO_OPENING_RECOVERY, batrev.Game.may_use_red,
+           batrev.ATTACK_DICE_RIDERS)
     batrev.PROTO_HERO = True
     batrev.PROTO_FACE = face
     if wakeup is not None:
         batrev.PROTO_HERO_OPENING_RECOVERY = wakeup
+    if riders is not None:
+        batrev.ATTACK_DICE_RIDERS = riders
     if red is not None:
         batrev.Game.may_use_red = red
     try:
@@ -123,8 +149,8 @@ def ladder(face, games, wakeup=None, red=None):
         return tuple(out)
     finally:
         (batrev.PROTO_FACE, batrev.PROTO_HERO,
-         batrev.PROTO_HERO_OPENING_RECOVERY,
-         batrev.Game.may_use_red) = was
+         batrev.PROTO_HERO_OPENING_RECOVERY, batrev.Game.may_use_red,
+         batrev.ATTACK_DICE_RIDERS) = was
 
 
 def row(label, figs):
@@ -211,24 +237,35 @@ def main(games=20000):
                        for i, x in peg.over_budget(mean))
              or "none - on the shape floor"))
     print("")
-    print("Easy runs generous and Nobulous harsh, and that residual is a")
-    print("SHAPE error - which is what the Specimen table is for. R37 says")
-    print("why it is not closable with the dials BAT has: on the hero the")
-    print("dial reads -1.7 / -1.3 / -0.8 across 5->6->7->8, so Easy at 7 is")
-    print("past its useful part, and Nobulous 8 -> 7 reads +0.3, dead, and")
-    print("backwards besides - a Specimen count that FALLS as difficulty")
-    print("RISES reads wrong on a printed table however it measures.")
+    print("THE BOTTOM OF THE LADDER CAME BACK ON 2026-12-03. This row read")
+    print("73.7 / 52.8 / 39.3 / 19.3 while the Wake-Up recovery was paying")
+    print("for the faces - Easy generous and Nobulous harsh at -1.9, a SHAPE")
+    print("error this file called not closable with the dials BAT has. It")
+    print("was not closed with a dial. The Attack deck was pointed at the")
+    print("dice pool instead (batrev R39), the recovery went back to 4, and")
+    print("Nobulous came up to -0.3 with shape 5.1 -> 3.1. What is left is a")
+    print("LEVEL error of about +1.4 sitting mostly on Easy and Standard.")
+    print("")
+    print("The Specimen table is still the wrong instrument for it, for the")
+    print("reason R37 gives: on the hero that dial reads -1.7 / -1.3 / -0.8")
+    print("across 5->6->7->8, so Easy at 7 is past its useful part, and")
+    print("Nobulous 8 -> 7 reads +0.3, dead, and backwards besides - a")
+    print("Specimen count that FALLS as difficulty RISES reads wrong on a")
+    print("printed table however it measures.")
     print("")
 
     # ---------------------------------------------------------- section 2
-    print("2. THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4 - the hero as it")
-    print("   stood BEFORE the faces were paid for. This is the measurement")
-    print("   that decided which dial pays, and section 1 cannot show it.")
+    print("2. THE LIFT THE PAYMENT ANSWERED, at Wake-Up 4 with the deck's")
+    print("   riders OFF - the hero as it stood before ANYTHING paid for")
+    print("   the faces. This is the measurement that decided which dial")
+    print("   pays, and section 1 cannot show it. The repoint of 2026-12-03")
+    print("   moved who pays and left this arm alone, so these figures")
+    print("   are the ones published before it.")
     print("")
-    head("arm (Wake-Up 4)")
+    head("arm (W4, riders off)")
     pre = {}
     for face in (None,) + batrev.PROTO_FACES:
-        pre[face] = figs = ladder(face, games, wakeup=4)
+        pre[face] = figs = ladder(face, games, wakeup=4, riders=False)
         row(face or "no face (hero baseline)", figs)
         check("%s at Wake-Up 4" % (face or "no face"), figs,
               PRE_PAYMENT[face], strict)
@@ -264,9 +301,9 @@ def main(games=20000):
     print("")
     print("  %-26s %s %8s"
           % ("arm", " ".join("%13s" % l for l in peg.LEVELS), "spread"))
-    lift_row("mean lift, Wake-Up 4", pre_lift)
+    lift_row("mean lift, riders off W4", pre_lift)
     post_lift = [mean[i] - now[None][i] for i in range(4)]
-    lift_row("mean lift, Wake-Up 3", post_lift)
+    lift_row("mean lift, as it ships", post_lift)
     lift_row("difference",
              [post_lift[i] - pre_lift[i] for i in range(4)])
     print("")
@@ -285,36 +322,41 @@ def main(games=20000):
     print("baseline, which is the arithmetic this table refutes.")
     print("")
     print("AND THE PRICE OF THE PAYMENT, which is the same two mean rows")
-    print("subtracted the other way round - what Wake-Up 4 -> 3 cost.")
+    print("subtracted the other way round - what the deck's two dice riders")
+    print("cost, where the Wake-Up recovery used to be what paid.")
     print("")
     print("  %-26s %s %8s"
           % ("arm", " ".join("%13s" % l for l in peg.LEVELS), "spread"))
     cost = [mean[i] - pre_mean[i] for i in range(4)]
-    lift_row("Wake-Up 4 -> 3", cost)
+    lift_row("riders off -> on", cost)
     check("the payment's cost", cost, PAYMENT_COST, strict, tol=TOL_ROUND)
     print("")
-    print("THE PAYMENT IS ONE NUMBER AND ITS EFFECT IS NOT FLAT: spread %.1f,"
+    print("THE PAYMENT IS NEARLY FLAT NOW: spread %.1f, against the 2.4 the"
           % (max(cost) - min(cost)))
-    print("steepest at Nobulous, which is the rung already running harsh. So")
-    print("THE PLACEMENT'S RESIDUAL TILT IS THE PAYMENT'S AND NOT THE FACES'.")
-    print("The faces at Wake-Up 4 are the best-SHAPED arm in this file -")
-    print("shape %.1f, better than the no-face baseline's %.1f - and simply"
+    print("Wake-Up step read when it was what paid. THAT IS THE WHOLE OF WHY")
+    print("THE PLACEMENT'S SHAPE IMPROVED, and it is worth being exact about")
+    print("what changed: the faces at this arm are the best-SHAPED row in")
+    print("this file - shape %.1f, better than the no-face baseline's %.1f -"
           % (peg.shape_error(pre_mean), peg.shape_error(
               tuple(pre[None][i] for i in range(4)))))
-    print("%.1f points too high everywhere; paying that down with the only"
+    print("and simply %.1f points too high everywhere. Paying that down with"
           % (sum(pre_mean[i] - peg.HOUSE[l]
                  for i, l in enumerate(peg.LEVELS)) / 4.0))
-    print("dial that HAS four points in it traded shape %.1f for shape %.1f."
-          % (peg.shape_error(pre_mean), peg.shape_error(mean)))
+    print("the Wake-Up, the only DIAL with four points in it, traded shape")
+    print("2.8 for shape 5.1. Paying it with the Attack deck trades it for")
+    print("shape %.1f instead." % peg.shape_error(mean))
     print("")
-    print("THAT IS NOT AN ARGUMENT FOR A FINER DIAL, because there is not")
-    print("one. Eight Specimen cards exist and the table is already 7/7/7/8,")
-    print("so the whole remaining range is 8/8/8/8 - worth about -0.8 at")
-    print("three rungs and nothing at the fourth, against the 4.2 that needs")
-    print("paying, and it would ADD tilt at the end that cannot move. Every")
-    print("coarser dial moves 8 to 27 points a step. The tilt is the price of")
-    print("the only instrument with the range, and it is recorded rather than")
-    print("closed.")
+    print("THE INSTRUMENT WAS NEVER A DIAL, which is the lesson and not the")
+    print("arithmetic. Eight Specimen cards exist and the table is already")
+    print("7/7/7/8, so that dial's whole remaining range is 8/8/8/8 - worth")
+    print("about -0.8 at three rungs and nothing at the fourth, against 4.2")
+    print("that needed paying - and every coarser dial moves 8 to 27 points")
+    print("a step. The file used to conclude from that that the tilt could")
+    print("not be closed. What closed it was CARD TEXT: four of the seven")
+    print("Tyrant Attacks pushed Health, which whylose.py shows ends 0.0% of")
+    print("games at Hard and Nobulous, and pointing two of them at the dice")
+    print("pool instead cost %.1f on average with a spread of %.1f."
+          % (-sum(cost) / 4.0, max(cost) - min(cost)))
     print("")
 
     # ---------------------------------------------------------- section 4

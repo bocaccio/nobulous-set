@@ -1,3 +1,98 @@
+2026-12-03  THE PROTOTYRANT FIGHTS THE BATTLE, AND THE TYRANT
+            ATTACK DECK STOPS AIMING AT HEALTH
+Two changes, one shipment, and the second pays for the first.
+
+THE BATTLE HAS A NEW PROTAGONIST.  When the Wake-Up card is revealed the
+Lab Rats leave the table and the PROTOTYRANT fights alone.  There is no
+active Rat, the Recovery die is not used, and no Lab Rat ability applies
+during the battle.  Red leaves the Rats as well: it sits on the new
+PROTOTYRANT SYSTEMS card with no holder and no hand-off, and may be
+committed on any attack while it is available, still counting toward the
+dice cap and still forgoing the exposed graft's effect.
+
+TWO NEW DOUBLE-SIDED CARDS, FOUR FACES, EXACTLY ONE IN PLAY, and which one
+is READ OFF the Lab Rats rather than chosen: Rummage and Fidget choose the
+card, Whiz and Mottle the side, matching sides Same and mixed Split.  That
+splits the sixteen A/B compositions 4 / 4 / 4 / 4, which counting B sides
+cannot do.  Matched Assembly waives the commit colour; Flush Reserve pays
+one recovery pass 4; Welded Mounts saves one graft that would be
+destroyed; Improvised Frame adds one un-exhausted die to one attack.
+
+THE NUMBERS THAT MOVED WITH IT: Easy seeds 7 Specimens rather than 5, the
+dice cap is never below 4 with a graft exposed, and a recovery pass
+recovers 3.
+
+AND THE TYRANT ATTACK DECK WAS POINTED AT THE WRONG THING.  Four of its
+seven cards pushed Health, two did nothing at all, and one already took
+a die.  simulation/whylose.py measures what actually
+ends a game, in the column this set is pegged on, and at Standard, Hard
+and Nobulous the clock takes 99.8%, 100% and 100% of the losses while
+Health takes 0.2%, 0.0% and 0.0%.  A quarter of every battle round cannot
+break its Splice at all, and in 100% of those the thing that is short is
+DICE - never the commit colour, never the dice cap.  Stripping every rider
+off all seven cards moves the ladder by -1.2 / -2.3 / -2.2 / -1.9: the
+deck's whole text was worth about two points a rung, spent on the one
+resource nothing dies to.  The repointed deck is worth -3.2 / -3.8 /
+-5.3 / -5.1 by the same measure - two cards roughly doubled what the
+whole deck does.
+
+THREE CARDS ARE REPRINTED AND ONE NUMBER CHANGES:
+
+  Adaptive Strike      retargeted a Lab Rat; now also EXHAUSTS 1 DIE from
+                       the shared battle pool, drawn at random
+  Predatory Instinct   retargeted a Lab Rat; now the same
+  Terrifying Roar      unchanged in effect - it already took a die - but
+                       it said "The player chooses which die" and now says
+                       "drawn at random", which is what the model has
+                       always done and what the old Tyrant already does
+                       with its own attack dice
+  THE WAKE-UP RECOVERY IS 4, up from 3
+
+The two retargeting cards had stopped doing anything the moment the
+Prototyrant became the one who fights: there is no second Rat to hit.
+Neutering both and replaying the same seeds moved all four rungs by
+exactly +0.00 over 8,000 games.
+
+ONE RIDER ON TWO CARDS AND NOT MORE, WHICH IS A DECISION.  Heavier decks
+were measured and every one of them COMPRESSED the ladder - four of seven
+cards on dice reads -6.9 / -9.3 / -6.0 / -2.7, because at Nobulous eight
+rounds against a six-Splice wall is already lost and more pressure has
+nothing left to take.  A card that denied the recovery pass reads -17 to
+-21 and is not printable at any strength.
+
+THE LADDER CAME OUT BETTER THAN IT WENT IN, and the reason is shape rather
+than level.  BAT's great third on the normal wake, 20,000 games a rung a
+face, the mean of the four faces:
+
+                       before        after
+  Easy                  73.7%        73.3%
+  Standard              52.8%        53.0%
+  Hard                  39.3%        38.9%
+  Nobulous              19.3%        20.9%
+  |off| the target        2.1          1.5
+  shape error             5.1          3.1
+
+Nobulous had been the rung running harsh at -1.9 and comes back to -0.3.
+That gap was called not closable with the dials BAT has, and it was not
+closed with one: the Wake-Up recovery is a single number whose effect is
+-2.1 / -2.9 / -2.7 / -4.5, steepest exactly where the ladder was already
+hardest, while the deck's two riders cost 2.7 points on average at a
+spread of 0.6.  Slightly cheaper and far flatter: the level came up about
++1.4 and the shape error fell from 5.1 to 3.1.  Card text did what no
+dial could.
+
+THE DIFFICULTY TARGET DID NOT MOVE.  simulation/peg.py still reads
+70.5 / 50.4 / 38.5 / 21.2 - BAT's great third BEFORE the Prototyrant - and
+batpeg.py reproduces it by setting the hero dials off.  Re-pegging to the
+hero would put NAP at 3.8 and AoS at 4.2 and re-open two families that are
+each on or near their own shape floor.
+
+THIS FILE HAD STOPPED BEING KEPT.  The entry above this one is 2026-11-27,
+and NAP's Hard rung moved on 11-30 and AoS's Standard on 12-01 with
+nothing written here.  Those two are still missing; this entry covers only
+what shipped on 12-03.
+
+
 2026-11-27  AND NAP'S EASY RUNG GOES BACK TO 3 CREDITS THE SAME
             EVENING, BECAUSE 2 FLATTENED THE CAMPAIGN
 Third entry of the day and the one that undoes the second.  Easy had gone

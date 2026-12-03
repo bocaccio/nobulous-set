@@ -99,8 +99,12 @@ PEG_COLUMN = "great third, normal wake"
 # THAN A FACT. The hero shipped on 2026-12-03 - the Lab Rats leave at the
 # Wake-Up, the Prototyrant fights alone, Red is seated on its Systems card -
 # and BAT's LIVE ladder is no longer the four figures below. It is
-# bathero.py's PLACED_MEAN, 73.7 / 52.8 / 39.3 / 19.3, which sits |off| 2.1
-# from them.
+# bathero.py's PLACED_MEAN, 73.3 / 53.0 / 38.9 / 20.9 since 2026-12-03,
+# which sits |off| 1.5 from them. It was 73.7 / 52.8 / 39.3 / 19.3 at |off|
+# 2.1 until the Tyrant Attack deck was repointed at the dice pool and the
+# Wake-Up recovery went back to 4 - see batrev R39 and simulation/whylose.py
+# for why five of those seven cards were pushing a resource that ends 0.0%
+# of games at the bottom two rungs.
 #   THE TARGET DID NOT MOVE WITH IT, by Jon's call of 2026-12-02. That
 # decision - batpay.py's search, refused - was argued by holding the hero
 # against the families that SHIPPED, all three at |off| 2.1:
@@ -108,6 +112,14 @@ PEG_COLUMN = "great third, normal wake"
 # Re-pegging to the hero would make BAT 0.0 by construction and put NAP at
 # 3.8 and AoS at 4.2, re-opening two families that are each on or near their
 # own shape floor. The refusal rests on the target staying still, so it does.
+#   AND IT STILL DOES AT |off| 1.5, which is the first time BAT has sat
+# INSIDE the standard its own target set rather than on it. That is not a
+# reason to re-peg either: the 1.5 was not bought by tuning a dial towards
+# peg.HOUSE - batpay.py's search for exactly that was refused on
+# 2026-12-02 and stays refused - it is where BAT landed once a deck that
+# was pointed at Health got pointed at the dice pool instead. The gap NAP
+# and AoS still carry is the SET's gap and nothing here has measured it
+# again.
 #   SO THE FOUR BELOW ARE A TARGET, NOT A CURRENT MEASUREMENT, and the file
 # that reproduces them says so in its own dials: batpeg.py SETS
 # PROTO_HERO=False and PROTO_FACE=None before it measures, which is why
