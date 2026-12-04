@@ -4118,8 +4118,14 @@ end
 --
 -- BANISHED DICE ARE NOT SWEPT, and they are the reason this reads
 -- positions rather than counting: the book builds the pool out of the
--- Rats' dice "(excluding exhausted and banished dice)" and then
--- "remove all other banished dice from the game". They
+-- Rats' dice, "available and exhausted alike (excluding banished
+-- dice)", and then "remove all other banished dice from the game".
+--   THAT CLAUSE IS JON'S FIX OF 2026-12-04. The step had read
+-- "excluding exhausted and banished dice", which left the two steps
+-- under it - keep each die's state, recover 4 exhausted - with
+-- nothing to act on. batBattleDice() below has always swept both,
+-- and so has batrev.py's R14; the book was the owner that disagreed.
+-- They
 -- are in two places - the banished corner, and on the Rat each was
 -- borrowed from - and batIsBanished knows both. But the Tyrant may
 -- still reach into them: "If a color is short...take dice of that

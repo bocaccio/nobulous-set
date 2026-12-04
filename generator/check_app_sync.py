@@ -4292,7 +4292,13 @@ _quoted_rules = (
      "tts/lua.lua"),
     ("bat", "give 2 Purple, 2 Blue, 1 Green and 1 Yellow to the old Tyrant",
      "tts/lua.lua"),
-    ("bat", "excluding exhausted and banished dice", "tts/test_setup.py"),
+    # BOTH HALVES OF THE PARENTHESIS JON FIXED ON 2026-12-04. It used
+    # to exclude exhausted dice as well, which contradicted the two
+    # steps under it; what is pinned is that the sweep still TAKES the
+    # exhausted ones and still LEAVES the banished ones, because a
+    # reversal of either is a different game and not a reword.
+    ("bat", "available and exhausted alike", "tts/test_setup.py"),
+    ("bat", "excluding banished dice", "tts/test_setup.py"),
     # -- NAP ---------------------------------------------------------
     ("nap", "place one into the row as your Primary assignment",
      "tts/lua.lua"),

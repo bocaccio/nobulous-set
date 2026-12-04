@@ -1078,12 +1078,12 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
-- **`rules/bat.html` CONTRADICTS ITSELF ABOUT THE BATTLE SWEEP, AND ONE
-  WORD DECIDES IT. RAISED 2026-12-04; NOTHING CHANGED.** Under "Setting
-  up the fight" the first of these three steps disagrees with the other
-  two:
+- **`rules/bat.html` CONTRADICTED ITSELF ABOUT THE BATTLE SWEEP. RAISED
+  AND FIXED 2026-12-04 - CLOSED, and here for the reasoning rather
+  than for a decision.** Under "Setting up the fight" the first of
+  these three steps disagreed with the other two:
   - *"Combine all available dice from the four rats (**excluding
-    exhausted** and banished dice)."*
+    exhausted** and banished dice)."* &larr; the step that was wrong
   - *"The dice remaining in the combined pool form the shared battle
     pool: dice that were available stay available, **those that were
     exhausted stay exhausted**."*
@@ -1099,12 +1099,16 @@ Each of these only appears a few turns in.
   recover", and `batBattleDice()` in `tts/lua.lua` moves every
   non-banished die into the pool and reports "available stay available,
   exhausted stay exhausted, then recover 4". So the live rule is the
-  second step and the parenthesis in the first is the stale word.
-  **It is one deletion in the book and no number moves** - but it is
-  rules wording and the call is yours, so it is sitting here rather
-  than in a commit. The three quotes above are held by
-  `check_app_sync.py` from the mod side, so the book cannot drift
-  further without the check saying so.
+  second step, and the parenthesis in the first was the stale word.
+  **Jon's call, the same day**: the step now reads *"Combine all dice
+  from the four Rats, available and exhausted alike (excluding
+  banished dice)"*. No number moved and nothing else in the book did.
+  Banished dice are still excluded, and still leave for one thing
+  only - a short colour in the old Tyrant's six.
+  **WHAT KEEPS IT FIXED**: `check_app_sync.py` holds all three steps
+  from the mod side, and BOTH HALVES of that parenthesis separately,
+  because a reversal of either is a different game and not a reword.
+  `rules/RULES_CHANGELOG.txt` carries the entry.
 
 - **THE SHAPE QUESTION HAS NOW BEEN PUT TO ALL THREE FAMILIES AND IS
   CLOSED, AND AoS IS ON ITS FLOOR.** NAP's Hard rung stepped to 3

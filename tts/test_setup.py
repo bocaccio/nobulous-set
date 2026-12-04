@@ -2596,8 +2596,10 @@ def battle_dice_assertions():
     want("...and no two dice standing in one place",
          len(set((round(o.pos[0], 2), round(o.pos[2], 2)) for o in dice)), 16)
 
-    # A BANISHED DIE IS NOT SWEPT: rules/bat.html builds the pool
-    # "excluding exhausted and banished dice" - and the
+    # A BANISHED DIE IS NOT SWEPT: rules/bat.html builds the pool from
+    # the Rats' dice "available and exhausted alike (excluding banished
+    # dice)" - banished is the only word left in that parenthesis since
+    # 2026-12-04, and the
     # position is the only record there is, so this puts three Greens
     # in the banished corner and one on the Rat it was borrowed from,
     # which is where rules/bat.html now says a banished die goes.

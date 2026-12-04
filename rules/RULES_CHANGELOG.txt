@@ -1,3 +1,40 @@
+2026-12-04  BAT: THE SWEEP TAKES EXHAUSTED DICE, AND THE BOOK NOW
+            SAYS SO IN THE STEP THAT DOES IT
+Third entry of the day, and the only one of the three that changes a rule
+source.  "Setting up the fight" step 2 read "Combine all available dice
+from the four rats (excluding exhausted and banished dice)" and now reads
+"Combine all dice from the four Rats, available and exhausted alike
+(excluding banished dice)".
+
+IT CONTRADICTED THE TWO STEPS UNDER IT.  Step 4 says the combined pool
+becomes the shared battle pool and that "dice that were available stay
+available, those that were exhausted stay exhausted"; step 5 says
+"Recover 4 exhausted dice".  If the exhausted ones never entered the
+pool, step 4 had nothing to keep exhausted and step 5 had nothing to
+recover - so a player following the steps in order could not carry out
+the two that came after the one they had just read.
+
+NOTHING ELSE MOVED, AND NO NUMBER DID.  Every other owner already swept
+both and kept each die's state: simulation/batrev.py's R14 is "available
+dice stay available, exhausted stay exhausted, then recover", and
+batBattleDice() in the mod moves every non-banished die into the pool.
+The Wake-Up recovery of 4 is the dial the Tyrant Attack repoint of
+2026-12-03 was priced against, so a reading that emptied it would have
+put the whole of that measurement out; it was the book's one step that
+was wrong, not the game.
+
+BANISHED DICE ARE STILL EXCLUDED and the parenthesis still says so.  They
+leave for one thing only - a short colour in the old Tyrant's six - and
+step 3 is unchanged.
+
+RAISED BEFORE IT WAS CHANGED, which is why it took two commits: the
+contradiction went into HANDOFF.md as an open item with all three steps
+quoted, and Jon's call closed it the same day.  The three sentences are
+now held by check_app_sync.py from the mod side, both halves of the
+parenthesis separately, because a reversal of either is a different game
+and not a reword.
+
+
 2026-12-04  BAT: 'PART' LEAVES THE MOD TOO, AND A QUOTE IS NOW A
             CHECKABLE CLAIM
 Second entry of the day and the end of a rename that began on 2026-11-23.
