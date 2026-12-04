@@ -1776,8 +1776,19 @@ def in_the_bag_assertions():
     # THREE, NOT FOUR, since 2026-11-24: the Advanced Programs deck is
     # gone and the Assemblies that replaced it are dealt at setup - six of
     # the eight, face up, for the whole game.
-    want("three decks are declared as staying in the bag", bagged,
-         ["Final Exams", "Tyrant Attacks", "Wake-Up"])
+    #   AND FOUR AGAIN SINCE THE HERO, caught 2026-12-04. The
+    # Prototyrant Systems pair joined IN_THE_BAG when the hero shipped
+    # and this list did not move with it, so the suite has been one
+    # assertion down ever since. IN_THE_BAG is the side that is right,
+    # and for the Wake-Up card's reason rather than the Final Exams':
+    # the pair is HANDED TO THE PLAYER IN WORDS, not dealt. WHICH face
+    # is in play is read off the sides the Lab Rats were set to in the
+    # lab, and the script never saw those chosen - so there is no
+    # deckOut for it anywhere and the battle overlay says it instead.
+    # check_app_sync carries it in BY_HAND for exactly that.
+    want("four decks are declared as staying in the bag", bagged,
+         ["Final Exams", "Prototyrant Systems (A / B)",
+          "Tyrant Attacks", "Wake-Up"])
     for which, tier in (("BAT", 0), ("BAT", 3), ("NAP", 0), ("NAP", 3),
                         ("AoS", 0), ("AoS", 3)):
         w, g = start("Standard", tier, Panel())
