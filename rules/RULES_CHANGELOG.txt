@@ -88,12 +88,14 @@ hero would put NAP at 3.8 and AoS at 4.2 and re-open two families that are
 each on or near their own shape floor.
 
 THIS FILE HAD STOPPED BEING KEPT, AND THE FOUR ENTRIES BELOW ARE THE BACK
-PAY.  Nothing was written here between 11-27 and 12-03, and four things
-shipped or closed in that gap: NAP's Hard rung on 11-30, and on 12-01
-AoS's Standard, BAT's rulebook pass and NRJ's shape question.  All four
+PAY.  Nothing was written here between 11-27 and 12-03, and five things
+shipped or closed in that gap: on 11-30 NAP's Hard rung and BAT's
+Retained Splices, and on 12-01 AoS's Standard, BAT's rulebook pass and
+NRJ's shape question.  All five
 were written up on 12-03, from the commits and from the grids and shape
 files they were measured in, and each is dated when it shipped rather
-than when it was recorded.
+than when it was recorded.  Every commit in that window that touched a
+rule source has an entry now; the rest moved models and checks only.
 
 
 2026-12-01  BAT: THE BOOK SAYS NO RAT IS EVER KNOCKED OUT, AND
@@ -328,6 +330,34 @@ STILL OPEN, AND NO RUN CAN SETTLE IT: the Setback axis now reads
 Nobulous a jump of two Credits and two Setbacks at once.  That is a
 question about how the rungs should FEEL, and two sessions at the table
 answer it where another grid does not.
+
+
+2026-11-30  BAT: A SPLICE THE OLD TYRANT KEEPS IS RETAINED, NOT
+            RECLAIMED
+One word, in three places in the BAT rulebook, shipped alongside a pass
+over the TTS tables.  THE PILE AND THE BOOK NOW USE THE SAME NAME.
+
+The felt's pile had been relabelled RETAINED SPLICES - plural, because it
+holds every Splice a failed Experiment handed over and not one of them
+goes back - while the book still said a Splice was RECLAIMED by the old
+Tyrant and called the pile RECLAIMED SPLICE.  A player reading the book
+and looking at the table was matching two words for one place.  No rule
+changed: what happens to the Splice, and when, is exactly as it was.
+
+  Reclaimed by the old Tyrant  ->  Retained by the old Tyrant
+  REVEALED SPLICES and RECLAIMED SPLICE  ->  ...and RETAINED SPLICES
+  "the Splice it reclaims"  ->  "the Splice it retains"
+
+"RECLAIMED" IS LEFT ALONE WHERE IT MEANS SOMETHING ELSE: a borrowed die's
+restriction still says no exhausted die of that colour can be RECLAIMED
+by that Rat, which is about recovering a die and not about Splices at all.
+
+STILL OPEN, AND IT IS A REAL MISMATCH: the mod's in-game notebook still
+says "lets the old Tyrant reclaim the other", "the reclaimed Splice goes
+to the old Tyrant's discard" and "everything it reclaimed".  The book and
+the felt label agree; the notebook a player reads at the table does not,
+and nothing checks the term.  Recorded here rather than fixed, because
+the wording is Jon's to choose.
 
 
 2026-11-27  AND NAP'S EASY RUNG GOES BACK TO 3 CREDITS THE SAME
