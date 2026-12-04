@@ -87,11 +87,128 @@ batpeg.py reproduces it by setting the hero dials off.  Re-pegging to the
 hero would put NAP at 3.8 and AoS at 4.2 and re-open two families that are
 each on or near their own shape floor.
 
-THIS FILE HAD STOPPED BEING KEPT, AND THE TWO ENTRIES BELOW ARE THE BACK
-PAY.  NAP's Hard rung moved on 11-30 and AoS's Standard on 12-01 with
-nothing written here; both were written up on 12-03, from the commits and
-from the grids they were measured in, and are dated when they shipped
-rather than when they were recorded.
+THIS FILE HAD STOPPED BEING KEPT, AND THE FOUR ENTRIES BELOW ARE THE BACK
+PAY.  Nothing was written here between 11-27 and 12-03, and four things
+shipped or closed in that gap: NAP's Hard rung on 11-30, and on 12-01
+AoS's Standard, BAT's rulebook pass and NRJ's shape question.  All four
+were written up on 12-03, from the commits and from the grids and shape
+files they were measured in, and each is dated when it shipped rather
+than when it was recorded.
+
+
+2026-12-01  BAT: THE BOOK SAYS NO RAT IS EVER KNOCKED OUT, AND
+            BUFF HP IS AN ALLOWED NAME AGAIN
+Jon's revisions to the BAT rulebook, run as three shipments across one
+morning, plus two decisions.  NO RULE CHANGED AND NO NUMBER MOVED.
+
+THE ONE CLARIFICATION A PLAYER FEELS.  The battle round said "choose an
+active Rat FROM THOSE STILL STANDING", which was a leftover from the
+per-Rat Health design that shared Health replaced.  No Rat is ever
+knocked out, and nothing in the book said so - the sentence that had
+resolved it was removed in the same morning's copyedits, so the one
+phrase implying a Rat could be eliminated was all that was left speaking
+to it.  Worse than vague, because "standing" means the Tyrant's SPLICES
+everywhere else in the book.  The phrase is gone and the Wake-Up step
+says it outright instead.
+
+"STILL STANDING" IS LEFT WHERE IT IS CORRECT, at the round count and the
+loss condition, both of which describe the Tyrant's last Splice.  Two
+uses remain and that count is asserted, so a later sweep for the phrase
+cannot quietly take them as well.
+
+  Read with 2026-12-03: that Wake-Up clause has since been reworded, not
+  reversed.  The Rats leave the table at the Wake-Up now, so the Health
+  is "the Prototyrant's alone" where this entry made it shared - and the
+  half this entry is about, "no Rat is ever knocked out", stands in the
+  book word for word.
+
+BUFF HP IS AN ALLOWED NAME AGAIN, AND THE COMPONENT IS STILL RETIRED.
+Jon's call, and the two had been conflated: the ban was on the STRING.
+NOTHING IS RENAMED - the book says Health and prints no Buff HP anywhere.
+The dial only becomes Buff HP alongside the Prototyrant ability cards,
+which are not built, so this removes an obstacle and records a decision.
+What stays retired is the thing: no card, no sheet, no deck entry.  A
+NAME ON A DIAL IS NOT A COMPONENT.  The confusion of 2026-11-12 was
+between two STATS - the printed game's core Health and a Tyrant Buff HP -
+and there is one stat now, which is why lifting the name is safe.
+
+FOUR THINGS IN THE NEW TEXT DID NOT RENDER, repaired without touching a
+word of the wording:
+  * The Red die's two points were written as list items loose inside a
+    paragraph, the second never closed, so they lost the list they were
+    written as.
+  * A closing bold tag with nothing opening it, in the Wake-Up steps.
+  * <emph> is not an HTML element, and unknown elements render unstyled,
+    so "Lab Rat abilities do not apply during the battle" had been
+    silently losing its emphasis.
+  * "banished - removed IT from the game permanently", a leftover word.
+  And "in Carcass deck" became "in the Carcass deck".
+
+SEVEN CHECKS WERE REPOINTED and all seven still test what they tested,
+which is the cost of pinning a rule by its phrasing: two of them broke on
+a capital letter and a preposition.  One of those settled a disagreement
+in Jon's favour - the book now says the Prototyrant's "Health TO 12",
+which is what the mod's notebook had said all along, so the two agree
+instead of contradicting each other.  One hand-typed 12 became derived,
+leaving one fewer copy of a number nothing was keeping in step.
+
+
+2026-12-01  NRJ: THE SHAPE QUESTION ASKED FOR THE LAST FAMILY, AND
+            NOTHING SHIPS
+The third and last family to be asked, after NAP's Hard on 11-30 and
+AoS's Standard earlier the same day.  NO LADDER, NO CARD, NO RULE
+CHANGES HERE.  This entry is in the file because the question was closed,
+not because something moved.
+
+MOST OF NRJ CANNOT BE ASKED AT ALL.  The campaign tiers carry structural
+constraints only - each tier monotone, each below its own solo cell,
+Tier III above Tier II - and no win-rate aim anywhere, so there is no
+target shape for them and the question is ill-posed, not merely
+unanswered.
+
+THE ONE NRJ LADDER WITH AN AIM IS THE IMPOSTER FINALE, and it aims at
+50 / 40 / 30 / 20 BY DECISION rather than at the 47-57% band, because a
+finale is replayed on its own.  It reads 48.7% / 39.6% / 33.0% / 22.1%,
+stepping 9.1 / 6.6 / 10.9.  That gives two different questions:
+
+  * AGAINST BAT'S SHAPE it is already on its floor, 22.7 against a floor
+    of 22.7, with nothing over budget and nothing available.  The whole
+    22.7 is the span - 26.6 where BAT's is 49.3 - so asking the finale
+    for BAT's shape is asking it to stop being a 50 / 40 / 30 / 20
+    ladder.  THAT NUMBER IS NOT A DEFECT and should never be quoted as
+    one.
+  * AGAINST ITS OWN AIM it is 5.2 against a floor of 3.4, so 1.8 is
+    available and ALL of it is the last step: Hard to Nobulous runs 10.9
+    where 10.0 is allowed.  The first two steps are both under.
+
+AND HARD IS THE ONLY RUNG THAT COULD SPEND IT, with a window of 29.6% to
+32.1% that its own aim of 30.0 sits inside - so shape and level want the
+same thing at the same rung, exactly NAP's situation on 11-30.  Hard
+currently reads 33.0%.
+
+WHETHER A CELL EXISTS TO SPEND IT ON IS A RULES QUESTION AND NOT A
+MEASUREMENT, which is the real finding.  It turns on whether a rung may
+lose all of one colour.  THE SHIPPED RULE KEEPS A YELLOW AND A GREEN AT
+EVERY RUNG, and under it there is no move: the cap is 14 dice, 3/3/4/4 is
+the only spread that keeps both, a rung cannot take FEWER dice to get
+harder, and Hard's only axis left is Health - whose step is 10.9, twelve
+times the 0.9 wanted.  Loosen the rule to forbid only losing BOTH and
+five 14-dice spreads land inside the window instead.  Going to 15 dice is
+not the move either: those cells undershoot the window's bottom by more
+than two points.
+
+THE SHIPPED SPREAD IS ALSO THE EASIEST OF THE SEVEN AT 14 DICE, which is
+the rule's own argument arriving as a measurement - keeping one yellow
+AND one green, which is the opening window, is worth about 1.1 points
+over the next-easiest spread.
+
+SO THE 1.8 IS RECORDED AS GRANULARITY AND THE FINALE IS LEFT ALONE,
+exactly as NAP's +1.5 overshoot is recorded, and for the same reason: it
+is the board's resolution and not a rung waiting to be fixed.  The gain
+would be 0.9 of a point on a ten-point step, against a rules change and a
+new dice row in four files.  RAISED, NOT RESOLVED - if the colour rule is
+ever loosened for reasons of its own, the cell that would land is already
+measured and named in simulation/nrjshape.txt.
 
 
 2026-12-01  AoS: STANDARD DEALS 1 ROUTINE, 4 SPECIALIZED, 5 UNSTABLE -
