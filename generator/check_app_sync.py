@@ -4217,6 +4217,44 @@ check("...and the harness checks which die is really on the card",
       "and the Recovery die is the one on the first Rat" in _ts
       and "and no Health die is sitting on any Rat" in _ts)
 
+# AND EVERY RULEBOOK SENTENCE THE MOD QUOTES IS STILL IN THE RULEBOOK
+# (2026-12-04). tts/lua.lua explains itself by quoting the book, which is
+# the right way round - the book owns the rule and the mod should defer to
+# it - but a quotation is a CLAIM ABOUT ANOTHER FILE and nothing here was
+# checking it. Four had drifted, all found by reading rather than by
+# running anything:
+#   * the reveal step named the wrong deck AND the word 'part', which Jon
+#     retired on 2026-11-23 - two drifts in six words.
+#   * the active-Rat sentence was wrong in four places at once, and this
+#     file reads the die's NAME out of that sentence a few lines above.
+#   * the Red paragraph still said Red "is available to the attacking Rat
+#     every round, so it stays on whichever Rat holds it", which the hero
+#     of 2026-12-03 made false twice: no attacking Rat, and no holder.
+#   SHORT, DISTINCTIVE FRAGMENTS ON PURPOSE. A whole sentence fails on any
+# rewording at all, which is how an invariant turns into noise - the
+# lesson the 'THE VERB IS NOT THE RULE' note above records. Each of these
+# carries the rule itself, so a rewrite that keeps the rule passes and one
+# that drops it fails. Re-anchor one rather than delete it.
+#   AND THE MOD SIDE IS NORMALISED LIKE THE BOOK SIDE. A comment wraps,
+# so the quote arrives split across '--' prefixes; stripping the prefix
+# and flattening the whitespace is the same thing _plain does to the HTML,
+# for the same reason. Matching the raw lines instead would fail on a
+# reflow, which is formatting and not an error.
+_lua_prose = re.sub(r"\s+", " ", " ".join(
+    re.sub(r"^\s*--\s?", "", _l) for _l in text("tts/lua.lua").splitlines()))
+_quoted_rules = (
+    "Reveal 2 Splices from the Carcass deck",
+    "place the Recovery die on it",
+    "Do this after revealing the Experiment and the two Splices",
+    "The Red die is not part of the pool",
+    "put it on the Prototyrant Systems card",
+)
+_drift = [(_q, _q in _RULES["bat"], _q in _lua_prose) for _q in _quoted_rules
+          if _q not in _RULES["bat"] or _q not in _lua_prose]
+check("every rulebook sentence the mod's comments quote is still in the "
+      "rulebook", not _drift,
+      "; ".join("%r in book %s, in mod %s" % _d for _d in _drift))
+
 # EVERY DECK THAT WAITS IN A BOX HAS SOMETHING THAT TAKES IT OUT.
 #
 # IN_THE_BAG names the decks no SETUP deals, because they belong to a

@@ -310,7 +310,7 @@ function batRightX(k) return BAT_RIGHT1 + (k - 1) * BAT_COL end
 -- that pile reveals, and a discard under the pile.
 --
 -- A REVEAL SPACE IS TWO CARDS WIDE on both sides, because both reveal
--- two: "Reveal 2 parts from the old Tyrant's deck" in the lab, and
+-- two: "Reveal 2 Splices from the Carcass deck" in the lab, and
 -- "Reveal two grafts from the Prototyrant's pile" in the battle. The
 -- graft you set aside sits in the same space as the one you exposed,
 -- which is why there is no set-aside space any more - two cards, one
@@ -371,7 +371,7 @@ BAT_ATTACK_DECK, BAT_ATTACK_UP = 1, 2
 -- choose out of.
 BAT_PROTOCOL, BAT_NOTES = 1, 2
 
--- The old Tyrant's carcass: 13 parts on every rung.
+-- The old Tyrant's carcass: 13 Splices on every rung.
 BAT_CARCASS = 13
 
 -- AND HOW MANY SPECIMENS ARE PRINTED, which is not how many a rung
@@ -495,10 +495,16 @@ BAT_STAT_Z = {(EXHAUST_Z[1] + EXHAUST_Z[2]) / 2.0 + BAT_STAT_GAP / 2.0,
 -- the die sits ON the card rather than over its edge.
 --
 -- THE RECOVERY DIE IS WHAT MARKS THE ACTIVE RAT, and it is the
--- rulebook that says so rather than this file: "Choose which Rat is
--- active and put the Recovery die on it, after seeing the Experiment
--- and the two parts", and the battle moves the Recovery die to the
--- attacking Rat. check_app_sync reads the die's name OUT of those
+-- rulebook that says so rather than this file: "Choose one Rat to
+-- be the active rat and place the Recovery die on it. Do this after
+-- revealing the Experiment and the two Splices".
+--   RE-QUOTED 2026-12-04, and it had drifted in four places at once:
+-- the verb (put -> place), the opening (which Rat is active -> one Rat
+-- to be the active rat), seeing -> revealing, and parts -> Splices.
+-- The last of those went on 2026-11-23 with the word itself. The old
+-- quote also said the battle moves this die to the attacking Rat,
+-- which the hero of 2026-12-03 retired outright: the book now says
+-- the Recovery die is NOT USED in the battle. check_app_sync reads the die's name OUT of those
 -- sentences and compares it with the call below, so the two cannot
 -- drift - which is the whole reason this is worth a comment. The mod
 -- has had the Health die here and then the Strategy die, each time
@@ -3982,7 +3988,7 @@ function batBattleBoxes()
 end
 
 -- EVERY LOOSE CARD ON ONE SPACE. Both piles are filled by hand - a
--- graft is laid on one and a retained part dropped on the other,
+-- graft is laid on one and a retained Splice dropped on the other,
 -- through the whole lab phase - so a pile is a space with cards on it
 -- and not an object the script is holding a handle to.
 function batCardsOn(x, z, hw)
@@ -4005,7 +4011,7 @@ end
 -- exposed at a time, and nothing carries past the one facing you.
 --
 -- TWO PILES GO IN. The undrawn carcass is already on the pile space and
--- the retained parts are on the discard below it, so this walks the
+-- the retained Splices are on the discard below it, so this walks the
 -- discard onto the pile and shuffles what lands. Cards are sent to the
 -- SAME point so TTS merges them as they arrive, which is what it does
 -- on contact; the carcass deck is a named deck, so what comes out of
@@ -4078,9 +4084,16 @@ end
 -- rows are taken first and the banished ones only when a colour is
 -- short, which is the order the rulebook puts them in.
 --
--- RED IS NOT TOUCHED. "Red is not part of the pool; it is available
--- to the attacking Rat every round", so it stays on whichever Rat
--- holds it. It is not in BAT_RAT_DICE, so nothing here can see it.
+-- RED IS NOT TOUCHED. "The Red die is not part of the pool -- put it
+-- on the Prototyrant Systems card, where it stays for the whole
+-- battle." It is not in BAT_RAT_DICE, so nothing here can see it.
+--   "PART" IS RIGHT HERE and is left alone: that is the book's own
+-- phrase for the pool and not the retired name for a Splice.
+--   RE-QUOTED 2026-12-04. This had said Red " is available to the
+-- attacking Rat every round, so it stays on whichever Rat holds it",
+-- which the hero of 2026-12-03 made false twice over: there is no
+-- attacking Rat, and Red has no holder - it is seated on the
+-- Prototyrant Systems card with no hand-off for the whole battle.
 function batBattleDice()
   local bag, pool, short, stayed = {}, {}, {}, 0
   for _, colour in ipairs(BAT_RAT_DICE) do

@@ -1,3 +1,59 @@
+2026-12-04  BAT: 'PART' LEAVES THE MOD TOO, AND A QUOTE IS NOW A
+            CHECKABLE CLAIM
+Second entry of the day and the end of a rename that began on 2026-11-23.
+NO RULE CHANGED.  Nothing a player reads in the book or on a card moved;
+what moved is the mod's own account of them.
+
+THE WORD WENT FROM THE BOOK AND THE FELT ON 2026-11-23, Jon's call: a
+card in the old Tyrant's carcass is a SPLICE, and a GRAFT once the
+Prototyrant takes it, and the generic term sitting in front of those two
+was what went.  The mod's script still called them parts in five places -
+the carcass size, the reveal step, the two piles at the Wake-Up - and
+those are now Splices as well.
+
+"PART" IS KEPT WHEREVER IT IS ORDINARY ENGLISH, which is most places it
+appears: the only part of the game that needs room, a thing cancelled
+part way round, a list of string parts the script joins.  AND THE BOOK'S
+OWN PHRASE IS KEPT TOO - "The Red die is not part of the pool" - which is
+about the pool and not about a Splice.  A rename run over a common word
+without looking at each use is how a rulebook starts saying things nobody
+meant.
+
+THREE OF THE FIVE WERE QUOTATIONS OF THE BOOK, AND ALL THREE HAD DRIFTED
+FURTHER THAN THE WORD:
+
+  * the reveal step was quoted as "Reveal 2 parts from the old Tyrant's
+    deck".  The book says "Reveal 2 Splices from the Carcass deck" - two
+    drifts in six words, the retired word and the wrong deck.
+  * the active-Rat sentence was wrong in four places at once: put for
+    place, "choose which Rat is active" for "choose one Rat to be the
+    active rat", seeing for revealing, and parts for Splices.  It also
+    still said the battle moves the Recovery die to the attacking Rat,
+    which 2026-12-03 retired outright - the book now says that die is
+    not used in the battle at all.
+  * the Red paragraph still said Red "is available to the attacking Rat
+    every round, so it stays on whichever Rat holds it".  The same day
+    made that false twice over: there is no attacking Rat, and Red has no
+    holder - it sits on the Prototyrant Systems card for the whole
+    battle.  That one is not a rename at all; it was found while deciding
+    which "part" to leave alone.
+
+SO A QUOTED SENTENCE IS A CHECKED CLAIM NOW.  The mod explaining itself
+by quoting the book is the right way round, because the book owns the
+rule - but a quotation is a claim about another file, and nothing was
+holding it.  Five fragments are pinned, each carrying the rule rather
+than the sentence, so a rewrite that keeps the rule passes and one that
+drops it fails.  IT FAILS FROM EITHER SIDE and says which: renaming the
+mod's copy fails it, and rewording the book fails it too.  Both were
+checked by doing them.
+
+THAT IS THE THIRD TIME IN TWO DAYS a comment quoting the rulebook has
+been found describing a sentence the book no longer has, after the two
+corrected earlier today.  The pattern is the point: prose about another
+file rots exactly like a number does, and only the ones under a check
+have ever been caught by anything but reading.
+
+
 2026-12-04  BAT: THE TABLE'S NOTEBOOK CATCHES UP WITH RETAINED
 No rule changed.  The last owner of a word finally says what the other
 three say.
