@@ -2573,8 +2573,8 @@ def battle_dice_assertions():
     pool = [o for o in dice
             if px0 <= o.pos[0] <= px1 and pzb <= o.pos[2] <= pzt]
     want("...and the other ten are in the battle pool", len(pool), 10)
-    # THE RATS' ROWS ARE EMPTY AFTERWARDS, which is the half of
-    # "sweep every personal die" that counting the pool cannot prove:
+    # THE RATS' ROWS ARE EMPTY AFTERWARDS, which is the half of the
+    # sweep that counting the pool cannot prove:
     # ten in the pool and ten left behind would both read as ten.
     want("...with nothing left in a Rat's own block",
          sorted(o.name for o in dice
@@ -2585,7 +2585,8 @@ def battle_dice_assertions():
     want("...and no two dice standing in one place",
          len(set((round(o.pos[0], 2), round(o.pos[2], 2)) for o in dice)), 16)
 
-    # A BANISHED DIE IS NOT SWEPT. "Banished dice stay gone" - and the
+    # A BANISHED DIE IS NOT SWEPT: rules/bat.html builds the pool
+    # "excluding exhausted and banished dice" - and the
     # position is the only record there is, so this puts three Greens
     # in the banished corner and one on the Rat it was borrowed from,
     # which is where rules/bat.html now says a banished die goes.

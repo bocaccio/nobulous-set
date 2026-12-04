@@ -806,8 +806,9 @@ def pick_order(seq, rng=None):
         return out
     return sorted(seq, key=lambda c: EV[c], reverse=DICE_ORDER != "weakest")
 
-# How an extra Strategy roll works. "element" is the AoS rule, printed at
-# rules/aos.html:117 and implemented in playtest/dist/app.js: the whole
+# How an extra Strategy roll works. "element" is the AoS rule, printed in
+# rules/aos.html under "Rolling and the exhaustion gradient" and
+# implemented in playtest/dist/app.js: the whole
 # element is thrown again and the new result replaces the old one, better or
 # worse. Allocation therefore has to be right the first time, which is the
 # point of it. "select" is the base 20 Strong procedure - choose which dice

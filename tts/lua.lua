@@ -364,8 +364,9 @@ BAT_ATTACK_DECK, BAT_ATTACK_UP = 1, 2
 -- ROW 3 IS WHAT A TIER DEALS - cards you keep in front of you for the
 -- whole game rather than cards that pass through a turn.
 --
--- THE SIX RESEARCH NOTES ARE ONE FACE-UP STACK. rules/nrj.html lays
--- them "face-up beside the table" and a row of six is 35 units wide;
+-- THE SIX RESEARCH NOTES ARE ONE FACE-UP STACK. rules/nrj.html: "Lay
+-- the 6 Research Notes face-up near the table." A row of six is 35
+-- units wide;
 -- there is no 35 units anywhere on this table. Spread the stack when
 -- you want to read them, the way the Apprentices are a stack you
 -- choose out of.
@@ -381,25 +382,38 @@ BAT_CARCASS = 13
 -- rung's share.
 BAT_SPECIMENS = 8
 
--- AND THE PROTOTYRANT'S HEALTH, also on every rung: "Start the
+-- AND THE PROTOTYRANT'S HEALTH, also on every rung: "Set the
+-- Prototyrant's Health to 12 on the chip dial. It is the Prototyrant's
+-- alone: there is no Health per Rat, and no Rat is ever knocked out."
+--   RE-QUOTED 2026-12-04, two drifts behind. It had said "Start the
 -- Prototyrant's Health at 12, on paper or any counter you like. All
--- four Rats share it." The difficulty does not touch it - what
+-- four Rats share it": the counter became the chip dial, and the
+-- SHARED clause turned into an OWNED one in Jon's copyedits of
+-- 2026-12-01 - the book names the owner now instead of the sharers,
+-- and the hero of 2026-12-03 took the Rats off the table altogether.
+--   The difficulty does not touch it - what
 -- the difficulty sets is the round count - so it is one number here
 -- rather than a local in each of the two phases that writes it.
 BAT_PROTO_HP = 12
 
--- WHAT GOES IN THE TYRANT'S TRAY, by colour: "Take 2 Purple, 2 Blue, 1
--- Green and 1 Yellow out of the Rats' personal dice - there are only
--- 17 in the game, so the old Tyrant's six come from your own supply."
--- Written out as the rulebook writes it, because this is a quantity
--- from the book and not an arithmetic of the layout.
+-- WHAT GOES IN THE TYRANT'S TRAY, by colour: "From this combined
+-- pool, give 2 Purple, 2 Blue, 1 Green and 1 Yellow to the old
+-- Tyrant." Written out as the rulebook writes it, because this is a
+-- quantity from the book and not an arithmetic of the layout.
+--   AND THE SIX COME OUT OF THE RATS' OWN SUPPLY, which is this
+-- file's point and not the book's sentence: there are 17 dice in the
+-- game and no reserve for a Tyrant's bag. RE-QUOTED 2026-12-04 - the
+-- old quote said that inside the quotation marks, and no sentence of
+-- the book has ever matched it.
 BAT_TYRANT_BAG = { Purple = 2, Blue = 2, Green = 1, Yellow = 1 }
 
 -- THE DIAL IS THE PROTOTYRANT'S HEALTH, and it stands beside the
 -- battle pool - Jon's placing, 2026-11-21, and it puts the number the
--- Rats lose by in the Rats' own corner. "Start the Prototyrant's
--- Health at 12... All four Rats share it - damage nothing absorbs
--- comes off this one number, and at 0 the Rats lose."
+-- Rats lose by in the Rats' own corner. "Set the Prototyrant's
+-- Health to 12 on the chip dial", and damage nothing absorbs comes
+-- off that one number - at 0 the Rats lose, which the book puts under
+-- "The Tyrant battle" rather than beside the 12. RE-QUOTED 2026-12-04
+-- with the rest of them.
 --
 -- SO THERE IS NO HEALTH TRACK CARD ON THIS TABLE. It was a 15-space
 -- grid with a die standing on it; the dial is the same number on an
@@ -414,9 +428,11 @@ BAT_TYRANT_BAG = { Purple = 2, Blue = 2, Green = 1, Yellow = 1 }
 -- the string in either the book or this notebook. Nothing is renamed
 -- yet. The quoted sentence above is still worded as it was: the "All
 -- four Rats share it" clause left the book in Jon's copyedits of
--- 2026-12-01 and came back the same day in one clause instead of
--- three, now reading "All four Rats share it: there is no Health per
--- Rat, and no Rat is ever knocked out." The loss condition it used to
+-- 2026-12-01 and did NOT come back: the one clause that replaced three
+-- names the OWNER instead of the sharers, and reads "It is the
+-- Prototyrant's alone: there is no Health per Rat, and no Rat is ever
+-- knocked out." CORRECTED 2026-12-04, having said for three days
+-- that the old clause came back. The loss condition it used to
 -- carry lives under "The Tyrant battle" and is not repeated there.
 --
 -- AND THE CARD IS GONE EVERYWHERE NOW, 2026-11-23. It left the
@@ -616,10 +632,16 @@ function batIsBanished(p)
   return batBanishedHas(p) or batOnRat(p) ~= nil
 end
 
--- AND SOMEWHERE FOR THE DICE THAT ARE STILL IN IT. "Sweep every
--- personal die still in the game into one shared battle pool: those
+-- AND SOMEWHERE FOR THE DICE THAT ARE STILL IN IT. "The dice
+-- remaining in the combined pool form the shared battle pool: dice
 -- that were available stay available, those that were exhausted stay
--- exhausted, and then recover 2." The pool is the Rats' whole supply
+-- exhausted", and then "Recover 4 exhausted dice."
+--   RE-QUOTED 2026-12-04. It had quoted a draft of the book - "Sweep
+-- every personal die still in the game...and then recover 2" - and the
+-- 2 was the PRE-HERO recovery, which the Tyrant Attack repoint of
+-- 2026-12-03 put back to 4. batBattleReport() 3,600 lines down has
+-- said 4 since that day, so this file contradicted itself.
+--   The pool is the Rats' whole supply
 -- less the Tyrant's six and less whatever was banished, so it is at
 -- most ten dice: five to a row, two rows, at the pitch a Rat's own
 -- block of dice already uses.
@@ -763,8 +785,11 @@ NAP_GAP = ROW_PITCH
 -- underneath it and four Assignment spaces beside each.
 ASSIGN_X = -19.5
 
--- FOUR SPACES PER TIME SLOT, because rules/nap.html says never exceed 4
--- Assignments in a row. Four landscape cards plus the Time Slot itself
+-- FOUR SPACES PER TIME SLOT, because rules/nap.html says "never exceed
+-- 4 Assignments in one row". QUOTED RATHER THAN PARAPHRASED,
+-- 2026-12-04, so check_app_sync can hold it: this had said "in a row",
+-- which is the same rule and nothing could tell from the outside.
+-- Four landscape cards plus the Time Slot itself
 -- is 43.5 units of a 56-unit felt, which is what sets the pitch: 8.5 is
 -- a shade under a card's 8.71, so a full row tucks rather than spreads,
 -- and that is what leaves room for the Apprentice stack at 23.5 without
@@ -860,13 +885,18 @@ function napRowZ(r) return FINF_Z - (r - 1) * NAP_GAP end
 function examSlotX() return ASSIGN_X + ASSIGN_PITCH end
 
 -- AND THE ONE YOU DID NOT TAKE, next along the same row. "Reveal 2
--- Assignments and take one into the row as your Primary. Discard the
--- other" (rules/nap.html) - so this is a pile that fills every turn,
+-- Assignments and place one into the row as your Primary assignment
+-- (shift unresolved cards to the right); Discard the other
+-- Assignment" (rules/nap.html) - RE-QUOTED 2026-12-04; the old quote
+-- said "take one" and dropped the shift. So this is a pile that
+-- fills every turn,
 -- and it is not the Completed Credits pile down the right, which is
 -- the record of what you finished.
 NAP_DISCARD_X = DECK_X + (REVEAL_SLOTS + 1) * ASSIGN_PITCH
 
--- "Shuffle the pool and draw 3 Final Exams" (rules/nap.html). They go
+-- "Shuffle the 4 selected cards face-down, then draw 3 exams" (rules/nap.html). RE-QUOTED 2026-12-04: the old quote was
+-- "Shuffle the pool and draw 3 Final Exams", and the pool is the 12 set
+-- aside, not the four one-per-subject cards examDraw() builds. They go
 -- on the three spaces this row already has - the two the deck revealed
 -- into and the discard beside them - because the day is over and all
 -- three are empty. The third one IS NAP_DISCARD_X, which is why the
@@ -2856,7 +2886,8 @@ function setupBAT()
     -- ONTO THE CARD, not to the height of bare felt. Both of these
     -- stand on a Lab Rat; see dropOnto.
     setMarker('Recovery', batMarkX(1), batMarkZ(), nil, nil, ONTO)
-    -- "...and the Red die on a random Rat" - rules/bat.html's setup,
+    -- "Place the Red die on a randomly selected Lab Rat" -
+    -- rules/bat.html's setup, re-quoted 2026-12-04,
     -- which until now the script only said in words.
     setMarker('Red', batRedX(math.random(BAT_ROWS)), batRedZ(), nil, nil,
               ONTO)
@@ -3277,8 +3308,10 @@ end
 -- never work an Opportunity in NAP and you retain two Notes and no
 -- Opportunities; a family the bag has nothing of is dealt its cap off
 -- its own shuffled deck, which is the rulebook's standalone mode word
--- for word - "draw 3 Opportunities, 2 Notes and 2 Routines at random as
--- retained - the campaign's own caps". It is the bag or the cap and
+-- for word - "Draw at random 3 Opportunities, 2 Notes and 2 Routines as
+-- retained - the campaign's own caps" (re-ordered to the book's own
+-- order, 2026-12-04; a claim of word for word has to be). It is the
+-- bag or the cap and
 -- never both: topping a family the bag has one card of up to its cap
 -- would hand you a card you did not earn.
 POOL_GAP = 0.6
@@ -3914,7 +3947,7 @@ function startExam()
     --
     -- AS MANY ROWS AS EXAMS, and the deal says so rather than trusting
     -- it: NAP_ROWS is the three Time Slots and EXAM_DRAW is the three
-    -- "Shuffle the pool and draw 3 Final Exams" asks for. They have
+    -- "draw 3 Final Exams one at a time" asks for. They have
     -- been the same number since the exam was written and nothing
     -- makes them stay that way, so this is where it would be caught.
     if EXAM_DRAW ~= NAP_ROWS then
@@ -4066,20 +4099,31 @@ end
 -- out of one supply:
 --
 --   the Tyrant's six   2 Purple, 2 Blue, 1 Green, 1 Yellow, on the
---                      Tyrant Dice space. "Those six never exhaust;
---                      the Tyrant draws from them fresh every round."
+--                      Tyrant Dice space. The book has it draw from
+--                      them "at random, without looking, roll them,
+--                      then return them to the bag" - so they never
+--                      exhaust, which is the mod's words and not a
+--                      sentence of the book's.
 --   the battle pool    everything else that is still in the game,
 --                      from all four Rats, available and exhausted
---                      alike, "into one shared battle pool, all
---                      available".
+--                      alike: "dice that were available stay
+--                      available, those that were exhausted stay
+--                      exhausted".
+--
+-- RE-QUOTED 2026-12-04, AND THE SECOND ONE WAS A RULE ERROR: it had
+-- read "into one shared battle pool, all available", which would
+-- leave the book's next step - recover 4 exhausted dice - nothing to
+-- recover. The pool keeps each die's state; the recovery is what
+-- turns four of them round.
 --
 -- BANISHED DICE ARE NOT SWEPT, and they are the reason this reads
--- positions rather than counting: "Banished dice stay gone." They
+-- positions rather than counting: the book builds the pool out of the
+-- Rats' dice "(excluding exhausted and banished dice)" and then
+-- "remove all other banished dice from the game". They
 -- are in two places - the banished corner, and on the Rat each was
 -- borrowed from - and batIsBanished knows both. But the Tyrant may
--- still reach into them: "if a colour is short, take dice of that
--- colour back out of the banished dice to make up the number. They
--- are not returned to the Rats; they go straight into the bag." So a
+-- still reach into them: "If a color is short...take dice of that
+-- color from the set of banished dice". So a
 -- banished die can leave for the Tyrant and for nothing else. The
 -- rows are taken first and the banished ones only when a colour is
 -- short, which is the order the rulebook puts them in.

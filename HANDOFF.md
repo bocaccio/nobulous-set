@@ -541,7 +541,7 @@ WHAT THE REVISION RETIRED:
 - **The Health track card left the print entirely on 2026-11-23** - out of
   `build_bat.py`, `pack.py`, `build_catalog.py`, `tts/decks.py`, both live
   `CARD_MANIFEST.txt` tables and `coverage.py`. The Prototyrant's Health is a
-  number you keep, on paper or any counter.
+  number you keep, and since 2026-12-01 the book keeps it on the chip dial.
 
 The four things still open are in section 10.
 
@@ -715,7 +715,9 @@ to "has left"; the rulebook has been rebuilt and resynced.
 
 ## 9a00000. Starting the Tyrant battle
 
-rules/bat.html, "Setting up the fight", step 4: "Sweep every personal die
+rules/bat.html, "Setting up the fight", step 4, AS IT READ THAT DAY (the
+book was rewritten later; the live wording is quoted in tts/lua.lua):
+"Sweep every personal die
 still in the game - from all four Rats, available AND exhausted - into one
 shared battle pool, all available. Banished dice stay gone." The app never
 swept, so the battle opened with most dice exhausted and unusable. The sweep
@@ -1075,6 +1077,34 @@ When changing this flow, play a full Experiment through to the Battle phase.
 Each of these only appears a few turns in.
 
 ## 10. Known open items
+
+- **`rules/bat.html` CONTRADICTS ITSELF ABOUT THE BATTLE SWEEP, AND ONE
+  WORD DECIDES IT. RAISED 2026-12-04; NOTHING CHANGED.** Under "Setting
+  up the fight" the first of these three steps disagrees with the other
+  two:
+  - *"Combine all available dice from the four rats (**excluding
+    exhausted** and banished dice)."*
+  - *"The dice remaining in the combined pool form the shared battle
+    pool: dice that were available stay available, **those that were
+    exhausted stay exhausted**."*
+  - *"Recover **4** exhausted dice."*
+
+  If exhausted dice never enter the pool, the second step has nothing to
+  keep exhausted and the third has nothing to recover - and the
+  Wake-Up recovery is the dial the Tyrant Attack repoint of 2026-12-03
+  was priced against (`PROTO_HERO_OPENING_RECOVERY = 4`, R39, worth
+  -2.5 / -2.6 / -3.0 / -2.9 on the pegged column). **Every other owner
+  sweeps both and keeps each die's state**: `batrev.py` R14 is
+  "available dice stay available, exhausted stay exhausted, then
+  recover", and `batBattleDice()` in `tts/lua.lua` moves every
+  non-banished die into the pool and reports "available stay available,
+  exhausted stay exhausted, then recover 4". So the live rule is the
+  second step and the parenthesis in the first is the stale word.
+  **It is one deletion in the book and no number moves** - but it is
+  rules wording and the call is yours, so it is sitting here rather
+  than in a commit. The three quotes above are held by
+  `check_app_sync.py` from the mod side, so the book cannot drift
+  further without the check saying so.
 
 - **THE SHAPE QUESTION HAS NOW BEEN PUT TO ALL THREE FAMILIES AND IS
   CLOSED, AND AoS IS ON ITS FLOOR.** NAP's Hard rung stepped to 3

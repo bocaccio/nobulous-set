@@ -496,8 +496,12 @@ check("rules/nrj.html drops the exclusion too",
 check("the model draws any colour (CORRUPT_AVOID_REQUIRED %r)"
       % sa.get("CORRUPT_AVOID_REQUIRED"),
       sa.get("CORRUPT_AVOID_REQUIRED") is False)
-# Each reveal re-rolls: the cards say "a randomly selected color" and
-# "randomly select one element", which is per card, not per game.
+# Each reveal re-rolls: the cards say "Randomly select one color." and
+# "Randomly select one element.", which is per card, not per game.
+#   RE-QUOTED 2026-12-04. This had quoted "a randomly selected color"
+# and "randomly select one element", and build_nrj.py has neither - the
+# first is gone outright, the second only differs by its capital, and a
+# comment in quotation marks is a claim either way.
 # rules/aos.html must not claim a uniform dot count: one card breaks it.
 # IT NO LONGER NAMES THE CARD, as of 2026-11-25, when the rulebooks were
 # stripped of text about specific cards. So the claim being held is the one
@@ -4240,20 +4244,92 @@ check("...and the harness checks which die is really on the card",
 # and flattening the whitespace is the same thing _plain does to the HTML,
 # for the same reason. Matching the raw lines instead would fail on a
 # reflow, which is formatting and not an error.
-_lua_prose = re.sub(r"\s+", " ", " ".join(
-    re.sub(r"^\s*--\s?", "", _l) for _l in text("tts/lua.lua").splitlines()))
+#   ALL FOUR BOOKS, AND NOT ONLY THE MOD, SINCE 2026-12-04. The first
+# pass pinned five BAT sentences in tts/lua.lua, and sweeping the other
+# three books the same day found eight more quotes that had rotted, in
+# four files - so the quoting file is a column here rather than a
+# constant. One of the eight was a RULE ERROR and not a wording drift:
+# lua.lua had the battle pool arrive "all available", which leaves the
+# book's own next step, recover 4 exhausted dice, nothing to recover.
+#   AND SPELLING IS NORMALISED, which cost a false alarm on the way in.
+# lua.lua writes COLOUR and every book prints COLOR, so the sweep read
+# a correctly quoted sentence about the commit colour as missing. The
+# books are American and the mod is British, deliberately and
+# throughout; a check that cannot tell that apart from a drift would be
+# retired inside a week.
+def _qprose(rel):
+    """A source file's comments, flattened and spelled like the books."""
+    mark = "--" if rel.endswith(".lua") else "#"
+    out = " ".join(
+        re.sub(r"^\s*%s+\s?" % re.escape(mark), "", _l)
+        for _l in text(rel).splitlines()
+        if _l.strip().startswith(mark))
+    return _despell(re.sub(r"\s+", " ", out))
+
+
+def _despell(s):
+    return s.replace("colour", "color").replace("Colour", "Color")
+
+
+# game, fragment, and the file whose comments quote it.
 _quoted_rules = (
-    "Reveal 2 Splices from the Carcass deck",
-    "place the Recovery die on it",
-    "Do this after revealing the Experiment and the two Splices",
-    "The Red die is not part of the pool",
-    "put it on the Prototyrant Systems card",
+    # -- BAT ---------------------------------------------------------
+    ("bat", "Reveal 2 Splices from the Carcass deck", "tts/lua.lua"),
+    ("bat", "place the Recovery die on it", "tts/lua.lua"),
+    ("bat", "Do this after revealing the Experiment and the two Splices",
+     "tts/lua.lua"),
+    ("bat", "The Red die is not part of the pool", "tts/lua.lua"),
+    ("bat", "put it on the Prototyrant Systems card", "tts/lua.lua"),
+    # the Health sentence Jon rewrote on 2026-12-01. The clause is the
+    # one that INVERTED - the book named four sharers and now names one
+    # owner - so a quote of the old one is a wrong rule and not a
+    # wrong word, which is why this is pinned and the 12 is not.
+    ("bat", "there is no Health per Rat", "tts/lua.lua"),
+    # the opening sweep. Each die KEEPS ITS STATE, which is the whole
+    # reason the step after it has anything to do.
+    ("bat", "those that were exhausted stay exhausted", "tts/lua.lua"),
+    ("bat", "Place the Red die on a randomly selected Lab Rat",
+     "tts/lua.lua"),
+    ("bat", "give 2 Purple, 2 Blue, 1 Green and 1 Yellow to the old Tyrant",
+     "tts/lua.lua"),
+    ("bat", "excluding exhausted and banished dice", "tts/test_setup.py"),
+    # -- NAP ---------------------------------------------------------
+    ("nap", "place one into the row as your Primary assignment",
+     "tts/lua.lua"),
+    # FOUR cards, one per subject, and three of them drawn - which is
+    # what examDraw() builds. The old quote said "shuffle the pool",
+    # and the pool is the 12 the setup sets aside.
+    ("nap", "draw 3 Final Exams one at a time", "tts/lua.lua"),
+    ("nap", "never exceed 4 Assignments in one row", "tts/lua.lua"),
+    # -- AoS ---------------------------------------------------------
+    # no comment in the mod quotes aos.html - the AoS felt carries no
+    # rule the script reads - so these two are held in the model,
+    # which is where AoS's printed rules are quoted instead. An empty
+    # row here would be a check that cannot fail.
+    ("aos", "requires one available die of that color to be placed on "
+            "that element", "simulation/aos.py"),
+    ("aos", "the new result replaces the old one", "simulation/aos.py"),
+    # -- NRJ ---------------------------------------------------------
+    ("nrj", "Draw at random 3 Opportunities, 2 Notes and 2 Routines as "
+            "retained", "tts/lua.lua"),
+    # the pile's whole sentence, because "face-up near the table" is
+    # printed three times in nrj.html - the Notes, the Routines and
+    # the retained cards - and a fragment three rules share cannot
+    # fail for any one of them.
+    ("nrj", "Lay the 6 Research Notes face-up near the table",
+     "tts/lua.lua"),
 )
-_drift = [(_q, _q in _RULES["bat"], _q in _lua_prose) for _q in _quoted_rules
-          if _q not in _RULES["bat"] or _q not in _lua_prose]
-check("every rulebook sentence the mod's comments quote is still in the "
-      "rulebook", not _drift,
-      "; ".join("%r in book %s, in mod %s" % _d for _d in _drift))
+_qfiles = dict((_f, _qprose(_f))
+               for _f in set(_r[2] for _r in _quoted_rules))
+_drift = [(_g, _q, _f, _despell(_q) in _despell(_RULES[_g]),
+           _despell(_q) in _qfiles[_f])
+          for _g, _q, _f in _quoted_rules
+          if _despell(_q) not in _despell(_RULES[_g])
+          or _despell(_q) not in _qfiles[_f]]
+check("every rulebook sentence a comment quotes is still in that rulebook "
+      "(%d across 4 books)" % len(_quoted_rules), not _drift,
+      "; ".join("%s.html %r: in book %s, in %s %s"
+                % (_d[0], _d[1], _d[3], _d[2], _d[4]) for _d in _drift))
 
 # EVERY DECK THAT WAITS IN A BOX HAS SOMETHING THAT TAKES IT OUT.
 #
