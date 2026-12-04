@@ -1,3 +1,39 @@
+2026-12-04  BAT: THE TABLE'S NOTEBOOK CATCHES UP WITH RETAINED
+No rule changed.  The last owner of a word finally says what the other
+three say.
+
+THE RENAME TOOK FOUR OWNERS AND NINE DAYS.  The felt's pile was
+relabelled RETAINED SPLICES on 2026-11-26, the rulebook followed on
+11-30, and the Experiment card that still printed "the old Tyrant
+reclaims the stronger revealed Splice" was caught by the card audit the
+same day.  THE IN-GAME NOTEBOOK WAS THE FOURTH, and it is the one some
+tables read instead of the book: it told a player the old Tyrant
+"reclaims" the other Splice, that "the reclaimed Splice goes to the old
+Tyrant's discard", and that the wall was "everything it reclaimed".  All
+three now say retain.
+
+AND THE CHECK THAT GUARDS THE WORD NOW HAS THE FOURTH OWNER IN IT.  It
+had held the felt, the book and the card data against each other and
+passed for four days with the notebook disagreeing - the same shape of
+hole that let the card through, and found the same way, by reading the
+word rather than by running anything.  The arm fails now if the
+notebook's sentence is renamed back AND if it is simply deleted, which
+was checked both ways rather than assumed.
+
+TWO COMMENTS IN THE MOD QUOTED THE BOOK AND NO LONGER MATCHED IT.  One
+quoted a sentence that still exists, reworded twice over - parts became
+Splices, and reclaimed became retained - and is re-quoted exactly as the
+book now has it.  The other quoted a sentence that is simply gone, from
+before the Wake-Up step became the numbered list it is today; it states
+the rule in its own voice instead.  A COMMENT IN QUOTATION MARKS IS A
+CLAIM ABOUT ANOTHER FILE and goes stale like any other.
+
+"RECLAIMED" IS STILL CORRECT IN ONE PLACE and is left there: a borrowed
+die's restriction says no exhausted die of that colour can be reclaimed
+by that Rat, which is about recovering a die and has nothing to do with
+Splices.
+
+
 2026-12-03  THE PROTOTYRANT FIGHTS THE BATTLE, AND THE TYRANT
             ATTACK DECK STOPS AIMING AT HEALTH
 Two changes, one shipment, and the second pays for the first.
@@ -352,12 +388,11 @@ changed: what happens to the Splice, and when, is exactly as it was.
 restriction still says no exhausted die of that colour can be RECLAIMED
 by that Rat, which is about recovering a die and not about Splices at all.
 
-STILL OPEN, AND IT IS A REAL MISMATCH: the mod's in-game notebook still
-says "lets the old Tyrant reclaim the other", "the reclaimed Splice goes
-to the old Tyrant's discard" and "everything it reclaimed".  The book and
-the felt label agree; the notebook a player reads at the table does not,
-and nothing checks the term.  Recorded here rather than fixed, because
-the wording is Jon's to choose.
+THE MOD'S NOTEBOOK WAS LEFT BEHIND BY THIS, AND CAUGHT UP ON 2026-12-04.
+It went on telling a player that the old Tyrant "reclaims" the other
+Splice, that "the reclaimed Splice goes to the old Tyrant's discard" and
+that the wall was "everything it reclaimed" - the one owner some tables
+read INSTEAD of the book.  See that day's entry.
 
 
 2026-11-27  AND NAP'S EASY RUNG GOES BACK TO 3 CREDITS THE SAME

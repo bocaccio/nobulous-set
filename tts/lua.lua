@@ -231,12 +231,18 @@ OFF_X = (BAND_PADS / 2) * BAND_PITCH + CARD_W / 2
 -- 2026-11-21: the Prototyrant's cards down the left, the old Tyrant's
 -- down the right, and what the lab turns over between them.
 --
--- IT IS THE RULEBOOK'S OWN SHAPE. "Thirteen parts go in and thirteen
--- come out: every part is either grafted onto your Prototyrant or
--- reclaimed by the old Tyrant." One carcass, two halves - so each half
--- gets a side of the table, each side gets a pile and a space for what
--- that pile reveals, and each side gets its own discard under its own
--- pile. A card's x says whose it is.
+-- IT IS THE RULEBOOK'S OWN SHAPE. "Thirteen Splices on the carcass:
+-- every one is either removed by the rats and grafted onto your
+-- Prototyrant or retained by the old Tyrant" - and "One carcass, two
+-- halves" is the book's own label on that box. So each half gets a
+-- side of the table, each side gets a pile and a space for what that
+-- pile reveals, and each side gets its own discard under its own pile.
+-- A card's x says whose it is.
+--   RE-QUOTED 2026-12-04. It had said "thirteen parts go in and
+-- thirteen come out ... reclaimed by the old Tyrant", which the book
+-- stopped saying in two steps - parts became Splices, and RECLAIMED
+-- became RETAINED on 2026-11-30. A comment in quotation marks is a
+-- claim about another file and rots like any other.
 --
 -- WHAT THIS REPLACES. Four Rats ran DOWN the left with three Upgrade
 -- spaces each, because the printed game gave a Rat its own Upgrades;
@@ -2225,7 +2231,7 @@ function batBoxes()
   box(batRightX(BAT_NOTES), batRowZ(3))
   -- RIGHT, the old Tyrant: the two Splices its carcass reveals - and
   -- in the battle the one facing you - its own six dice, and the
-  -- Splices it has reclaimed, waiting to be shuffled back in.
+  -- Splices it has retained, waiting to be shuffled back in.
   wide(batTyrantShowX(), batRowZ(BAT_DECK_ROW))
   box(batTyrantDeckX(), batRowZ(BAT_DECK_ROW))
   box(batSpliceTrashX(), batRowZ(BAT_TRASH_ROW))
@@ -2888,9 +2894,9 @@ function setupBAT()
         ' three underneath the first six. Six, seven or eight' ..
         ' Experiments will resolve and you will not know which. Every' ..
         ' Experiment grafts one revealed Splice onto your Prototyrant' ..
-        ' and lets the old Tyrant reclaim the other -- winning decides' ..
+        ' and lets the old Tyrant retain the other -- winning decides' ..
         ' WHICH, not how many. The graft goes on the left pile' ..
-        ' face-up; the reclaimed Splice goes to the old Tyrant\'s' ..
+        ' face-up; the retained Splice goes to the old Tyrant\'s' ..
         ' discard at the bottom right, where it waits to be shuffled' ..
         ' back in. The' ..
         ' Tyrant Attacks stay in the bag until Wake-Up.')
@@ -3950,8 +3956,11 @@ end
 -- over, and its discard. That is the whole middle of the top row.
 --
 -- NEITHER PILE IS TOUCHED, and that is the rule rather than a kindness.
--- "Nothing about the parts changes: what you grafted is yours and what
--- the old Tyrant reclaimed is its wall." The two reveal spaces are left
+-- What you grafted is yours and what the old Tyrant RETAINED is its
+-- wall. Stated here and not quoted, as of 2026-12-04: the book carried
+-- that sentence until the Wake-Up step became the numbered list it is
+-- now, which spells the same thing out pile by pile. The two reveal
+-- spaces are left
 -- alone too, because the battle reveals into them from the same two
 -- piles; so is anything a tier dealt.
 --
@@ -3973,7 +3982,7 @@ function batBattleBoxes()
 end
 
 -- EVERY LOOSE CARD ON ONE SPACE. Both piles are filled by hand - a
--- graft is laid on one and a reclaimed part dropped on the other,
+-- graft is laid on one and a retained part dropped on the other,
 -- through the whole lab phase - so a pile is a space with cards on it
 -- and not an object the script is holding a handle to.
 function batCardsOn(x, z, hw)
@@ -3996,7 +4005,7 @@ end
 -- exposed at a time, and nothing carries past the one facing you.
 --
 -- TWO PILES GO IN. The undrawn carcass is already on the pile space and
--- the reclaimed parts are on the discard below it, so this walks the
+-- the retained parts are on the discard below it, so this walks the
 -- discard onto the pile and shuffles what lands. Cards are sent to the
 -- SAME point so TTS merges them as they arrive, which is what it does
 -- on contact; the carcass deck is a named deck, so what comes out of
@@ -4234,7 +4243,7 @@ function startBattle()
         ' attacks.' ..
         ' THE WALL IS ' .. spliced .. ' SPLICES on the old Tyrant\'s' ..
         ' pile at the right: its undrawn carcass and everything it' ..
-        ' reclaimed, shuffled together face-down. Turn its top card up' ..
+        ' retained, shuffled together face-down. Turn its top card up' ..
         ' into the wide space beside it, one at a time.' ..
         ' YOUR PROTOTYRANT HOLDS ' .. grafts .. ' GRAFTS, shuffled' ..
         ' face-down on its own pile at the left. Reveal TWO a round' ..

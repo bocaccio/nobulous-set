@@ -346,7 +346,7 @@ def draw_bat(d, lua):
           float(g.batTyrantShowX()), rz(deck_row), fit=wide)
     # ONE PILE, TWO NAMES. It is the carcass the lab draws from, and at
     # Wake-Up what is left of it is shuffled with everything the old
-    # Tyrant reclaimed and stood up as the wall.
+    # Tyrant retained and stood up as the wall.
     label(d, "CARCASS\nthen the\nWALL", float(g.batTyrantDeckX()),
           rz(deck_row), fit=half * 1.8)
     label(d, "TYRANT DICE", float(g.BAT_TRAY_X), float(g.batTrayZ()),

@@ -1001,9 +1001,29 @@ check("...and so does the overlay",
       # comment ABOUT the rename is still allowed to use the old word;
       # what may not appear is the phrase a card prints.
       and "Tyrant reclaims" not in text("generator/build_bat.py")
-      and "reclaims" not in _RULES["bat"],
-      "the felt, the book and the cards disagree about what a card is "
-      "called")
+      and "reclaims" not in _RULES["bat"]
+      # AND THE NOTEBOOK, 2026-12-04 - the fourth owner, found the
+      # same way the cards were. It is the one some tables read
+      # INSTEAD of the book, and it still told a player the old
+      # Tyrant "reclaims" the other Splice and that the wall was
+      # "everything it reclaimed". The felt was renamed first
+      # (11-26), the book followed (11-30), the cards were caught by
+      # the audit, and this owner outlasted all three.
+      #   NOT A GLOBAL SEARCH, AND NOT _lua_code EITHER. _lua_code
+      # strips each line at the first "--", which the notebook uses
+      # INSIDE its own strings as a dash, so it would truncate the
+      # very sentences this arm is about and pass on a word sitting
+      # after one. Whole-line comments are prose about the mod and
+      # stay free to quote the old wording - the comment above
+      # batTyrantDeckX does, on purpose - so what is pinned is every
+      # line that is NOT one, plus the sentence itself, so that
+      # deleting it cannot pass where renaming it fails.
+      and "Tyrant retain the other" in text("tts/lua.lua")
+      and not [_l for _l in text("tts/lua.lua").splitlines()
+               if "reclaim" in _l.lower()
+               and not _l.lstrip().startswith("--")],
+      "the felt, the book, the cards and the notebook disagree about "
+      "what a card is called")
 # ...AND THE HEALTH LABEL CLEARS THE DISC IT NAMES. It was two lines
 # 2.1 below the dial's centre until 2026-11-23 and the token sat over
 # the first of them - a thing no harness here could see, because the
