@@ -1,0 +1,358 @@
+WHAT BAT'S NRJ TIER II COSTS, AND WHERE IT IS CHARGED.
+
+    python batii.py                  # 2500 games a seed x 3 seeds, ranking
+    python batii.py 8000             # the sample the steps are published at
+    python batii.py 8000 ladder      # section 4 alone
+    python batii.py 20000 repro      # section 4a, the check against batpeg
+
+THE QUESTION, from HANDOFF.md section 10: "BAT's NRJ Tier II is a 17-point
+step at Standard - 45.5% to 28.0%, great-lab, the biggest single thing in
+the tier table.  Partly real: the Modifications inflate Splice Value, and
+Value is the damage Target AND the old Tyrant's attack dice, so one card
+does two jobs.  Partly a modelling floor: that inflation reaches the old
+Tyrant in full while the Modifications' benefits to the Rats are flattened
+into damage and soak numbers.  Tier II is the next thing worth pricing
+properly."
+
+THE STEP IS REAL.  IT IS NOT A MODELLING FLOOR.  AND IT IS CHARGED IN TWO
+PLACES, ONE OF WHICH NOTHING IN THIS REPOSITORY HAD NAMED.
+
+A part's Value is read in FOUR places, not two: R2's Experiment Target in
+the lab, the Splice Value a blow must meet, the dice that Splice rolls back,
+and - on the other side of conservation - the exposed graft's dice cap, its
+destruction threshold and its R24 cash-in.  Hold one still at a time, in the
+control and in the tier alike, and the -14.5 at Standard comes apart:
+
+    the Value a Modification is read at        tier I   tier II     step
+    everywhere, as they ship                    43.9%     30.2%     -13.7
+    3 for R2's EXPERIMENT TARGET only           43.9%     41.9%      -2.0
+    3 in the WALL only                          43.9%     50.5%      +6.5
+    3 as a GRAFT only                           43.9%     22.6%     -21.3
+    3 for the Target AND in the wall            43.9%     54.1%     +10.2
+    attack dice flat at 4 for every Splice      41.1%     29.5%     -11.7
+
+  R2'S EXPERIMENT TARGET CARRIES ABOUT ELEVEN POINTS OF IT, and that is the
+  half nothing had named.  The Target is the combined Value of the top two
+  revealed parts minus the Experiment number, so six cards worth 4-5 where
+  ordinary Upgrades are 2-4 raise the Target of every Experiment they turn
+  up in.  The mean Target goes 2.58 -> 3.14 and the lab fails 20.9% -> 30.7%
+  of its attempts.  THE TIER IS HALF-CHARGED BEFORE THE BATTLE STARTS.
+
+  THE WALL CARRIES THE OTHER HALF, AND THE TWO COMPOUND.  Neutralising the
+  wall alone is worth +20.2 while neutralising it after the Target is
+  already neutral is worth +12.2, so about eight points of the step exist
+  only because both happen at once: a harder lab fails more often, a failure
+  hands the old Tyrant the better part, and the wall it builds out of them
+  is worth more per Splice than the Prototyrant's grafts are.
+
+  THE ATTACK DICE ARE WORTH ABOUT TWO POINTS.  Value's "second job" in the
+  published diagnosis is the smallest of the four by a factor of five, and
+  the spread across the three streams on that row is 0.3, so this is not a
+  thin measurement - it is a small effect.
+
+  AND THE GRAFT SIDE PAYS BACK ABOUT EIGHT.  Rule a Modification Value 3
+  once the Prototyrant holds it and the step goes to -21.3, because a
+  high-Value graft caps more dice, survives a bigger hit and cashes in for
+  more.  The inflation is not one-sided; it is just worth more to the wall
+  than to the grafts.
+
+THE MODELLING FLOOR IS NOT THERE.  Section 2 charges the displacement - the
+six ordinary Upgrades the tier removes, of which about 1.9 carry battle text
+of their own - and against THAT control the six Modifications' own text is
+worth about +7 points to the Rats.  The text is a CREDIT the step already
+includes.  Crediting it more generously would shrink the step; it cannot
+explain it.
+
+THE LEVER, IF ONE IS WANTED, IS THE PRINTED VALUE, and the step is roughly
+linear in it at about ten points of great-lab per point on all six cards -
+the only lever there is, since the six cards, their count and the
+one-for-one displacement are all printed in rules/nrj.html.
+Section 5 prices four candidates.  NONE IS A CHANGE TO MAKE WITHOUT JON:
+two move a printed Value, which `generator/build_nrj.py`, `rules/nrj.html`
+and `tts/lua.lua` all carry, and two are rules rulings.
+
+WHICH COLUMN, AND ON WHAT BASIS.  Every figure here is the GREAT THIRD ON
+THE NORMAL WAKE through the PRE-HERO battle, which is what
+`peg.LADDERS["BAT"]` is and what `batpeg.py` sets by hand before it
+measures.
+
+  THE PUBLISHED TIER TABLE IS ON NEITHER BASIS EXACTLY, and could not be
+  reproduced.  `batrev.tiers()` never set PROTO_HERO at all: it was written
+  while the default was False, so its rows are pre-hero, and the hero
+  shipped on 2026-12-03 and the default went True, so a re-run today
+  measures the hero's battle and answers a different question without
+  saying so - the same trap `batpeg.py` was rescued from the same day, one
+  file over.  It also prints the great third over ALL games where the peg
+  uses the normal wake, which is about a point apart.  Both are fixed in
+  `tiers()`; this file prints the pegged column.
+
+  AND READ THE STEPS, NOT THE LEVELS, off a ranking run.  A great third is
+  a third of the sample.  Section 4a is the reproduction check at peg's own
+  seed and sample: the no-module column has to come back as `batpeg.txt`'s
+  GREAT|nml row to the decimal, or this harness and that one disagree and
+  neither can be trusted.  Every arm shares the three streams, so a STEP
+  between two arms is far tighter than either level.
+
+8000 games a seed, seeds 11/23/47, great third on the normal wake,
+pre-hero. A great third carries about 0.6 of a point here, so a
+LEVEL under about 1.8 apart is not apart - a STEP between two
+arms on the same three streams is tighter. THE PUBLISHED SAMPLE.
+
+========================================================================
+1. THE STEP IS NOT THE THIRDS SPLIT
+========================================================================
+The great third is the top third BY GRAFT VALUE, and the tier
+moves Value - so the cut moves with it, and the two arms' great
+thirds could be different populations rather than different
+games. That one objection would have made the whole step an
+artifact, so it is measured rather than argued about: re-cut the
+same games with no cut at all.
+
+  cut by                           tier I  tier II     step
+  graft Value (as published)        43.9%    30.2%    -13.7
+  nothing (the overall column)      19.7%    12.2%     -7.5
+
+  The overall column halves as well, so there is a real game
+  behind the step and not a moved boundary.
+
+  IT DOES MEAN A LAB-SIDE DIAL IS PARTLY CONDITIONED AWAY,
+  though, and section 3 has to be read with that in mind: the
+  great third is defined by lab quality, so a dial that changes
+  how often the lab fails moves games BETWEEN thirds as well as
+  moving the win rate inside one. batpay.py made the same point
+  about TARGET_FLOOR and kept it out of its candidate list.
+
+========================================================================
+2. VALUE, TEXT, AND THE DISPLACEMENT NOBODY WAS CHARGING
+========================================================================
+Tier II does three things at once. It REMOVES six ordinary
+Upgrades, ADDS six cards worth 4-5 where ordinary Upgrades are
+2-4, and gives those six battle TEXT. MOD_TEXT and MOD_VALUE_FLAT
+(R40) take the last two away one at a time.
+
+  arm                         great     step  spread   exTgt lab fail%
+  tier I (control)            43.9%     +0.0     0.8    2.59     21.0%
+  tier II, as it ships        30.2%    -13.7     1.3    3.14     30.8%
+    VALUE only, no text       21.9%    -22.1     2.1    3.14     31.1%
+    TEXT only, Value 3        46.3%     +2.3     2.9    2.59     20.9%
+    neither                   39.3%     -4.6     1.4    2.58     20.7%
+
+  READ 'neither' FIRST, BECAUSE IT OUGHT TO BE THE CONTROL AND
+  IS NOT. Six Value-3 cards with no text, standing in for six
+  ordinary Upgrades, should leave the game where tier I left it.
+  It does not, and the reason is that five of the sixteen
+  ordinary Upgrades carry battle text of their own - Piercing
+  Horn, Reinforced Jaw, Serrated Claws, Layered Carapace and
+  Thickened Hide - so displacing six at random takes about 1.9
+  of them out of the game. The other text-carrying parts are
+  SPECIMENS - Voltaic Mantis, Ironback Beetle, Titanium-Toothed
+  Mole - and the tier does not displace those, which is why the
+  count is five and not seven. It was written as seven here
+  until the three lists were actually intersected.
+
+  AND THE TEXT IS PRICED OFF THE PAIR THAT DIFFERS IN THE TEXT
+  ALONE, which is the only pair that prices it:
+    at Value 3,  'TEXT only' over 'neither'        +6.9
+    at the printed Values, ships over 'VALUE only' +8.4
+    against tier I, which prices nothing of the kind -9.1
+  The third row is the displacement and the Value inflation
+  wearing the text's name, and it is the shape of reasoning the
+  'modelling floor' came from. THE TEXT IS A CREDIT THE STEP
+  ALREADY INCLUDES: crediting it more generously shrinks the
+  step and cannot explain it.
+
+========================================================================
+3. WHICH OF VALUE'S FOUR JOBS CARRIES THE STEP
+========================================================================
+A part's Value is read in four places: R2's Experiment Target in
+the lab, the Splice Value a blow must meet, the dice that Splice
+rolls back, and - on the far side of conservation, since the wall
+is the complement of the grafts - the exposed graft's dice cap,
+its destruction threshold and its R24 cash-in. Hold one still at
+a time, in the control and the tier alike (R41).
+
+  a Modification is read at Value    tier I  tier II     step  spread
+  everywhere, as they ship            43.9%    30.2%    -13.7     1.3
+  3 for the EXPERIMENT TARGET         43.9%    41.9%     -2.0     1.8
+  3 in the WALL                       43.9%    50.5%     +6.5     2.2
+  3 as a GRAFT                        43.9%    22.6%    -21.3     1.9
+  3 for the Target and the wall       43.9%    54.1%    +10.2     1.2
+  attack dice flat at 4               41.1%    29.5%    -11.7     0.3
+
+  THE EXPERIMENT TARGET AND THE WALL CARRY IT, ABOUT HALF EACH,
+  AND THEY COMPOUND. The attack dice - Value's 'second job' in
+  the published diagnosis - carry about a point. The graft side
+  pays about eight points BACK, which is why holding a
+  Modification's graft Value down makes the tier worse.
+
+                             exTgt  lab fail%  n_grafts   V/graft   V/splc
+  tier I (control)            2.59      21.0%      6.91      3.37     3.23
+  tier II, as it ships        3.14      30.8%      6.85      3.68     3.61
+
+  THE PART COUNTS BARELY MOVE, which is what hid the lab half.
+  The Rats reach Wake-Up holding about the same seven grafts
+  against the same six-Splice wall. They reach it having FAILED
+  half again as often, and a failure hands the old Tyrant the
+  better part, so the wall's Value per Splice climbs faster than
+  the Prototyrant's does. That is the compounding, in one line.
+
+  AND A FORCED PASS DOES NOT CARE WHAT THE SPLICE IS WORTH:
+      Value     rounds   unbreakable     rate
+          2      10276          1592    15.5%
+          3      49079         14200    28.9%
+          4      97700         31258    32.0%
+          5      37340         10903    29.2%
+  The rate is flat across the Values the tier introduces, so the
+  wall does not work by presenting unbreakable Splices. It works
+  by presenting MORE Value to get through in the same ten
+  rounds, and the clock is what runs out - whylose.py.
+
+========================================================================
+3b. THE CURVE, SO A REPAIR CAN BE SIZED
+========================================================================
+Only Value moves; all six cards and all their text stay.
+
+  arm                         great     vs I  spread   exTgt lab fail%
+  tier I (control)            43.9%     +0.0     0.8    2.59     21.0%
+  all six Value 3             46.3%     +2.3     2.9    2.59     20.9%
+  all six Value 4             39.9%     -4.0     2.5    3.00     28.4%
+  ships: 4/4/5/4/5/4          30.2%    -13.7     1.3    3.14     30.8%
+  all six Value 5             20.1%    -23.8     2.5    3.42     35.8%
+
+  About ten points of great-lab per point of Value on all six
+  cards, and the shipped mix of two 5s and four 4s sits where
+  its mean says it should. THE TIER HAS NO OTHER DIAL: its six
+  cards are printed, their count is printed, and the one-for-one
+  displacement is printed in rules/nrj.html.
+
+========================================================================
+4. THE TIER LADDER, ON THE PEG'S BASIS
+========================================================================
+Pre-hero, normal wake, so these rows can be read against
+peg.LADDERS["BAT"]. Tier III is at 0 Notes and equals Tier II by
+construction - only the Note's price is modelled, not its reward
+- so every Tier III cell is a lower bound and the II->III column
+says nothing. That is R31's business, not this file's.
+
+  rung            none         I        II     III@0
+  Easy           68.7%     65.8%     46.4%     46.4%
+  Standard       47.0%     43.9%     30.2%     30.2%
+  Hard           35.4%     33.6%     19.9%     19.9%
+  Nobulous       18.1%     15.9%      8.1%      8.1%
+
+  THE STEPS, which is what three shared streams can settle:
+  rung         none->I     I->II         I->II on each seed
+  Easy            -2.9     -19.4          -18.0 -18.7 -21.6
+  Standard        -3.1     -13.7          -14.8 -12.8 -13.6
+  Hard            -1.8     -13.6          -14.3 -13.6 -13.0
+  Nobulous        -2.2      -7.8             -8.0 -7.5 -7.9
+
+  AND THE SAME STEP ON THE COLUMN THE PUBLISHED TABLE USED, so
+  the two can be compared instead of contradicting each other:
+  Standard, I -> II                     tier I   tier II     step
+  great third, normal wake (pegged)      43.9%     30.2%    -13.7
+  great third, all games (published)     41.4%     26.6%    -14.8
+  ...as published, 1200 games, seed 11     45.5%     28.0%    -17.5
+  SO THE '17-POINT STEP' IS ABOUT FIFTEEN ON ITS OWN COLUMN AND
+  about fourteen on the pegged one. The missing three points are
+  the single-seed draw, not a change in the game: 1200 games is
+  400 in a third, which carries about 2.5 of a point, and this
+  run is twenty times the sample on three streams.
+
+  A TIER MUST NEVER MAKE ITS OWN GAME EASIER, and Tier I is the
+  one to watch: it is the smallest module in the set, and the
+  published table measured it at 1200 games on one seed, which
+  is inside this model's own noise floor for anything under
+  about five points. Its sign is printed above on three streams.
+
+
+  TIER II IS THE ONE RUNG-DEPENDENT STEP IN THE SET'S overlays,
+  and the obvious explanation is WRONG, so it is measured here
+  rather than argued. The guess was that Easy has more lab to
+  be charged the extra Target on. It has not: the lab deals
+  EXPERIMENTS_DEALT cards at every rung, so Easy's longer clock
+  buys ROUNDS, not Experiments, and the lab is hit the SAME
+  amount everywhere:
+
+  rung         exp/gm   rounds  dTarget   dfail%     II/I
+  Easy           6.77    11.30    +0.59   +10.5%     0.70
+  Standard       6.76     9.86    +0.55    +9.8%     0.69
+  Hard           6.75     8.96    +0.54    +9.9%     0.59
+  Nobulous       6.75     7.99    +0.54    +9.9%     0.51
+
+  SO THE CAUSE IS THE FLOOR, NOT THE LAB. Every rung takes the
+  same damage; what differs is how much win rate there is left
+  to lose. Read the last column and the ranking INVERTS - Tier
+  II leaves Easy about seven tenths of its tier I rate and
+  Nobulous about half - so in RELATIVE terms Tier II is
+  harshest at Nobulous, and the absolute step is largest at
+  Easy only because Easy had the most to give up. Both are
+  true and they answer different questions; a repair sized off
+  the absolute column alone will overcorrect the easy end.
+
+========================================================================
+5. WHAT A REPAIR WOULD COST, IF ONE IS WANTED
+========================================================================
+NOT changes to make here. Two move a printed Value - which
+generator/build_nrj.py, rules/nrj.html and tts/lua.lua all carry
+- and two are rules rulings. They are priced so the choice is
+informed, with the incumbent in the list.
+
+  candidate                         great     vs I   exTgt lab fail%
+  tier I (control)                  43.9%        -    2.59     21.0%
+  tier II, as it ships              30.2%    -13.7    3.14     30.8%
+  the two 5s print as 4s            39.9%     -4.0    3.00     28.4%
+  all six print Value 3             46.3%     +2.3    2.59     20.9%
+  Value 4 for the Target only       34.8%     -9.1    3.00     28.2%
+  Value 3 for the Target only       41.9%     -2.0    2.62     21.4%
+
+  THE RULES CANDIDATES BUY THE LAB HALF AND LEAVE THE WALL HALF,
+  which is the point of having measured them apart. 'A
+  Modification counts as Value 3 for the Experiment Target'
+  leaves every printed Value alone - the card still reads Value
+  5, still caps five dice as a graft, still takes five to break
+  as a Splice, still rolls five back - and takes the step to
+  about -3. Whether a player should have to hold two Values for
+  one card in their head is Jon's call and probably a no.
+
+  THE PRINT CANDIDATES BUY BOTH HALVES AT ONCE and are the
+  blunter, cleaner option: the two 5s printing as 4s is one
+  stroke on two cards.
+
+  WHETHER ANYTHING SHOULD BE SPENT IS A DESIGN QUESTION AND NOT
+  A MEASUREMENT. rules/nrj.html calls Tier II 'the pressure
+  peak' in as many words, so a big step is the printed intent;
+  what nothing in the repository says is HOW big. The constraint
+  that does bite is the campaign's - NRJ is Tier III only and
+  requires BAT to be WON - so the gate the finale sits behind is
+  this column, and section 4 is where to read it.
+
+========================================================================
+4a. THE REPRODUCTION CHECK
+========================================================================
+The no-module column, on peg's own seed and sample - 20000
+games at seed 20, which is what batpeg.txt was measured at.
+A MISS HAS THREE CAUSES AND NOT TWO: this harness is wrong,
+batpeg.py is wrong, or BATPEG.TXT IS STALE because batrev's
+game moved under it. On 2026-12-08 it was the third, so do
+not read a miss as a reason to distrust either harness until
+batpeg.py has been RE-RUN - and re-run it as
+`batpeg.py 20000`, because its G DEFAULTS TO 3000 and a bare
+run is not the peg: at 3000 games Easy reads 64.5 against
+68.5 at 20000, which is a four-point artifact of the sample
+and looks exactly like a harness bug. That cost an hour.
+
+  rung           batii  batpeg.txt      off   early%
+  Easy           68.5%       70.5%     -2.0     4.0%
+  Standard       46.6%       50.4%     -3.8     4.7%
+  Hard           35.8%       38.5%     -2.7     4.7%
+  Nobulous       18.6%       21.2%     -2.6     5.1%
+
+  worst cell off by 3.8 - NOT reproduced; read no level in this file as a placement
+
+  AND THE STEPS ARE STILL GOOD. A level is a placement and
+  needs the peg; a STEP is two arms on one shared stream and
+  needs only that they were measured together, which every
+  arm in this file was. Sections 1-3 and 5 are steps.
+
+1741s

@@ -1322,13 +1322,141 @@ Each of these only appears a few turns in.
   what a bad lab COSTS, inside the lab phase. Nothing in the battle will do
   it.
 
-- **BAT's NRJ Tier II is a 17-point step at Standard** - 45.5% to 28.0%,
-  great-lab, the biggest single thing in the tier table. Partly real: the
-  Modifications inflate Splice Value, and Value is the damage Target AND the
-  old Tyrant's attack dice, so one card does two jobs. Partly a modelling
-  floor: that inflation reaches the old Tyrant in full while the
-  Modifications' benefits to the Rats are flattened into damage and soak
-  numbers. **Tier II is the next thing worth pricing properly.**
+- **THE PEG NO LONGER REPRODUCES, FOUND 2026-12-08. The FIGURES are fine
+  and no family's placement has moved; what broke is that the script
+  cannot regenerate them.** `peg.LADDERS["BAT"]` is 70.5 / 50.4 / 38.5 /
+  21.2, and it is a **deliberately frozen PRE-HERO column** - see the
+  2026-12-03 entry on why it was not re-measured when the hero shipped.
+  The documented way to re-derive it is `batpeg.py 20000`, which sets
+  `PROTO_HERO=False` itself for exactly that purpose. **It now returns
+  68.5 / 46.6 / 35.8 / 18.6 instead** - off by -2.0 / -3.8 / -2.7 / -2.6,
+  three rungs outside the |off| <= 2.1 bar - confirmed by two independent
+  code paths, `batpeg.py` itself and `batii.py` section 4a, agreeing to
+  the decimal.
+  **WHAT THIS IS NOT.** It is not a moving bar. NAP's 2.1 and AoS's 2.1
+  and the hero's 2.1 are all measured against the four published numbers,
+  which have not changed, so no family's placement drifted and the
+  2026-12-02 refusal still stands on its own terms. It changes no card,
+  no rule and no mod file; the game plays exactly as it did, and nothing
+  here blocks playtesting.
+  **WHAT IT IS: the frozen row has become a historical artifact that no
+  code in the repository can now produce.** The likely cause is the
+  2026-12-03 Tyrant Attack repoint - `440a16c` and `9d230bf` - which is
+  recorded here as moving the HERO's ladder from 73.7 / 52.8 / 39.3 /
+  19.3 to 73.3 / 53.0 / 38.9 / 20.9. It moved the PRE-HERO battle too, by
+  the amounts above, and nobody re-ran `batpeg.py`. The signature fits:
+  early-wake rates barely move (4.0 / 4.7 / 4.7 / 5.1 against the
+  published 4.0 / 4.6 / 4.7 / 5.1), so setup is intact and the battle is
+  what shifted. **This is inference from the dates and the signature, not
+  a bisect** - nobody has run one.
+  **AND IT FORCES A DECISION THAT IS JON'S.** Either the target stays
+  these four numbers, in which case `peg.py` and `batpeg.py` must say in
+  writing that the row is historical and `batpeg.py 20000` is expected to
+  miss it - otherwise the next person to re-run it reads a mismatch as a
+  bug and "fixes" `peg.py`, which re-opens NAP at 3.8 and AoS at 4.2, the
+  move refused on 2026-12-02 - or the target is re-frozen at today's
+  pre-hero battle, which changes every family's |off| at once. **Do
+  neither casually.** What is NOT an option is leaving it undocumented,
+  because the trap is silent in both directions.
+  **NO OFFLINE CHECK CAN CATCH THIS**, which is why it sat for five days
+  with `check_app_sync.py` at 0 failures: its "every ladder peg.py claims
+  is findable in the file it was measured in" check passes because
+  `batpeg.txt` is a committed file, not because it still reproduces, and
+  re-deriving the row costs 80000 games.
+  **AND MIND THE SAMPLE, because it cost an hour on 2026-12-08:**
+  `batpeg.py`'s `G` DEFAULTS TO 3000. A bare `python batpeg.py` is not
+  the peg - at 3000 games Easy reads 64.5 against 68.5 at 20000 - and
+  comparing a bare run against the published row invents a six-point
+  drift that looks exactly like a harness bug. Always `batpeg.py 20000`.
+
+- **BAT'S NRJ TIER II HAS BEEN PRICED, 2026-12-08. The step is REAL, it is
+  not a modelling floor, and it is -13.7 rather than 17.** `simulation/
+  batii.py` is the measurement and `batii.txt` its output; the two dials it
+  needed are R40 and R41 in `batrev.py`, both off by default, so no shipped
+  figure moved. Nothing here is a change to a card, a rule or a number.
+  **What it costs**, Standard, great third on the normal wake, pre-hero,
+  8000 games on each of three streams:
+
+  | where the Value is read | worth |
+  | --- | --- |
+  | R2's **Experiment Target**, in the lab | about **-11** |
+  | the **wall** | about **-12** |
+  | ...the two **compounding** | about -8 of that overlap |
+  | the dice a Splice rolls back | about -2 |
+  | the exposed **graft's** own Value, paid BACK | about +8 |
+  | the six Modifications' battle **text**, paid BACK | about +7 |
+
+  **THE OLD DIAGNOSIS WAS WRONG ON BOTH HALVES.** Value's "second job" -
+  the attack dice a Splice rolls back - carries about two points, the
+  smallest of the four by a factor of five. And a forced pass does not care what the
+  Splice is worth either, the rate being flat at Value 3, 4 and 5. **The
+  half nothing had named is the LAB**: R2 sets the Target to the combined
+  Value of the top two revealed parts minus the Experiment number, so six
+  cards worth 4-5 against ordinary Upgrades' 2-4 raise the Target of every
+  Experiment they turn up in, and the lab fails 30.7% of its attempts
+  against 20.9%. The part COUNTS at Wake-Up barely move - about seven
+  grafts against a six-Splice wall either way - which is exactly what hid
+  it: the Rats arrive with the same parts, having failed half again as
+  often to get them, and a failure hands the old Tyrant the better part.
+  **The "modelling floor" is not there.** Charged against the control that
+  pays for the displacement - the six ordinary Upgrades the tier removes,
+  about 1.9 of which carry battle text of their own - the Modifications'
+  own text is worth **+7 to the Rats**. It is a credit the step already
+  includes, so crediting it more generously shrinks the step and cannot
+  explain it.
+  **THE STEP IS ROUGHLY LINEAR IN THE PRINTED VALUE**, about ten points of
+  great-lab per point on all six cards, and that is the only lever: the six
+  cards, their count and the one-for-one displacement are all printed.
+  batii.py section 5 prices four candidates - the two 5s printing as 4s is
+  the blunt one at about +9, and "a Modification counts as Value 3 for the
+  Experiment Target" is the surgical one, buying the lab half and leaving
+  the wall half. **NEITHER IS A CHANGE TO MAKE WITHOUT JON**: two move a
+  printed Value that `generator/build_nrj.py`, `rules/nrj.html` and
+  `tts/lua.lua` all carry, and two are rules rulings.
+  **AND WHETHER TO SPEND ANYTHING IS THE OPEN QUESTION, NOT THE SIZE.**
+  `rules/nrj.html` calls Tier II "the pressure peak" in as many words, so a
+  big step is the printed intent and nothing in the repository says how big.
+  Two things are worth Jon's eye. **The step is rung-dependent, and
+  which way round depends on the units.** In absolute points it is about
+  two and a half times as big at the easy end as at Nobulous (-19.4
+  against -7.8), so Tier II COMPRESSES the ladder it sits on. In relative
+  terms it inverts: it leaves Easy about seven tenths of its tier I rate
+  and Nobulous about half, so Tier II is relatively harshest at the hard
+  end. **The cause is the floor, not the lab** - the lab deals
+  `EXPERIMENTS_DEALT` cards at every rung, so the Target rise and the
+  failure rise are the same at all four and Easy simply had more to lose.
+  A repair sized off the absolute column alone will overcorrect Easy.
+  (Which of Easy and Standard is heaviest differs between the two columns,
+  so that part is not a finding.) And the campaign is what the size really bears on: NRJ is Tier
+  III only and requires BAT to be WON, so that gate is this column.
+
+- **THE WHOLE TIER BLOCK IN `batrev.py` WAS MEASURED AGAINST AN OLDER GAME,
+  and two of its tables are worse than stale.** Found while pricing Tier II;
+  the table that produced them is `batrev_tiers.txt` in the repository root,
+  an untracked working note. `tiers()` had two defects of its own, both now
+  fixed: **it never set `PROTO_HERO`**, so its rows are the pre-hero game
+  and a re-run after 2026-12-03 silently measured the hero's battle - the
+  trap `batpeg.py` was rescued from the same day, one file over - and **it
+  crashed outright on its Tier III arms**, on an `AttributeError`, so the
+  Research Note table had no runnable reproducer at all. Three findings
+  came out of re-running it, and **the last two are raised, not fixed**:
+  - **The old Easy Tier II cell was fifteen points high** - 56.2 against
+    44.0 - which no dial reproduces, `ATTACK_DICE_RIDERS` included. Its
+    wall Value was 21.5 where the re-run reads 22.5, so the parts mix moved
+    under it. It also made Easy look like the rung Tier II treated most
+    gently, when Easy is at the HEAVY end of the step - -16.2 against
+    -8.1 at Nobulous. The table in `batrev.py` is re-measured.
+  - **Questionable Methodology now reads 18.8% against a 42.9% baseline**,
+    which is -24 where the rest of Tier I sits at -2. That is the magnitude
+    the same block records Independent Funding having had and being
+    RE-PRICED for, now worn by a different card. **What it should cost is a
+    design call.**
+  - **The Tier III Note price measures about nothing** now that the table
+    runs: 25.3% at 0 Notes, 27.2% at 1, 23.9% at 2, where a third of 4000
+    games carries about 1.4 of a point. The -7.5 and -10.6 the block
+    reports are from the older game - their baseline alone is 46.5 against
+    today's 25.3. **So the Tier III loan is currently free**, which is a
+    defect of the same kind as a tier that makes its own game easier.
 
 - **BAT's Tier III Research Note reward is unmodelled**, so Tier III reads
   equal to Tier II by construction and every Tier III figure is a lower

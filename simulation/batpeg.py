@@ -41,6 +41,26 @@ import sys
 import batrev
 import peg
 
+# THE PEG IS 20000 GAMES A RUNG AND THIS DEFAULT IS NOT - PASS IT.
+# A bare `python batpeg.py` runs 3000 and is NOT the peg: the great third is
+# a third of the games, so at 3000 Easy reads 64.5 where 20000 reads 68.5.
+# Comparing a bare run against the published row invents a six-point drift
+# that looks exactly like a harness bug. That cost an hour on 2026-12-08.
+#
+# AND AS OF 2026-12-08, `batpeg.py 20000` NO LONGER REPRODUCES batpeg.txt.
+# It returns 68.5 / 46.6 / 35.8 / 18.6 against the committed 70.5 / 50.4 /
+# 38.5 / 21.2 - off -2.0 / -3.8 / -2.7 / -2.6, three rungs past the 2.1 bar.
+# batii.py section 4a agrees to the decimal, so this is the GAME having moved
+# (the likely cause is the 2026-12-03 Tyrant Attack repoint, which moved the
+# PRE-HERO battle too and was never followed by a re-run), not a bug here.
+#
+# SO DO NOT "FIX" peg.py FROM A RE-RUN, AND DO NOT OVERWRITE batpeg.txt.
+# peg.LADDERS["BAT"] is a DELIBERATELY FROZEN pre-hero column and the four
+# published numbers are what NAP's 2.1, AoS's 2.1 and the hero's 2.1 are all
+# measured against. Re-pegging to a fresh run puts NAP at 3.8 and AoS at 4.2
+# - the move refused on 2026-12-02 - and regenerating batpeg.txt destroys the
+# provenance of a row nothing else can produce. Whether the target stays
+# historical or is re-frozen is a design call; HANDOFF.md carries it.
 G = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 
 # Everything that would reproduce an older reading has to be ON, i.e. at its

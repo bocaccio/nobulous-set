@@ -7,6 +7,7 @@ python table.py              # the full cross-tab, 20,000 games per cell, ~3min
 python table.py 4000         # quicker pass
 python run_all.py            # same thing; kept as the documented entry point
 python batrev.py one         # BAT AS IT SHIPS: one seeded playthrough, named cards
+python batii.py              # what NRJ Tier II costs BAT, and where
 python batrev.py batch       # BAT as it ships: the four-rung ladder
 python bat.py                # the RETIRED printed BAT - one game on its own
 ```
@@ -41,6 +42,7 @@ figures. Read the fidelity notes before quoting anything here.
 | `batpeg.py` | measures the target from BAT as it ships - the great third on the normal wake, which is the column BAT's brief names - and asserts conservation on every game. Output in `batpeg.txt` |
 | `bathero.py` | the PROTOTYRANT HERO's ladder - one Rat, a seated red die and three moved dials - re-derived from `batrev.PROTO_HERO` and ASSERTED against every figure batrev's R37 and R38 blocks publish, so a comment fails on re-run rather than drifting. NOT the peg: `peg.LADDERS["BAT"]` is the SHIPPED battle, and `batpeg.py` SETS the pre-hero dials itself before it measures - it asserted them until 2026-12-03, which stopped being a guard and became a crash the day the hero shipped. Output in `bathero.txt` |
 | `whylose.py` | **WHAT ACTUALLY KILLS THE PROTOTYRANT** - the great third's losses split into Health, the round limit and nothing else, and then what a round that could not break its Splice was short of, straight off `batrev.forced_why`. Written 2026-12-03 because `batrev.py` and `HANDOFF.md` had both been citing a `whylose.py` that did not exist. Output in `whylose.txt` |
+| `batii.py` | **WHAT NRJ TIER II COSTS, AND WHERE IT IS CHARGED** - the -13.7 at Standard split by which of a part's FOUR readings of Value carries it, using the R40/R41 dials. R2's Experiment Target in the lab and the wall carry about half each and compound; the attack dice carry one point, and the six Modifications' own text is a credit of about +7 rather than the modelling floor it was written up as. Also re-measures the tier ladder on the peg's basis, because `batrev.tiers()` never set PROTO_HERO. Output in `batii.txt` |
 | `napends.py` | what it would cost to put NAP's two END rungs on the target - the whole menu is one Setback or one Credit at each end, because six Setback cards exist and every rung must keep one. Output in `napends.txt` |
 | `aosends.py` | the same question for AoS, whose only ladder dial is which ten of the thirty-two Programs a rung is dealt from. Reports the deal-again rate beside every win rate, since a mix that re-deals one setup in three is not a rung. Output in `aosends.txt` |
 | `aosgrid.py` | the whole AoS grid in ONE run - four rungs x four tiers, the mean of the six Technicians, 20,000 games a Technician a cell - with the deal-again rate published beside each win rate. Replaces the two merged runs the AoS third of `RESULTS.txt` used to be, and is the file `peg.py` names for AoS. Output in `aosgrid.txt` |

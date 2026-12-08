@@ -120,29 +120,91 @@ for the printed game; this module now models them too (R32-R34), with two
 Protocols re-expressed, three re-priced, and the Research Note's price
 rewritten because the printed wording charges twice here.
 
-`batrev.py tiers`, 1200 games a cell, great-lab win rate - and a tier must
-never make its own game easier:
+`batrev.py tiers`, 4000 games a cell, seed 11, PROTO_HERO off, great third
+over ALL games - and a tier must never make its own game easier:
 
     rung        none      I     II    III (0 Notes)
-    Easy       65.5%  60.2%  56.2%   56.2%
-    Standard   47.5%  45.5%  28.0%   28.0%
-    Hard       36.0%  35.0%  20.2%   20.2%
-    Nobulous   21.8%  17.5%   7.8%    7.8%
+    Easy       67.7%  60.2%  44.0%   44.0%
+    Standard   44.3%  42.9%  25.3%   25.3%
+    Hard       34.9%  33.0%  19.5%   19.5%
+    Nobulous   17.6%  14.9%   6.8%    6.8%
 
-Every rung steps down. Two things to read carefully. Tier III equals Tier
-II at 0 Notes BY CONSTRUCTION, because only the Note's price is modelled
-and not its reward - so every Tier III figure here is a lower bound. And
-Tier II is a 17-point step at Standard, the biggest single thing in the
-table, which is partly real - it inflates Splice Value, and Value is the
-Target AND the Tyrant's attack dice - and partly a modelling floor, since
-the Modifications' benefits to the Rats are flattened into damage and soak
-numbers while their Value inflation reaches the old Tyrant in full. Tier II
-is the next thing worth pricing properly.
+Every rung steps down. Tier III equals Tier II at 0 Notes BY CONSTRUCTION,
+because only the Note's price is modelled and not its reward - so every
+Tier III figure here is a lower bound.
+
+THIS TABLE REPLACED ONE THAT NO LONGER REPRODUCED, 2026-12-08, and two of
+the three reasons were defects in tiers() rather than drift:
+
+  * IT NEVER SET PROTO_HERO. The old rows were measured while the default
+    was False; the hero shipped on 2026-12-03 and the default went True, so
+    a re-run silently measured the hero's battle - the same trap batpeg.py
+    was rescued from that day, one file over. tiers() sets the pre-hero
+    dials itself now, because peg.LADDERS["BAT"] is the pre-hero battle and
+    a tier table is read against it.
+  * IT CRASHED ON ITS TIER III ARMS, on an AttributeError, so the Research
+    Note table below had no runnable reproducer at all. See last_committed
+    in Game.__init__ for the path and why 0 cannot change a decision.
+  * AND THE OLD EASY TIER II CELL WAS FIFTEEN POINTS HIGH - 56.2 against
+    44.0 - which no dial reproduces, ATTACK_DICE_RIDERS included. Its wall
+    Value was 21.5 where this run reads 22.5, so the parts mix moved under
+    it: it is an older game, not a worse sample. It also made Easy look
+    like the rung Tier II treated most gently, when Easy is at the HEAVY
+    end of the step: -16.2 above, against -8.1 at Nobulous. Which of Easy
+    and Standard is heaviest depends on the column - Standard is -17.6
+    here and Easy the larger step on the pegged column batii.py uses - so
+    the finding is the light end, not a ranking: in ABSOLUTE points
+    Tier II compresses the rung ladder, taking about two and a half times
+    as much from the easy end as from Nobulous. IN RELATIVE TERMS IT
+    INVERTS - it leaves Easy about seven tenths of its tier I rate and
+    Nobulous about half - and the cause of both is the FLOOR, not the lab:
+    the lab deals EXPERIMENTS_DEALT cards at every rung, so Easy's longer
+    clock buys rounds and not Experiments, and the Target rise and the
+    failure rise are the same at all four rungs. Easy loses more points
+    only because Easy had more to lose. batii.py section 4 measures it.
+
+AND TIER II IS NOT A MODELLING FLOOR. batii.py prices it at Standard,
+8000 games on each of three streams: -13.7 on the pegged column, and -14.8
+on this table's own all-games column, against the -17.5 the old table
+showed - which was one stream of 1200, and the missing points are that
+draw. Mind which column a step is quoted on; the two are not comparable.
+Of that -13.7:
+
+    R2's EXPERIMENT TARGET, in the lab          about -11
+    the wall                                    about -12
+    ...of which the two COMPOUNDING             about  +8 of the overlap
+    the dice a Splice rolls back                about  -2
+    the exposed graft's own Value, paid BACK    about  +8
+    the six Modifications' battle text, BACK    about  +7
+
+So Value's "second job" - the attack dice - carries two points, the
+smallest of the four by a factor of five, and the half nothing had named
+is the lab: the Target is the combined Value of the top
+two revealed parts minus the Experiment number, so six cards worth 4-5
+raise the Target of every Experiment they turn up in, and the lab fails
+20.9% of its attempts against 30.7%. The part COUNTS at Wake-Up barely
+move - seven grafts against a six-Splice wall either way - which is what
+hid it: the Rats arrive with the same parts, having failed half again as
+often to get them, and a failure hands the old Tyrant the better part.
+    THE TEXT IS A CREDIT THE STEP ALREADY INCLUDES, measured against the
+control that charges the displacement rather than against Tier I. Crediting
+it more generously shrinks the step and cannot explain it.
 
 The price of a Research Note, Standard, NOTE_PRICE "choice", with two of
 the six rewards modelled (R35) and 1500 games an arm. A claimed Note counts
 for the finale whether or not it is cashed in, so HOARD is the campaign's
-reading and SPEND is this game's:
+reading and SPEND is this game's.
+
+AND THIS TABLE HAD NO RUNNABLE REPRODUCER UNTIL 2026-12-08, because
+tiers() crashed before it printed - see last_committed in Game.__init__.
+Now that it runs, the price measures about NOTHING: 25.3% at 0 Notes,
+27.2% at 1 and 23.9% at 2, 4000 games an arm, where a third of 4000
+carries about 1.4 of a point. The -7.5 and -10.6 this block reports below,
+and the 46.5 / 39.0 / 28.4 row further down, are from the older game -
+their baseline alone is 46.5 against today's 25.3. SO THE TIER III LOAN IS
+CURRENTLY FREE, which is a defect of the same kind as a tier that makes its
+own game easier, and it is the open item the Note's price already was.
+RAISED, NOT RE-PRICED HERE: batii.py is about Tier II.
 
     Notes claimed        0        1        2
     hoard, great lab 29.0%    21.4%    20.2%
@@ -215,7 +277,21 @@ is the default for that reason.
 
 TIER I is implemented with two Protocols re-expressed (R33) and three
 re-priced. Standard rung, 1500 games an arm, great-lab win rate against a
-46.8% baseline - a tier must INTERFERE, so every entry should be down:
+46.8% baseline - a tier must INTERFERE, so every entry should be down.
+
+THIS TABLE IS FROM THE SAME STALE RUN AS THE TIER II ONE ABOVE, AND ONE
+CELL IN IT IS NOW A DESIGN PROBLEM. Re-run at 4000 games on the same seed,
+pre-hero, every arm lands within about 3 points of its row except one:
+QUESTIONABLE METHODOLOGY READS 18.8% AGAINST A 42.9% BASELINE, which is
+-24 where the rest of the tier sits at -2. That is the magnitude this very
+block records Independent Funding having had and being RE-PRICED for, and
+it is now worn by a different card. It is raised and not touched here: the
+figures below are what the cards were priced against, and what the card
+should cost is Jon's call, not a re-measurement's.
+  (The drift is not in these dials. The same three arms come back
+identical from HEAD's copy of this file and from the working one, so R40
+and R41 did not cause it; something between that run and 2026-12-03's
+Tyrant Attack repoint did.)
 
     no module                  46.8%
     (random of the six)        44.8%    -2.0
@@ -243,12 +319,18 @@ inside noise of neutral but is the weakest card in the tier.
 
 TIER II lands the right way round by itself. The six Unauthorized
 Modifications are Value 4/4/5/4/5/4 against ordinary Upgrades' 2-4, so the
-tier inflates the part pool's Value without changing the wall's COUNT -
-the wall stays about 6 Splices and its total Value goes 19.3 -> 22.7 - and
-Value favours the old Tyrant asymmetrically, since a Splice's Value is both
-the Target to meet in one blow and the dice it rolls back. Their ownership
-text needed the R34 rulings, because every clause reads "while held"
-against a Rat.
+tier inflates the part pool's Value without changing the wall's COUNT - the
+wall stays about 6 Splices and its total Value goes 19.5 -> 22.7. Their
+ownership text needed the R34 rulings, because every clause reads "while
+held" against a Rat.
+    WHERE THAT INFLATION IS CHARGED IS NOT WHERE THIS BLOCK USED TO SAY.
+It said Value favours the old Tyrant because a Splice's Value is both the
+Target to meet in one blow and the dice it rolls back. The dice are worth
+about a point: flatten them and the step does not move. The Value that
+decides the tier is read in the LAB, in R2's Experiment Target, and the
+rest is the wall - about half each, compounding. A forced pass does not
+care what the Splice is worth either; the rate is flat at Value 3, 4 and 5.
+batii.py is the measurement and the R40/R41 dials are what it uses.
 
 
 -----------------------------------------------------------------------
@@ -1189,6 +1271,40 @@ MOD_RECOVER_BONUS = 2
 GRAFT_EFFECT_BONUS = dict((n, 1) for n in
                           list(GRAFT_DAMAGE) + list(GRAFT_SOAK))
 
+
+def mod_text(name):
+    """Is this part's R34 text live? True for everything but a
+    Modification while MOD_TEXT is off. Every read of the damage, soak
+    and drawback tables goes through here, so the dial cannot be
+    half-applied - which is how PROTOCOL_EFFECTS used to gate one of
+    the six and none of the other five.
+    """
+    return MOD_TEXT or name not in MOD_SET
+
+
+def graft_damage(name):
+    return GRAFT_DAMAGE.get(name, 0) if mod_text(name) else 0
+
+
+def splice_damage(name):
+    return SPLICE_DAMAGE.get(name, 0) if mod_text(name) else 0
+
+
+def graft_soak(name):
+    return GRAFT_SOAK.get(name, 0) if mod_text(name) else 0
+
+
+def graft_effect_bonus(name):
+    return GRAFT_EFFECT_BONUS.get(name, 0) if mod_text(name) else 0
+
+
+def has_modelled_text(name):
+    """Does this part carry battle text this module actually resolves?
+    False for a Modification with MOD_TEXT off, which is what makes
+    forced_unmodelled honest under the dial.
+    """
+    return mod_text(name) and (name in GRAFT_DAMAGE or name in GRAFT_SOAK)
+
 # ======================= THE NRJ OVERLAY MODULES ========================
 # Tiers are not difficulty: I Agenda, II Contamination, III Exploitation,
 # each including the ones before. bat.py models all three for the PRINTED
@@ -1205,6 +1321,48 @@ MOD_NAMES = ["Extra Limbs", "Secondary Brain", "Adrenal Gland",
              "Bone Plating", "Redundant Organs", "Hypermetabolism"]
 MOD_VALUES = [4, 4, 5, 4, 5, 4]
 MOD_CATS = ["Mobility", "Senses", "Power", "Defense", "Defense", "Senses"]
+MOD_SET = frozenset(MOD_NAMES)
+
+# R40: THE TWO DIALS THAT SPLIT TIER II INTO ITS HALVES, for batii.py.
+# The tier does two things at once - it raises the part pool's VALUE and
+# it adds six cards with battle TEXT - and until these existed neither
+# could be measured on its own. Both default to the shipped tier, so no
+# published figure moves.
+#   MOD_TEXT False    the six print no battle text: no damage, no soak,
+#                     no drawback, no last stand, no recovery, and no
+#                     policy nod in graft_score. Tier II is its Value
+#                     alone.
+#   MOD_VALUE_FLAT n  every Modification is worth n instead of
+#                     4/4/5/4/5/4. At 3, the ordinary Upgrades' mean,
+#                     Tier II is its text alone.
+MOD_TEXT = True
+MOD_VALUE_FLAT = 0
+# R41: AND THE ONE THAT SEPARATES THE TIER'S TWO TARGETS. A part's
+# Value is read in four places - R2's EXPERIMENT Target in the lab, the
+# Splice Value a blow must meet, the dice that Splice rolls back, and the
+# exposed graft's dice cap - and only the first is a lab reading. Set this
+# to n and a Modification counts as n for the Experiment Target alone,
+# keeping its printed Value everywhere else. 0 is off: the printed Value is
+# read everywhere, which is the shipped tier and the printed rule.
+#   IT CARRIES ABOUT ELEVEN OF TIER II'S FOURTEEN POINTS, with the wall
+# carrying the rest and the two compounding - batii.py section 3.
+#   THIS COMMENT SAID "THE WHOLE OF THE STEP" UNTIL IT WAS MEASURED
+# PROPERLY, and the reason is worth keeping: the first read of this dial
+# was 150 games, where it moved the great third not at all and the lab's
+# failure rate by ten points, which looked like a clean answer in the
+# other direction. 150 games is 44 in a third and carries about 7 points.
+# Nothing under three streams at a real sample is a finding in this model,
+# and that is written down twice elsewhere in this file.
+MOD_TARGET_VALUE = 0
+# ...and the two that split it by WHO HOLDS THE PART. The same Value
+# is the Splice a blow must meet and the dice that Splice rolls back
+# when the old Tyrant holds it, and the exposed graft's dice cap, its
+# destruction threshold and its R24 cash-in when the Prototyrant does.
+# Conservation ties the two - the wall is the complement of the grafts
+# - so a Value that rises rises on both sides at once, and the only
+# way to see which side the tier is charged on is to hold one still.
+MOD_WALL_VALUE = 0
+MOD_GRAFT_VALUE = 0
 
 # Tier I, from the same file's PROTOCOLS.
 PROTOCOL_NAMES = ["Cross-Contamination", "Shared Equipment Budget",
@@ -1396,7 +1554,7 @@ def part_value(card):
     if card[0] == "s":
         return SPECIMEN_VALUE
     if card[0] == "m":
-        return MOD_VALUES[card[1]]
+        return MOD_VALUE_FLAT or MOD_VALUES[card[1]]
     return UPGRADE_VALUES[card[1]]
 
 
@@ -1420,9 +1578,30 @@ def is_specimen(card):
     return card[0] == "s"
 
 
+def role_value(card, role):
+    """A part's Value in the hands it is actually in. Identical to
+    part_value unless one of the two role dials is set; see R41.
+    """
+    if card[0] == "m":
+        if role == "wall" and MOD_WALL_VALUE:
+            return MOD_WALL_VALUE
+        if role == "graft" and MOD_GRAFT_VALUE:
+            return MOD_GRAFT_VALUE
+    return part_value(card)
+
+
+def target_value(card):
+    """The Value R2's combined Target reads. Identical to part_value
+    unless MOD_TARGET_VALUE is set; see R41.
+    """
+    if card[0] == "m" and MOD_TARGET_VALUE:
+        return MOD_TARGET_VALUE
+    return part_value(card)
+
+
 def graft_score(card):
     """Policy value of a part as a GRAFT: its dice cap plus a nod to text."""
-    return part_value(card) + GRAFT_EFFECT_BONUS.get(part_name(card), 0)
+    return part_value(card) + graft_effect_bonus(part_name(card))
 
 
 class Die(object):
@@ -1446,12 +1625,18 @@ class Rat(object):
 
 
 class Part(object):
-    """A part once it is installed or reclaimed: Value plus identity."""
-    __slots__ = ("value", "name", "cat", "card", "dmg")
+    """A part once it is installed or reclaimed: Value plus identity.
 
-    def __init__(self, card):
+    `role` is "graft" when the Prototyrant holds it and "wall" when the
+    old Tyrant does, and it is read for one purpose only: R41's two
+    dials, which are off, so every shipped Part is worth part_value.
+    """
+    __slots__ = ("value", "name", "cat", "card", "dmg", "role")
+
+    def __init__(self, card, role="graft"):
         self.dmg = 0          # R23: damage standing on an exposed Splice
-        self.value = part_value(card)
+        self.role = role
+        self.value = role_value(card, role)
         self.name = part_name(card)
         self.cat = part_cat(card)
         self.card = card
@@ -1516,8 +1701,33 @@ class Game(object):
         # show two Splices. The ladder is pegged to the normal wake.
         self.early_wake = False
         self.experiments = 0
+        # The lab side, for batii.py: the Target as the rules state it
+        # (after a Protocol, before the active Rat's ability) and how
+        # many attempts failed. Reporting only - nothing reads them.
+        self.target_sum = 0
+        self.exp_fails = 0
 
         self.last_active = None
+        # ZERO_DICE_NO_GRAFT's guard in assign() reads this, and until
+        # 2026-12-08 only attempt() and start_battle() ever set it - so
+        # `batrev.py tiers` DIED on its Tier III arms with
+        # AttributeError, which is why the Research Note table in this
+        # module's docstring had no runnable reproducer.
+        #   THE PATH: attempt() returns at once when the Target is 0,
+        # before it records what was committed, and Methodological
+        # Optimization (R8) is the only thing that makes a Target 0.
+        # If that Experiment is the FIRST of a game and a Note is
+        # claimed on it, assign() flips ok to False to charge the debt
+        # (R31, NOTE_PRICE "choice") and then reads a field nothing had
+        # written. About 0.2% of Tier III games, so a cell of 1500 is a
+        # coin flip and the seed decided whether the table printed.
+        #   AND 0 CANNOT CHANGE A DECISION, which is why this is a fix
+        # and not a dial: the guard it feeds also requires eff !=
+        # "methodology", and a 0 Target only ever comes FROM
+        # methodology - TARGET_FLOOR is 1 and every other adjustment
+        # floors at it - so every game that used to crash here now
+        # takes the branch it would have taken anyway.
+        self.last_committed = 0
         self.banished = 0
         self.tool_kept = 0         # Rummage B: borrowed dice returned ready
         self.face_used = set()     # R37: which face effects are spent
@@ -1704,10 +1914,10 @@ class Game(object):
 
         # ---- R2 / R6: the Target
         if len(parts) >= 2:
-            pair = sorted(parts, key=part_value, reverse=True)[:2]
-            combined = sum(part_value(p) for p in pair)
+            pair = sorted(parts, key=target_value, reverse=True)[:2]
+            combined = sum(target_value(p) for p in pair)
         else:
-            combined = part_value(parts[0])
+            combined = target_value(parts[0])
         target = max(TARGET_FLOOR, combined - number)
         spec_test = all if PROCURE_ALL_SPECIMENS else any
         if (PROTOCOL_EFFECTS and self.protocol == "Questionable Procurement"
@@ -1745,7 +1955,10 @@ class Game(object):
                   and len(self.available(rat)) >= FUNDING_SPARE):
                 paid = self.tax_dice(rat, FUNDING_DICE, "blue")
                 self.say("  Independent Funding: %d dice exhausted.", paid)
+        self.target_sum += target
         ok = self.attempt(rat, target, eff, parts)
+        if not ok:
+            self.exp_fails += 1
         self.say("  -> %s", "SUCCESS" if ok else "FAILURE")
         if self.tier >= 3:
             self.note_claim(ok)                       # R35
@@ -1903,7 +2116,8 @@ class Game(object):
         return min(3, n // 2 if BORROW_BANDS else n)
 
     def borrow_for(self, rat, need):
-        if PROTOCOL_EFFECTS and self.holds_mod(MOD_NO_BORROW):
+        if (PROTOCOL_EFFECTS and mod_text(MOD_NO_BORROW)
+                and self.holds_mod(MOD_NO_BORROW)):
             return None                               # R34: Extra Limbs
         allowed = bat.BORROWABLE[self.borrow_row()]
         pool = [(o, d) for o in self.rats if o is not rat and not o.down
@@ -2213,9 +2427,10 @@ class Game(object):
 
         # R34: Adrenal Gland runs the Prototyrant one Health short, and
         # Redundant Organs is good for one save.
-        if self.holds_mod(MOD_HP_COST):
+        if mod_text(MOD_HP_COST) and self.holds_mod(MOD_HP_COST):
             self.shared_hp -= 1
-        self.last_stand = self.holds_mod(MOD_LAST_STAND)
+        self.last_stand = (mod_text(MOD_LAST_STAND)
+                           and self.holds_mod(MOD_LAST_STAND))
 
         # R38: one Rat fights, so the four printed RECs stop being a
         # roster. Flattened HERE and not in Rat.__init__ so the lab phase
@@ -2232,7 +2447,8 @@ class Game(object):
         self.opening_dice = len(self.shared_available())
 
         # The wall: undrawn parts plus everything reclaimed.
-        wall = [Part(c) for c in self.tyrant_deck + self.tyrant_discard]
+        wall = [Part(c, "wall")
+                for c in self.tyrant_deck + self.tyrant_discard]
         self.rng.shuffle(wall)
         self.splices = wall
         self.graft_pile = list(self.grafts)
@@ -2252,6 +2468,12 @@ class Game(object):
         #   "cap"    the graft Value capped them, though the pool had enough
         #   "pool"   not enough dice existed at all, cap or no cap
         self.forced_why = collections.Counter()
+        # ...and the same question asked of the SPLICE rather than of
+        # the Rats: rounds faced, and rounds that could not be broken,
+        # indexed by the front Splice's printed Value. batii.py reads
+        # them; nothing else does.
+        self.rounds_by_value = collections.Counter()
+        self.unbreakable_by_value = collections.Counter()
         self.forced_unmodelled = 0
         self.graft_aside = []
         self.graft_picked = collections.Counter()
@@ -2323,7 +2545,7 @@ class Game(object):
             return top
         if RED_OR_ABILITY and any(d.color == "red" for d in dice):
             return top
-        return top + GRAFT_DAMAGE.get(graft.name, 0)
+        return top + graft_damage(graft.name)
 
     def may_use_red(self, rat):
         """The Experiment phase's rule, unchanged: the active Rat commits Red
@@ -2339,7 +2561,7 @@ class Game(object):
         the method reads as what it is; bathero.py asserts dropping it
         changes nothing.
         """
-        if (self.exposed is not None
+        if (self.exposed is not None and mod_text(MOD_NO_RED)
                 and self.exposed.name == MOD_NO_RED):
             return False                              # R34: Secondary Brain
         if PROTO_HERO and self.in_battle:
@@ -2431,6 +2653,7 @@ class Game(object):
         # decision below reads `need`; the retaliation still reads the
         # Splice's printed Value, which sets its attack dice.
         need = splice.value - splice.dmg if PARTIAL_DAMAGE else splice.value
+        self.rounds_by_value[splice.value] += 1
         # AN ACTIVE RAT EACH BATTLE TURN, chosen exactly as in the Experiment
         # phase - the sort prefers whoever holds Red, which is why Red moves
         # to a NON-ACTIVE Rat at the end of the round. This has to happen
@@ -2509,6 +2732,7 @@ class Game(object):
 
         if not viable:
             self.unbreakable += 1
+            self.unbreakable_by_value[splice.value] += 1
             cls_cap = DIRECT_CAP if use_direct else cap
             if self.ceiling(avail[:cls_cap], graft) >= need:
                 why = "colour"
@@ -2517,8 +2741,7 @@ class Game(object):
             else:
                 why = "pool"
             self.forced_why[why] += 1
-            if graft is not None and graft.name not in GRAFT_DAMAGE \
-                    and graft.name not in GRAFT_SOAK:
+            if graft is not None and not has_modelled_text(graft.name):
                 # The card has printed battle text this module does not
                 # model, so the real game might have resolved the round.
                 self.forced_unmodelled += 1
@@ -2577,7 +2800,7 @@ class Game(object):
                 dmg += roll(d.color, self.rng)
             if (graft is not None and not use_direct
                     and not (used_red and RED_OR_ABILITY)):
-                dmg += GRAFT_DAMAGE.get(graft.name, 0)
+                dmg += graft_damage(graft.name)
             for d in dfee:
                 d.zone = "aside"      # invisible to both pools this round
                 self.direct_fee += 1
@@ -2640,7 +2863,7 @@ class Game(object):
         draws = min(SPLICE_ATTACK_DICE or splice.value, len(self.bag))
         hits = sum(roll(d.color, self.rng) for d in self.bag[:draws])
         if not broke:
-            hits += SPLICE_DAMAGE.get(splice.name, 0)
+            hits += splice_damage(splice.name)
         direct = 0
         target = rat
         if card == 0:
@@ -2696,7 +2919,7 @@ class Game(object):
         # ---- recovery pass payout (R20)
         if want_pass:
             n = rat.rec + PASS_RECOVERY_BONUS
-            if graft is not None:                     # R34
+            if graft is not None and mod_text(graft.name):   # R34
                 if graft.name == MOD_PASS_PENALTY:
                     n -= 1                            # Bone Plating, -1 REC
                 elif graft.name == MOD_RECOVER:
@@ -2780,7 +3003,7 @@ class Game(object):
             self.hurt(rat, direct)
         if graft is not None:
             if not no_ability:
-                hits = max(0, hits - GRAFT_SOAK.get(graft.name, 0))
+                hits = max(0, hits - graft_soak(graft.name))
             thresh = DEFENCE_FLAT or graft.value            # R28
             if (hits >= thresh and PROTO_FACE == "PH3"
                     and "PH3" not in self.face_used):
@@ -3174,16 +3397,33 @@ def tiers(games=1500):
     A tier must never make its game EASIER - nrj.html records NAP's Tier I
     doing exactly that and being fixed for it - so the test is that each
     rung's great-lab rate falls as the tiers stack.
+
+    THE PRE-HERO DIALS ARE SET HERE, AND WERE NOT UNTIL 2026-12-08.
+    This function was written while PROTO_HERO defaulted False, so the
+    table in this module's docstring is the pre-hero game; the hero
+    shipped on 2026-12-03 and the default went True, so a re-run
+    measured the hero's battle instead and answered a different
+    question without saying so. That is the same trap batpeg.py was
+    rescued from the same day. Pre-hero is the right basis because
+    peg.LADDERS["BAT"] is, and a tier table is read against it.
+
+    AND THE COLUMN IS THE GREAT THIRD OVER ALL GAMES, early wake
+    included - batpeg.py's "GREAT", not its "GREAT|nml", which is the
+    pegged one and runs about a point higher. batii.py prints the
+    normal-wake column, and the two must not be mixed in one sentence.
     """
-    global TIER, PROTOCOL_PICK, NOTES_CLAIMED
-    was = (TIER, PROTOCOL_PICK, NOTES_CLAIMED)
+    global TIER, PROTOCOL_PICK, NOTES_CLAIMED, PROTO_HERO, PROTO_FACE
+    was = (TIER, PROTOCOL_PICK, NOTES_CLAIMED, PROTO_HERO, PROTO_FACE)
+    PROTO_HERO, PROTO_FACE = False, None
     print("THE NRJ TIERS. Deck %d, rounds %s, Proto HP %d, GRAFT_REVEAL %d,"
           % (PARTS_AT_SETUP["Standard"],
              "/".join(str(ROUND_LIMITS[l]) for l in LEVELS),
              SHARED_HP_START, GRAFT_REVEAL))
-    print("%d games a cell. Tier III is shown at 0 Notes claimed; the price"
+    print("%d games a cell, seed 11, PROTO_HERO off. Tier III is shown at"
           % games)
-    print("of claiming is the second table.")
+    print("0 Notes claimed; the price of claiming is the second table.")
+    print("greatW is the great third over ALL games, not the normal-wake")
+    print("column peg.LADDERS[\"BAT\"] uses - see batii.py.")
     print("")
     print("%-10s %-7s %6s %6s %6s %6s   %5s %5s"
           % ("rung", "tier", "win%", "poorW", "midW", "greatW", "wall",
@@ -3252,7 +3492,7 @@ def tiers(games=1500):
                      100.0 * sum(1 for x in rows if x[1]) / f,
                      r[0], r[2], gr / f, wl / f))
     finally:
-        TIER, PROTOCOL_PICK, NOTES_CLAIMED = was
+        TIER, PROTOCOL_PICK, NOTES_CLAIMED, PROTO_HERO, PROTO_FACE = was
     print("")
     print("A tier that RAISES its rung's great-lab rate is a bug, not a"
           " flavour.")
