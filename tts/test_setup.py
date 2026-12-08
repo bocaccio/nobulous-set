@@ -1813,13 +1813,17 @@ def in_the_bag_assertions():
     #   AND FOUR AGAIN SINCE THE HERO, caught 2026-12-04. The
     # Prototyrant Systems pair joined IN_THE_BAG when the hero shipped
     # and this list did not move with it, so the suite has been one
-    # assertion down ever since. IN_THE_BAG is the side that is right,
-    # and for the Wake-Up card's reason rather than the Final Exams':
-    # the pair is HANDED TO THE PLAYER IN WORDS, not dealt. WHICH face
-    # is in play is read off the sides the Lab Rats were set to in the
-    # lab, and the script never saw those chosen - so there is no
-    # deckOut for it anywhere and the battle overlay says it instead.
-    # check_app_sync carries it in BY_HAND for exactly that.
+    # assertion down ever since.
+    #   THE PAIR IS STILL IN THE BAG HERE AND NO LONGER BY HAND, from
+    # 2026-12-08: it is the Final Exams' case now and not the Wake-Up's.
+    # The SETUP still leaves it alone - which is all this function
+    # asserts - and the BATTLE button deals it, face up, into the slot
+    # the first Rat left, exactly as it deals the Tyrant Attacks. It
+    # was handed over in words until then, because which face is in
+    # play is read off the sides the Lab Rats were set to in the lab
+    # and the script never saw those chosen; dealing BOTH cards needs
+    # no such guess, so check_app_sync's BY_HAND is down to the
+    # Wake-Up alone.
     want("four decks are declared as staying in the bag", bagged,
          ["Final Exams", "Prototyrant Systems (A / B)",
           "Tyrant Attacks", "Wake-Up"])
@@ -4542,6 +4546,104 @@ def pool_assertions():
          sorted(c.name for c in bag.kids), ["Experimental Protocol 1"])
 
 
+def wakeup_gather_assertions():
+    """What the Wake-Up shuffles back into the Tyrant's deck, and what it
+    must leave where it lies.
+
+    rules/bat.html, under Wake-Up, in this order: "If another Splice was
+    revealed this turn, add it to the set of Retained Splices. Combine
+    any remaining cards in the Carcass deck with the Retained Splices.
+    Shuffle them to form a face-down deck of Tyrant Splices."
+
+    THREE PLACES, AND ONLY TWO OF THEM MOVE. The deck and the retained
+    pile were gathered from the start; the REVEAL SPACE was not swept
+    until 2026-12-08, so a Splice showing at the instant the Wake-Up
+    turned stayed on the felt for the whole battle and the Tyrant
+    fought a deck one card short. Nothing here ran the gather before
+    then - the BAT space check asserts only that the piles are DRAWN,
+    "because Wake-Up gathers them by place", which is a claim about
+    the felt and not about the sweep.
+
+    AND THE DESTROYED PILE MUST NOT JOIN THEM. batSpliceTrashX is
+    "what left the game this way" (2026-11-30). The rule combines the
+    Carcass deck and the Retained Splices and says nothing about a
+    Splice an attack destroyed, so "every Splice that was not grafted"
+    is the wrong generalisation - it hands the Tyrant back the cards
+    the Rats paid to destroy. That is the assertion most likely to be
+    broken by someone widening the sweep, which is why it is here.
+    """
+    w, g = start("Standard", 0, Panel())
+    g.setupBAT()
+    drain(w)
+    wz = float(g.batRowZ(int(g.BAT_DECK_ROW)))
+    tz = float(g.batRowZ(int(g.BAT_TRASH_ROW)))
+    deck_x = float(g.batTyrantDeckX())
+
+    def loose(gid, x, z):
+        o = Obj(w, gid, "Splice 9")
+        o.pos = (x, 1.0, z)
+        w.table[gid] = o
+        return o
+
+    shown = loose("shown", float(g.batTyrantShowX()), wz)
+    kept = loose("kept", deck_x, tz)
+    gone = loose("gone", float(g.batSpliceTrashX()), tz)
+    g.shuffleSplices()
+    drain(w)
+
+    def at(o):
+        return (round(o.pos[0], 2), round(o.pos[2], 2))
+
+    onto = (round(deck_x, 2), round(wz, 2))
+    want("the Splice the carcass was showing is shuffled back in",
+         at(shown), onto)
+    want("...and so is a retained Splice", at(kept), onto)
+    want("...and a DESTROYED Splice is left where it died",
+         at(gone), (round(float(g.batSpliceTrashX()), 2), round(tz, 2)))
+
+
+def battle_rats_assertions():
+    """The Rats leave the table and the Systems pair takes the first slot.
+
+    THE BATTLE SAID BOTH AND DID NEITHER. "THE LAB RATS LEAVE THE
+    TABLE: the Prototyrant fights alone, there is no active Rat, the
+    Recovery die is not used, and Rat abilities are silent" has been in
+    the battle message since the hero shipped on 2026-12-03, and the
+    four cards sat on ROW_CHAR through the whole fight. The Systems
+    pair was in the bag and nothing dealt it, so the card the battle is
+    played off was nowhere on the table - "nothing shows up", at Jon's
+    table, 2026-12-08.
+
+    THIS IS THE FIRST TEST TO PRESS THE BUTTON. Every other BAT
+    assertion stops at the setup, which is why a printed promise could
+    go five days without an implementation and no assertion moved.
+
+    THE DICE ARE NOT CHECKED HERE and must not be swept with the cards:
+    "Combine all dice from the four Rats, available and exhausted
+    alike" is the next step of the battle, so the cards go and the dice
+    stay. battle_dice_assertions owns that.
+    """
+    w, g = start("Standard", 0, Panel())
+    g.setupBAT()
+    drain(w)
+    rats = [o for o in w.table.values()
+            if str(o.name).startswith("Lab Rat")]
+    want("the setup puts four Rat cards out", len(rats), 4)
+
+    g.startBattle()
+    drain(w)
+    want("the battle takes every Rat card off the table",
+         sorted(str(o.name) for o in w.table.values()
+                if str(o.name).startswith("Lab Rat")), [])
+    want("...without a Lua error", [e for e in w.errors], [])
+    sysat = sorted((round(o.pos[0], 2), round(o.pos[2], 2))
+                   for o in w.table.values()
+                   if str(o.name).startswith("Prototyrant Systems"))
+    want("...and deals the Systems pair where the first Rat stood",
+         sysat, [(round(float(g.batRatX(1)), 2),
+                  round(float(g.batRatZ(1)), 2))])
+
+
 def gather_assertions():
     """A refused merge must not leave a card lying in the band.
 
@@ -4673,6 +4775,8 @@ def main():
     covered_assertions()
     rules_assertions()
     panel_game_assertions()
+    wakeup_gather_assertions()
+    battle_rats_assertions()
     gather_assertions()
     char_bag_assertions()
     carry_assertions()

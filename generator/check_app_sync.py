@@ -4359,11 +4359,18 @@ _dealt_by_finale = [d for d in _bagged
 # put that may not land. It is named here so that staying in the bag is a
 # DECISION rather than a deck somebody forgot, and the setup has to say
 # so out loud.
-# The Prototyrant Systems cards joined it on 2026-12-03. WHICH face is in
-# play is read off the sides the Lab Rats were set to in the lab, and the
-# script never saw those chosen - the same reason it cannot pick up the three
-# Assemblies at the AoS finale. So the battle overlay says it in words.
-BY_HAND = {"Wake-Up", "Prototyrant Systems (A / B)"}
+# THE PROTOTYRANT SYSTEMS CARDS WERE IN HERE AND LEFT ON 2026-12-08.
+# They joined on 2026-12-03 because WHICH face is in play is read off the
+# sides the Lab Rats were set to in the lab and the script never saw those
+# chosen - so the battle overlay said it in words and nothing was dealt.
+# What that looked like at the table was the card the whole battle is
+# played off being nowhere on it. The battle button now deals BOTH and
+# lets the player take the one those sides call for, which needs no
+# guess at the face, so the pair is an ordinary finale deal and this
+# list is back to the one card nobody can deal: the Wake-Up's packet is
+# three deep, row 1 is full at Tier III, and TTS deck surgery at setup
+# is the least reliable thing in lua.lua.
+BY_HAND = {"Wake-Up"}
 check("every deck that waits in a box is dealt by a finale or handed "
       "to the player in words",
       sorted(set(_bagged) - set(_dealt_by_finale) - BY_HAND) == [],

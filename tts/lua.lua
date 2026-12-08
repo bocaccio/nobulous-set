@@ -4062,8 +4062,29 @@ function shuffleSplices()
   local wx, wz = batTyrantDeckX(), batRowZ(BAT_DECK_ROW)
   local wall = batCardsOn(wx, wz)
   local back = batCardsOn(batTyrantDeckX(), batRowZ(BAT_TRASH_ROW))
+  -- AND WHAT THE CARCASS WAS SHOWING WHEN THE WAKE-UP TURNED, which
+  -- nothing swept until 2026-12-08. rules/bat.html says it under
+  -- Wake-Up, in this order: "If another Splice was revealed this turn,
+  -- add it to the set of Retained Splices. Combine any remaining cards
+  -- in the Carcass deck with the Retained Splices. Shuffle them to
+  -- form a face-down deck of Tyrant Splices." The deck and the
+  -- retained pile were both already here; the REVEAL space was not,
+  -- so a Splice showing at the moment the Wake-Up turned sat on the
+  -- felt for the whole battle and the Tyrant fought with a deck one
+  -- card short. It is a WIDE space - "the two Splices its carcass
+  -- reveals" - so it takes BAT_WIDE_HW and not the default box.
+  --
+  -- THE DESTROYED PILE IS NOT IN THIS LIST AND MUST NOT JOIN IT.
+  -- batSpliceTrashX is "what left the game this way" (2026-11-30):
+  -- the rule above combines the Carcass deck and the Retained
+  -- Splices, and says nothing about a Splice an attack destroyed,
+  -- because a destroyed Splice is gone. "Every Splice that was not
+  -- grafted" is the WRONG generalisation - it would hand the Tyrant
+  -- back the cards the Rats paid to destroy.
+  local shown = batCardsOn(batTyrantShowX(), wz, BAT_WIDE_HW)
   local n = 0
   for _, o in ipairs(wall) do n = n + count(o) end
+  for _, o in ipairs(shown) do table.insert(back, o) end
   for _, o in ipairs(back) do
     o.setLock(false)
     o.setRotation(FACEDOWN)
@@ -4265,7 +4286,54 @@ function startBattle()
              or PROTO_HP
   local spliced, grafts = 0, 0
   local tyrant, swept, short, stayed = 0, 0, {}, 0
+  local ratsOut = 0
   step(function() clearBoxes(batBattleBoxes()) end)
+  -- THE RATS LEAVE THE TABLE, WHICH THIS BUTTON HAS SAID SINCE THE
+  -- HERO SHIPPED AND NEVER DID. rules/bat.html: "THE LAB RATS LEAVE
+  -- THE TABLE: the Prototyrant fights alone, there is no active Rat,
+  -- the Recovery die is not used, and Rat abilities are silent." The
+  -- four cards stayed on ROW_CHAR anyway, so the table went on showing
+  -- four Rats whose abilities are silent and a Recovery die that is
+  -- not used. Jon's call, 2026-12-08.
+  --
+  -- BY NAME AND NOT BY PLACE. The Rat slots are the places batBoxes
+  -- draws no box for, and a Rat card is LANDSCAPE, so a clearBoxes box
+  -- sized for the portrait cards would miss its corners. deckLabel
+  -- answers for a card as well as a deck, so this files a Rat wherever
+  -- it ended up.
+  --
+  -- THE DICE ARE NOT TOUCHED. "Combine all dice from the four Rats,
+  -- available and exhausted alike" - the battle pools them, so the
+  -- cards go and the dice stay exactly where the next step wants them.
+  step(function()
+    for _, o in ipairs(getAllObjects()) do
+      if isGameCard(o) and packable(o)
+          and deckLabel(o.getName()) == 'Lab Rats (A / B)' then
+        o.setLock(false)
+        putHome(o)
+        ratsOut = ratsOut + 1
+      end
+    end
+  end)
+  -- AND THE SYSTEMS PAIR TAKES THE SLOT THE FIRST RAT LEFT, Jon's
+  -- call, 2026-12-08: the card the whole battle is played off was in
+  -- the bag, and "nothing shows up" is what that looks like at the
+  -- table.
+  --
+  -- BOTH CARDS COME OUT, because the script cannot pick. Which face is
+  -- in play is read off the sides the four Rats were set to in the lab
+  -- - Rummage and Fidget choose the card, Whiz and Mottle the side -
+  -- and nothing ever saw those chosen. So the pair is dealt face up
+  -- and the player takes the one those sides call for, which is what
+  -- the message below has always asked of them. It is dealt AFTER the
+  -- Rats are filed, or it would be a card in a Rat slot at the moment
+  -- the Rat slots are being emptied.
+  step(function()
+    if not deckOut('Prototyrant Systems (A / B)',
+                   {batRatX(1), 3, batRatZ(1)}, FACEUP) then
+      say('No Prototyrant Systems cards in the BAT box.')
+    end
+  end)
   step(function()
     -- "Shuffle the 7 Tyrant Attack cards face-down and leave them that
     -- way. The Attack discard starts empty, so the Rats' first attack
@@ -4336,8 +4404,9 @@ function startBattle()
         ' has no commit colour and the Tyrant sets one when it' ..
         ' attacks.' ..
         ' THE WALL IS ' .. spliced .. ' SPLICES on the old Tyrant\'s' ..
-        ' pile at the right: its undrawn carcass and everything it' ..
-        ' retained, shuffled together face-down. Turn its top card up' ..
+        ' pile at the right: its undrawn carcass, everything it' ..
+        ' retained, and whatever it was showing when the Wake-Up' ..
+        ' turned, shuffled together face-down. Turn its top card up' ..
         ' into the wide space beside it, one at a time.' ..
         ' YOUR PROTOTYRANT HOLDS ' .. grafts .. ' GRAFTS, shuffled' ..
         ' face-down on its own pile at the left. Reveal TWO a round' ..
@@ -4366,7 +4435,10 @@ function startBattle()
         ' use the exposed graft\'s effect or commit Red -- not both.' ..
         ' THE LAB RATS LEAVE THE TABLE: the Prototyrant fights alone,' ..
         ' there is no active Rat, the Recovery die is not used, and Rat' ..
-        ' abilities are silent. Take the Prototyrant Systems card the' ..
+        ' abilities are silent. Their ' .. ratsOut .. ' cards have' ..
+        ' been put away and their dice left where they lie. BOTH' ..
+        ' PROTOTYRANT SYSTEMS CARDS are dealt face up in the slot the' ..
+        ' first Rat left: take the one the' ..
         ' sides they were set to in the lab call for -- Rummage and' ..
         ' Fidget choose the card, Whiz and Mottle the side, matching' ..
         ' sides Same and mixed Split -- and put the other back in the' ..
