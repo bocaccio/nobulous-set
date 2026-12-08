@@ -5610,9 +5610,17 @@ _sdial = text("generator/build_bat.py")
 # rulebook's 12 - because a 0 is not an answer: STATE.dial starts and
 # reloads at 0, and a battle announcing 0 Health is worse than one
 # that resets.
+#
+# AND THE 0 HAS TO BE REFUSED EXPLICITLY, because 0 is truthy in
+# Lua: `dialRead() or ...` took a 0 off the disc and neither
+# fallback below it ever ran, which is the 2026-12-07 bug. The
+# refusal belongs HERE and not in dialRead - 0 is a real Health
+# once a battle is running, and the plate counts down to it - so
+# what is pinned is that the battle's own read discards it.
 check("the Tyrant battle carries the dial rather than resetting it",
-      "local hp = dialRead() or (((STATE.dial or 0) > 0) and STATE.dial)"
+      "local hp = read or (((STATE.dial or 0) > 0) and STATE.dial)"
       in _lua
+      and "if read == 0 then read = nil end" in _lua_code
       and "or PROTO_HP" in _lua
       and re.search(r"function dialRead\(\).*?getRotationValue", _lua, re.S)
       and "CARRIED, NOT RESET" in _lua
@@ -5646,8 +5654,31 @@ check("...and the Prototyrant's Health is 12, on the dial and nowhere else",
       "BAT_PROTO_HP = 12" in _lua
       and _lua_code.count("local PROTO_HP = BAT_PROTO_HP") == 2
       and not re.search(r"local PROTO_HP = \d", _lua_code)
-      and "{CHIP_DIAL[PROTO_HP] or CHIP_DIAL[0], 0})" in _lua
-      and "{CHIP_DIAL[hp] or CHIP_DIAL[0], 0})" in _lua
+      # ...AND IT REACHES THE DISC AS A VALUE, NOT AS AN ANGLE.
+      # 2026-12-07: both of these handed moveMarker the angle
+      # CHIP_DIAL[12] as a FACE, which is a raw setRotation. The
+      # disc ends up pointing at 12 and TTS has no rotation VALUE
+      # for it, because nothing asked it to turn - so startBattle
+      # read the disc back, got 0, and opened the battle on a dead
+      # Prototyrant. Passing the Health itself makes TTS do the
+      # turning off the disc's own 21 RotationValues, and the angle
+      # and the value cannot part.
+      #
+      # A predicate a name cannot satisfy: the two calls that set
+      # it pass the number, dialSet asks TTS for the turn, and the
+      # only angle arithmetic left in the file is dialSet's own
+      # fallback for a disc whose RotationValues did not survive a
+      # rebuild.
+      and "setMarker('Dial', BAT_CHIP_X, BAT_CHIP_Z, PROTO_HP)"
+      in _lua_code
+      and "setMarker('Dial', BAT_CHIP_X, BAT_CHIP_Z, hp)" in _lua_code
+      and "d.setRotationValue(STATE.dial)" in _lua_code
+      and len(re.findall(r"CHIP_DIAL\[", _lua_code)) == 2
+      and re.search(
+          r"if d and not pcall\(function\(\)\s+"
+          r"d\.setRotationValue\(STATE\.dial\) end\)\s+then\s+"
+          r"d\.setRotation\(\{0, CHIP_DIAL\[STATE\.dial\]"
+          r" or CHIP_DIAL\[0\], 0\}\)", _lua_code)
       # ...AND THE PLATE IS NEVER HANDED THE HEALTH.
       and "readoutOut(hp)" not in _lua_code
       and "readoutOut(PROTO_HP)" not in _lua_code

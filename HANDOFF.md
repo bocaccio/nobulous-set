@@ -180,6 +180,25 @@ Load the save and check, in this order:
    Lua 5.5 where TTS runs MoonSharp, a 5.2 dialect - so a clean run proves
    the card arithmetic, not that TTS will accept every construct.
 
+   AND IT CANNOT TEST ITS OWN STUB, which is the third thing and the
+   worst of the three, because this one reports 0 failed. A stub that
+   answers a question differently from TTS does not fail: it agrees
+   with whatever the script does. On 2026-12-07 `getRotationValue`
+   answered `None` for a disc the script had turned by angle alone.
+   TTS answers `0`. The Prototyrant's Health dial was turned that way
+   at setup, so on the table `startBattle` read the disc, got 0, and
+   opened the Tyrant battle on a dead Prototyrant - with the plate
+   reading 0 and the disc physically turned to it - while 2695
+   assertions here passed, four of them about that very dial. It was
+   found by pressing the button in TTS and looking, which is what
+   steps 1-8 are for.
+
+   So when a stub method invents an answer, write down which of TTS's
+   answers it is standing in for, and prefer one sourced from the
+   built save over one you reason out: the Dial's own
+   `RotationValues` are in `NobulousSet.json`, and had the stub read
+   them it would have had no way to answer `None`.
+
 ---
 
 ## 6c. Four boxes, and setup that actually sets up (2026-11-09)

@@ -134,6 +134,12 @@ class Obj(object):
         self.placed = None
         self.rot = None
         self.value = None
+        # THE NUMBERS A DISC CAN REST ON, value -> angle, filled
+        # from the save for the Dial. TTS turns an object off this
+        # table when the script hands setRotationValue a number,
+        # and a stub without it cannot tell that turn from no turn
+        # at all - which is how 2026-12-07 got past this file.
+        self.rotvals = {}
         self.text = ""
         self.desc = ""
         self.scale = (1.0, 1.0, 1.0)
@@ -429,17 +435,36 @@ class Obj(object):
     setRotationSmooth = setRotation
 
     def setRotationValue(self, v):
+        """TTS turns the object to that number's own face.
+
+        THE VALUE AND THE ANGLE MOVE TOGETHER. That is the whole
+        reason lua.lua turns the Dial this way and not by angle,
+        and a stub that recorded only the value would pass a
+        script that never turned the disc at all.
+        """
         self.value = v
+        _y = self.rotvals.get(int(v)) if self.rotvals else None
+        if _y is not None:
+            _r = self.rot or (0.0, 0.0, 0.0)
+            self.rot = (_r[0], _y, _r[2])
 
     def getRotationValue(self):
         """What a dial is resting on, which is what TTS reports.
 
-        setRotationValue records it. A disc the script turned with
-        setRotation has none here, because inverting CHIP_DIAL back to
-        a number is TTS's job and not this stub's - and `nil` is the
-        answer dialRead is written around.
+        setRotationValue records it, and so does the turn it makes.
+
+        0 WHEN NOTHING SET ONE, AND NOT None, 2026-12-07. This
+        answered None for a disc the script had turned with
+        setRotation alone, which is a thing TTS does not do: the
+        real table answered 0. One wrong answer here hid a real bug
+        for as long as the dial has existed - dialRead took the 0,
+        because 0 is a true Health once a battle is running, and
+        the Tyrant battle opened on a dead Prototyrant while every
+        assertion in this file passed. A stub is only worth the
+        bugs it can still show you.
         """
-        return getattr(self, "value", None)
+        _v = getattr(self, "value", None)
+        return 0 if _v is None else _v
 
     def takeObject(self, spec):
         keys = set(spec.keys())
@@ -824,6 +849,15 @@ def build(lua):
                        o["Transform"].get("scaleY", 1.0),
                        o["Transform"].get("scaleZ", 1.0))
             m.solid = o["Name"] == "Custom_Dice"
+            # AND THE ANGLES IT CAN REST AT, for the Dial. FROM THE
+            # SAVE, NOT FROM CHIP_DIAL, so the assertions that
+            # compare a turned disc against CHIP_DIAL still compare
+            # two files rather than one constant with itself;
+            # dial_values() holds the save against CHIP_DIAL
+            # separately, and the two together are the whole chain.
+            m.rotvals = dict(
+                (int(v["Value"]), float(v["Rotation"]["y"]))
+                for v in o.get("RotationValues") or [])
             w.markers[o["GUID"]] = m
             w.byguid[o["GUID"]] = m
     if not w.table and not w.byguid:
@@ -2123,6 +2157,19 @@ def bat_assertions():
     want("...turned to the Prototyrant's starting Health",
          dial.rot[1] if dial and dial.rot else None,
          float(g.CHIP_DIAL[int(g.BAT_PROTO_HP)]))
+    # ...AND TTS KNOWS WHAT IT IS RESTING ON, which is a different
+    # claim from where it points, and the one that was false until
+    # 2026-12-07. startBattle reads the disc back, so an angle with
+    # no value behind it is a disc that answers 0 - and dialRead is
+    # asked here rather than trusted, because it is the caller that
+    # the bug was in.
+    _dv = dial.value if dial else None
+    _read = g.dialRead()
+    want("...and the disc carries that Health as a rotation value,"
+         " not just an angle",
+         (int(_dv) if _dv is not None else None,
+          int(_read) if _read is not None else None),
+         (int(g.BAT_PROTO_HP), int(g.BAT_PROTO_HP)))
     want("...and the dial has an angle for every number it prints",
          sorted(int(k) for k in dict(g.CHIP_DIAL)), list(range(21)))
     # AND THE PLATE BESIDE IT IS THAT SAME NUMBER. Jon's call,
@@ -2517,6 +2564,17 @@ def on_card_assertions():
         want("...and turns the disc itself to that Health" % (),
              _dial.rot[1] if _dial and _dial.rot else None,
              float(gS.CHIP_DIAL[_hp]))
+        # ...AND LEAVES A VALUE ON IT. The battle is the one thing
+        # that READS the disc, so this is where the 2026-12-07 bug
+        # closed its loop: an angle-only turn at setup answered 0
+        # here, and 0 is truthy in Lua.
+        _bv = _dial.value if _dial else None
+        _rb = gS.dialRead()
+        want("...and leaves a rotation value on it, so the next"
+             " read of the disc is the Health and not 0",
+             (int(_bv) if _bv is not None else None,
+              int(_rb) if _rb is not None else None),
+             (_hp, _hp))
         # AND THE ROUNDS ARE SAID, NOT SHOWN. Nothing on the table
         # carries them, so the one place a player is told how many
         # they get is the chat - and it has to be THIS rung's number.

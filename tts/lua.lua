@@ -2873,8 +2873,17 @@ function setupBAT()
     -- MOVED, NOT DEALT. The Dial lies on the table beside the Chip
     -- the whole time, so a setup turns it and slides it into place;
     -- Pack up slides it back.
-    setMarker('Dial', BAT_CHIP_X, BAT_CHIP_Z, nil,
-              {CHIP_DIAL[PROTO_HP] or CHIP_DIAL[0], 0})
+    --
+    -- BY VALUE, NOT BY ANGLE, AND THAT IS THE WHOLE BUG OF
+    -- 2026-12-07. This passed CHIP_DIAL[12] as a FACE, which is a
+    -- raw setRotation: the disc ends up pointing at 12 and TTS has
+    -- no rotation VALUE for it, because nothing asked it to turn.
+    -- startBattle then read the disc back, got 0, and opened the
+    -- battle with a dead Prototyrant. Handing moveMarker the number
+    -- as `value` makes TTS do the turning off the disc's own 21
+    -- RotationValues - which is what onObjectNumberTyped has always
+    -- said the dial does - so the angle and the value cannot part.
+    setMarker('Dial', BAT_CHIP_X, BAT_CHIP_Z, PROTO_HP)
     STATE.dial = PROTO_HP
     readoutOut()
   end)
@@ -4191,9 +4200,18 @@ end
 -- script, so STATE.dial is back to its table literal after a reload
 -- while the disc still shows the number - and the battle has to
 -- believe the disc. TTS answers getRotationValue off the disc's own
--- RotationValues; the test stub answers it off setRotationValue, and
--- a dial nothing has turned has no value in either, which is what the
--- nil is for.
+-- RotationValues, so it has an answer only for a disc something
+-- turned BY VALUE - every caller here does that now, and the test
+-- stub reads those same RotationValues out of the built save.
+--
+-- AND A DISC NOTHING HAS TURNED ANSWERS 0, NOT nil. This said "a
+-- dial nothing has turned has no value in either, which is what the
+-- nil is for" until 2026-12-07, and it was wrong about the real
+-- table: nil is what the STUB answered, and the two were never the
+-- same. 0 is also a true Health, so there is nothing this function
+-- can do to tell them apart - it returns the 0, and startBattle is
+-- where a 0 is refused, because the battle is the one caller that
+-- cannot be opening on one.
 function dialRead()
   local d = marker('Dial')
   if not d then return nil end
@@ -4230,7 +4248,20 @@ function startBattle()
   -- how many they get.
   local PROTO_HP = BAT_PROTO_HP
   local rounds = BAT_DIFF[STATE.difficulty][2]
-  local hp = dialRead() or (((STATE.dial or 0) > 0) and STATE.dial)
+  -- ...AND 0 IS TRUTHY IN LUA, which is what made the two fallbacks
+  -- below unreachable on 2026-12-07. dialRead admits 0 - it is a
+  -- real Health mid-battle - and a real TTS disc that carries no
+  -- rotation value answers 0 rather than nil, so `dialRead() or ...`
+  -- took the 0 and neither fallback ever ran. The call above is
+  -- fixed so the disc always carries its value; this is the
+  -- backstop, and it is narrow on purpose. NO BATTLE OPENS ON 0:
+  -- the Rats have already lost at 0, so nobody presses this button
+  -- there, and a 0 arriving here is a disc with nothing on it.
+  -- dialRead itself is left alone, because 0 IS the answer once the
+  -- battle is running and the plate is counting down to it.
+  local read = dialRead()
+  if read == 0 then read = nil end
+  local hp = read or (((STATE.dial or 0) > 0) and STATE.dial)
              or PROTO_HP
   local spliced, grafts = 0, 0
   local tyrant, swept, short, stayed = 0, 0, {}, 0
@@ -4276,8 +4307,8 @@ function startBattle()
     -- Jon's call, 2026-11-21: the dial is the Health. The card, its
     -- lock, its park fallback and the die that stood on it all went
     -- with it, and on 2026-11-22 the round count went too.
-    setMarker('Dial', BAT_CHIP_X, BAT_CHIP_Z, nil,
-              {CHIP_DIAL[hp] or CHIP_DIAL[0], 0})
+    -- BY VALUE; see the same call in setupBAT, 2026-12-07.
+    setMarker('Dial', BAT_CHIP_X, BAT_CHIP_Z, hp)
     STATE.dial = hp
     -- AND THE PLATE SHOWS IT. readoutOut takes no number: it reads
     -- STATE.dial, which the line above has just set.
@@ -4908,15 +4939,37 @@ end
 -- typed number; then this only has to remember what it now reads.
 --
 -- AND IT DRAWS THE PLATE, because the plate is this same number's
--- other face. Every path that changes the Health comes through here -
--- the setup, the battle, the plate's own buttons and a number typed
--- onto the disc - so this one call is the only place the two can be
--- kept in step, and nothing else writes either of them.
+-- other face. The plate's own buttons and a number typed onto the
+-- disc both come through here, which is what keeps those two in
+-- step for a player who is counting down.
+--
+-- BUT NOT THE SETUP AND THE BATTLE, and this said otherwise until
+-- 2026-12-07: "Every path that changes the Health comes through
+-- here - the setup, the battle, ... - and nothing else writes
+-- either of them." It was never true. Both of those have to MOVE
+-- the disc as well as turn it, so each goes through setMarker and
+-- then sets STATE.dial and calls readoutOut() for itself. THREE
+-- WRITERS, NOT ONE - and the comment claiming one is what let the
+-- other two drift: this function turned the disc by VALUE while
+-- setup and battle turned it by ANGLE, which TTS does not record,
+-- so startBattle read the disc back and got 0. Not one line here
+-- was wrong. All three now pass the Health as a value, and
+-- check_app_sync pins all three in one check rather than trusting
+-- this paragraph.
 function dialSet(n, turn)
   STATE.dial = math.max(0, math.min(DIAL_MAX, math.floor(n)))
   if turn ~= false then
     local d = marker('Dial')
-    if d then d.setRotation({0, CHIP_DIAL[STATE.dial] or CHIP_DIAL[0], 0}) end
+    -- THE VALUE FIRST, THE ANGLE ONLY IF THAT FAILS, 2026-12-07.
+    -- Turning the disc by angle alone leaves TTS with no value to
+    -- report, and the battle reads the disc back - so a plate click
+    -- that moved only the angle would put the bug straight back.
+    -- CHIP_DIAL stays as the fallback for a disc whose
+    -- RotationValues did not survive a rebuild.
+    if d and not pcall(function() d.setRotationValue(STATE.dial) end)
+    then
+      d.setRotation({0, CHIP_DIAL[STATE.dial] or CHIP_DIAL[0], 0})
+    end
   end
   drawReadout()
   return STATE.dial
