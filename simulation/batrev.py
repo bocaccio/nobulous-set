@@ -3008,13 +3008,13 @@ class Game(object):
             if (hits >= thresh and PROTO_FACE == "PH3"
                     and "PH3" not in self.face_used):
                 # R37 PH3, Welded Mounts: once a battle a graft that would
-                # be destroyed holds instead. Spent only when it actually
+                # be destroyed is retained instead. Spent only when it actually
                 # saves one, so a battle whose grafts all survive on their
                 # own keeps it - which is the printed reading of "once per
                 # battle" and not a per-battle discount.
                 self.face_used.add("PH3")
-                self.say("  Welded Mounts: %s should have broken and holds "
-                         "(R37).", graft.name)
+                self.say("  Welded Mounts: %s should have broken and "
+                         "is retained (R37).", graft.name)
                 hits = max(0, thresh - 1)
             if hits >= thresh:
                 self.grafts = [g for g in self.grafts if g is not graft]

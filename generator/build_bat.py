@@ -175,7 +175,7 @@ RATS = [
 ]
 
 
-# R37/R38. PROTOTYRANT SYSTEMS - two portrait cards, four faces, and
+# R37/R38. PROTOTYRANT SYSTEMS - two landscape cards, four faces, and
 # EXACTLY ONE of them in play. The composition chooses it, so the four have
 # to match in VALUE: measured +1.6 / +3.3 / +2.6 / +2.8 at 20,000 games an
 # arm, a spread of 1.7 against sigma 0.6. See simulation/batrev.py R37 and
@@ -186,10 +186,20 @@ RATS = [
 # first pair picks the card and the second picks which way up. That splits
 # the sixteen compositions 4 / 4 / 4 / 4, which bucketing by the NUMBER of
 # B sides cannot do - C(4,k) is 1, 4, 6, 4, 1.
-#   AND THE ECONOMY BLOCK IS THE SAME ON ALL FOUR, deliberately. It is the
-# hero's battle economy, not a face effect: the seated Red die, the dice
-# cap's floor of 4 and the flat 3-dice recovery pass. Buff HP stays on the
-# dial and no face prints it.
+#   THE ECONOMY BLOCK LEFT THE PRINT ON 2026-12-08, Jon's call, and the
+# cards turned landscape with it - the two went together, because that
+# block is the whole reason decks.py called these portrait while every
+# other hero card in the set is landscape. It printed the seated Red die,
+# the dice cap's floor of 4 and the flat 3-dice recovery pass, word for
+# word the same on all four faces, which is reference and not a face
+# effect. rules/bat.html already owned every sentence of it: the Red die
+# section's battle paragraph, "the cap is never below 4" in the committing
+# step, and the recovery-pass box. A face now prints its OWN effect and
+# nothing else.
+#   DO NOT PUT IT BACK TO SAVE A LOOK AT THE BOOK. Four faces that share
+# three sentences means the shared text is a rule, and a rule printed in
+# two places is the Buff HP mistake in miniature - the book moves and the
+# card does not. Buff HP stays on the dial and no face prints it either.
 # ORDER IS LOAD-BEARING: [0::2] are the fronts and [1::2] the backs, so
 # Matched Assembly backs Flush Reserve and Welded Mounts backs Improvised
 # Frame. Reordering this list reshuffles which face each composition gets.
@@ -200,8 +210,8 @@ PROTO = [
     ("Flush Reserve", "Same &middot; Split",
      "Once per battle, a <b>recovery pass</b> recovers <b>4</b> dice instead of 3."),
     ("Welded Mounts", "Split &middot; Same",
-     "Once per battle, when the <b>exposed graft</b> would be destroyed, it "
-     "<b>holds</b> instead and cycles back into the Prototyrant&rsquo;s pile."),
+     "Once per battle, when the <b>exposed graft</b> would be destroyed, "
+     "it is <b>retained</b> instead and cycles back into the Prototyrant&rsquo;s pile."),
     ("Improvised Frame", "Split &middot; Split",
      "Once per battle, commit <b>1 additional die</b>. That die is not exhausted: "
      "return it to the shared pool available."),
@@ -310,33 +320,25 @@ sides_b = [ratcard(*r) for r in RATS[1::2]]
 print("Rats", render_duplex('BAT_Rats', sides_a, sides_b, 'BAT', LANDSCAPE), 'two-sided')
 CARD_SIZE = PORTRAIT
 
-# The economy block every face prints, word for word the same. It is set in
-# the set's own small body class: it is reference, not the face's effect, and
-# at 9.4pt the three of them together overflowed the card and took the footer
-# with them.
-PROTO_BLOCK = (
-    '<div class="txt sm">The <b>Red die</b> sits on this card. Commit it on any '
-    'attack while it is available: it counts toward the cap, and forgoes the '
-    'exposed graft&rsquo;s effect.</div>'
-    '<div class="txt sm" style="margin-top:1.2mm">The dice cap is never below '
-    '<b>4</b>. A <b>recovery pass</b> recovers <b>3</b> dice.</div>')
-
 PROTO_FTR = ('Rummage &amp; Fidget choose the card, Whiz &amp; Mottle the side: '
              'matching sides Same, mixed Split.')
 
 
 def protocard(n, pairs, at):
     return C(n, 'Prototyrant Systems - %s' % pairs,
-             '<div class="txt" style="margin-top:.6mm">%s</div>'
-             '<div style="border-top:.6pt solid rgba(0,0,0,.22);margin:2.2mm 0 1.6mm"></div>'
-             '%s' % (at, PROTO_BLOCK),
+             '<div class="txt" style="margin-top:.6mm">%s</div>' % at,
              PROTO_FTR)
 
 
+# LANDSCAPE, like the Rats above - and CARD_SIZE has to say so as well as
+# render_duplex, or title_cls and hdr_fit measure the four titles against a
+# portrait card that is not being printed and the long ones wrap.
+CARD_SIZE = LANDSCAPE
 print("Prototyrant Systems",
       render_duplex('BAT_Prototyrant', [protocard(*p) for p in PROTO[0::2]],
-                    [protocard(*p) for p in PROTO[1::2]], 'BAT', PORTRAIT),
+                    [protocard(*p) for p in PROTO[1::2]], 'BAT', LANDSCAPE),
       'two-sided')
+CARD_SIZE = PORTRAIT
 
 
 # ---- NO HEALTH CARD. The Prototyrant's Health is a number you keep.

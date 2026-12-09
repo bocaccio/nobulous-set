@@ -17,9 +17,11 @@ DECKS = [
     # ---- BAT -------------------------------------------------------------
     dict(key='BAT_Rats', count=4, w=4, h=1, back='unique', land=True,
          game='BAT', label='Lab Rats (A / B)', card='Lab Rat'),
-    # PORTRAIT, unlike the Rats: the ability plus the shared economy block
-    # does not fit a landscape body. Four faces on two cards, one in play.
-    dict(key='BAT_Prototyrant', count=2, w=2, h=1, back='unique', land=False,
+    # LANDSCAPE, like the Rats, since 2026-12-08. It was portrait for one
+    # reason - the ability plus the shared economy block did not fit a
+    # landscape body - and that block left the print the same day, so the
+    # reason went with it. Four faces on two cards, one in play.
+    dict(key='BAT_Prototyrant', count=2, w=2, h=1, back='unique', land=True,
          game='BAT', label='Prototyrant Systems (A / B)',
          card='Prototyrant Systems card'),
     # LABELLED FOR THE CARD BACK, not for the sheet it is cut from.
