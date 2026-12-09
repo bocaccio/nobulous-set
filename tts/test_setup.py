@@ -2598,8 +2598,8 @@ def on_card_assertions():
         hdS = [o for o in wS.markers.values() if o.name == "Health"][0]
         want("...with the Health die still beside the exhausted corner",
              (round(hdS.pos[0], 2), round(hdS.pos[2], 2)),
-             (round(float(gS.BAT_STAT_X), 2),
-              round(float(gS.BAT_STAT_Z[1]), 2)))
+             (round(float(gS.batStatX(1)), 2),
+              round(float(gS.BAT_STAT_Z), 2)))
     # A DESTINATION WITH NOTHING AT IT BEHAVES AS IT DID. dropOnto
     # never goes below DROP_Y, so an empty patch of felt is still the
     # same drop - asked of the function directly, because every marker
@@ -2657,6 +2657,50 @@ def battle_dice_assertions():
                        for i in range(1, len(colours) + 1))), [])
     want("...and no two dice standing in one place",
          len(set((round(o.pos[0], 2), round(o.pos[2], 2)) for o in dice)), 16)
+
+    # AND THE TWO DICE THAT STOOD ON A RAT COME DOWN WITH THEM,
+    # 2026-12-09, Jon's call. Both were in a Lab Rat's corners all
+    # through the lab - the Recovery die marking the active Rat, Red on
+    # a random one - and the Rats leave the table in the battle, so a
+    # die left where it was is a die on bare felt in an empty slot.
+    rec = [o for o in w.markers.values() if o.name == "Recovery"][0]
+    want("the battle brings the Recovery die down to the spare row",
+         (round(rec.pos[0], 2), round(rec.pos[2], 2)),
+         (round(float(g.batStatX(3)), 2), round(float(g.BAT_STAT_Z), 2)))
+    red = [o for o in w.markers.values() if o.name == "Red"][0]
+    want("...and seats Red at the battle pool",
+         (round(red.pos[0], 2), round(red.pos[2], 2)),
+         (round(float(g.batRedPoolX()), 2),
+          round(float(g.batRedPoolZ()), 2)))
+    # BOTH HALVES OF "AT THE POOL, NOT IN IT". A seat outside the
+    # tray's outline is not at the pool at all, and a seat on top of a
+    # grid slot makes Red the eleventh die of a pool the book says it
+    # is not part of - and the ten are really there, so this is a
+    # measured clearance and not a reading of the constants.
+    want("...inside the tray's own outline",
+         (px0 <= red.pos[0] <= px1, pzb <= red.pos[2] <= pzt),
+         (True, True))
+    want("...and clear of every die in it",
+         [o.name for o in pool
+          if abs(o.pos[0] - red.pos[0]) < 2 * w.die_half - 0.02
+          and abs(o.pos[2] - red.pos[2]) < 2 * w.die_half - 0.02], [])
+    # AND THE THREE SPARES CLEAR EACH OTHER. The row replaced a column
+    # of two on 2026-12-09: three dice do not fit DOWN the band without
+    # the bottom one hanging over the edge of the felt, so they went
+    # across it - and a pitch that was too tight is exactly what the
+    # harness caught the first time this was placed.
+    spares = [o for o in w.markers.values()
+              if o.name in ("Health", "Strategy", "Recovery")]
+    want("the three spare stat dice are a row that clears itself",
+         (sorted(round(o.pos[2], 2) for o in spares),
+          sorted(round(o.pos[0], 2) for o in spares)),
+         ([round(float(g.BAT_STAT_Z), 2)] * 3,
+          sorted(round(float(g.batStatX(i)), 2) for i in (1, 2, 3))))
+    want("...and every one of them is on the felt and in the band",
+         [o.name for o in spares
+          if o.pos[2] - w.die_half < float(g.EXHAUST_Z[2])
+          or o.pos[2] + w.die_half > float(g.EXHAUST_Z[1])
+          or abs(o.pos[0]) + w.die_half > FELT_X], [])
 
     # A BANISHED DIE IS NOT SWEPT: rules/bat.html builds the pool from
     # the Rats' dice "available and exhausted alike (excluding banished

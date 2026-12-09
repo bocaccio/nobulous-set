@@ -97,7 +97,7 @@ PEG_COLUMN = "great third, normal wake"
 
 # THE TARGET IS BAT'S PRE-HERO BATTLE, AND THAT IS NOW A DECISION RATHER
 # THAN A FACT. The hero shipped on 2026-12-03 - the Lab Rats leave at the
-# Wake-Up, the Prototyrant fights alone, Red is seated on its Systems card -
+# Wake-Up, the Prototyrant fights alone, Red is seated at the battle pool -
 # and BAT's LIVE ladder is no longer the four figures below. It is
 # bathero.py's PLACED_MEAN, 73.3 / 53.0 / 38.9 / 20.9 since 2026-12-03,
 # which sits |off| 1.5 from them. It was 73.7 / 52.8 / 39.3 / 19.3 at |off|

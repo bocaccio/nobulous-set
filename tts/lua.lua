@@ -554,26 +554,36 @@ BAT_BANISH_X1 = FELT.x1 - 0.75
 BAT_BANISH_X0 = BAT_BANISH_X1 - 6.5
 BAT_EXHAUST_X1 = BAT_BANISH_X0 - 0.6
 
--- BAT'S TWO SPARE STAT DICE, in a column off the exhausted corner's
+-- BAT'S THREE SPARE STAT DICE, in a row off the exhausted corner's
 -- left edge. Jon's placing: they were left in the shared dice band at
 -- the bottom of the table with everything else, where in a game whose
--- whole bottom row was Rats and unit dice they were just two more dice
--- in a crowd.
+-- whole bottom row was Rats and unit dice they were just more dice in
+-- a crowd.
 --
 -- The band comes from build_mod (EXHAUST_Z) rather than being derived
 -- here a second time from ROW_TIER and the felt, so a band that moves
--- takes the column with it instead of leaving two dice sitting inside
--- the corner they are meant to stand beside.
+-- takes the row with it instead of leaving dice sitting inside the
+-- corner they are meant to stand beside.
 --
--- CENTRED ON A 2.0 PITCH, not spread over thirds of the band. The
--- band is 4.03 deep, so thirds put the two dice 1.34 apart and a
--- die is 1.8 across - the harness caught them overlapping each
--- other. 2.0 clears a die's width and still leaves both wholly
--- inside the band.
+-- A ROW AND NOT A COLUMN SINCE 2026-12-09, when the Recovery die came
+-- down to join them - Jon's call, and the battle is where that die
+-- has no job at all. Two dice fitted DOWN the band on a 2.0 pitch and
+-- three cannot: the band is 4.03 deep, a die is 1.8 across, and a
+-- third seat under the other two would hang over the bottom edge of
+-- the felt, which ends at -18.21. ACROSS the band there is as much
+-- room as the felt's left-hand end allows, so the row runs leftward
+-- from the corner with every die on the band's own centre line, and
+-- all three are wholly inside it the way the two were.
+--
+-- ON THE DICE PITCH, which is what a Rat's own block of four uses:
+-- 1.9 clears a die's width and shows the same gap as the rest of the
+-- table. The spacing this replaces was thirds of the band, which put
+-- two dice 1.34 apart - inside a die's width, and the harness caught
+-- them overlapping each other.
 BAT_STAT_X = BAT_EXHAUST_X0 - 1.6
-BAT_STAT_GAP = 2.0
-BAT_STAT_Z = {(EXHAUST_Z[1] + EXHAUST_Z[2]) / 2.0 + BAT_STAT_GAP / 2.0,
-              (EXHAUST_Z[1] + EXHAUST_Z[2]) / 2.0 - BAT_STAT_GAP / 2.0}
+BAT_STAT_GAP = 1.9
+BAT_STAT_Z = (EXHAUST_Z[1] + EXHAUST_Z[2]) / 2.0
+function batStatX(i) return BAT_STAT_X - (i - 1) * BAT_STAT_GAP end
 
 -- THE TWO MARKINGS ON A RAT'S CARD, in opposite corners of it so they
 -- cannot be mistaken for each other: the active-Rat mark at the top
@@ -733,6 +743,31 @@ function batPoolAt(i)
   return BAT_POOL_X + (col - (BAT_POOL_COLS - 1) / 2) * BAT_DIE_PITCH,
          batTrayZ() + BAT_DIE_PITCH / 2 - row * BAT_DIE_PITCH
 end
+
+-- AND A SEAT OF ITS OWN FOR RED, at the right-hand end of the same
+-- tray. Jon's call, 2026-12-09: the die used to be left up on the Rat
+-- it was lying on when the battle started, and since the hero of
+-- 2026-12-03 took the Rats off the table that is a die sitting on bare
+-- felt in an empty slot.
+--
+-- AT THE POOL AND NOT IN IT. "The Red die is not part of the pool" is
+-- still the rule - it is not swept out of a Rat's block, it has no
+-- holder and no hand-off, and it is the either/or with the exposed
+-- graft's effect - so it does not take a slot in the grid. A recovery
+-- DOES reach it: it exhausts and comes back like any other committed
+-- die, which is batrev R21 and the book's own Red paragraph.
+-- The grid's five columns reach 3.8 either side of the tray's centre
+-- and the tray is 8.72 half-wide, so one die's pitch clear of the last
+-- column is still well inside the outline: with the pool it belongs to
+-- and not among the ten it is not.
+--   simulation/batrev.py MODELS IT THAT WAY TOO, which is why this is
+-- a seat and not an eleventh pool die: the figures published for this
+-- battle were measured with Red as the die the graft rule trades
+-- against, and feeding it into the pool would move them.
+function batRedPoolX()
+  return BAT_POOL_X + (BAT_POOL_COLS + 1) / 2 * BAT_DIE_PITCH
+end
+function batRedPoolZ() return batTrayZ() end
 
 -- The outline the felt draws round it IS the tray: one space as wide
 -- as the two card spaces above it, with room for the ten dice and a
@@ -2970,16 +3005,20 @@ function setupBAT()
     -- which until now the script only said in words.
     setMarker('Red', batRedX(math.random(BAT_ROWS)), batRedZ(), nil, nil,
               ONTO)
-    -- AND THE TWO DICE WITH NO JOB IN THEIR OWN COLUMN, beside the
+    -- AND THE TWO DICE WITH NO JOB IN THEIR OWN ROW, beside the
     -- exhausted corner: Health and Strategy, now that Recovery is the
     -- active-Rat mark. No value is set on either, because a Rat's
     -- Health and STR are printed on its own card and the PROTOTYRANT's
     -- Health is on the dial - a die turned to a number here would be
     -- claiming to track something. The Health die stood on a track
     -- card in the battle until 2026-11-21; the dial does that now, so
-    -- it stays in this column all game.
-    setMarker('Health', BAT_STAT_X, BAT_STAT_Z[1])
-    setMarker('Strategy', BAT_STAT_X, BAT_STAT_Z[2])
+    -- it stays in this row all game.
+    --
+    -- THE THIRD SEAT IS EMPTY UNTIL THE BATTLE, which is where the
+    -- Recovery die stops being the active-Rat mark and comes down to
+    -- it; see startBattle.
+    setMarker('Health', batStatX(1), BAT_STAT_Z)
+    setMarker('Strategy', batStatX(2), BAT_STAT_Z)
     batRatDice()
   end)
 
@@ -4234,16 +4273,22 @@ end
 -- rows are taken first and the banished ones only when a colour is
 -- short, which is the order the rulebook puts them in.
 --
--- RED IS NOT TOUCHED. "The Red die is not part of the pool -- put it
--- on the Prototyrant Systems card, where it stays for the whole
--- battle." It is not in BAT_RAT_DICE, so nothing here can see it.
+-- RED IS NOT SWEPT. "The Red die is not part of the pool -- keep it
+-- beside the pool, where it stays for the whole battle." It is not in
+-- BAT_RAT_DICE, so nothing here can see it; startBattle moves it to a
+-- seat of its own at the end of the tray a step later, which is what
+-- "beside the pool" is at this table. See batRedPoolX.
 --   "PART" IS RIGHT HERE and is left alone: that is the book's own
 -- phrase for the pool and not the retired name for a Splice.
 --   RE-QUOTED 2026-12-04. This had said Red " is available to the
 -- attacking Rat every round, so it stays on whichever Rat holds it",
 -- which the hero of 2026-12-03 made false twice over: there is no
--- attacking Rat, and Red has no holder - it is seated on the
--- Prototyrant Systems card with no hand-off for the whole battle.
+-- attacking Rat, and Red has no holder.
+--   AND IT SAT ON THE PROTOTYRANT SYSTEMS CARD UNTIL 2026-12-09, in
+-- the book and here. Jon moved it down to the pool: the card is a
+-- small landscape card in the slot the first Rat left, and a die
+-- standing on the one printed ability in the battle covers the text
+-- it is standing on.
 function batBattleDice()
   local bag, pool, short, stayed = {}, {}, {}, 0
   for _, colour in ipairs(BAT_RAT_DICE) do
@@ -4505,6 +4550,24 @@ function startBattle()
     tyrant, swept, short, stayed = batBattleDice()
   end)
   step(function()
+    -- AND THE TWO DICE THE RATS LEFT BEHIND UP THERE. Both stood on a
+    -- Lab Rat all through the lab, and the Rats are off the table two
+    -- steps above this one, so neither has anything under it any more.
+    -- Jon's call, 2026-12-09.
+    --
+    -- THE RECOVERY DIE IS NOT USED IN THE BATTLE - rules/bat.html says
+    -- so in as many words - so it comes down to the third seat in the
+    -- spare row beside the exhausted corner, where Health and Strategy
+    -- have been sitting with no job since setup. No value is set: it
+    -- was a marker and it is now a spare, and a die turned to a number
+    -- would be claiming to track something.
+    setMarker('Recovery', batStatX(3), BAT_STAT_Z)
+    -- AND RED COMES DOWN TO THE POOL, to the seat at the right-hand
+    -- end of the tray. It is still not one of the pool dice; see
+    -- batRedPoolX. Not ONTO anything - the tray is felt.
+    setMarker('Red', batRedPoolX(), batRedPoolZ())
+  end)
+  step(function()
     -- WHAT IT READ, IN WORDS, so the table can check the script instead
     -- of trusting it. A wrong pick is otherwise invisible: every face is
     -- a legal-looking card and the battle plays to the end on it.
@@ -4571,15 +4634,19 @@ function startBattle()
                ' out of the game altogether, so the Tyrant goes without' ..
                ' and draws from a smaller bag.')
           or '') ..
-        ' Banished dice stay gone, and Red is not in the pool: it sits' ..
-        ' on the PROTOTYRANT SYSTEMS card, counts toward the exposed' ..
-        ' graft\'s cap, and exhausts like any other committed die --' ..
-        ' back to that card, with no holder and no hand-off. Either' ..
-        ' use the exposed graft\'s effect or commit Red -- not both.' ..
+        ' Banished dice stay gone, and Red is NOT ONE OF THE POOL' ..
+        ' DICE: it has a seat of its own at the right-hand end of the' ..
+        ' pool tray, counts toward the exposed graft\'s cap, and' ..
+        ' exhausts like any other committed die -- back to that seat,' ..
+        ' with no holder and no hand-off. Either use the exposed' ..
+        ' graft\'s effect or commit Red -- not both.' ..
         ' THE LAB RATS LEAVE THE TABLE: the Prototyrant fights alone,' ..
         ' there is no active Rat, the Recovery die is not used, and Rat' ..
         ' abilities are silent. Their ' .. ratsOut .. ' cards have' ..
-        ' been put away and their dice left where they lie.' ..
+        ' been put away, their colour dice are in the pool, and the' ..
+        ' Recovery die is down in the spare row beside the exhausted' ..
+        ' corner with Health and Strategy, where none of the three has' ..
+        ' a job.' ..
         sysline ..
         ' The' ..
         ' dice cap is never below 4 whatever the exposed graft\'s Value,' ..
