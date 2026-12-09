@@ -86,9 +86,9 @@ for deckname, data in [('Routine', ROUTINE), ('Specialized', SPECIALIZED),
 # Card backs first: the deck PnPs interleave them behind the fronts.
 # THE FAMILY'S COLOUR, AS OF 2026-12-09, Jon's call. This was the
 # Limitation deck's own teal, #2f5966, which made AoS the one family
-# whose card back did not say which game it belonged to - and the rust
-# was then on no AoS card at all, only on the two NRJ decks that are
-# printed to LOOK like AoS. Every other family's back is its family
+# whose card back did not say which game it belonged to - and the
+# family colour was then on no AoS card at all, only on the two NRJ
+# decks that are printed to LOOK like AoS. Every other family's back is its family
 # colour; a back is read across a table, and the deck name on it is
 # what tells one back from another within a game.
 #

@@ -391,8 +391,11 @@ CARD BACKS
                                       AT SETUP so the deck is pulled before play
   AoS   CardBack_AoS_Limitation       the Limitation deck, and the AoS back
                                       you see in play.  It is the family's
-                                      rust as of 2026-12-09; it was the
-                                      Limitation faces' own teal before.
+                                      burgundy #7b2235 as of
+                                      2026-12-09, which replaced a
+                                      brownish rust the same day; it was
+                                      the Limitation faces' own teal
+                                      before that.
                                       Programs and Advanced Programs are
                                       two-sided and Technicians are two-sided,
                                       so they have no shared back.

@@ -488,10 +488,15 @@ expires.
   retired wordings that must not come back, failing from either side.
   `rules/RULES_CHANGELOG.txt` has the entry; no rule moved.
 
-- **AoS's card back is the family's rust as of 2026-12-09**, like
+- **AoS's card back is the family colour as of 2026-12-09**, like
   every other family's. It was the Limitation deck's own teal, which
   left `ACCENT['AoS']` printed on no AoS card at all - only on the two
-  NRJ decks that are drawn to look like AoS. The faces keep AoS's
+  NRJ decks that are drawn to look like AoS. **And the family colour
+  itself went burgundy the same day**, `#8a3d2e` to `#7b2235`, Jon's
+  call off a sheet of six rendered backs: the rust was brownish and sat
+  closer to the Unstable deck's own brick than a family colour should.
+  Six files hold that number and `check_app_sync.py` derives five of
+  them from `gen.ACCENT`. The faces keep AoS's
   per-deck colours, which is its own system and not a family colour;
   NAP is the same shape (purple back, green-and-red faces). The mats'
   back stays grey, because that is what keeps a mat from reading as a

@@ -38,7 +38,13 @@ CARD_INSET_MM = 2.0
 # same day: the card headers, the Assignment back, NRJ's references to
 # NAP (NAP_H, the Imposter Task label) and the bars in rules/nap.html -
 # which is a copy, because a rulebook is HTML and cannot import this.
-ACCENT = {'BAT': '#2c5f4a', 'NAP': '#4a3b6b', 'AoS': '#8a3d2e',
+# AoS WENT BURGUNDY ON 2026-12-09, Jon's call off a sheet of six
+# rendered backs: #8a3d2e was a brownish rust and read closer to
+# the Unstable deck's own brick than a family colour should. The
+# wine is clear of that, of BAT's Tyrant Attack maroon and of
+# Volatile's magenta, and carries the same weight as the other
+# three so the row of four reads as one set.
+ACCENT = {'BAT': '#2c5f4a', 'NAP': '#4a3b6b', 'AoS': '#7b2235',
           'NRJ': '#1f4e6b', 'IMP': '#4a3b6b'}
 # One palette for the whole set.
 DOT = {'Y': '#e8b93a', 'G': '#4f9c62', 'B': '#4a86c8', 'P': '#8d5bb0', 'R': '#c0392b'}

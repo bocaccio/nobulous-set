@@ -4725,7 +4725,7 @@ end
 FINALE = {
   NAP = {'Start the Final Exam', startExam, {0.29, 0.23, 0.42}},
   BAT = {'Start the Tyrant Battle', startBattle, {0.17, 0.37, 0.29}},
-  AoS = {'Start the Finale', startAdvanced, {0.54, 0.24, 0.18}},
+  AoS = {'Start the Finale', startAdvanced, {0.48, 0.13, 0.21}},
 }
 
 -- ONCE. Pressing it twice would deal a second set of Final Exams onto
@@ -4787,7 +4787,7 @@ function refreshPanel()
   -- inside a tile that is 1.0 deep from its middle. The tile art already
   -- prints THE NOBULOUS SET, so no row repeats it.
   -- A BUTTON IS ITS GAME'S CARD COLOUR, gen.ACCENT at two decimals -
-  -- #2c5f4a, #4a3b6b, #8a3d2e, #1f4e6b - because the row of four is
+  -- #2c5f4a, #4a3b6b, #7b2235, #1f4e6b - because the row of four is
   -- how you tell the games apart before anything is on the table, and
   -- a button that is not the colour of the cards it deals is teaching
   -- the wrong thing. check_app_sync holds the four against the
@@ -4804,7 +4804,7 @@ function refreshPanel()
   -- as the same game.
   btn('Set up BAT', 'btnBAT', -3.43, -0.72, 660, {0.17, 0.37, 0.29})
   btn('Set up NAP', 'btnNAP', -1.15, -0.72, 660, {0.29, 0.23, 0.42})
-  btn('Set up AoS', 'btnAoS', 1.15, -0.72, 660, {0.54, 0.24, 0.18})
+  btn('Set up AoS', 'btnAoS', 1.15, -0.72, 660, {0.48, 0.13, 0.21})
   btn('Imposter', 'btnIMP', 3.43, -0.72, 660, {0.12, 0.31, 0.42})
 
   -- THE READOUT IS THE BUTTON. A pale label beside a dark `cycle`

@@ -6830,6 +6830,33 @@ for _k in sorted(_gen_back):
     if _d != [_g] or _mb != _g:
         _back_bad.append("%s: generator %s, mod %s, manifest %s"
                          % (_k, _g, _d and _d[0], _mb))
+# BAT'S FOUR CATEGORY COLOURS ARE TYPED THREE TIMES, and unlike a
+# family colour they have no single owner to derive from: build_bat.py
+# prints the graft pills, build_nrj.py prints the Unauthorized
+# Modifications that are shuffled in among them - so the two decks must
+# agree or the intruders are visible face-up as well as face-down - and
+# CARD_MANIFEST records the quartet. Neither script can import the
+# other, because a build script BUILDS at import.
+#
+# NOTHING HELD THEM TOGETHER until 2026-12-09, which is the same gap
+# that let the Element mats and the Modifications wear the wrong backs
+# for as long as they existed. Power is #8a3d2e, the brownish rust AoS
+# left that day; the collision was a coincidence and the two were never
+# the same number twice over, so the rust stays here and this says so.
+_cats = {}
+for _cf in ("generator/build_bat.py", "generator/build_nrj.py"):
+    _cm = re.search(r"^CAT = \{([^}]*)\}", text(_cf), re.M)
+    _cats[_cf] = (dict(re.findall(r"'(\w+)': '(#[0-9a-f]{6})'", _cm.group(1)))
+                  if _cm else {})
+_cmn = re.search(r"\(Power #[0-9a-f]{6}[^)]*\)", text("CARD_MANIFEST.txt"))
+_cats["CARD_MANIFEST.txt"] = (dict(re.findall(r"(\w+) (#[0-9a-f]{6})",
+                                              _cmn.group(0))) if _cmn else {})
+_cat_bad = [("%s: %s" % (_k, sorted(_v.items()) or "no quartet found"))
+            for _k, _v in sorted(_cats.items())
+            if _v != _cats["generator/build_bat.py"] or len(_v) != 4]
+check("BAT's four category colours are the same in both build scripts "
+      "and the manifest", not _cat_bad, "; ".join(_cat_bad))
+
 check("a deck's back is the same in the generator, the mod and the "
       "manifest",
       _back_seen >= 20 and not _back_bad,

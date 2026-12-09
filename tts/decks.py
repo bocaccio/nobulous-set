@@ -151,5 +151,5 @@ DECKS = [
 # are now the same numbers on purpose. check_app_sync holds all of
 # them against the palette.
 GAME_COLOR = {'BAT': (0.17, 0.37, 0.29), 'NAP': (0.29, 0.23, 0.42),
-               'AoS': (0.54, 0.24, 0.18), 'NRJ': (0.12, 0.31, 0.42),
+               'AoS': (0.48, 0.13, 0.21), 'NRJ': (0.12, 0.31, 0.42),
                'IMP': (0.29, 0.23, 0.42)}
