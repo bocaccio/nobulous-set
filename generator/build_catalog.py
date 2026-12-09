@@ -250,8 +250,10 @@ for _d in CATALOG['aos']['decks']:
 CATALOG['nrj']['decks'] += [
     deck('BAT Protocols', 'NRJ_BAT_Protocols_TTS.png', names(build_nrj.PROTOCOLS),
          'NRJ Protocol · BAT', 'CardBack_NRJ_Protocol.png'),
+    # The Splice deck's back: a Modification is shuffled into the
+    # carcass and must not be identifiable face-down. See build_nrj.py.
     deck('BAT Modifications', 'NRJ_BAT_Modifications_TTS.png', names(build_nrj.MODS),
-         'NRJ Modification · BAT', 'CardBack_NRJ_Protocol.png'),
+         'NRJ Modification · BAT', 'CardBack_BAT_Upgrade.png'),
     deck('BAT Research Notes', 'NRJ_BAT_ResearchNotes_TTS.png', names(build_nrj.NOTES),
          'Research Note · BAT', 'CardBack_NRJ_ResearchNote.png'),
     deck('NAP Imposter Tasks', 'NRJ_NAP_ImposterTasks_TTS.png', names(build_nrj.IMPOSTER_TASKS),

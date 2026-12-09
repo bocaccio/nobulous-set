@@ -345,7 +345,7 @@ DECK SHEETS AND BACKS
   it the day after. The sections below that still describe it are HISTORY.
   DECK                           GRID    ORIENT     BACK
   AoS_Assemblies                 8x1     portrait   AoS_Assemblies_TTS_back.png  (Unique Backs)
-  AoS_ElementMats                5x1     portrait   (none - mats)
+  AoS_ElementMats                5x1     portrait   CardBack_AoS_ElementMat
   AoS_Limitations                6x1     portrait   CardBack_AoS_Limitation
   AoS_Routine                    8x1     portrait   AoS_Routine_TTS_back.png  (Unique Backs)
   AoS_Specialized                8x1     portrait   AoS_Specialized_TTS_back.png  (Unique Backs)
@@ -389,9 +389,21 @@ CARD BACKS
                                       Setbacks, FINF)
         CardBack_NAP_FinalExam        Final Exams - reads FINAL EXAM / SET ASIDE
                                       AT SETUP so the deck is pulled before play
-  AoS   CardBack_AoS_Limitation       the only AoS back.  Programs and Advanced
-                                      Programs are two-sided, Technicians are
-                                      two-sided, element mats are mats.
+  AoS   CardBack_AoS_Limitation       the Limitation deck, and the AoS back
+                                      you see in play.  It is the family's
+                                      rust as of 2026-12-09; it was the
+                                      Limitation faces' own teal before.
+                                      Programs and Advanced Programs are
+                                      two-sided and Technicians are two-sided,
+                                      so they have no shared back.
+        CardBack_AoS_ElementMat       the five element mats.  A mat is not a
+                                      deck you draw from and this line read
+                                      "(none - mats)" until 2026-12-09, while
+                                      build_aos.py had been rendering the back
+                                      all along and the mod was dealing the
+                                      LIMITATION back on the mats.  Grey, not
+                                      rust, so a mat face-down is never taken
+                                      for a Limitation.
   NRJ   CardBack_NRJ_Protocol         Experimental Protocols
         CardBack_NRJ_ResearchNote     Research Notes
         CardBack_NRJ_Interference     Nobulous Interference

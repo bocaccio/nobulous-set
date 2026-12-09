@@ -101,7 +101,17 @@ DECKS = [
          game='AoS', label='Assemblies', card='Assembly'),
     dict(key='AoS_Limitations', count=6, w=6, h=1, back='CardBack_AoS_Limitation',
          land=False, game='AoS', label='Limitations', card='Limitation'),
-    dict(key='AoS_ElementMats', count=5, w=5, h=1, back='CardBack_AoS_Limitation',
+    # ITS OWN BACK, NOT THE LIMITATION DECK'S. Jon spotted it on
+    # 2026-12-09: the five mats were coming out with a back that
+    # reads LIMITATION, because this line named that deck's back and
+    # nothing held it against build_aos.py, which has rendered
+    # CardBack_AoS_ElementMat for the mats all along - an image the
+    # mod never asked for. A mat is not a card and the book treats it
+    # as one of the components rather than a deck, but TTS gives every
+    # card object a back, so it may as well be the one that says what
+    # the object is. check_app_sync now holds the three owners of a
+    # deck's back together.
+    dict(key='AoS_ElementMats', count=5, w=5, h=1, back='CardBack_AoS_ElementMat',
          land=False, game='AoS', label='Element Mats', card='Element Mat'),
     # ---- NRJ -------------------------------------------------------------
     dict(key='NRJ_BAT_Protocols', count=6, w=6, h=1, back='CardBack_NRJ_Protocol',

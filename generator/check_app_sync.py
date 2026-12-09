@@ -6707,6 +6707,64 @@ check("every button and box in the mod is its game's card colour",
       len(_box_cols) == 5 and not _col_bad,
       "; ".join(_col_bad) or "GAME_COLOR read as %r" % (_box_cols,))
 
+# WHICH BACK A DECK PRINTS HAS THREE OWNERS, and nothing held them
+# together until 2026-12-09. The build script renders the sheet and
+# names the back the PnP interleaves; tts/decks.py tells TTS which
+# image to put on the back of every card in that deck; CARD_MANIFEST
+# is where a human looks it up. Two were wrong that day and each had
+# been wrong for as long as the deck existed:
+#
+#   * the five ELEMENT MATS came out of the box with a back that reads
+#     LIMITATION. decks.py named the Limitation deck's back while
+#     build_aos.py had been rendering CardBack_AoS_ElementMat for them
+#     all along - a file the mod never asked for, and the manifest
+#     said the mats had no back at all.
+#   * the six UNAUTHORIZED MODIFICATIONS printed an NRJ back. They are
+#     shuffled into BAT's Splice deck - "Remove 6 ordinary Splices...
+#     and shuffle the 6 Unauthorized Modifications in to replace them"
+#     - so the PRINTED cards told the table which six they were from
+#     the back. decks.py and the manifest both said the Splice back;
+#     the generator and the catalog were the two that disagreed, and
+#     the generator is the one that prints.
+#
+# THE SECOND IS WHY THIS COMPARES THE PRINT AND NOT ONLY THE TABLE: an
+# agreement between the mod and the manifest is worth nothing if the
+# sheet that goes to the printer was rendered against neither.
+#
+# DUPLEX DECKS ARE NOT IN IT. A two-sided deck has no shared back -
+# decks.py says 'unique' and the manifest names the sheet's own back
+# image - so there is nothing for three files to disagree about. Nor
+# is NAP_SlotsFINF, which is one sheet under two TTS decks with two
+# different backs; the check above it covers that pair.
+_gen_back = {}
+for _bf in ("build_bat", "build_nap", "build_aos", "build_nrj"):
+    for _m in re.finditer(r"render_deck\('(\w+)',[^)]*?back='([^']+)'",
+                          text("generator/%s.py" % _bf), re.S):
+        _gen_back.setdefault(_m.group(1), _m.group(2))
+_mod_back = {}
+for _m in re.finditer(r"key='(\w+)'[^)]*?back='([^']+)'",
+                      text("tts/decks.py"), re.S):
+    _mod_back.setdefault(_m.group(1), []).append(_m.group(2))
+_mn = text("CARD_MANIFEST.txt")
+_mn = _mn[_mn.index("DECK SHEETS AND BACKS"):_mn.index("CARD BACKS")]
+_man_back = dict(re.findall(
+    r"^  (\w+)\s+\d+x\d+\s+(?:portrait|landscape)\s+(\S+)", _mn, re.M))
+_back_bad, _back_seen = [], 0
+for _k in sorted(_gen_back):
+    _g, _d, _mb = _gen_back[_k], _mod_back.get(_k), _man_back.get(_k)
+    if _d == ["unique"] or (_mb or "").endswith(".png"):
+        continue
+    if _d is None or _mb is None:
+        continue
+    _back_seen += 1
+    if _d != [_g] or _mb != _g:
+        _back_bad.append("%s: generator %s, mod %s, manifest %s"
+                         % (_k, _g, _d and _d[0], _mb))
+check("a deck's back is the same in the generator, the mod and the "
+      "manifest",
+      _back_seen >= 20 and not _back_bad,
+      "; ".join(_back_bad) or "only %d decks compared" % _back_seen)
+
 
 print()
 if SKIPPED:

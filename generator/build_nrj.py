@@ -203,7 +203,17 @@ notes = [C(n, "NRJ &middot; Research Note", '<div class="sub">Claim when earned<
             imp_ftr(n) + 'Tier III &mdash; Exploitation.',
             acc=BAT_H) for n, c, r in NOTES]
 print("Protocols", render_deck('NRJ_BAT_Protocols', prot, 'NRJ', back='CardBack_NRJ_Protocol'))
-print("Modifications", render_deck('NRJ_BAT_Modifications', mods, 'NRJ', back='CardBack_NRJ_Protocol'))
+# THE SPLICE DECK'S BACK, NOT NRJ'S. rules/nrj.html's Tier II:
+# "Remove 6 ordinary Splices from the Splice deck and shuffle the 6
+# Unauthorized Modifications in to replace them" - so a Modification
+# is drawn from the carcass like any Splice, and an NRJ back on it
+# told the table which six cards they were before anyone turned one
+# over. CARD_MANIFEST.txt has said CardBack_BAT_Upgrade since the
+# module shipped, and tts/decks.py deals it; this line and
+# build_catalog.py were the two that disagreed, so the PRINTED
+# cards were the wrong ones. Found 2026-12-09, beside the Element
+# mats, by a check that now holds the three owners together.
+print("Modifications", render_deck('NRJ_BAT_Modifications', mods, 'NRJ', back='CardBack_BAT_Upgrade'))
 print("Research Notes", render_deck('NRJ_BAT_ResearchNotes', notes, 'NRJ', back='CardBack_NRJ_ResearchNote'))
 
 

@@ -458,6 +458,35 @@ expires.
   name to `gen_consts()`'s `want` and to the stub beside
   `stub.PORTRAIT`.
 
+- **Which back a deck prints has THREE owners, and two of them were
+  wrong until 2026-12-09.** The build script renders the sheet and
+  names the back the PnP interleaves, `tts/decks.py` tells TTS which
+  image goes on the back of every card in the deck, and
+  `CARD_MANIFEST.txt` is where a human looks it up. Nothing compared
+  them, and both bugs had been there as long as the decks had: the
+  five **element mats** came out with a back reading LIMITATION
+  (`decks.py` named the Limitation deck's back, while `build_aos.py`
+  had been rendering `CardBack_AoS_ElementMat` all along and the
+  manifest said the mats had no back at all), and the six
+  **Unauthorized Modifications** printed an NRJ back although they are
+  shuffled into BAT's Splice deck, so the printed cards were
+  identifiable face-down - the manifest and the mod said
+  `CardBack_BAT_Upgrade`, the generator and the catalog did not, and
+  the generator is the one that prints. `check_app_sync.py` now holds
+  all three together. It compares the PRINT and not only the table for
+  the second reason: the mod agreeing with the manifest is worth
+  nothing if the sheet that goes to the printer was rendered against
+  neither.
+
+- **AoS's card back is the family's rust as of 2026-12-09**, like
+  every other family's. It was the Limitation deck's own teal, which
+  left `ACCENT['AoS']` printed on no AoS card at all - only on the two
+  NRJ decks that are drawn to look like AoS. The faces keep AoS's
+  per-deck colours, which is its own system and not a family colour;
+  NAP is the same shape (purple back, green-and-red faces). The mats'
+  back stays grey, because that is what keeps a mat from reading as a
+  Limitation face-down.
+
 ---
 
 ## 9b. BAT turn-flow invariants (four deadlocks came from breaking these)

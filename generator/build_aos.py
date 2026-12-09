@@ -1,4 +1,4 @@
-from gen import render_deck, render_duplex, make_back, elements, hdr_fit, title_cls, LANDSCAPE, PORTRAIT
+from gen import render_deck, render_duplex, make_back, elements, hdr_fit, title_cls, LANDSCAPE, PORTRAIT, ACCENT
 
 # The shape of the cards being built, for header measurement.
 CARD_SIZE = PORTRAIT
@@ -84,7 +84,25 @@ for deckname, data in [('Routine', ROUTINE), ('Specialized', SPECIALIZED),
     print(deckname, render_duplex('AoS_%s' % deckname, reg, over, 'AoS', PORTRAIT, BIG), 'two-sided')
 
 # Card backs first: the deck PnPs interleave them behind the fronts.
-make_back('CardBack_AoS_Limitation', 'AoS', 'Limitation', '#2f5966')
+# THE FAMILY'S COLOUR, AS OF 2026-12-09, Jon's call. This was the
+# Limitation deck's own teal, #2f5966, which made AoS the one family
+# whose card back did not say which game it belonged to - and the rust
+# was then on no AoS card at all, only on the two NRJ decks that are
+# printed to LOOK like AoS. Every other family's back is its family
+# colour; a back is read across a table, and the deck name on it is
+# what tells one back from another within a game.
+#
+# THE FACES KEEP THEIR PER-DECK COLOURS. That is AoS's own system -
+# Routine green, Specialized indigo, Unstable red, Volatile magenta,
+# Limitation teal - and it is a property of the card you are looking
+# at, not of the pile it came from. NAP is the same shape: purple
+# back, green-and-red Task faces.
+#
+# AND THE MATS STAY GREY. They are not a deck you draw from, they are
+# never shuffled, and grey is what keeps a mat from reading as a
+# Limitation face-down - which is exactly the confusion the mod shipped
+# until the same day; see tts/decks.py.
+make_back('CardBack_AoS_Limitation', 'AoS', 'Limitation', ACCENT['AoS'])
 make_back('CardBack_AoS_ElementMat', 'AoS', 'Element mat', '#555555', PORTRAIT)
 print("card backs done")
 
