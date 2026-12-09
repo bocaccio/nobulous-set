@@ -1378,18 +1378,26 @@ Each of these only appears a few turns in.
   | --- | --- | --- | --- | --- | --- |
   | BAT (the target) | 70.5% | 50.4% | 38.5% | 21.2% | 20.1 / 11.9 / 17.3 |
   | NAP | -6.0 * | -0.4 | +1.5 * | +0.6 | 14.5 / 10.0 / 18.2 |
-  | AoS | -4.1 * | -0.7 | -0.3 | +3.4 * | 16.7 / 11.5 / 13.6 |
+  | AoS | -2.4 * | +0.8 | +0.5 | +3.7 * | 16.9 / 12.2 / 14.1 |
 
   \* deliberate, and recorded in `peg.DELIBERATE`. None is a rung waiting
   to be fixed: NAP's Easy is Jon's call on how Easy should feel and its
   Hard is the nearest cell the two dials can build, and **AoS's two ends
   are the class floor** - the cells that land, Easy `4/6/0/0` at +0.0 and
   Nobulous `0/3/0/7` at +0.6, deal no Unstable Program and were refused
-  on 2026-11-27. Those two ends are also why AoS's shape floor is 7.5
-  rather than 0: they set its span at 41.8 against the target's 49.3,
-  and the floor is exactly that shortfall. **So the only AoS numbers left
-  to argue about are the two ends, and the argument is the class floor,
-  not the mix.**
+  on 2026-11-27. Those two ends are also why AoS has a shape floor above
+  0 at all: they set its span short of the target's 49.3, and the floor
+  is exactly that shortfall. **So the only AoS numbers left to argue
+  about are the two ends, and the argument is the class floor, not the
+  mix.**
+    *Updated 2026-12-09: the row above is the re-measured ladder, and
+  AoS is no longer ON its floor. Flat fronts and a finale that forgives
+  two widened the span 41.8 → 43.2, which dropped the floor 7.5 → 6.1
+  while the error only fell 7.5 → 6.7, so the middle step is now 0.3
+  over budget and AoS sits 0.6 above. **No family is on its floor now.**
+  Anything in this file or elsewhere still saying AoS is, predates that
+  day. On level it improved, |off| 2.1 → 1.9, and the Engineer came back
+  into band at 47.3%.*
 
   **BAT's rungs are the round limit (12/10/9/8) and a round is not worth the
   same at every rung**, so the target steps unevenly where both tuned
@@ -1411,16 +1419,22 @@ Each of these only appears a few turns in.
   And for AoS, where the step from Standard to Hard **is** now the small
   one: **does a harder Standard still read as the rung a first-time player
   should meet?** Standard went 52.3% to 49.7% on 2026-12-01 and the ladder
-  now front-loads its difficulty the way BAT's does - 16.7 then 11.5 then
-  13.6 - which is what pegging to BAT's *shape* means and is not what
-  pegging four rungs separately produced. Both figures sit well inside the
-  band, one win in forty apart, so no percentage answers it. Play Standard
-  and say whether it still feels like the default.
+  front-loads its difficulty the way BAT's does - 16.9 then 12.2 then
+  14.1 - which is what pegging to BAT's *shape* means and is not what
+  pegging four rungs separately produced. Every figure here sits well
+  inside the band, so no percentage answers it. Play Standard and say
+  whether it still feels like the default.
+    *The steps above are the 2026-12-09 re-measure; they read 16.7 /
+  11.5 / 13.6 through the old fronts. Standard itself now reads 51.2%,
+  so the question is asked of a slightly kinder rung than when it was
+  written - the flat fronts gave every rung back about a point and a
+  half, and Standard is the one that moved most towards the target.*
 
   | AoS candidate | solo | deal-again | Standard off | shape | Technicians |
   | --- | --- | --- | --- | --- | --- |
   | was, Standard 2/3/5/0 | 52.3% | 14.0% | +1.9 | 11.9 | all in band |
-  | **ships, Standard 1/4/5/0** | **49.7%** | **6.0%** | **-0.7** | **7.5 = floor** | engineer 46.2% |
+  | was, flat fronts off | 49.7% | 6.0% | -0.7 | 7.5 = floor | engineer 46.2% |
+  | **ships, flat fronts 2026-12-09** | **51.2%** | **6.0%** | **+0.8** | **6.7, floor 6.1** | **all in band** |
   | Standard 2/5/1/2 | 50.3% | 2.9% | -0.1 | 7.9 | all in band |
   | Hard 0/5/3/2 | 40.5% | 2.6% | +1.9 | 7.5 | not measured |
 

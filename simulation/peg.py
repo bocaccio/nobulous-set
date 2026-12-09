@@ -148,12 +148,23 @@ LADDERS = {
     # and simulation/aosshape.txt. Easy, Hard and Nobulous came back
     # byte for byte in all twelve of their cells, and so did all six
     # Technicians at the OLD mix, which is the control.
-    #   THIS LADDER IS NOW ON ITS SHAPE FLOOR. shape_error is 7.5 and
-    # shape_floor is 7.5, so over_budget() is empty and no mix with
-    # these two ends can score better - the one family of the three
-    # that can be said of. NAP sits 1.8 above its own floor and BAT is
-    # the target.
-    "AoS": ((66.4, 49.7, 38.2, 24.6), "simulation/aosgrid.txt",
+    #   THAT LADDER WAS ON ITS SHAPE FLOOR AND THIS ONE IS NOT, which
+    # is the one thing to read carefully here, because the raw error
+    # got BETTER while the standing got worse. The fronts went flat and
+    # the finale went to two forgiven elements on 2026-12-09 (see
+    # aosgrid.txt and rules/RULES_CHANGELOG.txt); every cell moved.
+    # shape_error fell 7.5 -> 6.7 and the FLOOR fell further, 7.5 ->
+    # 6.1, because the span widened 41.8 -> 43.2 and a longer ladder
+    # can reach a better shape. So over_budget() is no longer empty:
+    # the middle step is 12.2 against 11.9, 0.3 over. AoS sits 0.6
+    # above its floor, NAP 1.8 above its own, and BAT is the target -
+    # so NO family is on its floor now. Anything that still says AoS
+    # is, is stale.
+    #   ON LEVEL IT IMPROVED, mean |off| 2.12 -> 1.85, and the ENGINEER
+    # CAME BACK INTO BAND at 47.3% against the 47% floor where the
+    # 2026-12-01 step had left it at 46.2%. All six Technicians are in
+    # band for the first time since that step.
+    "AoS": ((68.1, 51.2, 39.0, 24.9), "simulation/aosgrid.txt",
             "20,000 games a TECHNICIAN a cell - six of them, so 120,000 "
             "games - overall"),
 }

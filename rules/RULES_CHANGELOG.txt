@@ -26,6 +26,19 @@ forgiven failure read 59.6 / 42.8 / 32.5 / 20.8 against the old shape's
 they read 65.5 / 48.5 / 35.5 / 22.8.  Those are technician-free, 9,000
 games a rung; the published grid is simulation/aosgrid.txt.
 
+AND THE PUBLISHED GRID AGREES, 120,000 games a cell over six Technicians:
+68.1 / 51.2 / 39.0 / 24.9, every rung up about a point and a half.  TWO
+THINGS CAME OUT OF IT THAT THE SMALL HARNESS COULD NOT SEE.  The ENGINEER
+IS BACK IN BAND at 47.3% against the 47% floor, where the Standard step of
+2026-12-01 had left it at 46.2% - all six Technicians are in band for the
+first time since that day, and the spread narrowed rather than
+translating.  And the ladder LEFT ITS SHAPE FLOOR, which reads as a loss
+and is mostly arithmetic: the error fell 7.5 to 6.7 while the floor fell
+further, 7.5 to 6.1, because a longer ladder can reach a better shape.
+The middle step is 0.3 over budget.  AoS was the one family sitting
+exactly on its floor and no family is now.  On level it improved, |off|
+2.1 to 1.9.
+
 THE SECOND FAILED ELEMENT IS NOT FREE.  The three stages are one Program,
 so it is that Program's Catastrophic Failure and costs 1 Health - once,
 however the two are spread across the stages.  It cost nothing before

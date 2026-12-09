@@ -1139,7 +1139,12 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 # Specimens at every rung, |off| 1.5 and shape 4.3 against 2.1 and 5.1. It
 # was REFUSED on 2026-12-02, and not for want of evidence:
 #     shipped NAP                   |off| 2.1   shape 8.4   floor 6.6
-#     shipped AoS                   |off| 2.1   shape 7.5   floor 7.5
+#     shipped AoS                   |off| 1.9   shape 6.7   floor 6.1
+#       (AoS re-measured 2026-12-09, flat fronts and a finale that
+#        forgives two: |off| 2.1 -> 1.9, and it left its floor, which
+#        it was the only family sitting on. The refusal below rests on
+#        the hero beating BOTH shipped families on BOTH measures, and
+#        it still does - 1.5 and 3.1 against 1.9 and 6.7.)
 #     hero, as it ships             |off| 1.5   shape 3.1   floor 0.0
 # The hero was ALREADY at family standard when the arm was refused - 2.1 at
 # shape 5.1, the row this table carried until 2026-12-03, and better shaped

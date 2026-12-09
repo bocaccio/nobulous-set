@@ -476,13 +476,54 @@ AoS  Automaton of Shale
   to 1 at the rung whose character is Unstable-heavy.
   See simulation/aosshape.txt and aosgrid.txt.
 
+  FLAT FRONTS AND A FINALE THAT FORGIVES TWO, 2026-12-09, and every
+  one of the sixteen cells moved.  Every Assembly asks two Programs
+  where four asked three; the finale allows two failed elements where
+  it allowed one, the second costing 1 Health; no Assembly BACK
+  changed.  The design argument is in rules/RULES_CHANGELOG.txt - the
+  slot count was the only cost a front showed AND it forecast the
+  back's length, so the three-element backs sat behind the fronts
+  nobody took at 4.6% of reveals, and they are 37.6% now.
+
+  THE ENGINEER IS BACK IN BAND, which nothing predicted: 47.3% against
+  the 47% floor where it read 46.2%, so the 0.8 shortfall recorded
+  below as the worse of the set's two live out-of-band numbers is
+  gone.  ALL SIX TECHNICIANS ARE IN BAND for the first time since
+  2026-12-01, and the spread narrowed 7.1 -> 6.9 rather than
+  translating - architect 53.9, debugger 54.2, optimizer 50.6,
+  engineer 47.3, operator 52.0, compiler 49.1.
+
+  ON LEVEL IT IMPROVED, mean |off| 2.12 -> 1.85, every rung moving
+  towards BAT's great third except Nobulous, which was already over.
+  BUT IT LEFT ITS SHAPE FLOOR, and the two readings point opposite
+  ways: shape_error fell 7.5 -> 6.7 while the floor fell further, 7.5
+  -> 6.1, because the span widened 41.8 -> 43.2 and a longer ladder
+  can reach a better shape.  peg.over_budget() is no longer empty -
+  the middle step is 12.2 against 11.9, 0.3 over.  SO NO FAMILY IS ON
+  ITS FLOOR NOW: AoS sits 0.6 above, NAP 1.8 above, BAT is the target.
+  THE PARAGRAPHS BELOW SAY AoS IS ON ITS FLOOR AND THEY PREDATE THIS.
+  0.3 points on one step is a mix question, and nothing was spent on
+  it.
+
+  AND THERE IS NO CONTROL RUN AT THIS SAMPLE, because every cell
+  changed - there is no rung to come back byte for byte.  The
+  deal-again column did come back unchanged in all four rungs, which
+  is the one control the run carries: the first deal does not know
+  what the fronts ask for.  aos.restore_big_fronts() with
+  FINALE_ALLOWED = 1 is the dial that reproduces the old shape.
+
   difficulty = the Routine/Specialized/Unstable/Volatile mix
 
                          no NRJ   Tier I  Tier II Tier III deal-again
-  Easy  5/2/3/0           66.4%    55.6%    50.5%    54.9%      25.7%
-  Standard  1/4/5/0       49.7%    37.1%    32.8%    35.8%       6.0%
-  Hard  0/4/4/2           38.2%    26.2%    22.9%    25.0%       8.0%
-  Nobulous  0/2/3/5       24.6%    15.1%    13.2%    13.9%      25.6%
+  Easy  5/2/3/0           68.1%    57.2%    53.1%    56.6%      25.7%
+  Standard  1/4/5/0       51.2%    38.5%    34.6%    36.6%       6.0%
+  Hard  0/4/4/2           39.0%    27.1%    24.1%    25.5%       8.0%
+  Nobulous  0/2/3/5       24.9%    15.6%    13.7%    14.2%      25.6%
+
+  THE TABLE ABOVE REPLACED ONE MEASURED 2026-11-27 TO 2026-12-01,
+  which read 66.4 / 49.7 / 38.2 / 24.6 in its first column.  The
+  paragraphs under it are kept because they are the argument for the
+  LADDER - the deck mix at each rung, which did not move today.
 
   THE TIER III COLUMN IS NEWER THAN THE OTHER THREE, 2026-11-30.
   BACKDOOR_WORTH went from fork+garbage to garbage+root: the policy
