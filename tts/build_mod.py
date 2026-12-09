@@ -6,6 +6,7 @@ Set BASE_URL below to the folder that will contain them, keeping the filenames.
 
     python3 build_mod.py                 -> NobulousSet.json using BASE_URL
     python3 build_mod.py --local /path   -> file:/// URLs, for solo testing only
+    python3 build_mod.py --install [tag] -> and copy it over the save TTS loads
 """
 import ast, hashlib, io, json, os, subprocess, sys, random
 import time
@@ -35,6 +36,59 @@ RULES_URL = ""
 _REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.environ.get("TTS_OUT", os.path.join(_REPO, "tts", "NobulousSet.json"))
 SHEETS = os.environ.get("TTS_SHEETS", os.path.join(_REPO, "images"))
+
+# WHERE TTS ACTUALLY LOADS FROM, WHICH IS NOT OUT. This script writes
+# tts/NobulousSet.json; Tabletop Simulator reads its own Saves folder,
+# and until 2026-12-08 nothing carried the one to the other. That day
+# the mod was rebuilt, pushed and checked - 76 URLs, 0 missing, 0
+# serving older bytes - and the table went on running the previous
+# day's script, so the Lab Rats stayed on the felt and the Prototyrant
+# Systems pair stayed in the bag. The code was right, every check
+# passed, and the file TTS read was a day old.
+#
+# THAT IS THE WORST SHAPE A BUG CAN TAKE HERE, because it reads exactly
+# like code that was never written - the same trap the frozen lab's
+# cache headers set, from the other side. check_published.py cannot see
+# it either: it checks what the CDN serves, not which save was loaded.
+SAVES = os.environ.get(
+    "TTS_SAVES",
+    os.path.join(os.path.expanduser("~"), "Documents", "My Games",
+                 "Tabletop Simulator", "Saves"))
+
+
+def install(tag=None):
+    """Copy OUT over the save TTS loads, keeping the old one as a .bak.
+
+    OPT IN, AND BACK UP FIRST. TTS WRITES THIS SAME FILE when a game is
+    saved into that slot, so a copy that always ran would be the one
+    command in this repo that can destroy a table mid-game. The file it
+    replaces is kept as a dated .bak beside it, which is the convention
+    that folder already follows.
+    """
+    dst = os.path.join(SAVES, os.path.basename(OUT))
+    if not os.path.isdir(SAVES):
+        print("no TTS Saves folder at", SAVES, "- not installed")
+        print("  (set TTS_SAVES if it lives somewhere else)")
+        return False
+    if os.path.exists(dst):
+        stem = os.path.splitext(os.path.basename(OUT))[0]
+        day = time.strftime("%Y-%m-%d", time.localtime())
+        bak = os.path.join(SAVES, "%s.%s%s.json.bak"
+                           % (stem, day, ('-' + tag) if tag else ''))
+        n = 2
+        while os.path.exists(bak):
+            bak = os.path.join(SAVES, "%s.%s%s-%d.json.bak"
+                               % (stem, day, ('-' + tag) if tag else '', n))
+            n += 1
+        with open(dst, 'rb') as f_in, open(bak, 'wb') as f_out:
+            f_out.write(f_in.read())
+        print("kept the old save as", bak)
+    with open(OUT, 'rb') as f_in, open(dst, 'wb') as f_out:
+        f_out.write(f_in.read())
+    print("installed ->", dst)
+    print("  LOAD IT IN TTS: a session already running still has the"
+          " old script.")
+    return True
 
 rng = random.Random(20260823)
 USED = set()
@@ -1836,6 +1890,12 @@ def main():
     for flag, var in (('--user', 'GH_USER'), ('--repo', 'GH_REPO'), ('--ref', 'GH_REF')):
         if flag in a:
             globals()[var] = a[a.index(flag) + 1]
+    want_install = '--install' in a
+    install_tag = None
+    if want_install:
+        nxt = a[a.index('--install') + 1:]
+        if nxt and not nxt[0].startswith('-'):
+            install_tag = nxt[0]
     tpl = RAW if '--raw' in a else CDN
     root = tpl % (GH_USER, GH_REPO, GH_REF)
     BASE_URL = root + '/images'
@@ -1989,6 +2049,14 @@ def main():
             p = os.path.join(RULEBOOK_DIR, n)
             f.write("  %-38s %s\n" % (n, 'ok' if os.path.exists(p) else 'MISSING'))
     print("image list ->", os.path.join(os.path.dirname(OUT), 'REQUIRED_IMAGES.txt'))
+
+    if want_install:
+        if '--local' in a:
+            print("NOTE: a --local build carries file:/// URLs, so the"
+                  " rulebook hashes will not match what is published.")
+        install(install_tag)
+    else:
+        print("not installed. --install copies it to", SAVES)
 
 
 if __name__ == '__main__':

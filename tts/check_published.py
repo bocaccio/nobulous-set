@@ -216,6 +216,41 @@ def local_size(url):
     return None
 
 
+# IS THE SAVE TTS LOADS THE SAVE WE JUST BUILT? Advisory, and it is the
+# question this script exists to ask one layer up: every URL can resolve,
+# every byte can match, and the table can still be running last week's
+# script, because build_mod.py writes into the repo and TTS reads its own
+# Saves folder. That happened on 2026-12-08 - 76 URLs, 0 missing, 0
+# serving older bytes, and a battle fix shipped that morning was reported
+# broken that evening. Nothing here fails on it: the folder is
+# machine-specific, a dev box need not have TTS at all, and a save
+# deliberately kept behind is legitimate. It only has to be SAID.
+def installed_check():
+    try:
+        import build_mod
+    except Exception:
+        return
+    out = build_mod.OUT
+    dst = os.path.join(build_mod.SAVES, os.path.basename(out))
+    if not os.path.exists(out):
+        return
+    if not os.path.isdir(build_mod.SAVES):
+        return
+    if not os.path.exists(dst):
+        print("NOT INSTALLED: %s does not exist. Build with --install."
+              % dst)
+        return
+    a = open(out, 'rb').read()
+    b = open(dst, 'rb').read()
+    if a == b:
+        print("the save TTS loads is this build. Load it in TTS - a "
+              "session already running keeps its old script.")
+    else:
+        print("STALE SAVE: TTS loads %s, which is NOT this build (%d bytes "
+              "there, %d here). Rebuild with --install." % (dst, len(b),
+                                                            len(a)))
+
+
 def main():
     quick = "--quick" in sys.argv
     purging = "--purge" in sys.argv
@@ -273,6 +308,7 @@ def main():
     if mended:
         print("%d repaired here: a purge and a re-ask, which is the CDN's "
               "cache and not your push." % mended)
+    installed_check()
     if bad or stale:
         if stale and not purging:
             print("Serving older bytes is the CDN's cache, not a missing "

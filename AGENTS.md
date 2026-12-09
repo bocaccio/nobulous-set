@@ -48,7 +48,7 @@ Read `HANDOFF.md` and `README.md` before making changes.
   of problem goes away:
 
   ```bash
-  git push && cd tts && python build_mod.py --ref "$(git rev-parse HEAD)"
+  git push && cd tts && python build_mod.py --ref "$(git rev-parse HEAD)" --install
   python check_published.py        # 0 missing, 0 serving older bytes
   ```
 
@@ -56,6 +56,22 @@ Read `HANDOFF.md` and `README.md` before making changes.
   for good; `NobulousSet.json` is gitignored, so rebuilding after the commit
   does not dirty the tree, and a save built against an older commit goes on
   working.
+- AND `--install`, OR THE BUILD NEVER REACHES THE TABLE. `build_mod.py`
+  writes `tts/NobulousSet.json`; TTS loads `NobulousSet.json` out of its
+  own Saves folder (`~/Documents/My Games/Tabletop Simulator/Saves`, or
+  `TTS_SAVES`), and nothing carried the one to the other until
+  2026-12-08. That day the mod was rebuilt, pushed and checked - 76
+  URLs, 0 missing, 0 serving older bytes - and the table went on
+  running the previous day's script, so a fix shipped that morning was
+  reported broken that evening. The code was right and the file TTS
+  read was a day old. It reads exactly like code that was never
+  written, which is the frozen lab's cache trap from the other side,
+  and `check_published.py` cannot see it: it checks what the CDN
+  serves, not which save was loaded. `--install` keeps the file it
+  replaces as a dated `.bak` beside it, because TTS WRITES that same
+  file when a game is saved into the slot.
+- AND THEN LOAD IT IN TTS. A session already running keeps the script
+  it loaded with; installing the file does not reach it.
 - WHY NOT `@main`: jsdelivr resolves a BRANCH to a commit and caches that
   resolution for hours, and the purge API clears the FILE, not the mapping.
   Measured 2026-11-12: `@main` served a rulebook two commits old while

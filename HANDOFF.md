@@ -114,15 +114,29 @@ Flags:
 | `--ref REF` | branch or tag, default `main` |
 | `--raw` | raw.githubusercontent instead of jsDelivr |
 | `--local` | `file:///` URLs, layout testing on one machine only |
+| `--install [tag]` | copy it over the save TTS loads, keeping the old one as a dated `.bak` |
 
 Check the tail of the run: `REQUIRED_IMAGES.txt` must show `ok` on every line.
 Any `MISSING` means an image did not make it into `images/`.
 
-Then copy the save into place. On Windows:
+Then get the save into place - **`--install` does it**, and until
+2026-12-08 nothing did:
 
 ```
 %USERPROFILE%\Documents\My Games\Tabletop Simulator\Saves\NobulousSet.json
 ```
+
+A build that is never copied there is the quietest failure in this
+repo. On 2026-12-08 the mod was rebuilt, pushed and checked - 76 URLs,
+0 missing, 0 serving older bytes - and the table went on running the
+previous day's script, so a fix shipped that morning came back reported
+broken that evening, looking exactly like code that was never written.
+`--install` backs the old file up first, because **TTS writes this same
+file** when a game is saved into that slot. Set `TTS_SAVES` if the
+folder is somewhere else.
+
+**And then load it in TTS.** A session already running keeps the script
+it loaded with; replacing the file on disk does not reach it.
 
 ---
 
@@ -407,6 +421,14 @@ expires.
   into a base deck must be indistinguishable face-down. `CARD_MANIFEST.txt` has
   the mapping.
 - **The Lua enforces no rules.** Intentional. It deals and counts only.
+- **A mod change that "did nothing" is usually a save that was never
+  installed.** Before reading one line of Lua, compare the two files:
+  grep the Saves copy's `LuaScript` for any string the change
+  introduced. Both halves of the 2026-12-08 battle fix were diagnosed
+  as absent code before anyone did that, and `check_published.py`
+  cannot catch it - it checks what the CDN serves, not which save was
+  loaded. **Two unrelated steps failing silently together is the
+  tell**; one bug rarely takes out both. See `## 5`.
 
 ---
 
