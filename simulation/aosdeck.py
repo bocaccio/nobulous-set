@@ -2,8 +2,8 @@
 
 Eight cards was the right size for the old AoS, where a Program was run and
 set aside and the deck only had to outlast you. The Assembly rules ask it to
-do something else: supply six to nine CLEAN runs in three rounds, in four
-specific colours, out of a pool that shrinks every time one lands. Eight
+do something else: supply six CLEAN runs in three rounds - six to nine
+until the fronts went flat on 2026-12-09 - in four specific colours, out of a pool that shrinks every time one lands. Eight
 cards cannot, and the two symptoms are the same shortage seen from
 different ends.
 
@@ -12,7 +12,8 @@ different ends.
     that asks for it. That is the 15.2% of Standard deals with no buildable
     trio - see aosbuild.py, and the worked example in it.
   * THE DEADLINE. Three rounds of eight cards yield about three installs
-    where six to nine are wanted - see aosdeadline.py.
+    where six are wanted - see aosdeadline.py. It was six to nine when
+    that was measured, and the shortage is the same shortage.
 
 Six Assemblies offered rather than five was a workaround for the first:
 picking three of six gives twenty candidate trios against ten, so twice the

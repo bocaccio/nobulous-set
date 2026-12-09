@@ -410,8 +410,11 @@ expires.
   is a 15-space track laid out 5 rows by 3 columns with square spaces, so a die
   sits on it as the marker. It is never shuffled or drawn. Difficulty only
   chooses the starting space, so re-tuning the dial never changes the card.
-- **AoS Program decks have 8 cards, not 16.** Stable and Overheated are two
-  faces of one card.
+- **An AoS Program deck is 10 cards, not 20.** Regulated and Overheated are
+  two faces of one card. *This bullet said 8 and 16 until 2026-12-09: the
+  deck went to ten on 2026-11-25, because eight could not cover four
+  colours and 15.4% of Standard deals could not build three Assemblies at
+  all. `simulation/aosdeck.py` is the measurement.*
 - **NAP Task cards look upside-down at the bottom.** The Demand half is printed
   rotated 180°; you turn the card over on the table. This is one-sided.
 - **NRJ cards have base-game colors.** Deliberate — a Corrupted Limitation is
@@ -501,6 +504,73 @@ expires.
   NAP is the same shape (purple back, green-and-red faces). The mats'
   back stays grey, because that is what keeps a mat from reading as a
   Limitation face-down.
+
+- **Every Assembly front has exactly TWO Build slots as of 2026-12-09**,
+  and four of them asked three until that day — Load Frame, Power
+  Regulator, Articulated Arm and the Traction Module. A sheet printed
+  before then will disagree with the model, and so will any figure
+  measured before then; `aos.restore_big_fronts()` with
+  `FINALE_ALLOWED = 1` puts the old shape back, which is what
+  `aosgrid.txt`'s older rows, `aosdeadline.txt` and `aosends.txt` were
+  measured through. **No Assembly back changed** — not one element, not
+  one Target.
+    The slot count was doing two jobs and both were bad. It was the only
+  cost a front shows, so it decided every pick (2-slot trios were 92% of
+  them), and because slots and elements matched on seven of the nine
+  cards it also told a player how long the back would be. So the
+  three-element backs sat behind the fronts nobody took: Load Frame was
+  **1.9% of all reveals** and fails 49.8% of the stages it appears in.
+  Flat fronts take three-element backs from **4.6% of reveals to 37.6%**,
+  which is a three-element stage in four games out of five instead of one
+  in eight. The range was printed on the cards all along.
+    `check_app_sync.py` now holds both halves: every front the same size,
+  **and the backs still varying**, because a flat front is only worth
+  printing if what it conceals does not. A set with every back the same
+  length would pass the first and make the flip ceremony.
+
+- **Three pairs of Assemblies print IDENTICAL fronts, and that is the
+  mechanism.** Drive Train and Load Frame are both two slots, Purple and
+  Yellow, hinting Purple and Yellow. Control Array and Power Regulator
+  are both Blue and Green hinting Blue and Green. Sensor Array and the
+  Covert Sensor Array are both Blue and Yellow hinting Green and Purple.
+  **In every pair one back is two elements and the other is three**, so
+  the cards are indistinguishable while you choose and different when you
+  flip — the whole point of flattening the fronts on 2026-12-09, and what
+  makes the Covert Sensor Array a perfect forgery of the card it
+  impersonates. **Do not "fix" them as duplicates**, and do not re-pair
+  the colours casually: eight fronts over four distinct pairs leaves
+  Purple-with-Blue and Green-with-Yellow on no Assembly, which is a known
+  cost and a separate change, because re-pairing moves what an Assembly
+  asks for.
+- **The AoS finale forgives TWO failed elements, and the second one
+  costs 1 Health.** Both since 2026-12-09, and the second half is the
+  part that is easy to get wrong. The three stages are one Program, so
+  the second failed element anywhere in the finale is that Program's
+  Catastrophic Failure — but the model charges Health inside
+  `run_program`, which is per STAGE, so two failures in different stages
+  cost nothing. That was invisible while the allowance was one, because
+  the game ended on that element before any Health could be taken. Raise
+  the allowance without `FINALE_CAT_COSTS_HP` and the second failure
+  becomes free, which is the whole of what the allowance bought; it is
+  worth about a point a rung.
+    **Four files print this threshold** — `rules/aos.html` twice, the
+  Assembly back's footer in `generator/aos_faces.py`, the mod's own AoS
+  notebook in `tts/build_mod.py`, and the shipped `AoS_Rulebook.pdf`,
+  which `check_app_sync.py` reads with `pypdf`. That last check built the
+  sentence from `INSTALL_REQUIRES`, the **install** bar, which happened
+  to read "at most one failed element" while the finale also forgave one:
+  two independent numbers sharing a phrase by coincidence. It is keyed on
+  `FINALE_ALLOWED` now.
+
+- **No Assembly can ask for one colour twice any more, so one printed
+  example had to go.** Two slots of two colours are necessarily two
+  different colours, so "two Purple slots need two separate Programs"
+  described a card that stopped existing on 2026-12-09. The rule it
+  illustrated is live between two **Assemblies** that both want Purple,
+  and that is how all four owners print it now. Watch for this when
+  reverting: a retired wording pinned as "must not come back" has to
+  name the sentence whole, because `at most one failed element` is still
+  the **install** rule and matching it alone pins nothing.
 
 ---
 

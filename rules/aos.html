@@ -56,9 +56,9 @@
 
 <h2>Object of the game</h2>
 <p>You have <b>three rounds</b> to <b>build three Assemblies</b>. An Assembly is a row of
-<b>Build slots</b>, each wanting one Program you have run cleanly. Build the third and the game goes
+<b>two Build slots</b>, each wanting one Program you have run cleanly. Build the third and the game goes
 straight to the finale, where those three Assemblies turn over and become the three stages of a single
-Advanced Program. <b>Come out of the finale with at most one failed element and at least 1 Health and you
+Advanced Program. <b>Come out of the finale with at most two failed elements and at least 1 Health and you
 have won.</b></p>
 <p><b>If your Health reaches 0 at any point you lose</b> &mdash; and so does reaching the end of round
 three without three Assemblies built. Health can be raised by Program Rewards but never above 6, and a
@@ -157,7 +157,9 @@ permanent, and remove that Program from the deck when claimed. Assembly backs ca
   <li>A Program fills <b>one slot</b> and counts as <b>one color</b>, chosen from its printed
       required&#8209;color dots as it goes in. A Program with a Purple dot and a Yellow dot can take a
       Purple slot <em>or</em> a Yellow slot &mdash; not both, and the choice is made once.</li>
-  <li><b>Two Purple slots need two separate Programs.</b> No card ever fills more than one slot.</li>
+  <li><b>Two Assemblies that both want Purple need two separate Programs.</b> No card ever fills
+      more than one slot. Since every Assembly asks two <em>different</em> colors, no single
+      Assembly ever wants one color twice.</li>
   <li>An installed Program is held out of the deck while it stays there. Leave it physically in its slot,
       turned so the color it was installed as is the one on show.</li>
   <li>Installing is optional. A Program with nowhere useful to put it still pays its Reward, if the run
@@ -206,10 +208,11 @@ a single Advanced Program. <b>Randomize their order and keep the Targets hidden<
 <div class="box warn">
   <span class="lbl">Winning</span>
   The three stages are <b>one Program</b>, so count failed elements across all three together.
-  <b>At most one</b>, and <b>at least 1 Health</b> left, and you have won AoS. The <b>second</b> failed
-  element is a Catastrophic Failure on that one Program and <b>loses the game outright</b>. The
-  <b>exhaust 2 misses</b> save buys off the Health cost of a Catastrophic Failure only, so it does nothing
-  here.
+  <b>At most two</b>, and <b>at least 1 Health</b> left, and you have won AoS. The <b>second</b> failed
+  element is that Program's Catastrophic Failure and <b>costs 1 Health</b> &mdash; once, however the two are
+  spread across the stages. The <b>third</b> <b>loses the game outright</b>. The <b>exhaust 2 misses</b>
+  save can buy off that Health cost only when both failed elements are in the <em>same</em> stage: once a
+  stage is over its dice have gone back, and there are no misses left showing to exhaust.
 </div>
 
 <h2>Carrying AoS forward</h2>

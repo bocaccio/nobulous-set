@@ -48,15 +48,18 @@ ASSEMBLY_CSS = (
 
 # A Program fills one slot and counts as one colour, so the footer has to say
 # BOTH halves of that: which slot it may take, and that the choice is made
-# once, when it goes in. "Two Purple slots require two separate Programs"
-# follows from "one slot", and the rulebook spells it out.
+# once, when it goes in. Every Assembly asks two DIFFERENT colors since
+# 2026-12-09, so no card wants one color twice; what "one slot" still
+# rules out is paying two Assemblies with the same Program, and the
+# rulebook spells that out.
 FRONT_FTR = ('A cleanly&#8209;run Program fills 1 slot and counts as 1 of its '
              'required colors, chosen as it is installed.')
-# At most one failed element across the whole finale, so the second one is
-# what loses the game - printed that way round because that is the number a
-# player is counting toward, not away from.
+# At most TWO failed elements across the whole finale since 2026-12-09, so
+# the third one is what loses the game - printed that way round because that
+# is the number a player is counting toward, not away from. The second costs
+# 1 Health, which the back has no room to say and the book says twice.
 BACK_FTR = ('Reveal 1 Limitation. Recover before the next stage. '
-            'A 2nd failed element across the finale loses the game.')
+            'A 3rd failed element across the finale loses the game.')
 
 
 def assembly_front(name, build, back_elements, flavor, card, accent):

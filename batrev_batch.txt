@@ -1,0 +1,69 @@
+DECKS 12/13/14/15, Prototyrant HP 12, Red exhausting.
+
+========================================================================
+GRAFT_REVEAL 1
+========================================================================
+REVISED STANDALONE BAT - seeded batch, 2000 games a difficulty
+
+rung         win%    KO%  stall    mix  wake  graft    gV splic    sV   rnds pass%  regn  unbr
+Easy        64.7%  35.4%   0.0%    2.8  7.01   7.01  25.0  4.99  14.9   11.1  48.0% 17.10  1.98
+           battle length p10/p50/p90 = 7/11/15  max 29   forced passes 1.73/game   graft survived a pass 2.27/game
+Standard    48.9%  51.1%   0.0%    3.6  7.01   7.01  25.6  5.99  18.8   12.9  49.3% 20.18  2.43
+           battle length p10/p50/p90 = 9/13/17  max 25   forced passes 2.09/game   graft survived a pass 2.71/game
+Hard        36.5%  63.5%   0.0%    4.3  6.99   6.99  26.1  7.01  22.7   14.2  50.0% 22.60  2.72
+           battle length p10/p50/p90 = 11/14/18  max 30   forced passes 2.29/game   graft survived a pass 3.20/game
+Nobulous    22.8%  77.2%   0.0%    5.0  6.99   6.99  26.4  8.01  26.7   14.7  49.9% 23.27  2.99
+           battle length p10/p50/p90 = 11/14/19  max 33   forced passes 2.43/game   graft survived a pass 3.11/game
+
+mix = Specimens among the Tyrant's starting parts; wake = Experiments resolved before Wake-Up.
+gV/sV = total graft and Splice Value at the gate; unbr = rounds where no legal commit could reach the exposed Splice.
+WHY EACH FORCED PASS HAPPENED. Three problems wear one face:
+  colour = the commit-colour rule cost them the reaching dice
+  cap    = the graft Value capped them, though the pool had enough
+  pool   = not enough dice existed at all, cap or no cap
+2000 games a rung, current rules, decks 12/13/14/15.
+
+rung       pass/g forced volun  %ofpas %ofrnd  colour    cap   pool  unmodl
+Easy        5.38  1.74  3.65   32.3%  15.6%      0.0%  17.7%  82.3%   69.0%
+Standard    6.22  2.04  4.18   32.9%  16.0%      0.0%  15.2%  84.8%   67.0%
+Hard        7.05  2.40  4.66   34.0%  16.9%      0.0%  14.7%  85.3%   64.2%
+Nobulous    7.40  2.45  4.95   33.1%  16.5%      0.0%  14.9%  85.1%   65.0%
+
+Every ratio is accumulated per game, not got by dividing means.
+unmodl = forced passes whose exposed graft has printed battle text
+         this module does not model, so the real game might have
+         resolved the round.
+
+========================================================================
+GRAFT_REVEAL 2
+========================================================================
+REVISED STANDALONE BAT - seeded batch, 2000 games a difficulty
+
+rung         win%    KO%  stall    mix  wake  graft    gV splic    sV   rnds pass%  regn  unbr
+Easy        64.2%  35.8%   0.0%    2.9  6.99   6.99  25.0  5.01  15.1   10.5  45.5% 15.44  1.89
+           battle length p10/p50/p90 = 7/10/15  max 29   forced passes 1.66/game   graft survived a pass 2.06/game
+Standard    52.8%  47.2%   0.0%    3.5  7.01   7.01  25.5  5.99  18.7   12.1  46.6% 18.32  2.36
+           battle length p10/p50/p90 = 9/12/16  max 27   forced passes 2.06/game   graft survived a pass 2.49/game
+Hard        37.9%  62.1%   0.0%    4.2  7.00   7.00  26.0  7.00  22.6   13.6  48.2% 21.02  2.69
+           battle length p10/p50/p90 = 10/13/18  max 29   forced passes 2.31/game   graft survived a pass 2.91/game
+Nobulous    25.1%  74.8%   0.0%    5.0  7.01   7.01  26.5  7.99  26.5   14.6  49.0% 22.94  3.02
+           battle length p10/p50/p90 = 11/14/19  max 33   forced passes 2.62/game   graft survived a pass 3.22/game
+
+mix = Specimens among the Tyrant's starting parts; wake = Experiments resolved before Wake-Up.
+gV/sV = total graft and Splice Value at the gate; unbr = rounds where no legal commit could reach the exposed Splice.
+WHY EACH FORCED PASS HAPPENED. Three problems wear one face:
+  colour = the commit-colour rule cost them the reaching dice
+  cap    = the graft Value capped them, though the pool had enough
+  pool   = not enough dice existed at all, cap or no cap
+2000 games a rung, current rules, decks 12/13/14/15.
+
+rung       pass/g forced volun  %ofpas %ofrnd  colour    cap   pool  unmodl
+Easy        4.79  1.63  3.16   34.0%  15.4%      0.0%  14.4%  85.6%   72.0%
+Standard    5.70  1.98  3.72   34.7%  16.3%      0.0%  12.4%  87.6%   70.7%
+Hard        6.55  2.34  4.21   35.7%  17.1%      0.0%  12.3%  87.7%   67.5%
+Nobulous    7.18  2.57  4.61   35.8%  17.5%      0.0%  11.9%  88.1%   66.6%
+
+Every ratio is accumulated per game, not got by dividing means.
+unmodl = forced passes whose exposed graft has printed battle text
+         this module does not model, so the real game might have
+         resolved the round.

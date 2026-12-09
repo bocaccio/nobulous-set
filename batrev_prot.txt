@@ -1,0 +1,12 @@
+TIER I, RE-PRICED. Standard rung, 1500 games an arm. Every Protocol
+should INTERFERE: a band of a few points down, none of them up.
+
+arm                          win%  poorW   midW greatW d(great)
+no module                   23.7%   5.8%  18.6%  46.8%        -
+(random of the six)         21.3%   4.2%  15.0%  44.8%     -2.0
+Cross-Contamination         21.9%   5.2%  17.8%  42.8%     -4.0
+Shared Equipment Budget     23.6%   4.6%  18.4%  47.8%     +1.0
+Accelerated Trials          20.4%   3.6%  15.0%  42.6%     -4.2
+Questionable Procurement    21.8%   3.4%  16.0%  46.0%     -0.8
+Independent Funding         18.7%   3.6%  11.0%  41.4%     -5.4
+Questionable Methodology    19.6%   1.8%  15.0%  42.0%     -4.8

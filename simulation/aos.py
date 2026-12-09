@@ -11,16 +11,25 @@ Failure and costs 1 HP.
 ASSEMBLIES, 2026-11-24. A clean run - no failed element - also lets you
 INSTALL that Program in a Build slot on one of six revealed Assemblies, and
 the game is won by building three of them within three rounds and then
-running their backs as three stages of one final Program, with at most one
-failed element across the whole of it.
+running their backs as three stages of one final Program, with at most two
+failed elements across the whole of it.
 
 An installed Program is held out of the deck, so success shrinks the pool it
 came from. That is the whole shape of the thing, and it is why the spec as
 handed over measures 2.7% at Standard where the AoS it replaced measured
-52.0%: three rounds have to yield six to nine clean runs out of a deck that
-gets shorter and worse every time one lands. simulation/aosdeadline.py is
+52.0%: three rounds had to yield six to nine clean runs out of a deck that
+gets shorter and worse every time one lands. It is exactly SIX since
+2026-12-09, when the fronts went flat - every Assembly asks two Programs,
+so the build load stopped depending on which three you picked. simulation/aosdeadline.py is
 the measurement and prices each lever; ROUNDS, BUILD_TARGET, FINALE_ALLOWED
 and KEEP_INSTALLED are the dials.
+
+UNIFORM FRONTS, 2026-12-09. Every Assembly asks TWO Programs and the
+finale forgives TWO failed elements. The slot count was forecasting the
+back and hiding it at the same time - 92% of trios were 2-slot, so the
+three-element backs were 4.6% of reveals - and flat fronts take that to
+37.6% without moving a single Target. BIG_FRONTS and restore_big_fronts()
+put the old shape back; see the comment on them.
 """
 import collections
 import itertools
@@ -43,14 +52,62 @@ ASSEMBLIES = [
     ("Control Array",   ["B", "G"],      "Correct a Heading",      [("B", 2), ("G", 4)]),
     ("Balance Gyro",    ["P", "G"],      "Recover from a Stumble", [("B", 3), ("Y", 3)]),
     ("Sensor Array",    ["B", "Y"],      "Unobserved Entry",       [("P", 4), ("G", 2)]),
-    ("Load Frame",      ["P", "P", "Y"], "Carry a Moving Load",    [("P", 3), ("P", 2), ("Y", 3)]),
-    ("Power Regulator", ["B", "B", "G"], "Sustain Peak Output",    [("B", 3), ("B", 2), ("G", 2)]),
-    ("Articulated Arm", ["P", "G", "G"], "Place a Fragile Load",   [("P", 2), ("G", 3), ("G", 2)]),
-    ("Traction Module", ["B", "Y", "Y"], "Cross Broken Ground",    [("P", 3), ("B", 3)]),
+    ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("P", 3), ("P", 2), ("Y", 3)]),
+    ("Power Regulator", ["B", "G"],      "Sustain Peak Output",    [("B", 3), ("B", 2), ("G", 2)]),
+    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("G", 3), ("G", 2)]),
+    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("P", 3), ("B", 3)]),
 ]
 COVERT = ("Covert Sensor Array", ["B", "Y"], "Erase the Audit Trail",
           [("P", 2), ("G", 3), ("G", 2)])
 ALL_ASSEMBLIES = ASSEMBLIES + [COVERT]
+
+# UNIFORM FRONTS, 2026-12-09, and the one dial that undoes them. Every
+# Assembly asks TWO Programs now; four of them asked three until today.
+#
+# WHAT THE SLOT COUNT WAS REALLY DOING was forecasting the back, and
+# then stopping anybody from ever seeing it. A 2-and-3 mix makes the
+# chooser take 2-slot trios 92% of the time - fewest slots is the only
+# cost a front shows - and all four 3-element backs sat behind 3-slot
+# fronts. Measured at Standard, 9,000 games: Load Frame was 1.9% of all
+# reveals and fails 49.8% of the stages it appears in, Power Regulator
+# 1.3%, Articulated Arm 1.3%. Three-element backs were 4.6% OF REVEALS.
+# The range was printed on the cards and the shapes were hiding it.
+#   Flat fronts put it in play: every back lands 11.5-13.3% of reveals,
+# three-element backs reach 37.6%, and Load Frame goes 1.9% -> 12.9%. A
+# player meets a three-element stage in four games out of five instead
+# of one in eight. No back moved to get that - not one Target.
+#   AND THE SECOND FORGIVEN FAILURE IS WHAT PAYS FOR IT. Flat fronts at
+# FINALE_ALLOWED = 1 read 59.6 / 42.8 / 32.5 / 20.8 against the mix's
+# 63.8 / 45.8 / 34.2 / 21.8, because the cruel backs now get flipped;
+# at 2 they read 66.3 / 49.3 / 36.8 / 23.9, which is |off| 1.4 on a peg
+# the shipped shape misses by 4.0. Raising BUILD_TARGET instead was the
+# other candidate and it is a rout: four Assemblies reads 30.8 at
+# Standard, two gives only two reveals.
+#   Nothing printed on a front compensates a third slot, which is why
+# this is the answer and a wild slot was not: a grey any-colour third
+# slot recovers 4.5 points of the 23.7 that taking 3-slot Assemblies
+# costs, and letting that slot forgive a Catastrophic Failure makes it
+# worse, because the greedy install stuffs a wrecked Program into the
+# one slot any Program could have filled.
+BIG_FRONTS = {"Load Frame": ["P", "P", "Y"],
+              "Power Regulator": ["B", "B", "G"],
+              "Articulated Arm": ["P", "G", "G"],
+              "Traction Module": ["B", "Y", "Y"]}
+
+
+def restore_big_fronts():
+    """Put the 2-and-3 slot mix of 2026-11-24 back.
+
+    Pair it with FINALE_ALLOWED = 1 to reproduce any AoS figure published
+    before 2026-12-09 - aosgrid.txt's old rows, aosdeadline.txt,
+    aosends.txt. Fronts are read live off ALL_ASSEMBLIES by build_slots(),
+    and every derived table in this file comes off the BACKS, so swapping
+    the fronts needs nothing else refreshed.
+    """
+    for i, a in enumerate(ASSEMBLIES):
+        if a[0] in BIG_FRONTS:
+            ASSEMBLIES[i] = (a[0], BIG_FRONTS[a[0]], a[2], a[3])
+    ALL_ASSEMBLIES[:] = ASSEMBLIES + [COVERT]
 _LONGC = {"P": "purple", "B": "blue", "G": "green", "Y": "yellow"}
 
 # SIX OFFERED AND A COLOUR FLOOR ON THE DECK, both measured in
@@ -76,7 +133,12 @@ INSTALL_POLICY = "greedy"
 #
 #   ROUNDS          how many passes through the deck before the deadline.
 #   BUILD_TARGET    Assemblies needed, and so stages in the finale.
-#   FINALE_ALLOWED  failed elements the finale forgives, across all of it.
+#   FINALE_ALLOWED  failed elements the finale forgives, across all of
+#                   it. TWO since 2026-12-09, where it was one from the
+#                   handover: it is what pays for the uniform fronts,
+#                   which put the three-element backs into circulation.
+#                   Set it to 1 with restore_big_fronts() to reproduce
+#                   anything published before that.
 #   KEEP_INSTALLED  False holds an installed Program out of the deck, as
 #                   printed. True leaves it in, which is the single
 #                   biggest lever: it stops the deck shrinking every time
@@ -106,7 +168,15 @@ INSTALL_REQUIRES = "nocat"
 
 ROUNDS = 3
 BUILD_TARGET = 3
-FINALE_ALLOWED = 1
+FINALE_ALLOWED = 2
+
+# Whether the finale's second failed element charges its 1 Health. It is
+# the Catastrophic Failure of the one Program the three stages are, so it
+# does - but it charged nothing before 2026-12-09, when FINALE_ALLOWED
+# was 1 and the game ended on that element first. Set it False with
+# FINALE_ALLOWED = 1 and restore_big_fronts() to reproduce an older
+# figure; on its own it would price a rule nothing ever played.
+FINALE_CAT_COSTS_HP = True
 KEEP_INSTALLED = False
 
 ELEMENT_COUNTS = {
@@ -2588,8 +2658,14 @@ class Game(object):
         """Put a cleanly-run Program into a Build slot, if one takes it.
 
         ONE SLOT AND ONE COLOUR, chosen now from the Program's printed
-        dots: two Purple slots need two separate Programs, and the choice
-        cannot be revisited. Returns True if it went somewhere.
+        dots: two Assemblies both wanting Purple need two separate
+        Programs, and the choice cannot be revisited. Returns True if it
+        went somewhere.
+
+        Since 2026-12-09 every design asks two DIFFERENT colours, so the
+        doubled-colour case this used to name cannot arise; the matching
+        below still handles it, because nothing here should depend on
+        that and restore_big_fronts() brings it back.
         """
         if INSTALL_POLICY == "none" or not self.plan:
             return False
@@ -2762,6 +2838,7 @@ class Game(object):
         # never seen the Targets of.
         adv = list(done[:BUILD_TARGET])
         self.rng.shuffle(adv)
+        self._finale_cat = False
         # Advanced Programming is its own stretch, so it gets its own
         # allowance rather than inheriting whatever the third cycle left.
         self.negates_left = NEGATES_PER_CYCLE or -1
@@ -2791,6 +2868,27 @@ class Game(object):
                 failed = len(PROGRAM_TARGETS["Advanced"]["front"][pid])
             self.finale_failed += failed
             self.advanced_done += 1
+            # THE THREE STAGES ARE ONE PROGRAM, so the second failed
+            # element ANYWHERE in the finale is that Program's
+            # Catastrophic Failure and costs 1 Health - once, and not
+            # once a stage. It cost nothing until 2026-12-09 because
+            # FINALE_ALLOWED was 1 and the game ended on that element
+            # before any Health could be charged; with two forgiven, a
+            # free second failure would be the whole of what the second
+            # forgiveness bought, and the rulebook has always said the
+            # three stages are one Program.
+            #   run_program() has ALREADY charged it when both failures
+            # landed in the same stage (`if failed >= 2`), and that is
+            # also the only case the exhaust-2-misses save can reach:
+            # between stages the dice go back, so there are no misses
+            # left showing on the earlier stage's failed element.
+            if (FINALE_CAT_COSTS_HP and not self._finale_cat
+                    and self.finale_failed >= 2):
+                self._finale_cat = True
+                if failed < 2:
+                    self.hp -= 1
+                    if self.hp <= 0:
+                        return False
             if self.finale_failed > FINALE_ALLOWED:
                 return False
         return self.hp > 0 and self.finale_failed <= FINALE_ALLOWED

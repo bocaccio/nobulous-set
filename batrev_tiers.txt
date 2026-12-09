@@ -1,0 +1,42 @@
+THE NRJ TIERS. Deck 13, rounds 12/10/9/8, Proto HP 12, GRAFT_REVEAL 2,
+1200 games a cell. Tier III is shown at 0 Notes claimed; the price
+of claiming is the second table.
+
+rung       tier      win%  poorW   midW greatW    wall wallV
+Easy       none     38.9%  15.8%  35.5%  65.5%    6.01  18.4
+Easy       I        35.0%  12.0%  32.8%  60.2%    6.01  18.6
+Easy       II       28.3%   5.2%  23.5%  56.2%    5.98  21.5
+Easy       III      28.3%   5.2%  23.5%  56.2%    5.98  21.5
+
+Standard   none     24.4%   5.8%  20.0%  47.5%    6.03  19.3
+Standard   I        21.2%   4.2%  14.0%  45.5%    5.98  19.4
+Standard   II       11.8%   1.0%   6.5%  28.0%    6.00  22.5
+Standard   III      11.8%   1.0%   6.5%  28.0%    6.00  22.5
+
+Hard       none     16.3%   1.5%  11.5%  36.0%    5.96  19.1
+Hard       I        15.2%   1.5%   9.0%  35.0%    6.04  19.6
+Hard       II        7.8%   0.2%   3.0%  20.2%    5.96  22.3
+Hard       III       7.8%   0.2%   3.0%  20.2%    5.96  22.3
+
+Nobulous   none      8.7%   0.0%   4.2%  21.8%    6.03  19.8
+Nobulous   I         6.8%   0.0%   3.0%  17.5%    6.05  20.0
+Nobulous   II        2.6%   0.0%   0.0%   7.8%    6.05  23.0
+Nobulous   III       2.6%   0.0%   0.0%   7.8%    6.05  23.0
+
+TIER I, BY PROTOCOL. Standard rung, one card forced each time.
+protocol                     win%  poorW   midW greatW
+(random of the six)         21.2%   4.2%  14.0%  45.5%
+Cross-Contamination         22.2%   5.0%  18.5%  43.0%
+Shared Equipment Budget     23.6%   5.2%  18.5%  47.0%
+Accelerated Trials          20.4%   3.5%  14.8%  43.0%
+Questionable Procurement    22.6%   3.5%  15.0%  49.2%
+Independent Funding         17.8%   4.0%  10.0%  39.5%
+Questionable Methodology    19.6%   2.2%  14.0%  42.5%
+
+TIER III, THE PRICE OF A RESEARCH NOTE. Standard rung, NOTE_PRICE = 'choice'.
+arm                          win%  poorW greatW   grafts   wall
+0 Notes claimed             11.8%   1.0%  28.0%     7.00   6.00
+1 Notes claimed              8.3%   0.5%  20.2%     7.02   5.98
+2 Notes claimed              5.1%   0.0%  13.2%     7.00   6.00
+
+A tier that RAISES its rung's great-lab rate is a bug, not a flavour.

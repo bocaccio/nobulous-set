@@ -1,0 +1,21 @@
+A BANISHED DIE AGAINST A PICK, as the price of claiming a Research
+Note. Standard rung, deck 13, 10 rounds, Proto HP 12, rewards scoped
+(RESILIENCE_ALL False), 1500 games an arm.
+
+A claim must COST something when hoarded and must still cost
+something when spent, or the tier is a free lunch. Baseline is not
+claiming at all: 29.0% great-lab.
+
+arm                            win%  poorW greatW   claims  spent banish
+pick price, hoard 1            8.5%   0.2%  21.4%     0.99   0.00   0.01
+pick price, hoard 2            8.3%   0.4%  20.2%     1.30   0.00   0.02
+pick price, spend 1           12.3%   0.4%  28.0%     0.99   0.87   0.01
+pick price, spend 2           15.2%   1.8%  33.4%     1.28   1.04   0.01
+
+die price, hoard 1            13.9%   0.8%  33.2%     0.99   0.00   1.01
+die price, hoard 2            12.7%   1.4%  28.4%     1.29   0.00   1.31
+die price, spend 1            18.1%   2.2%  37.6%     0.99   0.91   1.01
+die price, spend 2            20.6%   2.4%  42.4%     1.29   1.06   1.31
+
+banish counts ALL banished dice, including the borrow accidents the
+lab produces anyway - about 0.5 a game before any claim.

@@ -1,0 +1,31 @@
+SHAPING THE SPREAD. Standard rung, Proto HP 12, GRAFT_REVEAL 2,
+1500 games an arm. Thirds are by graft Value at Wake-Up.
+
+arm                           win%  poor 3rd   mid 3rd great 3rd   rounds
+deck 15, plain               29.6%      6.8%     26.0%     56.0%    14.34
+deck 15, cap floor 4         31.3%      5.6%     28.0%     60.4%    14.22
+deck 15, flat attack 3       38.1%     13.2%     32.6%     68.4%    15.97
+deck 15, flat attack 4       23.7%      3.8%     17.2%     50.2%    13.96
+deck 15, floor 4 + flat 3    41.3%     13.0%     38.6%     72.4%    15.78
+
+deck 16, plain               19.5%      2.8%     14.2%     41.4%    14.77
+deck 16, cap floor 4         22.3%      4.2%     14.6%     48.2%    14.99
+deck 16, flat attack 3       30.0%      6.4%     25.2%     58.4%    16.59
+deck 16, flat attack 4       15.6%      1.2%      8.6%     37.0%    14.36
+deck 16, floor 4 + flat 3    30.7%      8.0%     25.6%     58.4%    16.54
+
+deck 17, plain               13.3%      1.4%      6.2%     32.4%    15.10
+deck 17, cap floor 4         13.0%      1.4%      8.2%     29.4%    15.24
+deck 17, flat attack 3       18.4%      1.6%     13.6%     40.0%    16.80
+deck 17, flat attack 4        8.5%      0.8%      5.6%     19.0%    14.64
+deck 17, floor 4 + flat 3    20.7%      3.4%     14.8%     44.0%    17.22
+
+deck 18, plain                8.9%      0.6%      4.2%     21.8%    15.52
+deck 18, cap floor 4          7.7%      0.4%      2.4%     20.2%    15.37
+deck 18, flat attack 3       12.2%      1.6%      7.6%     27.4%    17.44
+deck 18, flat attack 4        3.6%      0.2%      1.0%      9.6%    14.64
+deck 18, floor 4 + flat 3    11.7%      1.0%      6.8%     27.4%    17.28
+
+Read the great-3rd column against 40-50%, then the poor 3rd for
+how hopeless a bad lab is. A dial that lifts the poor third more
+than the great one is doing what the brief asks.

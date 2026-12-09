@@ -1,0 +1,14 @@
+R22, DIRECTING THE ATTACK. Standard, deck 13, Proto HP 12,
+GRAFT_REVEAL 2, 2500 games an arm. weak = gate graft Value <= 24.
+
+arm                    win%  win|wk  win|str direct/g   rescue  luxury  naked%  rounds
+R22 off               51.9%   27.6%    69.2%     0.00     0.00    0.00   50.6%   12.20
+on, greedy            50.7%   26.8%    67.0%     1.16     0.09    1.08   51.1%   12.29
+on, margin 0.5        50.5%   26.2%    67.3%     1.15     0.09    1.06   51.7%   12.33
+on, margin 1.0        52.3%   26.0%    70.1%     0.33     0.11    0.22   50.3%   12.26
+on, margin 2.0        52.0%   27.7%    68.1%     0.11     0.10    0.00   50.1%   12.27
+
+rescue = directed where the graft route could not reach the
+Splice at all, i.e. a round that would have been a forced pass.
+luxury = directed although the graft route COULD have broken it;
+if that dominates, one tied-up die is too cheap a price.

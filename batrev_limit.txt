@@ -1,0 +1,24 @@
+R30, A ROUND LIMIT. Standard rung, Proto HP 12, GRAFT_REVEAL 2,
+1500 games an arm. Thirds by graft Value at Wake-Up.
+
+arm                    win%  poorW   midW greatW    rounds  poor|L
+deck 12, limit none   63.4%  39.8%  64.4%  86.0%     10.61   12.07
+deck 12, limit 12     55.5%  31.2%  57.0%  78.4%      9.90   11.36
+deck 12, limit 10     43.2%  17.6%  43.4%  68.6%      9.05    9.91
+deck 12, limit 9      34.7%  10.0%  33.0%  61.2%      8.45    8.98
+deck 12, limit 8      28.0%   5.4%  23.2%  55.4%      7.68    8.00
+
+deck 13, limit none   53.0%  24.6%  53.2%  81.2%     12.16   12.50
+deck 13, limit 12     34.5%   8.6%  31.6%  63.2%     10.95   11.40
+deck 13, limit 10     25.3%   5.0%  19.6%  51.2%      9.66    9.93
+deck 13, limit 9      15.5%   2.0%   8.8%  35.8%      8.85    8.99
+deck 13, limit 8       8.0%   0.8%   3.6%  19.6%      7.96    8.00
+
+deck 14, limit none   38.8%  12.4%  34.6%  69.4%     13.50   12.90
+deck 14, limit 12     19.5%   3.0%  13.0%  42.6%     11.53   11.47
+deck 14, limit 10      7.7%   0.4%   4.8%  17.8%      9.93    9.91
+deck 14, limit 9       3.1%   0.2%   1.6%   7.6%      8.99    8.98
+deck 14, limit 8       0.9%   0.0%   0.4%   2.2%      8.00    8.00
+
+Read greatW against 40-50%, poorW for whether a bad lab is grim but
+alive, and poor|L for how long a doomed game takes.

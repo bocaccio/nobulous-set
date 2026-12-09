@@ -14,7 +14,9 @@ with a raised Target on the marked element. Round 1 is eight cards at full
 strength; round 3 is whatever could not manage a clean run twice.
 
 Three rounds therefore have to produce six to nine clean runs out of a
-pool that shrinks every time one lands, while two Health absorbs every
+pool that shrinks every time one lands - SIX FLAT since 2026-12-09, when
+every front became two slots. The figures below predate that, and
+aos.restore_big_fronts() with FINALE_ALLOWED = 1 reproduces them, while two Health absorbs every
 Catastrophic Failure along the way. The numbers below are the measurement,
 not an argument.
 """

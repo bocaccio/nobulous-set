@@ -1,0 +1,20 @@
+ACCEPTABLE LOSSES RE-EXPRESSED (R35). Standard rung, deck 13, 10
+rounds, Proto HP 12, Unexpected Resilience scoped to REC+2.
+1500 games a seed, averaged over seeds 11,23,47 - a single seed moves a third
+by several points, which is how the die price fooled me.
+
+arm                                  great  claims   spent
+not claimed at all                   31.9%    0.00    0.00
+
+printed refund, hoard 1              22.7%    0.99    0.00  21.4 25.2 21.4
+printed refund, hoard 2              21.6%    1.30    0.00  20.2 22.4 22.2
+printed refund, spend 1              29.6%    0.99    0.86  28.0 30.0 30.8
+printed refund, spend 2              30.7%    1.29    1.05  33.4 30.4 28.2
+
+fresh pair (new), hoard 1            22.7%    0.99    0.00  21.4 25.2 21.4
+fresh pair (new), hoard 2            21.6%    1.30    0.00  20.2 22.4 22.2
+fresh pair (new), spend 1            30.5%    0.99    0.85  28.6 32.2 30.6
+fresh pair (new), spend 2            30.6%    1.30    0.98  29.0 30.0 32.8
+
+The tier is a loan when every SPEND row sits below 'not claimed'.
+The trailing figures are the per-seed great-lab rates.

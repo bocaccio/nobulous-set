@@ -1,0 +1,14 @@
+DID THE LAB DECIDE IT? Standard rung, Proto HP 12, GRAFT_REVEAL
+2, 2000 games a deck. Games are split into thirds by the
+Prototyrant's total graft Value at Wake-Up.
+
+  deck    win%  poor 3rd   mid 3rd great 3rd      cuts   rounds
+    13   52.7%     24.0%     53.4%     80.6%    24/27     12.16
+    14   40.0%     13.7%     36.7%     69.5%    24/27     13.48
+    15   29.7%      6.8%     25.3%     57.1%    24/28     14.32
+    16   19.6%      3.2%     13.8%     41.9%    24/27     14.75
+    17   13.4%      1.4%      6.4%     32.6%    24/27     15.10
+
+cuts = the graft-Value boundaries of the poor and great thirds.
+The dial to read is the GREAT third: the brief wants it at 40-50%,
+with the poor third far below it.

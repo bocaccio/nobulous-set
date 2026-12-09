@@ -190,10 +190,10 @@ ASSEMBLIES = [
     ("Control Array",   ["B", "G"],      "Correct a Heading",      [("B", 2), ("G", 4)]),
     ("Balance Gyro",    ["P", "G"],      "Recover from a Stumble", [("B", 3), ("Y", 3)]),
     ("Sensor Array",    ["B", "Y"],      "Unobserved Entry",       [("P", 4), ("G", 2)]),
-    ("Load Frame",      ["P", "P", "Y"], "Carry a Moving Load",    [("P", 3), ("P", 2), ("Y", 3)]),
-    ("Power Regulator", ["B", "B", "G"], "Sustain Peak Output",     [("B", 3), ("B", 2), ("G", 2)]),
-    ("Articulated Arm", ["P", "G", "G"], "Place a Fragile Load",   [("P", 2), ("G", 3), ("G", 2)]),
-    ("Traction Module", ["B", "Y", "Y"], "Cross Broken Ground",    [("P", 3), ("B", 3)]),
+    ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("P", 3), ("P", 2), ("Y", 3)]),
+    ("Power Regulator", ["B", "G"],      "Sustain Peak Output",     [("B", 3), ("B", 2), ("G", 2)]),
+    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("G", 3), ("G", 2)]),
+    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("P", 3), ("B", 3)]),
 ]
 
 # The ninth Assembly, printed in the NRJ supplement and offered only in a

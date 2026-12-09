@@ -352,13 +352,70 @@ _badback = [a[0] for a in _gasm
 check("every Assembly back is two colours over two or three elements",
       not _badback, "%r" % (_badback,))
 
-# A DOUBLED COLOUR IS THE FLEXIBLE PATTERN, measured in aosbuild.py: a
-# design asking three DISTINCT colours is three chances to be blocked
-# where two is two, and respeccing them that way made dead setups WORSE
-# (23.4% against 15.4%). So every design is two colours too.
+# EVERY DESIGN IS TWO COLOURS. It was measured in aosbuild.py when designs
+# were two or three slots - a design asking three DISTINCT colours is three
+# chances to be blocked where two is two, and respeccing them that way made
+# dead setups WORSE (23.4% against 15.4%), so a third slot always doubled a
+# colour. Since 2026-12-09 there is no third slot, and two slots of two
+# colours are necessarily distinct; the invariant is the same one, and
+# restore_big_fronts() brings the doubled kind back.
 _badbuild = [a[0] for a in _gasm if len(set(a[1])) != 2]
 check("...and every design asks exactly two colours",
       not _badbuild, "%r" % (_badbuild,))
+
+# THE SLOT COUNT IS NOT A SIGNAL ANY MORE, 2026-12-09, and this is the
+# invariant the whole change exists for. The number of Build slots was the
+# only cost a front showed, so it decided every pick - 92% of trios were
+# the 2-slot ones - and it also told a player how long the back was,
+# because slots and elements matched on seven of the nine cards. Flatten
+# the fronts and the slot count says nothing: the three-element backs went
+# from 4.6% of all reveals to 37.6%, Load Frame alone from 1.9% to 12.9%,
+# and it fails 43.6% of the stages it is in.
+#   SO BOTH HALVES ARE CHECKED: every front the same size, and the backs
+# still differing - a flat front is only worth printing if what it conceals
+# varies. A set whose backs were all one length would pass the first check
+# and make the reveal ceremony.
+#   AND IT IS ASKED OF BOTH TABLES, not just the generator's. The equality
+# check above would catch a model that disagreed, but this is the invariant
+# the game has to hold and it should fail where it is stated: a three-slot
+# design in simulation/aos.py alone passed the first version of this.
+_slotsizes = sorted({len(a[1]) for a in _gasm + _sasm})
+_backsizes = sorted({len(a[3]) for a in _gasm + _sasm})
+check("every Assembly front asks the same number of Programs",
+      _slotsizes == [2], "slot counts %r" % (_slotsizes,))
+check("...and the backs still vary, so the flip has something to reveal",
+      len(_slotsizes) == 1 and len(_backsizes) > 1,
+      "slots %r backs %r" % (_slotsizes, _backsizes))
+
+# AND NO FRONT MAY DETERMINE ITS BACK'S LENGTH, which is the whole claim
+# and the one the other two only approach. Flat fronts hide the element
+# count only while the colours do not give it away instead: group the
+# Assemblies by the pair of colours their slots ask for, and every group
+# with more than one card in it has to hold more than one back length.
+# It does, three times over - Drive Train against Load Frame, Control
+# Array against Power Regulator, Sensor Array and the Traction Module
+# against the Covert Sensor Array - and those three pairs ARE the
+# mechanism, not a duplication to be tidied away. A set that printed
+# identical fronts over identical back lengths would pass both checks
+# above and conceal nothing.
+_byfront = {}
+for _a in _gasm + _sasm:
+    _byfront.setdefault(tuple(_a[1]), set()).add(len(_a[3]))
+_tells = sorted(k for k, v in _byfront.items() if len(v) == 1)
+# A SINGLE CARD ON A FRONT COUNTS AS TELLING, because a front no other
+# Assembly shares names the card and so names its back. None is unique
+# today; the first version of this check asked only that SOME front
+# concealed, which held while three of the four gave the length away.
+check("no Assembly front tells you how long its back is",
+      not _tells, "the front of %r forecasts its back" % (_tells,))
+
+# AND THE OLD SHAPE KEEPS ITS DIAL, because every AoS figure published
+# before 2026-12-09 was measured through two-and-three fronts and one
+# forgiven failure - aosgrid.txt's older rows, aosdeadline.txt, aosends.txt.
+_asrc_f = text("simulation/aos.py")
+check("simulation/aos.py can put the 2-and-3 slot mix back",
+      "def restore_big_fronts():" in _asrc_f and "BIG_FRONTS = {" in _asrc_f
+      and '"Load Frame": ["P", "P", "Y"]' in _asrc_f)
 
 # Short colour codes to the names the rest of the file uses. It lived in
 # the lab-export block until that went on 2026-11-25; the Assembly checks
@@ -407,19 +464,40 @@ check("...and rules/aos.html prints both",
       "reveal <b>6</b> of them" in _aoshtml
       and "at least two</b> of your 10 Programs" in _aoshtml)
 
-# THE FINALE'S THRESHOLD, which is the whole endgame: at most one failed
-# element across three stages, and at least 1 Health.
-check("the model scores the finale on one failed element across all of it",
-      sa["FINALE_ALLOWED"] == 1 and sa["BUILD_TARGET"] == 3
+# THE FINALE'S THRESHOLD, which is the whole endgame: at most TWO failed
+# elements across three stages since 2026-12-09, and at least 1 Health. It
+# forgave one from the handover, and the second forgiveness is what pays
+# for the uniform fronts: flat fronts put the three-element backs into
+# circulation, which reads 59.6 / 42.8 / 32.5 / 20.8 at one forgiven
+# failure against the old shape's 63.8 / 45.8 / 34.2 / 21.8, and
+# 65.5 / 48.5 / 35.5 / 22.8 at two. Raising BUILD_TARGET was the other
+# candidate and four Assemblies is a rout, 30.8 at Standard.
+check("the model scores the finale on two failed elements across all of it",
+      sa["FINALE_ALLOWED"] == 2 and sa["BUILD_TARGET"] == 3
       and sa["ROUNDS"] == 3,
       "allowed %r build %r rounds %r"
       % (sa.get("FINALE_ALLOWED"), sa.get("BUILD_TARGET"), sa.get("ROUNDS")))
 check("...and rules/aos.html prints it that way round",
-      "At most one</b>, and <b>at least 1" in _aoshtml
-      and "loses the game outright</b>" in _aoshtml)
+      "At most two</b>, and <b>at least 1" in _aoshtml
+      and "The <b>third</b> <b>loses the game outright</b>." in _aoshtml)
 check("...and the Assembly card's own footer says the same",
-      "A 2nd failed element across the finale loses the game."
+      "A 3rd failed element across the finale loses the game."
       in text("generator/aos_faces.py"))
+
+# AND THE SECOND FAILED ELEMENT IS NOT FREE. The three stages are one
+# Program, so the second failed element anywhere in the finale is that
+# Program's Catastrophic Failure and costs its 1 Health - once, and not
+# once a stage. It charged nothing until 2026-12-09 because the game ended
+# on that element before any Health could be taken; raising the allowance
+# to two without this would have made the second failure free, which is
+# the whole of what the allowance bought. It is worth about a point a
+# rung: 66.3 / 49.3 / 36.8 / 23.9 free against 65.5 / 48.5 / 35.5 / 22.8.
+check("the model charges the finale's second failed element 1 Health",
+      sa.get("FINALE_CAT_COSTS_HP") is True
+      and "FINALE_CAT_COSTS_HP and not self._finale_cat" in _asrc_f,
+      "dial %r" % (sa.get("FINALE_CAT_COSTS_HP"),))
+check("...and rules/aos.html prints that cost",
+      "costs 1 Health</b> &mdash; once" in _aoshtml)
 
 # THE OLD ENDGAME IS GONE EVERYWHERE, which is the check that would have
 # caught a book still telling a player to face three Advanced Programs.
@@ -540,7 +618,7 @@ check("no bare win-rate claim is left in rules/aos.html",
 # old danger was a book that read as "succeed at all three" when surviving
 # was enough; the new one is a book that still says surviving is enough.
 check("rules/aos.html scores the finale on failed elements, not survival",
-      "At most one</b>, and <b>at least 1" in _aoshtml
+      "At most two</b>, and <b>at least 1" in _aoshtml
       and "loses the game outright</b>" in _aoshtml
       and "Work through all three with Health remaining" not in _arules
       and "still counts as faced" not in _arules)
@@ -554,6 +632,11 @@ check("simulation/aos.py scores it the same way",
 check("rules/aos.html prints the three-round deadline",
       "three rounds</b> to <b>build three Assemblies" in _aoshtml
       and "without three Assemblies built" in _aoshtml)
+# AND THE SIZE OF AN ASSEMBLY, which the book states once and the cards
+# print nine times. A book still saying "a row of Build slots" would be
+# true and useless; one saying two is the promise the flat fronts make.
+check("...and that every Assembly is two Build slots",
+      "<b>two Build slots</b>" in _aoshtml)
 check("...and the model enforces it",
       "if len(done) < BUILD_TARGET:" in _asrc)
 # And the brake that makes survival-as-the-rule safe to print: Health is
@@ -2745,24 +2828,33 @@ else:
         #
         # TWO CLAIMS, both derived rather than typed: the deck mix out of
         # simulation/aos.py's LEVELS, which is the four-column table the
-        # rules print, and the install condition out of INSTALL_REQUIRES.
+        # rules print, and the finale's threshold out of FINALE_ALLOWED.
         #
-        # THE INSTALL CLAIM QUOTES THE WIN SENTENCE, not the phrase on its
-        # own, and that is the whole point of its shape. "no failed
-        # elements" is not a wording this rule ever had to itself - the
-        # Program REWARD genuinely requires a clean run and says so in
-        # three places - so a "clean" predicate looking for that phrase
-        # alone would pass on prose about a different rule, in the book
-        # that had just gone stale. AGENTS.md says to write a claim a NAME
-        # cannot satisfy; this is the same trap one step along.
+        # THE CLAIM QUOTES THE WIN SENTENCE, not the phrase on its own, and
+        # that is the whole point of its shape. "no failed elements" is not
+        # a wording this rule ever had to itself - the Program REWARD
+        # genuinely requires a clean run and says so in three places - so a
+        # predicate looking for that phrase alone would pass on prose about
+        # a different rule, in the book that had just gone stale. AGENTS.md
+        # says to write a claim a NAME cannot satisfy; this is the same
+        # trap one step along.
+        #
+        # AND IT WAS KEYED ON THE WRONG DIAL UNTIL 2026-12-09. The sentence
+        # is the FINALE's, and it was built from INSTALL_REQUIRES, which is
+        # the install bar - a different rule that happened to read "at most
+        # one failed element" while the finale also forgave one. Two
+        # independent numbers sharing a phrase by coincidence, and the
+        # moment the finale went to two the check asked this book to print
+        # the install rule's wording in the win sentence. The install bar
+        # has its own checks; this one belongs to FINALE_ALLOWED.
         "AoS_Rulebook.pdf": [
             " ".join(
                 ("%s " % l) + " ".join(str(n) for n in sa["LEVELS"][l])
                 for l in ("Easy", "Standard", "Hard", "Nobulous")),
             "Come out of the finale with %s and at least 1 Health"
-            % {"nocat": "at most one failed element",
-               "clean": "no failed elements",
-               "any": "any elements failed"}[sa["INSTALL_REQUIRES"]],
+            % {1: "at most one failed element",
+               2: "at most two failed elements",
+               3: "at most three failed elements"}[sa["FINALE_ALLOWED"]],
         ],
     }
     for _b, _wants in sorted(_want_pdf.items()):
@@ -4410,6 +4502,57 @@ _nb_bad = (["%r is not in the notebook" % _q
 check("the mod's BAT notebook says what bat.html says about the hero "
       "(%d claims, %d retired wordings)" % (len(_nb_says), len(_nb_gone)),
       not _nb_bad, "; ".join(_nb_bad))
+
+# AND THE SAME DISCIPLINE FOR THE AoS TAB, which carries the finale's
+# threshold - the one number that moved on 2026-12-09, and one a table
+# reads off the notebook rather than out of a PDF. A tab still saying ONE
+# forgiven failure would end games the rules have decided are won, and
+# nothing held this sentence to aos.html before today. The BAT tab was a
+# design generation behind for six days for exactly this reason.
+_nbaos = text("tts/build_mod.py")
+_nbaos = _nbaos[_nbaos.index('("AoS quick reference"'):]
+_nbaos = _nbaos[:_nbaos.index('("NRJ campaign"')]
+_nbaos = _despell(re.sub(
+    r"\s+", " ",
+    " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', _nbaos))
+    .replace("\\n", " "))).lower()
+_aos_bookside = _despell(_RULES["aos"]).lower()
+# Each phrase is one the notebook carries; the three marked BOTH are also
+# aos.html's own wording, so they fail from either side and say which.
+_aos_says = ("at most two failed elements across all three stages",
+             "the three stages are one program",
+             "costs 1 health",
+             "the third loses",
+             "every assembly asks two programs",
+             "the number of slots tells you nothing about the back")
+# THE RETIRED WORDINGS HAVE TO DISCRIMINATE, which two of these did not
+# when they were first written. "at most one failed element" is still the
+# INSTALL rule and always will be - only the finale's copy moved - and
+# "loses the game outright. the exhaust-2-misses" survives verbatim into
+# the new sentence, where the THIRD element is what loses. Both passed
+# while saying nothing. These three name the old sentences whole.
+_aos_gone = ("at most one failed element across all three stages",
+             "the second failed element is a catastrophic failure on that "
+             "one program and loses the game outright",
+             "two purple slots need two separate programs")
+_aos_bad = (["%r is not in the AoS notebook" % _q
+             for _q in _aos_says if _q not in _nbaos]
+            + ["%r is back in the AoS notebook" % _q
+               for _q in _aos_gone if _q in _nbaos])
+check("the mod's AoS notebook prints the finale's threshold and the flat "
+      "fronts (%d claims, %d retired)" % (len(_aos_says), len(_aos_gone)),
+      not _aos_bad, "; ".join(_aos_bad))
+# THE THREE THE BOOK AND THE TAB REALLY SHARE, so each fails from either
+# side. They are short because the two write the same rule differently -
+# the tab shouts "AT MOST TWO failed elements across all three stages"
+# where the book bolds "At most two, and at least 1 Health left" - and a
+# pin has to be a phrase both actually carry, not the longer one of them.
+_aos_both = ("at most two", "the three stages are one program",
+             "costs 1 health")
+_aos_miss = [_q for _q in _aos_both
+             if _q not in _aos_bookside or _q not in _nbaos]
+check("...and aos.html says the three that are its wording too",
+      not _aos_miss, "%r" % (_aos_miss,))
 
 # EVERY DECK THAT WAITS IN A BOX HAS SOMETHING THAT TAKES IT OUT.
 #

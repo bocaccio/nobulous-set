@@ -1,0 +1,46 @@
+WHY EACH FORCED PASS HAPPENED. Three problems wear one face:
+  colour = the commit-colour rule cost them the reaching dice
+  cap    = the graft Value capped them, though the pool had enough
+  pool   = not enough dice existed at all, cap or no cap
+3000 games a rung, current rules, decks 10/14/18/22.
+
+rung       pass/g forced volun  %ofpas %ofrnd  colour    cap   pool  unmodl
+Easy        3.64  1.33  2.31   36.5%  17.2%      0.0%  15.9%  84.1%   74.3%
+Standard    6.85  3.03  3.82   44.3%  21.5%      0.0%   8.2%  91.8%   68.6%
+Hard        7.07  3.11  3.96   44.0%  21.5%      0.0%   7.4%  92.6%   68.4%
+Nobulous    7.05  3.04  4.00   43.2%  21.1%      0.0%   7.6%  92.4%   68.4%
+
+Every ratio is accumulated per game, not got by dividing means.
+unmodl = forced passes whose exposed graft has printed battle text
+         this module does not model, so the real game might have
+         resolved the round.
+
+
+TIGHTER LADDER: starting decks 10/12/14/16, combat unchanged.
+3000 games an arm.
+
+rung (deck)   wall    win% attacks  broken  rounds  pass/g forced volun  %ofpas %ofrnd
+Easy (10)     3.00   77.7%    4.09    2.59    7.73   3.64  1.33  2.31   36.5%  17.2%
+Standard (12)  4.99   47.3%    6.22    3.58   12.07   5.85  2.43  3.43   41.4%  20.1%
+Hard (14)     7.02   18.1%    7.18    3.91   14.07   6.89  3.05  3.84   44.2%  21.7%
+Nobulous (16)  8.99    4.0%    7.36    3.82   14.46   7.10  3.13  3.97   44.0%  21.6%
+
+wall = Splices at Wake-Up. The questions: is a 5-Splice wall a
+good Standard, and is 9 still too much for Nobulous?
+
+
+GRAFT CHOICE: deck 14 on every rung, reveal 1 graft versus 2.
+3000 games an arm.
+
+arm               win% attacks  broken  pass/g forced volun  %ofpas %ofrnd low-Value chosen
+Easy, reveal 1   20.4%    7.23    4.01   6.71  2.87  3.83   42.9%  20.6%        -
+Easy, reveal 2   23.9%    7.22    4.25   6.27  2.97  3.30   47.4%  22.0%    58.2%
+Standard, reveal 1   18.1%    7.24    4.01   6.85  3.03  3.82   44.3%  21.5%        -
+Standard, reveal 2   22.3%    7.28    4.21   6.39  3.03  3.36   47.4%  22.2%    58.8%
+Hard, reveal 1   18.1%    7.18    3.91   6.89  3.05  3.84   44.2%  21.7%        -
+Hard, reveal 2   21.8%    7.19    4.13   6.46  3.10  3.37   47.9%  22.7%    58.8%
+Nobulous, reveal 1   15.2%    7.15    3.81   6.96  3.08  3.88   44.3%  21.8%        -
+Nobulous, reveal 2   20.1%    7.16    4.01   6.46  3.07  3.38   47.6%  22.6%    59.1%
+
+Reveal 2: use and expose one graft, set the other aside until the
+pile reshuffles - the card held back cannot be destroyed.

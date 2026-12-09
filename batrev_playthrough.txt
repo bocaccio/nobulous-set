@@ -1,0 +1,147 @@
+========================================================================
+ONE SEEDED PLAYTHROUGH - Standard, seed 20
+========================================================================
+Old Tyrant's starting parts: 13  (9 regular / 4 Specimen)
+
+Experiment 1: Diagnostic Trial (number 4)
+  parts revealed: Titanium-Toothed Mole [5], Piercing Horn [4]
+  Target = 9 combined - 4 = 5
+  active Rat: Fidget  (available P/B/G/Y)
+    committed 4 dice + Red -> 4 successes vs 5
+  -> FAILURE
+    graft -> Prototyrant: Piercing Horn [4]   reclaimed by the old Tyrant: Titanium-Toothed Mole [5]
+Experiment 2: Methodological Optimization (number 5)
+  parts revealed: Echo Bat [5], Tripwire Tendons [3]
+  Target = 8 combined - 5 = 0  (Methodological Optimization reduces it to 0)
+  active Rat: Rummage  (available P/B/G/Y)
+  -> SUCCESS
+    graft -> Prototyrant: Tripwire Tendons [3]   reclaimed by the old Tyrant: Echo Bat [5]
+Experiment 3: Rapid Response Trial (number 4)
+  parts revealed: Layered Carapace [3], Spring-Loaded Legs [2]
+  Target = 5 combined - 4 = 1
+  active Rat: Whiz  (available P/B/G/Y)
+    committed 4 dice -> 1 successes vs 1
+  -> SUCCESS
+    graft -> Prototyrant: Layered Carapace [3]   reclaimed by the old Tyrant: Spring-Loaded Legs [2]
+Experiment 4: Fine Motor Trial (number 3)
+  parts revealed: Prehensile Tail [2], Evasive Reflexes [3]
+  Target = 5 combined - 3 = 2
+  active Rat: Rummage  (available P/B/G/Y)
+    committed 4 dice -> 4 successes vs 2
+  -> SUCCESS
+    graft -> Prototyrant: Evasive Reflexes [3]   reclaimed by the old Tyrant: Prehensile Tail [2]
+Experiment 5: Degraded Tissue Study (number 5)
+  parts revealed: Capacitor Muscles [3], Ironback Beetle [5]
+  Target = 8 combined - 5 = 3
+  active Rat: Mottle  (available P/B/G/Y)
+    committed 4 dice + Red -> 2 successes vs 3
+  -> FAILURE
+    graft -> Prototyrant: Capacitor Muscles [3]   reclaimed by the old Tyrant: Ironback Beetle [5]
+Experiment 6: Endurance Trial (number 5)
+  parts revealed: Serrated Claws [2], Ghost Gecko [5]
+  Target = 7 combined - 5 = 2
+  active Rat: Rummage  (available P/B)
+    committed 2 dice -> 3 successes vs 2
+  -> SUCCESS
+    graft -> Prototyrant: Ghost Gecko [5]   reclaimed by the old Tyrant: Serrated Claws [2]
+Experiment 7: Reagent Exclusion Trial (number 4)
+  parts revealed: Predatory Focus [3], Serrated Claws [2]
+  Target = 5 combined - 4 = 1
+  active Rat: Fidget  (available P/B)
+    committed 1 dice -> 1 successes vs 1
+  -> SUCCESS
+    graft -> Prototyrant: Predatory Focus [3]   reclaimed by the old Tyrant: Serrated Claws [2]
+  Wake-Up turned after 7 Experiments.
+
+WAKE-UP. Prototyrant holds 7 grafts (total Value 24); the old Tyrant holds 6 Splices (total Value 21, biggest 5).
+Rats enter with 6 available dice; commit colour seeded green.
+  revealed Layered Carapace [3], Capacitor Muscles [3] -> using Layered Carapace [3], Capacitor Muscles set aside
+
+Round 1: graft Layered Carapace [3] / Splice Serrated Claws [2]  (colour green)
+  commit 3 dice -> 2 damage vs Target 2
+  Serrated Claws BREAKS.
+  Attack card: Overwhelming Mass   incoming 6
+  graft Layered Carapace destroyed (took 4 vs threshold 3).
+  revealed Predatory Focus [3], Piercing Horn [4] -> using Piercing Horn [4], Predatory Focus set aside
+
+Round 2: graft Piercing Horn [4] / Splice Echo Bat [5]  (colour green)
+  commit 4 dice -> 5 damage vs Target 5
+  Echo Bat BREAKS.
+  Attack card: Crushing Blow   incoming 4 (+1 direct)
+  graft Piercing Horn destroyed (took 4 vs threshold 4).
+  revealed Ghost Gecko [5], Tripwire Tendons [3] -> using Ghost Gecko [5], Tripwire Tendons set aside
+
+Round 3: graft Ghost Gecko [5] / Splice Spring-Loaded Legs [2]  (colour green)
+  RECOVERY PASS (no legal break): ceiling 0 vs Target 2
+  Predatory Instinct retargets Rummage (most dice, R16).
+  Attack card: Predatory Instinct   incoming 1
+  graft Ghost Gecko holds (1 < 5).
+  recovered 4 dice (REC 2 + 2).
+  revealed Evasive Reflexes [3], Ghost Gecko [5] -> using Evasive Reflexes [3], Ghost Gecko set aside
+
+Round 4: graft Evasive Reflexes [3] / Splice Spring-Loaded Legs [2]  (colour green)
+  commit 3 dice -> 3 damage vs Target 2
+  Spring-Loaded Legs BREAKS.
+  Attack card: Spliced Reflexes   incoming 5
+  graft Evasive Reflexes destroyed (took 5 vs threshold 3).
+  revealed Predatory Focus [3], Ghost Gecko [5] -> using Ghost Gecko [5], Predatory Focus set aside
+
+Round 5: graft Ghost Gecko [5] / Splice Titanium-Toothed Mole [5]  (colour green)
+  RECOVERY PASS (no legal break): ceiling 2 vs Target 5
+  Adaptive Strike retargets Fidget.
+  Attack card: Adaptive Strike   incoming 5
+  graft Ghost Gecko destroyed (took 5 vs threshold 5).
+  recovered 4 dice (REC 2 + 2).
+  revealed Tripwire Tendons [3], Capacitor Muscles [3] -> using Tripwire Tendons [3], Capacitor Muscles set aside
+
+Round 6: graft Tripwire Tendons [3] / Splice Titanium-Toothed Mole [5]  (colour green)
+  RECOVERY PASS (rational): ceiling 6 vs Target 5
+  Attack card: Unstable Growth   incoming 10
+  graft Tripwire Tendons destroyed (took 10 vs threshold 3).
+  Unstable Growth attacks again for 2.
+  no graft: 2 to Health (pool now 9).
+  recovered 3 dice (REC 1 + 2).
+  revealed Predatory Focus [3], Capacitor Muscles [3] -> using Predatory Focus [3], Capacitor Muscles set aside
+
+Round 7: graft Predatory Focus [3] / Splice Titanium-Toothed Mole [5]  (colour green)
+  RECOVERY PASS (rational): ceiling 6 vs Target 5
+  Terrifying Roar: no damage, one die exhausted.
+  Attack card: Terrifying Roar   incoming 0
+  graft Predatory Focus holds (0 < 3).
+  recovered 3 dice (REC 1 + 2).
+  revealed Predatory Focus [3], Capacitor Muscles [3] -> using Predatory Focus [3], Capacitor Muscles set aside
+
+Round 8: graft Predatory Focus [3] / Splice Titanium-Toothed Mole [5]  (colour green)
+  RECOVERY PASS (rational): ceiling 6 vs Target 5
+  Adaptive Strike retargets Mottle.
+  Attack card: Adaptive Strike   incoming 8
+  graft Predatory Focus destroyed (took 8 vs threshold 3).
+  recovered 1 dice (REC 1 + 2).
+
+Round 9: graft Capacitor Muscles [3] / Splice Titanium-Toothed Mole [5]  (colour green)
+  commit 3 dice -> 3 damage vs Target 5
+  Terrifying Roar: no damage, one die exhausted.
+  Attack card: Terrifying Roar   incoming 0
+  graft Capacitor Muscles holds (0 < 3).
+
+Round 10: graft Capacitor Muscles [3] / Splice Titanium-Toothed Mole [5]  (colour green)
+  RECOVERY PASS (rational): ceiling 6 vs Target 5
+  Attack card: Spliced Reflexes   incoming 9
+  graft Capacitor Muscles destroyed (took 9 vs threshold 3).
+  recovered 3 dice (REC 1 + 2).
+
+Round 11: graft none [3] / Splice Titanium-Toothed Mole [5]  (colour green)
+  commit 3 dice -> 4 damage vs Target 5
+  Attack card: Unstable Growth   incoming 6
+  no graft: 6 to Health (pool now 3).
+  Unstable Growth attacks again for 2.
+  no graft: 2 to Health (pool now 1).
+
+Round 12: graft none [3] / Splice Titanium-Toothed Mole [5]  (colour green)
+  commit 3 dice -> 1 damage vs Target 5
+  Predatory Instinct retargets Mottle (most dice, R16).
+  Attack card: Predatory Instinct   incoming 5
+  no graft: 5 to Health (pool now -4).
+
+OUTCOME: LOSS after 12 battle rounds
+conservation check: starting parts 13 = wall 6 + grafts 7 -> OK

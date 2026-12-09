@@ -1,0 +1,17 @@
+R29, THE SCRAP VERDICT: the battle ends when the Prototyrant has no
+parts left. Standard rung, Proto HP 12, GRAFT_REVEAL 2, 1500 games an
+arm. Thirds by graft Value at Wake-Up.
+
+arm                      win%  poorW greatW    rounds  poor|L great|L
+deck 14, plain          38.8%  12.4%  69.4%     13.50   12.90   14.89
+deck 14, R29 scrap verdict  37.5%   9.4%  65.8%     12.43   11.15   13.65
+
+deck 15, plain          29.6%   6.8%  56.0%     14.34   13.16   15.74
+deck 15, R29 scrap verdict  28.6%   5.8%  54.4%     12.72   10.64   13.66
+
+deck 16, plain          19.5%   2.8%  41.4%     14.77   12.89   16.18
+deck 16, R29 scrap verdict  18.3%   1.0%  41.0%     13.32   11.16   14.42
+
+What it costs is the comeback from a naked Prototyrant; what it buys
+is every round after the verdict. poor|L is the number the brief is
+about: rounds a doomed poor lab plays before it is over.

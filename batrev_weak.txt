@@ -1,0 +1,16 @@
+WAYS A WEAK BUILD MIGHT GET THROUGH. Standard, deck 13, Proto
+HP 12, GRAFT_REVEAL 2, 2500 games an arm. weak = gate graft
+Value <= 24, which is a bit under half of all games.
+
+arm                      win%  win|wk  win|str    gap spent/g  naked%  rounds
+baseline, none of it    51.9%   27.6%    69.2%  41.6    0.00   50.6%   12.20
+R22 direct only         50.7%   26.8%    67.0%  40.2    0.00   51.1%   12.29
+R23 partial only        64.6%   36.8%    84.6%  47.7    0.00   42.2%   11.99
+R24 spend only          58.0%   28.4%    76.9%  48.4    0.80   30.6%   10.33
+R22 + R23               62.6%   35.7%    80.8%  45.0    0.00   43.4%   12.17
+R22 + R24               57.8%   30.8%    77.0%  46.2    0.69   31.6%   10.52
+all three               60.2%   33.0%    78.9%  45.9    0.68   32.6%   10.55
+
+gap = how much better a strong build does than a weak one. That
+is the number the brief is about: a mechanism that lets a weak
+Prototyrant win should SHRINK it without lifting the ceiling.

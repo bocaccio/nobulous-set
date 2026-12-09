@@ -1,0 +1,13 @@
+THE CLOCK AS THE LADDER. Deck 13 on every rung, 6 Specimens, Proto
+HP 12, GRAFT_REVEAL 2, clock-aware policy, 1500 games an arm.
+
+limit          win%  poorW   midW greatW     rnds   pass  near%
+14 rounds     41.7%  17.2%  38.0%  70.0%    11.76   5.48  25.6%
+12 rounds     39.0%  13.0%  34.4%  69.6%    10.95   4.91  24.9%
+11 rounds     31.2%   8.6%  24.8%  60.2%    10.38   4.57  26.5%
+10 rounds     25.5%   3.8%  21.4%  51.4%     9.65   4.19  25.1%
+9 rounds      16.6%   1.2%  11.4%  37.2%     8.88   3.70  21.2%
+8 rounds      10.9%   1.6%   5.2%  25.8%     7.96   3.17  16.0%
+7 rounds       3.9%   0.0%   0.6%  11.0%     6.99   2.59  14.4%
+
+near% = losses with one Splice still standing.

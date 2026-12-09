@@ -1,0 +1,18 @@
+TEN-ROUND BATTLE, CLOCK-AWARE POLICY. Standard rung, GRAFT_REVEAL 2,
+1200 games an arm. Thirds by graft Value at Wake-Up.
+
+arm                                  win%  poorW   midW greatW   wall wallV  rnds near%
+deck 12, spec 6, baseline           46.7%  19.2%  47.2%  73.5%   5.00  15.4  9.01  37.3%
+deck 13, spec 6, baseline           25.2%   4.0%  20.0%  51.8%   6.00  18.6  9.64  24.4%
+deck 14, spec 6, baseline            8.4%   1.2%   3.5%  20.5%   7.03  22.3  9.93  15.6%
+deck 13, spec 7                     24.4%   5.8%  20.0%  47.5%   6.03  19.3  9.71  23.3%
+deck 13, spec 8                     24.3%   5.5%  19.5%  48.0%   5.97  19.6  9.76  22.6%
+deck 13, pass bonus 1               19.8%   3.8%  13.8%  42.0%   6.00  18.8  9.73  24.8%
+deck 13, pass bonus 0               11.2%   1.2%   6.5%  25.8%   6.02  19.0  9.85  15.7%
+deck 13, opening 1                  24.5%   4.0%  20.8%  48.8%   5.98  18.8  9.67  22.6%
+deck 13, proto HP 9                 25.2%   2.8%  19.0%  54.0%   5.98  18.8  9.65  22.2%
+deck 13, proto HP 6                 24.9%   5.5%  20.5%  48.8%   5.99  18.7  9.47  23.9%
+deck 13, spec 8 + bonus 1           16.8%   3.2%  13.8%  33.5%   5.99  19.7  9.79  18.5%
+
+wallV = the wall's total Splice Value: the Specimen mix moves it
+without moving the COUNT, which is the fine dial deck size cannot be.
