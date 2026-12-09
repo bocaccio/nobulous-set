@@ -4341,6 +4341,76 @@ check("every rulebook sentence a comment quotes is still in that rulebook "
       "; ".join("%s.html %r: in book %s, in %s %s"
                 % (_d[0], _d[1], _d[3], _d[2], _d[4]) for _d in _drift))
 
+# AND THE NOTEBOOK ON THE TABLE IS A FIFTH OWNER OF BAT'S RULES.
+# tts/build_mod.py writes a quick reference into the mod's notebook, and
+# it is the only one of the five that a player READS AT THE TABLE while
+# the rulebook sits in a PDF. It was a design generation behind on
+# 2026-12-09, six days after the Prototyrant took over the battle, and
+# the drift was not prose: it told the table to choose an active Rat and
+# move the Recovery die to it (retired outright - there is no active Rat
+# and that die is not used), to recover REC + 2 on a pass (it is 3), and
+# to step the dial down each round (the dial has been HEALTH since
+# 2026-11-21, so a table following it would have burnt the Prototyrant
+# down a point a round). It also never mentioned the Systems card, a
+# component the hero added and the setup deals.
+#
+# THE COMMENT PINS ABOVE CANNOT HOLD IT: _qprose reads a file's COMMENTS,
+# and the notebook is a string the mod ships. So the same discipline is
+# applied to the body text - each claim below is a phrase the notebook
+# and bat.html BOTH carry, so it fails from either side and says which,
+# and the retired wordings are named so that putting one back fails too.
+#
+# CASE IS IGNORED on purpose: the notebook SHOUTS its headings where the
+# book bolds them, and the colour spelling is normalised as everywhere
+# else here. What is compared is the rule, not the typography.
+_nbsrc = text("tts/build_mod.py")
+_nbsrc = _nbsrc[_nbsrc.index('("BAT quick reference"'):
+                _nbsrc.index('("NAP quick reference"')]
+_nbbat = _despell(re.sub(
+    r"\s+", " ",
+    " ".join(re.findall(r'"((?:[^"\\]|\\.)*)"', _nbsrc))
+    .replace("\\n", " "))).lower()
+_nb_bookside = _despell(_RULES["bat"]).lower()
+_nb_says = (
+    # the hero: who fights, with what, and what no longer applies
+    "the prototyrant fights alone",
+    "there is no active rat",
+    "the recovery die is not used",
+    "lab rat abilities do not apply during the battle",
+    "matching sides same and mixed split",
+    # the three numbers the hero moved
+    "the cap is never below 4",
+    "recover 3 dice from the exhausted pool",
+    "recover 4 exhausted dice",
+    # the opening sweep, both halves of its parenthesis
+    "available and exhausted alike",
+    "excluding banished dice",
+    "those that were exhausted stay exhausted",
+    "2 purple, 2 blue, 1 green and 1 yellow",
+    # Health, after the clause that inverted
+    "there is no health per rat",
+    "no rat is ever knocked out",
+    # the pass, which may be taken with a graft out
+    "you may pass with a graft revealed",
+)
+_nb_gone = (
+    "rec + 2",                    # the pass recovered REC + 2 pre-hero
+    "move the recovery die to it",  # ...to the active Rat, in the battle
+    "active rat may pass",        # the Prototyrant passes now
+    "all four rats share it",     # Health inverted to one owner
+    "step the dial down",         # the dial is Health, not the clock
+    "rat abilities are silent",   # they do not apply at all
+)
+_nb_bad = (["%r is not in the notebook" % _q
+            for _q in _nb_says if _q not in _nbbat]
+           + ["%r is no longer in bat.html" % _q
+              for _q in _nb_says if _q not in _nb_bookside]
+           + ["%r is back in the notebook" % _q
+              for _q in _nb_gone if _q in _nbbat])
+check("the mod's BAT notebook says what bat.html says about the hero "
+      "(%d claims, %d retired wordings)" % (len(_nb_says), len(_nb_gone)),
+      not _nb_bad, "; ".join(_nb_bad))
+
 # EVERY DECK THAT WAITS IN A BOX HAS SOMETHING THAT TAKES IT OUT.
 #
 # IN_THE_BAG names the decks no SETUP deals, because they belong to a

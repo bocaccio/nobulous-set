@@ -1,3 +1,52 @@
+2026-12-09  BAT: THE TABLE'S NOTEBOOK CATCHES UP WITH THE
+            PROTOTYRANT, SIX DAYS LATE
+NO RULE CHANGED.  Nothing in bat.html, on a card or in the model moved;
+what moved is the mod's own quick reference, which had been describing
+the battle of 2026-12-02 ever since the Prototyrant took it over.
+
+WHAT IT WAS TELLING THE TABLE TO DO:
+
+  * "Choose the active Rat and move the Recovery die to it.  Rat
+    abilities are silent in the battle" - step 2 of the round.  There is
+    no active Rat, that die is not used at all, and Lab Rat abilities do
+    not apply, so the step had nothing left in it to carry out.
+  * "Then recover REC + 2 dice from the exhausted pool" - a recovery
+    pass recovers 3, and REC is a Lab Rat's stat in a battle the Rats
+    have left.
+  * "Step the dial down.  At 0 with its wall still standing, you lose" -
+    the dial has been the PROTOTYRANT'S HEALTH since 2026-11-21, and the
+    same tab says so eleven lines above.  A table following this one
+    would have burnt its own Health down a point a round and lost at
+    round 12 with the wall untouched.
+  * "all four Rats share it", of the Health - the clause the book
+    inverted on 2026-12-01 to "it is the Prototyrant's alone".
+  * the dice cap, given as the exposed graft's Value with no mention of
+    the floor of 4 the hero added.
+  * the PROTOTYRANT SYSTEMS card was not in the notebook AT ALL: two
+    double-sided cards, four faces, exactly one in play, read off the
+    Lab Rats - a component the setup deals and the player has to be told
+    to read.  Its face is now the only printed ability in the battle, so
+    leaving it out left the tab with no account of the one that applies.
+
+Red's paragraph also still gave it a holder in the battle, and borrowing
+was written as though a Rat were still there to borrow from.  Both now
+say which half of the game they belong to.
+
+WHY THE COMMENT PINS DID NOT CATCH IT.  The five quoted sentences held
+since 2026-12-04 are pinned by a check that reads a file's COMMENTS, and
+the notebook is a STRING the mod ships - the one owner of these rules
+that a player reads at the table while the rulebook sits in a PDF.  The
+same discipline now covers the body text: 15 phrases that the notebook
+and bat.html both carry, and 6 retired wordings named so that putting one
+back fails.  IT FAILS FROM EITHER SIDE and says which - all three were
+checked by doing them.
+
+THAT IS THE FOURTH TIME a passage in the mod has been found describing a
+rule the book no longer has, after the three of 2026-12-04.  Every one of
+them was prose about another file, and the ones under a check are still
+the only ones anything but reading has ever caught.
+
+
 2026-12-04  BAT: THE SWEEP TAKES EXHAUSTED DICE, AND THE BOOK NOW
             SAYS SO IN THE STEP THAT DOES IT
 Third entry of the day, and the only one of the three that changes a rule

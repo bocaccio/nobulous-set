@@ -478,6 +478,16 @@ expires.
   nothing if the sheet that goes to the printer was rendered against
   neither.
 
+- **The mod's notebook is a FIFTH owner of BAT's rules, and the only
+  one a player reads at the table.** It was a design generation behind
+  on 2026-12-09 - an active Rat, the Recovery die moved to it, a pass
+  recovering `REC + 2`, the dial stepped down as a round clock, and no
+  mention of the Systems card - because the quoted-sentence pins read a
+  file's **comments** and the notebook is a **string**. Its body text is
+  now pinned the same way: 15 phrases it shares with `bat.html` and 6
+  retired wordings that must not come back, failing from either side.
+  `rules/RULES_CHANGELOG.txt` has the entry; no rule moved.
+
 - **AoS's card back is the family's rust as of 2026-12-09**, like
   every other family's. It was the Limitation deck's own teal, which
   left `ACCENT['AoS']` printed on no AoS card at all - only on the two
