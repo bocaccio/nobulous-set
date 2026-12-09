@@ -6357,6 +6357,53 @@ check("every dial the hero moves is read through its accessor and nowhere "
       "else", not _raw and not _missing,
       "; ".join(_raw + ["%s is never called" % _f for _f in _missing]))
 
+# ---- THE FOUR FACES, AND THE MOD'S TABLE OF THEM. The battle picks the
+# face itself as of 2026-12-08 - it reads the four Lab Rats' chosen sides
+# and deals the one card they call for - so lua.lua now PRINTS the four
+# names, which build_bat.py's PROTO owns. Two owners, so pin them.
+#   THE ORDER IS THE MAPPING. PROTO is fronts-then-backs interleaved:
+# [0] and [1] are card 1's A and B faces, [2] and [3] are card 2's. Get
+# that wrong and the mod deals a legal-looking card that is the wrong
+# one, which no later check and no player at the table can see.
+#   AND THE SUBTITLES SAY THE SAME THING A SECOND WAY, which is what
+# makes this more than a copy of a list: every face prints its own
+# composition, so Same/Same has to be the entry the table reaches for
+# Rummage-and-Fidget-Same, Whiz-and-Mottle-Same. A reorder that kept all
+# four names would pass a name check and fail this one.
+_proto = _gbat.get("PROTO") or []
+_pfaces = re.findall(r"\{A = '([^']+)',\s*B = '([^']+)'\}", _lua)
+_pwant = ([(_proto[0][0], _proto[1][0]), (_proto[2][0], _proto[3][0])]
+          if len(_proto) == 4 else [])
+_psubs = [tuple(x.strip() for x in p[1].split("&middot;")) for p in _proto]
+check("the mod's Prototyrant face table is build_bat.py's PROTO",
+      len(_proto) == 4 and _pfaces == _pwant
+      and _psubs == [("Same", "Same"), ("Same", "Split"),
+                     ("Split", "Same"), ("Split", "Split")],
+      "lua %r, build_bat %r, subtitles %r" % (_pfaces, _pwant, _psubs))
+
+# AND THE READING IS THE CARD'S OWN FOOTER. Rummage and Fidget choose the
+# CARD, Whiz and Mottle the SIDE - pinned because the two pairs are
+# interchangeable to look at, and swapping them silently deals Flush
+# Reserve where Welded Mounts belongs.
+check("the mod reads the card off pair one and the side off pair two",
+      "local one = (sides[1] == sides[2])" in _lua
+      and "local two = (sides[3] == sides[4])" in _lua
+      and "local card = one and 1 or 2" in _lua
+      and "local side = two and 'A' or 'B'" in _lua
+      and "Rummage &amp; Fidget choose the card" in text(
+          "generator/build_bat.py"),
+      "the pairs moved in one of the two places and not the other")
+
+# AND IT REFUSES RATHER THAN GUESSES. batRatSides answers nil unless it
+# sees all four Rats, each exactly once; the battle then deals the pair
+# and says why. This is the check that matters most of the three, because
+# what it guards against is the failure nobody can see.
+check("the mod will not pick a face it cannot read",
+      "if n ~= 4 then return nil end" in _lua
+      and "if not i or i < 1 or i > 4 or seen[i] then return nil end" in _lua
+      and "could not all be read" in _lua,
+      "batRatSides stopped refusing a table it cannot read")
+
 # THE PLACEMENT ROWS, SCRAPED OUT OF THE COMMENT ITSELF and compared with
 # the table bathero.py asserts against. Five rows of four figures: the four
 # faces and the mean, which is the row that matters because which face is

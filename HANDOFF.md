@@ -421,6 +421,14 @@ expires.
   into a base deck must be indistinguishable face-down. `CARD_MANIFEST.txt` has
   the mapping.
 - **The Lua enforces no rules.** Intentional. It deals and counts only.
+- **The Tyrant battle deals ONE Prototyrant Systems card, and the pair is
+  the error message.** Since 2026-12-08 the button reads the four Lab
+  Rats' chosen sides - Lab Rat 1 is Rummage and side A is face up -
+  and deals the single face they call for, saying in chat what it
+  read. If it deals BOTH cards face up it could not see all four
+  Rats and is refusing to guess, which it also says. It refuses
+  because a wrong pick is invisible: every face is a legal-looking
+  card and the battle plays to the end on it.
 - **A mod change that "did nothing" is usually a save that was never
   installed.** Before reading one line of Lua, compare the two files:
   grep the Saves copy's `LuaScript` for any string the change

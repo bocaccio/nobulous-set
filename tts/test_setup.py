@@ -4639,9 +4639,116 @@ def battle_rats_assertions():
     sysat = sorted((round(o.pos[0], 2), round(o.pos[2], 2))
                    for o in w.table.values()
                    if str(o.name).startswith("Prototyrant Systems"))
-    want("...and deals the Systems pair where the first Rat stood",
+    want("...and deals a Systems card where the first Rat stood",
          sysat, [(round(float(g.batRatX(1)), 2),
                   round(float(g.batRatZ(1)), 2))])
+    # FOUR RATS LEFT AS DEALT IS Same . Same, so this setup chooses
+    # Matched Assembly - card 1, face up - and what is in the slot is a
+    # CARD and not the two-card deck this used to hand over. The name is
+    # the whole difference: the deck is called Prototyrant Systems
+    # (A / B) and a card of it is Prototyrant Systems card N, and both
+    # of those start with the same two words, so an assertion on the
+    # position alone passed either way. battle_face_assertions walks all
+    # four faces.
+    want("...exactly one, not the pair",
+         sorted(str(o.name) for o in w.table.values()
+                if str(o.name).startswith("Prototyrant Systems")),
+         ["Prototyrant Systems card 1"])
+
+
+def battle_face_assertions():
+    """The battle reads the four chosen sides and deals that one face.
+
+    THE RULE IS ON THE CARD'S OWN FOOTER: "Rummage & Fidget choose the
+    card, Whiz & Mottle the side: matching sides Same, mixed Split." It
+    was a sentence the players performed until 2026-12-08, because the
+    comment in lua.lua claimed the script could not see which sides had
+    been chosen. It can. lineUp deals the Rat deck BY NAME, so Lab Rat 1
+    is Rummage and Lab Rat 4 is Mottle however the row gets shuffled
+    about, and the Rats are a unique-backs duplex deck, so a chosen B
+    side IS a face-down card and is_face_down is the whole reading.
+
+    WHY EIGHT CASES AND NOT FOUR. Each face is reachable two ways -
+    matching on A and matching on B are both Same - so a predicate that
+    read "is face up" where it meant "matches its partner" would pass
+    every all-A case and fail only here. Each face is asserted once from
+    an A-match and once from a B-match.
+
+    AND THE REFUSAL IS THE CASE THAT MATTERS MOST. A wrong pick is
+    invisible: every face is a legal-looking card, and the battle is
+    played to the end on it with nothing ever saying so. So the last
+    case takes a Rat off the table before the button and asserts the
+    script deals the PAIR rather than answering from three.
+    """
+    # Rummage, Fidget, Whiz, Mottle -> card number, side B?, face
+    CASES = (
+        ("AAAA", 1, False, "Matched Assembly"),
+        ("BBBB", 1, False, "Matched Assembly"),
+        ("AAAB", 1, True, "Flush Reserve"),
+        ("BBAB", 1, True, "Flush Reserve"),
+        ("ABAA", 2, False, "Welded Mounts"),
+        ("BAAA", 2, False, "Welded Mounts"),
+        ("ABBA", 2, True, "Improvised Frame"),
+        ("ABAB", 2, True, "Improvised Frame"),
+    )
+    for sides, num, down, face in CASES:
+        w, g = start("Standard", 0, Panel())
+        g.setupBAT()
+        drain(w)
+        # THE FIRST RAT HAS NO NUMBER HERE. lineUp deals 4, 3 and 2 out
+        # of the deck by name and leaves the rest standing, which is a
+        # one-card deck still wearing the DECK's name: TTS respawns it
+        # as the card and this harness does not. snapFirst puts it on
+        # the slot either way, so the slot is what finds it - the same
+        # two readings, in the same order, as batRatSides uses.
+        rats = {}
+        for o in w.table.values():
+            nm = str(o.name)
+            if not nm.startswith("Lab Rat"):
+                continue
+            m = re.match(r"Lab Rat (\d+)$", nm)
+            if m:
+                rats[int(m.group(1))] = o
+                continue
+            for r in (1, 2, 3, 4):
+                if abs(o.pos[0] - float(g.batRatX(r))) < 1.0:
+                    rats[r] = o
+        want("%s: four Rats to set sides on" % sides, sorted(rats),
+             [1, 2, 3, 4])
+        for i, ch in enumerate(sides, 1):
+            if ch == "B":
+                rats[i].rot = (0.0, 180.0, 180.0)
+        g.startBattle()
+        drain(w)
+        want("%s: no Lua error" % sides, [e for e in w.errors], [])
+        out = [o for o in w.table.values()
+               if str(o.name).startswith("Prototyrant Systems")]
+        want("%s deals %s, and only it" % (sides, face),
+             sorted((str(o.name), o.is_face_down) for o in out),
+             [("Prototyrant Systems card %d" % num, down)])
+        want("%s puts it where the first Rat stood" % sides,
+             [(round(o.pos[0], 2), round(o.pos[2], 2)) for o in out],
+             [(round(float(g.batRatX(1)), 2),
+               round(float(g.batRatZ(1)), 2))])
+
+    # ...AND WITH A RAT IT CANNOT SEE, THE PAIR. What lands in the slot
+    # then is the two-card DECK, named for the deck rather than for
+    # either card, which is exactly what the button did for everybody
+    # before today.
+    w, g = start("Standard", 0, Panel())
+    g.setupBAT()
+    drain(w)
+    gone = [o for o in w.table.values() if str(o.name) == "Lab Rat 3"]
+    want("a Rat to take away", len(gone), 1)
+    w.table.pop(gone[0].guid)
+    g.startBattle()
+    drain(w)
+    left = [o for o in w.table.values()
+            if str(o.name).startswith("Prototyrant Systems")]
+    want("three readable Rats is not three quarters of an answer",
+         sorted((str(o.name), len(o.kids) or 1) for o in left),
+         [("Prototyrant Systems (A / B)", 2)])
+    want("...without a Lua error", [e for e in w.errors], [])
 
 
 def gather_assertions():
@@ -4777,6 +4884,7 @@ def main():
     panel_game_assertions()
     wakeup_gather_assertions()
     battle_rats_assertions()
+    battle_face_assertions()
     gather_assertions()
     char_bag_assertions()
     carry_assertions()

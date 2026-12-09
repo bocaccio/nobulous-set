@@ -396,6 +396,76 @@ BAT_SPECIMENS = 8
 -- rather than a local in each of the two phases that writes it.
 BAT_PROTO_HP = 12
 
+-- WHICH FACE THE LAB PHASE CHOSE, as a table rather than four ifs. The
+-- card's own footer is the rule: "Rummage & Fidget choose the card, Whiz
+-- & Mottle the side: matching sides Same, mixed Split."
+--   THE NUMBER IN THE NICKNAME IS THE RAT, not the slot. lineUp deals
+-- the Rat deck BY NAME - Lab Rat 1 is Rummage and Lab Rat 4 is Mottle,
+-- in build_bat.py's own order - so a card somebody slid along the row
+-- still answers for itself.
+--   SIDE A IS FACE UP. The Rats are a unique-backs duplex deck, so a
+-- chosen B side IS a face-down card and is_face_down is the whole
+-- reading. The pair this picks from is the same kind of deck, which is
+-- why dealing card 2 face down IS Improvised Frame rather than a card
+-- hidden from the table.
+--   THE NAMES ARE build_bat.py's PROTO, in its order, and
+-- check_app_sync.py holds the two together: rename a face or reorder
+-- that list and this fails offline instead of dealing the wrong card.
+BAT_PROTO_FACES = {
+  {A = 'Matched Assembly', B = 'Flush Reserve'},
+  {A = 'Welded Mounts',    B = 'Improvised Frame'},
+}
+
+
+-- THE FOUR CHOSEN SIDES, or nil if all four cannot be seen.
+--
+-- NIL RATHER THAN A GUESS, and that is the whole design of this. Every
+-- face is a legal-looking card, so a wrong pick is INVISIBLE: the battle
+-- is played off it to the end and nothing ever says so. A Rat already in
+-- the bag, a fifth copy from a second setup, a card mid-drag - any of
+-- those and this answers nothing, and the caller deals the pair the way
+-- it did before and says why in the chat.
+function batRatSides()
+  local seen, n = {}, 0
+  for _, o in ipairs(getAllObjects()) do
+    if isGameCard(o) and deckLabel(o.getName()) == 'Lab Rats (A / B)' then
+      -- THE NUMBER IN THE NICKNAME IS THE RAT, and a card that carries
+      -- none is the one lineUp left standing: it deals 4, 3 and 2 out
+      -- of the deck BY NAME and what remains is a one-card deck still
+      -- wearing the DECK's name. TTS respawns that as the card a frame
+      -- later; the harness does not, and snapFirst has put it on the
+      -- slot in both. So the slot answers where the name cannot, and
+      -- neither reading is allowed to guess: a Rat dragged off its slot
+      -- with no number on it ends the whole reading.
+      local i = tonumber(tostring(o.getName()):match('(%d+)%s*$'))
+                or batOnRat(o.getPosition())
+      if not i or i < 1 or i > 4 or seen[i] then return nil end
+      seen[i] = o.is_face_down and 'B' or 'A'
+      n = n + 1
+    end
+  end
+  if n ~= 4 then return nil end
+  return seen
+end
+
+
+-- ...AND THE FACE THEY ADD UP TO. Returns nil, or a table carrying the
+-- card number, the side, the printed name and the two readings - the
+-- readings so the battle can SAY what it read, which is the difference
+-- between a table that can check the script and one that has to trust
+-- it.
+function batProtoFace(sides)
+  if not sides then return nil end
+  local one = (sides[1] == sides[2])
+  local two = (sides[3] == sides[4])
+  local card = one and 1 or 2
+  local side = two and 'A' or 'B'
+  return {card = card, side = side,
+          name = BAT_PROTO_FACES[card][side],
+          pair1 = one and 'Same' or 'Split',
+          pair2 = two and 'Same' or 'Split'}
+end
+
 -- WHAT GOES IN THE TYRANT'S TRAY, by colour: "From this combined
 -- pool, give 2 Purple, 2 Blue, 1 Green and 1 Yellow to the old
 -- Tyrant." Written out as the rulebook writes it, because this is a
@@ -4287,6 +4357,11 @@ function startBattle()
   local spliced, grafts = 0, 0
   local tyrant, swept, short, stayed = 0, 0, {}, 0
   local ratsOut = 0
+  -- READ FIRST, BEFORE ANYTHING FILES A RAT. Two steps below put all
+  -- four cards in the bag, and once they are in there is nothing left
+  -- to read the composition off.
+  local face = nil
+  step(function() face = batProtoFace(batRatSides()) end)
   step(function() clearBoxes(batBattleBoxes()) end)
   -- THE RATS LEAVE THE TABLE, WHICH THIS BUTTON HAS SAID SINCE THE
   -- HERO SHIPPED AND NEVER DID. rules/bat.html: "THE LAB RATS LEAVE
@@ -4328,10 +4403,53 @@ function startBattle()
   -- the message below has always asked of them. It is dealt AFTER the
   -- Rats are filed, or it would be a card in a Rat slot at the moment
   -- the Rat slots are being emptied.
+  local kept = nil
   step(function()
-    if not deckOut('Prototyrant Systems (A / B)',
-                   {batRatX(1), 3, batRatZ(1)}, FACEUP) then
+    local pos = {batRatX(1), 3, batRatZ(1)}
+    -- UNREADABLE GOES TO THE OLD BEHAVIOUR: the pair, face up, in the
+    -- slot, and the message below says the script could not read the
+    -- Rats. Readable takes the deck to OFF first, so the card that is
+    -- going back to the bag is never in the slot at all.
+    local d = deckOut('Prototyrant Systems (A / B)',
+                      face and OFF or pos, FACEUP)
+    if not d then
       say('No Prototyrant Systems cards in the BAT box.')
+      return
+    end
+    if not face then return end
+    if count(d) < 2 then
+      -- One card in the box is not a pair to choose from. Put what
+      -- there is where the pair would have gone and leave it alone.
+      d.setPosition(pos)
+      return
+    end
+    local want = (CARD_NAME['Prototyrant Systems (A / B)']
+                  or 'Prototyrant Systems card') .. ' ' .. face.card
+    for _, e in ipairs(d.getObjects()) do
+      if e.nickname == want then
+        kept = d.takeObject({guid = e.guid, position = pos, smooth = false,
+                             rotation = face.side == 'B' and FACEDOWN
+                                        or FACEUP})
+        break
+      end
+    end
+    if not kept then say('No ' .. want .. ' in the BAT box.') end
+  end)
+  step(function()
+    -- AND THE OTHER ONE GOES BACK, BY GUID. Taking the second-to-last
+    -- card out of a deck DESTROYS it: TTS respawns the survivor as a
+    -- loose card, and the handle deckOut returned is dead. So this does
+    -- not touch that handle - it sweeps for anything of this deck that
+    -- is not the card just dealt, which files the survivor whether TTS
+    -- has turned it into a card yet or not.
+    if not kept then return end
+    local gid = kept.getGUID()
+    for _, o in ipairs(getAllObjects()) do
+      if isGameCard(o) and packable(o) and o.getGUID() ~= gid
+          and deckLabel(o.getName()) == 'Prototyrant Systems (A / B)' then
+        o.setLock(false)
+        putHome(o)
+      end
     end
   end)
   step(function()
@@ -4387,6 +4505,31 @@ function startBattle()
     tyrant, swept, short, stayed = batBattleDice()
   end)
   step(function()
+    -- WHAT IT READ, IN WORDS, so the table can check the script instead
+    -- of trusting it. A wrong pick is otherwise invisible: every face is
+    -- a legal-looking card and the battle plays to the end on it.
+    local sysline
+    if face then
+      sysline = ' YOUR PROTOTYRANT SYSTEMS CARD IS ' .. face.name:upper() ..
+                ', dealt ' .. (face.side == 'B' and 'face down (side B)'
+                               or 'face up (side A)') ..
+                ' in the slot the first Rat left. Read off the sides you' ..
+                ' set in the lab: Rummage and Fidget ' .. face.pair1 ..
+                ', Whiz and Mottle ' .. face.pair2 .. '. The other card' ..
+                ' is back in the bag -- check this against your own' ..
+                ' table before you start, and swap them by hand if it' ..
+                ' read you wrong. Its face is the only printed ability' ..
+                ' in the battle.'
+    else
+      sysline = ' BOTH PROTOTYRANT SYSTEMS CARDS are dealt face up in' ..
+                ' the slot the first Rat left, because the four Lab Rat' ..
+                ' cards could not all be read -- so the script will not' ..
+                ' guess. Take the one the sides they were set to in the' ..
+                ' lab call for: Rummage and Fidget choose the card, Whiz' ..
+                ' and Mottle the side, matching sides Same and mixed' ..
+                ' Split. Put the other back in the bag. Its face is the' ..
+                ' only printed ability in the battle.'
+    end
     say('TYRANT BATTLE. ' .. rounds .. ' ROUNDS.' ..
         ' Nothing on the table counts them, so keep the count yourselves.' ..
         ' The dial and the plate beside it are both the PROTOTYRANT\'s' ..
@@ -4436,13 +4579,9 @@ function startBattle()
         ' THE LAB RATS LEAVE THE TABLE: the Prototyrant fights alone,' ..
         ' there is no active Rat, the Recovery die is not used, and Rat' ..
         ' abilities are silent. Their ' .. ratsOut .. ' cards have' ..
-        ' been put away and their dice left where they lie. BOTH' ..
-        ' PROTOTYRANT SYSTEMS CARDS are dealt face up in the slot the' ..
-        ' first Rat left: take the one the' ..
-        ' sides they were set to in the lab call for -- Rummage and' ..
-        ' Fidget choose the card, Whiz and Mottle the side, matching' ..
-        ' sides Same and mixed Split -- and put the other back in the' ..
-        ' bag. Its face is the only printed ability in the battle. The' ..
+        ' been put away and their dice left where they lie.' ..
+        sysline ..
+        ' The' ..
         ' dice cap is never below 4 whatever the exposed graft\'s Value,' ..
         ' and a recovery pass recovers 3. A Splice never chips:' ..
         ' meet its printed Value in ONE attack or the whole attack' ..
