@@ -6650,6 +6650,63 @@ check("each rulebook's colour bars are its own family's card colour",
       len(_acc) == 5 and not _acc_bad,
       "; ".join(_acc_bad) or "gen.ACCENT read as %r" % (_acc,))
 
+# AND SO ARE THE MOD'S BUTTONS AND ITS BOXES. The panel's four setup
+# buttons are the first thing anyone reads at this table - a row of
+# four colours before a single card is out - and the box each game
+# comes out of is the second. Both are the family's card colour, as an
+# RGB triple at two decimals, so a button is never a colour the cards
+# it deals are not.
+#
+# THE IMPOSTER BUTTON IS THE ONE EXCEPTION, AND IT IS NAMED HERE
+# rather than left out: it takes NRJ's blue and not the purple its own
+# Exhibits print, because the scenario is the NRJ campaign's finale -
+# and since NAP took that same purple on 2026-12-09, a purple Imposter
+# button sat beside a purple NAP button reading as one game.
+#
+# TWO DECIMALS IS THE WHOLE CONVERSION, and it is done here rather
+# than written down: TTS wants 0-1 floats and the palette is hex, so
+# the check is ACCENT itself divided by 255 - not a second list of
+# triples that would need keeping in step with the first.
+def _rgb2(h):
+    return tuple(round(int(h[i:i + 2], 16) / 255.0, 2) for i in (1, 3, 5))
+
+
+_mod_cols = [
+    (r"btn\('Set up BAT', 'btnBAT'.*?\{([\d., ]+)\}", "BAT", "the BAT button"),
+    (r"btn\('Set up NAP', 'btnNAP'.*?\{([\d., ]+)\}", "NAP", "the NAP button"),
+    (r"btn\('Set up AoS', 'btnAoS'.*?\{([\d., ]+)\}", "AoS", "the AoS button"),
+    (r"btn\('Imposter', 'btnIMP'.*?\{([\d., ]+)\}", "NRJ",
+     "the Imposter button (NRJ's blue, deliberately)"),
+    (r"NAP = \{'Start the Final Exam'.*?\{([\d., ]+)\}", "NAP",
+     "the Final Exam button"),
+    (r"BAT = \{'Start the Tyrant Battle'.*?\{([\d., ]+)\}", "BAT",
+     "the Tyrant Battle button"),
+    (r"AoS = \{'Start the Finale'.*?\{([\d., ]+)\}", "AoS",
+     "the AoS Finale button"),
+]
+_col_bad = []
+for _pat, _fam, _what in _mod_cols:
+    _m = re.search(_pat, _lua)
+    _got = (tuple(float(_v) for _v in _m.group(1).split(",")) if _m else None)
+    if _got != _rgb2(_acc.get(_fam, "#000000")):
+        _col_bad.append("%s is %s, %s is %s"
+                        % (_what, _got, _fam, _rgb2(_acc.get(_fam, "#000000"))))
+# ...and the four boxes on the rail, out of decks.py. IMP is in that
+# table too and is checked against its own entry, which is NAP's hex
+# since 2026-12-09 - the same numbers, for the reason gen.py gives.
+_gc = re.search(r"GAME_COLOR = \{(.*?)\}", text("tts/decks.py"), re.S)
+_box_cols = dict(
+    (_k, tuple(float(_x) for _x in _v.split(",")))
+    for _k, _v in re.findall(r"'(\w+)': \(([\d., ]+)\)",
+                             _gc.group(1) if _gc else ""))
+for _fam in sorted(_acc):
+    if _box_cols.get(_fam) != _rgb2(_acc[_fam]):
+        _col_bad.append("GAME_COLOR[%r] is %s, not %s"
+                        % (_fam, _box_cols.get(_fam), _rgb2(_acc[_fam])))
+check("every button and box in the mod is its game's card colour",
+      len(_box_cols) == 5 and not _col_bad,
+      "; ".join(_col_bad) or "GAME_COLOR read as %r" % (_box_cols,))
+
 
 print()
 if SKIPPED:

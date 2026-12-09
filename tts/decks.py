@@ -134,6 +134,12 @@ DECKS = [
          game='IMP', label='Imposters (A / B)', card='Imposter'),
 ]
 
-GAME_COLOR = {'BAT': (0.17, 0.37, 0.29), 'NAP': (0.42, 0.25, 0.55),
+# THE BOX ON THE RAIL IS ITS GAME'S CARD COLOUR: gen.ACCENT at two
+# decimals, and the same four the panel's buttons use. NAP moved with
+# its cards on 2026-12-09, from #6b3f8c to the deeper #4a3b6b the
+# Council Tests print - which IMP already carried, so the two entries
+# are now the same numbers on purpose. check_app_sync holds all of
+# them against the palette.
+GAME_COLOR = {'BAT': (0.17, 0.37, 0.29), 'NAP': (0.29, 0.23, 0.42),
                'AoS': (0.54, 0.24, 0.18), 'NRJ': (0.12, 0.31, 0.42),
                'IMP': (0.29, 0.23, 0.42)}

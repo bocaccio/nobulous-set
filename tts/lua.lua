@@ -4718,8 +4718,12 @@ end
 -- WHAT EACH GAME'S LAST BUTTON SAYS AND DOES. Below the functions,
 -- because it holds references to them: a table built above them holds
 -- three nils. The Imposter scenario has no entry - it IS the finale.
+-- EACH ONE IS ITS GAME'S COLOUR, the same as the setup button that
+-- dealt it: NAP's moved with its cards on 2026-12-09, and a finale
+-- button left on the old purple beside a setup button on the new one
+-- is two shades of one game on one mat.
 FINALE = {
-  NAP = {'Start the Final Exam', startExam, {0.42, 0.25, 0.55}},
+  NAP = {'Start the Final Exam', startExam, {0.29, 0.23, 0.42}},
   BAT = {'Start the Tyrant Battle', startBattle, {0.17, 0.37, 0.29}},
   AoS = {'Start the Finale', startAdvanced, {0.54, 0.24, 0.18}},
 }
@@ -4782,10 +4786,26 @@ function refreshPanel()
   -- FIVE ROWS AT A 0.36 PITCH, which is what a half-height of 0.15 allows
   -- inside a tile that is 1.0 deep from its middle. The tile art already
   -- prints THE NOBULOUS SET, so no row repeats it.
+  -- A BUTTON IS ITS GAME'S CARD COLOUR, gen.ACCENT at two decimals -
+  -- #2c5f4a, #4a3b6b, #8a3d2e, #1f4e6b - because the row of four is
+  -- how you tell the games apart before anything is on the table, and
+  -- a button that is not the colour of the cards it deals is teaching
+  -- the wrong thing. check_app_sync holds the four against the
+  -- palette; decks.py's GAME_COLOR is the same four numbers for the
+  -- boxes on the rail.
+  --
+  -- NAP MOVED WITH ITS CARDS ON 2026-12-09, off the brighter #6b3f8c.
+  --
+  -- AND THE IMPOSTER BUTTON IS NRJ'S BLUE, NOT ITS OWN CARDS' PURPLE,
+  -- which is the one deliberate exception. Jon's call, same day: the
+  -- Imposter scenario is the NRJ campaign's finale and ships in its
+  -- supplement, and now that NAP prints the purple those cards carry,
+  -- a purple Imposter button sat beside a purple NAP button reading
+  -- as the same game.
   btn('Set up BAT', 'btnBAT', -3.43, -0.72, 660, {0.17, 0.37, 0.29})
-  btn('Set up NAP', 'btnNAP', -1.15, -0.72, 660, {0.42, 0.25, 0.55})
+  btn('Set up NAP', 'btnNAP', -1.15, -0.72, 660, {0.29, 0.23, 0.42})
   btn('Set up AoS', 'btnAoS', 1.15, -0.72, 660, {0.54, 0.24, 0.18})
-  btn('Imposter', 'btnIMP', 3.43, -0.72, 660, {0.29, 0.23, 0.42})
+  btn('Imposter', 'btnIMP', 3.43, -0.72, 660, {0.12, 0.31, 0.42})
 
   -- THE READOUT IS THE BUTTON. A pale label beside a dark `cycle`
   -- button made you read two things to change one, and the pale half
