@@ -43,7 +43,7 @@ def gen_consts():
     import ast
     with io.open(os.path.join(HERE, 'gen.py'), encoding='utf-8') as fh:
         tree = ast.parse(fh.read())
-    want = ('PORTRAIT', 'LANDSCAPE', 'DPI', 'CARD_INSET_MM')
+    want = ('PORTRAIT', 'LANDSCAPE', 'DPI', 'CARD_INSET_MM', 'ACCENT')
     out = {}
     for node in tree.body:
         if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name)                 and node.targets[0].id in want:
@@ -57,6 +57,10 @@ def gen_consts():
 GEN = gen_consts()
 stub.LANDSCAPE = GEN['LANDSCAPE']
 stub.PORTRAIT = GEN['PORTRAIT']
+# The build scripts read the family colours out of gen now, so the stub
+# has to carry them: a missing name here is an ImportError at the top of
+# a build script and no catalog at all.
+stub.ACCENT = GEN['ACCENT']
 
 
 class _Dots(dict):

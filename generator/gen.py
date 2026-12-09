@@ -29,7 +29,16 @@ DPI = 300
 # preview stayed almost right - it just ate the card's whole margin.
 CARD_INSET_MM = 2.0
 
-ACCENT = {'BAT': '#2c5f4a', 'NAP': '#6b3f8c', 'AoS': '#8a3d2e',
+# NAP IS THE COUNCIL TEST PURPLE AS OF 2026-12-09, Jon's call: it was
+# #6b3f8c, a brighter violet, and the deeper one the Imposter cards
+# print reads better on a card and against the rest of the set. That
+# makes NAP and IMP the same colour on purpose - the Imposter finale IS
+# NAP's finale, and the Council Tests are the cards the colour was
+# taken from. Four readers, all of them through this dict since the
+# same day: the card headers, the Assignment back, NRJ's references to
+# NAP (NAP_H, the Imposter Task label) and the bars in rules/nap.html -
+# which is a copy, because a rulebook is HTML and cannot import this.
+ACCENT = {'BAT': '#2c5f4a', 'NAP': '#4a3b6b', 'AoS': '#8a3d2e',
           'NRJ': '#1f4e6b', 'IMP': '#4a3b6b'}
 # One palette for the whole set.
 DOT = {'Y': '#e8b93a', 'G': '#4f9c62', 'B': '#4a86c8', 'P': '#8d5bb0', 'R': '#c0392b'}

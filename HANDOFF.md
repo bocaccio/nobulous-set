@@ -437,6 +437,26 @@ expires.
   cannot catch it - it checks what the CDN serves, not which save was
   loaded. **Two unrelated steps failing silently together is the
   tell**; one bug rarely takes out both. See `## 5`.
+- **NAP and the Imposter cards print the same purple, on purpose.** Jon
+  moved NAP off the brighter `#6b3f8c` on 2026-12-09 and onto the
+  deeper purple the Council Tests already carried, so
+  `ACCENT['NAP'] == ACCENT['IMP']`. The Imposter finale IS NAP's
+  finale, and the colour was taken off those cards deliberately - it is
+  not two families that drifted into one hex. The Council Test BACK
+  went midnight blue (`#1a2b5c`) in the same pass and is now the one
+  back in the set that is not its own faces' colour: it is what tells
+  that deck from the four NRJ-blue backs it is shuffled beside.
+- **A family's colour has one owner and exactly one copy.**
+  `gen.ACCENT` is what the cards print - headers, pills, the big
+  numbers, the Assignment back, and NRJ's references to another family
+  (`NAP_H` and friends read it rather than repeating it). Each rulebook
+  repeats its own entry in a `:root { --accent: ... }` rule because
+  HTML cannot import a Python dict; `check_app_sync.py` holds the four
+  books against the dict, so that copy cannot rot. **And
+  `build_catalog.py` stubs `gen`**, so a build script that starts
+  importing a new name from it dies at import with no catalog - add the
+  name to `gen_consts()`'s `want` and to the stub beside
+  `stub.PORTRAIT`.
 
 ---
 

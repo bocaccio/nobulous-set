@@ -1,5 +1,5 @@
 import sys; sys.path.insert(0, '/home/claude/cards')
-from gen import render_deck, render_duplex, make_back, hdr_fit, title_cls, DOT_NAP as DOT, LANDSCAPE, PORTRAIT, skulls, subj_icon
+from gen import render_deck, render_duplex, make_back, hdr_fit, title_cls, DOT_NAP as DOT, LANDSCAPE, PORTRAIT, skulls, subj_icon, ACCENT
 
 # Every NAP card built through C() is landscape.
 CARD_SIZE = LANDSCAPE
@@ -186,7 +186,11 @@ def dotspan(c):
 
 
 # Card backs first: the deck PnPs interleave them behind the fronts.
-make_back('CardBack_NAP_Assignment', 'NAP', 'Assignment', '#6b3f8c', LANDSCAPE)
+# THE BACK IS THE FAMILY'S OWN COLOUR, read from gen rather than
+# typed again here: the two were the same literal in two files and
+# NAP's colour moved on 2026-12-09.
+make_back('CardBack_NAP_Assignment', 'NAP', 'Assignment',
+          ACCENT['NAP'], LANDSCAPE)
 make_back('CardBack_NAP_FinalExam', 'Final Exam', 'Set aside at setup', '#241f1a', LANDSCAPE)
 make_back('CardBack_NAP_TimeSlot', 'NAP', 'Time Slot \u00b7 FINF', '#9f3f23', LANDSCAPE)
 print("card backs done")
@@ -282,11 +286,11 @@ for nm, band, lead in SLOTS:
                  '<strong style="font-family:DejaVu Serif,serif;font-size:21pt;line-height:1">%s</strong></div>'
                  '<div style="flex:1;padding:4mm 5mm;display:flex;flex-direction:column;'
                  'justify-content:center;color:#2a2119">'
-                 '<div style="color:#6b3f8c;font-size:6.5pt;font-weight:bold;letter-spacing:.12em;'
+                 '<div style="color:%s;font-size:6.5pt;font-weight:bold;letter-spacing:.12em;'
                  'text-transform:uppercase;margin-bottom:2mm">%s</div>'
                  '<div style="font-size:8pt;font-weight:bold;line-height:1.28">%s</div>'
                  '<div style="font-size:6.5pt;line-height:1.25;color:#655b4e;margin-top:2mm">%s</div>'
-                 '</div></div>' % (band, nm,
+                 '</div></div>' % (band, nm, ACCENT['NAP'],
                  {'Morning':'Start the day','Afternoon':'Continue the work','Evening':'Close the day'}[nm],
                  lead, TAIL))
 # Three FINF cards, numbered for the Time Slot they act on.

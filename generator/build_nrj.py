@@ -1,6 +1,6 @@
 import re
 import sys; sys.path.insert(0, '/home/claude/cards')
-from gen import render_deck, render_duplex, make_back, hdr_fit, title_cls, DOT, LANDSCAPE, PORTRAIT, subj_icon
+from gen import render_deck, render_duplex, make_back, hdr_fit, title_cls, DOT, LANDSCAPE, PORTRAIT, subj_icon, ACCENT
 
 # The shape of the cards being built, for header measurement.
 CARD_SIZE = PORTRAIT
@@ -83,7 +83,13 @@ def imp_ftr(n):
 
 
 # Match each NRJ card to its base-game analog.
-BAT_H, NAP_H, AOS_H = '#2c5f4a', '#6b3f8c', '#8a3d2e'
+#
+# OUT OF gen.ACCENT SINCE 2026-12-09, not typed again here. These three
+# are not colours this file chose: they ARE the three families' header
+# colours, and the whole point of a card carrying one is that it reads
+# as belonging to that family. They were the same three literals twice
+# over until NAP's moved and only one copy followed.
+BAT_H, NAP_H, AOS_H = ACCENT['BAT'], ACCENT['NAP'], ACCENT['AoS']
 CAT = {'Power': '#8a3d2e', 'Mobility': '#2c6e63', 'Defense': '#3c5a8a', 'Senses': '#6b4a8a'}
 NAP_SETBACK, NAP_OPP = '#2f6ba8', '#c79a1e'
 AOS_LIM = '#2f5966'
@@ -174,7 +180,14 @@ make_back('CardBack_NRJ_Protocol', 'NRJ', 'Experimental Protocol', NRJ_BLUE)
 make_back('CardBack_NRJ_ResearchNote', 'NRJ', 'Research Note', NRJ_BLUE)
 make_back('CardBack_NRJ_Interference', 'NRJ', 'Nobulous Interference', NRJ_BLUE)
 make_back('CardBack_NRJ_BackdoorRoutine', 'NRJ', 'Backdoor Routine', NRJ_BLUE)
-make_back('CardBack_NRJ_CouncilTest', 'Council Test', 'Imposter Scenario', '#4a3b6b')
+# MIDNIGHT BLUE AS OF 2026-12-09, Jon's call, and it is the one
+# back in the set that is not its own cards' header colour: the
+# Council Test faces keep the Imposter purple, which NAP now
+# shares, and the back is what tells the deck apart on the table
+# from the four NRJ_BLUE backs it is shuffled beside.
+COUNCIL_BACK = '#1a2b5c'
+make_back('CardBack_NRJ_CouncilTest', 'Council Test',
+          'Imposter Scenario', COUNCIL_BACK)
 print("card backs done")
 
 prot = [C(n, "NRJ &middot; Experimental Protocol", '<div class="sub">Draw 1 at setup</div>' + T(e),
@@ -316,9 +329,9 @@ for n, subj, dot, rt, dt, e, rrew, drew in IMPOSTER_TASKS:
             '</div></div></div>%s' % (fs, l1, l2, marks))
     right = ('<div class="spine r" style="background:#f3eef7"><div class="track p">'
              '<div class="vert rr nowrap" style="width:52mm">'
-             '<span class="penlbl" style="color:#6b3f8c">Imposter Task &nbsp;</span>'
-             '<span class="pen" style="color:#6b3f8c">Grants no Credit</span>'
-             '</div></div></div>')
+             '<span class="penlbl" style="color:%s">Imposter Task &nbsp;</span>'
+             '<span class="pen" style="color:%s">Grants no Credit</span>'
+             '</div></div></div>' % (NAP_H, NAP_H))
     mid = ('<div class="mid">'
            '<div class="band" style="background:#3f7a4e">Request</div>'
            '<div class="half"><div class="row" style="gap:2.8mm;align-items:center">'
