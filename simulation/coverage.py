@@ -479,7 +479,7 @@ CLAIMS = [
     # SO IT COUNTS THE CLOCK'S OWN CALL SITES NOW, and it is gated on the
     # dial those sites hang off: turn SLOT_ROWS off and the three rows stop
     # being three rows, so the claim must stop being 3.
-    Claim("NAP", "Time Slots and FINF", 3,
+    Claim("NAP", "Time Slots", 3,
           lambda: ((reads(nap, "self.slot = (self.slot + 1) % 3")
                     # BOTH SIDES OF THE ROW, because the getter and the
                     # setter carry the same text and a `reads` of it was
@@ -494,16 +494,15 @@ CLAIMS = [
                                             " cards")) else 0)
                     + reads(nap, "REC_AT_END_OF_DAY and self.slot == 2"))
                    if nap.SLOT_ROWS and not nap.FINF_IN_GAME else 0),
-          gaps=["Following in Nobulous' Footsteps 1",
-                "Following in Nobulous' Footsteps 2",
-                "Following in Nobulous' Footsteps 3"],
           note="Morning, Afternoon and Evening are three real rows: the "
                "clock advances mod 3, the active row is indexed by it, and "
                "Evening is the slot recovery and the end-of-day burn test "
-               "for. The three FINF cards are still PRINTED on this sheet "
-               "and are no longer in the game - see nap.FINF_IN_GAME, which "
-               "restores them, and simulation/napfinf.py, which measured "
-               "what they were worth before they went"),
+               "for. THE DECK WAS 'Time Slots and FINF' AND SIX CARDS "
+               "UNTIL 2026-12-10, with the three FINF cards named as gaps "
+               "for the few hours between FINF leaving the rules and "
+               "leaving the sheet; it is three cards now and there is "
+               "nothing printed on it that the model does not play - see "
+               "nap.FINF_IN_GAME and simulation/napfinf.py"),
 
     # -----------------------------------------------------------------------
     # AoS. Programs and base Limitations are fully covered. The gap is the

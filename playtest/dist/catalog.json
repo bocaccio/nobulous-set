@@ -343,10 +343,10 @@
     "sheet": "BAT_Prototyrant_TTS.png",
     "cols": 2,
     "rows": 1,
-    "landscape": false,
+    "landscape": true,
     "cell": [
-     750,
-     1050
+     1050,
+     750
     ],
     "gutter": 24,
     "hdr": "",
@@ -677,9 +677,9 @@
     "backLabel": "Apprentice card · back"
    },
    {
-    "title": "Time Slots and FINF",
-    "sheet": "NAP_SlotsFINF_TTS.png",
-    "cols": 6,
+    "title": "Time Slots",
+    "sheet": "NAP_Slots_TTS.png",
+    "cols": 3,
     "rows": 1,
     "landscape": true,
     "cell": [
@@ -700,29 +700,9 @@
      {
       "name": "Evening",
       "kind": "Time Slot card"
-     },
-     {
-      "name": "Following in Nobulous' Footsteps",
-      "kind": "FINF card · 1 Morning"
-     },
-     {
-      "name": "Following in Nobulous' Footsteps",
-      "kind": "FINF card · 2 Afternoon"
-     },
-     {
-      "name": "Following in Nobulous' Footsteps",
-      "kind": "FINF card · 3 Evening"
      }
     ],
     "back": "CardBack_NAP_TimeSlot.png",
-    "backs": [
-     "CardBack_NAP_TimeSlot.png",
-     "CardBack_NAP_TimeSlot.png",
-     "CardBack_NAP_TimeSlot.png",
-     "CardBack_NAP_Assignment.png",
-     "CardBack_NAP_Assignment.png",
-     "CardBack_NAP_Assignment.png"
-    ],
     "backIsSheet": false,
     "backLabel": "Card back"
    }
@@ -1187,7 +1167,7 @@
       "kind": "NRJ Modification · BAT"
      }
     ],
-    "back": "CardBack_NRJ_Protocol.png",
+    "back": "CardBack_BAT_Upgrade.png",
     "backIsSheet": false,
     "backLabel": "Card back"
    },

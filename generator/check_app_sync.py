@@ -2229,29 +2229,18 @@ for game in sorted(cat):
                 and "sheet=" not in m.group(1)]
         if ents:
             got = [dict(re.findall(r"(count|w|h|first)=(\d+)", b)) for b in ents]
-            # ONE SHEET IS UNDER-ADDRESSED ON PURPOSE since 2026-12-10.
-            # NAP_SlotsFINF still prints 3 Time Slots AND 3 FINF cards,
-            # because FINF left the rules and the mod that day while the
-            # generator and the print-and-play were left alone - the
-            # overlays are named by content hash, so re-rendering the
-            # sheet would rename it and the mod would ask jsdelivr for a
-            # file that is not on main (AGENTS.md).
-            #
-            # THE SHORTFALL IS NAMED, NOT WAIVED. The grid still has to
-            # be the whole image, which is the mis-cut this check was
-            # written for, and the count still has to be exact - just
-            # exact against a number that says how many cells the mod is
-            # expected to leave alone. A deck that starts dealing them
-            # again fails here, and so does one that drops another.
-            unaddressed = {"NAP_SlotsFINF": 3}.get(key, 0)
+            # THE EXCEPTION IS GONE AGAIN, and it lasted about an hour.
+            # NAP_SlotsFINF was under-addressed on 2026-12-10 - the mod
+            # had stopped dealing FINF while the generator still printed
+            # all six cells - and the sheet was repacked to NAP_Slots 3x1
+            # later the same day, so every sheet is fully addressed once
+            # more and the count is exact with nothing subtracted.
             check("  %s is %dx%d in TTS and the lab%s"
                   % (key, cols, rows,
-                     " (%d decks)" % len(ents) if len(ents) > 1 else
-                     ", less %d unaddressed" % unaddressed if unaddressed
-                     else ""),
+                     " (%d decks)" % len(ents) if len(ents) > 1 else ""),
                   all(g.get("w") == str(cols) and g.get("h") == str(rows)
                       for g in got)
-                  and sum(int(g["count"]) for g in got) == n - unaddressed)
+                  and sum(int(g["count"]) for g in got) == n)
             if len(ents) > 1:
                 # The only reason to split a sheet is two different backs,
                 # and the slices must tile it exactly once.

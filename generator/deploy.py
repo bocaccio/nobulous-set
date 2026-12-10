@@ -115,8 +115,11 @@ def sheets():
             want.add(d["sheet"].replace("_TTS.png", "_TTS_back.png"))
         elif isinstance(d.get("back"), list):
             # A sheet whose cards do not all share one back records them per
-            # card. NAP_SlotsFINF is the only one, and its list is what the
-            # two TTS decks over that sheet are cut to match.
+            # card. NOTHING USES THIS SINCE 2026-12-10: NAP_SlotsFINF was
+            # the only such sheet and FINF left the game, taking its second
+            # back with it. The branch stays because it is general and a
+            # deck could want it again; what is gone is the claim that one
+            # does, which is the part that would have aged into a lie.
             want.update(d["back"])
         elif d.get("back"):
             want.add(d["back"])

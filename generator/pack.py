@@ -41,7 +41,7 @@ GAMES = {
         ('NAP_Setbacks', 'Setbacks'),
         ('NAP_FinalExams', 'Final Exams'),
         ('NAP_Apprentices', 'Apprentices (2 per card)'),
-        ('NAP_SlotsFINF', 'Time Slots + FINF'),
+        ('NAP_Slots', 'Time Slots'),
     ],
     'AoS': [
         ('AoS_Limitations', 'Limitations'),

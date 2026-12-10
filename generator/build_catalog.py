@@ -203,12 +203,8 @@ CATALOG['nap']['decks'] += [
     deck('Apprentices', 'NAP_Apprentices_TTS.png', names(build_nap.APPS[0::2]),
          'Apprentice card · front', 'NAP_Apprentices_TTS_back.png',
          'Apprentice card · back', names(build_nap.APPS[1::2])),
-    deck('Time Slots and FINF', 'NAP_SlotsFINF_TTS.png',
-         names(build_nap.SLOTS) + ["Following in Nobulous' Footsteps"] * len(build_nap.FINF_SLOTS),
-         lambda n, i: ('FINF card \u00b7 %d %s' % build_nap.FINF_SLOTS[i - len(build_nap.SLOTS)][:2]
-                       if i >= len(build_nap.SLOTS) else 'Time Slot card'),
-         back=['CardBack_NAP_TimeSlot.png'] * len(build_nap.SLOTS)
-              + ['CardBack_NAP_Assignment.png'] * len(build_nap.FINF_SLOTS)),
+    deck('Time Slots', 'NAP_Slots_TTS.png', names(build_nap.SLOTS),
+         'Time Slot card', back='CardBack_NAP_TimeSlot.png'),
 ]
 
 # ---- AoS -------------------------------------------------------------------

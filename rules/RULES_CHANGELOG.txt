@@ -39,6 +39,14 @@ THE ROW CAP DID NOT GO WITH IT.  Four Assignments to a Time Slot is still
 the cap; the Skulls box is simply the only place that prints the number
 now, since the sentence that used to carry it was FINF Increase's.
 
+AND THE CARDS ARE OFF THE SHEET, later the same day.  The set is 248
+cards rather than 251.  NAP_SlotsFINF was 6x1 - three Time Slots then
+three FINF - and was THE ONLY SHEET IN THE PROJECT whose cards did not
+share one back, because FINF shuffled into the Assignment deck and took
+that back with it.  It is NAP_Slots now, 3x1, one back, and the
+print-and-play prints three cards fewer.  A physical copy and the
+rulebook agree again.
+
 2026-12-10  NAP: THE COLOR RULE IS A TOLL ON TAKING UP AN
             ASSIGNMENT, NOT ON EVERY ROLL SPENT ON IT
 ONCE A CARD HOLDS STORED PROGRESS, ANY COMMITTED DIE MAY ADD SUCCESSES TO

@@ -66,26 +66,17 @@ DECKS = [
     # 9 wide for the same reason as NAP_Tasks above.
     dict(key='NAP_FinalExams', count=12, w=9, h=2, back='CardBack_NAP_FinalExam',
          land=True, game='NAP', label='Final Exams', card='Final Exam'),
-    # THREE CARDS OFF A SIX CELL SHEET, and that is deliberate.
+    # THREE TIME SLOTS, ONE BACK, AND NO SLICING. This was NAP_SlotsFINF,
+    # 6x1, under TWO decks sharing one face - the Slots wanting the Time
+    # Slot back and FINF the Assignment back, because a TTS deck carries
+    # exactly one BackURL. FINF left the game on 2026-12-10 and the sheet
+    # was repacked to 3x1 and renamed on the same day.
     #
-    # NAP_SlotsFINF_TTS.png is 3 Time Slots then 3 FINF cards. FINF WAS
-    # TAKEN OUT OF THE GAME 2026-12-10 and the mod no longer deals it, but
-    # the generator still prints the sheet whole, so this entry takes the
-    # first three cells and leaves the rest unaddressed: `count` is what
-    # TTS puts in the deck while `w` and `h` stay the WHOLE grid, because
-    # NumWidth is how TTS slices the image.
-    #
-    # NOT REPACKED TO A 3x1 SHEET ON PURPOSE. The overlays are named by
-    # content hash, so re-rendering this one would rename it and the mod
-    # would ask jsdelivr for a file that is not on main - see AGENTS.md.
-    # Leaving the bytes alone costs three card faces nothing addresses and
-    # keeps this change inside the rules and the script.
-    #
-    # It is also why `sheet` and `first` exist at all: until 2026-12-10
-    # this was TWO decks over one face, because the Slots want the Time
-    # Slot back and FINF wanted the Assignment back to hide in that deck,
-    # and a TTS deck carries exactly one BackURL.
-    dict(key='NAP_Slots', sheet='NAP_SlotsFINF', count=3, first=0, w=6, h=1,
+    # `sheet` AND `first` NOW HAVE NO USER. They are kept in build_deck
+    # because the next sheet that needs two backs will want them, and the
+    # mis-cut they were written for - NumWidth slicing a 6300px sheet into
+    # four columns - is the kind of bug that comes back.
+    dict(key='NAP_Slots', count=3, w=3, h=1,
          back='CardBack_NAP_TimeSlot', land=True, game='NAP',
          label='Time Slots', card='Time Slot'),
     # ---- AoS -------------------------------------------------------------

@@ -293,31 +293,11 @@ for nm, band, lead in SLOTS:
                  '</div></div>' % (band, nm, ACCENT['NAP'],
                  {'Morning':'Start the day','Afternoon':'Continue the work','Evening':'Close the day'}[nm],
                  lead, TAIL))
-# Three FINF cards, numbered for the Time Slot they act on.
-FINF_SLOTS = [(1, 'Morning', '#9f3f23'), (2, 'Afternoon', '#086c70'), (3, 'Evening', '#363c82')]
-for number, slot, band in FINF_SLOTS:
-    cards.append(C("Following in Nobulous' Footsteps",
-       "FINF %d &middot; %s" % (number, slot),
-       # THE CIRCLE WAS 14MM AND THE CARD IS 63.5 DEEP. Two lines of
-       # Reduce ran over the footer rule and through "Not used during
-       # the Final Exam." - the body is top-aligned above a spacer, so
-       # anything too tall for the card lands on the footer rather than
-       # being clipped. 9mm of circle and tighter leading between the
-       # blocks buys about 7mm, against an overflow of roughly 5.
-       '<div class="row" style="gap:3.4mm;align-items:center">'
-       '<div style="width:9mm;height:9mm;border-radius:50%%;background:%s;color:#fff;'
-       'display:flex;align-items:center;justify-content:center;font-size:13pt;font-weight:bold">%d</div>'
-       '<div style="font-size:8.6pt;font-weight:bold;letter-spacing:.1em;text-transform:uppercase;'
-       'color:#655b4e">%s</div></div>'
-       '<div class="sub" style="margin-top:1.8mm">Increase</div>'
-       '<div class="txt" style="margin-top:.4mm">Add an Assignment to the specified Time Slot.</div>'
-       '<div class="sub" style="margin-top:1.6mm">Reduce</div>'
-       '<div class="txt" style="margin-top:.4mm">Remove a non-Final-Exam card from the specified '
-       'Time Slot.</div>' % (band, number, slot),
-       'Not used during the Final Exam.', acc='#7a2f52'))
-
-print("Slots + FINF", render_deck('NAP_SlotsFINF', cards, 'NAP', LANDSCAPE,
-            # FINF shuffles into the Assignment deck, so it takes that back.
-            back=['CardBack_NAP_TimeSlot'] * len(SLOTS)
-                 + ['CardBack_NAP_Assignment'] * len(FINF_SLOTS)))
+# THE SHEET WAS NAP_SlotsFINF AND 6x1 UNTIL 2026-12-10, three Time Slots
+# then three FINF cards, and it was the ONLY sheet in the project whose
+# cards did not share one back - FINF shuffled into the Assignment deck
+# and took that back, so the list was per card. FINF left the game that
+# day; what is left is three cards with one back and a name that says so.
+print("Slots", render_deck('NAP_Slots', cards, 'NAP', LANDSCAPE,
+            back='CardBack_NAP_TimeSlot'))
 
