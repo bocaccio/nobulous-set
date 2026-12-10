@@ -152,16 +152,22 @@ LADDERS = {
     # Shape error rose 8.4 -> 10.0 and the floor FELL 6.6 -> 5.8, the
     # span having widened 42.7 -> 43.5 toward BAT's 49.3: a longer
     # ladder is cheaper to shape and this one did not take the discount.
-    # All of the miss is the last step, 19.4 against a budget of 17.3.
-    # The rule pays where progress gets banked and Nobulous rarely lets
-    # a card live long enough to bank any, so the three easier rungs
-    # rose about a point and a half and Nobulous rose 0.4.
-    #   THE RE-PEG IS OPEN AT STANDARD AND HARD AND IS NOT RECORDED IN
-    # DELIBERATE, because nothing has decided it. Do not read the two
-    # starred rungs below as covering it: Easy's -4.8 and Hard's
-    # overshoot are the old decisions, and Hard's is now +3.1 rather
-    # than the +1.5 that note was written about.
-    "NAP": ((65.7, 51.8, 41.6, 22.2), "simulation/napgrid.txt",
+    # RE-MEASURED 2026-12-10, THE SECOND TIME THAT DAY: FINF left the
+    # game. The morning's colour-rule change had put this ladder out at
+    # Standard (+1.4) and left mean |off| at 2.57; taking the second dial
+    # out brought it back without touching a Credit goal or a Setback
+    # count. STANDARD IS -0.2 AND NOBULOUS +0.1, and mean |off| is 2.20.
+    #   SO THE RE-PEG THAT WAS OPEN THIS MORNING IS CLOSED, and nothing
+    # was chosen to close it. Standard and Hard were out by +1.4 and
+    # +3.1; they read -0.2 and +2.7 now because a dial came off the game
+    # for its own reasons. Easy's -5.8 and Hard's +2.7 are the two old
+    # deliberate gaps and they are what is left.
+    #   IT COST SHAPE, which is the trade and it is worth naming: error
+    # 10.0 -> 11.1 and the budget overrun on the last step 2.1 -> 2.6,
+    # while the floor barely moved (5.8 -> 5.9). The steps are
+    # 14.5 / 9.0 / 19.9 against the target's 20.1 / 11.9 / 17.3 - the
+    # middle step flattened and the bottom one stretched.
+    "NAP": ((64.7, 50.2, 41.2, 21.3), "simulation/napgrid.txt",
             "20,004 games a cell TOTAL - 3,334 an Apprentice - overall"),
     # STANDARD STEPPED 52.3 -> 49.7 ON 2026-12-01, the shape question
     # closing for the second family: the Program mix went 2/3/5/0 ->
@@ -226,12 +232,14 @@ DELIBERATE = {
                      "for Easy, and this is the rung the target says least "
                      "about. Stepped to 2/2 (+2.0) earlier the same day and "
                      "reverted the same evening - the campaign went flat. "
-                     "THE RUNG READS 65.7% SINCE 2026-12-10, the colour "
-                     "rule's gate lifting on stored progress: it rose 1.2 "
-                     "with nobody choosing it, so the gap is the smaller "
-                     "-4.8 and the DECISION is unchanged - the call was "
+                     "THE RUNG MOVED TWICE ON 2026-12-10 AND NOBODY CHOSE "
+                     "EITHER MOVE: the colour rule's gate lifting on stored "
+                     "progress took it 64.5 -> 65.7, and FINF leaving the "
+                     "game took it back to 64.7, so the gap is -5.8. THE "
+                     "DECISION IS UNCHANGED through both - the call was "
                      "about the feel of this rung, not about its distance "
-                     "from a target this rung says least about.",
+                     "from a target this rung says least about, and 64.7 is "
+                     "within a rounding of the 64.5 it was made at.",
     ("NAP", "Hard"): "THE OVERSHOOT IS THE BOARD AND NOT A CHOICE OF LEVEL, "
                      "2026-11-30. This rung was moved for SHAPE, not level - "
                      "BAT's shape with Standard and Nobulous pinned demands "
@@ -241,13 +249,17 @@ DELIBERATE = {
                      "NOTHING BETWEEN THEM. +1.5 is the smaller miss, so do "
                      "not read it as a rung wanting a tenth off: it wants a "
                      "cell this game does not have. simulation/napshape.txt. "
-                     "BOTH CELL FIGURES PREDATE 2026-12-10: 5 Cr / 3 Sb "
-                     "reads 41.6% since the colour rule's gate lifted on "
-                     "stored progress, so the overshoot is +3.1 and not the "
-                     "+1.5 this note was written about. The argument still "
-                     "holds - there is nothing between the two cells - but "
-                     "the miss is twice the size and THE RE-PEG IS OPEN "
-                     "RATHER THAN SETTLED HERE; simulation/napgrid.txt.",
+                     "BOTH CELL FIGURES PREDATE 2026-12-10, when this rung "
+                     "moved twice and nobody chose either move: the colour "
+                     "rule took 5 Cr / 3 Sb to 41.6% and FINF leaving the "
+                     "game took it to 41.2%, so the overshoot is +2.7 "
+                     "against the +1.5 this note was written about. THE "
+                     "ARGUMENT IS UNTOUCHED - there is still nothing "
+                     "between 35.4 and 41.2 - and the re-peg that was open "
+                     "this morning closed without a decision. BUT 5 Cr / "
+                     "4 Sb HAS NOT BEEN RE-MEASURED WITHOUT FINF: 35.4 is "
+                     "a FINF figure, so the lower cell's distance is not "
+                     "known to a tenth today. simulation/napgrid.txt.",
     ("AoS", "Easy"): "THE CLASS FLOOR REFUSED THE CELL THAT LANDS, "
                      "2026-11-27. Jon's ruling is that Specialized AND "
                      "Unstable deal at all four rungs; 4/6/0/0 reads +0.0 "

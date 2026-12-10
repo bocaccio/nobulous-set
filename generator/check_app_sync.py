@@ -856,12 +856,23 @@ check("the mod's NAP quick reference prints that same ladder",
 # in the checked era and it exposed the gap at once. Same shape as the AoS
 # notebook's dot classes, found the day before: a second copy in prose,
 # beside a first copy that was checked.
-_ngoals = ("<b>Easy %d</b>, <b>Standard %d</b>, <b>Hard %d</b> or "
-           "<b>Nobulous %d</b> Credits." % tuple(
-               sn["LEVELS"][k][0]
-               for k in ("Easy", "Standard", "Hard", "Nobulous")))
-check("...and the setup step's four Credit goals as well",
-      _ngoals in text("rules/nap.html"), _ngoals)
+# RETIRED 2026-12-10. Jon took the four goals out of the Setup step the
+# same day he took the Setback counts and the Apprentice stats out of it -
+# the step now reads "Choose a difficulty level." and the Difficulty table
+# below it is the only place the book prints the numbers. That is a
+# deliberate de-duplication and not a drift, so the sentence is not being
+# restored to satisfy a check.
+#
+# MEASURED BEFORE RETIRING IT, by stepping Nobulous 7 -> 6 Credits: SEVEN
+# checks failed, this one among them, so SIX still catch a stepped goal -
+# the Difficulty-table comparison, the mod's dealt ladder, the mod's NAP
+# quick reference, the TTS notebook's per-difficulty goal, NAP_DIFF in
+# tts/lua.lua, and the shipped PDF. All six derive from nap.LEVELS.
+#
+# WHAT IS NO LONGER GUARDED is a player reading Setup and finding no
+# numbers there at all. No check can see that, because it is a question
+# about what the book chooses to repeat, not about whether two copies
+# agree. It is the third such sentence to go this way today.
 
 # THE TIER I SETBACK SWAP, and the count it must not change.
 #

@@ -6,7 +6,7 @@ retired on 2026-11-20 in favour of batrev.py, which still reads 87% at
 Standard against a published 53.2%. Running it would overwrite a third
 of RESULTS.txt with figures for a game that no longer exists. So the
 NAP third is regenerated here, cell for cell the way table.py builds
-it - the mean of the six Apprentices at FINF Reduce 1, four tiers -
+it - the mean of the six Apprentices, four tiers -
 and pasted in, with the BAT third left standing and marked.
 
 Run from simulation/ so `import nap` resolves. The ladder is read from
@@ -64,7 +64,12 @@ def main():
     print("    %-16s %5.1f    spread, %.1f to %.1f"
           % ("", max(vals) - min(vals), min(vals), max(vals)))
     print()
-    print("  Mean of the six Apprentices, FINF Reduce 1.")
+    # IT STILL PASSES "-1" AND THAT NO LONGER MEANS ANYTHING: FINF left
+    # the game on 2026-12-10 and nap.FINF_IN_GAME forces the setting to
+    # 0, so every setting plays the same game. The call site is left
+    # alone so that turning the dial on reproduces the old grid.
+    print("  Mean of the six Apprentices. FINF is out of the game -")
+    print("  nap.FINF_IN_GAME restores it.")
     print("  %d games a cell. Finished in %.0fs."
           % (GAMES, time.time() - started))
 

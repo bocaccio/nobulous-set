@@ -45,10 +45,10 @@ NAP  Nobulous Apprenticeship Program
   simulation/peg.py now spells out which is which.
 
                             no NRJ    Tier I   Tier II  Tier III
-  Easy (3 Cr, 2 Sb)          65.7%     60.3%     47.3%     53.2%
-  Standard (4 Cr, 3 Sb) *     51.8%     50.6%     35.0%     41.8%
-  Hard (5 Cr, 3 Sb) +         41.6%     39.9%     27.4%     34.6%
-  Nobulous (7 Cr, 5 Sb)      22.2%     21.2%     15.1%     21.7%
+  Easy (3 Cr, 2 Sb)          64.7%     60.2%     47.0%     52.1%
+  Standard (4 Cr, 3 Sb) *     50.2%     49.2%     34.8%     41.4%
+  Hard (5 Cr, 3 Sb) +         41.2%     39.1%     25.5%     34.0%
+  Nobulous (7 Cr, 5 Sb)      21.3%     20.8%     14.8%     21.1%
 
     * Standard difficulty. Mean of the six Apprentices.
     + Stepped 2026-11-30; see the note below.
@@ -63,7 +63,10 @@ NAP  Nobulous Apprenticeship Program
     because the four cells are unchanged and the rule they are played
     through is not.
       ALL SIX APPRENTICES ARE NOW IN BAND, which had never happened:
-    the Slacker read 46.5% and reads 48.2%.  Its row caps at 3, so it
+    the Slacker read 46.5% and reads 48.2%.  (FINF left the game later
+    the same day and took it to 47.3% - still in band, by 0.3 rather
+    than 1.2.  The figures in THIS section are the morning's and are
+    kept as the record of that change.)  Its row caps at 3, so it
     is the Apprentice most likely to hold progress on a card with no
     legal lead left for it, and the stranding this rule removes was
     costing exactly the one that was failing the band.
@@ -176,18 +179,23 @@ NAP  Nobulous Apprenticeship Program
 
     WHAT IS THIN IS THE SHAPE MARGIN AT NOBULOUS, and it is the only
     thin thing left on the board.  Tier III is below its own solo
-    cell at every rung - 53.2 / 41.8 / 34.6 / 21.7 against
-    65.7 / 51.8 / 41.6 / 22.2 - which is the one shape a tier must
-    have, but at Nobulous it clears by only 0.5 points, down from 1.2
-    when the colour rule's gate was charged on every roll: the solo
-    cell took the whole of that rule's +0.4 and Tier III took more.
-    The other three margins are 12.5 / 10.0 / 7.0 - Hard's grew with the
+    cell at every rung - 52.1 / 41.4 / 34.0 / 21.1 against
+    64.7 / 50.2 / 41.2 / 21.3 - which is the one shape a tier must
+    have, but at Nobulous the margin is now 0.2 POINTS AND THAT IS
+    INSIDE THE NOISE.  One standard error on a cell near 21% at 20,004
+    games is about 0.29, so 0.2 is not distinguishable from zero, nor
+    from a tenth the wrong way.  It was 0.5 after the morning's
+    colour-rule change and 1.2 before that day: two changes nobody
+    aimed at this rung have spent all of its room between them.
+    NOTHING HAS INVERTED AND NOTHING IS MEASURED TO BE SAFE - if this
+    rung matters, it wants a bigger sample, not another opinion.
+    The other three margins are 12.6 / 8.8 / 7.2 - Hard's grew with the
     2026-11-30 step, from 4.9.  6/6 would have left 2.4
     points there for 0.2 of a point more error against the target;
     the 7-Credit step buys the closer number and keeps the Setback
     card, and it spends most of the room above Tier III to do it.
-    TIER III IS STILL ABOVE TIER II AT EVERY RUNG - by 5.6 / 7.0 /
-    7.7 / 6.5 - and that is not new; Tier III's Devious
+    TIER III IS STILL ABOVE TIER II AT EVERY RUNG - by 5.1 / 6.6 /
+    8.5 / 6.3 since 2026-12-10 - and that is not new; Tier III's Devious
     Opportunities are a net help.  (Those four were 5.2 / 6.7 /
     6.8 / 6.6 when this paragraph was written and had been stale
     since the Devious discard went live on 2026-11-30 earlier the
@@ -1451,11 +1459,14 @@ CALIBRATION - published 20 Strong titles, community-recorded
   computed ones.  A re-run of table.py, once it is ported to
   batrev.py, is what makes them computed again.
     BAT  Standard in band (53.2% solo), Easy above the band.
-    NAP  Standard in band (51.8% solo, 41.8% at Tier III) as of
-         the 2026-12-10 colour-rule change; Hard and Nobulous below
-         the band, and ALL SIX APPRENTICES IN BAND for the first
-         time - the Slacker was 0.5 below the floor at 46.5% and
-         reads 48.2%.
+    NAP  Standard in band (50.2% solo, 41.4% at Tier III) as of
+         2026-12-10's SECOND change, FINF leaving the game; Hard and
+         Nobulous below the band, and all six Apprentices still in
+         band - but the Slacker is the thin one now at 47.3% against
+         a 47% floor, in by 0.3 where it had 1.2 of room that
+         morning.  Removing a mercy took about a point and a half
+         off every Apprentice, and the one with the least room lost
+         as much as the rest.
     AoS  Standard in band on its OWN column (50.7%) since the
          2026-11-05 re-pitch onto the strongest allocation
          line the printed rules allow (ALLOC_MODE = sacrifice_short);

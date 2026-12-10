@@ -463,10 +463,47 @@ CLAIMS = [
                "first; it costs about 5 points of win rate across the "
                "whole ladder, because the model had been more generous "
                "than the cards"),
-    Claim("NAP", "Time Slots and FINF", 6,
-          lambda: len(nap.FINF_SETTINGS),
-          note="3 Time Slots plus 3 FINF cards; the FINF dial is modelled as "
-               "the setting, with one row rather than three"),
+    # THE SHEET IS SIX CARDS AND THREE OF THEM LEFT THE GAME. FINF went
+    # out of rules/nap.html and the mod on 2026-12-10 and nap.FINF_IN_GAME
+    # is False, so its three cards are printed and unplayable - a gap, and
+    # a deliberate one, not an unimplemented effect.
+    #
+    # THE PREDICATE WAS `len(nap.FINF_SETTINGS)` UNTIL THAT DAY, which is a
+    # count of entries in a settings table: it returned 6 whatever the code
+    # did, and would have gone on returning 6 with the whole Reduce
+    # implementation deleted. It is the fourth instance of the pattern this
+    # file warns about a few lines below, and it is why nobody noticed that
+    # the printed Reduce - "remove a non-Final-Exam card", a row-locking
+    # base Setback included - was never the rule the model played.
+    #
+    # SO IT COUNTS THE CLOCK'S OWN CALL SITES NOW, and it is gated on the
+    # dial those sites hang off: turn SLOT_ROWS off and the three rows stop
+    # being three rows, so the claim must stop being 3.
+    Claim("NAP", "Time Slots and FINF", 3,
+          lambda: ((reads(nap, "self.slot = (self.slot + 1) % 3")
+                    # BOTH SIDES OF THE ROW, because the getter and the
+                    # setter carry the same text and a `reads` of it was
+                    # satisfied by either: breaking the getter alone left
+                    # the count at 3 and the claim passed. Caught by
+                    # mutation on 2026-12-10, which is the only way that
+                    # kind of hole ever shows.
+                    + (1 if (reads(nap, "return self.rows[self.slot if"
+                                        " self.slot >= 0 else 0]")
+                             and reads(nap, "self.rows[self.slot if"
+                                            " self.slot >= 0 else 0] ="
+                                            " cards")) else 0)
+                    + reads(nap, "REC_AT_END_OF_DAY and self.slot == 2"))
+                   if nap.SLOT_ROWS and not nap.FINF_IN_GAME else 0),
+          gaps=["Following in Nobulous' Footsteps 1",
+                "Following in Nobulous' Footsteps 2",
+                "Following in Nobulous' Footsteps 3"],
+          note="Morning, Afternoon and Evening are three real rows: the "
+               "clock advances mod 3, the active row is indexed by it, and "
+               "Evening is the slot recovery and the end-of-day burn test "
+               "for. The three FINF cards are still PRINTED on this sheet "
+               "and are no longer in the game - see nap.FINF_IN_GAME, which "
+               "restores them, and simulation/napfinf.py, which measured "
+               "what they were worth before they went"),
 
     # -----------------------------------------------------------------------
     # AoS. Programs and base Limitations are fully covered. The gap is the
@@ -658,9 +695,6 @@ FIDELITY = [
     ("NAP", "Demand penalties",
      "the rules bill \"its printed Demand penalty\" every slot an Assignment "
      "survives on its Demand side; modelled as a flat 1 Health"),
-    ("NAP", "Time Slots",
-     "one row is modelled, not three, so a FINF card naming another slot "
-     "applies when that slot comes round"),
     ("AoS", "Corruption",
      "CORRUPT_CHANCE = %.2f stands in for drawing a Corrupted Limitation at "
      "all, and CORRUPT_WITHHOLD = %d for whatever the drawn card would have "

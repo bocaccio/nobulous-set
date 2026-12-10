@@ -1377,8 +1377,23 @@ Each of these only appears a few turns in.
   | family | Easy | Standard | Hard | Nobulous | steps |
   | --- | --- | --- | --- | --- | --- |
   | BAT (the target) | 70.5% | 50.4% | 38.5% | 21.2% | 20.1 / 11.9 / 17.3 |
-  | NAP | -4.8 * | +1.4 | +3.1 * | +1.0 | 13.9 / 10.2 / 19.4 |
+  | NAP | -5.8 * | -0.2 | +2.7 * | +0.1 | 14.5 / 9.0 / 19.9 |
   | AoS | -2.4 * | +0.8 | +0.5 | +3.7 * | 16.9 / 12.2 / 14.1 |
+
+    *Updated 2026-12-10, the second time that day: the NAP row is the
+  ladder with **FINF out of the game**. Mean |off| 2.57 → **2.20**, with
+  **Standard at -0.2 and Nobulous at +0.1** — two rungs within a quarter
+  point of the target at once, which has not happened before. The re-peg
+  that the morning's colour-rule change opened at Standard and Hard is
+  closed, and **nothing was chosen to close it**: not one Credit goal or
+  Setback count moved today. It cost shape — error 10.0 → 11.1, the
+  bottom step 2.6 over budget where it was 2.1, and the middle step
+  flattened to 9.0, now the shallowest in the set.
+    Two things got thinner and neither is a failure yet. **The Slacker is
+  in band by 0.3** (47.3% against a 47% floor) where it had 1.2 that
+  morning, and **Tier III's margin over its own solo cell at Nobulous is
+  0.2**, which is inside the sampling noise at this sample — it was 0.5
+  that morning and 1.2 before the day began. `simulation/napgrid.txt`.*
 
   \* deliberate, and recorded in `peg.DELIBERATE`. None is a rung waiting
   to be fixed: NAP's Easy is Jon's call on how Easy should feel and its
@@ -1420,7 +1435,11 @@ Each of these only appears a few turns in.
   3, so it is the likeliest to hold progress on a card with no legal
   lead left for it.
     **The re-peg at Standard and Hard is open and nobody has decided
-  it.** +1.2 / +1.8 / +1.6 / +0.4: the rule pays only where progress
+  it.** — *closed the same afternoon, and still nobody decided it:
+  FINF left the game and took Standard to -0.2 and Hard to +2.7. The
+  paragraph below is kept as the record of the morning's change; read
+  the note under the table for where the ladder actually stands.*
+  +1.2 / +1.8 / +1.6 / +0.4: the rule pays only where progress
   gets banked, and at 7 Credits and 5 Setbacks a card seldom survives
   to bank any, so the three easier rungs rose about a point and a half
   and Nobulous did not. No candidate cell was measured, Standard is

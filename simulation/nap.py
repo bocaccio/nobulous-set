@@ -299,9 +299,32 @@ DOT_COLOR = {"P": "purple", "B": "blue", "G": "green", "Y": "yellow"}
 APPRENTICES = ["Prodigy", "Slacker", "Technician",
                "Savant", "Opportunist", "Lab Rat"]
 
-# FINF settings. Standard difficulty is -1. Negative numbers are uses of the
-# removal power; positive numbers add Assignments to later Time Slots.
+# FINF settings. Standard difficulty WAS -1. Negative numbers are uses of
+# the removal power; positive numbers add Assignments to later Time Slots.
 FINF_SETTINGS = ["+3", "+2", "+1", "-1", "-2", "-3"]
+# FINF IS OUT OF THE GAME, 2026-12-10. It left rules/nap.html and the mod
+# that day: three printed cards and a second dial that said what the
+# difficulty level already said - Increase 1 is -2.4 at Standard where one
+# extra Setback is about -5, and Reduce was spent in 10.9% of games at
+# Standard. simulation/napfinf.py measured it; rules/RULES_CHANGELOG.txt
+# records the decision.
+#
+# THE CODE STAYS AND THE DIAL TURNS IT OFF, which is the house rule: every
+# published figure before this day was measured at Reduce 1, and True is
+# the only way back to them. False forces the setting to 0 however the
+# `finf` argument is spelled, so every call site keeps working and plays
+# the game as it now is.
+#
+# IT IS STREAM NEUTRAL. random.sample(pop, 0) consumes nothing, so a cell
+# run with this False is the same seed, card for card, as the paired cell
+# in napfinf.txt - which is why those deltas are the rule and not sampling.
+#
+# WHAT THIS NEVER MODELLED, and nobody should go looking for it here: the
+# printed Reduce removed "a non-Final-Exam card", a base Setback included,
+# and a base Setback LOCKS THE ROW. This model only ever removed a card
+# already on its Demand side, only at the instant a roll failed to
+# complete it. So every FINF figure in this repository is a floor.
+FINF_IN_GAME = False
 
 # ---------------------------------------------------------------------------
 # NRJ overlay tiers. Each tier includes the ones before it.
@@ -1474,7 +1497,12 @@ class Game(object):
 
         # FINF: three cards numbered for the Time Slots (0 Morning .. 2 Evening).
         # The setting is how many of them you take, at random.
-        level = int(finf[1])
+        #
+        # ZERO UNLESS FINF_IN_GAME, since 2026-12-10. The argument is still
+        # accepted and still means what it always meant, so a figure
+        # published before that day is reproduced by turning that dial on
+        # rather than by hunting a call site.
+        level = int(finf[1]) if FINF_IN_GAME else 0
         self.finf_increase = level if finf[0] == "+" else 0
         self.finf_uses = level if finf[0] == "-" else 0
         self.finf_cards = sorted(self.rng.sample(range(3), level))
@@ -2914,6 +2942,11 @@ def run(apprentice="Prodigy", finf="-1", games=20000, seed=20, tier="none"):
 
 
 if __name__ == "__main__":
+    if not FINF_IN_GAME:
+        print("FINF_IN_GAME is False - FINF left the game on 2026-12-10, so")
+        print("every row below is the SAME game and the spread is sampling")
+        print("noise. Set the dial True to measure the settings again.")
+        print()
     print("%-14s %8s %8s %8s %8s" % ("FINF", "none", "I", "II", "III"))
     for f in FINF_SETTINGS:
         row = ["%7.1f%%" % (100 * run("Prodigy", f, 4000, tier=t))

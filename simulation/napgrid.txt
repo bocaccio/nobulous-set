@@ -1,3 +1,85 @@
+FINF IS OUT OF THE GAME, 2026-12-10 - THE SECOND RE-MEASURE OF THE DAY.
+Following in Nobulous' Footsteps left rules/nap.html and the TTS mod that
+afternoon: three printed cards and a second dial that said what the
+difficulty level already said.  rules/RULES_CHANGELOG.txt carries the
+decision and simulation/napfinf.py carries the measurement it was made
+on.  nap.FINF_IN_GAME is False and True restores every figure below the
+banner.
+
+  difficulty = the Credit goal and the Setbacks in the deck
+
+                              no NRJ    Tier I   Tier II  Tier III
+  Easy  3 Cr / 2 Sb               64.7%     60.2%     47.0%     52.1%
+  Standard  4 Cr / 3 Sb           50.2%     49.2%     34.8%     41.4%
+  Hard  5 Cr / 3 Sb               41.2%     39.1%     25.5%     34.0%
+  Nobulous  7 Cr / 5 Sb           21.3%     20.8%     14.8%     21.1%
+
+  solo steps  14.5  9.0  20.0
+
+  EVERY APPRENTICE AT STANDARD, 20004 games each.
+    Prodigy           48.8%   in band
+    Slacker           47.3%   in band
+    Technician        51.6%   in band
+    Savant            51.5%   in band
+    Opportunist       52.6%   in band
+    Lab Rat           51.4%   in band
+                       5.4    spread, 47.3 to 52.6
+
+  Mean of the six Apprentices.  20,004 games a cell, 458s.
+
+THIS ONE HAS A CONTROL AND THE MORNING'S DID NOT.  simulation/napfinf.py
+ran Reduce 1 against no-FINF PAIRED ON THE SAME SEED - random.sample(pop,
+0) consumes no RNG state, so the two columns are the same games card for
+card - and read -1.1 / -1.4 / -0.7 / -0.9.  Applied to the published row
+that predicts 64.6 / 50.4 / 40.9 / 21.3; this grid read 64.7 / 50.2 /
+41.2 / 21.3.  Every cell within 0.3, which is about one standard error at
+this sample, so the deltas and the grid agree and neither is a surprise.
+
+AGAINST THE PEG THIS IS THE BEST LEVEL NAP HAS HAD.  -5.8 / -0.2 / +2.7 /
++0.1, mean |off| 2.20, against 2.57 this morning and 2.12 before the
+colour rule.  STANDARD IS -0.2 AND NOBULOUS IS +0.1 - two rungs within a
+quarter point of the target at once, which has not happened before.
+
+AND NOBODY AIMED AT IT, which is the thing to be careful about.  The
+re-peg this morning's change opened at Standard and Hard was closed by a
+decision about whether a dial earned its printed cards.  Not one Credit
+goal or Setback count moved today in either direction: 3/2, 4/3, 5/3 and
+7/5 are the cells they have been since 2026-11-30.
+
+IT COST SHAPE AND THAT IS THE TRADE.  Error 10.0 -> 11.1 against a floor
+that barely moved, 5.8 -> 5.9, so the ladder sits 5.2 above its floor
+where it sat 4.2 this morning and 1.8 before today.  Steps 14.5 / 9.0 /
+19.9 against the target's 20.1 / 11.9 / 17.3: THE MIDDLE STEP FLATTENED
+to 9.0 and the bottom one stretched to 19.9, 2.6 over budget where it was
+2.1.  Standard to Hard is now the shallowest step in the set.
+
+THE SLACKER IS THE THIN ONE NOW, at 47.3% against a 47% floor - in band
+by 0.3, where it had 1.2 of room this morning.  All six are still in
+band and the spread widened 5.1 -> 5.4.  Every Apprentice fell about a
+point and a half, which is what removing a mercy does, and the one with
+the least room had the same amount taken off it as the rest.
+
+AND THE TIER III MARGIN AT NOBULOUS IS DOWN TO 0.2.  Tier III must sit
+BELOW its own solo cell at every rung and it still does - 52.1 / 41.4 /
+34.0 / 21.1 against 64.7 / 50.2 / 41.2 / 21.3 - but the margins are
+12.6 / 8.8 / 7.2 / 0.2 and the last of them is INSIDE THE SAMPLING NOISE.
+One standard error on a cell near 21% at 20,004 games is about 0.29
+points, so 0.2 is not distinguishable from zero and not distinguishable
+from a tenth the wrong way either.  It was 0.5 this morning and 1.2
+before today.  NOTHING HAS INVERTED AND NOTHING IS MEASURED TO BE SAFE:
+if that rung matters, it wants a bigger sample rather than another
+opinion.
+
+WHAT IS NOT RE-MEASURED, and should not be quoted as if it were: the
+rival cells.  5 Cr / 4 Sb's 35.4% and the Easy alternatives 3/1 and 2/2
+are all FINF figures from napshape.txt and napends.txt.  The argument
+they were refused on does not depend on a tenth, but their distances do,
+and none of them has been run without FINF.
+
+================================================================
+EVERYTHING BELOW PREDATES 2026-12-10's FINF REMOVAL
+================================================================
+
 THE COLOUR RULE'S GATE LIFTS ON STORED PROGRESS, 2026-12-10.  A card that
 already holds legally stored progress now takes successes from ANY
 committed die, and is never unworkable for want of a colour the pool
