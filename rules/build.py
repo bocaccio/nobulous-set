@@ -30,7 +30,7 @@ Useful patterns already in the stylesheet:
 
 Each file sets its own accent color in the <style> block at the top.
 """
-import sys, os
+import sys, os, re
 from weasyprint import HTML
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -41,7 +41,49 @@ BOOKS = {
     'nrj': 'NRJ_Campaign_Supplement.pdf',
 }
 
+FOOT = re.compile(r'<div class="foot">.*?</div>', re.S)
+
+
+def footer_forces_a_page(src):
+    """Does the footer break to a page it then has to itself?
+
+    .foot is a column-span:all block at the end of the flow, so when the
+    body fills its last page the footer goes to a new one and prints
+    there ALONE - a page blank but for one line. NAP shipped that way on
+    2026-12-10: cutting the FINF section shortened the book past the
+    point where page 4 had any content of its own, and nothing said so.
+    The PDF was valid, every other check passed, and only a reader
+    turning the page could tell.
+
+    ASKED BY BEHAVIOUR, NOT BY NAME. Render the book, then render it
+    again with the footer cut out: if dropping the footer drops a page,
+    that page existed only to carry it. No text extraction and no
+    page-box internals - WeasyPrint exposes those only privately, as
+    _page_box - and nothing a renamed class or a reworded footer can
+    quietly satisfy. A last page with real content keeps its page either
+    way and does not trip this.
+    """
+    html = open(src, encoding="utf-8").read()
+    stripped, n = FOOT.subn("", html)
+    if not n:
+        # A MISSING FOOTER FAILS TOO, and not for symmetry. That block
+        # carries "not affiliated with Chip Theory Games" - the line this
+        # project relies on to be a fan expansion rather than a
+        # reproduction. A book that loses it loses the disclaimer, and
+        # "nothing to check" is the wrong answer to that: it is how a
+        # check written only against the orphan case would have waived
+        # itself the moment the footer it depends on went away.
+        return True, "NO .foot BLOCK - the attribution line is gone"
+    with_foot = len(HTML(string=html, base_url=src).render().pages)
+    without = len(HTML(string=stripped, base_url=src).render().pages)
+    if without < with_foot:
+        return True, ("the footer breaks to page %d and is alone on it; "
+                      "the body ends on page %d" % (with_foot, without))
+    return False, "%d pages, footer shares the last one" % with_foot
+
+
 want = [a.lower() for a in sys.argv[1:]] or list(BOOKS)
+bad = 0
 for key in want:
     if key not in BOOKS:
         print('unknown book:', key, '- choose from', ', '.join(BOOKS))
@@ -50,3 +92,17 @@ for key in want:
     out = os.path.join(HERE, BOOKS[key])
     HTML(src).write_pdf(out)
     print('%-4s %s -> %s' % (key, os.path.basename(src), os.path.basename(out)))
+    orphan, why = footer_forces_a_page(src)
+    if orphan:
+        bad += 1
+        print('     FOOTER  %s' % why)
+        if why.startswith('the footer breaks'):
+            print('     Find the room in %s.html - do not shave .foot'
+                  ' further.' % key)
+    else:
+        print('     %s' % why)
+
+if bad:
+    print('')
+    print('%d book(s) have a footer problem.' % bad)
+sys.exit(1 if bad else 0)

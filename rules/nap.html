@@ -47,6 +47,17 @@ ol.seq li { margin-bottom: 0.9mm; }
 h2 { margin: 2.6mm 0 1.4mm; }
 h3 { margin: 2.2mm 0 0.8mm; }
 table { margin-bottom: 2mm; }
+/* NAP ONLY, and 2mm of it is all that keeps this book on three pages.
+   style.css gives .foot a 5mm top margin; NAP's content runs to just
+   over three pages, so at 5mm the footer - a column-span:all block -
+   broke to a fourth page and printed there ALONE, which is how it
+   shipped on 2026-12-10: taking the FINF section out shortened the
+   book past the point where page 4 had any content of its own left.
+   Do not treat the 2mm as comfort. build.py now FAILS on a last page
+   that holds nothing but the footer, so adding a paragraph here will
+   say so rather than printing a blank page; the fix then is to find
+   the room, not to shave this further. */
+.foot { margin-top: 3mm; }
 .subject-key-section { break-inside:avoid; } .subject-key svg { width:5mm; height:5mm; vertical-align:middle; margin-right:1.5mm; } .subject-key td:first-child { width:11mm; text-align:center; }</style>
 </head><body>
 

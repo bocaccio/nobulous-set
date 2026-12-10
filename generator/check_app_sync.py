@@ -2829,7 +2829,22 @@ check("...and BAT no longer prints a reroll rule of its own",
 # BAT and NAP stayed where they were, NAP because its last column was full
 # to the line either way. A shrink still fails here, so the next section
 # that goes missing by accident is still caught.
-_PAGES = {"BAT_Rulebook.pdf": 3, "NAP_Rulebook.pdf": 4,
+# AND NAP CAME DOWN TO THREE ON 2026-12-10, which is the sentence above
+# coming good: that last column was full to the line because of FINF, and
+# taking FINF out of the rules emptied it. This check did its job twice
+# over - it failed on the shrink, as designed, and the shrink was real.
+#
+# BUT IT DID NOT CATCH WHAT SHIPPED IN BETWEEN. For a few hours NAP was
+# four pages where page 4 held NOTHING BUT THE FOOTER: the body ended on
+# page 3 and .foot, a column-span:all block with a 5mm top margin, broke
+# to a page of its own. The budget was 4 and the book was 4, so this
+# passed, and so did everything else - a page blank but for one line is a
+# valid PDF. Only a reader turning the page could tell, and that is how
+# it was found. A PAGE COUNT CANNOT SEE THIS, which is the lesson: the
+# number was right and the page was empty. rules/build.py now asks the
+# question this cannot, by rendering each book again with the footer cut
+# out and failing if that drops a page.
+_PAGES = {"BAT_Rulebook.pdf": 3, "NAP_Rulebook.pdf": 3,
           "AoS_Rulebook.pdf": 3, "NRJ_Campaign_Supplement.pdf": 3}
 try:
     import pypdf
