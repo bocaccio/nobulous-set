@@ -140,7 +140,28 @@ LADDERS = {
     # closing: 5 Cr / 4 Sb became 5 Cr / 3 Sb. See nap.LEVELS and
     # simulation/napshape.txt. Easy, Standard and Nobulous came back
     # byte for byte at the same sample, which is the control.
-    "NAP": ((64.5, 50.0, 40.0, 21.8), "simulation/napgrid.txt",
+    #   AND EVERY CELL MOVED ON 2026-12-10 WITHOUT THE LADDER MOVING,
+    # which is why there is no control run for this row. The colour
+    # rule's gate now lifts on stored progress (nap.STORED_WAIVES_COLOR,
+    # rules/nap.html, simulation/napgrid.txt); the four cells are the
+    # same 3/2, 4/3, 5/3 and 7/5, played through a changed rule. False
+    # on that dial reproduces the previous row exactly.
+    #   READ THE TWO MEASURES APART HERE, because they moved opposite
+    # ways. Level got WORSE - mean |off| 2.1 -> 2.6, Standard -0.4 ->
+    # +1.4 and Hard +1.5 -> +3.1, while Easy improved -6.0 -> -4.8.
+    # Shape error rose 8.4 -> 10.0 and the floor FELL 6.6 -> 5.8, the
+    # span having widened 42.7 -> 43.5 toward BAT's 49.3: a longer
+    # ladder is cheaper to shape and this one did not take the discount.
+    # All of the miss is the last step, 19.4 against a budget of 17.3.
+    # The rule pays where progress gets banked and Nobulous rarely lets
+    # a card live long enough to bank any, so the three easier rungs
+    # rose about a point and a half and Nobulous rose 0.4.
+    #   THE RE-PEG IS OPEN AT STANDARD AND HARD AND IS NOT RECORDED IN
+    # DELIBERATE, because nothing has decided it. Do not read the two
+    # starred rungs below as covering it: Easy's -4.8 and Hard's
+    # overshoot are the old decisions, and Hard's is now +3.1 rather
+    # than the +1.5 that note was written about.
+    "NAP": ((65.7, 51.8, 41.6, 22.2), "simulation/napgrid.txt",
             "20,004 games a cell TOTAL - 3,334 an Apprentice - overall"),
     # STANDARD STEPPED 52.3 -> 49.7 ON 2026-12-01, the shape question
     # closing for the second family: the Program mix went 2/3/5/0 ->
@@ -204,7 +225,13 @@ DELIBERATE = {
     ("NAP", "Easy"): "Jon's call, 2026-11-27: 64.5% is the right solo feel "
                      "for Easy, and this is the rung the target says least "
                      "about. Stepped to 2/2 (+2.0) earlier the same day and "
-                     "reverted the same evening - the campaign went flat.",
+                     "reverted the same evening - the campaign went flat. "
+                     "THE RUNG READS 65.7% SINCE 2026-12-10, the colour "
+                     "rule's gate lifting on stored progress: it rose 1.2 "
+                     "with nobody choosing it, so the gap is the smaller "
+                     "-4.8 and the DECISION is unchanged - the call was "
+                     "about the feel of this rung, not about its distance "
+                     "from a target this rung says least about.",
     ("NAP", "Hard"): "THE OVERSHOOT IS THE BOARD AND NOT A CHOICE OF LEVEL, "
                      "2026-11-30. This rung was moved for SHAPE, not level - "
                      "BAT's shape with Standard and Nobulous pinned demands "
@@ -213,7 +240,14 @@ DELIBERATE = {
                      "reads 35.4% and 5 Cr / 3 Sb reads 40.0%; THERE IS "
                      "NOTHING BETWEEN THEM. +1.5 is the smaller miss, so do "
                      "not read it as a rung wanting a tenth off: it wants a "
-                     "cell this game does not have. simulation/napshape.txt.",
+                     "cell this game does not have. simulation/napshape.txt. "
+                     "BOTH CELL FIGURES PREDATE 2026-12-10: 5 Cr / 3 Sb "
+                     "reads 41.6% since the colour rule's gate lifted on "
+                     "stored progress, so the overshoot is +3.1 and not the "
+                     "+1.5 this note was written about. The argument still "
+                     "holds - there is nothing between the two cells - but "
+                     "the miss is twice the size and THE RE-PEG IS OPEN "
+                     "RATHER THAN SETTLED HERE; simulation/napgrid.txt.",
     ("AoS", "Easy"): "THE CLASS FLOOR REFUSED THE CELL THAT LANDS, "
                      "2026-11-27. Jon's ruling is that Specialized AND "
                      "Unstable deal at all four rungs; 4/6/0/0 reads +0.0 "
@@ -225,12 +259,18 @@ DELIBERATE = {
     ("AoS", "Nobulous"): "THE SAME RULING, the same day: 0/3/0/7 reads "
                      "+0.6 and deals no Unstable Program, so 0/2/3/5 "
                      "ships at +3.4. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
-                     "SHAPE FLOOR OF 7.5 rather than 0 - they set the "
-                     "span at 41.8 against the target's 49.3, and "
-                     "shape_floor() is exactly that shortfall. The ladder "
-                     "now sits ON that floor, so these two are the only "
-                     "AoS numbers left to argue about and the argument is "
-                     "the class floor, not the mix.",
+                     "SHAPE FLOOR AT ALL rather than 0 - they set the "
+                     "span short of the target's 49.3, and "
+                     "shape_floor() is exactly that shortfall. THIS NOTE "
+                     "SAID 7.5 AND A SPAN OF 41.8 AND BOTH MOVED ON "
+                     "2026-12-09, when the fronts went flat and the "
+                     "finale went to two forgiven elements: the span is "
+                     "43.2, the floor 6.1 and the error 6.7, so the "
+                     "ladder NO LONGER SITS ON ITS FLOOR - it was the "
+                     "only family in the set that did. These two ends "
+                     "are still the only AoS numbers left to argue "
+                     "about, and the argument is still the class floor "
+                     "and not the mix; simulation/aosgrid.txt.",
 }
 
 # DERIVED, NEVER TYPED. This is the structural half of the fix: there is

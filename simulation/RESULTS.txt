@@ -45,13 +45,36 @@ NAP  Nobulous Apprenticeship Program
   simulation/peg.py now spells out which is which.
 
                             no NRJ    Tier I   Tier II  Tier III
-  Easy (3 Cr, 2 Sb)          64.5%     58.8%     46.4%     52.0%
-  Standard (4 Cr, 3 Sb) *     50.0%     48.1%     34.2%     41.2%
-  Hard (5 Cr, 3 Sb) +         40.0%     38.2%     25.7%     33.4%
-  Nobulous (7 Cr, 5 Sb)      21.8%     20.0%     14.1%     20.6%
+  Easy (3 Cr, 2 Sb)          65.7%     60.3%     47.3%     53.2%
+  Standard (4 Cr, 3 Sb) *     51.8%     50.6%     35.0%     41.8%
+  Hard (5 Cr, 3 Sb) +         41.6%     39.9%     27.4%     34.6%
+  Nobulous (7 Cr, 5 Sb)      22.2%     21.2%     15.1%     21.7%
 
     * Standard difficulty. Mean of the six Apprentices.
     + Stepped 2026-11-30; see the note below.
+
+      RE-MEASURED 2026-12-10, ALL SIXTEEN CELLS, AND THE LADDER DID
+    NOT MOVE.  The colour rule's gate now lifts once a card holds
+    stored progress - any committed die may add successes to it, and
+    a card you have paid for is never unworkable for want of its
+    colour again.  rules/nap.html owns it and
+    nap.STORED_WAIVES_COLOR plays it; False restores every NAP figure
+    in this file that predates the day.  There is no control run,
+    because the four cells are unchanged and the rule they are played
+    through is not.
+      ALL SIX APPRENTICES ARE NOW IN BAND, which had never happened:
+    the Slacker read 46.5% and reads 48.2%.  Its row caps at 3, so it
+    is the Apprentice most likely to hold progress on a card with no
+    legal lead left for it, and the stranding this rule removes was
+    costing exactly the one that was failing the band.
+      AND THE PEG STANDING GOT WORSE, both measures: mean |off| 2.1
+    -> 2.6 and shape 8.4 -> 10.0, with the floor falling 6.6 -> 5.8.
+    Easy improved (-6.0 -> -4.8), Standard went -0.4 -> +1.4 and Hard
+    +1.5 -> +3.1, and the whole miss is the last step - 19.4 against
+    a 17.3 budget.  Nobulous rose only 0.4 because a card there
+    seldom lives long enough to bank progress at all.  THE RE-PEG AT
+    STANDARD AND HARD IS OPEN AND UNDECIDED; simulation/napgrid.txt
+    has the argument.
 
       HARD STEPPED TO 3 SETBACKS ON 2026-11-30 and the Hard row
     above is newer than the other three.  It is the SHAPE question
@@ -153,10 +176,12 @@ NAP  Nobulous Apprenticeship Program
 
     WHAT IS THIN IS THE SHAPE MARGIN AT NOBULOUS, and it is the only
     thin thing left on the board.  Tier III is below its own solo
-    cell at every rung - 52.0 / 41.2 / 33.4 / 20.6 against
-    64.5 / 50.0 / 40.0 / 21.8 - which is the one shape a tier must
-    have, but at Nobulous it clears by only 1.2 points.  The other
-    three margins are 12.5 / 8.8 / 6.6 - Hard's grew with the
+    cell at every rung - 53.2 / 41.8 / 34.6 / 21.7 against
+    65.7 / 51.8 / 41.6 / 22.2 - which is the one shape a tier must
+    have, but at Nobulous it clears by only 0.5 points, down from 1.2
+    when the colour rule's gate was charged on every roll: the solo
+    cell took the whole of that rule's +0.4 and Tier III took more.
+    The other three margins are 12.5 / 10.0 / 7.0 - Hard's grew with the
     2026-11-30 step, from 4.9.  6/6 would have left 2.4
     points there for 0.2 of a point more error against the target;
     the 7-Credit step buys the closer number and keeps the Setback
@@ -1426,10 +1451,11 @@ CALIBRATION - published 20 Strong titles, community-recorded
   computed ones.  A re-run of table.py, once it is ported to
   batrev.py, is what makes them computed again.
     BAT  Standard in band (53.2% solo), Easy above the band.
-    NAP  Standard in band (50.0% solo, 41.2% at Tier III) as of
-         the 2026-11-25 Setback re-peg - mid-band for the first
-         time; Hard and Nobulous below the band, and SLACKER 0.5
-         below the floor at 46.5% on its own.
+    NAP  Standard in band (51.8% solo, 41.8% at Tier III) as of
+         the 2026-12-10 colour-rule change; Hard and Nobulous below
+         the band, and ALL SIX APPRENTICES IN BAND for the first
+         time - the Slacker was 0.5 below the floor at 46.5% and
+         reads 48.2%.
     AoS  Standard in band on its OWN column (50.7%) since the
          2026-11-05 re-pitch onto the strongest allocation
          line the printed rules allow (ALLOC_MODE = sacrifice_short);

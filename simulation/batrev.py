@@ -1138,7 +1138,13 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 # that beats it on BOTH measures on BOTH streams - Wake-Up 3 plus all eight
 # Specimens at every rung, |off| 1.5 and shape 4.3 against 2.1 and 5.1. It
 # was REFUSED on 2026-12-02, and not for want of evidence:
-#     shipped NAP                   |off| 2.1   shape 8.4   floor 6.6
+#     shipped NAP                   |off| 2.6   shape 10.0  floor 5.8
+#       (NAP re-measured 2026-12-10, the colour rule's gate lifting
+#        on stored progress: |off| 2.1 -> 2.6 and shape 8.4 -> 10.0,
+#        the floor falling 6.6 -> 5.8. It moved AWAY from the peg on
+#        both measures, so the refusal rests on an easier comparison
+#        than it did and not a harder one. AoS is still the tighter
+#        of the two and the sentence below is written against it.)
 #     shipped AoS                   |off| 1.9   shape 6.7   floor 6.1
 #       (AoS re-measured 2026-12-09, flat fronts and a finale that
 #        forgives two: |off| 2.1 -> 1.9, and it left its floor, which

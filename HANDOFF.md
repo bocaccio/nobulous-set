@@ -1377,7 +1377,7 @@ Each of these only appears a few turns in.
   | family | Easy | Standard | Hard | Nobulous | steps |
   | --- | --- | --- | --- | --- | --- |
   | BAT (the target) | 70.5% | 50.4% | 38.5% | 21.2% | 20.1 / 11.9 / 17.3 |
-  | NAP | -6.0 * | -0.4 | +1.5 * | +0.6 | 14.5 / 10.0 / 18.2 |
+  | NAP | -4.8 * | +1.4 | +3.1 * | +1.0 | 13.9 / 10.2 / 19.4 |
   | AoS | -2.4 * | +0.8 | +0.5 | +3.7 * | 16.9 / 12.2 / 14.1 |
 
   \* deliberate, and recorded in `peg.DELIBERATE`. None is a rung waiting
@@ -1398,6 +1398,35 @@ Each of these only appears a few turns in.
   Anything in this file or elsewhere still saying AoS is, predates that
   day. On level it improved, |off| 2.1 → 1.9, and the Engineer came back
   into band at 47.3%.*
+
+    *Updated 2026-12-10: the NAP row above is re-measured too, and THE
+  LADDER DID NOT MOVE — 3/2, 4/3, 5/3 and 7/5 are the same four cells,
+  played through a changed rule. The colour rule's gate now lifts once a
+  card holds stored progress: any committed die may add successes to it,
+  and a card you have already paid for is never unworkable for want of
+  its colour again. `rules/nap.html` owns it,
+  `nap.STORED_WAIVES_COLOR` plays it at both the commit side and the
+  success side, and `False` restores every NAP figure measured before
+  the day. **There is no control run**, because nothing about the four
+  cells changed and everything about the rule they are played through
+  did.
+    **It cost on level and paid on the band.** Mean |off| 2.1 → 2.6 and
+  shape 8.4 → 10.0, with the floor falling 6.6 → 5.8 as the span
+  widened 42.7 → 43.5 — so NAP is now 4.2 above its floor where it was
+  1.8, and all of the miss is the last step, 19.4 against a 17.3
+  budget. Against that, **all six Apprentices are in band for the first
+  time**: the Slacker was 0.5 under the floor at 46.5% and reads 48.2%,
+  which is the Apprentice this rule should help most — its row caps at
+  3, so it is the likeliest to hold progress on a card with no legal
+  lead left for it.
+    **The re-peg at Standard and Hard is open and nobody has decided
+  it.** +1.2 / +1.8 / +1.6 / +0.4: the rule pays only where progress
+  gets banked, and at 7 Credits and 5 Setbacks a card seldom survives
+  to bank any, so the three easier rungs rose about a point and a half
+  and Nobulous did not. No candidate cell was measured, Standard is
+  still mid-band at 51.8%, and one Setback is worth about 5 points —
+  far more than either rung is out by. `simulation/napgrid.txt` has the
+  argument and `peg.DELIBERATE` records that neither note covers it.*
 
   **BAT's rungs are the round limit (12/10/9/8) and a round is not worth the
   same at every rung**, so the target steps unevenly where both tuned
@@ -1514,7 +1543,12 @@ Each of these only appears a few turns in.
   **WHAT THIS IS NOT.** It is not a moving bar. NAP's 2.1 and AoS's 2.1
   and the hero's 2.1 are all measured against the four published numbers,
   which have not changed, so no family's placement drifted and the
-  2026-12-02 refusal still stands on its own terms. It changes no card,
+  2026-12-02 refusal still stands on its own terms. *(Those three 2.1s
+  are the figures as they stood on 2026-12-02 and the sentence is about
+  that day. Both families have been re-measured since — AoS to 1.9 on
+  2026-12-09 and NAP to 2.6 on 2026-12-10 — by rule changes, not by the
+  target moving. The refusal rests on the hero beating both shipped
+  families on both measures, and it does so more easily now, not less.)* It changes no card,
   no rule and no mod file; the game plays exactly as it did, and nothing
   here blocks playtesting.
   **WHAT IT IS: the frozen row has become a historical artifact that no
@@ -1888,6 +1922,11 @@ Each of these only appears a few turns in.
      `audit.py` audits NAP with, so **the default Apprentice was the one with
      nothing to do.** With `COLOR_RULE_ON_SUCCESS` in, its ability is worth
      **+4.4 points**, the largest of the six.
+       *The +4.4 was measured before 2026-12-10, when the gate began
+     lifting on stored progress. Prodigy's ability relaxes the very rule
+     that relaxation relaxes, so +4.4 is now an UPPER BOUND and nobody
+     has re-measured it. Prodigy reads 50.3% at Standard in the current
+     grid and is in band; it is no longer the lowest of the six.*
 
   The four Imposter Tasks and four Following Setbacks now carry their printed
   effects too. `nap.FOLLOWING` was wrong three ways at once: a flat 1-die

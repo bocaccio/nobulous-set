@@ -1,3 +1,78 @@
+THE COLOUR RULE'S GATE LIFTS ON STORED PROGRESS, 2026-12-10.  A card that
+already holds legally stored progress now takes successes from ANY
+committed die, and is never unworkable for want of a colour the pool
+cannot produce again.  rules/nap.html is the owner and Jon's reason is
+there: the dot is a toll on TAKING UP an Assignment and not on every roll
+spent on it, and charging it twice strands your own progress on a card you
+have already paid for.  nap.STORED_WAIVES_COLOR plays it at BOTH sites -
+commit_for's refusal and the success-side gate - and False restores every
+figure below the banner.
+
+  difficulty = the Credit goal and the Setbacks in the deck
+
+                              no NRJ    Tier I   Tier II  Tier III
+  Easy  3 Cr / 2 Sb               65.7%     60.3%     47.3%     53.2%
+  Standard  4 Cr / 3 Sb           51.8%     50.6%     35.0%     41.8%
+  Hard  5 Cr / 3 Sb               41.6%     39.9%     27.4%     34.6%
+  Nobulous  7 Cr / 5 Sb           22.2%     21.2%     15.1%     21.7%
+
+  solo steps  13.9  10.2  19.3
+
+  EVERY APPRENTICE AT STANDARD, 20004 games each.
+    Prodigy           50.3%   in band
+    Slacker           48.2%   in band
+    Technician        53.2%   in band
+    Savant            52.5%   in band
+    Opportunist       53.3%   in band
+    Lab Rat           52.8%   in band
+                       5.1    spread, 48.2 to 53.3
+
+  Mean of the six Apprentices, FINF Reduce 1.  20,004 games a cell,
+  389s.
+
+THE LADDER DID NOT MOVE AND EVERY CELL DID, so THERE IS NO CONTROL RUN AT
+THIS SAMPLE.  3/2, 4/3, 5/3 and 7/5 are the same four cells as before;
+what changed is a rule all four are played through, so the figures above
+REPLACE the ones below rather than sitting beside them.
+STORED_WAIVES_COLOR = False is the control and reproduces the old section
+exactly - same seed, same cells, same dials otherwise.
+
+ALL SIX APPRENTICES ARE IN BAND FOR THE FIRST TIME, and that is the
+clearest thing the change bought.  The Slacker read 46.5% in the published
+grid, 0.5 below the 47% floor, and reads 48.2% here.  It is also the
+Apprentice the rule should help most: its row caps at 3 instead of 4, so
+it spreads fewer cards over the same Strategy rolls and is the likeliest
+to be holding progress on a card with no legal lead left for it.  The
+stranding this rule removes was costing precisely the Apprentice that was
+failing the band.  The spread widened 4.8 -> 5.1 and all of it is upward.
+
+AND THE LEVEL STANDING GOT WORSE WHILE THE SPAN GOT BETTER, which is the
+one thing here to read slowly.  Against peg.HOUSE's 70.5 / 50.4 / 38.5 /
+21.2 the ladder now reads -4.8 / +1.4 / +3.1 / +1.0, mean |off| 2.1 ->
+2.6.  EASY IMPROVED, -6.0 -> -4.8, against a rung the target says least
+about anyway; Standard went -0.4 -> +1.4 and Hard +1.5 -> +3.1.  The shape
+error rose 8.4 -> 10.0 while the FLOOR fell 6.6 -> 5.8, because the span
+widened 42.7 -> 43.5 toward BAT's 49.3 - so the ladder sits further from
+its own floor than it did, 1.8 -> 4.2, and the whole of the miss is in one
+step: Hard -> Nobulous is 19.4 against a budget of 17.3, over by 2.1 where
+it was over by 0.9.
+
+WHY THE TOP THREE RUNGS MOVED AND NOBULOUS BARELY DID: +1.2 / +1.8 / +1.6
+/ +0.4.  The rule can only pay where progress gets BANKED, and at 7
+Credits and 5 Setbacks a card seldom lives long enough to bank any - the
+Setbacks lock the row, and a Task that misses flips to its Demand side at
+the end of the slot and then bills.  So the relaxation is worth about a
+point and a half at the three easier rungs and almost nothing at the
+hardest, which stretches the bottom step rather than lifting the ladder
+evenly.  THE RE-PEG QUESTION IS OPEN AGAIN AT STANDARD AND HARD and
+nothing measured here answers it: no cell was tried, Standard is still
+mid-band at 51.8%, and one Setback is worth about 5 points, which is far
+more than either rung is out by.
+
+EVERYTHING BELOW PREDATES 2026-12-10 and was measured with the colour
+rule's gate charged on every roll.
+================================================================
+
 HARD STEPPED TO 3 SETBACKS AND NOTHING ELSE MOVED, 2026-11-30.  This is
 the SHAPE question closing - the one still open in HANDOFF.md section 10
 since the level question closed on 2026-11-27 - and the whole argument is

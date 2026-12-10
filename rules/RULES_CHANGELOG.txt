@@ -1,3 +1,49 @@
+2026-12-10  NAP: THE COLOR RULE IS A TOLL ON TAKING UP AN
+            ASSIGNMENT, NOT ON EVERY ROLL SPENT ON IT
+ONCE A CARD HOLDS STORED PROGRESS, ANY COMMITTED DIE MAY ADD SUCCESSES TO
+IT.  To complete or store on a card holding nothing, the successes you
+apply must still include a die matching its color dot, Red as wild, or
+two successful dice of another color - that rule is unchanged and so is
+Required Effort.  What changed is the second and every later roll on the
+same card.
+
+WHY: CHARGING IT TWICE STRANDS YOUR OWN PROGRESS.  Under the old wording
+you had to find the color again merely to keep working a card you had
+already paid for, and a pool that could not produce it left the card
+untouchable with your successes sitting on it.  The dot is a toll on
+TAKING UP an Assignment; once it is paid there is nothing left for it to
+gate.
+
+NOTE THE THING IT DOES NOT DO: progress still has to be STORED LEGALLY to
+open the gate.  A roll whose successes miss the color applies nothing and
+still locks its dice to the card, so a card can sit there holding dice
+and no progress - and that card is still gated, because storing progress
+needs a legal die in the first place.  The gate lifts on PROGRESS, never
+on parked dice.
+
+MEASURED, 20,004 games a cell over sixteen cells: 65.7 / 51.8 / 41.6 /
+22.2 against 64.5 / 50.0 / 40.0 / 21.8.  The difficulty ladder did not
+move - Easy 3/2, Standard 4/3, Hard 5/3, Nobulous 7/5 are the same four
+cells.  ALL SIX APPRENTICES ARE IN BAND FOR THE FIRST TIME: the Slacker
+was 46.5%, half a point under the floor, and reads 48.2%.  Its row caps
+at 3, which makes it the Apprentice likeliest to be holding progress with
+no legal lead left, so the stranding was costing the one that was
+failing.
+
+AND IT COST SOMETHING ON THE PEG, recorded rather than hidden: mean |off|
+against BAT's great third went 2.1 to 2.6 and the shape error 8.4 to
+10.0.  Nobulous rose only 0.4 against the other three rungs' point and a
+half, because at 7 Credits and 5 Setbacks a card seldom lives long enough
+to bank progress at all, so the bottom step stretched.  THE RE-PEG AT
+STANDARD AND HARD IS OPEN.  Nothing was changed to chase it: Standard is
+still mid-band at 51.8% and one Setback is worth about 5 points, far more
+than either rung is out by.  simulation/napgrid.txt.
+
+THIS IS THE REVERSE OF A QUESTION ASKED ON 2026-11-25, which proposed
+that the commitment NOT be a one-time deal.  simulation/napcommit.py
+measured that and answered that it was already the rule; that file now
+carries a banner saying the rule went the other way.
+
 2026-12-09  AoS: EVERY ASSEMBLY ASKS TWO PROGRAMS, AND THE FINALE
             FORGIVES TWO FAILED ELEMENTS
 FOUR CARDS LOST A BUILD SLOT.  Load Frame, Power Regulator, Articulated
