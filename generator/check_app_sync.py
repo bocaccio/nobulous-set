@@ -1486,10 +1486,36 @@ check("the Special Recovery is the last step of the slot, not the first",
       and "Do not recover again" not in _napflat
       and "nothing queued, so there is none" not in _napflat,
       "SPECIAL_RECOVERY_AGE = %r" % (sn.get("SPECIAL_RECOVERY_AGE"),))
+# AND THE BOX HAS TO SAY WHAT THAT COSTS YOU - in whatever words.
+# RE-PINNED 2026-12-10, when Jon rewrote the box and THE RULE DID NOT MOVE:
+# the dice you spent this slot are still in front of you, out of the
+# exhausted pool and out of the recovery's reach, exactly as before. Every
+# word of the sentence this used to match changed, and nothing was broken.
+# A check that fails on a REWRAP is noise - _napflat exists for that - and
+# one that fails on a REWORDING of an unchanged rule is the same noise with
+# a longer fuse. This one had it: of the five failures the rewrite produced
+# that morning, this was the one that meant nothing.
+#
+# SO IT PINS THE THREE FACTS SEPARATELY rather than one sentence whole, and
+# names the missing one. Each is a different thing the reader needs and each
+# can go missing on its own: the dice are still in front of you, they are
+# neither exhausted nor recovered, and THEY DO COME BACK LATER. The third
+# is the one to guard hardest - without it the first two read as a
+# confiscation, which is a harsher game than the one the model plays.
+#
+# AND THE DIAL IS ASKED HERE TOO, so the box cannot explain a rule the model
+# has stopped playing. The sibling check above pins the SEQUENCING and the
+# absence of the pre-2026-11-25 wording; this one pins the CONSEQUENCE.
+_age_facts = ("the dice you used during this Time Slot are still in front"
+              " of you",
+              "they are not in the exhausted pool and are not recovered",
+              "They can come back during a later Special Recovery or during"
+              " normal recovery at the end of the day")
+_age_miss = [_q for _q in _age_facts if not _says(_q)]
 check("the book says what the age rule costs you, in the recovery box",
-      _says("so the dice you have just spent are still in front of you,"
-            " are not in the exhausted pool, and are not recovered"),
-      "the Special Recovery box no longer explains the age rule")
+      not _age_miss and sn.get("SPECIAL_RECOVERY_AGE") is True,
+      "the recovery box does not say %r (SPECIAL_RECOVERY_AGE = %r)"
+      % (_age_miss, sn.get("SPECIAL_RECOVERY_AGE")))
 check("the mod's quick reference puts the recovery last too",
       "4 SPECIAL RECOVERY LAST" in text("tts/build_mod.py")
       and "WHAT YOU SPEND IN A SLOT, YOU SPEND" in text("tts/build_mod.py")
