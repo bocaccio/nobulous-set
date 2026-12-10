@@ -117,6 +117,12 @@ python deploy.py --prune --release
 cd generator && python check_app_sync.py
 python check_cards.py
 
+# Audit the print-and-play PDFs THEMSELVES, cell by cell (~6 minutes).
+# Run it after a deck is added, renamed or dropped: the checks above
+# compare one source against another and cannot see a card that never
+# reached the page.
+cd generator && python audit_pnp.py
+
 # Check the mod's baked URLs resolve - AFTER pushing, BEFORE loading in TTS
 cd tts && python check_published.py
 
@@ -144,6 +150,23 @@ the figures published before it were measured through - `REDUNDANT_SAVES`,
 `IMPOSTER_EFFECTS`, `DEVIOUS_IGNORE_SETBACK`, `CORRUPT_MODE`,
 `BACKDOOR_CLAIM`, `BACKDOOR_COSTS_REWARD`, `BACKDOOR_WHEN`, `HERO`. Use
 them to reproduce an old number rather than assuming a grid drifted.
+
+A DECK CAN BE RIGHT IN EVERY SOURCE AND STILL NOT BE PRINTED. The Wake-Up
+card was in `build_bat.py`, `CARD_MANIFEST.txt`, `tts/decks.py`, the lab's
+catalog and `rules/bat.html`'s component list, and it was in no
+print-and-play at all until 2026-12-10, because `pack.py`'s `GAMES` is the
+one list that decides what a player can print and nothing compared it. Every
+registry check passed while BAT shipped 57 cards for a 58-card game. The same
+thing had already happened to the Prototyrant Systems cards. `pack.py` is in
+`check_app_sync.py`'s comparison now, both ways round, and `audit_pnp.py`
+reads the PDFs themselves - but the cheap habit is to add a deck to `GAMES`
+in the same change that renders it.
+
+AND THE SET COUNTS ITSELF IN TWO PLACES A CHECK NOW READS: each rulebook's
+Components list and the README's table. Both were wrong the same day. The
+counts are summed from the prose rather than from a total kept beside it, so
+rewording a component line past what the parser reads fails the check instead
+of drifting - which is the point. If you reword one, run `check_app_sync.py`.
 
 Nothing copies `generator/out/` into the shipping trees except `deploy.py`, so
 run it after any rebuild; `--prune` removes output a renamed or dropped deck
