@@ -24,6 +24,7 @@ import math
 import os
 import re
 import sys
+from html import unescape as _unescape
 from html.parser import HTMLParser
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -2289,6 +2290,57 @@ _cat_keys = {d["sheet"].replace("_TTS.png", "")
              for _g in cat for d in cat[_g]["decks"]}
 check("  every deck pack.py prints is a deck that exists",
       not (_packed - _cat_keys), "not decks: %r" % sorted(_packed - _cat_keys))
+
+# HOW MANY CARDS THE SET SAYS IT HAS, in the two places it says it out
+# loud: each rulebook's Components list and the README's table. Both
+# were wrong on 2026-12-10 and nothing had ever compared them. README
+# advertised 60 / 57 / 51 / 74 against a real 58 / 56 / 54 / 80, stale
+# from four different dates; aos.html called the Technicians "6
+# Experimental Technician cards" when there are three double-sided
+# cards carrying six Technicians, so a player counting what came out of
+# the printer was three short; and nrj.html's list simply had no line
+# for the five Imposter cards, which is the deck its own finale is
+# named after.
+#
+# THE NUMBERS ARE SUMMED FROM THE PROSE, not from a total written
+# alongside it. A "<!-- CARDS 58 -->" marker would be a second place to
+# keep current and could agree with the catalog while the sentence a
+# player reads said something else. Every integer in a Components <li>
+# counts if a card noun follows it before the next integer does, which
+# is what makes "20 Experiment cards and 1 Wake-Up card" 21 while "16
+# Splice cards (4 each of ...)" stays 16 and "the 3 stat dice" is not a
+# card at all. Reword a line past that and this fails rather than
+# drifting, which is the safe direction.
+_CARD_NOUN = re.compile(r"\b(cards?|mats?)\b", re.I)
+
+
+def _components_total(path):
+    s = text(path)
+    i = s.index("<h2>Components</h2>")
+    block = s[i:s.index("</ul>", i)]
+    total = 0
+    for li in re.findall(r"<li>(.*?)</li>", block, re.S):
+        t = _unescape(re.sub(r"<[^>]*>", " ", li))
+        t = " ".join(t.replace("\u2011", "-").split())
+        nums = list(re.finditer(r"\b(\d+)\b", t))
+        for k, m in enumerate(nums):
+            end = nums[k + 1].start() if k + 1 < len(nums) else len(t)
+            if _CARD_NOUN.search(t[m.end():end]):
+                total += int(m.group(1))
+    return total
+
+_real = {g: sum(len(d["cards"]) for d in cat[g]["decks"]) for g in cat}
+for _g, _f in (("bat", "rules/bat.html"), ("nap", "rules/nap.html"),
+               ("aos", "rules/aos.html"), ("nrj", "rules/nrj.html")):
+    _t = _components_total(_f)
+    check("  %s's Components list adds up to its %d cards" % (_g.upper(), _real[_g]),
+          _t == _real[_g], "the list adds up to %d" % _t)
+
+_adv = dict((m.group(1).lower(), int(m.group(2))) for m in
+            re.finditer(r"\*\*(BAT|NAP|AoS|NRJ)\*\*[^|]*\|\s*(\d+) cards",
+                        text("README.md")))
+check("  the README advertises the card counts the set really has",
+      _adv == _real, "README %r, real %r" % (_adv, _real))
 
 print()
 print("BAT - rules and app")

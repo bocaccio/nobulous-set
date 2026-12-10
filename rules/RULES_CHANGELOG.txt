@@ -42,13 +42,30 @@ families from scratch rewrote two images out of 57, which is the other
 half of the same answer: the shipping trees were already what the
 generators say.
 
-THREE CLAIMS THE AUDIT FOUND AND DID NOT TOUCH, because they are wording
-rather than a build.  README.md still advertises 60 / 57 / 51 / 74 cards
-against the real 58 / 56 / 54 / 80.  aos.html's components say "6
-Experimental Technician cards" where there are three double-sided cards
-carrying six Technicians - the thing nap.html words correctly for its
-Apprentices one line at a time.  And nrj.html's components add up to 75,
-because the five Imposter cards are not in the list.  Jon's call.
+AND THREE PLACES THE SET MISCOUNTED ITSELF, raised by the same audit and
+fixed on Jon's say-so the same day.  README.md advertised 60 / 57 / 51 /
+74 cards against a real 58 / 56 / 54 / 80, four numbers stale from four
+different dates.  aos.html's components said "6 Experimental Technician
+cards" where there are three double-sided cards carrying six Technicians,
+so a player counting what came out of the printer was three short -
+nap.html words the identical case correctly for its Apprentices, one line
+at a time.  And nrj.html's components added up to 75, because the five
+Imposter cards had no line at all, in the supplement its own finale is
+named after.
+
+BOTH PLACES ARE COMPARED NOW, and the numbers are summed from the prose
+rather than from a total kept beside it.  A "<!-- CARDS 58 -->" marker
+would have been a second thing to keep current, and it could agree with
+the generator while the sentence a player reads said something else.
+Every integer in a Components <li> counts if a card noun follows it
+before the next integer does: that makes "20 Experiment cards and 1
+Wake-Up card" 21, leaves "16 Splice cards (4 each of Power, Mobility,
+Defense, Senses)" at 16, and does not count "the 3 stat dice" at all.
+Reword a line past what that can read and the check fails rather than
+drifting.  Mutation-tested five ways - the README put back to 60, the
+Technicians counted as six cards, the Imposter line dropped again, the
+Wake-Up's number taken out of the sentence, and a parenthetical given a
+card noun it should not have - 5 caught, 0 missed.
 
 2026-12-10  NAP: FOLLOWING IN NOBULOUS' FOOTSTEPS IS OUT OF
             THE GAME, IN BOTH DIRECTIONS
