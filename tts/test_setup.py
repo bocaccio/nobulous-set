@@ -1299,14 +1299,19 @@ def layout_assertions():
                          if o.name.startswith("Time Slot")]
                 # 4 beside every Time Slot, 2 for the cards the deck
                 # reveals and 1 for the one you did not take, the
-                # Apprentice in its corner, the FINF cards at the head
-                # of the right-hand column, and the two piles under
-                # them. The bank is not conditional on the tier any
+                # Apprentice in its corner, and the two piles down the
+                # right. The bank is not conditional on the tier any
                 # more: the mat prints its box at every tier, so the
                 # space has to be there too.
+                #
+                # ONE FEWER SINCE 2026-12-10. The head of the right-hand
+                # column held the FINF cards and had a snap of its own;
+                # FINF left the game and the snap went with it, because a
+                # snap is what makes the mat print a box and that box
+                # would now outline a space nothing can land in.
                 if which == "NAP":
                     # ...plus the Chip's circle beside each Time Slot.
-                    exp = 4 * len(slots) + len(slots) + 2 + 1 + 1 + 1 + 2
+                    exp = 4 * len(slots) + len(slots) + 2 + 1 + 1 + 2
                 elif which == "BAT":
                     # TWO HALVES, A MIDDLE AND A ROW OF RATS, as of
                     # 2026-11-21. Each half draws four spaces - its
@@ -1366,15 +1371,17 @@ def layout_assertions():
                              len([s for s in w.snaps
                                   if abs(s[1] - sz) < 0.05
                                   and abs(s[0] - float(g.CHIP_X)) < 0.05]), 1)
-                    # TWO OF THEM DO, ON PURPOSE. The Apprentice and
-                    # the FINF cards are dealt onto their own spaces so
-                    # that the mat draws a box under each - that is
-                    # what the box is for. Every other space is still
-                    # somewhere you put a card rather than somewhere
-                    # the setup already put one, and naming the two
-                    # exceptions is what keeps that true: a third one
-                    # appearing fails this.
-                    allowed = ("Apprentice", "FINF")
+                    # ONE OF THEM DOES, ON PURPOSE. The Apprentice is
+                    # dealt onto its own space so that the mat draws a
+                    # box under it - that is what the box is for. Every
+                    # other space is still somewhere you put a card
+                    # rather than somewhere the setup already put one,
+                    # and naming the one exception is what keeps that
+                    # true: a second one appearing fails this.
+                    #
+                    # IT WAS TWO UNTIL 2026-12-10, the other being the
+                    # FINF cards.
+                    allowed = ("Apprentice",)
                     want(t + " no space lands on a dealt card",
                          [f[0] for f in fp for sx, sz in w.snaps
                           if abs(f[1] - sx) < f[3] - 0.1
@@ -1399,11 +1406,15 @@ def layout_assertions():
                     xs = [o.pos[0] for o in three]
                     zs = [round(o.pos[2], 3) for o in three]
                     app = [f for f in fp if f[0].startswith("Apprentice")]
-                    finf = [f for f in fp if f[0].startswith("FINF")]
-                    want(t + " an Apprentice and a FINF to measure from",
-                         (len(app), len(finf)), (1, 1))
+                    want(t + " an Apprentice to measure from", len(app), 1)
                     ax, az, ahw, ahd = app[0][1:]
-                    fz, fhd = finf[0][2], finf[0][4]
+                    # THE FLOOR IS THE ROW, NOT A CARD, since 2026-12-10.
+                    # This used to measure down to the FINF card dealt
+                    # under the Apprentice; with that space empty the
+                    # bound is where a card in the Morning row reaches,
+                    # and every NAP card is landscape, so the
+                    # Apprentice's own half depth is that depth.
+                    fz, fhd = float(g.NAP_ROW_Z), ahd
                     want(t + " stat dice on one row", len(set(zs)), 1)
                     want(t + " stat dice left to right",
                          xs == sorted(xs) and len(set(xs)) == 3, True)
@@ -1709,79 +1720,33 @@ def repeat_assertions():
                   if "MISSING" in m or "Setup error" in m][:2], [])
 
 
-def finf_assertions():
-    """The FINF button moves cards on a table that is already dealt.
-
-    It only appears once NAP is out, so it has to take back whatever
-    the last setting put out - off the FINF space AND out of the
-    Assignment deck, since Increase hides them in there - and deal the
-    new one. Under a bag that refuses puts, routing those cards home
-    and taking them straight back out lost one every time the setting
-    asked for all three.
-    """
-    for lossy in (0, 2, 3):
-        w, g = start("Standard", 0, Panel())
-        w.lossy = lossy
-        g.setupNAP()
-        drain(w)
-        fz = float(g.FINF_Z)
-        got, exp = [], []
-        for _ in range(len(list(g.FINF_SET.values())) + 1):
-            way = str(g.FINF_SET[int(g.STATE.finf)][1])
-            many = int(g.FINF_SET[int(g.STATE.finf)][2])
-            laid = sum(len(o.kids) or 1 for o in w.table.values()
-                       if o.name.startswith("FINF")
-                       and abs(o.pos[2] - fz) < 0.1)
-            hidden = sum(1 for d in w.table.values()
-                         if str(dict(g.DECK_OF).get(
-                             re.sub(r" \d+$", "", d.name), "")) == "Assignment"
-                         for c in d.kids if c.name.startswith("FINF"))
-            got.append((way, many, laid, hidden))
-            exp.append((way, many, 0 if way == "Increase" else many,
-                        many if way == "Increase" else 0))
-            g.btnFinf()
-            drain(w)
-        want("the FINF button deals its setting exactly (bag refuses 1 in %s)"
-             % (lossy or "none"), got, exp)
-        want("...and the three FINF cards are never anywhere else (1 in %s)"
-             % (lossy or "none"),
-             sorted(k for k, v in census(w).items()
-                    if k.startswith("FINF") and v != 1), [])
-        # AND NOTHING IS LEFT BEHIND BY THE CHANGE. Increase 3
-        # puts all three cards into the Assignment deck, which
-        # consumes the FINF deck object itself - so the next
-        # setting has to build one out of loose cards, and a deck
-        # TTS builds for you has no name to go home by.
-        want("cycling the setting strands nothing (1 in %s)"
-             % (lossy or "none"),
-             (nameless(w), in_staging(w, g)), ([], []))
-
-
 def round_trip_assertions():
-    """Cycle the FINF setting, pack up, set up again.
+    """Pack a dealt table up and set it up again.
 
-    THE BAG CANNOT SEE INSIDE A NAMELESS DECK. Increase 3 puts all three
-    FINF cards into the Assignment deck, which consumes the FINF deck
-    object itself, so the next setting has to build one out of loose
-    cards - and the deck TTS builds for you has no nickname. boxFor
-    gets that deck into the box by asking what is inside it, but
-    findDeck matches a nickname and the gather loop reads the box's top
-    level, so a nameless deck in there is a deck nobody can find again:
-    the next setup says MISSING DECK and deals without it.
+    THE BAG CANNOT SEE INSIDE A NAMELESS DECK, and a deck TTS builds for
+    you has no nickname. boxFor gets such a deck into the box by asking
+    what is inside it, but findDeck matches a nickname and the gather
+    loop reads the box's top level, so a nameless deck in there is a deck
+    nobody can find again: the next setup says MISSING DECK and deals
+    without it.
+
+    IT USED TO CYCLE THE FINF SETTING to get there - Increase 3 put all
+    three FINF cards into the Assignment deck, which consumed the FINF
+    deck object itself and forced the next setting to build one out of
+    loose cards. FINF left the game on 2026-12-10 and that route with
+    it; the pack-up and the second deal are the part that was ever worth
+    asserting, so they are what this does now, directly.
     """
     for lossy in (0, 3):
         w, g = start("Standard", 0, Panel())
         w.lossy = lossy
         g.setupNAP()
         drain(w)
-        for _ in range(len(list(g.FINF_SET.values()))):
-            g.btnFinf()
-            drain(w)
         g.btnPack()
         drain(w)
         g.setupNAP()
         drain(w)
-        t = "cycling FINF, packing up and setting up again (1 in %s)" % (
+        t = "packing a dealt NAP up and setting it up again (1 in %s)" % (
             lossy or "none")
         want(t + " finds every deck",
              [m for m in w.said if "MISSING" in m][:2], [])
@@ -1792,9 +1757,6 @@ def round_trip_assertions():
         want(t + " still deals three Time Slots",
              sum(1 for o in w.table.values()
                  if o.name.startswith("Time Slot")), 3)
-        want(t + " still has all three FINF cards",
-             sorted(k for k, v in census(w).items()
-                    if k.startswith("FINF") and v != 1), [])
 
 
 def in_the_bag_assertions():
@@ -3321,9 +3283,10 @@ def finale_assertions():
     # the table can see it - which is how the same mistake hid the BAT
     # case below.
     done = take_from(w, g, "Assignment",
-                     float(g.PILE_X), float(g.FINF_Z) - float(g.NAP_GAP))
+                     float(g.PILE_X), float(g.NAP_ROW_Z) - float(g.NAP_GAP))
     coupon = take_from(w, g, "Assignment",
-                       float(g.PILE_X), float(g.FINF_Z) - 2 * float(g.NAP_GAP))
+                       float(g.PILE_X),
+                       float(g.NAP_ROW_Z) - 2 * float(g.NAP_GAP))
     g.btnFinale()
     drain(w)
     want("the Completed Credits pile survives the exam",
@@ -3357,7 +3320,7 @@ def finale_assertions():
                 if o.name.startswith(names_of("Final Exams"))),
          sorted(round(float(g.napRowZ(r)), 2)
                 for r in range(1, int(g.NAP_ROWS) + 1)))
-    for gone in ("Assignment", "FINF"):
+    for gone in ("Assignment",):
         want("...and the %s cards are back in the box" % gone,
              [o.name for o in w.table.values()
               if o.name.startswith(gone)][:3], [])
@@ -3798,15 +3761,15 @@ def panel_game_assertions():
     w, g = start("Standard", 0, Panel())
     g.refreshPanel()
     want("no game's options are offered before a setup",
-         [n for n in labels(g.PANEL) if n in ("Apprentice", "FINF")], [])
-    for which, exp in (("NAP", ["Apprentice", "FINF"]), ("BAT", []),
+         [n for n in labels(g.PANEL) if n == "Apprentice"], [])
+    for which, exp in (("NAP", ["Apprentice"]), ("BAT", []),
                        ("AoS", []), ("IMP", [])):
         w, g = start("Standard", 0, Panel())
         {"NAP": g.setupNAP, "BAT": g.setupBAT,
          "AoS": g.setupAoS, "IMP": g.setupImposter}[which]()
         drain(w)
         want("%s offers its own options and no other game's" % which,
-             [n for n in labels(g.PANEL) if n in ("Apprentice", "FINF")], exp)
+             [n for n in labels(g.PANEL) if n == "Apprentice"], exp)
     # ONE CHOOSER PER GAME, and it names the character on the table.
     # Keep 1/2/3 used to stand beside it for AoS and the Imposter
     # scenario: a second way to choose that knew nothing about the
@@ -3836,7 +3799,7 @@ def panel_game_assertions():
     g.btnPack()
     drain(w)
     want("packing up takes the game's options away",
-         [n for n in labels(g.PANEL) if n in ("Apprentice", "FINF")], [])
+         [n for n in labels(g.PANEL) if n == "Apprentice"], [])
 
 
 def choice_assertions():
@@ -3917,39 +3880,6 @@ def choice_assertions():
               ("Time Slot", "NAP Table", "Credit Record",
                "Banked Opportunities"))],
          [])
-
-    # FINF: Increase hides them in the Assignment deck, Reduce lays them
-    # out to spend. Six settings, and the two directions do genuinely
-    # different things with the same three cards.
-    got = []
-    for i in range(1, 7):
-        w, g = start("Standard", 0, Panel())
-        g.STATE.finf = i
-        g.setupNAP()
-        drain(w)
-        fz = float(g.FINF_Z)
-        laid = sum(len(o.kids) if o.kids else 1
-                   for o in w.table.values()
-                   if o.name.startswith("FINF")
-                   and abs(o.pos[2] - fz) < 0.05)
-        deck = [o for o in w.table.values() if o.name.startswith("Assignment")]
-        hidden = sum(1 for d in deck for c in d.kids
-                     if c.name.startswith("FINF"))
-        way, many = str(g.FINF_SET[i][1]), int(g.FINF_SET[i][2])
-        got.append((way, many, hidden, laid))
-    want("Increase shuffles that many FINF cards into the Assignment deck",
-         [(e[1], e[2]) for e in got if e[0] == "Increase"],
-         [(1, 1), (2, 2), (3, 3)])
-    want("...and lays none of them out",
-         [e[3] for e in got if e[0] == "Increase"], [0, 0, 0])
-    want("Reduce lays that many FINF cards on the FINF space",
-         [(e[1], e[3]) for e in got if e[0] == "Reduce"],
-         [(1, 1), (2, 2), (3, 3)])
-    want("...and hides none of them in the deck",
-         [e[2] for e in got if e[0] == "Reduce"], [0, 0, 0])
-    want("the six settings are three of each", sorted(e[0] for e in got),
-         ["Increase"] * 3 + ["Reduce"] * 3)
-
 
 def stranded(w, game, card):
     """Single cards of a family sitting in a bag beside their own deck."""
@@ -4838,8 +4768,9 @@ def gather_assertions():
     Mutating one call site back to a bare putObject leaves the band
     clean under both loads, because the OTHER loop collects the
     straggler off the table at the next press - what catches each of
-    them is repeat_assertions (12 failures) and finf_assertions (8),
-    not this function.
+    them is repeat_assertions (12 failures), not this function.
+    finf_assertions caught it too, with 8, until FINF left the game on
+    2026-12-10 - so this hazard now has ONE guard where it had two.
     """
     for which, setup, deck_name in (("NAP", "setupNAP", "Apprentices"),
                                     ("AoS", "setupAoS", "Technicians"),
@@ -4906,7 +4837,6 @@ def main():
     dial_assertions()
     choice_assertions()
     repeat_assertions()
-    finf_assertions()
     round_trip_assertions()
     in_the_bag_assertions()
     overlay_assertions()
@@ -5023,7 +4953,6 @@ def main():
             want(t + " NAP Devious Opportunities",
                  inside(n, "Assignment", "Devious Opportunity"),
                  6 if tier >= 3 else 0)
-            want(t + " NAP one FINF card", out(n, "FINF"), 1)
 
             a = run(lvl, tier, "AoS")
             prog = [o for o in a.table.values()

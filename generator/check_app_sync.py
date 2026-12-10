@@ -2204,11 +2204,13 @@ for game in sorted(cat):
     for d in cat[game]["decks"]:
         key = d["sheet"].replace("_TTS.png", "")
         n, cols, rows = len(d["cards"]), d["cols"], d["rows"]
-        # One SHEET may be served by more than one TTS deck, because a TTS
-        # deck carries exactly one back and NAP_SlotsFINF needs two. So the
-        # entries are gathered by sheet, their counts summed, and the grid
-        # required to be the whole image in every one of them - NumWidth
-        # slices the file, so a deck taking half of it still says 6x1.
+        # One SHEET may be served by more than one TTS deck, because a
+        # TTS deck carries exactly one back. NAP_SlotsFINF needed two
+        # until 2026-12-10 and is now a single deck over half its own
+        # sheet. The entries are gathered by sheet, their counts summed,
+        # and the grid required to be the whole image in every one of
+        # them - NumWidth slices the file, so a deck taking half of it
+        # still says 6x1.
         ents = [m.group(1) for m in
                 re.finditer(r"dict\(([^)]*)\)", tts_src)
                 if re.search(r"sheet='%s'" % re.escape(key), m.group(1))
@@ -2216,12 +2218,29 @@ for game in sorted(cat):
                 and "sheet=" not in m.group(1)]
         if ents:
             got = [dict(re.findall(r"(count|w|h|first)=(\d+)", b)) for b in ents]
+            # ONE SHEET IS UNDER-ADDRESSED ON PURPOSE since 2026-12-10.
+            # NAP_SlotsFINF still prints 3 Time Slots AND 3 FINF cards,
+            # because FINF left the rules and the mod that day while the
+            # generator and the print-and-play were left alone - the
+            # overlays are named by content hash, so re-rendering the
+            # sheet would rename it and the mod would ask jsdelivr for a
+            # file that is not on main (AGENTS.md).
+            #
+            # THE SHORTFALL IS NAMED, NOT WAIVED. The grid still has to
+            # be the whole image, which is the mis-cut this check was
+            # written for, and the count still has to be exact - just
+            # exact against a number that says how many cells the mod is
+            # expected to leave alone. A deck that starts dealing them
+            # again fails here, and so does one that drops another.
+            unaddressed = {"NAP_SlotsFINF": 3}.get(key, 0)
             check("  %s is %dx%d in TTS and the lab%s"
                   % (key, cols, rows,
-                     " (%d decks)" % len(ents) if len(ents) > 1 else ""),
+                     " (%d decks)" % len(ents) if len(ents) > 1 else
+                     ", less %d unaddressed" % unaddressed if unaddressed
+                     else ""),
                   all(g.get("w") == str(cols) and g.get("h") == str(rows)
                       for g in got)
-                  and sum(int(g["count"]) for g in got) == n)
+                  and sum(int(g["count"]) for g in got) == n - unaddressed)
             if len(ents) > 1:
                 # The only reason to split a sheet is two different backs,
                 # and the slices must tile it exactly once.
@@ -3272,7 +3291,7 @@ check("the exams are turned over one at a time, in the book and the mod",
       # out beside them. They lay in a row of their own above
       # until then, and the sessions went back in the box.
       and "for r = rows, 2, -1 do" in _lua
-      and "box(ASSIGN_X, FINF_Z - r * NAP_GAP)" not in _lua)
+      and "box(ASSIGN_X, NAP_ROW_Z - r * NAP_GAP)" not in _lua)
 # AND THE POOL IS BUILT FROM THE PILE, not from a count the script
 # kept for itself. STATE.credits is a total and the pool is per
 # subject, so reading it would quietly build the same pool for a
@@ -3589,40 +3608,19 @@ check("typing a number over the Chip turns it to that colour",
 check("tts/test_setup.py pins the Lua version it runs on",
       "from lupa import lua54 as lupa" in _ts
       and "lupa.LuaRuntime(" in _ts and "import lupa" + chr(10) not in _ts)
-# NAP'S SECOND DIAL. rules/nap.html offers Increase 1-3 and Reduce 1-3
-# and calls Reduce 1 Standard; the panel button is the only way to pick
-# one, so a setting the rules have and the button does not is a setting
-# nobody can play. Held against the RULES rather than against a copy of
-# the list, and the default is held too - it is one index into a table
-# and an off-by-one there plays the wrong game without saying so.
-_fset = re.search(r"FINF_SET = \{(.*?)\}\s*$", _lua, re.M | re.S)
-_fs = re.findall(r"\{'(\w+)', (\d)\}", _fset.group(1)) if _fset else []
-_fdef = re.search(r"finf = (\d+)", _lua)
-_rule_dirs = set(m.lower() for m in
-                 re.findall(r"<h3>(Increase|Reduce) ", _nap_rules))
-check("the FINF button offers every setting rules/nap.html prints",
-      _fs == [("Increase", "1"), ("Increase", "2"), ("Increase", "3"),
-              ("Reduce", "1"), ("Reduce", "2"), ("Reduce", "3")]
-      and _rule_dirs == set(["increase", "reduce"]),
-      "script %r, rules %r" % (_fs, sorted(_rule_dirs)))
-_std = re.search(r"Standard is <b>(Increase|Reduce) (\d)</b>", _nap_rules)
-check("it starts on the setting rules/nap.html calls Standard",
-      bool(_fdef) and bool(_std) and 1 <= int(_fdef.group(1)) <= len(_fs)
-      and list(_fs[int(_fdef.group(1)) - 1]) == list(_std.groups()),
-      "starts on %r, rules say %r"
-      % (_fs[int(_fdef.group(1)) - 1] if _fs and _fdef else None,
-         _std and _std.groups()))
-# AND THE TWO DIRECTIONS DO DIFFERENT THINGS WITH THE SAME THREE CARDS.
-# Increase shuffles them into the Assignment deck, which can only
-# happen before that deck is shuffled; Reduce lays them out to spend.
-check("Increase hides the FINF cards in the deck and Reduce lays them out",
-      bool(re.search(r"if set\[1\] == 'Increase' then\s*\n\s*"
-                     r"moveN\(d, asg, n\)", _lua))
-      and "FINF_Z" in _lua and "function finfOut" in _lua
-      and bool(re.search(r"step\(function\(\) finfOut\(asg\) end\)\s*\n"
-                         r"\s*step\(function\(\) if asg then asg\.shuffle",
-                         _lua)),
-      "the FINF step is missing, or no longer runs before the shuffle")
+# NAP'S SECOND DIAL IS GONE, 2026-12-10, and three checks went with it:
+# that the panel offered every setting rules/nap.html printed, that it
+# started on the one the book called Standard, and that Increase hid the
+# cards in the Assignment deck while Reduce laid them out. There is no
+# dial, no button and no FINF deck to hold to anything.
+#
+# NOTHING REPLACES THEM, deliberately. They pinned a feature to its own
+# rules section; with both gone there is no claim left to check, and a
+# check that asserts FINF is absent would pass for ever without reading
+# anything. What guards the removal instead is the pair below - the
+# rulebook-quote check, which fails the moment a comment quotes a
+# sentence the book no longer has, and the deck registry, which fails if
+# the mod starts dealing cells of the sheet again.
 
 # getObjects() EXISTS ON EVERY TTS OBJECT and throws on anything with
 # no inside, so `o.getObjects and o.getObjects()` is not a guard in
@@ -3646,7 +3644,7 @@ check("the two that walk unknown objects use it",
 # which says the same thing about the same cap - failed a check about
 # how many spaces the lab draws. What has to agree is the CAP: the
 # rulebook prints it and ASSIGN_SLOTS is how many spaces that buys.
-_cap = re.search(r"never exceed (\d+) Assignments in", _nap_rules)
+_cap = re.search(r"while the Time Slot already holds (\d+)", _nap_rules)
 _slots = re.search(r"^ASSIGN_SLOTS = (\d+)", _lua, re.M)
 check("NAP lays as many Assignment spaces as the rulebook allows",
       _cap and _slots and _cap.group(1) == _slots.group(1)
@@ -4494,7 +4492,12 @@ _quoted_rules = (
     # what examDraw() builds. The old quote said "shuffle the pool",
     # and the pool is the 12 the setup sets aside.
     ("nap", "draw 3 Final Exams one at a time", "tts/lua.lua"),
-    ("nap", "never exceed 4 Assignments in one row", "tts/lua.lua"),
+    # THE ROW CAP, RE-QUOTED 2026-12-10. This was FINF Increase's
+    # sentence and it left the book when FINF did. The Skulls box is
+    # the only place nap.html prints the number now, and a Skull is
+    # the only way left to overfill a row, so ASSIGN_SLOTS is held to
+    # that sentence instead.
+    ("nap", "while the Time Slot already holds 4", "tts/lua.lua"),
     # -- AoS ---------------------------------------------------------
     # no comment in the mod quotes aos.html - the AoS felt carries no
     # rule the script reads - so these two are held in the model,
@@ -7051,8 +7054,9 @@ check("every button and box in the mod is its game's card colour",
 # DUPLEX DECKS ARE NOT IN IT. A two-sided deck has no shared back -
 # decks.py says 'unique' and the manifest names the sheet's own back
 # image - so there is nothing for three files to disagree about. Nor
-# is NAP_SlotsFINF, which is one sheet under two TTS decks with two
-# different backs; the check above it covers that pair.
+# is NAP_SlotsFINF: it was one sheet under two TTS decks with two
+# different backs until 2026-12-10, and is now one deck over the first
+# three of its six cells. The check above it covers what is left.
 _gen_back = {}
 for _bf in ("build_bat", "build_nap", "build_aos", "build_nrj"):
     for _m in re.finditer(r"render_deck\('(\w+)',[^)]*?back='([^']+)'",

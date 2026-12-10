@@ -35,8 +35,6 @@ STATE = { game = nil, difficulty = 'Standard', tier = 0,
           -- deals cards and shuffles decks, so it is a thing you do
           -- once; this is what takes it off the panel afterwards.
           finale = false,
-          -- 4 is Reduce 1, which rules/nap.html calls Standard.
-          finf = 4,
           -- What the dial face was last set to, the way chip is what
           -- the colour face was last set to.
           dial = 0 }
@@ -90,13 +88,6 @@ BAT_DIFF = { Easy = {7, 12}, Standard = {7, 10}, Hard = {7, 9}, Nobulous = {8, 8
 -- The Credit is the only dial that reaches the campaign on the soft half,
 -- which is why it was the wrong one to touch this time.
 NAP_DIFF = { Easy = {3, 2}, Standard = {4, 3}, Hard = {5, 3}, Nobulous = {7, 5} }
--- NAP's second dial, from rules/nap.html: Increase 1-3 shuffles that
--- many of the 3 FINF cards INTO the Assignment deck, Reduce 1-3 lays
--- them out face-up to spend. Standard is Reduce 1. The two directions
--- are not symmetrical and the setup does genuinely different things
--- with them, so the direction is stored rather than a signed number.
-FINF_SET = { {'Increase', 1}, {'Increase', 2}, {'Increase', 3},
-             {'Reduce', 1}, {'Reduce', 2}, {'Reduce', 3} }
 -- AoS: the 10-Program mix, Routine / Specialized / Unstable / Volatile.
 -- FOUR DECKS SINCE 2026-11-25, and ten cards rather than eight: eight
 -- could not cover four colours. No count here is fixed any more - the
@@ -874,10 +865,15 @@ AOS_BACKDOOR_X = AOS_RIGHT - AOS_COL
 -- place for it.
 SLOT_X = -19.5
 
--- NAP's right-hand column: the Apprentices to choose from, then the FINF
--- card, then the Final Exams, top to bottom. 7.0 apart, which clears a
+-- NAP's right-hand column: the Apprentices to choose from, then the two
+-- piles, then the Final Exams, top to bottom. 7.0 apart, which clears a
 -- landscape card's 6.24 depth, and the last of them sits at -14.4 with
 -- its bottom edge at -17.5 - the deepest anything goes on this felt.
+--
+-- THE HEAD OF IT IS EMPTY SINCE 2026-12-10: the FINF card stood there,
+-- and nothing was moved up into the space it left. The rows and the
+-- piles are measured from ROW_CHAR, not from each other, so closing the
+-- gap would have been a layout change and not a removal.
 NAP_X = 23.5
 -- A CARD AND A HAIR, which is the same pitch the rows use: an
 -- Assignment turned on its side is a card long, so anything tighter
@@ -890,10 +886,22 @@ NAP_GAP = ROW_PITCH
 -- underneath it and four Assignment spaces beside each.
 ASSIGN_X = -19.5
 
--- FOUR SPACES PER TIME SLOT, because rules/nap.html says "never exceed
--- 4 Assignments in one row". QUOTED RATHER THAN PARAPHRASED,
--- 2026-12-04, so check_app_sync can hold it: this had said "in a row",
--- which is the same rule and nothing could tell from the outside.
+-- FOUR SPACES PER TIME SLOT, because rules/nap.html says a Skull adds
+-- nothing "while the Time Slot already holds 4". QUOTED RATHER THAN
+-- PARAPHRASED, 2026-12-04, so check_app_sync can hold it: this had said
+-- "in a row", which is the same rule and nothing could tell from the
+-- outside.
+--
+-- RE-QUOTED 2026-12-10. The sentence this used to quote was FINF
+-- Increase's, and it left the book when FINF did. The Skulls box is
+-- the only place that prints the number now, and a Skull is the only
+-- way left to overfill a row.
+--
+-- THE OLD WORDING IS NOT REPEATED HERE, on purpose: this file is one
+-- of the four the rulebook-quote check reads, and a quote in a
+-- comment is a quote as far as that check cares. Writing "it used to
+-- say ..." put the retired sentence straight back into the file and
+-- failed the check that was meant to catch exactly this.
 -- Four landscape cards plus the Time Slot itself
 -- is 43.5 units of a 56-unit felt, which is what sets the pitch: 8.5 is
 -- a shade under a card's 8.71, so a full row tucks rather than spreads,
@@ -948,8 +956,9 @@ end
 -- spend in a slot does not come straight back. Two starting values
 -- now, which is why NAP_REC_START exists beside NAP_START.
 --
--- The Apprentice and FINF are both landscape and NAP_GAP apart, so the
--- clear band between them is NAP_GAP minus a card's short side, and
+-- The Apprentice and the row under it are both landscape and NAP_GAP
+-- apart, so the clear band between them is NAP_GAP minus a card's short
+-- side, and
 -- its centre is exactly NAP_GAP / 2 below the Apprentice. STAT_PITCH
 -- has to clear a die, which is 1.8 across now: at 1.5 the three of
 -- them overlapped each other, which the harness caught the moment the
@@ -958,10 +967,16 @@ end
 -- The Chip starts in the circle beside Morning, reading 1.
 NAP_START = 2
 NAP_REC_START = 3
--- The FINF space, one row under the Apprentice. Named because three
--- things now want it: the setup that lays the cards there, the snap
--- point under them, and the mat box the template draws from the snap.
-FINF_Z = ROW_CHAR - NAP_GAP
+-- MORNING'S DEPTH, one row under the Apprentice, and the head of the
+-- right-hand column beside it. Named because the Time Slot column, the
+-- snap points and napRowZ all measure from it.
+--
+-- IT WAS FINF_Z UNTIL 2026-12-10, when the FINF card it was named for
+-- was taken out of the game. It was carrying two jobs under one name -
+-- where that card sat AND how deep the first row is - and only the
+-- second one was ever load bearing, so the constant was renamed and its
+-- VALUE LEFT ALONE. Nothing on this felt moved.
+NAP_ROW_Z = ROW_CHAR - NAP_GAP
 STAT_PITCH = 2.1
 -- A DIE AND A MARGIN UNDER THE CARD'S BOTTOM EDGE. Every character
 -- card in the set is landscape, so this one drop works for all three
@@ -979,11 +994,11 @@ DECK_X = ASSIGN_X + ASSIGN_PITCH
 REVEAL_SLOTS = 2
 
 -- THE DAY'S THREE ROWS, named once. Morning, Afternoon and Evening
--- run down from the FINF card a NAP_GAP apart, and three places in
+-- run down from NAP_ROW_Z a NAP_GAP apart, and three places in
 -- this file were working that out from r = 0, 1, 2 on their own.
 -- The exam deals into them now, so there is one owner of the sum.
 NAP_ROWS = 3
-function napRowZ(r) return FINF_Z - (r - 1) * NAP_GAP end
+function napRowZ(r) return NAP_ROW_Z - (r - 1) * NAP_GAP end
 
 -- AND THE SPACE AN EXAM SITS IN: the FIRST Assignment space of a row,
 -- the one nearest its Time Slot card.
@@ -1011,13 +1026,13 @@ NAP_DISCARD_X = DECK_X + (REVEAL_SLOTS + 1) * ASSIGN_PITCH
 EXAM_DRAW = 3
 
 -- THE APPRENTICE IN THE TOP LEFT CORNER, with its three stat dice in
--- the band under it. It stood at the head of the right-hand column
--- over the FINF card; the corner is where the other three games put
+-- the band under it. It stood at the head of the right-hand column;
+-- the corner is where the other three games put
 -- their character, and this table has room for it because the clock
 -- starts a row lower.
 NAP_CHAR_X = CHAR_X
 
--- TWO PILES DOWN THE RIGHT, under the FINF card.
+-- TWO PILES DOWN THE RIGHT, under the head of the column.
 --
 -- Completed Assignments stay in their Time Slot until End of Day and
 -- then go face-up to a discard (rules/nap.html), so that pile is always
@@ -1995,8 +2010,12 @@ function deckOut(label, pos, rot)
   -- every time it asked for all three.
   --
   -- Safe because a setup packs up first, so the table is bare when one
-  -- of these runs; the two that run mid-game - the Apprentice and FINF
-  -- buttons - want exactly this.
+  -- of these runs; the one that runs mid-game - the Apprentice button -
+  -- wants exactly this.
+  --
+  -- FINF WAS REMOVED FROM THE GAME 2026-12-10 and its button with it.
+  -- The hazard it found is still here and still unguarded anywhere
+  -- else, so the note above stays as the case that found it.
   for _, o in ipairs(getAllObjects()) do
     if isCardOf(o.getName(), one)
         and (d == nil or o.getGUID() ~= d.getGUID()) then
@@ -2111,7 +2130,9 @@ function moveN(src, dst, n)
   -- also changes what the BOX ends up holding - a loose card rather
   -- than a named deck - which NAP's FINF cards travel in and out of
   -- three times a game. Measured 2026-11-22: that change duplicates a
-  -- FINF card by the third setting.
+  -- FINF card by the third setting. FINF went out of the game on
+  -- 2026-12-10; nothing else travels in and out of a box like that
+  -- today, which makes this the only record of why the fix was refused.
   --
   -- SO THE ONE CALLER THAT CAN LEAVE A REMAINDER OF ONE CUTS ITS OWN
   -- DECK FIRST - setupBAT's Specimens, one card per frame, the way the
@@ -2483,13 +2504,16 @@ function napSnaps(rows, z0, gap)
   end
   -- The Assignment you did not take, beyond the two you revealed.
   snapAt(pts, NAP_DISCARD_X, ROW_CHAR)
-  -- The Apprentice in its corner, and the FINF cards at the head of
-  -- the right-hand column. Both were dealt onto bare felt - the mat
+  -- The Apprentice in its corner. It was dealt onto bare felt - the mat
   -- draws a box for every snap point NAP makes, so no snap meant no
   -- box and nothing to line a card up against.
+  --
+  -- THE SPACE BESIDE MORNING HAS NO SNAP SINCE 2026-12-10. It held the
+  -- FINF cards; with the card gone the snap would print a box on the
+  -- mat that nothing can ever land in, which is the complaint that put
+  -- the Opportunities pile in at every tier a fortnight ago.
   snapAt(pts, NAP_CHAR_X, ROW_CHAR)
-  snapAt(pts, NAP_X, z0)
-  -- The discard pile for completed Assignments, under the FINF card.
+  -- The discard pile for completed Assignments.
   snapAt(pts, PILE_X, z0 - gap)
   -- AND THE COMPLETED OPPORTUNITIES UNDER THAT, ALWAYS. This space
   -- was made at Tier III only, back when the mat called it Devious
@@ -2531,95 +2555,6 @@ end
 -- Keep the nth character and send the rest home. The side is still
 -- yours to pick: every one of these cards is two characters, and
 -- flipping it is the one part of setup a script should not do for you.
--- NAP's second dial, dealt. rules/nap.html: Increase shuffles that many
--- of the 3 FINF cards INTO the Assignment deck, where they share its
--- back and stay hidden until drawn; Reduce lays them face-up beside the
--- table to spend. One setting, chosen before the game and kept.
---
--- CALLED BEFORE THE DECK IS SHUFFLED, which is the whole reason it is a
--- step of its own rather than part of the Time Slot step that used to
--- deal one FINF card at random.
-function finfOut(asg)
-  local set = FINF_SET[STATE.finf] or FINF_SET[4]
-  local n = set[2]
-  local d = deckOut('FINF', OFF, FACEUP)
-  if not d then return end
-  d.shuffle()
-  if set[1] == 'Increase' then
-    moveN(d, asg, n)
-    return
-  end
-  -- TAKE THE ONES WANTED, not the ones not wanted. Taking cards off a
-  -- three card deck until one is left takes the last card out of a
-  -- deck of one, which is taking a card out of a card; this way the
-  -- deck is never emptied and the remainder goes back whole.
-  if n >= count(d) then
-    d.setPosition({NAP_X, 3, FINF_Z})
-    d.setRotation(FACEUP)
-    return
-  end
-  if n == 1 then
-    d.takeObject({position = {NAP_X, 3, FINF_Z}, rotation = FACEUP,
-                  smooth = false})
-    putHome(d)
-    return
-  end
-  -- TWO OF THREE: take the odd one out and leave the rest standing.
-  -- Building the stack the other way round - taking the two wanted and
-  -- putting one into the other - makes a deck out of a card, which TTS
-  -- allows and the harness does not have to.
-  for _ = 1, count(d) - n do
-    d.takeObject({position = OFF, smooth = false,
-                  callback_function = function(o) putHome(o) end})
-  end
-  d.setPosition({NAP_X, 3, FINF_Z})
-  d.setRotation(FACEUP)
-end
-
--- The FINF setting, applied to a table that is already dealt.
---
--- The button only appears once NAP is on the table, so pressing it has
--- to move cards rather than set a number for a later setup to read:
--- take back whatever the last setting put out - off the FINF space AND
--- out of the Assignment deck, because Increase hides them in there -
--- and then deal the new setting into the deck as it now stands.
-function finfApply()
-  if STATE.game ~= 'NAP' then return false end
-  local asg = nil
-  for _, o in ipairs(getAllObjects()) do
-    if deckLabel(o.getName()) == 'Assignment'
-        and (asg == nil or count(o) > count(asg)) then
-      asg = o
-    end
-  end
-  if asg then
-    local strays = {}
-    -- contents(), because the Assignment deck can be down to its
-    -- last card by the end of a game, and a deck of one is a card.
-    for _, e in ipairs(contents(asg) or {}) do
-      if deckLabel(e.nickname) == 'FINF' then table.insert(strays, e.guid) end
-    end
-    for _, g in ipairs(strays) do
-      -- OUT ONTO THE TABLE, not home: deckOut gathers them from there
-      -- in a moment, and a trip through the bag is a trip something
-      -- can refuse.
-      if count(asg) > 1 then
-        asg.takeObject({guid = g, position = OFF, smooth = false})
-      end
-    end
-  end
-  Wait.frames(function()
-    finfOut(asg)
-    Wait.frames(function()
-      -- A card shuffled into a deck you are already drawing from has
-      -- to be lost in it, which the setup gets for free by dealing
-      -- FINF before it shuffles.
-      if asg and FINF_SET[STATE.finf][1] == 'Increase' then asg.shuffle() end
-    end, 10)
-  end, 10)
-  return true
-end
-
 -- The chosen Apprentice, on the table, the right way up.
 --
 -- SIX CHARACTERS ON THREE CARDS, so a choice is a card AND a side, and
@@ -3115,9 +3050,6 @@ function setupNAP()
   if STATE.tier >= 1 then
     step(function() moveN(deckOut('Following Setbacks', pad(4)), asg, 3) end)
   end
-  -- BEFORE THE SHUFFLE. On Increase the FINF cards go into this deck
-  -- and have to be lost in it.
-  step(function() finfOut(asg) end)
   step(function() if asg then asg.shuffle() end end)
 
   step(function()
@@ -3127,9 +3059,9 @@ function setupNAP()
     -- The Time Slots are a column UNDER THE ASSIGNMENT DECK, in their
     -- own order, because they are a clock and not a hand: Morning at
     -- the top.
-    column(deckOut('Time Slots', {ASSIGN_X, 3, FINF_Z}, FACEUP),
-           3, ASSIGN_X, FINF_Z, FACEUP, NAP_GAP)
-    napSnaps(3, FINF_Z, NAP_GAP)
+    column(deckOut('Time Slots', {ASSIGN_X, 3, NAP_ROW_Z}, FACEUP),
+           3, ASSIGN_X, NAP_ROW_Z, FACEUP, NAP_GAP)
+    napSnaps(3, NAP_ROW_Z, NAP_GAP)
     -- LOCKED ONCE THEY HAVE LANDED. The clock is the one thing on this
     -- table that never moves, and three cards that cannot be nudged
     -- are three cards an Assignment cannot be dropped on top of by
@@ -3180,14 +3112,10 @@ function setupNAP()
         ' Take all 17 dice and work the Morning Time Slot first.' ..
         ' The Final Exams stay in the bag until you reach them.' ..
         (STATE.tier >= 2 and ' TIER II: the 4 Imposter Tasks are in, and one Credit Task of each subject came out.' or '') ..
-        ' Completed Assignments pile under the FINF card at End of Day.' ..
+        ' Completed Assignments pile down the right at End of Day.' ..
         (STATE.tier >= 3 and (' TIER III: the Devious Opportunities replaced the base' ..
          ' six, and four of them BANK - keep the card and spend it at the' ..
-         ' Final Exam. The pile under the discard is for those.') or '') ..
-        ' FINF ' .. FINF_SET[STATE.finf][1] .. ' ' .. FINF_SET[STATE.finf][2] ..
-        (FINF_SET[STATE.finf][1] == 'Increase'
-         and ' -- those cards are shuffled into the Assignment deck.'
-         or ' -- those cards are face-up under the Apprentice, one use each.'))
+         ' Final Exam. The pile under the discard is for those.') or ''))
   end)
   run()
 end
@@ -3914,8 +3842,7 @@ end
 -- "Discard unresolved Assignments and exhaust their stored dice"
 -- (rules/nap.html, Leaving the apprenticeship). The clock has stopped,
 -- the deck is finished with either way - you sit the exam when you
--- reach your goal OR when the deck runs out - and FINF is explicitly
--- not used during the Final Exam, in either direction.
+-- reach your goal OR when the deck runs out.
 --
 -- THE COMPLETED CREDITS PILE STAYS, and it is the one a tidy-up would
 -- reach for first: it is face-up, it is finished with, and it is the
@@ -3933,7 +3860,6 @@ function napExamBoxes()
     box(DECK_X + k * ASSIGN_PITCH, ROW_CHAR)  -- the two it revealed
   end
   box(NAP_DISCARD_X, ROW_CHAR)                -- the one you did not take
-  box(NAP_X, FINF_Z)                          -- the FINF cards
   -- THE TIME SLOT CARDS STAY OUT, 2026-11-30, Jon's call. They used
   -- to go back in the box with everything else, and the exam then had
   -- no shape on the felt at all - three cards in a row above, on the
@@ -4084,8 +4010,7 @@ function startExam()
               FACEDOWN)
   end)
   step(function()
-    say('FINAL EXAM. The Assignment deck and FINF are back in the box' ..
-        ' -- FINF is not used in the exam, in either direction.' ..
+    say('FINAL EXAM. The Assignment deck is back in the box.' ..
         ' THE TIME SLOTS STAY OUT: one exam lies face-down in the' ..
         ' first space of each, so Morning, Afternoon and Evening name' ..
         ' the three you sit. The Completed Credits pile stays out: it is the' ..
@@ -4838,10 +4763,6 @@ function refreshPanel()
   if CHAR_LIST[g] then
     btn(CHAR_WORD[g] .. '  ' .. charOf(g).name, 'btnChar', -2.44, 0.00, 1240)
   end
-  if g == 'NAP' then
-    btn('FINF  ' .. FINF_SET[STATE.finf][1] .. ' ' ..
-        FINF_SET[STATE.finf][2], 'btnFinf', 0.70, 0.00, 940)
-  end
   -- ONE WAY TO CHOOSE A CHARACTER, not two.
   --
   -- Keep 1/2/3 used to stand here beside the character button: it took
@@ -4895,9 +4816,9 @@ function btnTier()
       '. Press a setup button to deal it.')
 end
 
--- THE ONE THAT ACTS AT ONCE. The difficulty, the tier and FINF all
--- change what a setup will deal; this changes what is on the table, so
--- it deals the card as well as recording the choice.
+-- THE ONE THAT ACTS AT ONCE. The difficulty and the tier change what a
+-- setup will deal; this changes what is on the table, so it deals the
+-- card as well as recording the choice.
 function btnChar()
   local game = STATE.game
   local t = CHAR_LIST[game]
@@ -4908,22 +4829,6 @@ function btnChar()
   showChar(game)
   say(CHAR_WORD[game] .. ': ' .. a.name .. ' -- card ' .. a.card .. ', ' ..
       (a.back and 'back' or 'front') .. ' side.')
-end
-
--- IT ACTS AT ONCE TOO, now that it only appears once NAP is dealt.
--- It used to set a number for the next setup to read, which is how
--- Jon came to press Set up NAP a second time - and the second setup
--- was the thing that was broken.
-function btnFinf()
-  STATE.finf = (STATE.finf % #FINF_SET) + 1
-  refreshPanel()
-  local s = FINF_SET[STATE.finf]
-  local many = s[2] > 1 and 's' or ''
-  local live = finfApply()
-  say('FINF: ' .. s[1] .. ' ' .. s[2] .. ' -- ' .. s[2] .. ' FINF card' ..
-      many .. (s[1] == 'Increase' and ' shuffled into the Assignment deck.'
-               or ' face-up to spend, one use each.') ..
-      (live and '' or ' Press Set up NAP to deal it.'))
 end
 
 function splPlus() bump('splices', 1, 'Splices') end

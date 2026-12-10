@@ -66,20 +66,28 @@ DECKS = [
     # 9 wide for the same reason as NAP_Tasks above.
     dict(key='NAP_FinalExams', count=12, w=9, h=2, back='CardBack_NAP_FinalExam',
          land=True, game='NAP', label='Final Exams', card='Final Exam'),
-    # 3 Time Slots + 3 FINF share ONE 6x1 sheet and need TWO backs, so they
-    # are two TTS decks over the same face: a TTS deck carries exactly one
-    # BackURL. The Slots are laid out face up and want the Time Slot back;
-    # the FINF cards are shuffled into the Assignment deck and want its
-    # back, and with one deck for both the Slots were getting the wrong one.
-    # `sheet` points both at NAP_SlotsFINF_TTS.png and `first` is the offset
-    # into its six cells - w and h stay the WHOLE grid, because NumWidth is
-    # how TTS slices the image.
+    # THREE CARDS OFF A SIX CELL SHEET, and that is deliberate.
+    #
+    # NAP_SlotsFINF_TTS.png is 3 Time Slots then 3 FINF cards. FINF WAS
+    # TAKEN OUT OF THE GAME 2026-12-10 and the mod no longer deals it, but
+    # the generator still prints the sheet whole, so this entry takes the
+    # first three cells and leaves the rest unaddressed: `count` is what
+    # TTS puts in the deck while `w` and `h` stay the WHOLE grid, because
+    # NumWidth is how TTS slices the image.
+    #
+    # NOT REPACKED TO A 3x1 SHEET ON PURPOSE. The overlays are named by
+    # content hash, so re-rendering this one would rename it and the mod
+    # would ask jsdelivr for a file that is not on main - see AGENTS.md.
+    # Leaving the bytes alone costs three card faces nothing addresses and
+    # keeps this change inside the rules and the script.
+    #
+    # It is also why `sheet` and `first` exist at all: until 2026-12-10
+    # this was TWO decks over one face, because the Slots want the Time
+    # Slot back and FINF wanted the Assignment back to hide in that deck,
+    # and a TTS deck carries exactly one BackURL.
     dict(key='NAP_Slots', sheet='NAP_SlotsFINF', count=3, first=0, w=6, h=1,
          back='CardBack_NAP_TimeSlot', land=True, game='NAP',
          label='Time Slots', card='Time Slot'),
-    dict(key='NAP_FINF', sheet='NAP_SlotsFINF', count=3, first=3, w=6, h=1,
-         back='CardBack_NAP_Assignment', land=True, game='NAP',
-         label='FINF'),
     # ---- AoS -------------------------------------------------------------
     dict(key='AoS_Technicians', count=3, w=3, h=1, back='unique', land=True,
          game='AoS', label='Technicians', card='Technician'),

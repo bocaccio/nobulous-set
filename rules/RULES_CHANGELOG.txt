@@ -1,3 +1,44 @@
+2026-12-10  NAP: FOLLOWING IN NOBULOUS' FOOTSTEPS IS OUT OF
+            THE GAME, IN BOTH DIRECTIONS
+THE THREE FINF CARDS, THE SETUP STEP THAT CHOSE A SETTING AND THE WHOLE
+SECTION ARE GONE.  NAP has one dial again: the difficulty level, which is
+the Credit goal and the Setbacks in the deck.
+
+WHY: IT WAS A SECOND DIAL THAT SAID WHAT THE FIRST ONE ALREADY SAID.
+Measured 2026-12-10 over 936,000 games, Increase 1 is worth -2.4 at
+Standard where ONE EXTRA SETBACK is worth about -5 - so the Increase half
+was a half-Setback with three printed cards, a rules section and a space
+on the table attached, on an axis the difficulty level already owns.  The
+Reduce half barely registered: its entire range, from removed to Reduce
+3, spans about three points, against the six and a half the Increase half
+spans on its own.
+
+AND REDUCE WAS HARDLY EVER PLAYED.  At the shipped setting a Reduce card
+was spent in 10.9% of games at Standard, 6.5% at Easy and 14.1% at the
+hard end - nine games in ten it sat face-up and did nothing.  At Reduce 3
+only about a tenth of the dealt cards were used at all.
+
+WHAT IT COSTS: about a point, everywhere.  -1.1 / -1.4 / -0.7 / -0.9
+solo, and no NRJ tier worse than -1.9 in any cell.  The ladder without it
+reads 64.6 / 50.4 / 40.9 / 21.3, which is mean |off| 2.10 against the
+difficulty peg where Reduce 1 sat at 2.57 - STANDARD LANDS DEAD ON 50.4.
+Taking FINF out gave back nearly all the level cost of the morning's
+colour-rule change, and cost shape: 10.0 against 10.6.
+
+READ THE 10.9% AS A FLOOR, NOT A CEILING.  simulation/nap.py never played
+the printed Reduce - it removes only a card already on its DEMAND side,
+only at the instant a roll fails to complete it, and never a Setback,
+while the card printed "remove a non-Final-Exam card", which includes a
+base Setback, and a base Setback LOCKS THE ROW.  The strongest use of the
+power was one the model could not make, so the card as printed was always
+worth more than any figure measured here.  That gap is why the decision
+rested on the Increase half and the Setback axis rather than on Reduce's
+own number.
+
+THE ROW CAP DID NOT GO WITH IT.  Four Assignments to a Time Slot is still
+the cap; the Skulls box is simply the only place that prints the number
+now, since the sentence that used to carry it was FINF Increase's.
+
 2026-12-10  NAP: THE COLOR RULE IS A TOLL ON TAKING UP AN
             ASSIGNMENT, NOT ON EVERY ROLL SPENT ON IT
 ONCE A CARD HOLDS STORED PROGRESS, ANY COMMITTED DIE MAY ADD SUCCESSES TO

@@ -805,7 +805,7 @@ DECK_ROT = (0, 180, 180)
 # Hold Alt over a Lab Rat and it came up on its side: the preview turns
 # every card's long edge vertical, so the eleven landscape decks - the
 # Rats, the Technicians, the Imposters, every NAP Task, Opportunity,
-# Setback, Final Exam, Time Slot and FINF card, and NRJ's Imposter
+# Setback, Final Exam and Time Slot, and NRJ's Imposter
 # Tasks, Following Setbacks and Devious Opportunities - were read with
 # your head tilted.
 #
@@ -1024,7 +1024,8 @@ def build_deck(d, deck_id, pos):
     # different slices of it, which is how a sheet whose cards need two
     # different backs is shipped: a TTS deck carries exactly one BackURL.
     # TTS addresses a card as deck_id * 100 + its index in the grid, so the
-    # offset is all that is needed. See NAP_Slots / NAP_FINF in decks.py.
+    # offset is all that is needed. See NAP_Slots in decks.py, which takes
+    # three cells of a six cell sheet.
     sheet = d.get('sheet', d['key'])
     first = d.get('first', 0)
     face = url(sheet + '_TTS.png')
@@ -1439,7 +1440,7 @@ def notebook():
          "          Specimens into the 16 Splices.\n"
          "  NAP  -- builds the Assignment deck: 26 Tasks + 6 Opportunities\n"
          "          + your difficulty's Setbacks, shuffled together, with\n"
-         "          Morning active and one FINF card drawn.\n"
+         "          Morning the active Time Slot.\n"
          "  AoS  -- builds the 10-card Program deck from your\n"
          "          difficulty's mix of Routine / Specialized /\n"
          "          Unstable / Volatile, shuffles the\n"
@@ -1676,18 +1677,10 @@ def notebook():
          "discard the top Assignment card ignoring all of its text, effects\n"
          "and Skulls, then recover exhausted dice equal to your REC.\n\n"
          "SKULLS resolve only on Assignments YOU chose. Ignore them on cards\n"
-         "added by another Skull, by FINF, or by a forced replacement. If a\n"
+         "added by another Skull or by a forced replacement. If a\n"
          "Skull would add a card while the slot already holds 4, add nothing\n"
          "and instead rotate the Skull-generating Assignment to its Demand\n"
          "side once; further blocked Skulls do nothing.\n\n"
-         "FINF is a second dial, independent of difficulty, set once and kept\n"
-         "for the whole game. INCREASE 1-3 shuffles that many FINF cards into\n"
-         "the deck: a drawn one adds an Assignment from the top of the deck to\n"
-         "the matching Time Slot, ignoring that card's Skulls and never\n"
-         "passing 4 in one row. REDUCE 1-3 keeps them face-up, one use each:\n"
-         "spend the card numbered for the ACTIVE slot to remove a\n"
-         "non-Final-Exam card from it, exhausting every die stored on it.\n"
-         "FINF is not used during the Final Exam, in either direction.\n\n"
          "DIFFICULTY is the Credit goal and the Setbacks in the deck:\n"
          "  Easy 3 and 2   Standard 4 and 3   Hard 5 and 3   Nobulous 7 and 5\n"
          "EVERY LEVEL PLAYS WITH AT LEAST TWO SETBACKS, and the campaign adds\n"
