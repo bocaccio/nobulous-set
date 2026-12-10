@@ -15,8 +15,23 @@ Read `HANDOFF.md` and `README.md` before making changes.
   2026-11-25 and is NOT an owner of any rule. Do not update it when a rule,
   a card or a ladder changes, and do not bump its `?v=` token. The table is
   where the game is played now; keeping a fourth interface current for every
-  rule was work for something nobody used. It still runs, and what it plays
-  is the game as it stood that day.
+  rule was work for something nobody used. What it plays is the game as it
+  stood that day, and IT NO LONGER RUNS WHOLE: its NAP Time Slots deck
+  renders nothing as of 2026-12-10, because `suite.js` names
+  `NAP_SlotsFINF_TTS.png` for the Time Slot sprites and not only for FINF,
+  and that sheet went when the FINF cards did. Expect more of this. The
+  lab hardcodes sheet names and cell counts that `deploy.py --prune`
+  deletes the moment a deck is renamed or dropped, so any such change
+  takes another of its decks with it.
+
+  IT WAS NOT PROTECTED, deliberately. Keeping that sheet would need a
+  literal filename inside `EXTRA_IMAGES = _tts_images()`, which is
+  derived from the mod precisely so a dropped deck needs no edit here -
+  `deploy.py` says that is what makes `--prune` safe - plus an
+  `ASSET_KEEP` entry against that tuple's own written advice. A broken
+  deck in the one surface this project decided not to maintain is the
+  cheaper of the two. If you ever do want a sheet kept, put it in a new
+  named keep-list with the reason attached rather than in `_tts_images()`.
 - `images/` and the card/rule copies under `playtest/dist/assets/` are generated
   or deployment output. Do not treat copied assets as masters.
 
