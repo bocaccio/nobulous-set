@@ -1,3 +1,55 @@
+2026-12-10  BAT: THE WAKE-UP CARD WAS IN NO PRINT-AND-PLAY,
+            AND THE TIME SLOT BACK STILL NAMED FINF
+THE SET PRINTS 248 CARDS NOW.  It has been a 248-card set since the FINF
+cards came off the sheet this morning - the entry below says so - but the
+print-and-play files only ever held 247 of them, because BAT_WakeUp was
+not in pack.py's deck list.  The BAT file printed 57 cards for a 58-card
+game, and the card it left out is the one the Lab Phase ends on.
+
+HOW IT HID: pack.py WAS NOT A REGISTRY.  check_app_sync.py compared the
+five places a deck is registered - the generator's own table, the
+rendered sheet, CARD_MANIFEST.txt, tts/decks.py and the lab's catalog -
+and BAT_WakeUp was right in all five.  The sixth place, the list that
+decides what a player can PRINT, was not one of them, so every check
+passed while the card existed everywhere except on paper.  rules/bat.html
+has promised "20 Experiment cards and 1 Wake-Up card" the whole time.
+
+IT HAD HAPPENED BEFORE.  The Prototyrant Systems cards were rendered,
+registered and unprinted in the same way, and the commit that added them
+to pack.py did nothing to stop the next one.  pack.py is in the registry
+comparison now, both ways round: a deck that is rendered but not packed
+fails, and a stem that is packed but is not a deck fails.  The check
+reads the list with literal_eval rather than looking for the name in the
+file, because pack.py now carries a comment naming the very deck the
+check is about - a substring predicate would pass on the comment alone.
+
+AND THE TIME SLOT BACK SAID "TIME SLOT - FINF".  That back was shared:
+the sheet was three Time Slots and then three FINF cards, so the subtitle
+had to name both.  FINF went this morning and the subtitle did not.  It
+reads "Time Slot" now, the way every other back in the set names its own
+deck and nothing else.  Nothing else about the card moved - the colour is
+the same #9f3f23 - but the image is new bytes, so the mod's baked URL
+moved with it and the mod was rebuilt.
+
+WHAT WAS AUDITED TO FIND IT.  Every page of all four print-and-play files
+was rasterised and all 496 cells matched against the card the pack order
+puts there: 248 fronts and 248 backs, the back pages mirrored for a
+long-edge flip, and the cells that should be empty confirmed empty.  All
+thirteen card backs were measured off their own PNGs rather than read out
+of the source - each is the colour its make_back call declares, and the
+four family backs are their family's ACCENT.  Rebuilding all four card
+families from scratch rewrote two images out of 57, which is the other
+half of the same answer: the shipping trees were already what the
+generators say.
+
+THREE CLAIMS THE AUDIT FOUND AND DID NOT TOUCH, because they are wording
+rather than a build.  README.md still advertises 60 / 57 / 51 / 74 cards
+against the real 58 / 56 / 54 / 80.  aos.html's components say "6
+Experimental Technician cards" where there are three double-sided cards
+carrying six Technicians - the thing nap.html words correctly for its
+Apprentices one line at a time.  And nrj.html's components add up to 75,
+because the five Imposter cards are not in the list.  Jon's call.
+
 2026-12-10  NAP: FOLLOWING IN NOBULOUS' FOOTSTEPS IS OUT OF
             THE GAME, IN BOTH DIRECTIONS
 THE THREE FINF CARDS, THE SETUP STEP THAT CHOSE A SETTING AND THE WHOLE

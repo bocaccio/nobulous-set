@@ -2211,6 +2211,22 @@ cat = json.loads(text("playtest/dist/catalog.json"))
 tts_src = text("tts/decks.py")
 man = text("CARD_MANIFEST.txt")
 man = man[man.index("DECK SHEETS AND BACKS"):man.index("CARD BACKS")]
+# AND pack.py IS THE SIXTH PLACE, from 2026-12-10. It was not in this
+# comparison before, and that is how BAT came to ship a 58-card game as
+# 57 printed cards: BAT_WakeUp was in the generator, CARD_MANIFEST.txt,
+# tts/decks.py and the catalog, so every registry above agreed, and the
+# one list that decides what a player can PRINT was not a registry. It
+# had already happened to the Prototyrant Systems cards, which got a
+# commit of their own to add them here, and nothing caught either.
+# LITERAL_EVAL, NOT A SUBSTRING. `key in text("generator/pack.py")`
+# would be satisfied by a stem named in a comment there - and this file
+# now holds such a comment, so that predicate would pass for a deck
+# pack.py prints nothing of. The list itself is read.
+_pg = next(n.value for n in ast.parse(text("generator/pack.py")).body
+           if isinstance(n, ast.Assign)
+           and getattr(n.targets[0], "id", None) == "GAMES")
+_packed = {stem for decks in ast.literal_eval(_pg).values()
+           for stem, _label in decks}
 for game in sorted(cat):
     for d in cat[game]["decks"]:
         key = d["sheet"].replace("_TTS.png", "")
@@ -2264,6 +2280,15 @@ for game in sorted(cat):
               bool(row) and (int(row.group(1)), int(row.group(2)),
                              row.group(3) == "landscape")
               == (cols, rows, d["landscape"]))
+        check("  %s is printed in a print-and-play" % key, key in _packed)
+
+# AND THE OTHER WAY ROUND: a stem in pack.GAMES that is not a deck
+# prints nothing and says so only in PNP_CONTENTS.txt, as a MISSING
+# line nobody reads. A rename on one side alone fails here instead.
+_cat_keys = {d["sheet"].replace("_TTS.png", "")
+             for _g in cat for d in cat[_g]["decks"]}
+check("  every deck pack.py prints is a deck that exists",
+      not (_packed - _cat_keys), "not decks: %r" % sorted(_packed - _cat_keys))
 
 print()
 print("BAT - rules and app")

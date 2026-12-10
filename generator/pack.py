@@ -29,6 +29,18 @@ from gen import OUT, paginate, pnp_layout, stamp, write_pnp
 GAMES = {
     'BAT': [
         ('BAT_Encounters', 'Encounters'),
+        # THE WAKE-UP SITS NEXT TO THE DECK IT HIDES IN, and it was in no
+        # print-and-play at all until 2026-12-10. It is rendered on the
+        # Experiment back exactly so it cannot be told from one face
+        # down, and it was registered in every place a deck is
+        # registered - the generator, CARD_MANIFEST.txt, tts/decks.py and
+        # the lab's catalog - except this list, which is the only one
+        # that decides what a player can PRINT. So every registry check
+        # passed while BAT shipped 57 cards for a 58-card game, and the
+        # card the Lab Phase ends on was not among them. The same
+        # omission had already happened once, to the Prototyrant Systems
+        # cards; check_app_sync.py now compares this list too.
+        ('BAT_WakeUp', 'Wake-Up'),
         ('BAT_Upgrades', 'Splices'),
         ('BAT_Specimens', 'Specimens'),
         ('BAT_TyrantAttacks', 'Tyrant Attacks'),
