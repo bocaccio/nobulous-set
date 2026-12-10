@@ -823,12 +823,28 @@ check("the mod deals the ladder nap.LEVELS plays",
       _want_diff in text("tts/lua.lua"), _want_diff)
 check("the mod's NAP quick reference prints that same ladder",
       _want_ref in text("tts/build_mod.py"), _want_ref)
-# And the setup step restates the four counts in prose, so it drifts too.
-check("rules/nap.html's setup step restates the same four counts",
-      "%d, %d, %d or %d of the 6" % tuple(
-          sn["LEVELS"][k][1]
-          for k in ("Easy", "Standard", "Hard", "Nobulous"))
-      in text("rules/nap.html"))
+# AND THE SETUP STEP NO LONGER RESTATES THE FOUR SETBACK COUNTS,
+# 2026-12-10, at Jon's call: the step now says "Setbacks corresponding to
+# your selected difficulty level - see the Difficulty table below" and the
+# check that pinned "2, 3, 3 or 5 of the 6" to nap.LEVELS is retired with
+# it. THIS IS A DELETION AND NOT A DILUTION, which is worth being exact
+# about, because a check removed quietly is how a number starts drifting.
+#
+# WHAT IS GIVEN UP: the prose copy is gone, so the book says the counts in
+# ONE place. That is the point - there is no second copy left to drift.
+# WHAT STILL HOLDS THE COUNTS: step a Setback count in nap.LEVELS and
+# SEVEN checks fail. Measured the day this one was retired, not assumed,
+# and listed because the number is the whole argument for retiring it:
+#   * the Setbacks per level agree in nap.py and the rules
+#   * the mod deals the ladder nap.LEVELS plays
+#   * the mod's NAP quick reference prints that same ladder
+#   * rules/nrj.html names the Tier I split each rung really gets
+#   * every shipped rulebook PDF prints the current ladder
+#   * tts/lua.lua NAP_DIFF matches nap.LEVELS
+#   * the TTS notebook prints NAP's Credit goal per difficulty
+#
+# THE CREDIT GOALS ARE A DIFFERENT MATTER and their prose copy SURVIVES in
+# the same Setup step, so the check below stays exactly as it was.
 # ...AND THE FOUR CREDIT GOALS IT NAMES IN THE SAME BREATH, which had no
 # check at all until 2026-11-27. Every check above reads the goals out of
 # the difficulty TABLE, where they key the Setback comparison, and the
@@ -2877,13 +2893,17 @@ else:
     # out of date. A check that cannot fail is worse than no check.
     _pdf_stale = []
     _want_pdf = {
+        # ONE CLAIM SINCE 2026-12-10, NOT TWO. The second was the Setup
+        # step's prose copy of the Setback counts - "2, 3, 3 or 5 of the
+        # 6" - which Jon removed from the book that day; see the note at
+        # the retired check beside the ladder comparisons. The claim that
+        # remains is the DIFFICULTY TABLE, all four Credit/Setback pairs
+        # derived from nap.LEVELS, so the shipped PDF is still pinned to
+        # the ladder the model plays and a stepped count still fails here.
         "NAP_Rulebook.pdf": [
             " ".join("%s %d Credits %d" % (l, sn["LEVELS"][l][0],
                                            sn["LEVELS"][l][1])
                      for l in ("Easy", "Standard", "Hard", "Nobulous")),
-            "%d, %d, %d or %d of the 6" % tuple(
-                sn["LEVELS"][l][1]
-                for l in ("Easy", "Standard", "Hard", "Nobulous")),
         ],
         "NRJ_Campaign_Supplement.pdf": [
             "Easy 3 Following and %d base, Standard 3 and %d, Hard 3 and "
@@ -5820,10 +5840,22 @@ check("an Apprentice starts NAP at the stats its own card prints",
       and "NAP_START = %d" % sn["HP_START"] in _lua
       and "NAP_REC_START = %d" % sn["REC_START"] in _lua
       and "setMarker('Recovery', sx[3], STAT_Z, NAP_REC_START)" in _lua
-      and "is out at %d HP / %d STR / %d REC" % _stats in _lua
-      and "All six begin at <b>%d HP / %d STR / %d REC</b>" % _stats
-      in text("rules/nap.html"),
+      and "is out at %d HP / %d STR / %d REC" % _stats in _lua,
       "model says %d HP / %d STR / %d REC" % _stats)
+# THE BOOK'S SETUP SENTENCE LEFT THIS CHECK ON 2026-12-10, at Jon's call:
+# "All six begin at 2 HP / 2 STR / 3 REC" is no longer printed in Setup,
+# which now says only "Choose an Apprentice." FIVE OWNERS REMAIN and all
+# five are still asserted above - the card literal in build_nap.py,
+# NAP_START and NAP_REC_START in lua.lua, the marker the mod stands on the
+# Recovery die, and the sentence the mod says. Only the sixth, the book's
+# prose, is gone.
+#   BE CLEAR ABOUT WHAT THAT COSTS, because this check is the one with a
+# history: REC rose to 3 on 2026-11-25 and this was the only thing in the
+# suite carrying the old value. The stats are still DERIVED from the model
+# here, so they cannot drift from it - what is no longer guarded is
+# narrower than it looks, namely a player reading Setup and finding no
+# stats at all. The Apprentice cards print them, which is where a player
+# looks anyway.
 # ONE DROP FOR ALL THREE GAMES. NAP, AoS and the Imposter scenario all
 # stand their character in the same corner and all three print their
 # stats on it, so the row of dice under it is one rule measured from
