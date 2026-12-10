@@ -1419,6 +1419,52 @@ check("REC recovers at End of Day and nowhere else",
       and _says("Then recover exhausted dice equal to your <b>REC</b>")
       and sn.get("REC_AT_END_OF_DAY") is True,
       "REC_AT_END_OF_DAY = %r" % (sn.get("REC_AT_END_OF_DAY"),))
+
+# THE COLOUR RULE'S GATE LIFTS ON STORED PROGRESS, 2026-12-10 - and
+# NOTHING IN THIS SUITE PINNED THE COLOUR RULE AT ALL until that day. The
+# book was rewritten that morning and the five checks that failed were all
+# about OTHER sentences; the rule the whole game turns on could be moved
+# without a single failure, because the dial lived in simulation/nap.py and
+# no check had ever asked the book what it printed. Three owners carry it
+# now: the dial, rules/nap.html and the mod's notebook.
+#
+# THE PAIR IS THE RULE, so both halves are pinned. "Without stored
+# progress" needs the legal die; "with stored progress" does not. Pinning
+# only the second would pass on a book that had quietly dropped the first,
+# which is the colour rule gone altogether.
+check("the colour rule's gate lifts on stored progress, book and model",
+      sn.get("STORED_WAIVES_COLOR") is True
+      and _says("To <b>complete an Assignment without stored progress</b>,"
+                " the successes you apply must include a die matching its"
+                " color dot, Red (as wild), or two successful dice of"
+                " another color.")
+      and _says("To <b>complete an Assignment with stored progress</b>, you"
+                " may add successes for any committed dice to the card.")
+      and "complete an Assignment or store progress on it" not in _napflat,
+      "STORED_WAIVES_COLOR = %r" % (sn.get("STORED_WAIVES_COLOR"),))
+# AND IT IS COUNTED AT THE CALL SITES, not looked up by name. The commit
+# side refuses before the roll is ever made - commit_for returns [] with no
+# legal lead in the pool - so a lift applied only after the roll leaves the
+# card exactly as stranded as before, and a check that merely found the
+# dial defined would have passed on that half-change.
+#
+# AND card.stored, NEVER card.stored_dice: a roll whose successes miss the
+# colour banks nothing and still locks its dice, so keying on the dice
+# would open the gate after one illegal roll - more generous than the book,
+# whose store rule still demands a legal die to bank anything at all.
+_napsrc = text("simulation/nap.py")
+check("...and the model lifts it at both sites, the commit and the roll",
+      _napsrc.count("STORED_WAIVES_COLOR and card.stored") == 2
+      and "STORED_WAIVES_COLOR and card.stored_dice" not in _napsrc,
+      "%d call site(s), stored_dice keyed: %r"
+      % (_napsrc.count("STORED_WAIVES_COLOR and card.stored"),
+         "STORED_WAIVES_COLOR and card.stored_dice" in _napsrc))
+check("...and the mod's notebook teaches the lift as well",
+      "ONCE A CARD HOLDS STORED PROGRESS THE GATE IS PAID"
+      in text("tts/build_mod.py")
+      and "complete a card or store progress on it"
+      not in text("tts/build_mod.py"),
+      "tts/build_mod.py still prints the gate-on-every-roll colour rule")
 # THE SPECIAL RECOVERY AGE RULE, 2026-11-25. The complaint it answers is
 # Jon's: "I know I will get back all purple at the end of afternoon. Let me
 # roll them all now." The Primary's dot used to name the NEXT slot's

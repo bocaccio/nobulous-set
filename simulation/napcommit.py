@@ -4,19 +4,37 @@ The proposed rule: "anytime you attempt to complete a card with stored
 progress, you must commit a die (or wild) corresponding to the color - the
 commitment is not a one time deal."
 
+AND THE RULE WENT THE OTHER WAY ON 2026-12-10, so everything below is the
+state of the game on 2026-11-25 and not the state of it now. rules/nap.html
+now prints the colour rule as a toll on TAKING UP an Assignment rather than
+on every roll spent on it - "to complete an Assignment with stored progress,
+you may add successes for any committed dice to the card" - and
+nap.STORED_WAIVES_COLOR plays it, at the commit side as well as the
+success side. THE PROPOSAL MEASURED HERE WAS THE EXACT OPPOSITE OF THAT,
+and the answer this file gives it - that it was already the rule - was true
+the day it was written. Every figure below was measured through the old
+gate, and False on that dial restores it.
+
 THE FIRST FINDING IS THAT THIS IS ALREADY THE RULE on the main path, in all
 three owners that enforce anything, so most of the proposal is a no-op:
 
   * rules/nap.html prints it per application - "to complete an Assignment
     or store progress on it, the successes you apply must include a die
     matching its color dot, Red, or two successful dice of another color".
+    THAT SENTENCE IS GONE as of 2026-12-10 and the book now splits it in
+    two, one clause for a card with stored progress and one for a card
+    without.
   * nap.py checks it against THIS roll: commit_for leads with a matching
     die from the available pool, and the success-side check reads only
     `take` and `results`. Stored dice are never consulted.
   * suite.js checks `successful`, the dice selected for this application.
 
-So a card holding four stored successes and needing one more cannot be
-finished with an off-colour die today. Where the commitment IS bought once
+So a card holding four stored successes and needing one more could not be
+finished with an off-colour die on the day this was measured. As of
+2026-12-10 it CAN: that is precisely what STORED_WAIVES_COLOR changed, and
+the reason is the one this proposal could not answer - a pool that cannot
+produce the colour again leaves a card you have already paid for
+untouchable, with your own progress stranded on it. Where the commitment IS bought once
 and kept is three narrower places, and only the third can move a number:
 
   1. REWARD-ADDED DICE. rules/nap.html, on Sharpen the Surgical Implements

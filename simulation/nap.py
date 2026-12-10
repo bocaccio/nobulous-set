@@ -965,6 +965,42 @@ ABILITIES = {"Prodigy": "wild_one", "Slacker": "discard",
 # 2026-11-06 was measured through.
 COLOR_RULE_ON_SUCCESS = True
 
+# ...AND THE GATE LIFTS ONCE THE CARD HOLDS PROGRESS, 2026-12-10.
+# rules/nap.html now prints the colour rule as a toll on TAKING UP an
+# Assignment and not on every roll you spend on it: "to complete an
+# Assignment with stored progress, you may add successes for any committed
+# dice to the card". The reason is Jon's and the old rule could not answer
+# it - without this you have to find the colour again merely to keep
+# working a card you have already paid for, and a pool that cannot produce
+# it leaves the card untouchable with your own progress stranded on it.
+#
+# IT IS KEYED ON card.stored, THE SUCCESSES BANKED, AND NEVER ON
+# card.stored_dice. A roll whose successes miss the colour applies nothing
+# and still locks its dice to the card, so a card can sit there holding
+# stored DICE and zero progress - and keying on the dice would let one
+# illegal roll open the gate for good, which is more generous than the
+# book, whose store rule still demands a legal die to bank anything at all.
+#
+# TWO SITES, because the commit side refuses first. commit_for returns []
+# when the pool holds no matching die, no Red, no pair and no wild coupon,
+# which is upstream of the check below and is the stranding itself;
+# relaxing only the check would leave the card unworkable. What changes
+# there is the REFUSAL and not the preference - the policy still leads with
+# the dot when it holds one, so a card with a legal lead available is
+# committed to exactly as before.
+#
+# SO THE LOOSENING IS TWO THINGS, both of them wanted: a stored card
+# accepts successes when its colour die missed, which is the rule as
+# printed, and a stored card is never unworkable for want of a lead, which
+# is the complaint. Required Effort still constrains the ROLL in the book -
+# one legal commitment somewhere, waived when none is possible - and this
+# model works one card per Strategy roll, so the two rules collapse
+# together here and the waiver is what the commit side now plays.
+#
+# False restores the gate-on-every-roll rule every figure published before
+# 2026-12-10 was measured through.
+STORED_WAIVES_COLOR = True
+
 # STARTING STATS, printed on every Apprentice card and the same 2/2/2 for
 # all six. Dials because the Special Recovery age rule of 2026-11-25 takes
 # dice INCOME away, and REC is the other income in the game: they are the
@@ -1657,9 +1693,15 @@ class Game(object):
     def commit_for(self, card):
         """Pick dice for one Assignment, honoring the color rule.
 
-        To complete or store, the successes must include a die matching the
-        card's dot, Red as wild, or two dice of one other color. The policy
-        leads with a matching die when it holds one.
+        To complete a card FROM NOTHING, or to store progress on it, the
+        successes must include a die matching the card's dot, Red as wild,
+        or two dice of one other color. The policy leads with a matching
+        die when it holds one.
+
+        ONCE THE CARD HOLDS PROGRESS THERE IS NO LEAD LEFT TO FIND - see
+        STORED_WAIVES_COLOR, 2026-12-10. What that dial removes here is
+        the REFUSAL and not the preference: a card with a legal lead
+        available is still committed to exactly as it was before.
         """
         want = DOT_COLOR[card.dot]
         pool = pick_order(self.available, self.rng)
@@ -1683,11 +1725,18 @@ class Game(object):
                     pool.remove(c)
                     break
             else:
+                # THE CARD ALREADY HOLDS PROGRESS, so there is no lead left
+                # to find - see STORED_WAIVES_COLOR. Take the best die and
+                # let the margin loop below fill in behind it. Tried before
+                # the coupon: a card past the gate must not spend one.
+                if STORED_WAIVES_COLOR and card.stored and pool:
+                    take.append(pool.pop(0))
                 # "One die counts as any color" - take the best single die.
-                if not (pool and self.spend_coupon("wild")):
+                elif not (pool and self.spend_coupon("wild")):
                     return []
-                self.wild_used = True
-                take.append(pool.pop(0))
+                else:
+                    self.wild_used = True
+                    take.append(pool.pop(0))
         # Aim one expected success past the requirement. Committing to exactly
         # the remaining need finishes only about half the time, and a roll that
         # falls short locks its dice onto the card as stored progress - so
@@ -2028,7 +2077,13 @@ class Game(object):
             # see COLOR_RULE_ON_SUCCESS. A roll whose successes do not carry
             # the card's colour applies nothing; the dice still lock to it as
             # stored progress, exactly as a roll that falls short does.
-            if COLOR_RULE_ON_SUCCESS and got and not self.wild_used:
+            #
+            # UNLESS THE CARD ALREADY HOLDS PROGRESS - see
+            # STORED_WAIVES_COLOR. card.stored is read BEFORE this roll's
+            # successes are banked below, so the gate lifts on progress
+            # earned by an EARLIER roll and never on this one's.
+            if (COLOR_RULE_ON_SUCCESS and got and not self.wild_used
+                    and not (STORED_WAIVES_COLOR and card.stored)):
                 want = DOT_COLOR[card.dot]
                 hit = collections.Counter()
                 for c, v in zip(take, results):
