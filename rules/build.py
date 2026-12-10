@@ -29,6 +29,22 @@ Useful patterns already in the stylesheet:
     <span class="sw P"></span>       a colored die pip: P B G Y R
 
 Each file sets its own accent color in the <style> block at the top.
+
+HOW MUCH ROOM EACH BOOK HAS LEFT, measured 2026-12-10 by growing .foot's
+top margin until the footer breaks to a page of its own. It is a proxy for
+slack on the last page, in millimetres of body text:
+
+    BAT   +10mm
+    NAP    +1mm     <- one millimetre
+    AoS   +14mm
+    NRJ   +40mm or more
+
+So a paragraph added to NRJ or AoS is free, and a paragraph added to NAP
+is not: NAP is one millimetre from printing a page blank but for its
+footer, which is exactly what it did on 2026-12-10 before .foot's margin
+was cut to 3mm for that book alone. The orphan check below will say so
+rather than letting it ship, but it fails the build - if you need the
+room in NAP, take it out of the prose or the boxes, not out of .foot.
 """
 import sys, os, re
 from weasyprint import HTML

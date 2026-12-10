@@ -47,13 +47,17 @@ ol.seq li { margin-bottom: 0.9mm; }
 h2 { margin: 2.6mm 0 1.4mm; }
 h3 { margin: 2.2mm 0 0.8mm; }
 table { margin-bottom: 2mm; }
-/* NAP ONLY, and 2mm of it is all that keeps this book on three pages.
+/* NAP ONLY, and ONE MILLIMETRE is all that keeps this book on three
+   pages: measured 2026-12-10, 3mm renders three pages and 4mm renders
+   four. The commit that introduced this said 2mm, which was wrong - the
+   probe that produced that figure shaved .foot's padding at the same
+   time and I read the pair as one number.
    style.css gives .foot a 5mm top margin; NAP's content runs to just
    over three pages, so at 5mm the footer - a column-span:all block -
    broke to a fourth page and printed there ALONE, which is how it
    shipped on 2026-12-10: taking the FINF section out shortened the
    book past the point where page 4 had any content of its own left.
-   Do not treat the 2mm as comfort. build.py now FAILS on a last page
+   Do not treat that millimetre as comfort. build.py now FAILS on a last page
    that holds nothing but the footer, so adding a paragraph here will
    say so rather than printing a blank page; the fix then is to find
    the room, not to shave this further. */
