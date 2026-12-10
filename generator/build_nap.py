@@ -192,7 +192,14 @@ def dotspan(c):
 make_back('CardBack_NAP_Assignment', 'NAP', 'Assignment',
           ACCENT['NAP'], LANDSCAPE)
 make_back('CardBack_NAP_FinalExam', 'Final Exam', 'Set aside at setup', '#241f1a', LANDSCAPE)
-make_back('CardBack_NAP_TimeSlot', 'NAP', 'Time Slot \u00b7 FINF', '#9f3f23', LANDSCAPE)
+# 'Time Slot', NOT 'Time Slot \u00b7 FINF', as of 2026-12-10. THIS BACK WAS
+# SHARED: NAP_SlotsFINF printed three Time Slots and then three FINF
+# cards, and a subtitle that named only one of them would have been
+# wrong on half the sheet. FINF left the game that day and the sheet
+# became three Time Slots under one back, so there is nothing left for
+# the second half of that subtitle to name. Every other back in the
+# project names its own deck and nothing else; this one now does too.
+make_back('CardBack_NAP_TimeSlot', 'NAP', 'Time Slot', '#9f3f23', LANDSCAPE)
 print("card backs done")
 
 # ---- Tasks: landscape, spine layout ----

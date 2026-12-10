@@ -542,10 +542,11 @@ def draw_game(d, which, slots_out=None):
         draw_imp(d, lua)
         return fp
     # NAP OUTLINES WHERE YOU PUT THINGS, NOT WHERE THE GAME PUTS THEM.
-    # A box under the Time Slot, the Assignment deck, the Apprentice or
-    # the FINF card only draws a line round a card that is already
-    # there. The other three games have no snap points, so for them the
-    # card places are all there is to show.
+    # A box under the Time Slot, the Assignment deck or the Apprentice
+    # only draws a line round a card that is already there. The other
+    # three games have no snap points, so for them the card places are
+    # all there is to show. The FINF card was a fourth such box until
+    # 2026-12-10; FINF left the game and its snap point went with it.
     # NO OUTLINE UNDER THE CHARACTER. Jon asked for none under BAT's
     # Lab Rats and none under the Imposter; the card is the only thing
     # that ever stands there, so a box round it draws a line nobody
