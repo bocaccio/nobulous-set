@@ -35,16 +35,36 @@ top margin until the footer breaks to a page of its own. It is a proxy for
 slack on the last page, in millimetres of body text:
 
     BAT   +10mm
-    NAP    +1mm     <- one millimetre
+    NAP   +20mm     (was +1mm; see below)
     AoS   +14mm
     NRJ   +40mm or more
 
-So a paragraph added to NRJ or AoS is free, and a paragraph added to NAP
-is not: NAP is one millimetre from printing a page blank but for its
-footer, which is exactly what it did on 2026-12-10 before .foot's margin
-was cut to 3mm for that book alone. The orphan check below will say so
-rather than letting it ship, but it fails the build - if you need the
-room in NAP, take it out of the prose or the boxes, not out of .foot.
+NAP WAS THE TIGHT ONE AND IS NOW THE SECOND LOOSEST. It had 1mm on
+2026-12-10, held there only by cutting .foot's top margin to 3mm for that
+book, and it had printed a page blank but for the footer before that. The
+room was found in the PAGE MARGIN the same day, 11mm -> 9.5mm, and .foot
+went back to the shared 5mm.
+
+WHICH KNOB TO REACH FOR, measured on NAP that day:
+
+    @page 11mm -> 9.5mm         +19mm   <- what was used
+    line-height 1.30 -> 1.29    +18mm   <- works, and is refused here
+    .box padding -0.2mm          +2mm
+    h2/h3 margins -0.4mm         +1mm
+
+LEADING PAYS AS WELL AS MARGIN AND IS NOT YOURS TO SPEND. It multiplies
+across every line, so it looks like the obvious lever - 1.295 buys 2mm
+and 1.29 buys 18, because at 1.29 a whole line comes free in the last
+column. check_app_sync pins each book's line-height for exactly that
+reason, and NAP's 8.6pt type is a recorded decision: the book fits at
+8.3pt too, which would have made it the only one in the set set smaller.
+BAT did trade its leading, 1.31 -> 1.25, and recorded the measurement in
+its own style block - that is the bar.
+
+So: margin first, and record what you measured in the book's own style
+block. Do not reword the rules to make text fit - AGENTS.md says not to
+change rules wording casually and the numbers in them are calibrated. A
+further page with real content on it is also a fine answer.
 """
 import sys, os, re
 from weasyprint import HTML

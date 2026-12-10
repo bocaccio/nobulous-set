@@ -2876,7 +2876,7 @@ else:
           "PAGE COUNT IS MEASURED, NOT GUESSED" in text("rules/bat.html")
           and "1.26 with the spacing it had is four pages"
               in text("rules/bat.html")
-          and "FOUR PAGES, NOT FIVE" in text("rules/nap.html")
+          and "THREE PAGES, NOT FOUR" in text("rules/nap.html")
           and "FOUR PAGES, NOT SIX" in text("rules/nrj.html")
           and "line-height: 1.25" in text("rules/bat.html")
           and "line-height: 1.30" in text("rules/nap.html")
@@ -2904,9 +2904,23 @@ else:
     # set smaller than the other three. The margin does the work
     # instead, and this is what stops a later tidy-up swapping them
     # back the other way.
+    #
+    # THE MARGIN WENT 11mm -> 9.5mm ON 2026-12-10 and the pin moved with
+    # it. That is the same mechanism one step further, not a new one:
+    # style.css starts at 14mm/13mm, so this book has always bought its
+    # page here. It bought 20mm of slack where it had 1mm, after FINF
+    # left the rules and the book shrank onto a page it did not quite
+    # fit.
+    #
+    # AND THIS CHECK EARNED ITS KEEP THAT DAY. Leading was tried first -
+    # 1.30 -> 1.29 buys 18mm on its own - and this is what refused it.
+    # The type is what NAP has agreed not to trade, and "font-size" not
+    # in the file does not cover leading, so the pinned line-height in
+    # the squeezed-fit check above is the half that caught it. Both
+    # halves are load-bearing; neither alone would have.
     check("...and NAP buys its page with margin, not with smaller type",
           "font-size" not in text("rules/nap.html")
-          and "margin: 11mm" in text("rules/nap.html"))
+          and "margin: 9.5mm" in text("rules/nap.html"))
 
     # AND THE SHIPPED PDF IS THE ONE ITS HTML BUILDS. Every check above
     # this one reads the HTML; the PDF is what a player opens, and

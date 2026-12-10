@@ -5,18 +5,24 @@
    gen.ACCENT['NAP'] - a rulebook cannot import it - and
    check_app_sync.py holds the two together. */
 :root { --accent: #4a3b6b; }
-/* FOUR PAGES, NOT FIVE - as of 2026-11-12. It was three until the
-   Assignment revision, which put a Demand-reward rule, a
-   completion-reward timing box, a Setback box, an added-die box, a
-   six-row rulings table and a rewritten coupon table into a book
-   that had about 10mm of blank paper left. Four is the budget now,
-   and check_app_sync.py holds it there: a book that grows again is a
-   section somebody added without reading this note, and a book that
-   shrinks back to three is a section that went missing.
+/* THREE PAGES, NOT FOUR - as of 2026-12-10, and it was FOUR, NOT FIVE
+   from 2026-11-12 until then. The Assignment revision pushed this book
+   to four pages; taking Following in Nobulous' Footsteps out of the
+   rules on 2026-12-10 brought it back to three. check_app_sync.py holds
+   the budget either way: a book that grows is a section somebody added
+   without reading this note, and a book that shrinks is a section that
+   went missing.
+
+   THE SHRINK ARRIVED BADLY, which is why the note below exists. The
+   body ended on page 3 and .foot - a column-span:all block - no longer
+   fit under it, so it broke to page 4 and printed THERE ALONE: a page
+   blank but for one line. The page count was 4 and the budget was 4, so
+   nothing failed. rules/build.py now renders each book a second time
+   with the footer stripped and fails if that drops a page.
 
    EVERYTHING BELOW STAYS, which is the part that is easy to get
-   wrong. These settings are no longer buying the third page; they
-   are buying the FOURTH, and loosening them costs a fifth.
+   wrong. These settings are buying the THIRD page, and loosening them
+   costs a fourth.
 
    The original note, kept because the reasoning still holds:
    NAP ran half a page over - the whole Final Exam section and
@@ -32,14 +38,17 @@
    available for no gain. Narrower margins and tighter leading buy
    the same page and nobody reads a margin.
 
-   11mm is still comfortably inside what a home printer will take
+   AND THE MARGIN IS WHAT BOUGHT THE ROOM AGAIN on 2026-12-10, 11mm
+   -> 9.5mm, which took this book from 1mm of slack to 20mm. Leading
+   was measured at the same time - 1.29 buys 18mm on its own - and
+   reverted: 1.30 is pinned and the type is what this book has agreed
+   not to trade. 9.5mm is still inside what a home printer will take
    (most manage 6.5mm).
 
-   NAP ONLY, in its own style block: style.css is shared and the
-   other three are 3, 3 and 6 pages with nobody asking for those to
-   move. */
+   NAP ONLY, in its own style block: style.css is shared, and since
+   2026-12-10 all four books are three pages. */
 body { line-height: 1.30; }
-@page { margin: 11mm 11mm 11mm 11mm; }
+@page { margin: 9.5mm 9.5mm 9.5mm 9.5mm; }
 p { margin-bottom: 1.4mm; }
 li { margin-bottom: 0.6mm; }
 .box { margin-bottom: 2mm; padding: 1.8mm 2.4mm; }
@@ -47,21 +56,34 @@ ol.seq li { margin-bottom: 0.9mm; }
 h2 { margin: 2.6mm 0 1.4mm; }
 h3 { margin: 2.2mm 0 0.8mm; }
 table { margin-bottom: 2mm; }
-/* NAP ONLY, and ONE MILLIMETRE is all that keeps this book on three
-   pages: measured 2026-12-10, 3mm renders three pages and 4mm renders
-   four. The commit that introduced this said 2mm, which was wrong - the
-   probe that produced that figure shaved .foot's padding at the same
-   time and I read the pair as one number.
-   style.css gives .foot a 5mm top margin; NAP's content runs to just
-   over three pages, so at 5mm the footer - a column-span:all block -
-   broke to a fourth page and printed there ALONE, which is how it
-   shipped on 2026-12-10: taking the FINF section out shortened the
-   book past the point where page 4 had any content of its own left.
-   Do not treat that millimetre as comfort. build.py now FAILS on a last page
-   that holds nothing but the footer, so adding a paragraph here will
-   say so rather than printing a blank page; the fix then is to find
-   the room, not to shave this further. */
-.foot { margin-top: 3mm; }
+/* NO .foot OVERRIDE HERE, AND NO CHANGE TO THE TYPE EITHER.
+   For a few hours on 2026-12-10 this book held three pages only because
+   .foot's top margin was cut from style.css's 5mm to 3mm, leaving ONE
+   MILLIMETRE - the next paragraph would have put the footer back on a
+   page of its own. The room was found in the PAGE MARGIN instead, so
+   .foot is back to the shared 5mm and NAP is not a special case.
+
+       @page 11mm -> 9.5mm    headroom 1mm -> +20mm
+
+   THE MARGIN IS THE KNOB THIS BOOK IS SUPPOSED TO USE. check_app_sync
+   pins it - "NAP buys its page with margin, not with smaller type" -
+   because NAP also fits at 8.3pt, which would have made it the one book
+   in the set with smaller type. style.css starts at 14mm/13mm, so 11mm
+   was already that mechanism; 9.5mm is one more step of it.
+
+   LEADING WOULD HAVE WORKED AND IS THE WRONG ANSWER HERE. Measured the
+   same day: line-height 1.30 -> 1.29 buys 18mm on its own, because it
+   multiplies across every line (1.295 buys only 2mm - at 1.29 a whole
+   line comes free in the last column). It was tried, it worked, and it
+   was reverted, because 1.30 is pinned and the type is what this book
+   has agreed not to trade. BAT did trade its leading, 1.31 -> 1.25, and
+   recorded the measurement in its own style block; that is the bar if
+   anyone wants to reopen this.
+
+   Box padding (2mm) and heading margins (1mm) were measured too and
+   left alone - too little to matter and they cost density on every
+   page. The prose was not touched at all: AGENTS.md says not to reword
+   rules casually, and the numbers in them are calibrated. */
 .subject-key-section { break-inside:avoid; } .subject-key svg { width:5mm; height:5mm; vertical-align:middle; margin-right:1.5mm; } .subject-key td:first-child { width:11mm; text-align:center; }</style>
 </head><body>
 
