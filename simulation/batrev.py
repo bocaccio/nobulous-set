@@ -936,6 +936,9 @@ BATTLE
       withdrawn design intent and not a measurement anything is pegged
       to. Whether 10.4 is too steep is a design question with no external
       referent, and Jon's.
+          HE ANSWERED IT ON 2026-12-11: leave it. R35e is the measurement
+      that asked, and the price is CLOSED - not unexamined, not inherited,
+      and no longer the open number at the end of this block.
 
       R35e  ...AND IT WAS ASKED, AND THE ANSWER IS NO. 2026-12-11.
       Jon asked for the first Note's price to come down. It cannot,
@@ -987,6 +990,10 @@ BATTLE
       the softer price cannot ship without the book changing with it.
       Fingerprinted against the previous commit: identical on all six
       cells, picks_lost and reclaimed included.
+          AND JON LEFT IT AT 10.5 the same day, on these figures. The
+      price is a decision now rather than a leftover, so a future run that
+      finds it steep should re-read the spend column before re-opening it:
+      that is where the cost of a Note is actually paid, and it is -2.3.
 
       tiers() prints 26.2 / 25.0 / 21.0 on seed 11, where the card as
       printed gave 26.2 / 23.8 / 15.8.

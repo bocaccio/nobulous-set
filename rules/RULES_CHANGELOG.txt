@@ -154,7 +154,9 @@ not claimed, 24.7% / 21.3% spending one and two, 16.5% / 8.1% hoarding -
 monotone on both readings, which is the rule that a tier must never make
 its own game easier.
 
-STILL OPEN: hoarding costs 10.4 points and then 8.4 MORE, against a
+SETTLED 2026-12-11, the same day, after the entry above measured it: the
+price stays. What follows is what was open when this was written.
+Hoarding costs 10.4 points and then 8.4 MORE, against a
 "6 points and a second about 9 more" that rules/nrj.html printed to
 players until 2026-11-25 and does not say now. The second Note is on
 target; the first is about four points steep. Raised, not changed - and
