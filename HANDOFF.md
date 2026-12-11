@@ -1693,7 +1693,10 @@ Each of these only appears a few turns in.
   equal to Tier II by construction and every Tier III figure is a lower
   bound. The open question is how a Note should be PAID for:
   `batrev_final.txt` holds the two candidate arms, "both" and "choice",
-  against the 6 points and 9 more that the rulebooks advertise. The
+  against the 6 points and 9 more the rulebooks advertised UNTIL
+  2026-11-25, when the percentages came out of all four and stayed out.
+  No rulebook prints one now, so that is a withdrawn intent and not a
+  target. The
   `batrev_*.txt` logs in the repository root are untracked working notes, not
   committed results.
 

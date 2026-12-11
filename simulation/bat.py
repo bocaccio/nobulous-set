@@ -491,8 +491,11 @@ NOTES_INSTEAD = 0
 # Until 2026-11-06 nothing charged it, so every published BAT Tier III figure
 # was measured with free Research Notes - the same defect AoS's Backdoor
 # Routines had, found the same day by reading the rulebooks against the
-# model. nrj.html even quotes the price it was expecting: "a Research Note
-# costs BAT about 6 points of win rate and a second about 9 more".
+# model. nrj.html QUOTED the price it was expecting, when this was written:
+# "a Research Note costs BAT about 6 points of win rate and a second about
+# 9 more". It does not say that now and no rulebook does - the percentages
+# came out of all four on 2026-11-25 (eb35114) and check_app_sync has
+# enforced their absence since. A withdrawn design intent, not a target.
 #
 # A claim now runs up a debt and the next completed Experiment pays it with
 # the Upgrade it would have earned. NOTE_COSTS_UPGRADE = False restores the

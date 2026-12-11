@@ -1,3 +1,61 @@
+2026-12-11  THE PRICE THE RULEBOOK ADVERTISES, WHICH IT DOES NOT
+            (no card, no rule, no PDF, no mod, no image changed)
+Asked to look at the one number the Research Note work left open: hoarding
+a Note costs more than rules/nrj.html advertises. It turned out there were
+two errors stacked on each other, and the smaller one was mine from this
+morning.
+
+THE RULEBOOK DOES NOT ADVERTISE IT. rules/nrj.html contains no percentage
+and no win rate. Neither do the other three. The percentages came out of
+all four on 2026-11-25 ("All four rulebooks: the rules only, with the
+opining cut") and stayed out, and since 2026-11-26 check_app_sync has
+enforced their absence - a check added because four files were citing
+rules/bat.html for a ladder it does not contain.
+
+SO THE SAME THING HAD HAPPENED AGAIN, one game over, inside the window
+that check was written in. batrev.py told its reader three times that
+nrj.html "quotes" the price, bat.py and HANDOFF.md and batrev_final.txt
+once each, and two more sat in batrev.py saying "the rulebook" rather than
+naming the file. Seven citations of a sentence that had been deleted a
+fortnight earlier. Tier III was re-measured against it twice this week.
+
+THE CHECK GUARDED THE WRONG SIDE OF THE SENTENCE. "No rulebook prints a
+win rate" stops the book; nothing stopped a module from saying the book
+does. Both halves exist now, and the rulebook half was widened: as written
+it looked for a DECIMAL percentage, and what nrj.html actually printed was
+"about 6 points of win rate" - no decimal, no percent sign. It would not
+have caught the sentence that got out. An integer percentage counts now,
+and so does the phrase "win rate" anywhere in a rulebook.
+
+THE CITATION HALF IS SHAPED LIKE A CITATION, which took three attempts.
+Unordered, "rulebook" and "prints" and "5 points" co-occur in honest prose
+all over this repository: the first drafts fired on a results table, on
+the sentence that corrects the error, and on nap.py explaining what
+nap.html prints and then separately what the old model cost. What makes it
+a citation is that the figure is the verb's object - close, and before the
+next comma. Two patterns, one per word order, because HANDOFF.md phrased
+it backwards and an ordered check would have let the one citation outside
+the models through. PAST TENSE PASSES: the fix for a withdrawn figure is
+to date it, not to delete it. Five mutations, five bites, baseline
+restored byte for byte each time.
+
+AND THE ARITHMETIC WAS WRONG IN THREE PLACES, all mine, all this week.
+"A second about 9 more" is 9 off the FIRST Note. Every comparison written
+against it subtracted from not-claiming-at-all instead, so the second Note
+always looked about twice as expensive as it was. Corrected, hoarding
+costs 10.4 and then 8.4 more where the withdrawn figure said 6 and 9 more:
+the second Note is on target and the first is about four points steep, not
+the doubling it was reported as this morning. The same slip made R35b's
+second Note read -17.3 when it cost -7.3 more, and R33's read -8.8 when it
+cost -1.2 more - and that last one matters, because -1.2 is the nearly-free
+second Note whose defect R35b went on to diagnose. The arithmetic had been
+hiding its own evidence.
+
+WHAT IS ACTUALLY OPEN, THEREFORE, IS A DESIGN QUESTION WITH NO EXTERNAL
+REFERENT. 6-and-9 is a withdrawn intent, not a measurement anything is
+pegged to, and no rulebook will carry its replacement. Whether 10.4 for
+the first Note is too steep is Jon's to say.
+
 2026-12-11  CONTROLLED FAILURE ASKS FOR A FAILURE
             (the second and last Research Note condition to change)
 Was:  "Claim after deliberately committing zero dice to an Experiment."
@@ -39,9 +97,12 @@ not claimed, 24.7% / 21.3% spending one and two, 16.5% / 8.1% hoarding -
 monotone on both readings, which is the rule that a tier must never make
 its own game easier.
 
-STILL OPEN: hoarding costs 10.5 points and then 18.8, where rules/nrj.html
-advertises "about 6 points of win rate and a second about 9 more". The
-price is steeper than the book claims. Raised, not changed.
+STILL OPEN: hoarding costs 10.4 points and then 8.4 MORE, against a
+"6 points and a second about 9 more" that rules/nrj.html printed to
+players until 2026-11-25 and does not say now. The second Note is on
+target; the first is about four points steep. Raised, not changed - and
+see the entry above this one, which is about where that comparison came
+from and why it was quoted wrongly here on the day it was written.
 
 NOT CHANGED: the reward, every other card, and rules/nrj.html, which has
 never spelled out any Note's condition. check_app_sync.py pins this

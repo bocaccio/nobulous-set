@@ -237,9 +237,14 @@ the decimals - R35b and R35c both average three.
     hoard, great lab 29.0%    21.4%    20.2%
     spend, great lab 29.0%    28.0%    33.4%
 
-HOARDING COSTS WHAT THE RULEBOOK ADVERTISES: -7.6 then -8.8 against the -6
-then -9 nrj.html quotes. That is the figure to trust, and it is the one the
-campaign is priced on.
+HOARDING COSTS NEARLY WHAT THE RULEBOOKS ONCE ADVERTISED: -7.6 and then
+-1.2 MORE, against the -6 and -9-more they printed to players until
+2026-11-25. Hoarding is the figure to trust and the one the campaign is
+priced on - but read the second number. The first Note lands; the second
+costs almost nothing, because at this date it was nearly unclaimable. That
+is R35b's defect showing up here a fortnight early, in a line that read
+"-8.8" until 2026-12-11 by subtracting from the wrong place: "a second
+about 9 more" is 9 off the FIRST Note, not off not claiming at all.
 
 SPENDING IS WHERE THE TIER'S DILEMMA LEAKS. Modelled as printed - Unexpected
 Resilience recovering ALL dice - claiming and spending read 37.6% and 40.0%
@@ -283,8 +288,19 @@ a well-timed handful of them is a good reward.
 
 TIER III is the serious one, because both rulebooks print the price of a
 Research Note - "claiming one costs the next Upgrade a completed Experiment
-earns" - and nrj.html quotes what it should be worth: "about 6 points of
-win rate and a second about 9 more". Taken literally here it is charged
+earns". What it should be WORTH is a different matter, and this module
+quoted it wrongly for a fortnight: "about 6 points of win rate and a second
+about 9 more" was attributed here to nrj.html, which does not say it and
+cannot. The percentages came out of all four rulebooks on 2026-11-25
+(eb35114, "the rules only, with the opining cut"), and since 2026-11-26
+check_app_sync has enforced that no rulebook prints a measured win rate -
+a check added because four files were citing rules/bat.html for a ladder it
+does not contain. This was the same failure, one game over, and it went
+unnoticed because the check guards the RULEBOOK side and nothing guarded
+the citation. So read that figure as what it is: a price this project once
+printed to players and withdrew, not a target anything is pegged to. There
+is no published target for a Note's price today.
+    Taken literally here the price is charged
 TWICE, because the part the Prototyrant forfeits is a part the old Tyrant
 reclaims. Standard, 2000 games a rung, great-lab win rate:
 
@@ -699,11 +715,17 @@ BATTLE
       1.16 of an appetite of 2 - so half the price went uncharged. Six
       live conditions fill the quota (1.91), every claim costs a pick, and
       the tier bites.
-          This is the first time the model has agreed with what nrj.html
-      advertises. The rulebook prices a Note at "about 6 points of win
-      rate and a second about 9 more"; hoarding now reads -10.1 then -17.3
-      against -9.0 then -9.3 before, where the second Note was nearly free
-      because it was nearly unclaimable.
+          This is the first time the model has come near the price this
+      project once published - "about 6 points of win rate and a second
+      about 9 more", printed to players until 2026-11-25 and withdrawn,
+      NOT something any rulebook says now. Hoarding reads -10.0 then -7.3
+      MORE against -9.0 then -0.2 more before, where the second Note was
+      nearly free because it was nearly unclaimable.
+          AND BOTH HALVES OF THAT SENTENCE WERE WRONG WHEN FIRST WRITTEN,
+      the citation and the arithmetic. It compared CUMULATIVE drops with
+      an INCREMENTAL target: "a second about 9 more" is 9 off the first
+      Note, not off not claiming at all. Every figure in this block is
+      incremental now.
 
       ONE CARD DOES ALL OF IT. Each Note alone, with one Note of appetite,
       1500 games on each of the three seeds:
@@ -900,10 +922,20 @@ BATTLE
       SPENDING GOT CHEAPER - -2.3 and -5.7 against -5.6 and -8.6 - and
       that is the sixth reward finally arriving: Controlled Failure is
       spent 0.10 times a game where it was spent 0.00. The deck ships six
-      live Notes for the first time. HOARDING, which is the campaign's
-      reading and the figure to trust, is -10.5 then -18.8 against the
-      -6 then -9 more nrj.html advertises, so the price is still steeper
-      than the book claims and that is the open number here.
+      live Notes for the first time.
+          HOARDING, which is the campaign's reading and the figure to
+      trust, costs 10.4 points and then 8.4 MORE. Against the 6-then-9-
+      more this project printed to players until 2026-11-25, the SECOND
+      Note is on target and the first is about four points steep. That is
+      the open number, and it is a smaller one than it looked: the
+      sentence this was first written against compared cumulative drops
+      with an incremental target and read -18.8 for the second Note.
+          THE TARGET ITSELF HAS NO STANDING, which is the larger finding.
+      No rulebook prints a percentage - none of the four, by a rule
+      check_app_sync has enforced since 2026-11-26 - so 6-and-9 is a
+      withdrawn design intent and not a measurement anything is pegged
+      to. Whether 10.4 is too steep is a design question with no external
+      referent, and Jon's.
 
       tiers() prints 26.2 / 25.0 / 21.0 on seed 11, where the card as
       printed gave 26.2 / 23.8 / 15.8.
@@ -1270,7 +1302,8 @@ NOTE_CLAIM_COST = "pick"
 # twice in this structure. "both" is the literal reading: the Prototyrant
 # forfeits the part and the old Tyrant reclaims it, so a graft is lost AND
 # a Splice joins the wall - measured at 30 points of great-lab win rate for
-# the first Note against the 6 the rulebook advertises. "choice" keeps every
+# the first Note against the 6 the rulebooks advertised until 2026-11-25,
+# when the percentages came out of all four. "choice" keeps every
 # count intact and charges what the Rats actually won: the next completed
 # Experiment resolves as though it had FAILED, so the old Tyrant takes the
 # better part and the Prototyrant keeps the other. That is the rulebook's

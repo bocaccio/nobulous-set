@@ -6648,11 +6648,95 @@ check("peg.py says which BAT column the target is, and keeps the other one "
 # files cite rules/bat.html for a ladder it does not contain. The books
 # print difficulty tables, not measurements, and a decimal percentage in one
 # is a measurement by definition.
+#   WIDENED 2026-12-11, because as written it would not have caught the
+# sentence that actually got out. It looked for a DECIMAL percentage, and
+# what nrj.html printed until 2026-11-25 was "about 6 points of win rate
+# and a second about 9 more" - no decimal, no percent sign, and the figure
+# three modules then cited for a fortnight after it was deleted. An
+# integer percentage counts now, and so does the phrase itself: a rulebook
+# that says "win rate" is making a measurement whatever punctuation
+# follows. None of the four contains either today.
 _pct = [g for g in ("bat", "nap", "aos", "nrj")
-        if re.search(r"\d+\.\d\s*%", text("rules/%s.html" % g))]
+        if re.search(r"\d+(\.\d+)?\s*%", text("rules/%s.html" % g))
+        or "win rate" in text("rules/%s.html" % g).lower()]
 check("no rulebook prints a measured win rate for anything to be pegged to",
       not _pct,
-      "rules/%s.html now prints a percentage" % ", ".join(_pct))
+      "rules/%s.html now prints a percentage or a win rate" % ", ".join(_pct))
+
+# AND NOBODY CITES A RULEBOOK FOR ONE EITHER, which is the other half of
+# that check and was missing until 2026-12-11. The rulebook side has been
+# guarded since 2026-11-26; nothing guarded the CITATION side, so when the
+# percentages came out of all four books on 2026-11-25 the modules that
+# quoted them simply went on quoting. batrev.py told its reader three
+# times that "nrj.html quotes ... about 6 points of win rate and a second
+# about 9 more", bat.py and HANDOFF.md once each, and a Tier III
+# measurement was read against that ghost for a fortnight - including on
+# the day this check was written. It is the peg failure exactly: four
+# files citing rules/bat.html for a ladder it does not contain, one game
+# over.
+#   THE PREDICATE IS SHAPED LIKE A CITATION, which took three tries. It
+# wants a rulebook, a PRESENT-tense verb of attribution, and a figure in
+# points or percent - but unordered, those three words co-occur in honest
+# prose all over this repository, and the first two drafts fired on a
+# results TABLE sitting near a book name, on the sentence that CORRECTS
+# the error ("...was attributed here to nrj.html, which does not say
+# it"), and on nap.py explaining that rules/nap.html prints a rule, THEN
+# separately that the old model was 5 points generous. None of those is a
+# citation. What separates them is that an attribution keeps the figure as
+# the verb's object - close, and on the near side of the next comma.
+#   SO THERE ARE TWO PATTERNS, one per word order, and the gaps that
+# carry the figure forbid a comma:
+#     A  "nrj.html advertises ... 6 points"
+#     B  "the 6 points and 9 more that the rulebooks advertise"
+# B exists because that is how HANDOFF.md phrased it, and an ordered
+# check would have let the one live citation outside the models through.
+#   PAST TENSE PASSES, which is the point: "nrj.html QUOTED", "the
+# rulebooks advertised UNTIL 2026-11-25". The fix for a withdrawn figure
+# is to date it, not to delete it, and a check that forbade saying so
+# would push this history out of the files that need it.
+#   THE ARTICLE LOOKBEHINDS keep the NOUN "price" out - "nrj.html quoted
+# the price it was expecting" is reporting, not citing. Each is fixed
+# width because Python's re demands that.
+_B = r"(?:(?:nrj|bat|nap|aos)\.html|\bthe rulebooks?\b)"
+_V = (r"(?<!the )(?<!a )(?<!its )(?<!that )"
+      r"\b(?:quotes?|advertises?|prices?|claims?|prints?|says?)\b")
+_N = r"\b\d+(?:\.\d+)?\s*(?:%|points?\b)"
+_CITE = [re.compile(_B + r"[^.,]{0,60}?" + _V + r"[^.,]{0,50}?" + _N,
+                    re.I | re.S),
+         re.compile(_N + r"[^.]{0,70}?" + _B + r"[^.,]{0,30}?" + _V,
+                    re.I | re.S)]
+# THIS FILE IS NOT SWEPT: the controls below are citations on purpose, and
+# a checker is not a module that calibrates against a figure anyway.
+_cites = []
+for _dir in ("simulation", "generator", "tts"):
+    for _f in sorted(os.listdir(os.path.join(ROOT, _dir))):
+        if _f.endswith(".py") and _f != "check_app_sync.py":
+            _cites.append("%s/%s" % (_dir, _f))
+_cites.append("HANDOFF.md")
+_ghost = []
+for _rel in _cites:
+    _body = text(_rel)
+    for _re in _CITE:
+        for _m in _re.finditer(_body):
+            _ghost.append("%s: %s"
+                          % (_rel, " ".join(_m.group(0).split())[:80]))
+check("no module cites a rulebook for a win rate, in the present tense",
+      not _ghost, " | ".join(_ghost[:3]))
+# BOTH PATTERNS BITE AND NEITHER BITES HISTORY - the four controls are the
+# two real phrasings that were in the tree on 2026-12-11 and the two
+# corrections that replaced them.
+_hit = lambda t: any(r.search(t) for r in _CITE)
+check("  ...and the sweep read the modules, bites both ways, spares history",
+      len(_cites) > 40
+      and _hit('nrj.html quotes what it should be worth: "about 6 points'
+               ' of win rate and a second about 9 more"')
+      and _hit("against the 6 points and 9 more that the rulebooks"
+               " advertise")
+      and not _hit("nrj.html QUOTED the price it was expecting, when this"
+                   " was written")
+      and not _hit("the 6 points and 9 more the rulebooks advertised"
+                   " UNTIL 2026-11-25"),
+      "read %d file(s)" % len(_cites))
 
 # AND NOBODY TYPES A SECOND COPY OF A SHIPPED LADDER EITHER, which is the
 # same failure one file over and was found the same day. nap_ladder.py's

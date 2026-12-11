@@ -16,5 +16,8 @@ choice, 0 Notes             23.4%   5.1%  46.5%     6.98   6.02
 choice, 1 Notes             18.1%   3.6%  39.0%     7.03   5.97
 choice, 2 Notes             11.7%   1.1%  28.4%     6.97   6.03
 
-The rulebooks advertise 6 points for the first Note and 9 more for
-the second. Read both arms against that.
+The rulebooks advertised 6 points for the first Note and 9 more for
+the second, until the percentages came out of all four on 2026-11-25.
+Read both arms against that as a withdrawn intent, not a target - and
+read "9 more" as 9 off the FIRST Note, which is how it was meant and
+not how batrev.py read it until 2026-12-11.
