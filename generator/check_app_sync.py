@@ -6475,7 +6475,18 @@ check("rules/bat.html sets Red aside in the lab and exhausts it in the "
       and "RED_SET_ASIDE_IN_BATTLE = False" in _satr
       # ...and the dial is really wired, so deleting the question cannot
       # satisfy this: the commit site has to branch on it.
-      and "if d is self.red and RED_SET_ASIDE_IN_BATTLE:" in _satr
+      #   THE LITERAL MOVED ON 2026-12-11 and this check caught it, which
+      # is what it is for. Red Means Go (R35b) sets Red aside for ONE
+      # battle round, so the commit site reads
+      # "(RED_SET_ASIDE_IN_BATTLE or rmg)" now. The printed rule is
+      # untouched - the dial is still False and the override is a Tier III
+      # Research Note the Rats claimed and paid a pick for - but the exact
+      # line is pinned rather than relaxed to the dial name alone, so a
+      # THIRD way to set Red aside in the battle fails here and has to be
+      # argued for in this comment.
+      and ("elif d is self.red and (RED_SET_ASIDE_IN_BATTLE or rmg):"
+           in _satr)
+      and 'self.spend_reward("Red Means Go")' in _satr
       and "RED_IN_BATTLE = True" in _satr,
       "the book and batrev disagree about Red in the battle")
 

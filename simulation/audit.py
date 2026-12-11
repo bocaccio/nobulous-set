@@ -18,7 +18,11 @@ A card at 0% seen is unreachable. A card seen often but fired at 0% is
 paying rent in the rulebook without doing any work - which is how
 Cross-Species Compatibility ("all four Rats hold 2+ Upgrades", never true in
 1500 games) and Independent Funding (+0.1 before it was redesigned) were
-caught. Both numbers are per GAME, not per draw.
+caught. (Cross-Species Compatibility was re-expressed for the revision on
+2026-12-11 and does fire now - 0.19 claims and 0.06 uses a game - but this
+file still measures BAT through bat.py, the RETIRED module, so its BAT
+columns describe the printed game and not the cards. See batrev.py R35b.)
+Both numbers are per GAME, not per draw.
 
 Where a deck's printed text is not modelled at all the report says so rather
 than showing a column of zeroes that look like bugs. WHICH DECKS THOSE ARE IS

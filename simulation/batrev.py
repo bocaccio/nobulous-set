@@ -129,9 +129,14 @@ over ALL games - and a tier must never make its own game easier:
     Hard       34.9%  33.0%  19.5%   19.5%
     Nobulous   17.6%  14.9%   6.8%    6.8%
 
-Every rung steps down. Tier III equals Tier II at 0 Notes BY CONSTRUCTION,
-because only the Note's price is modelled and not its reward - so every
-Tier III figure here is a lower bound.
+Every rung steps down. Tier III equals Tier II at 0 Notes BY CONSTRUCTION:
+nothing is claimed, so nothing is owed and nothing is cashed. That is the
+whole of why the two columns match, and it stays true now that all six
+rewards are written (R35b). It is NOT a lower bound - this block said it
+was, on the reasoning that an unmodelled reward reads as a harder game,
+and R35b measured the opposite: writing the other four made claiming
+RELIABLE and the tier harder, because the price is what the conditions
+gate. The price of claiming is the second table in that block.
 
 THIS TABLE REPLACED ONE THAT NO LONGER REPRODUCED, 2026-12-08, and two of
 the three reasons were defects in tiers() rather than drift:
@@ -190,8 +195,10 @@ often to get them, and a failure hands the old Tyrant the better part.
 control that charges the displacement rather than against Tier I. Crediting
 it more generously shrinks the step and cannot explain it.
 
-The price of a Research Note, Standard, NOTE_PRICE "choice", with two of
-the six rewards modelled (R35) and 1500 games an arm. A claimed Note counts
+The price of a Research Note, Standard, NOTE_PRICE "choice", with TWO of
+the six rewards modelled and 1500 games an arm - which is what this table
+is, and no longer what the module does: all six are written as of
+2026-12-11 and R35b has the figures that replace it. A claimed Note counts
 for the finale whether or not it is cashed in, so HOARD is the campaign's
 reading and SPEND is this game's.
 
@@ -205,6 +212,16 @@ their baseline alone is 46.5 against today's 25.3. SO THE TIER III LOAN IS
 CURRENTLY FREE, which is a defect of the same kind as a tier that makes its
 own game easier, and it is the open item the Note's price already was.
 RAISED, NOT RE-PRICED HERE: batii.py is about Tier II.
+
+    AND IT CLOSED ON 2026-12-11, without re-pricing anything. tiers()
+prints 26.2 / 21.0 / 19.0 now where it printed 26.2 / 27.2 / 24.6, so one
+Note costs 5.2 points of great lab and the second 7.2 more. The free loan
+was never the price: it was that four of the six Notes printed conditions
+this module could not reach, so an appetite of 2 bought 1.16 Notes and
+half the bill went unsent. Writing the four rewards made the conditions
+live (R35b). Note the arm that used to RISE - 1 Note at 27.2 against 26.2
+at none, a tier making its own game easier, which is the thing the line at
+the end of tiers() exists to catch - and now falls.
 
     Notes claimed        0        1        2
     hoard, great lab 29.0%    21.4%    20.2%
@@ -598,7 +615,8 @@ BATTLE
       Unexpected Resilience   condition unchanged. Reward scoped: "when
         there are no available dice, recover them all" reads the POOL in
         the battle, where dice are shared, and the active Rat in the lab.
-        MODELLED.
+        MODELLED. Spent 0.93 times a game and worth about nothing once
+        scoped - 26.3% against the 26.9% of not claiming at all.
       Successful Integration  both halves were broken. "When a Rat holds a
         Specimen" has no owner now, so: "when the Prototyrant has a
         Specimen grafted". Its reward - ignore the +1 Target a Specimen
@@ -606,35 +624,139 @@ BATTLE
         Target = combined Value - Experiment number. Proposed instead:
         "once per game, treat a revealed Specimen as Value 2 for the
         Target", which is the same idea and worth 3 Target once.
+        MODELLED, and the one card that moves this tier - see R35b. Its
+        CONDITION is the problem, not its reward.
       Acceptable Losses       unchanged, and now the strongest Note in the
         deck: choosing which part is reclaimed after a failure REFUNDS a
-        pick, which is exactly what a claim costs. MODELLED.
+        pick, which is exactly what a claim costs. MODELLED, and its
+        condition is met in only 21% of games, so "strongest in the deck"
+        is about its text and not its contribution.
       Cross-Species Compat.   reward broken - no Rat holds Upgrades and the
         grafts are already shared. Proposed: "once during the battle, also
         use the graft you set aside this round", which is a real reward now
-        that two are revealed.
+        that two are revealed. MODELLED as the set-aside graft's DAMAGE and
+        not its dice cap; needs GRAFT_REVEAL 2 or nothing is ever set
+        aside. Met in 19% of games, spent in 6%.
       Controlled Failure      condition fine; a zero-dice pass still hands
         the old Tyrant the better part. The reward acquired a hidden cost,
         because the Experiment deck IS the clock and discarding a card
         pulls Wake-Up closer. Proposed: draw the replacement from the
         undealt reserve, as R3 does for Performance Trial, so the clock and
-        the 6-8 window are untouched.
+        the 6-8 window are untouched. MODELLED, and met in 4% of
+        games: this policy never deliberately passes. See R35b.
       Red Means Go            its reward says "rather than setting it
         aside", which is still true in the lab but not in the battle, where
         R21 has Red exhaust. Proposed second use: "once in the battle, Red
         is set aside instead of exhausting" - worth about a free die, and
-        it teaches the rule.
+        it teaches the rule. MODELLED, battle half only: the lab half is a
+        NO-OP here, because recover() clears red_aside at the end of every
+        Experiment, so a Red set aside in the lab is back before anyone
+        wants it. Met in 15% of games and spent whenever claimed.
 
-      Only the first and third are MODELLED here; the other four are
-      proposals for the card text and are in the omission list below.
+      ALL SIX ARE MODELLED AS OF 2026-12-11 (R35b). Until that day the
+      other four were declared here and written nowhere, which was honest
+      and harmless while the CARDS still printed the retired game's
+      wording: a reward that is not implemented and a reward that cannot
+      fire come to the same number. The overlay was transcribed to R33-R35
+      that morning, so the cards began promising six rewards and the
+      declaration stopped being harmless. NOTE_CARDS_ON and
+      NOTE_REWARDS_ON set to ("Acceptable Losses", "Unexpected
+      Resilience") restore every figure measured before it.
+
+  R35b WHAT WRITING THE OTHER FOUR DID TO TIER III, and it is the
+      OPPOSITE of what the omission log predicted. Standard, pre-hero,
+      great third, seeds 11/23/47 at 1500 games each:
+
+                            two rewards    all six
+          not claimed           26.9%        26.9%
+          hoard 1 / hoard 2     17.9/17.7    16.9/9.6
+          spend 1 / spend 2     27.1/25.5    21.3/18.3
+          Notes claimed, 2 arm   1.16         1.91
+
+      THE PRICE GOT HARDER, NOT THE REWARDS STRONGER. A figure measured
+      through two rewards was called a lower bound here, on the reasoning
+      that unmodelled rewards make the game read harder than it is. That
+      was wrong, and the claims column says why: with four of the six
+      conditions unreachable the Rats could not FIND two Notes to claim -
+      1.16 of an appetite of 2 - so half the price went uncharged. Six
+      live conditions fill the quota (1.91), every claim costs a pick, and
+      the tier bites.
+          This is the first time the model has agreed with what nrj.html
+      advertises. The rulebook prices a Note at "about 6 points of win
+      rate and a second about 9 more"; hoarding now reads -10.1 then -17.3
+      against -9.0 then -9.3 before, where the second Note was nearly free
+      because it was nearly unclaimable.
+
+      ONE CARD DOES ALL OF IT. Each Note alone, with one Note of appetite,
+      1500 games on each of the three seeds:
+
+                                    claimed  spent   great
+          Unexpected Resilience        0.98   0.93   26.3%
+          Successful Integration       0.92   0.60   18.5%
+          Acceptable Losses            0.21   0.05   27.3%
+          Cross-Species Compat.        0.19   0.06   24.3%
+          Controlled Failure           0.04   0.04   25.8%
+          Red Means Go                 0.15   0.15   24.8%
+
+      SUCCESSFUL INTEGRATION IS A TRAP, and RAISED RATHER THAN RE-PRICED,
+      because AGENTS.md says card text is not changed casually and this is
+      a design question. Its printed condition - "Claim when the
+      Prototyrant has a Specimen grafted" - is a BOARD STATE that is true
+      in 92% of games, so it is not a condition at all: the Note is
+      claimed, the pick is paid, and the reward (one Specimen read as
+      Value 2, about 3 Target once) is worth a fraction of what a pick is
+      worth here, which this file measures at about 7 points. Alone it
+      costs 8.4 points of great lab. Drop that one card and the five
+      others together move the tier by NOTHING - spend 2 reads 25.5% at
+      1.31 claims, which is the old figure to the decimal. The fix is on
+      the card, not in the model: a condition the board does not satisfy
+      for free, e.g. claim when a Specimen is grafted AND the Experiment
+      that grafted it failed.
+          It is not the spending policy. SI_SPEND_AT 1 / 2 / 3 reads
+      17.7 / 18.3 / 15.4, where 3 means never spending it, so the reward
+      is worth something and the claim is worth less.
+
+      TWO CONDITIONS ARE ALL BUT UNREACHABLE and are worth saying out
+      loud rather than leaving in a firing column:
+        Controlled Failure  met in 4% of games. "Deliberately committing
+          zero dice" is a move this policy does not choose - it passes
+          when it must, not when it wants a Note - so the card is priced
+          for a player who would, and no model here is that player.
+        Red Means Go  met in 15%, and the printed conjunction - Red
+          provides the completing success AND another Rat's die also
+          contributed - is UNREACHABLE as this module's attempt() is
+          ordered: it rolls Red only while short and borrows only while
+          still short, so Red completing it means no borrow was asked
+          for. Implemented as the table reading instead, that Red was
+          NECESSARY to the total. See attempt().
+
+      AND A BASELINE THAT NO LONGER REPRODUCES, found on the way: the
+      multi-seed row further up this docstring - 31.9 not claimed, 22.7 /
+      21.6 hoard, 29.6 / 30.7 spend - does NOT come back. The same dials,
+      the same seeds and the same 1500 games read 26.9 / 17.9 / 17.7 /
+      27.1 / 25.5 today, about 5 points lower across every arm, with the
+      STEPS between arms intact. The 4000-game great-lab row above it
+      (25.3 / 27.2 / 23.9) does reproduce - tiers() prints 26.2 / 27.2 /
+      24.6 - so the model has not drifted and that one row was measured
+      on a basis nothing here records. Treat it as HISTORICAL, like
+      peg.py's BAT row since 2026-12-08, and read the table in this block
+      instead. NOT CHASED FURTHER: it is a row, not a rule.
 
 OMITTED CARD TEXT, declared rather than quietly dropped
-  * FOUR OF THE SIX RESEARCH NOTES' REWARDS (R35). Acceptable Losses and
-    Unexpected Resilience are modelled; Successful Integration, Cross-
-    Species Compatibility, Controlled Failure and Red Means Go are not, so
-    a Tier III figure is still a lower bound - by less than it was. Tier
-    III at 0 Notes claimed remains identical to Tier II by construction,
-    since nothing is claimed and nothing is owed.
+  * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
+    2026-12-11, and coverage.py asserts a call site for each of them in
+    THIS module and not only in retired bat.py. What that cost the tier,
+    and the one card it turned out to be, is R35b. Tier III at 0 Notes
+    claimed remains identical to Tier II by construction, since nothing is
+    claimed and nothing is owed.
+  * STILL NOT ASSERTED ANYWHERE: audit.py measures BAT through bat.py,
+    the retired module, so its Research Note and Modification columns
+    describe the printed game rather than the cards a player now reads.
+    Its own docstring says a firing rate means nothing for a card
+    coverage.py calls unimplemented; the converse holds here, and it is
+    the open item. Repointing audit_bat means rewriting the four
+    monkeypatches it hangs on bat.Game, which this module cannot do for
+    it.
   * Each Protocol's secondary clause: Independent Funding's lender payout,
     Shared Equipment Budget's two-way exchange (modelled as a flat +2 on a
     completed Experiment against one die donated at setup), and
@@ -810,7 +932,52 @@ NOTES_CLAIMED = 0
 # NOTE_SPEND is the campaign's own question: a claimed Note counts for the
 # finale whether or not it is cashed in, so "hoard" is what the Imposter
 # scenario wants and "spend" is what this game wants.
-NOTE_REWARDS_ON = ("Acceptable Losses", "Unexpected Resilience")
+#
+# R35b, 2026-12-11: THE OTHER FOUR REWARDS ARE WRITTEN NOW. Until today
+# the module declared them in the omission list and the CARDS printed the
+# retired game's wording, so an unmodelled reward and a reward that could
+# never fire came to the same number and the Tier III column was honest by
+# accident. The overlay was transcribed to R33-R35 the same day, which
+# ended that: the cards now promise six rewards and a figure measured
+# through two of them describes a game nobody can buy.
+#   THE PREDICTION THIS WAS WRITTEN ON WAS WRONG, and R35b has the
+# numbers. Two unwritten rewards look like a LOWER bound - the game must
+# be easier than measured, surely, once the cards start paying - and it is
+# the other way round: the rewards were never the point, the CONDITIONS
+# were, and four unreachable conditions meant the Rats could not find two
+# Notes to claim. The price went uncharged. Six live conditions charge it.
+#   NOTE_CARDS_ON is which Notes the Rats will claim and NOTE_REWARDS_ON
+# is which rewards fire; both default to all six. Setting BOTH to
+#   ("Acceptable Losses", "Unexpected Resilience")
+# reproduces every Tier III figure measured before today. Two dials and
+# not one because the CONDITIONS move the numbers on their own: appetite
+# is capped at NOTES_CLAIMED, so a newly reachable condition can take the
+# Note that one of the old two would have taken later, and the hoard arms
+# shift even with every reward off.
+NOTE_NAMES = ("Unexpected Resilience", "Successful Integration",
+              "Acceptable Losses", "Cross-Species Compatibility",
+              "Controlled Failure", "Red Means Go")
+NOTE_CARDS_ON = NOTE_NAMES
+NOTE_REWARDS_ON = NOTE_NAMES
+# The four new rewards' policies. Each is a THRESHOLD and not a lookahead:
+# the model has no way to ask whether a better chance is coming, which is
+# the same limit Diagnostic Trial is declared under.
+#   Successful Integration treats one revealed Specimen as Value 2 for the
+# Target. SI_SPEND_AT is the Target saving it waits for; 1 spends it on
+# the first Specimen seen, 3 holds out for the biggest.
+SI_SPECIMEN_VALUE = 2
+SI_SPEND_AT = 2
+#   Cross-Species Compatibility also uses the graft set aside this round,
+# which is its DAMAGE and not its dice cap: the cap is one graft's Value,
+# and making this a dice effect would price it in the battle's only scarce
+# currency for a card that reads as a text effect. Needs GRAFT_REVEAL 2 -
+# at 1 nothing is ever set aside and the card cannot fire at all.
+CSC_SPEND_AT = 1
+#   Controlled Failure discards a revealed Experiment whose number is this
+# high and takes the replacement from the undealt reserve, so the clock is
+# untouched (R3). It does NOT peek first: the replacement can be worse,
+# which is what the card says.
+CF_DISCARD_AT = 5
 NOTE_SPEND = True
 # ACCEPTABLE LOSSES KEEPS ITS PRINTED REWARD, and the story of why is worth
 # keeping. Its reward - choose which part is Spliced after a failure -
@@ -1718,6 +1885,10 @@ class Game(object):
         self.target_sum = 0
         self.exp_fails = 0
 
+        # R35b claim conditions, written by attempt(): whether a borrowed
+        # die was used, and whether Red's roll was NEEDED for the total.
+        self.last_borrowed = False
+        self.last_red_needed = False
         self.last_active = None
         # ZERO_DICE_NO_GRAFT's guard in assign() reads this, and until
         # 2026-12-08 only attempt() and start_battle() ever set it - so
@@ -1881,6 +2052,25 @@ class Game(object):
         name = EXPERIMENT_NAMES[exp]
         number = EXPERIMENT_TARGETS[exp]
 
+        # R35b CONTROLLED FAILURE: discard a revealed Experiment and take
+        # the replacement from the undealt reserve, so the Experiment deck -
+        # which IS this game's clock - is not shortened. Blind, as printed:
+        # the replacement is whatever the reserve shows, and can be worse.
+        if (self.tier >= 3 and "Controlled Failure" in self.rewards
+                and number >= CF_DISCARD_AT):
+            alt = self.next_experiment()
+            if alt is not None and self.spend_reward("Controlled Failure"):
+                self.say("  Controlled Failure: %s (number %d) discarded "
+                         "for %s (number %d) (R35b).",
+                         EXPERIMENT_NAMES[exp], number,
+                         EXPERIMENT_NAMES[alt], EXPERIMENT_TARGETS[alt])
+                exp = alt
+                eff = EXPERIMENT_EFFECT.get(exp)
+                name = EXPERIMENT_NAMES[exp]
+                number = EXPERIMENT_TARGETS[exp]
+            elif alt is not None:
+                self.exp_reserve.append(alt)      # not spent, not drawn
+
         # ---- reveal parts
         count = 3 if eff == "extra_upgrade" else 2        # R6
         parts = [p for p in (self.draw_part() for _ in range(count))
@@ -1924,11 +2114,31 @@ class Game(object):
             self.tyrant_discard.append(dropped)
 
         # ---- R2 / R6: the Target
-        if len(parts) >= 2:
-            pair = sorted(parts, key=target_value, reverse=True)[:2]
-            combined = sum(target_value(p) for p in pair)
-        else:
-            combined = target_value(parts[0])
+        def _combined(cheap=None):
+            tv = (lambda p:
+                  SI_SPECIMEN_VALUE if p is cheap else target_value(p))
+            if len(parts) >= 2:
+                return sum(tv(p) for p in
+                           sorted(parts, key=tv, reverse=True)[:2])
+            return tv(parts[0])
+
+        combined = _combined()
+        # R35b SUCCESSFUL INTEGRATION: treat one revealed Specimen as Value
+        # 2 for the Target. Re-sorted rather than subtracted, because a
+        # Specimen cheapened to 2 can drop out of the top two entirely and
+        # then the saving is smaller than its Value suggests.
+        if self.tier >= 3 and "Successful Integration" in self.rewards:
+            specs = [p for p in parts if is_specimen(p)]
+            if specs:
+                cheap = max(specs, key=target_value)
+                save = combined - _combined(cheap)
+                if (save >= SI_SPEND_AT
+                        and combined - number - save >= TARGET_FLOOR
+                        and self.spend_reward("Successful Integration")):
+                    combined -= save
+                    self.say("    Successful Integration: %s counts as %d, "
+                             "Target -%d (R35b).",
+                             part_name(cheap), SI_SPECIMEN_VALUE, save)
         target = max(TARGET_FLOOR, combined - number)
         spec_test = all if PROCURE_ALL_SPECIMENS else any
         if (PROTOCOL_EFFECTS and self.protocol == "Questionable Procurement"
@@ -2019,13 +2229,25 @@ class Game(object):
             return
         self.fail_window.append(not ok)
         self.fail_window = self.fail_window[-4:]
+        # R35b: all six printed conditions, in the order the Rats want them.
+        # Unexpected Resilience first because scoping it still leaves it the
+        # strongest of the six, then the two that refund what a claim costs,
+        # then the rest. ONE Note an Experiment, as before.
         ready = []
         if ok and not self.last_used_red:
             ready.append("Unexpected Resilience")
         if sum(1 for f in self.fail_window if f) >= 3:
             ready.append("Acceptable Losses")
+        if any(is_specimen(g.card) for g in self.grafts):
+            ready.append("Successful Integration")
+        if ok and self.last_borrowed:
+            ready.append("Cross-Species Compatibility")
+        if ok and self.last_red_needed and self.last_borrowed:
+            ready.append("Red Means Go")
+        if self.last_committed == 0:
+            ready.append("Controlled Failure")
         for name in ready:
-            if name in self.claimed:
+            if name not in NOTE_CARDS_ON or name in self.claimed:
                 continue
             self.claimed.append(name)
             self.notes_to_claim -= 1
@@ -2162,6 +2384,7 @@ class Game(object):
             target = max(1, target - 1)
 
         used_red = False
+        red_roll = 0
         borrowed = None
         successes = 0
         committed = []
@@ -2199,7 +2422,8 @@ class Game(object):
                     and successes < target:
                 used_red = True
                 self.red_aside = True
-                successes += roll("red", self.rng)
+                red_roll = roll("red", self.rng)
+                successes += red_roll
             if phase == 0 and not solo and eff != "no_borrow" \
                     and successes < target:
                 got = self.borrow_for(rat, target - successes)
@@ -2237,6 +2461,20 @@ class Game(object):
                  len(committed), " + Red" if used_red else "",
                  " + borrow" if borrowed else "", successes, target)
         self.last_used_red = used_red        # R35 claim condition
+        # R35b. Cross-Species Compatibility asks for a borrowed die and Red
+        # Means Go asks that "Red provides the success that completes an
+        # Experiment and another Rat's die also contributed".
+        #   TAKEN AS A TABLE READING, NOT THIS LOOP'S ORDER. The loop rolls
+        # Red only while short and borrows only while still short, so Red
+        # completing the Target means no borrow was ever asked for and the
+        # printed conjunction would be UNREACHABLE - the card would fire in
+        # 0 games and the condition would look free when it is the model
+        # that cannot express it. At the table the dice are committed
+        # together and "which one completed it" is a matter of which you
+        # point at last, so the honest test is that Red was NECESSARY: take
+        # its roll away and the attempt fails.
+        self.last_borrowed = borrowed is not None
+        self.last_red_needed = used_red and (successes - red_roll) < target
         # ZERO_DICE_NO_GRAFT needs to tell an unattended Experiment from
         # one that was attempted and missed. Red counts as attending.
         self.last_committed = len(committed) + (1 if used_red else 0)
@@ -2679,6 +2917,7 @@ class Game(object):
             self.graft_aside = []
             self.rng.shuffle(self.graft_pile)
         shown = []
+        aside_now = []            # R35b: what Cross-Species may also use
         while self.graft_pile and len(shown) < GRAFT_REVEAL:
             shown.append(self.graft_pile.pop(0))
         if len(shown) > 1:
@@ -2686,6 +2925,7 @@ class Game(object):
             low = min(g.value for g in shown)
             self.graft_picked["low" if graft.value == low else "high"] += 1
             self.graft_aside += rest
+            aside_now = list(rest)
             self.say("  revealed %s -> using %s [%d], %s set aside",
                      ", ".join("%s [%d]" % (g.name, g.value) for g in shown),
                      graft.name, graft.value,
@@ -2801,10 +3041,23 @@ class Game(object):
             # 2.53 to 3.40. Making the die free turns a cap effect into a
             # DICE effect, which is the only currency this battle pays in.
             free = pick[-1] if (self.face_armed == "PH4" and pick) else None
+            # R35b RED MEANS GO. Its lab half - "place Red on a non-active
+            # Rat instead of setting it aside" - is a NO-OP in this model,
+            # because recover() clears red_aside at the end of every
+            # Experiment anyway, so a Red set aside in the lab is back
+            # before anyone could want it. The battle half is the whole
+            # card here: Red is set aside instead of exhausting, and the
+            # end of the round clears that, so it is a free Red next round.
+            rmg = (self.tier >= 3 and "Red Means Go" in self.rewards
+                   and any(d is self.red for d in pick)
+                   and self.spend_reward("Red Means Go"))
+            if rmg:
+                self.say("  Red Means Go: Red is set aside, not exhausted"
+                         " - it is back next round (R35b).")
             for d in pick:
                 if d is free:
                     pass                      # stays available
-                elif d is self.red and RED_SET_ASIDE_IN_BATTLE:
+                elif d is self.red and (RED_SET_ASIDE_IN_BATTLE or rmg):
                     self.red_aside = True     # set aside, not exhausted
                 else:
                     d.zone = "exhausted"
@@ -2812,6 +3065,23 @@ class Game(object):
             if (graft is not None and not use_direct
                     and not (used_red and RED_OR_ABILITY)):
                 dmg += graft_damage(graft.name)
+                # R35b CROSS-SPECIES COMPATIBILITY: also use the graft set
+                # aside this round. Its TEXT, not its dice cap - see the
+                # dial. Only where the graft route was taken at all, since
+                # a directed attack uses no graft to double up on.
+                # The spend is the LAST clause, so the card is not
+                # cashed for a set-aside graft with nothing to add, and
+                # the call is on ONE LINE: coverage.py looks for the
+                # literal spend_reward("<printed name>"), and wrapping it
+                # hid the site and read this deck 5 of 6.
+                aside_dmg = max([graft_damage(g.name)
+                                 for g in aside_now] or [0])
+                if (self.tier >= 3 and aside_dmg >= CSC_SPEND_AT
+                        and "Cross-Species Compatibility" in self.rewards
+                        and self.spend_reward("Cross-Species Compatibility")):
+                    dmg += aside_dmg
+                    self.say("  Cross-Species Compatibility: the set-aside"
+                             " graft adds %d damage (R35b).", aside_dmg)
             for d in dfee:
                 d.zone = "aside"      # invisible to both pools this round
                 self.direct_fee += 1

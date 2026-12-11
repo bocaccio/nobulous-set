@@ -571,11 +571,29 @@ CLAIMS = [
                "walks surviving Splices only and a blow under a card's "
                "Value bounces, so a Spliced Redundant Organs cannot be "
                "alive when the Tyrant would fall"),
+    # RESEARCH NOTES: BOTH MODULES, AND THE WEAKER OF THE TWO WINS.
+    # This claim asked bat.py alone until 2026-12-11, and passed 6/6 for
+    # the RETIRED game while batrev.py - the model of record - implemented
+    # two of the six and said so in its own omission list. The cards were
+    # transcribed to the revision on 2026-12-11, so a claim about bat.py
+    # had stopped being a claim about anything a player can read.
+    #   min() rather than a repoint, because both answers matter: bat.py
+    # still owns the printed-game figures the campaign was priced on, and
+    # a regression in EITHER module drops this to 5 and fails. The batrev
+    # side is a call-site predicate - spend_reward("<printed name>") - so
+    # a card listed in NOTE_NAMES and implemented nowhere cannot satisfy
+    # it, which is the shape AGENTS.md asks for and the shape the Lab Rats
+    # claim above had to be rewritten into.
     Claim("NRJ", "BAT Research Notes", 6,
-          lambda: fires(bat, 'use_note("%s")', bat.NOTE_ORDER),
-          note="six named cards since 2026-11-06; NOTE_REWARDS = False "
-               "restores the pooled token every earlier figure was measured "
-               "through"),
+          lambda: min(fires(bat, 'use_note("%s")', bat.NOTE_ORDER),
+                      fires(batrev, 'spend_reward("%s")',
+                            batrev.NOTE_NAMES)),
+          note="six named cards in bat.py since 2026-11-06 and all six in "
+               "batrev.py since 2026-12-11, when the four that were "
+               "declared and not written were written; NOTE_REWARDS = "
+               "False restores bat.py's pooled token, and NOTE_CARDS_ON "
+               "with NOTE_REWARDS_ON set to the old two restores every "
+               "batrev Tier III figure measured before that day"),
     Claim("NRJ", "NAP Imposter Tasks", 4,
           lambda: fires(nap, 'effect == "%s"',
                         [e for _s, _d, _r, _dm, e in nap.IMPOSTER_TASKS]),
