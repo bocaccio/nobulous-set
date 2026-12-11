@@ -653,8 +653,11 @@ BATTLE
         because the Experiment deck IS the clock and discarding a card
         pulls Wake-Up closer. Proposed: draw the replacement from the
         undealt reserve, as R3 does for Performance Trial, so the clock and
-        the 6-8 window are untouched. MODELLED, and met in 4% of
-        games: this policy never deliberately passes. See R35b.
+        the 6-8 window are untouched. MODELLED, and met in 4% of games -
+        0% once the other five Notes compete for the appetite. The
+        CONDITION is what is wrong with it, not the reward: see R35d,
+        where the move it asks for is measured and costs about five
+        points for a reward worth one.
       Red Means Go            its reward says "rather than setting it
         aside", which is still true in the lab but not in the battle, where
         R21 has Red exhaust. Proposed second use: "once in the battle, Red
@@ -792,6 +795,85 @@ BATTLE
       assign() and read on a later Experiment. At the table the claim is
       immediate. Reordering the turn to fix a one-Experiment delay would
       move Acceptable Losses, which is a worse trade.
+
+  R35d CONTROLLED FAILURE, looked at on Jon's word after R35c and NOT
+      changed: it is his call and the answer is not obvious. The card is
+      DEAD rather than a trap, which is the opposite failure to Successful
+      Integration's and wants a different remedy.
+
+      FIRST, THE 4% WAS THIS MODULE AND NOT THE CARD. "Claim after
+      DELIBERATELY committing zero dice" asks for a move attempt() could
+      not make: it commits whatever the active Rat holds and stops, so
+      every zero-dice Experiment here was a FORCED pass, a Rat with
+      nothing left. CF_PASS gives the Rats a deliberate one. The strictest
+      possible version - pass only when the Target is out of reach on
+      maximum rolls, Red and a borrow included - arises 0.01 times a game,
+      so it settles nothing on its own, and CF_PASS "unlikely" is the test
+      a player would really use: pass when the attempt is expected to fall
+      short by CF_PASS_MARGIN.
+
+      THEN THE ANSWER, AND IT IS FLAT. Standard, Tier none, so no Note can
+      be claimed and nothing can flatter the move, seeds 11/23/47 at 1500
+      games:
+
+          pass policy          great   win%   passes/game
+          never                48.0%  21.3%      0.00
+          expected to fail     14.1%   4.8%      1.57
+          ...by 1 or more      31.7%  12.4%      0.71
+          ...by 2 or more      43.2%  18.2%      0.25
+          ...by 3 or more      47.1%  20.6%      0.05
+
+      Deliberate passing is the worst move in the lab, monotonically, at
+      every rate it happens. Not because the dice are wasted - recover()
+      pays the active Rat whether it committed or not, so a pass keeps
+      less than it looks - but because the Experiment DECK IS THE CLOCK.
+      A pass burns a turn, forfeits the graft, and under ZERO_DICE_NO_GRAFT
+      lets the old Tyrant retain the better part permanently. Three costs
+      for one saved handful of dice.
+
+      SO THE CARD ASKS THE PLAYER TO PAY ABOUT FIVE POINTS FOR ONE. Chasing
+      it with the same policy, the card alone and one Note of appetite:
+
+          chasing it           met   great
+          not at all            4%   25.8%
+          margin 0             97%    4.0%
+          margin 1             82%    8.8%
+          margin 2             49%   17.2%
+          margin 3             21%   23.7%
+
+      Reaching it half the time costs 8.6 points of great lab. Its reward -
+      discard a revealed Experiment, replace it from the undealt reserve -
+      is worth about 1. There is no rate at which claiming this card is
+      correct play, which is why it sits at 0% in the real deck rather
+      than hurting anyone: a player simply never claims it. The deck ships
+      six Research Notes and five of them are live.
+
+      TWO ALTERNATIVE CONDITIONS MEASURED, reward untouched, under
+      CF_CONDITION. The card alone, one Note of appetite:
+
+          condition      met   spent   great     in the real deck
+          pass (printed)  4%    0.04   25.8%     met 0%, great 17.5%
+          all_in         93%    0.75   17.5%     met 56%, great 17.9%
+          two_fails      40%    0.25   24.8%     met 18%, great 21.3%
+
+        all_in     after committing every one of the active Rat's
+                   available dice to an Experiment and failing it. MET IN
+                   93% OF GAMES, which is Successful Integration's defect
+                   exactly - a board state wearing an event's clothes -
+                   and it costs 8.3 points. Measured so it could be ruled
+                   out, and it is ruled out.
+        two_fails  after failing two Experiments in a row. 40% solo, 18%
+                   in the deck, about a point. This is the one that
+                   behaves like a condition. Its theme is weaker: two
+                   failures in a row is a failure that happened, not a
+                   failure you controlled, and it leans on Acceptable
+                   Losses' territory (three failures in one rotation).
+
+      WHAT IS NOT MEASURED HERE is the third option, which is to leave the
+      condition and pay for it: the pass costs about 5 points, so a reward
+      worth 5 would make it a real move rather than a dead card. That is a
+      design job and not a dial, because nothing in the current reward
+      vocabulary is worth 5 points once a game.
 
       AND A BASELINE THAT NO LONGER REPRODUCES, found on the way: the
       multi-seed row further up this docstring - 31.9 not claimed, 22.7 /
@@ -1053,6 +1135,39 @@ SI_SPEND_AT = 2
 # through "graft", so that is the restore value. The candidate table and
 # why this one won are in R35c.
 SI_CONDITION = "integrate"
+# R35d: A DELIBERATE PASS, and until 2026-12-11 this module had no such
+# thing. Controlled Failure says "Claim after DELIBERATELY committing zero
+# dice to an Experiment"; attempt() commits whatever the active Rat holds
+# and stops, so every zero-dice Experiment here was a FORCED pass - a Rat
+# with nothing left. The condition measured 4% of games, and that 4% was
+# the model's incapacity rather than the card's difficulty. The two cannot
+# be told apart without this dial.
+#   ZERO_DICE_NO_GRAFT already prints what the move is for: "an unattended
+# Experiment grafts NOTHING; the Tyrant retains the better card and the
+# other goes to the bottom. It is a way to buy a recovery." So the trade
+# is real and the game already supports it - spend dice for the weaker
+# graft, or keep the dice and graft nothing.
+#   "never"    attempt() as it was, and every BAT figure before this date
+#   "hopeless" the Rats pass whenever the Target is out of reach even on
+#              maximum rolls, Red and a borrow included - a general
+#              policy, which asks whether passing is good play at all
+#   "note"     the same test, but only while chasing Controlled Failure -
+#              which is what isolates the CARD from the policy
+#   "unlikely" the test a PLAYER would use: pass when the attempt is
+#              expected to fall short by CF_PASS_MARGIN or more. "hopeless"
+#              is the strictest pass there is and arises 0.01 times a game,
+#              so it answers nothing on its own.
+#   "unlikely_note"  "unlikely", but only while chasing the card
+CF_PASS = "never"
+CF_PASS_MARGIN = 1.0
+# CF_CONDITION is Controlled Failure's CLAIM condition, a dial for the same
+# reason SI_CONDITION is: the printed one asks for a move this lab punishes
+# harder than any other. Candidates measured in R35d.
+#   "pass"      the printed card: deliberately commit zero dice
+#   "all_in"    after committing every one of the active Rat's available
+#               dice to an Experiment and failing it
+#   "two_fails" after failing two Experiments in a row
+CF_CONDITION = "pass"
 #   Cross-Species Compatibility also uses the graft set aside this round,
 # which is its DAMAGE and not its dice cap: the cap is one graft's Value,
 # and making this a dice effect would price it in the battle's only scarce
@@ -1979,6 +2094,11 @@ class Game(object):
         # because note_claim runs before assign() and so cannot ask which
         # part was grafted - only which were on the table.
         self.last_parts_specimen = False
+        # R35d: the two alternative readings of Controlled Failure.
+        # last_all_in is "the active Rat committed everything it had";
+        # fail_streak counts consecutive failed Experiments.
+        self.last_all_in = False
+        self.fail_streak = 0
         # R35b: has a completed Experiment ever grafted a Specimen? Set in
         # assign(), which runs AFTER note_claim, so under SI_CONDITION
         # "integrate" the claim lands one Experiment after the integration.
@@ -2277,6 +2397,7 @@ class Game(object):
         self.target_sum += target
         self.last_parts_specimen = any(is_specimen(p) for p in parts)
         ok = self.attempt(rat, target, eff, parts)
+        self.fail_streak = 0 if ok else self.fail_streak + 1
         if not ok:
             self.exp_fails += 1
         self.say("  -> %s", "SUCCESS" if ok else "FAILURE")
@@ -2343,7 +2464,7 @@ class Game(object):
             ready.append("Cross-Species Compatibility")
         if ok and self.last_red_needed and self.last_borrowed:
             ready.append("Red Means Go")
-        if self.last_committed == 0:
+        if self.cf_condition(ok):
             ready.append("Controlled Failure")
         for name in ready:
             if name not in NOTE_CARDS_ON or name in self.claimed:
@@ -2358,6 +2479,56 @@ class Game(object):
                 self.rewards.append(name)
             self.say("    Research Note claimed: %s. The next completed Experiment pays for it (R31/R35).", name)
             return
+
+    def cf_condition(self, ok):
+        """Controlled Failure's claim condition - see CF_CONDITION."""
+        if CF_CONDITION == "all_in":
+            return not ok and self.last_all_in
+        if CF_CONDITION == "two_fails":
+            return self.fail_streak >= 2
+        return self.last_committed == 0
+
+    def deliberate_pass(self, rat, avail, target, eff):
+        """R35d: commit nothing ON PURPOSE - see CF_PASS.
+
+        A Rat with no dice is a FORCED pass and is not this: it returns
+        False there, so the two stay countable apart.
+        """
+        if CF_PASS == "never" or not avail:
+            return False
+        if CF_PASS in ("note", "unlikely_note"):
+            # Only while the card is actually chaseable, which is what
+            # makes this measure the CARD and not the policy.
+            if (self.tier < 3 or not self.notes_to_claim
+                    or "Controlled Failure" in self.claimed
+                    or "Controlled Failure" not in NOTE_CARDS_ON
+                    or self.pick_debt >= MAX_UNPAID_DEBT):
+                return False
+        # An UPPER bound on what the attempt could roll: every die its
+        # best face, plus Red and a borrow where they are available. A cap
+        # (max_two) only lowers it, so passing on this test never passes
+        # on an Experiment that could have been made.
+        solo = rat.ability == "self_sufficient"
+        red_ok = (eff != "no_red" and self.red_holder is rat
+                  and not self.red_aside and not solo)
+        borrow_ok = eff != "no_borrow" and not solo
+        if CF_PASS in ("unlikely", "unlikely_note"):
+            # What the attempt is EXPECTED to roll. Phase 0 takes every
+            # available die when there is no cap, so this is the whole
+            # hand; Red and a borrow are counted at their own EV because
+            # the loop only reaches for them while short.
+            mean = sum(EV[d.color] for d in avail)
+            if red_ok:
+                mean += EV["red"]
+            if borrow_ok:
+                mean += EV["purple"]
+            return mean + CF_PASS_MARGIN <= target
+        # An UPPER bound on what the attempt could roll: every die its
+        # best face, plus Red and a borrow where they are available. A cap
+        # (max_two) only lowers it, so passing on this test never passes
+        # on an Experiment that could have been made.
+        top = 2 * len(avail) + (2 if red_ok else 0) + (2 if borrow_ok else 0)
+        return top < target
 
     def si_condition(self, ok):
         """Successful Integration's claim condition - see SI_CONDITION."""
@@ -2479,6 +2650,15 @@ class Game(object):
         if target <= 0:
             return True
         avail = pick_order(self.available(rat), self.rng)
+        if self.deliberate_pass(rat, avail, target, eff):
+            self.last_used_red = False
+            self.last_borrowed = False
+            self.last_red_needed = False
+            self.last_committed = 0
+            self.last_all_in = False
+            self.say("    the Rats PASS: Target %d is out of reach and the"
+                     " dice are kept (R35d).", target)
+            return False
 
         cap = 2 if eff == "max_two" else 99
         if eff == "exclude_die" and avail:
@@ -2590,6 +2770,9 @@ class Game(object):
         # ZERO_DICE_NO_GRAFT needs to tell an unattended Experiment from
         # one that was attempted and missed. Red counts as attending.
         self.last_committed = len(committed) + (1 if used_red else 0)
+        # R35d: everything the active Rat HAD, which is its own dice -
+        # Red is communal and a borrow belongs to its lender.
+        self.last_all_in = bool(committed) and not self.available(rat)
         return successes >= target
 
     def resolve_borrow(self, lender, die, rat):
