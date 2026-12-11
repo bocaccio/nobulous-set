@@ -234,7 +234,7 @@ NOTES = [
  ("Successful Integration", "Claim after a Rat completes an Experiment and grafts a Specimen. Claiming gives up your next completed Experiment's pick.", "Once per game, treat a revealed Specimen as Value 2 for the Target."),
  ("Acceptable Losses", "Claim after failing 3 Experiments within the same four-Rat rotation. Claiming gives up your next completed Experiment's pick.", "Once per game after another failure, choose which revealed part the old Tyrant reclaims."),
  ("Cross-Species Compatibility", "Claim after a Rat completes an Experiment using a borrowed die. Claiming gives up your next completed Experiment's pick.", "Once during the battle, also use the graft you set aside this round."),
- ("Controlled Failure", "Claim after deliberately committing zero dice to an Experiment. Claiming gives up your next completed Experiment's pick.", "Once later, after revealing an Experiment, discard it and reveal a replacement from the undealt reserve."),
+ ("Controlled Failure", "Claim after failing 2 Experiments in a row. Claiming gives up your next completed Experiment's pick.", "Once later, after revealing an Experiment, discard it and reveal a replacement from the undealt reserve."),
  ("Red Means Go", "Claim after Red provides the success that completes an Experiment and another Rat's die also contributed. Claiming gives up your next completed Experiment's pick.", "Once per game, place Red on a non-active Rat instead of setting it aside; in the battle, instead of exhausting it."),
 ]
 NRJ_BLUE = '#1f4e6b'

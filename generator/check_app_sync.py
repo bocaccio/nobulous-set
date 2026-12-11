@@ -1357,6 +1357,45 @@ check("Successful Integration asks the card's own name, and batrev agrees",
       and 'specs >= 1' in _satr,
       "the card and batrev disagree about when the Note can be claimed")
 
+# AND CONTROLLED FAILURE, the same pairing for the same reason. It read
+# "Claim after DELIBERATELY committing zero dice to an Experiment" until
+# 2026-12-11, and batrev.py could not commit zero dice on purpose at all -
+# attempt() commits whatever the active Rat holds - so the condition was
+# measured at 4% of games, which was the model's incapacity and not the
+# card. Given the move, a deliberate pass turned out to be the worst play
+# in the lab at every rate it happens: it burns a turn off the Experiment
+# deck, which IS this game's clock, forfeits the graft, and lets the old
+# Tyrant retain the better part. The card asked about five points for a
+# reward worth one, so it sat unclaimed - dead rather than a trap.
+#   CF_PASS stays wired because it is what measured that, and pinning it
+# here means the measurement cannot be deleted along with the question.
+# "all_in" is pinned too: it was the other candidate, met in 93% of games,
+# and ruling it out is the reason this card did not repeat Successful
+# Integration's defect a second time.
+_cf_cond = dict((_n[0], _n[1]) for _n in _gnrj["NOTES"]).get(
+    "Controlled Failure", "")
+check("Controlled Failure asks for a failure, and batrev agrees",
+      "Claim after failing 2 Experiments in a row." in _cf_cond
+      and 'CF_CONDITION = "two_fails"' in _satr
+      and 'if CF_CONDITION == "two_fails":' in _satr
+      and "return self.fail_streak >= 2" in _satr
+      and "self.fail_streak = 0 if ok else self.fail_streak + 1" in _satr
+      and 'CF_CONDITION == "all_in"' in _satr
+      and "def deliberate_pass(" in _satr,
+      "the card and batrev disagree about when the Note can be claimed")
+
+# NO NOTE MAY ASK FOR A BOARD STATE AGAIN. Both conditions changed on
+# 2026-12-11 for the same defect, found a day apart: Successful
+# Integration said "Claim WHEN the Prototyrant has a Specimen grafted",
+# true in 92% of games, and the candidate that nearly replaced Controlled
+# Failure's - "commit every available die and fail" - measured 93%. A
+# condition a player meets by existing is not a condition, it is a toll.
+# All six say "Claim after" now, and this keeps them saying it.
+_note_when = [_n[0] for _n in _gnrj["NOTES"]
+              if not _n[1].startswith("Claim after ")]
+check("every Research Note names an event, not a board state",
+      not _note_when, "%r" % (_note_when,))
+
 # "Take 2 Purple, 2 Blue, 1 Green and 1 Yellow out of the Rats' personal dice"
 check("rules/bat.html: the Tyrant's six dice match bat.TYRANT_NEED",
       "2 Purple, 2 Blue, 1 Green and 1 Yellow" in _RULES["bat"]

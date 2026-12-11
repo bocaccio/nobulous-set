@@ -1,3 +1,55 @@
+2026-12-11  CONTROLLED FAILURE ASKS FOR A FAILURE
+            (the second and last Research Note condition to change)
+Was:  "Claim after deliberately committing zero dice to an Experiment."
+Now:  "Claim after failing 2 Experiments in a row."
+
+THE OLD CONDITION ASKED FOR THE WORST MOVE IN THE LAB. simulation/
+batrev.py had no way to commit zero dice on purpose - a Rat commits what
+it holds - so the condition measured at 4% of games, and that 4% was the
+model's incapacity rather than the card's difficulty. Given the move, the
+answer was flat: deliberate passing costs win rate at every rate it
+happens, monotonically, from 48.0% great-lab down to 14.1% at the
+most willing setting. Not because the dice are wasted - a Rat recovers
+whether it committed or not - but because the Experiment deck IS the
+clock. A pass burns a turn, forfeits the graft, and lets the old Tyrant
+retain the better part permanently. Three costs for one saved handful of
+dice.
+
+SO THE CARD ASKED ABOUT FIVE POINTS FOR A REWARD WORTH ONE, and sat
+unclaimed: 0% in the real deck. It was DEAD rather than a trap - unlike
+Successful Integration it cost nobody anything, because no player would
+ever claim it. Six Research Notes shipped and five were live.
+
+THE CANDIDATE THAT WAS RULED OUT is worth recording. "Claim after
+committing every available die to an Experiment and failing it" reads
+like an event and is a board state in disguise: met in 93% of games, and
+it cost 8.3 points - which is Successful Integration's defect exactly,
+two days running. It was measured so it could be refused.
+
+WHAT SHIPPED is met in 40% of games with the card alone and 18% in the
+full deck, and costs about a point. Its theme is the weaker half of the
+choice and that was known when it was made: two failures in a row is a
+failure that happened, not one you controlled. What recommends it is that
+the reward now follows from the condition - fail twice and you may throw
+the next Experiment away.
+
+THE DECK NOW SHIPS SIX LIVE NOTES for the first time. Controlled Failure
+is spent 0.10 times a game where it was spent 0.00. Tier III reads 26.9%
+not claimed, 24.7% / 21.3% spending one and two, 16.5% / 8.1% hoarding -
+monotone on both readings, which is the rule that a tier must never make
+its own game easier.
+
+STILL OPEN: hoarding costs 10.5 points and then 18.8, where rules/nrj.html
+advertises "about 6 points of win rate and a second about 9 more". The
+price is steeper than the book claims. Raised, not changed.
+
+NOT CHANGED: the reward, every other card, and rules/nrj.html, which has
+never spelled out any Note's condition. check_app_sync.py pins this
+sentence against batrev's CF_CONDITION, and a new check refuses ANY
+Research Note whose condition does not begin "Claim after" - both of the
+conditions that changed this week were board states, and that is the
+shape of the mistake.
+
 2026-12-11  SUCCESSFUL INTEGRATION ASKS FOR A SUCCESSFUL INTEGRATION
             (one card's claim condition; no other card or rule moved)
 Was:  "Claim when the Prototyrant has a Specimen grafted."

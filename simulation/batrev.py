@@ -221,8 +221,9 @@ conditions live (R35b), and tiers() reads, 1500 games a cell on seed 11:
 
     0 / 1 / 2 Notes claimed, great lab, Standard
     before, two rewards written      26.2  27.2  24.6
-    all six, card as printed         26.2  21.0  19.0
-    all six, condition as shipped    26.2  23.8  15.8    <- today
+    all six, cards as printed        26.2  21.0  19.0
+    ...with R35c's condition         26.2  23.8  15.8
+    ...and R35d's as well            26.2  25.0  21.0    <- today
 
 The arm that used to RISE - 1 Note at 27.2 against 26.2 at none, a tier
 making its own game easier, which is the thing the line at the end of
@@ -653,11 +654,14 @@ BATTLE
         because the Experiment deck IS the clock and discarding a card
         pulls Wake-Up closer. Proposed: draw the replacement from the
         undealt reserve, as R3 does for Performance Trial, so the clock and
-        the 6-8 window are untouched. MODELLED, and met in 4% of games -
-        0% once the other five Notes compete for the appetite. The
-        CONDITION is what is wrong with it, not the reward: see R35d,
-        where the move it asks for is measured and costs about five
-        points for a reward worth one.
+        the 6-8 window are untouched. MODELLED. Its CONDITION was what was
+        wrong with it, not its reward: "deliberately committing zero
+        dice" was met in 4% of games and 0% once the other five Notes
+        competed for the appetite, because the move it asks for costs
+        about five points and the reward is worth one. Changed on
+        2026-12-11 to "Claim after failing 2 Experiments in a row", which
+        the reward now follows from - fail twice and you may throw the
+        next Experiment away. See R35d.
       Red Means Go            its reward says "rather than setting it
         aside", which is still true in the lab but not in the battle, where
         R21 has Red exhaust. Proposed second use: "once in the battle, Red
@@ -733,10 +737,14 @@ BATTLE
 
       TWO CONDITIONS ARE ALL BUT UNREACHABLE and are worth saying out
       loud rather than leaving in a firing column:
-        Controlled Failure  met in 4% of games. "Deliberately committing
-          zero dice" is a move this policy does not choose - it passes
-          when it must, not when it wants a Note - so the card is priced
-          for a player who would, and no model here is that player.
+        Controlled Failure  met in 4% of games, and that figure was
+          this module's own incapacity: attempt() could not commit zero
+          dice on purpose at all. R35d gives the Rats the move and
+          measures it. Deliberate passing is the worst play in the lab at
+          every rate it happens, so the card asked about five points for
+          a reward worth one and sat unclaimed. THE CONDITION WAS CHANGED
+          the same day - "Claim after failing 2 Experiments in a row" -
+          and the card is spent 0.10 times a game now.
         Red Means Go  met in 15%, and the printed conjunction - Red
           provides the completing success AND another Rat's die also
           contributed - is UNREACHABLE as this module's attempt() is
@@ -796,10 +804,14 @@ BATTLE
       immediate. Reordering the turn to fix a one-Experiment delay would
       move Acceptable Losses, which is a worse trade.
 
-  R35d CONTROLLED FAILURE, looked at on Jon's word after R35c and NOT
-      changed: it is his call and the answer is not obvious. The card is
-      DEAD rather than a trap, which is the opposite failure to Successful
-      Integration's and wants a different remedy.
+  R35d CONTROLLED FAILURE, looked at on Jon's word after R35c and CHANGED
+      on it the same evening. It now reads "Claim after failing 2
+      Experiments in a row"; CF_CONDITION "pass" restores the printed
+      card and every figure older than that. The card was DEAD rather
+      than a trap, which is the opposite failure to Successful
+      Integration's and wanted a different remedy. The investigation that
+      found it follows, because the reasoning is the point and not the
+      verdict.
 
       FIRST, THE 4% WAS THIS MODULE AND NOT THE CARD. "Claim after
       DELIBERATELY committing zero dice" asks for a move attempt() could
@@ -873,7 +885,37 @@ BATTLE
       condition and pay for it: the pass costs about 5 points, so a reward
       worth 5 would make it a real move rather than a dead card. That is a
       design job and not a dial, because nothing in the current reward
-      vocabulary is worth 5 points once a game.
+      vocabulary is worth 5 points once a game. Jon took two_fails.
+
+      THE DECK AS IT NOW SHIPS, both conditions changed (R35c and this
+      one), Standard, pre-hero, great third, seeds 11/23/47 at 1500 games:
+
+          arm                  great   claims    before R35c/R35d
+          not claimed at all   26.9%     0.00    26.9%
+          hoard 1 / hoard 2    16.5%  /  8.1%    16.9% /  9.6%
+          spend 1 / spend 2    24.7%  / 21.3%    21.3% / 18.3%
+          Notes claimed, 2 arm            1.87    1.92
+
+      Monotone on both readings, which is the test tiers() ends on.
+      SPENDING GOT CHEAPER - -2.3 and -5.7 against -5.6 and -8.6 - and
+      that is the sixth reward finally arriving: Controlled Failure is
+      spent 0.10 times a game where it was spent 0.00. The deck ships six
+      live Notes for the first time. HOARDING, which is the campaign's
+      reading and the figure to trust, is -10.5 then -18.8 against the
+      -6 then -9 more nrj.html advertises, so the price is still steeper
+      than the book claims and that is the open number here.
+
+      tiers() prints 26.2 / 25.0 / 21.0 on seed 11, where the card as
+      printed gave 26.2 / 23.8 / 15.8.
+
+      AND THE OVERLAP WITH ACCEPTABLE LOSSES was weighed and kept: three
+      failures inside one four-Rat rotation against two in a row. Neither
+      implies the other, and they measure 21% and 40% apart. The theme is
+      the weaker half of this choice and was known when it was made - two
+      failures in a row is a failure that happened, not one you
+      controlled. What recommends it is that the REWARD now follows from
+      the condition: fail twice and you may throw the next Experiment
+      away.
 
       AND A BASELINE THAT NO LONGER REPRODUCES, found on the way: the
       multi-seed row further up this docstring - 31.9 not claimed, 22.7 /
@@ -1166,8 +1208,10 @@ CF_PASS_MARGIN = 1.0
 #   "pass"      the printed card: deliberately commit zero dice
 #   "all_in"    after committing every one of the active Rat's available
 #               dice to an Experiment and failing it
-#   "two_fails" after failing two Experiments in a row
-CF_CONDITION = "pass"
+#   "two_fails" after failing two Experiments in a row - THE PRINTED CARD
+#               as of 2026-12-11; "pass" is what it said until that day
+#               and is the restore value for every older figure
+CF_CONDITION = "two_fails"
 #   Cross-Species Compatibility also uses the graft set aside this round,
 # which is its DAMAGE and not its dice cap: the cap is one graft's Value,
 # and making this a dice effect would price it in the battle's only scarce
