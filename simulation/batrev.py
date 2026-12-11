@@ -937,6 +937,57 @@ BATTLE
       to. Whether 10.4 is too steep is a design question with no external
       referent, and Jon's.
 
+      R35e  ...AND IT WAS ASKED, AND THE ANSWER IS NO. 2026-12-11.
+      Jon asked for the first Note's price to come down. It cannot,
+      and the reason is worth more than the attempt.
+          THE EXISTING DIALS BRACKET IT BADLY. Hoarded, Standard,
+      pre-hero, 1500 games a cell, seeds 11/23/47:
+
+          price                       0      1      2    1st   2nd more
+          the pick (shipped)      26.9%  16.5%   8.1%  -10.5      -8.3
+          a banished die           26.9%  24.4%  23.7%   -1.8      -0.7
+          two debts may stand      26.9%  17.0%   9.2%   -9.2      -7.8
+
+      Seventeen dice go in the pool, so losing one is nearly nothing.
+      There is no setting between them.
+          SO A THIRD PRICE WAS BUILT, and it is the one the dial's own
+      comment always described: charge the CHOICE alone. Losing the pick
+      costs two things, not one - the Rats graft the worse part AND the
+      better is retained for good, because assign() pays the debt with
+      ok = False and `ok` is read again by BOTTOM_ON_SUCCESS. Charging
+      only the first lands the first Note at -6.6, which is the withdrawn
+      intent's -6 almost exactly.
+          AND IT BREAKS THE RULE THIS MODULE ENDS ON. Spending one Note
+      then reads 30.3% against 26.9% for not claiming at all: +3.3, the
+      tier making its own game EASIER. That is the defect tiers() exists
+      to catch and the one this morning's work removed, reappearing by
+      the other door. Charging the choice alone for the FIRST Note only -
+      which escalates, and is one line of Tier III rules rather than six
+      new cards - reads 30.3% too, because it is the same first Note.
+
+          spend 1 against not claiming     shipped  -2.3
+                                        choice alone  +3.3
+                                       first-only    +3.3
+
+          THE PRICE IS NOT ARBITRARY, THEN: it is roughly the floor at
+      which a Note still costs something to use. The rewards got MORE
+      valuable this morning - four of the six fired for the first time,
+      claims went 1.16 to 1.87 - so the price had to rise with them.
+      6-and-9 was written for a deck in which two rewards of six did
+      anything, and it does not describe this one.
+          AND THE SHAPE THE INTENT WANTED IS ALREADY THERE, on the
+      reading a player actually experiences. Hoarding decays, -10.5 then
+      -8.3. SPENDING ESCALATES, -2.3 then -3.4 more, which is the
+      6-then-9-more shape. The complaint was against the column nobody
+      plays.
+          DEBT_RECLAIMS STAYS, defaulting True, because the measurement
+      should be reproducible and not retold. It is print-faithful by
+      default - rules/bat.html retains the better Splice on a failure -
+      and check_app_sync pins BOTH the routing line and the default, so
+      the softer price cannot ship without the book changing with it.
+      Fingerprinted against the previous commit: identical on all six
+      cells, picks_lost and reclaimed included.
+
       tiers() prints 26.2 / 25.0 / 21.0 on seed 11, where the card as
       printed gave 26.2 / 23.8 / 15.8.
 
@@ -1001,6 +1052,7 @@ OMITTED CARD TEXT, declared rather than quietly dropped
     this module now. This log was right and the claim was wrong.
 """
 import collections
+import hashlib
 import random
 import sys
 
@@ -1310,6 +1362,40 @@ NOTE_CLAIM_COST = "pick"
 # own intent - the Rats fight thinner for it - at about a quarter of the
 # Value, and it leaves conservation untouched.
 NOTE_PRICE = "choice"
+# DEBT_RECLAIMS is whether paying a Note's debt ALSO hands the old Tyrant
+# the part the Rats did not graft, permanently, instead of returning it to
+# the bottom of the Carcass deck the way a success does.
+#   True is what this module did from R31 until 2026-12-11, and it was not
+# a decision: assign() pays the debt by setting ok = False, and `ok` is
+# read twice further down - once to choose the graft, once by
+# BOTTOM_ON_SUCCESS to decide whether the other part comes back. So the
+# price NOTE_PRICE = "choice" exists to charge once charged twice, which
+# is the very thing its own comment says "both" does and "choice" does
+# not. Hoarding one Note cost 9.5 points of great-lab under it.
+#   False charges the choice alone, as that comment always claimed: the
+# old Tyrant picks which part is grafted, and the other goes to the bottom
+# of the deck exactly as it would had the Rats picked. That is one
+# sentence on a card and one fewer card on the Tyrant's wall.
+#   IT APPLIES TO A NOTE'S DEBT ONLY. pick_debt is a SHARED counter: R33's
+# Cross-Contamination writes CONTAM_PICKS of it too, and the first draft
+# of this dial moved the 0-Note column by 0.6 points - a game with no
+# Notes in it at all - because it was re-pricing contamination as well.
+# The two are counted apart now and contamination is paid FIRST, so its
+# price is exactly what it was.
+#   TRUE IS WHAT THE RULES PRINT, and that is the reason it is still the
+# default. rules/bat.html says a successful Experiment puts the Splice the
+# Rats did not graft at the BOTTOM OF THE CARCASS DECK "where it can be
+# revealed again", and a failed one has the old Tyrant retain the better
+# "in a Retained Splices pile". "Gives up the pick" therefore already
+# means the pile, on the cards and in the book. False is a RULES CHANGE
+# and needs new wording on six cards; it is modelled here so the price can
+# be read, not because the module disagrees with the game.
+#   "after_first" charges the choice alone for the FIRST Note of a game
+# and the printed price for every one after it. That is the only one of
+# the three whose price ESCALATES, which is the shape the withdrawn
+# intent had, and it is one line of Tier III rules rather than six new
+# cards.
+DEBT_RECLAIMS = True
 BANISH_ON_BREAK = False    # R19: off for the main run
 TYRANT_BAG = ["purple", "purple", "blue", "blue", "green", "yellow"]
 ROUND_GUARD = 300          # genuine stalls are reported, not won or lost
@@ -2229,6 +2315,9 @@ class Game(object):
         # costs them the choice; notes_owed is the literal reading, which
         # costs the part itself.
         self.pick_debt = 0
+        # ...of which this many came from a Note rather than from R33.
+        self.note_debt = 0
+        self.note_debts_paid = 0      # DEBT_RECLAIMS "after_first"
         if NOTE_PRICE == "choice":
             # R35: nothing is owed until a Note's condition fires and the
             # Rats take it. notes_to_claim below is the appetite.
@@ -2552,6 +2641,7 @@ class Game(object):
                 self.banish_for_note()
             else:
                 self.pick_debt += 1
+                self.note_debt += 1
             if name in NOTE_REWARDS_ON:
                 self.rewards.append(name)
             self.say("    Research Note claimed: %s. The next completed Experiment pays for it (R31/R35).", name)
@@ -2894,12 +2984,20 @@ class Game(object):
                 self.tyrant_discard.append(part)
             self.say("    Research Note banked: the Prototyrant gets nothing, the old Tyrant takes both (R31).")
             return
+        paying = False
         if ok and self.pick_debt:
             # R31 under NOTE_PRICE "choice", and R33's contamination: the
             # counts are untouched and the Rats simply lose the pick.
             self.pick_debt -= 1
             self.picks_lost += 1
             ok = False
+            # CONTAMINATION IS PAID FIRST, so R33's price never moves: only
+            # the debt left over after it is a Note's, and only that one
+            # DEBT_RECLAIMS may soften.
+            if self.note_debt > self.pick_debt:
+                self.note_debt -= 1
+                self.note_debts_paid += 1
+                paying = True
             self.say("    a debt falls due: the old Tyrant picks this one.")
         if not ok and len(parts) >= 2:
             order = sorted(parts, key=part_value, reverse=True)
@@ -2960,7 +3058,10 @@ class Game(object):
             # ON A SUCCESS the card the Rats did not take is not reclaimed
             # at all - it goes to the BOTTOM of the Carcass deck and can be
             # revealed again. Only a FAILURE retains one permanently.
-            if BOTTOM_ON_SUCCESS and ok:
+            soft = paying and (DEBT_RECLAIMS is False
+                               or (DEBT_RECLAIMS == "after_first"
+                                   and self.note_debts_paid == 1))
+            if BOTTOM_ON_SUCCESS and (ok or soft):
                 for p in rest:
                     self.tyrant_deck.insert(0, p)
             else:
@@ -4394,6 +4495,85 @@ def graft_choice(games=3000):
     print("pile reshuffles - the card held back cannot be destroyed.")
 
 
+def price(games=600):
+    """R35e: what a Research Note costs, at each price this module can charge.
+
+    THE RULE THIS ENDS ON is tiers()' rule read one column over: claiming
+    and SPENDING a Note must not beat not claiming at all. A tier may be
+    hard or generous; it may not hand the rung a free point. Every price
+    cheap enough to bring the first Note near the withdrawn 6-point intent
+    fails it, which is why DEBT_RECLAIMS still defaults True.
+
+    AND THE 0-NOTE CELL IS THE OTHER TEST, checked here because nothing
+    static can see it. pick_debt is shared with R33's Cross-Contamination,
+    so a price that reads the counter instead of note_debt re-prices a
+    game with no Notes in it. The first draft of DEBT_RECLAIMS did exactly
+    that, and only this cell said so.
+        IT IS A FINGERPRINT AND NOT A PERCENTAGE, because the first
+    version of this test compared the two 0-columns as rates and MISSED
+    the very mutation it was written for: the defect moves the rate about
+    0.6 points, which is under a third of a game at this sample size. A
+    hash of every outcome catches one changed game. Rates are for the
+    rows below; the invariant above them is exact.
+    """
+    was = (DEBT_RECLAIMS, TIER, NOTES_CLAIMED, NOTE_SPEND,
+           PROTO_HERO, PROTO_FACE)
+    globals()["PROTO_HERO"], globals()["PROTO_FACE"] = False, None
+    globals()["TIER"] = "III"
+    rows, prints = {}, {}
+    print("THE PRICE OF A NOTE, %d games a cell, seed 11, Standard,"
+          " pre-hero." % games)
+    print("One seed: read the columns, not the decimals. R35e has the"
+          " three-seed figures.")
+    print("%-26s %7s %7s %7s %7s %7s"
+          % ("price", "0", "hoard1", "hoard2", "spend1", "spend2"))
+    for label, dial in (("the pick (shipped)", True),
+                        ("the choice alone", False),
+                        ("the choice, first only", "after_first")):
+        globals()["DEBT_RECLAIMS"] = dial
+        cells = []
+        for notes, spend in ((0, False), (1, False), (2, False),
+                             (1, True), (2, True)):
+            globals()["NOTES_CLAIMED"], globals()["NOTE_SPEND"] = notes, spend
+            rng = random.Random(11)
+            out, h = [], hashlib.sha256()
+            for _ in range(games):
+                g = Game("Standard", rng)
+                r = g.play()
+                out.append((g.gate["graft_value"], r == "win"))
+                if not notes:
+                    h.update(("%s|%s|%s|%s;"
+                              % (r, g.gate["graft_value"], g.picks_lost,
+                                 g.reclaimed)).encode())
+            if not notes:
+                prints[dial] = h.hexdigest()[:16]
+            cells.append(thirds_of(out)[2])
+        rows[dial] = cells
+        print("%-26s %6.1f%% %6.1f%% %6.1f%% %6.1f%% %6.1f%%"
+              % tuple([label] + cells))
+    (globals()["DEBT_RECLAIMS"], globals()["TIER"],
+     globals()["NOTES_CLAIMED"], globals()["NOTE_SPEND"],
+     globals()["PROTO_HERO"], globals()["PROTO_FACE"]) = was
+    print("")
+    bad = [k for k, v in prints.items() if v != prints[True]]
+    print("NO NOTES, SO NO PRICE: the 0-Note games are %s (%s)."
+          % ("IDENTICAL at every price" if not bad else
+             "NOT identical - %r re-prices a game with no Notes in it, so "
+             "the price is reading pick_debt and not note_debt" % bad,
+             prints[True]))
+    dead = [k for k, v in rows.items()
+            if k is not True and v[1] == rows[True][1]]
+    print("AND EVERY PRICE HERE IS A DIFFERENT PRICE: %s."
+          % ("all three hoard columns differ" if not dead else
+             "%r charges exactly what the shipped price charges, so the "
+             "dial is not reaching the cards" % dead))
+    free = [k for k, v in rows.items() if v[3] > v[0]]
+    print("A TIER MAY NOT HAND ITS RUNG A FREE POINT: spending one Note"
+          " beats not claiming at %s."
+          % ("no price here" if not free else repr(free)))
+    return rows
+
+
 if __name__ == "__main__":
     mode = sys.argv[1] if len(sys.argv) > 1 else "batch"
     if mode == "one":
@@ -4405,6 +4585,8 @@ if __name__ == "__main__":
         diagnose(int(sys.argv[2]) if len(sys.argv) > 2 else 3000)
     elif mode == "ladder":
         ladder(int(sys.argv[2]) if len(sys.argv) > 2 else 3000)
+    elif mode == "price":
+        price(int(sys.argv[2]) if len(sys.argv) > 2 else 600)
     elif mode == "tiers":
         tiers(int(sys.argv[2]) if len(sys.argv) > 2 else 1500)
     elif mode == "flatten":

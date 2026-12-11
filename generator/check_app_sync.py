@@ -6501,7 +6501,16 @@ check("the carcass can run dry, and the book and batrev route a Splice the "
       and "ZERO_DICE_NO_GRAFT = True" in _satr
       # ...and each reaches the cards
       and "if RETAIN_NO_RESHUFFLE or not self.tyrant_discard:" in _satr
-      and "if BOTTOM_ON_SUCCESS and ok:" in _satr
+      # REPINNED 2026-12-11. The line was "if BOTTOM_ON_SUCCESS and ok:"
+      # until DEBT_RECLAIMS gave a BOUGHT failure - a Note's debt falling
+      # due - the option of routing like a success. That is a FIFTH
+      # routing and the book prints four, so the default is pinned here
+      # too: the dial may exist, and it may not ship without the book
+      # changing with it. Loosening this to a substring would let exactly
+      # that happen silently.
+      and "if BOTTOM_ON_SUCCESS and (ok or soft):" in _satr
+      and "DEBT_RECLAIMS = True" in _satr
+      and "soft = paying and (DEBT_RECLAIMS is False" in _satr
       and "self.tyrant_deck.insert(0, p)" in _satr
       and "def wake_early(self, parts):" in _satr
       and "self.early_wake = True" in _satr

@@ -1,3 +1,60 @@
+2026-12-11  THE FIRST NOTE'S PRICE STAYS, AND NOW IT SAYS WHY
+            (no card, no rule, no PDF, no mod, no image changed)
+Asked to bring the first Research Note's price down from 10.4 points. It
+cannot come down, and the reason is worth more than the change would have
+been.
+
+THE DIALS THAT EXIST BRACKET IT BADLY. Hoarded, Standard, pre-hero, 1500
+games a cell, seeds 11/23/47: the pick (shipped) -10.5 then -8.3 more; a
+banished die -1.8 then -0.7; two debts standing -9.2 then -7.8. Seventeen
+dice go into the pool, so losing one is nearly nothing, and there is no
+setting in between.
+
+SO A THIRD PRICE WAS BUILT. Losing the pick costs TWO things and not one:
+the Rats graft the worse Splice AND the better is retained for good. That
+is because the model pays the debt by resolving the Experiment as a
+failure, and rules/bat.html prints both halves of a failure - the Retained
+Splices pile on a failure, the bottom of the Carcass deck on a success.
+Charging the choice ALONE puts the first Note at -6.6, which is the
+withdrawn 6-point intent almost exactly.
+
+AND IT BREAKS THE RULE THE TIER ENDS ON. Spending one Note then reads
+30.3% against 26.9% for not claiming at all - the tier handing its rung a
+free point, which is the defect tiers() exists to catch and the one this
+morning's work removed. Charging the choice alone for the FIRST Note only,
+which escalates and would be one line of Tier III rules rather than six new
+cards, reads 30.3% as well, because it is the same first Note.
+
+THE PRICE IS THEREFORE NEAR ITS FLOOR, not arbitrary. And the rewards got
+MORE valuable this morning - four of the six fired for the first time,
+claims went 1.16 to 1.87 - so the price had to rise with them. 6-and-9 was
+written for a deck in which two rewards of six did anything.
+
+THE SHAPE THE INTENT WANTED IS ALREADY THERE, on the reading a player
+experiences. Hoarding decays, -10.5 then -8.3. SPENDING ESCALATES, -2.3
+then -3.4 more, which is the 6-then-9-more shape. The complaint was against
+the column nobody plays.
+
+NOT CHANGED: every card, every rule, every number the game ships. The
+shipped game is fingerprinted identical to the previous commit on all six
+Tier III cells, picks_lost and reclaimed included, and tiers() still reads
+26.2 / 25.0 / 21.0.
+
+WHAT WAS ADDED is a dial, DEBT_RECLAIMS, defaulting to what the book
+prints, so the measurement can be reproduced instead of retold - and
+`batrev.py price`, which runs the three prices and ends on three
+statements: the 0-Note games must be IDENTICAL at every price (pick_debt is
+shared with R33's contamination, and the first draft of the dial re-priced
+a game with no Notes in it); every price must differ from the shipped one,
+or the dial is not reaching the cards; and no price may let spending a Note
+beat not claiming. check_app_sync pins the routing line AND the default, so
+the softer price cannot ship without the book changing with it.
+
+THAT 0-NOTE TEST WAS A PERCENTAGE FIRST AND MISSED ITS OWN MUTATION. The
+defect moves the rate about 0.6 points, under a third of a game at that
+sample size. It is a fingerprint now: rates are for the rows, and the
+invariant above them is exact.
+
 2026-12-11  THE PRICE THE RULEBOOK ADVERTISES, WHICH IT DOES NOT
             (no card, no rule, no PDF, no mod, no image changed)
 Asked to look at the one number the Research Note work left open: hoarding
