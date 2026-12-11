@@ -133,25 +133,46 @@ def T(x, cls='txt'):
 
 
 PROTOCOLS = [
- ("Cross-Contamination", "The first time each Rat borrows a die, it may borrow any color regardless of Upgrade count. If that die is banished, reveal the top 3 Upgrades and Splice them into the Tyrant."),
+ ("Cross-Contamination", "The first time each Rat borrows a die, it may borrow any color. If that die is banished, the batch is spoiled: on each of your next 3 completed Experiments, the old Tyrant chooses which part it reclaims."),
  ("Shared Equipment Budget", "At setup, randomly select 1 personal die and place it in a common Equipment pool. After completing an Experiment, the active Rat may exchange up to 2 personal dice with Equipment dice."),
  ("Accelerated Trials", "Experiments with printed Target 5+ have -1 Target. Before every such attempt, exhaust 2 of the active Rat's available dice, Purple first; if it holds no Purple, exhaust its weakest."),
- ("Questionable Procurement", "Shuffle 1 additional random Specimen into the Upgrade deck. The first Specimen acquired by each Rat does not count against its 3-Upgrade limit until that Rat gains another Upgrade."),
- ("Independent Funding", "At the start of each Experiment with printed Target 4 or lower, exhaust 2 of the active Rat's available dice, Blue first; if it holds no Blue, exhaust its weakest. The grant funds ambitious work only. When a Rat lends a die to a Rat holding fewer Upgrades and that Experiment is completed, the lender recovers 1 die."),
- ("Questionable Methodology", "After revealing the two Upgrades for an Experiment with printed Target 5+, Splice the stronger one into the Tyrant and reveal a replacement. This is not optional."),
+ ("Questionable Procurement", "Shuffle 1 additional random Specimen into the parts deck."),
+ ("Independent Funding", "At the start of each Experiment with printed Target 4 or lower, exhaust 2 of the active Rat's available dice, Blue first; if it holds no Blue, exhaust its weakest. The grant funds ambitious work only. When a Rat lends a die and that Experiment is completed, the lender recovers 1 die."),
+ ("Questionable Methodology", "From Experiment 5 on, after the two parts are revealed, the old Tyrant reclaims the stronger one at once and a replacement is revealed. This is not optional."),
 ]
+# R34: THESE SIX WERE WRITTEN FOR A RAT THAT HELD THEM, and no Rat has
+# held a part since rules/bat.html adopted the scavenged-Tyrant design on
+# 2026-11-20. Every Experiment grafts a part to the Prototyrant and the old
+# Tyrant reclaims the other, so a Modification ends up EXPOSED on one
+# machine or the other and Health is one pooled track. The printed text
+# still said "the holder may not borrow dice", "1 less Health", "cannot be
+# selected as active on consecutive turns" and - on Redundant Organs - "the
+# first time the holder would be knocked out", which rules/bat.html answers
+# in as many words: no Rat is ever knocked out. The cards were describing
+# the retired game, which is simulation/bat.py and not the model of record.
+#
+# THE RULINGS ARE batrev.py's R34, narrowest first, and they are live there
+# as GRAFT_DAMAGE / GRAFT_SOAK / MOD_NO_RED / MOD_NO_BORROW /
+# MOD_PASS_PENALTY / MOD_LAST_STAND / MOD_HP_COST / MOD_RECOVER. The taps
+# went with the holder: in this structure an exposed part's text is passive,
+# because its Value is already doing three jobs - the Rats' dice cap, the
+# Target they must meet, and the Tyrant's attack dice.
+#
+# HYPERMETABOLISM'S LAB COST IS PRINTED AND NOT MODELLED, which batrev.py
+# declares ("OMITTED on the lab side, where its cost sits"). It is a cost,
+# so the real game is HARDER than the figure, which is the safe direction.
 MODS = [
- ("Extra Limbs", "Mobility &middot; Value 4", "Tap: roll 1 exhausted Green or Yellow die. While held, the holder may not borrow dice.",
+ ("Extra Limbs", "Mobility &middot; Value 4", "+1 damage while this is the exposed part. No Rat may borrow dice while it is exposed.",
   "The tailor asks how many sleeves. Nobulous asks how soon he needs to know."),
- ("Secondary Brain", "Senses &middot; Value 4", "Tap before rolling: +1 STR for this Experiment/attack. While held, the holder may not use the Red die.",
+ ("Secondary Brain", "Senses &middot; Value 4", "+1 damage while this is the exposed part. Red may not be committed while it is exposed.",
   "A second opinion, now available during the first."),
- ("Adrenal Gland", "Power &middot; Value 5", "Tap: +3 damage. While held, the holder has 1 less Health, minimum 1.",
+ ("Adrenal Gland", "Power &middot; Value 5", "+3 damage while this is the exposed part. While it is grafted, the Prototyrant's Health track starts 1 lower, minimum 1.",
   "The gland arrives packed in ice. The ice is sweating."),
- ("Bone Plating", "Defense &middot; Value 4", "Reduce incoming damage by 2. While held, the holder has -1 REC, minimum 1.",
+ ("Bone Plating", "Defense &middot; Value 4", "Soaks 2 while this is the exposed part. The active Rat recovers 1 less on a pass while it is exposed.",
   "The skeleton has taken an interest in exterior work."),
- ("Redundant Organs", "Defense &middot; Value 5", "The first time the holder would be knocked out, discard this card instead; the holder remains at 1 Health. While held, the holder cannot be selected as active on consecutive turns.",
+ ("Redundant Organs", "Defense &middot; Value 5", "Soaks 1 while this is the exposed part. The first time the Prototyrant would fall, it holds at 1 Health and this part is destroyed instead.",
   "Nobulous counts the kidneys twice. He prefers the larger answer."),
- ("Hypermetabolism", "Senses &middot; Value 4", "Tap: recover +2 dice. While held, exhaust 1 available die at the end of each Experiment the holder attempts, Purple first; if it holds no Purple, exhaust its weakest.",
+ ("Hypermetabolism", "Senses &middot; Value 4", "Recovery +2 on a pass while this is the exposed part. While it is grafted, exhaust 1 of the active Rat's available dice at the end of each Experiment, Purple first; if it holds no Purple, its weakest.",
   "The feeding schedule has been replaced by a chute."),
 ]
 # UNEXPECTED RESILIENCE CARRIES ITS RESTRICTION ON THE CARD. It printed
@@ -166,13 +187,37 @@ MODS = [
 # value is in the timing, not the amount. So the timing is what the card now
 # prints, and it is what the name always suggested.
 # See RESILIENCE_TRIGGER in simulation/bat.py.
+# R35: THE SIX NOTES, RE-EXPRESSED WHERE THE REVISION DELETED WHAT THEY
+# REFERRED TO. Two of the six were broken outright and nobody could tell
+# from the card: Cross-Species Compatibility asked the active Rat to tap an
+# Upgrade held by another SURVIVING Rat, and the Rats leave the table at
+# Wake-Up, so simulation/audit.py caught it firing in 0 of 1500 games;
+# Successful Integration's "ignore the +1 Target from revealing a Specimen"
+# was voided when R2 replaced the blanket surcharge with Target = combined
+# Value - Experiment number, so it ignored a surcharge that no longer
+# existed. Both now do what their names always promised.
+#
+# AND THE CLAIM COST NAMES WHAT IT ACTUALLY TAKES. "Your next earned
+# Upgrade" is the retired game's currency; batrev.py has the bill fall due
+# on the next COMPLETED Experiment, and what it costs is the PICK - which
+# is exactly why Acceptable Losses, which refunds a pick, is the strongest
+# Note in the deck. rules/nrj.html says it the same way now.
+#
+# FOUR OF THESE SIX REWARDS ARE NOT MODELLED, and batrev.py declares them
+# in its own omission list: Successful Integration, Cross-Species
+# Compatibility, Controlled Failure and Red Means Go. That was already true
+# before this change, but it USED TO BE HARMLESS - the cards were dead, so
+# an unmodelled reward and a reward that never fired came to the same
+# number. They work now, so Tier III is a LOWER BOUND by more than it was:
+# the real game is easier than the published column, not harder. Raised
+# with Jon on 2026-12-11; it wants a re-measure, not a guess.
 NOTES = [
- ("Unexpected Resilience", "Claim after a Rat completes an Experiment without committing Red. Claiming gives up your next earned Upgrade.", "Once per game, when a Rat has no available dice, recover all of them."),
- ("Successful Integration", "Claim when a Rat holds a Specimen. Claiming gives up your next earned Upgrade.", "Once per game, ignore the +1 Target from revealing a Specimen."),
- ("Acceptable Losses", "Claim after failing 3 Experiments within the same four-Rat rotation. Claiming gives up your next earned Upgrade.", "Once per game after another failure, choose which revealed Upgrade is Spliced."),
- ("Cross-Species Compatibility", "Claim after a Rat completes an Experiment using a borrowed die. Claiming gives up your next earned Upgrade.", "Once during the Tyrant battle, the active Rat may tap an Upgrade held by another surviving Rat."),
- ("Controlled Failure", "Claim after deliberately committing zero dice to an Experiment. Claiming gives up your next earned Upgrade.", "Once later, after revealing an Experiment, discard it and reveal the next one instead."),
- ("Red Means Go", "Claim after Red provides the success that completes an Experiment and another Rat's die also contributed. Claiming gives up your next earned Upgrade.", "Once per game after using Red, place it directly on any non-active Rat rather than setting it aside."),
+ ("Unexpected Resilience", "Claim after a Rat completes an Experiment without committing Red. Claiming gives up your next completed Experiment's pick.", "Once per game, when there are no available dice, recover them all."),
+ ("Successful Integration", "Claim when the Prototyrant has a Specimen grafted. Claiming gives up your next completed Experiment's pick.", "Once per game, treat a revealed Specimen as Value 2 for the Target."),
+ ("Acceptable Losses", "Claim after failing 3 Experiments within the same four-Rat rotation. Claiming gives up your next completed Experiment's pick.", "Once per game after another failure, choose which revealed part the old Tyrant reclaims."),
+ ("Cross-Species Compatibility", "Claim after a Rat completes an Experiment using a borrowed die. Claiming gives up your next completed Experiment's pick.", "Once during the battle, also use the graft you set aside this round."),
+ ("Controlled Failure", "Claim after deliberately committing zero dice to an Experiment. Claiming gives up your next completed Experiment's pick.", "Once later, after revealing an Experiment, discard it and reveal a replacement from the undealt reserve."),
+ ("Red Means Go", "Claim after Red provides the success that completes an Experiment and another Rat's die also contributed. Claiming gives up your next completed Experiment's pick.", "Once per game, place Red on a non-active Rat instead of setting it aside; in the battle, instead of exhausting it."),
 ]
 NRJ_BLUE = '#1f4e6b'
 # Card backs first: the deck PnPs interleave them behind the fronts.
@@ -196,7 +241,7 @@ mods = [C(n, "NRJ &middot; " + s,
             '<div style="background:%s;color:#fff;font-size:6.2pt;font-weight:bold;letter-spacing:.18em;'
             'text-transform:uppercase;text-align:center;padding:.9mm;margin:-2.4mm -2.4mm 0">'
             'Unauthorized</div>' % MOD_STRIP + T(e),
-            'Either a Rat or the Tyrant may hold this card. Tier II &mdash; Contamination.',
+            'Grafted to the Prototyrant, or reclaimed by the old Tyrant. Tier II &mdash; Contamination.',
             flavor=fl, acc=CAT[s.split(' ')[0]], tint='#f6f2ea') for n, s, e, fl in MODS]
 notes = [C(n, "NRJ &middot; Research Note", '<div class="sub">Claim when earned</div>' + T(c) +
             '<div class="sub" style="margin-top:2.5mm">Reward</div>' + T(r),

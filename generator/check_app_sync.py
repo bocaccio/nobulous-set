@@ -1271,6 +1271,66 @@ _ghost = ["%s: %r" % (_a[0], _w) for _a in _gbat["ATTACKS"]
 check("no Tyrant Attack card names a Rat, an Upgrade or a knockout",
       not _ghost, "; ".join(_ghost))
 
+# AND THE SAME HOLDS FOR THE NRJ OVERLAY, which is where this went wrong.
+# The check above reads ATTACKS and nothing else, so when base BAT was
+# cleaned of Upgrades, holders and knockouts it passed while all eighteen
+# NRJ BAT cards went on printing them - six Protocols, six Modifications,
+# six Research Notes, describing the retired game for three weeks. It was
+# not subtle text either: Cross-Species Compatibility asked for an Upgrade
+# held by a SURVIVING Rat, and simulation/audit.py had already caught it
+# firing in 0 of 1500 games. Nothing compared the overlay to the design.
+#
+# A NARROWER WORD LIST THAN _gone ON PURPOSE. "active Rat" and "Lab Rat"
+# are retired for an ATTACK card, which cannot retarget anything, but they
+# are live here: batrev.py's R21 and R22 both turn on which Rat is active,
+# and Bone Plating and Hypermetabolism are written against it. Only the
+# three referents the revision really deleted belong in this tuple, and
+# flavour text is excluded for the same reason it is excluded above.
+# CASE-INSENSITIVE, because the first cut of this was not and a mutation
+# walked straight through it: "While held, the holder may not borrow dice"
+# was caught on "While held", but the same clause rewritten as a sentence
+# of its own - "The holder may not borrow dice." - matched nothing, since
+# the tuple spelled it "the holder". A reworded ghost is the same ghost,
+# which is the rule the ATTACKS check above states and this one has to
+# keep. "held by" is here for Cross-Species Compatibility's own wording.
+_nrj_gone = ("upgrade", "knocked out", "while held", "the holder", "held by")
+# gr is built 500 lines below, so this reads its own copy.
+_gnrj = py_tables("generator/build_nrj.py")
+_nrj_eff = ([(_p[0], _p[1]) for _p in _gnrj["PROTOCOLS"]]
+            + [(_m[0], _m[2]) for _m in _gnrj["MODS"]]
+            + [(_n[0], _n[1] + " " + _n[2]) for _n in _gnrj["NOTES"]])
+_nrj_ghost = ["%s: %r" % (_n, _w) for _n, _t in _nrj_eff
+              for _w in _nrj_gone if _w in _t.lower()]
+check("no NRJ BAT card names an Upgrade, a holder or a knockout",
+      not _nrj_ghost, "; ".join(_nrj_ghost))
+check("  ...and all 18 of them were read",
+      len(_nrj_eff) == 18, "read %d" % len(_nrj_eff))
+
+# AND THE SAME WORDS NOWHERE ELSE IN THE FILE, outside its comments. The
+# table check above reads PROTOCOLS, MODS and NOTES, and the Modifications'
+# ownership rule is not in any of them - it is the shared FOOTER literal in
+# the render call, which said "Either a Rat or the Tyrant may hold this
+# card" on all six until 2026-12-11. The table check passed on all 18 cards
+# while six of them printed the retired rule under the flavour line, which
+# is the ATTACKS check's own blind spot reproduced one level down. This one
+# cannot be escaped by moving a string: it reads every line that is not a
+# full-line comment, so the provenance notes above may quote the dead words
+# and a CARD may not.
+# TWO ASSET NAMES ARE EXEMPT AND ONLY TWO, by name. The Splice deck's
+# files are still called CardBack_BAT_Upgrade and BAT_Upgrades: the deck
+# PRINTS "Splice" and the check 2000 lines below pins exactly that pairing,
+# because renaming the images would rename their content-hashed URLs and
+# break every mod save built against them. A filename is not card text.
+# Spelled out rather than loosened to "ignore quoted identifiers", so a
+# third one has to be added here deliberately.
+_nrj_src = "\n".join(l for l in text("generator/build_nrj.py").splitlines()
+                     if not l.lstrip().startswith("#")).lower()
+for _asset in ("cardback_bat_upgrade", "bat_upgrades"):
+    _nrj_src = _nrj_src.replace(_asset, "")
+_nrj_loose = [_w for _w in _nrj_gone if _w in _nrj_src]
+check("  ...and no retired word survives anywhere else in build_nrj.py",
+      not _nrj_loose, "%r" % (_nrj_loose,))
+
 # "Take 2 Purple, 2 Blue, 1 Green and 1 Yellow out of the Rats' personal dice"
 check("rules/bat.html: the Tyrant's six dice match bat.TYRANT_NEED",
       "2 Purple, 2 Blue, 1 Green and 1 Yellow" in _RULES["bat"]
@@ -1373,7 +1433,7 @@ check("rules/aos.html prints the Backdoor Routine claim cost, and aos.py "
 # each of those against the model that charges it, which is the pairing that
 # matters. The supplement was a third copy of the same two facts.
 check("rules/nrj.html states the claim costs where it claims",
-      "giving up the next Upgrade" in _RULES["nrj"]
+      "giving up your next completed" in _RULES["nrj"]
       and "or the next Program Reward" in _RULES["nrj"])
 
 # AND THE CONDITION THE COST BUYS HAS TO BE ONE THE GAME CAN MEET.
@@ -1902,9 +1962,15 @@ check("aos.py caps it the same way (RECYCLE_LIMIT / RECYCLE_SCOPE)",
 # while deciding whether to claim, so it belongs where the decision is.
 # What went was "the next Upgrade a completed Experiment earns", which
 # is how an Upgrade is earned and the rules already say so.
+#
+# AND ON 2026-12-11 THE BAT HALF STOPPED SAYING "Upgrade" AT ALL. There are
+# no Upgrades in the scavenged-Tyrant design rules/bat.html adopted on
+# 2026-11-20 - parts are grafted, and what a claim costs is the PICK on the
+# next completed Experiment, which is batrev.py's rule and the reason
+# Acceptable Losses (which refunds a pick) is the deck's strongest Note.
 check("the Tier III claim cost is printed on all 12 BAT and AoS cards",
       text("generator/build_nrj.py").count(
-          "Claiming gives up your next earned Upgrade.") == 6
+          "Claiming gives up your next completed Experiment's pick.") == 6
       and text("generator/build_nrj.py").count(
           "Claiming gives up your next Program Reward.") == 6)
 

@@ -1,3 +1,82 @@
+2026-12-11  THE NRJ BAT OVERLAY STOPS DESCRIBING THE RETIRED GAME
+            (batrev.py R33-R35, transcribed onto all 18 cards)
+rules/bat.html adopted the scavenged-Tyrant design on 2026-11-20. From
+that day simulation/batrev.py was BAT'S MODEL OF RECORD and bat.py was
+retired - it models the printed game that preceded it, and the only
+thing it is still good for is the card tables check_app_sync.py holds
+against generator/build_bat.py. The eighteen NRJ BAT cards were
+transcribed from the retired model and nobody moved them: six
+Experimental Protocols, six Unauthorized Modifications and six Research
+Notes, printing Upgrades, a Rat that holds them, a per-Rat Upgrade
+limit, an active Rat in the battle, and a knockout. Base BAT deleted
+every one of those referents. No Rat holds a part now - every Experiment
+grafts one to the Prototyrant and the old Tyrant reclaims the other -
+the Rats leave the table at Wake-Up, and rules/bat.html says in as many
+words that no Rat is ever knocked out.
+
+TWO CARDS WERE BROKEN OUTRIGHT AND THE MODEL HAD ALREADY SAID SO.
+Cross-Species Compatibility asked the active Rat to tap an Upgrade held
+by another SURVIVING Rat; simulation/audit.py caught it firing in 0 of
+1500 games and names it as the example of a card paying rent in the
+rulebook. Successful Integration let you ignore the +1 Target a Specimen
+adds, and R2 had replaced that blanket surcharge with Target = combined
+Value - Experiment number, so it ignored a cost that no longer existed.
+Redundant Organs' save was unreachable on the Tyrant side, which bat.py
+calls "unreachable there rather than unwritten". Three cards doing
+nothing, in three different ways, none of it visible from the card.
+
+WHAT EACH GROUP NOW PRINTS, from batrev.py's own rulings:
+  * Cross-Contamination spoils the batch - the Rats lose the PICK on
+    their next 3 completed Experiments (CONTAM_PICKS) - rather than
+    importing three Splices from outside the deck, which broke
+    conservation and added attacks a bounded battle does not have.
+  * Questionable Methodology fires from Experiment 5 (METHOD_FLOOR) and
+    the old Tyrant reclaims the stronger revealed part at once.
+  * Questionable Procurement loses its 3-Upgrade-limit clause, moot
+    since the Prototyrant holds every graft; its extra Specimen stays.
+  * Independent Funding's lender payout drops the "fewer Upgrades" test.
+  * The six Modifications are re-expressed as EXPOSED PARTS on whichever
+    machine carries them, with the damage and soak values live in
+    GRAFT_DAMAGE / GRAFT_SOAK and the drawbacks in MOD_NO_RED,
+    MOD_NO_BORROW, MOD_PASS_PENALTY, MOD_LAST_STAND, MOD_HP_COST and
+    MOD_RECOVER. The taps went with the holder: an exposed part's text
+    is passive, because its Value is already the Rats' dice cap, the
+    Target they must meet and the Tyrant's attack dice all at once.
+  * The claim cost names what it takes. "Your next earned Upgrade" was
+    the retired currency; the bill falls due on the next COMPLETED
+    Experiment and what it costs is the PICK - which is exactly why
+    Acceptable Losses, which refunds a pick, is the deck's strongest
+    Note. rules/nrj.html says it the same way.
+
+FOUR OF THE SIX RESEARCH NOTE REWARDS ARE STILL NOT MODELLED, and
+batrev.py declares them in its own omission list: Successful
+Integration, Cross-Species Compatibility, Controlled Failure and Red
+Means Go. THAT WAS ALREADY TRUE AND IT USED TO BE HARMLESS - the cards
+were dead, so an unmodelled reward and a reward that never fired came to
+the same number, and the published Tier III column was honest. They work
+now. Tier III is a LOWER BOUND by more than it was, and the drift is
+toward the game being EASIER than the column says, not harder. The four
+rewards want measuring; nothing here guesses at what they are worth.
+
+HYPERMETABOLISM'S LAB COST IS PRINTED AND NOT MODELLED, declared the
+same way ("OMITTED on the lab side, where its cost sits"). That one
+leans the safe way: a cost the model does not charge makes the real game
+harder than the figure.
+
+THE CHECK THAT SHOULD HAVE CAUGHT ALL THIS READ ATTACK CARDS ONLY.
+check_app_sync.py has refused any Tyrant Attack card naming a Rat, an
+Upgrade or a knockout since 2026-12-03, which is how base BAT was
+cleaned - and it never looked at the overlay, so eighteen cards went on
+printing the same words for three weeks while every check passed. It
+reads the overlay now, twice: once over the three card tables, naming
+the card, and once over the whole of build_nrj.py outside its comments,
+because the Modifications' ownership rule was not in any table - it was
+the shared FOOTER literal, "Either a Rat or the Tyrant may hold this
+card", on all six cards. The table check passed on all 18 while six of
+them printed the retired rule under the flavour line, which is the
+ATTACK check's blind spot reproduced one level down. Both were found by
+RENDERING the card, not by reading the source.
+
 2026-12-11  TWO CARDS THAT CONTRADICTED THEIR OWN RULEBOOK,
             FROM AN OUTSIDE READING OF THE PRINT-AND-PLAY
 BOTH WERE FOUND BY READING THE PnP, not the sources, and neither was a
