@@ -203,17 +203,35 @@ MODS = [
 # is exactly why Acceptable Losses, which refunds a pick, is the strongest
 # Note in the deck. rules/nrj.html says it the same way now.
 #
-# FOUR OF THESE SIX REWARDS ARE NOT MODELLED, and batrev.py declares them
-# in its own omission list: Successful Integration, Cross-Species
-# Compatibility, Controlled Failure and Red Means Go. That was already true
-# before this change, but it USED TO BE HARMLESS - the cards were dead, so
-# an unmodelled reward and a reward that never fired came to the same
-# number. They work now, so Tier III is a LOWER BOUND by more than it was:
-# the real game is easier than the published column, not harder. Raised
-# with Jon on 2026-12-11; it wants a re-measure, not a guess.
+# ALL SIX REWARDS ARE MODELLED as of 2026-12-11 (batrev.py R35b), and the
+# re-measure that followed said the opposite of what this comment used to
+# predict. It read "Tier III is a LOWER BOUND - the real game is easier
+# than the published column". It is HARDER. The rewards were never the
+# point: the CONDITIONS were. Four of the six printed conditions this
+# module's words had made unreachable, so an appetite of two Notes bought
+# 1.16 of them and half the price went unsent. Six live conditions charge
+# it. One Note now costs 5.2 points of great-lab win rate and the second
+# 7.2 more, where the arm at 1 Note used to RISE - a tier making its own
+# game easier, which is the defect simulation/tiers() ends on.
+#
+# AND SUCCESSFUL INTEGRATION'S CONDITION CHANGED THE SAME DAY, which is
+# the only card text altered by any of this. It read "Claim WHEN the
+# Prototyrant has a Specimen grafted" - a board state true in 92% of
+# games, and the only one of the six that said "when" rather than naming
+# an event. It was not a condition: the Note was claimed, the pick was
+# paid, and nothing had been decided. It now asks for the thing the card
+# is named after. Grafting a Specimen on a success costs a board decision,
+# because the Rats choose which revealed part to keep and the Specimen may
+# not be the stronger one.
+#   MEASURED NOT TO RE-PRICE THE TIER, which is the point: six seeds at
+# 1500 games move every arm by a point or less, inside this model's own
+# noise bar, while claims at the two-Note arm fall 1.92 -> 1.81. The
+# decision moved and the price did not. batrev.SI_CONDITION keeps the
+# printed-until-today reading as "graft", and check_app_sync pins this
+# sentence against the dial so the card and the model cannot drift again.
 NOTES = [
  ("Unexpected Resilience", "Claim after a Rat completes an Experiment without committing Red. Claiming gives up your next completed Experiment's pick.", "Once per game, when there are no available dice, recover them all."),
- ("Successful Integration", "Claim when the Prototyrant has a Specimen grafted. Claiming gives up your next completed Experiment's pick.", "Once per game, treat a revealed Specimen as Value 2 for the Target."),
+ ("Successful Integration", "Claim after a Rat completes an Experiment and grafts a Specimen. Claiming gives up your next completed Experiment's pick.", "Once per game, treat a revealed Specimen as Value 2 for the Target."),
  ("Acceptable Losses", "Claim after failing 3 Experiments within the same four-Rat rotation. Claiming gives up your next completed Experiment's pick.", "Once per game after another failure, choose which revealed part the old Tyrant reclaims."),
  ("Cross-Species Compatibility", "Claim after a Rat completes an Experiment using a borrowed die. Claiming gives up your next completed Experiment's pick.", "Once during the battle, also use the graft you set aside this round."),
  ("Controlled Failure", "Claim after deliberately committing zero dice to an Experiment. Claiming gives up your next completed Experiment's pick.", "Once later, after revealing an Experiment, discard it and reveal a replacement from the undealt reserve."),

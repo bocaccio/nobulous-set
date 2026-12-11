@@ -1331,6 +1331,32 @@ _nrj_loose = [_w for _w in _nrj_gone if _w in _nrj_src]
 check("  ...and no retired word survives anywhere else in build_nrj.py",
       not _nrj_loose, "%r" % (_nrj_loose,))
 
+# SUCCESSFUL INTEGRATION'S CLAIM CONDITION HAS TWO OWNERS, and the whole
+# of R35b is what happens when nobody compares them: the card said one
+# thing and batrev.py modelled another for three weeks with every check
+# green. The card asks for a completed Experiment that GRAFTS a Specimen -
+# the thing it is named after - and SI_CONDITION selects that reading by
+# name. Changed 2026-12-11, because the old wording ("Claim WHEN the
+# Prototyrant has a Specimen grafted") was a board state true in 92% of
+# games: not a condition, and the only one of the six that did not name an
+# event.
+#   The old reading survives as a DIAL, so this check cannot be satisfied
+# by deleting the question - the figures published before that day were
+# measured through it, and "two_grafts" is pinned too so the candidate set
+# itself cannot quietly shrink to one.
+_si_cond = dict((_n[0], _n[1]) for _n in _gnrj["NOTES"]).get(
+    "Successful Integration", "")
+check("Successful Integration asks the card's own name, and batrev agrees",
+      "Claim after a Rat completes an Experiment and grafts a Specimen."
+      in _si_cond
+      and 'SI_CONDITION = "integrate"' in _satr
+      and 'if SI_CONDITION == "integrate":' in _satr
+      and "return self.si_earned" in _satr
+      and "self.si_earned = True" in _satr
+      and 'SI_CONDITION == "two_grafts"' in _satr
+      and 'specs >= 1' in _satr,
+      "the card and batrev disagree about when the Note can be claimed")
+
 # "Take 2 Purple, 2 Blue, 1 Green and 1 Yellow out of the Rats' personal dice"
 check("rules/bat.html: the Tyrant's six dice match bat.TYRANT_NEED",
       "2 Purple, 2 Blue, 1 Green and 1 Yellow" in _RULES["bat"]

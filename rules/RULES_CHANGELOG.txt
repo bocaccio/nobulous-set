@@ -1,3 +1,39 @@
+2026-12-11  SUCCESSFUL INTEGRATION ASKS FOR A SUCCESSFUL INTEGRATION
+            (one card's claim condition; no other card or rule moved)
+Was:  "Claim when the Prototyrant has a Specimen grafted."
+Now:  "Claim after a Rat completes an Experiment and grafts a Specimen."
+
+THE OLD WORDING WAS NOT A CONDITION. It named a board state, and
+simulation/batrev.py measures that state as true in 92% of games, so the
+Note was claimed, the pick was paid and nothing had been decided. It was
+also the only one of the six Notes that said "Claim WHEN": the other five
+all say "Claim AFTER" and name something a player does.
+
+IT SURFACED THE SAME DAY THE REWARDS WERE WRITTEN. All six Research Note
+rewards were modelled that morning (batrev.py R35b), and the re-measure
+that followed found this one card carrying the whole of Tier III's new
+price: alone it cost 8.4 points of great-lab win rate, and dropping it
+left the other five moving the tier by nothing. Raised rather than
+re-priced, as AGENTS.md asks; Jon chose to tighten it.
+
+THE NEW CONDITION COSTS A BOARD DECISION, which is the point. On a
+completed Experiment the Rats choose which revealed part to graft, so
+taking the Specimen can mean passing a stronger Modification. It is
+self-tracking at the table - the grafted parts are face up in front of
+the Prototyrant - and it is the thing the card is named after.
+
+AND IT DOES NOT RE-PRICE THE TIER, which is why it was safe to print.
+Five candidate conditions were measured (batrev.py R35c); six seeds at
+1500 games each move every arm by a point or less, inside the model's own
+noise bar, while Notes claimed at a two-Note appetite fall 1.92 to 1.81.
+The decision moved and the price did not.
+
+NOT CHANGED: the reward, every other Note, every Protocol and
+Modification, and rules/nrj.html, which has never spelled out any Note's
+condition - it says "Each prints its own claim condition", which is still
+true. check_app_sync.py now pins this sentence against batrev's
+SI_CONDITION dial, so the card and the model cannot drift apart again.
+
 2026-12-11  THE NRJ BAT OVERLAY STOPS DESCRIBING THE RETIRED GAME
             (batrev.py R33-R35, transcribed onto all 18 cards)
 rules/bat.html adopted the scavenged-Tyrant design on 2026-11-20. From

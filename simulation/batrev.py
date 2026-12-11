@@ -213,15 +213,24 @@ CURRENTLY FREE, which is a defect of the same kind as a tier that makes its
 own game easier, and it is the open item the Note's price already was.
 RAISED, NOT RE-PRICED HERE: batii.py is about Tier II.
 
-    AND IT CLOSED ON 2026-12-11, without re-pricing anything. tiers()
-prints 26.2 / 21.0 / 19.0 now where it printed 26.2 / 27.2 / 24.6, so one
-Note costs 5.2 points of great lab and the second 7.2 more. The free loan
-was never the price: it was that four of the six Notes printed conditions
-this module could not reach, so an appetite of 2 bought 1.16 Notes and
-half the bill went unsent. Writing the four rewards made the conditions
-live (R35b). Note the arm that used to RISE - 1 Note at 27.2 against 26.2
-at none, a tier making its own game easier, which is the thing the line at
-the end of tiers() exists to catch - and now falls.
+    AND IT CLOSED ON 2026-12-11, without re-pricing anything. The free
+loan was never the price: it was that four of the six Notes printed
+conditions this module could not reach, so an appetite of 2 bought 1.16
+Notes and half the bill went unsent. Writing the four rewards made the
+conditions live (R35b), and tiers() reads, 1500 games a cell on seed 11:
+
+    0 / 1 / 2 Notes claimed, great lab, Standard
+    before, two rewards written      26.2  27.2  24.6
+    all six, card as printed         26.2  21.0  19.0
+    all six, condition as shipped    26.2  23.8  15.8    <- today
+
+The arm that used to RISE - 1 Note at 27.2 against 26.2 at none, a tier
+making its own game easier, which is the thing the line at the end of
+tiers() exists to catch - falls on both of the others. The third row is
+Successful Integration's new condition (R35c) and is what this module
+prints today; the second is the same run with SI_CONDITION "graft", the
+card as it read until that afternoon. ONE SEED, so read the steps and not
+the decimals - R35b and R35c both average three.
 
     Notes claimed        0        1        2
     hoard, great lab 29.0%    21.4%    20.2%
@@ -625,7 +634,9 @@ BATTLE
         "once per game, treat a revealed Specimen as Value 2 for the
         Target", which is the same idea and worth 3 Target once.
         MODELLED, and the one card that moves this tier - see R35b. Its
-        CONDITION is the problem, not its reward.
+        CONDITION was the problem, not its reward, and the condition is
+        what changed on 2026-12-11: the card asks for a completed
+        Experiment that GRAFTS a Specimen now. See R35c.
       Acceptable Losses       unchanged, and now the strongest Note in the
         deck: choosing which part is reclaimed after a failure REFUNDS a
         pick, which is exactly what a claim costs. MODELLED, and its
@@ -698,10 +709,12 @@ BATTLE
           Controlled Failure           0.04   0.04   25.8%
           Red Means Go                 0.15   0.15   24.8%
 
-      SUCCESSFUL INTEGRATION IS A TRAP, and RAISED RATHER THAN RE-PRICED,
-      because AGENTS.md says card text is not changed casually and this is
-      a design question. Its printed condition - "Claim when the
-      Prototyrant has a Specimen grafted" - is a BOARD STATE that is true
+      SUCCESSFUL INTEGRATION WAS A TRAP. Raised with Jon on 2026-12-11
+      and changed on his word the same day; R35c has the condition that
+      shipped and what choosing it cost. What follows is the card as it
+      was printed until then, which is what SI_CONDITION "graft"
+      restores. Its old condition - "Claim when the Prototyrant has a
+      Specimen grafted" - is a BOARD STATE that is true
       in 92% of games, so it is not a condition at all: the Note is
       claimed, the pick is paid, and the reward (one Specimen read as
       Value 2, about 3 Target once) is worth a fraction of what a pick is
@@ -710,8 +723,7 @@ BATTLE
       others together move the tier by NOTHING - spend 2 reads 25.5% at
       1.31 claims, which is the old figure to the decimal. The fix is on
       the card, not in the model: a condition the board does not satisfy
-      for free, e.g. claim when a Specimen is grafted AND the Experiment
-      that grafted it failed.
+      for free. R35c is the one that shipped.
           It is not the spending policy. SI_SPEND_AT 1 / 2 / 3 reads
       17.7 / 18.3 / 15.4, where 3 means never spending it, so the reward
       is worth something and the claim is worth less.
@@ -729,6 +741,57 @@ BATTLE
           still short, so Red completing it means no borrow was asked
           for. Implemented as the table reading instead, that Red was
           NECESSARY to the total. See attempt().
+
+  R35c SUCCESSFUL INTEGRATION'S CONDITION, changed on 2026-12-11 and the
+      only card text any of R35b touched. Five candidates, Standard,
+      pre-hero, great third, seeds 11/23/47 at 1500 games each, with the
+      other five Notes live throughout:
+
+          condition      none  spend1 spend2   hoard1 hoard2  claims
+          graft         26.9%   21.3%  18.3%    16.9%   9.6%    1.92
+          two_grafts    26.9%   22.9%  19.1%    17.7%  11.6%    1.68
+          fail          26.9%   25.1%  19.9%    17.0%  11.3%    1.81
+          success       26.9%   23.8%  18.7%    16.4%  11.0%    1.91
+          integrate     26.9%   22.3%  17.5%    17.1%  10.3%    1.80
+
+        graft       the card until today: the Prototyrant has a Specimen
+                    grafted - a board state, true in 92% of games
+        two_grafts  the same state with the bar at 2
+        fail        after failing an Experiment that revealed a Specimen
+        success     after completing one that revealed a Specimen
+        integrate   after a Rat completes an Experiment AND grafts a
+                    Specimen - what shipped
+
+      THE WIN-RATE COLUMNS DID NOT DECIDE THIS AND COULD NOT. Every gap
+      in that table is a point or two, and this module's own warning puts
+      a third of 1500 games at about 2.5 points a sigma - 1.4 over three
+      seeds. Six seeds on the two that mattered read +0.0 / +1.2 / -0.4 /
+      -0.1 / +1.0 across the five arms, standard errors 0.4 to 0.8, so
+      "integrate" does not re-price the tier. That is what made it safe
+      to print: AGENTS.md says these numbers are simulation-calibrated,
+      and this change leaves them where they were.
+
+      WHAT DECIDED IT WAS THE CARD. Three reasons, none of them a
+      percentage:
+        * it is the card's own NAME. Successful Integration asks for a
+          successful integration.
+        * five of the six Notes print "Claim AFTER" and name an event.
+          This was the only "Claim WHEN", and the only one a player could
+          satisfy by doing nothing.
+        * the condition costs a BOARD DECISION. On a success the Rats
+          choose which revealed part to graft, so taking the Specimen can
+          mean passing a stronger Modification - a real price, paid in
+          the game's own currency, and self-tracking on the table because
+          the grafted parts are face up in front of the Prototyrant.
+      The claims column is where it shows: 1.92 falls to 1.80 at a
+      two-Note appetite, so the second Note has to be earned.
+
+      ONE EXPERIMENT OF LAG, declared: note_claim runs BEFORE assign(),
+      which is where a graft happens and where Acceptable Losses' reward
+      has to fire on the failure that triggered it. So si_earned is set in
+      assign() and read on a later Experiment. At the table the claim is
+      immediate. Reordering the turn to fix a one-Experiment delay would
+      move Acceptable Losses, which is a worse trade.
 
       AND A BASELINE THAT NO LONGER REPRODUCES, found on the way: the
       multi-seed row further up this docstring - 31.9 not claimed, 22.7 /
@@ -967,6 +1030,29 @@ NOTE_REWARDS_ON = NOTE_NAMES
 # the first Specimen seen, 3 holds out for the biggest.
 SI_SPECIMEN_VALUE = 2
 SI_SPEND_AT = 2
+# SI_CONDITION is the CLAIM condition, and it is a dial because the printed
+# one is a trap: "when the Prototyrant has a Specimen grafted" is a board
+# state true in 92% of games, so the Note is claimed, the pick is paid and
+# nothing was decided. It is also the only one of the six that reads
+# "Claim WHEN" - the other five all read "Claim AFTER" and name an event.
+#   "graft"      the printed card, and what every figure before 2026-12-11
+#                was measured through
+#   "two_grafts" the same state with the bar raised: 2 Specimens grafted
+#   "fail"       after failing an Experiment that revealed a Specimen - the
+#                Specimen's Value beat you, which is what the reward is
+#                about, and an event like the other five
+#   "success"    after completing one that revealed a Specimen
+#   "integrate"  after a COMPLETED Experiment GRAFTS a Specimen, which is
+#                the card's own name and the only candidate where the
+#                condition costs a board decision: on a success the Rats
+#                choose which revealed part to graft, so taking the
+#                Specimen can mean passing a stronger Modification
+#
+# "integrate" IS THE PRINTED CARD AS OF 2026-12-11 and "graft" is what it
+# said until that day; every Tier III figure older than it was measured
+# through "graft", so that is the restore value. The candidate table and
+# why this one won are in R35c.
+SI_CONDITION = "integrate"
 #   Cross-Species Compatibility also uses the graft set aside this round,
 # which is its DAMAGE and not its dice cap: the cap is one graft's Value,
 # and making this a dice effect would price it in the battle's only scarce
@@ -1889,6 +1975,18 @@ class Game(object):
         # die was used, and whether Red's roll was NEEDED for the total.
         self.last_borrowed = False
         self.last_red_needed = False
+        # R35b: did THIS Experiment reveal a Specimen? Written in lab_turn,
+        # because note_claim runs before assign() and so cannot ask which
+        # part was grafted - only which were on the table.
+        self.last_parts_specimen = False
+        # R35b: has a completed Experiment ever grafted a Specimen? Set in
+        # assign(), which runs AFTER note_claim, so under SI_CONDITION
+        # "integrate" the claim lands one Experiment after the integration.
+        # At the table you would claim at once; one Experiment of lag is
+        # the price of not reordering the turn, and assign() is where
+        # Acceptable Losses' reward has to fire on the failure that
+        # triggered it.
+        self.si_earned = False
         self.last_active = None
         # ZERO_DICE_NO_GRAFT's guard in assign() reads this, and until
         # 2026-12-08 only attempt() and start_battle() ever set it - so
@@ -2177,6 +2275,7 @@ class Game(object):
                 paid = self.tax_dice(rat, FUNDING_DICE, "blue")
                 self.say("  Independent Funding: %d dice exhausted.", paid)
         self.target_sum += target
+        self.last_parts_specimen = any(is_specimen(p) for p in parts)
         ok = self.attempt(rat, target, eff, parts)
         if not ok:
             self.exp_fails += 1
@@ -2238,7 +2337,7 @@ class Game(object):
             ready.append("Unexpected Resilience")
         if sum(1 for f in self.fail_window if f) >= 3:
             ready.append("Acceptable Losses")
-        if any(is_specimen(g.card) for g in self.grafts):
+        if self.si_condition(ok):
             ready.append("Successful Integration")
         if ok and self.last_borrowed:
             ready.append("Cross-Species Compatibility")
@@ -2259,6 +2358,19 @@ class Game(object):
                 self.rewards.append(name)
             self.say("    Research Note claimed: %s. The next completed Experiment pays for it (R31/R35).", name)
             return
+
+    def si_condition(self, ok):
+        """Successful Integration's claim condition - see SI_CONDITION."""
+        specs = sum(1 for g in self.grafts if is_specimen(g.card))
+        if SI_CONDITION == "two_grafts":
+            return specs >= 2
+        if SI_CONDITION == "fail":
+            return not ok and self.last_parts_specimen
+        if SI_CONDITION == "success":
+            return ok and self.last_parts_specimen
+        if SI_CONDITION == "integrate":
+            return self.si_earned
+        return specs >= 1
 
     def banish_for_note(self):
         """A claim paid in dice: the Rats give up their weakest.
@@ -2581,6 +2693,8 @@ class Game(object):
         rest = [p for p in parts if p is not graft]
 
         self.grafts.append(Part(graft))
+        if ok and is_specimen(graft):
+            self.si_earned = True        # R35b, SI_CONDITION "integrate"
         if rest:
             claim = max(rest, key=part_value)
             # ON A SUCCESS the card the Rats did not take is not reclaimed
