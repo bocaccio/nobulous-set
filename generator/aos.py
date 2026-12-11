@@ -167,8 +167,11 @@ LIMITATIONS = [
 # moods the way a Program's Regulated/Overheated faces are:
 #
 #   FRONT  the design you fill during the game - BUILD slots, every slot
-#          including repeats, each filled by one cleanly-run Program that
-#          counts as ONE of its printed required colours.
+#          including repeats, each filled by one Program that SURVIVED its
+#          run - at most one failed element, which is installing's bar and
+#          not the Reward's - counting as ONE of its printed required
+#          colours. This comment said "cleanly-run" until 2026-12-11, as
+#          did both lines on the front; rules/aos.html has never agreed.
 #   BACK   the Advanced Program that Assembly becomes in the finale, as
 #          (colour, Target) elements.
 #

@@ -279,11 +279,28 @@ app_a = [appcard(*a) for a in APPS[0::2]]
 app_b = [appcard(*a) for a in APPS[1::2]]
 print("Apprentices", render_duplex('NAP_Apprentices', app_a, app_b, 'NAP', LANDSCAPE), 'two-sided')
 
-TAIL = ('After exhausting non-stored dice, complete special color recovery. Then set the dial to the '
-        'Primary Assignment dot and move it to the next Time Slot.')
-SLOTS = [("Morning", "#9f3f23", "Perform the recovery shown on the dial. No special color recovery on Day 1 Morning."),
-         ("Afternoon", "#086c70", "Perform the recovery shown on the dial."),
-         ("Evening", "#363c82", "Perform the recovery shown on the dial.")]
+# THESE CARDS PRINTED THE OLD RULE UNTIL 2026-12-11, and it was the half
+# of it that decides which dice come back. The tail said "After exhausting
+# non-stored dice, complete special color recovery", which is
+# nap.SPECIAL_RECOVERY_AGE = False - the reading every NAP figure
+# published BEFORE 2026-11-25 was measured through. That day the rule
+# became a sequencing change, Jon's candidate A, paid for with REC 3 and
+# the Credit goals one lower: Special Recovery happens BEFORE the dice you
+# spent this slot are exhausted, so they are still in front of you and it
+# cannot reach them. rules/nap.html has said so since, the model has
+# SPECIAL_RECOVERY_AGE = True, and the shipped ladder was measured through
+# it. Only the three reference cards were left saying the opposite.
+#
+# AND THE DIAL IS SET WHEN THE PRIMARY IS REVEALED, which is step 1 of the
+# rulebook's slot and was the tail's last sentence here - so the card put
+# both ends of the slot in the wrong order, and said "the recovery shown
+# on the dial" twice in two different places. The lead is the reveal now
+# and the tail is the end of the slot, in the book's own order.
+TAIL = ('At the end of the slot, perform Special Recovery for the dial color, and only then exhaust '
+        'the non-stored dice you committed. Then advance the chip.')
+SLOTS = [("Morning", "#9f3f23", "Set the dial to the Primary Assignment's recovery-color dot as you reveal it. No special color recovery on Day 1 Morning."),
+         ("Afternoon", "#086c70", "Set the dial to the Primary Assignment's recovery-color dot as you reveal it."),
+         ("Evening", "#363c82", "Set the dial to the Primary Assignment's recovery-color dot as you reveal it.")]
 cards = []
 for nm, band, lead in SLOTS:
     cards.append('<div class="card" style="background:#fbf9f3;border-color:#b8b0a0">'

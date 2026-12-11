@@ -1,3 +1,71 @@
+2026-12-11  TWO CARDS THAT CONTRADICTED THEIR OWN RULEBOOK,
+            FROM AN OUTSIDE READING OF THE PRINT-AND-PLAY
+BOTH WERE FOUND BY READING THE PnP, not the sources, and neither was a
+rule anybody meant to change - each is a card left behind by a change
+the book and the model made and the printing did not.
+
+AoS: INSTALLING NEEDED A SURVIVED RUN AND THE CARD ASKED FOR A CLEAN
+ONE.  rules/aos.html has required "at most one failed element" to
+install for as long as the Installing section has existed, and prints a
+box called "Installing is not the Reward" to hold the two conditions
+apart: the Reward needs no failed element at all, installing needs only
+that the Program came through.  The Assembly fronts said "Install a
+cleanly-run Program in each slot" and, under it, "A cleanly-run Program
+fills 1 slot" - the same mistake twice on one face, asking for the
+harder of the two conditions and taking away the decision that box
+exists to create.  They read "survived its run" and "a surviving
+Program" now.  The overview blurb and the Object of the game paragraph
+said it too and were corrected with them.  No rule moved; three of the
+four places that describe it had been wrong since the Installing
+section was written, and the fourth was right all along.
+
+NAP: THE THREE TIME SLOT CARDS PRINTED THE PRE-2026-11-25 ORDERING, and
+it is the half of the rule that decides which dice come back.  The tail
+read "After exhausting non-stored dice, complete special color
+recovery", which is nap.SPECIAL_RECOVERY_AGE = False - the reading every
+NAP figure published before that day was measured through.  On 2026-11-25
+Special Recovery became a sequencing change, Jon's candidate A, paid for
+with REC 3 and the Credit goals one lower: it happens BEFORE the dice
+you spent this slot are exhausted, so they are still in front of you and
+it cannot reach them.  rules/nap.html has said so since, the model has
+SPECIAL_RECOVERY_AGE = True, and the shipped ladder - 64.7 / 50.2 / 41.2
+/ 21.3 - was measured through it.  Only the reference cards were left
+saying the opposite, and a table that believed them was playing the old
+game with the new numbers.  NOTHING WAS RE-MEASURED, because the cards
+moved to the rule and not the other way about.
+
+AND THE SAME CARDS HAD THE DIAL AT THE WRONG END.  The tail also set the
+dial "to the Primary Assignment dot" on the way out of the slot, which
+is where the rulebook had it before the change; step 1 sets it when the
+Primary is revealed and step 4 of the SAME slot spends it.  So the card
+described both ends of the slot in the wrong order and gave the recovery
+instruction twice, in two places, in two different sequences.  The lead
+is the reveal now and the tail is the end of the slot, in the book's own
+order.
+
+ONE LINE ON THE MORNING CARD IS LEFT ALONE AND IS PROBABLY ALSO STALE:
+"No special color recovery on Day 1 Morning."  Under the current rule
+Day 1 Morning sets a dial from its own Primary like any other slot, and
+nothing in rules/nap.html exempts it.  Removing a restriction is a rules
+change rather than a transcription, so it is raised here rather than
+taken.
+
+NOT TOUCHED, AND THE LARGEST OF THE THREE: the NRJ BAT overlay still
+speaks the pre-2026-11-23 BAT.  Six Protocols, six Modifications and six
+Research Notes name Upgrades, a Rat that holds them, a per-Rat Upgrade
+limit, an active Rat during the battle and a knockout - and base BAT
+retired every one of those: Splices are grafts on the Prototyrant, the
+Rats leave the table at Wake-Up, and rules/bat.html says in as many
+words that no Rat is ever knocked out.  check_app_sync.py refuses any
+ATTACK card that names a Rat, an Upgrade or a knockout, which is how the
+base set was cleaned and why the overlay was not.  The model already
+knows: bat.py calls a Spliced Redundant Organs "unreachable there rather
+than unwritten", batrev.py calls Cross-Species Compatibility's reward
+"broken - no Rat holds Upgrades", and audit.py cites it as the card that
+was caught firing in 0 of 1500 games.  The re-expression is written and
+measured as batrev.py R33-R35, down to proposed printed wording.
+Shipping it is a revision, not a transcription, so it is Jon's call.
+
 2026-12-10  BAT: THE WAKE-UP CARD WAS IN NO PRINT-AND-PLAY,
             AND THE TIME SLOT BACK STILL NAMED FINF
 THE SET PRINTS 248 CARDS NOW.  It has been a 248-card set since the FINF

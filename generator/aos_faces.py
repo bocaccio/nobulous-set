@@ -52,7 +52,7 @@ ASSEMBLY_CSS = (
 # 2026-12-09, so no card wants one color twice; what "one slot" still
 # rules out is paying two Assemblies with the same Program, and the
 # rulebook spells that out.
-FRONT_FTR = ('A cleanly&#8209;run Program fills 1 slot and counts as 1 of its '
+FRONT_FTR = ('A surviving Program fills 1 slot and counts as 1 of its '
              'required colors, chosen as it is installed.')
 # At most TWO failed elements across the whole finale since 2026-12-09, so
 # the third one is what loses the game - printed that way round because that
@@ -69,7 +69,17 @@ def assembly_front(name, build, back_elements, flavor, card, accent):
                    for c in advanced_colors(back_elements))
     body = ('<div class="sub">Build</div>'
             '<div class="slots">%s</div>'
-            '<div class="txt c slothint">Install a cleanly&#8209;run Program in each slot.</div>'
+            # SURVIVED ITS RUN, NOT CLEANLY RUN. This front said
+            # "Install a cleanly-run Program in each slot" until
+            # 2026-12-11, which is the REWARD's condition and not
+            # installing's: rules/aos.html has required only "at most one
+            # failed element" to install for as long as the Installing
+            # section has existed, and prints a box called "Installing is
+            # not the Reward" to keep the two apart. The front was asking
+            # for the harder of the two and taking away the decision that
+            # box exists to create - install a Program that cost you its
+            # Reward, or hold the slot.
+            '<div class="txt c slothint">Install a Program that survived its run.</div>'
             '<div class="sub" style="margin-top:3.4mm">Advanced colors</div>'
             '<div class="advcols">%s</div>' % (slots, cols))
     return card(name, 'Assembly', body, FRONT_FTR, warn=False,
