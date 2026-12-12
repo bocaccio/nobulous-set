@@ -529,6 +529,15 @@ LEGACY OWNERSHIP
       shape is preserved; the per-Rat distinction cannot be.
   R11 Mottle's Specimen Adaptation counts the Prototyrant's Specimens.
       Experimental Subject needs only a Specimen REVEALED and is unchanged.
+      NOT A RE-EXPRESSION ANY MORE, since 2026-12-11: THE CARD PRINTS THIS.
+      It printed "for each Specimen Mottle holds" until then, and a Rat
+      holds no part in this design - rules/bat.html's "which side holds it"
+      names the carcass, the Prototyrant and the old Tyrant, and a Rat is
+      none of the three. So this entry was not softening a referent the
+      revision had moved; it was describing a model playing a DIFFERENT
+      CARD from the one that printed, and it said so in a section called
+      LEGACY OWNERSHIP without anyone reading it that way. R42 is what the
+      candidate readings measured and why this one is the card.
   R12 Degraded Tissue Study's "reduce the Prototyrant's Health dial by 2" is
       a DOCUMENTED OMISSION: the revision has no Health dial. The card
       resolves as a plain Experiment number 5.
@@ -998,6 +1007,104 @@ BATTLE
       tiers() prints 26.2 / 25.0 / 21.0 on seed 11, where the card as
       printed gave 26.2 / 23.8 / 15.8.
 
+  R42 THE TWO MOTTLE CARDS, 2026-12-11, on Jon's word after he read an
+      audit of all eight Lab Rat abilities against rules/bat.html. Four
+      did not survive it; these two are the ones he took. NEITHER FIX
+      TOUCHED A MODEL - one was a card catching up with the code and the
+      other was the BOOK catching up with the card - so every figure in
+      this file, in bathero.txt and in peg's BAT row stands unmoved.
+
+      SIDE B, SPECIMEN ADAPTATION: the referent. See R11. The question was
+      never whether to change it - "each Specimen Mottle holds" counts
+      nothing a player can point at - but what it should count. Three
+      readings, measured per Experiment MOTTLE RUNS, which is the
+      denominator that matters because Mottle is one Rat of four and runs
+      about 23% of them (so divide by 4.3 for a per-lab figure):
+
+          reading                        extra dice   pays on
+          grafted onto the Prototyrant         1.88     86.0%
+          ...gated on "completes"              1.53     69.1%
+          revealed this Experiment             0.57     49.4%
+          ...gated on "completes"              0.40     35.7%
+          Side A, for scale (flat +1)          0.49     49.4%
+
+      AND THE OBVIOUS READING IS THE WRONG ONE. "Revealed this Experiment"
+      is the bounded, tidy answer - 0 to 2, keyed to the same reveal Side A
+      already reads - and it makes Side B A COPY OF SIDE A. 0.57 dice
+      against 0.49, and on the ladder it is not even distinguishable:
+      8000 games a cell, everything else Side A, hero on, great third,
+
+          arm                      Easy   Stand    Hard   Nobul
+          side A, as it ships     70.2%   52.1%   37.0%   18.5%
+          side B, revealed only    +0.1    -0.0    -0.7    +0.1
+          side B, grafted (R11)    +1.8    -0.5    +1.2    +2.9
+
+      and the grafted reading holds its direction on two more seeds -
+      +0.1 / +2.9 / +3.8 / +2.2 on seed 11 and +3.3 / +0.6 / +2.9 / +4.8
+      on seed 47, each against its own Side A. Mean lift +1.3, +2.3 and
+      +2.9: a real card of about the size of a Prototyrant face (+1.6 to
+      +3.3), which is the only yardstick this set has for one side of a
+      card. NOT A PLACEMENT - one shared stream an arm, ranking only, and
+      the arms diverge as soon as a branch draws a different number of
+      rolls, which is why three seeds and not one.
+
+      A B side worth +0.1 on three rungs is not a choice, and Whiz & Mottle
+      pick the Prototyrant's FACE with these sides - so a side nobody can
+      tell apart from its twin costs the composition a real decision. The
+      grafted reading RAMPS: nothing on the first Experiment, about three
+      dice by the last, and 1.88 against Side A's flat 0.49 is four times
+      the dice for +1.3 of win rate, because late-lab dice are pooled at
+      Wake-Up anyway. That is the pair: A steady, B an engine that starts
+      cold.
+          "COMPLETES" WENT WITH IT. The word means a SUCCESS everywhere
+      else in this set - the Research Notes are written on it and
+      check_app_sync pins one of them to it - and recover() has never been
+      gated on `ok`: lab step 9 recovers on a failure too, which is what
+      the zero-dice Experiment is for. Side A of the same card already
+      says "this turn". Keeping the word would have been a model change
+      worth -0.35 dice an Experiment for no reason but the word.
+
+      SIDE A, EXPERIMENTAL SUBJECT: not the card's fault. Its "+1 STR for
+      that Experiment" is the one effect in the set that moves a Rat off
+      STR 2, and rules/bat.html named STR EXACTLY ONCE - "STR 2 gives a
+      second Strategy roll here too" - in the BATTLE, where Lab Rat
+      abilities do not apply and the Rats have left the table. The lab
+      phase never said it had Strategy rolls at all; the only hint was a
+      parenthesis under Borrowing, "before either Strategy roll". So STR 3
+      had no printed meaning and the clause was unplayable rather than
+      weak, and the same hole swallowed Acute Hearing, Predatory Focus and
+      Echo Bat, which all grant +1 STR in a battle where nothing is given
+      a STR to add it to.
+          THE MODEL ALREADY GRANTED THE ROLL, so the fix was one paragraph
+      in the book and NOT a line here. attempt() does `phases += 1` for
+      it, and it is nearly dead there for a reason that is the policy's and
+      not the rule's: phase 0 commits avail[:99], so the bench is empty
+      before the extra roll begins. Counted over 2000 games a rung, the
+      clause is granted on 9.0% of Experiments and can reach a die on
+      0.42% of them - the cap-2 Experiment, the only one that leaves
+      anything behind. A player holding dice back gets the value the
+      policy cannot.
+          AND THIS IS WHY IT WAS NOT CUT. Deleting the branch to match a
+      card that no longer printed it would have changed the stream in that
+      0.42%, and bathero.py asserts the hero placement at TOL = 0.05 -
+      exact to the printed decimal. A dead-on-arrival clause is not worth
+      re-placing the hero at 20,000 games a cell a face. The book defines
+      STR instead, the card stands, and nothing moves.
+
+      WHAT THE AUDIT FOUND AND JON DID NOT TAKE, so it does not read as
+      settled: Fidget A says "Strategy phase" where all four rulebooks say
+      "Strategy roll"; Fidget B asks for a "basic hit", which no rulebook
+      defines, and is worth nothing at all unless a Crit counts 2 toward a
+      lab Target - the battle says "every hit is 1 damage and every Crit is
+      2" and the lab says only "Hits and Crits count toward the Target",
+      while this module scores a Crit as 2 (successes += v, v in 0..2);
+      the rules never say WHOSE dice step 9 recovers, which Whiz B's "one
+      of Whiz's exhausted dice" implies and recover() settles as the active
+      Rat's own; every Rat prints an HP that nothing reads, since no Rat
+      has Health and none is ever knocked out; and rules/bat.html:309
+      promises a second Strategy roll in the BATTLE that this module does
+      not implement and had not declared as an omission.
+
       AND THE OVERLAP WITH ACCEPTABLE LOSSES was weighed and kept: three
       failures inside one four-Rat rotation against two in a row. Neither
       implies the other, and they measure 21% and 40% apart. The theme is
@@ -1048,6 +1155,14 @@ OMITTED CARD TEXT, declared rather than quietly dropped
   * Baseline Calibration's side flip: RAT_ABILITY assigns Side A to every
     Rat, so the flip is a no-op and no run here plays a B side unless that
     list is changed. The flip itself is still unmodelled as an EFFECT.
+  * The battle's second Strategy roll. rules/bat.html's committing step
+    says "STR 2 gives a second Strategy roll here too" and best_commit
+    takes one roll to the cap; STR_PHASES is read in attempt() and
+    nowhere else, so the lab has two rolls and the battle has one.
+    Found by the Lab Rat audit of 2026-12-11 (R42) and undeclared until
+    then. Closing it means re-placing the hero, since the cap is the
+    binding constraint and a second roll at the cap changes every
+    battle; it is a dial-and-measure job, not a wording one.
   * Rat abilities modelled: ALL EIGHT, as of 2026-12-01. Side A - Careful
     Borrower, Jury-Rig, Self-Sufficient, Experimental Subject. Side B -
     Tool Keeper, Fine Tuning, Prepared, Specimen Adaptation (per R11).

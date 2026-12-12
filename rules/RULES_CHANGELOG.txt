@@ -1,3 +1,57 @@
+2026-12-11  THE TWO MOTTLE CARDS
+            (BAT_Rats re-rendered; rules/bat.html gains one paragraph)
+Asked to revisit the Lab Rat abilities against the scavenged-Tyrant rules.
+Four of the eight do not survive the reading. These two are the ones taken
+now; the rest are written down and not touched.
+
+SIDE B, SPECIMEN ADAPTATION, NAMED NOTHING. It read "recover 1 additional
+die for each Specimen Mottle holds", and no Rat holds a Splice in these
+rules - "which side holds it" gives the carcass, the Prototyrant and the
+old Tyrant, and a Rat is none of the three. Rats hold dice. It is the same
+defect as "the target Rat's Health" on Crushing Blow, which was fixed on
+2026-12-03, and it outlived that pass because the pass was written against
+the Tyrant Attack deck and nothing in the repository read the Lab Rat deck
+at all. The simulation had quietly re-pointed the card at the
+PROTOTYRANT's Specimen grafts and played that for ten days.
+
+IT NOW PRINTS WHAT THE GAME HAS ACTUALLY BEEN PLAYING: "Recover 1
+additional die this turn for each Specimen grafted onto the Prototyrant."
+The tidy alternative - count the Specimens revealed this Experiment, 0 to
+2 - was measured and rejected because it makes Side B A COPY OF SIDE A:
+0.57 extra dice an Experiment against Side A's 0.49, and on the ladder
++0.1 / -0.0 / -0.7 / +0.1, which is no choice at all. Whiz and Mottle pick
+the Prototyrant's face with these sides, so a side nobody can tell from
+its twin costs the composition a real decision. The grafted reading ramps
+instead - nothing on the first Experiment, about three dice by the last -
+and is worth about +1.3 to +2.3 of win rate, the size of a Prototyrant
+face. "Completes an Experiment" went too: recovery happens on a failure as
+well, which is what the zero-dice Experiment is for.
+
+SIDE A, EXPERIMENTAL SUBJECT, WAS NOT THE BROKEN ONE - THE BOOK WAS. Its
+"+1 STR for that Experiment" is the only effect in the set that moves a Rat
+off STR 2, and rules/bat.html named STR exactly once, in the BATTLE, where
+Lab Rat abilities do not apply and the Rats have left the table. The lab
+phase never said it had Strategy rolls at all. So STR 3 had no printed
+meaning and the clause was unplayable rather than weak. THE CARD IS
+UNCHANGED; the committing step now says what STR is - the number of
+Strategy rolls a Rat gets, two for every Lab Rat, one more for each +1 STR
+- which is what the simulation has always granted. That also gives Acute
+Hearing, Predatory Focus and Echo Bat something to add their +1 STR to.
+
+NO MEASURED FIGURE MOVED. One fix was a card catching up with the model
+and the other was the book catching up with a card, so the BAT ladder, the
+hero placement and the NRJ tier rows all stand. check_app_sync.py now
+reads the Lab Rat deck: a Rat may not be printed holding a part, and a card
+may print "+1 STR" only while the book still says what STR is.
+
+STILL OPEN, and written into batrev.py R42 rather than fixed: Fidget A says
+"Strategy phase" where every rulebook says "Strategy roll"; Fidget B asks
+for a "basic hit" that no rulebook defines and is worth nothing unless a
+Crit counts 2 toward a lab Target, which only the battle section says; the
+rules never say whose dice the recovery step draws from; every Lab Rat
+prints an HP that nothing reads; and the battle promises a second Strategy
+roll the model does not implement.
+
 2026-12-11  THE FIRST NOTE'S PRICE STAYS, AND NOW IT SAYS WHY
             (no card, no rule, no PDF, no mod, no image changed)
 Asked to bring the first Research Note's price down from 10.4 points. It

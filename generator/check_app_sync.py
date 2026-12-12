@@ -1306,6 +1306,82 @@ check("no NRJ BAT card names an Upgrade, a holder or a knockout",
 check("  ...and all 18 of them were read",
       len(_nrj_eff) == 18, "read %d" % len(_nrj_eff))
 
+# AND THE LAB RAT DECK WAS NEVER IN THIS SWEEP AT ALL. The two checks above
+# read ATTACKS and the NRJ tables; NOTHING in this file read RATS until
+# 2026-12-11, and Mottle's Side B had been printing "recover 1 additional
+# die for each Specimen MOTTLE HOLDS" ever since the revision deleted
+# per-Rat ownership. No Rat holds a Splice in rules/bat.html - "which side
+# holds it" names three states, the carcass, the Prototyrant and the old
+# Tyrant, and a Rat is none of them - so the card named nothing a player
+# could count. It is the same defect as "the target Rat's Health" on
+# Crushing Blow, found the same way, and it outlived that pass by eight
+# days because the pass was written against one deck.
+#   WORSE THAN DEAD TEXT: batrev.py had quietly re-pointed the card at the
+# PROTOTYRANT's Specimen grafts, under a heading called LEGACY OWNERSHIP
+# (R11), so the model and the card were playing different games - 1.88
+# extra dice an Experiment against a card that handed out none. The card
+# prints R11's reading now; see batrev.py R42 for what each candidate
+# reading was measured to be worth.
+#   THE EFFECT TEXT ONLY and case-insensitive, for the reasons the two
+# checks above give. "Rat", "Lab Rat" and "active Rat" are all LIVE here -
+# every one of these eight faces is about a Rat - so the test is not a word
+# list of names but the one thing a Rat cannot do: hold a part. Both word
+# orders, because a reworded ghost is the same ghost, and neither pattern
+# may cross a sentence.
+_grat = py_tables("generator/build_bat.py")["RATS"]
+_rat_eff = [("%s %s" % (_r[0], _r[5]), _r[6]) for _r in _grat]
+_RAT_PART = r"(?:splices?|specimens?|grafts?|upgrades?)"
+_RAT_WHO = r"(?:rummage|fidget|whiz|mottle|rats?|it)"
+_RAT_HOLD = [re.compile(_RAT_PART + r"[^.]{0,24}?" + _RAT_WHO
+                        + r"\s+(?:still\s+)?holds?\b", re.I),
+             re.compile(_RAT_WHO + r"\s+(?:still\s+)?holds?\b[^.]{0,24}?"
+                        + _RAT_PART, re.I)]
+# A Rat DOES hold the Red die and the rules say so, so the patterns above
+# are about parts and nothing else. These three are flat words the
+# revision deleted outright, exactly as _gone spells them.
+_rat_gone = ("upgrade", "knocked out", "'s health")
+_rat_ghost = ["%s: %r" % (_n, " ".join(_m.group(0).split()))
+              for _n, _t in _rat_eff for _re in _RAT_HOLD
+              for _m in _re.finditer(_t)]
+_rat_ghost += ["%s: %r" % (_n, _w) for _n, _t in _rat_eff
+               for _w in _rat_gone if _w in _t.lower()]
+check("no Lab Rat card has a Rat holding a part, an Upgrade or a knockout",
+      not _rat_ghost, "; ".join(_rat_ghost))
+check("  ...and all 8 faces were read",
+      len(_rat_eff) == 8, "read %d" % len(_rat_eff))
+_rat_hit = lambda t: any(r.search(t) for r in _RAT_HOLD)
+check("  ...and the patterns bite both ways round, and spare the Red die",
+      _rat_hit("recover 1 additional die for each Specimen Mottle holds")
+      and _rat_hit("Mottle holds a Specimen")
+      and _rat_hit("while the Rat still holds an Upgrade")
+      and not _rat_hit("Recover 1 additional die this turn for each"
+                       " Specimen grafted onto the Prototyrant.")
+      and not _rat_hit("may commit the Red die if it holds it")
+      and not _rat_hit("If Whiz commits no borrowed die and does not use"
+                       " the Red die this Experiment, reduce the"
+                       " Experiment's Target by 1."),
+      "the hold patterns do not bite what they are for")
+
+# AND A LAB RAT CARD MAY GRANT +1 STR ONLY WHILE THE BOOK SAYS WHAT STR IS.
+# Mottle's Side A is the one card in the set that moves a Rat off STR 2,
+# and until 2026-12-11 rules/bat.html named STR exactly once - "STR 2 gives
+# a second Strategy roll here too", in the BATTLE, where Lab Rat abilities
+# do not apply and the Rats have left the table. So STR 3 had no printed
+# meaning, the lab phase never said it had Strategy rolls at all, and the
+# card's first clause was unplayable rather than merely weak. batrev.py
+# grants the roll (attempt()'s `phases += 1`), so the fix was the book's
+# and no measured figure moved. THE IMPLICATION IS THE CHECK: print the
+# grant only while the definition is there to read.
+_rat_str = [_n for _n, _t in _rat_eff if "STR" in _t]
+_str_defined = "STR is how many Strategy rolls" in _RULES["bat"]
+check("a Lab Rat grants +1 STR only because the book now defines STR",
+      not _rat_str or _str_defined,
+      "%r grant STR; rules/bat.html does not say what STR is" % (_rat_str,))
+check("  ...and the lab phase is where it says it, not just the battle",
+      not _str_defined
+      or "every Lab Rat is STR 2" in _RULES["bat"],
+      "STR is defined without saying what every Rat's is")
+
 # AND THE SAME WORDS NOWHERE ELSE IN THE FILE, outside its comments. The
 # table check above reads PROTOCOLS, MODS and NOTES, and the Modifications'
 # ownership rule is not in any of them - it is the shared FOOTER literal in

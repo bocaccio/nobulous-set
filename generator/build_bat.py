@@ -171,7 +171,7 @@ RATS = [
     ("Mottle", "Mutant - Side A", 2, 2, 1, "Experimental Subject",
      "If at least one Specimen is revealed, Mottle has +1 STR for that Experiment and recovers 1 additional die this turn."),
     ("Mottle", "Mutant - Side B", 2, 2, 1, "Specimen Adaptation",
-     "After Mottle completes an Experiment, recover 1 additional die for each Specimen Mottle holds."),
+     "Recover 1 additional die this turn for each Specimen grafted onto the Prototyrant."),
 ]
 
 
