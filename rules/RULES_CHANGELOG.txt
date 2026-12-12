@@ -1,3 +1,76 @@
+2026-12-12  FIDGET'S TWO SIDES, AND TWO WORDS THE GAME DID NOT HAVE
+            (BAT_Experiments, BAT_Rats and NRJ_Imposters re-rendered;
+             rules/bat.html and rules/nrj.html each gain a clause)
+The second half of the Lab Rat audit. Fidget's two faces leaned on two
+terms, and neither term existed anywhere in the set.
+
+"STRATEGY PHASE" WAS NEVER A TERM. Five cards used it - Resource Depletion
+Study, Reliability Trial, Jury-Rig, Open Audition and Standing Order - and
+not one of the four rulebooks had ever contained the phrase. The books say
+"Strategy roll": bat.html three times, nap.html five, aos.html once. NRJ'S
+BOOK SAID NEITHER. It called the step "Strategy, twice" and named the two
+throws nothing at all, so The Steward's "take a third Strategy phase this
+session" asked for a third of something the book had no first of.
+
+ALL FIVE CARDS NOW SAY "STRATEGY ROLL", and nrj.html names its two. The
+fix widened past Fidget deliberately: one term fixed on one card out of
+five leaves a split, and the guard that keeps the word out is only worth
+having if it covers the whole set. It does - in any family, in either
+direction, and sparing the comment in build_nap.py that quotes the old
+phrase as provenance.
+
+"BASIC HIT" WAS NEVER A TERM EITHER, and the lab was the one place in the
+set that did not price the faces. Two BAT cards ask for one: Serrated
+Claws, and Fidget's Side B. aos.html says "a hit is 1 success, a Crit is
+2"; nrj.html says the same; BAT's BATTLE says "every hit is 1 damage and
+every Crit is 2" - and BAT'S LAB said only "Hits and Crits count toward
+the Target". Fine Tuning rerolls a basic hit and keeps the original if the
+reroll misses, so the hit already rolled is a floor and the entire card is
+the difference between a hit and a Crit. With that difference unprinted it
+was a reroll with no stated upside.
+
+THE LAB PRICES BOTH NOW and defines the term, in the sentence that already
+sent hits and Crits at the Target. NO CARD TEXT CHANGED FOR SIDE B and
+none needed to: the defect was the book's, exactly as Mottle A's was the
+day before. Serrated Claws had been leaning on the same missing term in
+the battle and is covered by the same clause.
+
+WHAT THE TWO SIDES ARE WORTH, now that both can be played. 2000 games a
+rung, all four rungs, hero on, per Experiment Fidget runs:
+
+  side A  Jury-Rig      granted on 23.2%, pays 0.99 a grant, 0.23 an
+                        Experiment - and 21.5% of those grants had no
+                        miss to reroll, so as PRINTED it is worth 0.18
+  side B  Fine Tuning   granted on 19.2%, pays 0.17 a grant, 0.03 an
+                        Experiment. 0.17 is 1/6 and 1/6 is theory: every
+                        colour has exactly one Crit face
+
+SIDE A IS WORTH SEVEN TIMES SIDE B. That is the finding and it is NOT
+TAKEN. Side B is playable now and still not worth picking for the lab,
+which is what the simulation said before either word was fixed; what it
+should be worth is a design question, and the Prototyrant's face is read
+off the Rats' A/B composition, so a side can be worth picking for the
+face alone. If it is ever strengthened, the measured candidate is "one of
+Fidget's basic hits counts as a Crit": the same grants paying 1 each
+instead of 1/6, which is 0.19 an Experiment and lands on Side A's printed
+0.18 almost exactly - a certainty where Side A is a gamble, needing a hit
+to exist where Side A wants a miss.
+
+AND THE MODEL OVER-PAYS JURY-RIG, by one grant in five. It adds a reroll
+whenever Fidget ends short without checking that a miss exists, and the
+card says "reroll one miss". That is now a dial, JURY_NEEDS_MISS, False,
+and not a fix: Jury-Rig is Side A, the default, so it is inside every
+published BAT figure. Turned on, the tier reads 29.4 / 22.4 / 19.4 against
+26.2 / 25.0 / 21.0 shipped and the price of a Research Note gets steeper -
+a difficulty change, not bookkeeping. Closing it means re-placing the hero.
+
+STILL OPEN from the audit, written down and not touched: the rules never
+say whose dice the recovery step draws from; every Lab Rat prints an HP
+that nothing reads; and bat.html promises a second Strategy roll in the
+battle that the model does not implement. Nothing in the repository
+compares a rulebook PDF to its own HTML either - found on 2026-12-11 when
+the NRJ supplement turned out to have been stale on main for a day.
+
 2026-12-11  THE TWO MOTTLE CARDS
             (BAT_Rats re-rendered; rules/bat.html gains one paragraph)
 Asked to revisit the Lab Rat abilities against the scavenged-Tyrant rules.

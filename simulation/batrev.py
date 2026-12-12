@@ -1092,18 +1092,16 @@ BATTLE
       STR instead, the card stands, and nothing moves.
 
       WHAT THE AUDIT FOUND AND JON DID NOT TAKE, so it does not read as
-      settled: Fidget A says "Strategy phase" where all four rulebooks say
-      "Strategy roll"; Fidget B asks for a "basic hit", which no rulebook
-      defines, and is worth nothing at all unless a Crit counts 2 toward a
-      lab Target - the battle says "every hit is 1 damage and every Crit is
-      2" and the lab says only "Hits and Crits count toward the Target",
-      while this module scores a Crit as 2 (successes += v, v in 0..2);
-      the rules never say WHOSE dice step 9 recovers, which Whiz B's "one
-      of Whiz's exhausted dice" implies and recover() settles as the active
-      Rat's own; every Rat prints an HP that nothing reads, since no Rat
-      has Health and none is ever knocked out; and rules/bat.html:309
-      promises a second Strategy roll in the BATTLE that this module does
-      not implement and had not declared as an omission.
+      settled. THE TWO FIDGET ITEMS WERE TAKEN the next day and R43 below
+      is what they came to: the "Strategy phase" / "Strategy roll" split
+      on five cards, and "basic hit" with a lab that never priced a hit
+      against a Crit. What that leaves open here: the rules never say
+      WHOSE dice step 9 recovers, which Whiz B's "one of Whiz's exhausted
+      dice" implies and recover() settles as the active Rat's own; every
+      Rat prints an HP that nothing reads, since no Rat has Health and
+      none is ever knocked out; and rules/bat.html promises a second
+      Strategy roll in the BATTLE that this module does not implement and
+      had not declared as an omission until that audit.
 
       AND THE OVERLAP WITH ACCEPTABLE LOSSES was weighed and kept: three
       failures inside one four-Rat rotation against two in a row. Neither
@@ -1125,6 +1123,85 @@ BATTLE
       on a basis nothing here records. Treat it as HISTORICAL, like
       peg.py's BAT row since 2026-12-08, and read the table in this block
       instead. NOT CHASED FURTHER: it is a row, not a rule.
+
+  R43 FIDGET'S TWO SIDES, 2026-12-12, on Jon's word after the same audit.
+      TWO WORDS THAT WERE NOT IN THE GAME, and a card that could not be
+      priced without one of them.
+
+      "STRATEGY PHASE" WAS NEVER A TERM. Five cards used it - Resource
+      Depletion Study, Reliability Trial, Jury-Rig, Open Audition and
+      Standing Order - and not one of the four rulebooks had ever
+      contained the phrase. R42's own note got this wrong in the
+      reassuring direction: it said all four books say "Strategy roll",
+      and in fact bat.html says it three times, nap.html five, aos.html
+      once, and NRJ'S BOOK SAID IT NOWHERE. NRJ called the step "Strategy,
+      twice" and named the two throws nothing, so The Steward's "take a
+      third Strategy phase this session" asked for a third of something
+      the book had no first of. All five cards say "Strategy roll" now,
+      nrj.html names its two, and check_app_sync.py refuses the old word
+      in any family while requiring the new one to be defined in the book
+      of every family that prints it.
+
+      "BASIC HIT" WAS NEVER A TERM EITHER, on Serrated Claws and on
+      Fidget's Side B, and the lab was the one place in the set that did
+      not price the faces. aos.html says "a hit is 1 success, a Crit is
+      2", nrj.html the same, BAT's BATTLE says "every hit is 1 damage and
+      every Crit is 2" - and BAT's LAB said only "Hits and Crits count
+      toward the Target". Fine Tuning rerolls a basic hit and keeps the
+      original if the reroll misses, so the hit already rolled is a floor
+      and the whole card is the difference between a hit and a Crit: with
+      that difference unprinted it was a reroll with no stated upside.
+      The lab prices both now and defines the term, which Serrated Claws
+      had been leaning on too. NO CARD TEXT CHANGED FOR SIDE B and none
+      needed to - the defect was the book's, as Mottle A's was.
+
+      WHAT THE TWO SIDES ARE WORTH, 2000 games a rung, hero on, all four
+      rungs, denominator the Experiments FIDGET runs (17,124 of them):
+
+        side A  Jury-Rig      granted on 23.2%, pays 0.99 a grant, 0.23
+                              an Experiment - and 21.5% of those grants
+                              had no miss to reroll, so the card as
+                              PRINTED is worth about 0.18
+        side B  Fine Tuning   granted on 19.2%, pays 0.17 a grant (1/6,
+                              which is theory: every colour has exactly
+                              one Crit face), 0.03 an Experiment
+
+      SIDE A IS WORTH SEVEN TIMES SIDE B, and that is the finding. Both
+      are once an Experiment, neither has a downside, and Side B is now
+      playable and still not worth taking for the lab - which is what R36
+      said before either word was fixed and why it raised the question
+      rather than answering it. RAISED AGAIN, NOT TAKEN: the Prototyrant's
+      face is read off the Rats' A/B composition, so a side can be worth
+      picking for the face alone, and what Side B should be worth is a
+      design answer and Jon's to give.
+          IF IT IS EVER STRENGTHENED, the measured candidate is "one of
+      Fidget's basic hits counts as a Crit" - the same grants, paying 1
+      each instead of 1/6, which is 0.19 an Experiment and lands on Side
+      A's printed 0.18 almost exactly. It needs no reroll, so it is a
+      certainty where Side A is a gamble, and it needs a basic hit to
+      exist where Side A wants a miss: the two would cover each other's
+      bad Experiment. A LADDER SWEEP CANNOT SETTLE THIS. The gap between
+      the candidates is 0.16 successes an Experiment and Mottle's sweep at
+      8000 games a cell moved cells by 1 to 3 points between seeds, so the
+      per-Experiment statistic above is the instrument and the win rate is
+      not.
+
+      AND THE JURY-RIG OVER-GRANT GOT A DIAL, not a fix: JURY_NEEDS_MISS,
+      False, with the measured 21.5% beside it. jury_rig is Side A, the
+      default, and therefore inside every published BAT figure, so paying
+      it honestly would re-place the hero. The gate drops the gain and
+      still consumes the roll, so the DEFAULT reproduces every figure
+      exactly - tiers() reads 26.2 / 25.0 / 21.0, unchanged.
+          IT IS NOT A FREE DIAL, which is the reason it is one. Turned on,
+      the same 1500 games read 29.4 / 22.4 / 19.4: paying the card as
+      printed takes about 0.05 successes an Experiment off Fidget, and
+      that is enough to change which games reach the great third and to
+      STEEPEN the tier's price (-7.0 then -3.0 a Note, against -1.2 then
+      -4.0 shipped). So this is a difficulty change and not bookkeeping,
+      and closing it properly means re-placing the hero and re-measuring
+      the tier. MEASURED BEFORE IT WAS WRITTEN DOWN, after a first draft
+      of this block asserted the two were equal on the reasoning that the
+      stream does not move. The stream does not move; the OUTCOMES do.
 
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
@@ -1203,6 +1280,16 @@ EXPERIMENTS_DEALT = 8      # six, then a three-card packet with the Wake-Up
 WAKEUP_PACKET = 3
 TARGET_FLOOR = 1
 STR_PHASES = 2
+# R43. JURY-RIG grants its reroll whenever Fidget ends an Experiment short,
+# without checking that a MISS exists to reroll - and the card says "reroll
+# one miss". Measured over 2000 games a rung: the reroll is granted on 23.2%
+# of the Experiments Fidget runs and 21.5% of those grants had no miss, so
+# roughly one grant in five is paid for nothing. SET THIS True to play the
+# card as printed. It is False because jury_rig is Fidget's SIDE A, the
+# default, and so is inside every published BAT figure: the gate skips the
+# gain but still consumes the roll, which keeps the stream bathero.py
+# asserts at TOL = 0.05 exactly where it is either way.
+JURY_NEEDS_MISS = False
 OPENING_RECOVERY = 2       # dice recovered once at the transition
 PASS_RECOVERY_BONUS = 2    # a recovery pass pays REC + 2
 NO_GRAFT_CAP = 3           # dice cap with no graft revealed
@@ -2419,6 +2506,9 @@ class Game(object):
         self.face_armed = None     # R37: armed for THIS round, not yet spent
         self.fine_tuned = 0        # Fidget B: basic hits rerolled
         self.fine_gain = 0         # ...and successes those rerolls won
+        self.jury_fired = 0        # Fidget A: Jury-Rig rerolls granted
+        self.jury_gain = 0         # ...and successes they won
+        self.jury_dry = 0          # ...granted with NO miss to reroll
         self.shared_hp = SHARED_HP_START
         self.in_battle = False
         self.red_commits = 0
@@ -2970,6 +3060,7 @@ class Game(object):
         successes = 0
         committed = []
         basics = []                # dice that rolled exactly 1, for R36
+        missed = False             # any die missed at all, for R43
 
         for phase in range(phases):
             if successes >= target:
@@ -2997,6 +3088,8 @@ class Game(object):
                     v = roll(d.color, self.rng)
                 if v == 1:
                     basics.append(d)
+                if v == 0:
+                    missed = True
                 successes += v
             if phase == 0 and not solo and eff != "no_red" \
                     and self.red_holder is rat and not self.red_aside \
@@ -3004,6 +3097,8 @@ class Game(object):
                 used_red = True
                 self.red_aside = True
                 red_roll = roll("red", self.rng)
+                if red_roll == 0:
+                    missed = True
                 successes += red_roll
             if phase == 0 and not solo and eff != "no_borrow" \
                     and successes < target:
@@ -3011,10 +3106,21 @@ class Game(object):
                 if got is not None:
                     borrowed = got
                     got[1].zone = "exhausted"
-                    successes += roll(got[1].color, self.rng)
+                    bv = roll(got[1].color, self.rng)
+                    if bv == 0:
+                        missed = True
+                    successes += bv
 
         if rat.ability == "jury_rig" and successes < target:
-            successes += roll(committed[0].color, self.rng) if committed else 0
+            jg = roll(committed[0].color, self.rng) if committed else 0
+            self.jury_fired += 1
+            self.jury_gain += jg
+            if not missed:
+                self.jury_dry += 1
+                if JURY_NEEDS_MISS:
+                    jg = 0                        # the card had nothing to
+                                                  # reroll; see R43
+            successes += jg
 
         # R36. FINE TUNING, Fidget's Side B: reroll one of its own BASIC
         # hits and keep the better, so the hit already rolled is the floor

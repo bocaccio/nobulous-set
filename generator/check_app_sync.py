@@ -1382,6 +1382,62 @@ check("  ...and the lab phase is where it says it, not just the battle",
       or "every Lab Rat is STR 2" in _RULES["bat"],
       "STR is defined without saying what every Rat's is")
 
+# AND THE SET SPEAKS ONE WORD FOR A STRATEGY ROLL. Five cards said
+# "Strategy phase" - Resource Depletion Study, Reliability Trial, Jury-Rig,
+# Open Audition and Standing Order - and NO rulebook has ever contained
+# the phrase: bat.html says "Strategy roll" three times, nap.html five,
+# aos.html once, and nrj.html called the step "Strategy, twice" and named
+# the two throws nothing at all. So a player reading Jury-Rig's "this does
+# not use a Strategy phase" had to guess that the phase was the roll, on
+# the one card whose entire value is that it is free, and The Steward's
+# "take a third Strategy phase" asked for a third of something NRJ's book
+# did not have a first of. Fixed on all five cards on 2026-12-12, and in
+# nrj.html, which now names its two.
+#   THE CHECK IS THE WORD ITSELF, in every family, because a term with no
+# definition anywhere is not a near miss - it is a word the game does not
+# have. Full-line comments are excluded: build_nap.py quotes the old
+# phrase while explaining why a card was rewritten, which is provenance
+# and not card text, exactly as the Upgrade checks above read it.
+_STRAT_SRC = dict(
+    (_g, "\n".join(_l for _l in text("generator/build_%s.py" % _g)
+                   .splitlines()
+                   if not _l.lstrip().startswith("#")).lower())
+    for _g in ("bat", "nap", "aos", "nrj"))
+_phase = sorted(_g for _g, _s in _STRAT_SRC.items() if "strategy phase" in _s)
+check('no card in the set says "Strategy phase", which no book defines',
+      not _phase, "%r still print it" % (_phase,))
+_roll = sorted(_g for _g, _s in _STRAT_SRC.items() if "strategy roll" in _s)
+_undef = [_g for _g in _roll if "strategy roll" not in _RULES[_g].lower()]
+check('  ...and every family whose cards say "Strategy roll" defines it',
+      not _undef, "%r print it with no definition in the book" % (_undef,))
+check("  ...and nrj.html names the two rolls its own cards count from",
+      "nrj" not in _roll or "two Strategy rolls" in _RULES["nrj"],
+      "an NRJ card counts Strategy rolls the book does not name")
+
+# AND A CARD ASKS FOR A "BASIC HIT" ONLY WHILE A BOOK HAS ONE. Two BAT
+# cards do: Serrated Claws, "+1 damage from each Blue or Green basic hit
+# you apply during this attack", and Fidget's Side B, "reroll one of
+# Fidget's basic hits". The phrase was in none of the four rulebooks until
+# 2026-12-12.
+#   FINE TUNING IS THE CARD THAT COULD NOT BE PLAYED WITHOUT IT, and not
+# for the term alone. The hit already rolled is the floor, so the reroll
+# is worth something only where a Crit is worth MORE than a hit - and the
+# lab, alone in the set, never said what either was worth. The battle
+# prices them ("every hit is 1 damage and every Crit is 2"), aos.html says
+# "a hit is 1 success, a Crit is 2" and nrj.html the same; the lab said
+# only "Hits and Crits count toward the Target", so the card read as a
+# reroll with no stated upside. Both halves are checked, because defining
+# the term without pricing the faces would leave it exactly as dead.
+_basic = sorted(_g for _g, _s in _STRAT_SRC.items() if "basic hit" in _s)
+_basic_undef = [_g for _g in _basic if "basic hit" not in _RULES[_g].lower()]
+check('a card asks for a "basic hit" only where the book defines one',
+      not _basic_undef, "%r print it undefined" % (_basic_undef,))
+check("  ...and the BAT lab prices a hit and a Crit, which is its value",
+      "basic hit" not in _STRAT_SRC["bat"]
+      or ("count toward the Target: a hit is 1 success and a Crit is 2"
+          in _RULES["bat"]),
+      "Fine Tuning rerolls a hit for a Crit the lab does not price")
+
 # AND THE SAME WORDS NOWHERE ELSE IN THE FILE, outside its comments. The
 # table check above reads PROTOCOLS, MODS and NOTES, and the Modifications'
 # ownership rule is not in any of them - it is the shared FOOTER literal in

@@ -753,7 +753,7 @@ IMPOSTERS = [
   "Apply 1 die of <i>any</i> color, ignoring the attention entirely.",
   "Every ruling has a precedent. Finding it is merely clerical."),
  ("The Understudy", "Stand-In", 'A', "Once per Scenario", "Open Audition",
-  "Discard 4 Candidates to reroll <i>every</i> committed die that applied nothing this Strategy phase.",
+  "Discard 4 Candidates to reroll <i>every</i> committed die that applied nothing this Strategy roll.",
   "The part was always available. Nobody else wanted it."),
  ("The Understudy", "Stand-In", 'B', "Twice per Scenario", "Second Chair",
   "Discard 2 Candidates to reroll one committed die that applied nothing.",
@@ -774,7 +774,7 @@ IMPOSTERS = [
   "Commit 1 exhausted die of a color the attention allows. It remains exhausted afterward.",
   "Your requisition was approved yesterday. He suggests dating it accordingly."),
  ("The Steward", "Chamber Steward", 'B', "Once per Scenario", "Standing Order",
-  "Take a third Strategy phase this session.",
+  "Take a third Strategy roll this session.",
   "The session runs until the business concludes. He decides what the business is."),
 ]
 
