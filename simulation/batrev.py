@@ -1097,11 +1097,14 @@ BATTLE
       on five cards, and "basic hit" with a lab that never priced a hit
       against a Crit. WHOSE DICE STEP 9 RECOVERS WAS TAKEN on
       2026-12-13 as well: see R45, which also carries a contradiction
-      inside the book that was found while reading that step. What that
-      leaves open here: every Rat prints an HP that nothing reads, since
-      no Rat has Health and none is ever knocked out; and rules/bat.html
-      promises a second Strategy roll in the BATTLE that this module does
-      not implement and had not declared as an omission until that audit.
+      inside the book that was found while reading that step. THE HP
+      EVERY RAT PRINTED WAS TAKEN the same day and is R46, the last
+      wording item of the five. What that leaves open here is one thing
+      and it is not a wording one: rules/bat.html promises a second
+      Strategy roll in the BATTLE that this module does not implement and
+      had not declared as an omission until that audit. Closing it means
+      re-placing the hero at 20,000 games a cell a face, since the dice
+      cap is the binding constraint there.
 
       AND THE OVERLAP WITH ACCEPTABLE LOSSES was weighed and kept: three
       failures inside one four-Rat rotation against two in a row. Neither
@@ -1297,6 +1300,89 @@ BATTLE
       module restricting to it, the sequence and the Red die section
       agreeing, and recover() being the thing that clears the set-aside.
       Six mutations, six caught, including both ways the model can widen.
+
+  R46 THE HP EVERY LAB RAT PRINTED, 2026-12-13, the last wording finding
+      the audit of 2026-12-11 left open. Every face printed a statline -
+      "HP 1 | STR 2 | REC 2" on Rummage and Fidget, HP 2 on Whiz and
+      Mottle - and nothing in the game read the first number. THE BOOK
+      SAYS SO ITSELF, in the Wake-Up step that sets the Prototyrant's
+      Health: "It is the Prototyrant's alone: there is no Health per Rat,
+      and no Rat is ever knocked out." The card asserted a stat its own
+      rulebook denied, on a card whose other two numbers are both live -
+      STR is defined and Mottle's Side A moves it, and step 9 spends REC
+      by name.
+
+      IT CANNOT BE READ EVEN IN PRINCIPLE, which is what made this a
+      wording fix and not a balance one. Damage only ever lands in the
+      Tyrant battle, and the battle is the phase the Rats are not in:
+      "Prototyrant fights alone: there is no active Rat". choose_rat()
+      hands back rats[0] for every battle round once the hero fights, so
+      apply_attack's `rat` is not a choice the game makes - there is no
+      Rat for a blow to hit. A per-Rat Health track has no REFERENT here,
+      not merely no value.
+
+      MEASURED THREE WAYS FIRST, because "nothing reads it" is a claim.
+
+      WHAT ENDS A BATTLE AT ALL, from whylose.py, 1200 games a cell a
+      face, great third, shares of that third's LOSSES:
+
+          rung         losses   health   clock
+          Easy            415     5.8%    94.2%
+          Standard        699     0.6%    99.4%
+          Hard            912     0.1%    99.9%
+          Nobulous       1176     0.0%   100.0%
+
+      The clock decides it. Health decides 1.6% of Easy's games and 0.0%
+      of Nobulous's, which is the figure R37 already rests on - it is why
+      none of the four Prototyrant faces is a toughness face.
+
+      WHAT THE PRINTED NUMBERS WOULD BE WORTH IF READ, 3000 games a cell,
+      hero on, great third:
+
+          pooled 12 (shipped, the book)   70.3 / 54.8 / 36.5 / 18.5
+          per-Rat 1/1/2/2, READ           67.4 / 54.7 / 38.6 / 17.2
+          pooled at the printed total 6   61.4 / 47.5 / 37.5 / 18.5
+
+      The per-Rat arm moves cells -2.9 / -0.1 / +2.1 / -1.4 and across
+      seeds 11 and 47 it moves them the OTHER way on Easy and Standard,
+      so reading the cards is inside seed noise - which follows from the
+      table above rather than surprising it. The printed TOTAL is a
+      different story: pooling at 6 costs -8.9 and -7.2 on the two rungs
+      Health can still reach, so SHARED_HP_START = 12 is a tuned number
+      and not a sum of the cards. Nothing derives the 12 from them.
+
+      AND A SHADOW TRACK INSIDE THE SHIPPED GAME, which changes nothing
+      and so needs no arm: 4.63 damage a battle reaches Health over 2.75
+      blows, and under the printed per-Rat numbers that knocks out 1.00
+      Rat a battle, in 99.9% of battles, and ALL FOUR in 0.0% of them.
+      Read literally the cards describe a game that banishes a quarter of
+      the Rats' dice almost every battle and never once loses by it,
+      because rats_beaten() needs all four down. Punishing and never
+      decisive. That is the strongest reason the number is not merely
+      inert but actively misleading.
+
+      THE DIAL STAYS. RAT_HP is still imported and still assigned in
+      Rat.__init__, and SHARED_HP = False still plays the handoff's
+      per-Rat game - every figure published before 2026-11-19 was
+      measured through it. The house rule is that a retired behaviour
+      keeps its dial; what left is the PRINT, not the model.
+
+      THE PRECEDENT IS THIS GAME'S OWN. The Health Track card was retired
+      on 2026-11-23 as "the one component in BAT that existed only to
+      hold a number", and build_bat.py's note under it says why: "two
+      things showing one number is how the printed game's core Health and
+      its Buff HP came to be confused for each other in the first place."
+      A second Health STAT printed on a component is that same bug. There
+      is one Health in BAT and it belongs to the Prototyrant.
+
+      check_app_sync.py pins it as a PAIRING rather than a ban - no face
+      prints HP AND the book still denies per-Rat Health - because the
+      denial is what makes the absence right; it checks the tuple's shape,
+      since a re-added HP goes back in front of STR where a search of the
+      effect text would never see it; it holds the dial's assignment and
+      both arms of the branch that reads it; and it asserts that the
+      set's three OTHER character cards still print all three stats, so a
+      pass that tidied HP off one of those would fail instead.
 
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
@@ -2032,7 +2118,13 @@ def opening_recovery():
 
 
 def specimens_in_pool(level):
-    """How many of the eight Specimens are seeded into the parts deck."""
+    """How many of the eight Specimens are seeded into the Splice deck.
+
+    PARTS_AT_SETUP keeps its name: playtest/dist/bat_rules.js reads
+    PARTS_DECK off it and check_app_sync pins that pairing, and the lab
+    is frozen. A variable is not card text - the ten CARDS that still
+    said "part" were fixed on 2026-12-13.
+    """
     return (PROTO_HERO_SPECIMENS_IN_POOL if PROTO_HERO
             else SPECIMENS_IN_POOL)[level]
 

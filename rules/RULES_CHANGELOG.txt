@@ -1,3 +1,87 @@
+2026-12-13  THE HP EVERY LAB RAT PRINTED, AND THE WORD 'PART' ON TEN CARDS
+            (generator/build_bat.py, generator/build_nrj.py,
+             rules/nrj.html; no rule changed, no figure moved)
+Two findings, both the same shape: text that named something the game
+does not have.
+
+THE HP CAME OFF ALL EIGHT LAB RAT FACES. Each printed "HP 1 | STR 2 |
+REC 2" or HP 2, and nothing read the first number. The book already said
+so, in the Wake-Up step that sets the Prototyrant's Health: "It is the
+Prototyrant's alone: there is no Health per Rat, and no Rat is ever
+knocked out." A card asserting a stat its own rulebook denies, with its
+other two numbers both live - STR is defined and Mottle's Side A moves
+it, step 9 spends REC by name. The faces now print "STR 2 | REC 2".
+
+IT COULD NOT HAVE BEEN READ EVEN IN PRINCIPLE. Damage only lands in the
+Tyrant battle, and the battle is the phase the Rats are not in -
+"Prototyrant fights alone: there is no active Rat". There is no Rat for
+a blow to hit, so per-Rat Health has no referent rather than no value.
+
+MEASURED THREE WAYS BEFORE ANYTHING WAS CUT. whylose.py: the clock
+decides 94.2 / 99.4 / 99.9 / 100.0 percent of the great third's losses
+and Health decides the rest, which is 0.0% at Nobulous. Reading the
+printed numbers as a live per-Rat track moves the ladder -2.9 / -0.1 /
++2.1 / -1.4 and moves it the other way on two seeds out of three, so it
+is inside seed noise. Pooling at the printed TOTAL of 6 instead of the
+book's 12 costs -8.9 and -7.2 on the two rungs Health can still reach,
+so the 12 is a tuned number and never came from the cards. And a shadow
+per-Rat track inside the shipped game, which changes nothing: 4.63
+damage a battle over 2.75 blows would knock out 1.00 Rat a battle, in
+99.9% of battles, and all four in 0.0% - a rule that would banish a
+quarter of the dice almost every battle and never once decide the game.
+See simulation/batrev.py R46.
+
+THE MODEL KEPT ITS DIAL. SHARED_HP = False still plays the handoff's
+per-Rat 1/1/2/2, which every figure published before 2026-11-19 was
+measured through. What left is the print, not the model: tiers reads
+26.2 / 25.0 / 21.0 either way and coverage.py is still clean.
+
+THE PRECEDENT WAS THIS GAME'S OWN. The Health Track card was retired on
+2026-11-23 as "the one component in BAT that existed only to hold a
+number", and the note under it says why: "two things showing one number
+is how the printed game's core Health and its Buff HP came to be
+confused for each other in the first place." A second Health stat
+printed on a component is that same bug.
+
+AND THE WORD 'PART' WAS STILL ON TEN CARDS. Jon retired it on
+2026-11-23 - "a card in the old Tyrant's carcass is a Splice, and it is
+a graft once the Prototyrant takes it" - and base BAT and bat.html were
+swept that day. NRJ's BAT overlay was not. Six Unauthorized
+Modifications said "while this is the exposed part", Redundant Organs
+said it twice, Cross-Contamination and Questionable Methodology named
+the two reveals "parts", Questionable Procurement named a "parts deck"
+the set does not have, and Acceptable Losses picked a "revealed part".
+All ten now say Splice or graft, as the card's own subject requires.
+
+IT WAS NEVER ON A BAN LIST. check_app_sync has banned four retired
+referents in those cards since 2026-12-11 - "upgrade", "knocked out",
+"the holder", "held by" - and 'part' was the fifth and was not among
+them. The new check is EFFECT TEXT ONLY, because three flavour lines
+use the ordinary English word and must keep it: Performance Trial's
+"the parts involving caution", Titanium-Toothed Mole's "part of
+Accounting", and The Understudy's "The part was always available",
+which is a theatre pun on an NRJ card. Those three are asserted PRESENT,
+so the exemption stays paid for.
+
+AND THE BOOK STILL GAVE A RAT A MODIFICATION TO HOLD. The footer "Either
+a Rat or the Tyrant may hold this card" came off all six cards on
+2026-12-11, and rules/nrj.html's Tier II table went on saying "Either a
+Rat or the Tyrant may hold them" until today - the same blind spot one
+file over, since that sweep read build_nrj.py and not the book that
+describes those cards. It now reads "Each is grafted or reclaimed like
+any other Splice." Both sides are checked.
+
+NOT TOUCHED, and said here so it is not found again as news: BAT's
+Components list still asks for the three 20 Strong stat dice, and the
+mod still stands Health and Strategy beside the exhausted corner as
+Jon's "three spare stat dice" - which is where spare dice go, not a
+claim that anything reads them. playtest/dist/bat_rules.js still has a
+PARTS_DECK variable and batrev keeps PARTS_AT_SETUP, because the lab is
+frozen and a check pins that pairing; a variable is not card text. And
+bare "Splice deck" now names two decks across the two books - the setup
+pool in nrj.html, the old Tyrant's battle wall in bat.html, with the
+lab deck called the Carcass deck in between.
+
 2026-12-13  WHOSE DICE THE RECOVERY STEP DRAWS FROM
             (rules/bat.html, steps 8 and 9; no card changed)
 The third finding of the Lab Rat audit, and a contradiction inside the

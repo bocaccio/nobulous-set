@@ -1329,7 +1329,9 @@ check("  ...and all 18 of them were read",
 # orders, because a reworded ghost is the same ghost, and neither pattern
 # may cross a sentence.
 _grat = py_tables("generator/build_bat.py")["RATS"]
-_rat_eff = [("%s %s" % (_r[0], _r[5]), _r[6]) for _r in _grat]
+# FIELDS 4 AND 5 SINCE 2026-12-13, when the HP every face printed came
+# off the card and the tuple lost it. The names moved; nothing else did.
+_rat_eff = [("%s %s" % (_r[0], _r[4]), _r[5]) for _r in _grat]
 _RAT_PART = r"(?:splices?|specimens?|grafts?|upgrades?)"
 _RAT_WHO = r"(?:rummage|fidget|whiz|mottle|rats?|it)"
 _RAT_HOLD = [re.compile(_RAT_PART + r"[^.]{0,24}?" + _RAT_WHO
@@ -1458,6 +1460,52 @@ check("Fine Tuning pays what it prints, and batrev agrees",
       and "max(0, roll(basics[0].color" in _satr,
       "the card and batrev disagree about what a basic hit becomes")
 
+# AND NO LAB RAT PRINTS A STAT THE BOOK DENIES IT HAS. Every face printed
+# "HP 1 | STR 2 | REC 2" or HP 2 until 2026-12-13 and nothing in the game
+# read it: rules/bat.html says so in as many words in the Wake-Up step -
+# "there is no Health per Rat, and no Rat is ever knocked out" - and it
+# cannot be read even in principle, because damage only lands in the
+# battle and the battle is the phase with no active Rat at all.
+#   THE CHECK IS A PAIRING, not a ban, because the denial is what makes
+# the absence right. If someone ever gives the Rats Health back, the
+# sentence has to go in the same change or this fails.
+# THE TUPLE SHAPE IS PART OF IT: a re-added HP would go back in front of
+# STR, where a bare "HP" search in the effect text would never see it.
+_rat_hp = [_n for _n, _t in _rat_eff if "HP" in _t]
+_rat_shape = all(len(_r) == 6 and isinstance(_r[2], int)
+                 and isinstance(_r[3], int) and isinstance(_r[4], str)
+                 for _r in _grat)
+check("no Lab Rat card prints an HP, and the book says why",
+      not _rat_hp and _rat_shape
+      and "'STR %d &nbsp;|&nbsp; REC %d</div>'" in text(
+          "generator/build_bat.py")
+      and "HP %d" not in text("generator/build_bat.py")
+      and "there is no Health per Rat" in _RULES["bat"]
+      and "no Rat is ever knocked out" in _RULES["bat"],
+      "a Rat prints HP (%r, shape %s) or bat.html stopped denying it"
+      % (_rat_hp, _rat_shape))
+# ...AND THE RETIRED TRACK IS STILL BEHIND ITS DIAL. batrev keeps RAT_HP
+# for SHARED_HP = False, which is the per-Rat game and every figure
+# measured before 2026-11-19. A predicate a NAME cannot satisfy: the
+# assignment AND both arms of the branch that reads it.
+check("  ...and batrev keeps the per-Rat track as a dial, not as play",
+      _brev["SHARED_HP"] is True
+      and "self.hp = RAT_HP[i]" in _satr
+      and "rat.hp -= n" in _satr
+      and "if rat.hp <= 0 and not rat.down:" in _satr,
+      "the retired per-Rat Health track lost its dial")
+# ...AND THIS DOES NOT SPREAD. The other three character cards print all
+# three stats and all three are LIVE on each of them, so a pass that
+# "tidied" HP off one of those would be deleting a rule. Spelled per file
+# because that is the thing being asserted.
+_char_hp = [_f for _f in ("generator/build_nap.py", "generator/build_aos.py")
+            if "HP 2 &nbsp;|&nbsp; STR 2 &nbsp;|&nbsp; REC 3" not in text(_f)]
+check("  ...and the set's other character cards still print all three",
+      not _char_hp
+      and "HP %d &nbsp;|&nbsp; STR %d &nbsp;|&nbsp; "
+          in text("generator/build_nrj.py"),
+      "%r stopped printing a live statline" % (_char_hp,))
+
 # AND THE RECOVERY STEP SAYS WHOSE DICE IT TAKES. Step 9 read "Recover
 # dice equal to the active Rat's REC" and stopped there, which gives the
 # NUMBER an owner and the DICE none. Six cards ride on that step without
@@ -1542,6 +1590,95 @@ for _asset in ("cardback_bat_upgrade", "bat_upgrades"):
 _nrj_loose = [_w for _w in _nrj_gone if _w in _nrj_src]
 check("  ...and no retired word survives anywhere else in build_nrj.py",
       not _nrj_loose, "%r" % (_nrj_loose,))
+
+# AND THE WORD JON RETIRED ON 2026-11-23 WAS NEVER ON ANY BAN LIST AT ALL.
+# "A card in the old Tyrant's carcass is a Splice, and it is a graft once
+# the Prototyrant takes it" - build_bat.py records the call, bat.html was
+# swept that day, and TEN uses of 'part' sat in NRJ's BAT cards until
+# 2026-12-13: six Modifications saying "while this is the exposed part",
+# Redundant Organs saying it twice, two Protocols naming the two reveals,
+# Questionable Procurement naming a "parts deck" the set does not have,
+# and Acceptable Losses picking a "revealed part". Every one of them is
+# text a player resolves. _nrj_gone above lists four retired referents
+# and this was the fifth, so the sweep of 2026-12-11 walked past them.
+#   EFFECT TEXT ONLY, and that is the whole reason this is a check of its
+# own rather than a sixth entry in _nrj_gone: _nrj_loose reads every
+# non-comment line in the file, and three FLAVOUR lines use the ordinary
+# English word - Performance Trial's "the parts involving caution",
+# Titanium-Toothed Mole's "part of Accounting", and The Understudy's "The
+# part was always available", which is a theatre pun and not even a BAT
+# card. A ban that caught those would be renamed out of the language.
+#   BOTH FAMILIES, because the 2026-11-23 pass was written against one
+# file and this is the second time that shape of miss has cost something
+# here: see the Lab Rat note above, where Mottle outlived a one-deck pass
+# by eight days.
+_PART = re.compile(r"\bparts?\b", re.I)
+_eff_all = ([(_e[0], _e[2]) for _e in _gbat["EXPERIMENTS"]]
+            + [(_u[0], _u[3]) for _u in _gbat["UPGRADES"]]
+            + [(_s[0], _s[2]) for _s in _gbat["SPECIMENS"]]
+            + [(_a[0], _a[1]) for _a in _gbat["ATTACKS"]]
+            + [(_p[0], _p[2]) for _p in _gbat["PROTO"]]
+            + _rat_eff + _nrj_eff)
+_part_ghost = sorted("%s: %r" % (_n, _PART.search(_t).group(0))
+                     for _n, _t in _eff_all if _PART.search(_t))
+check("no card's effect text says 'part', the word retired 2026-11-23",
+      not _part_ghost, "; ".join(_part_ghost))
+check("  ...and that read every effect in both BAT families",
+      len(_eff_all) == 20 + 16 + 8 + 7 + 4 + 8 + 18,
+      "read %d" % len(_eff_all))
+# ...AND THE THREE FLAVOUR LINES ARE STILL THERE, so the check above is
+# known to be narrow rather than merely passing. Delete one of these and
+# the exemption it pays for stops being paid for.
+check("  ...and the ordinary English word survives in flavour, as it must",
+      "the parts involving caution" in text("generator/build_bat.py")
+      and "part of Accounting" in text("generator/build_bat.py")
+      and "The part was always available" in text("generator/build_nrj.py"),
+      "a flavour line this check is scoped around has gone")
+
+# AND WHILE _eff_all IS BUILT, THE OTHER RETIRED REFERENTS GO THROUGH IT
+# TOO. _gone above reads ATTACKS and _rat_gone reads RATS; EXPERIMENTS,
+# UPGRADES, SPECIMENS and PROTO were read by neither, which is four decks
+# and 48 effects that no retired-word check has ever covered. Sweeping
+# them found exactly one survivor, and it is one this repository already
+# knows about by name.
+#   PIERCING HORN IS EXEMPT, BY NAME AND WITH ITS REASON. It prints
+# "bypass one Defense Upgrade", and rules/bat.html's own note of
+# 2026-12-03 says why that is NOT a word swap: the three cards that named
+# "the card on the Rats' side that soaks a hit" needed a battle decision,
+# not a rename, because in this design the wall is the ONE exposed graft.
+# Crushing Blow and Predatory Instinct were decided that day; this one was
+# not, and batrev models its +2 and not its bypass (coverage.py declares
+# the fold). So the word here marks an OPEN DESIGN QUESTION and renaming
+# it to "Defense Splice" would hide the question behind live-reading text.
+#   THE EXEMPTION IS ASSERTED FROM BOTH ENDS, so it stays paid for: the
+# card must still carry the clause, and the book must still carry the note
+# that explains why. Decide the bypass and both come out together.
+_EFF_GONE = ("upgrade", "knocked out", "the holder", "held by",
+             "while held")
+_eff_ghost = sorted("%s: %r" % (_n, _w) for _n, _t in _eff_all
+                    for _w in _EFF_GONE
+                    if _w in _t.lower() and _n != "Piercing Horn")
+check("no card's effect text names a referent the revision deleted",
+      not _eff_ghost, "; ".join(_eff_ghost))
+check("  ...and Piercing Horn's exemption is still the open question it was",
+      "bypass one Defense Upgrade" in text("generator/build_bat.py")
+      and "is a rule nobody can apply and nothing measures"
+          in text("rules/bat.html")
+      and "Piercing Horn's Defense bypass is folded into its +2"
+          in text("simulation/coverage.py"),
+      "Piercing Horn changed without the note and the fold changing with it")
+
+# AND THE BOOK STILL GAVE A RAT THE MODIFICATIONS TO HOLD. The footer came
+# off all six cards on 2026-12-11 and _nrj_loose above is what keeps it
+# off - but rules/nrj.html's Tier II table went on saying "Either a Rat or
+# the Tyrant may hold them" until 2026-12-13, which is the SAME blind spot
+# one file over: the sweep read build_nrj.py and not the book describing
+# those cards. Both sides are read here now.
+check("the NRJ book does not hand a Rat a Modification either",
+      "may hold them" not in _RULES["nrj"]
+      and "Either a Rat or the Tyrant" not in _RULES["nrj"]
+      and "ordinary Splices from the Splice deck" in _RULES["nrj"],
+      "rules/nrj.html still gives the Modifications a holder")
 
 # SUCCESSFUL INTEGRATION'S CLAIM CONDITION HAS TWO OWNERS, and the whole
 # of R35b is what happens when nobody compares them: the card said one

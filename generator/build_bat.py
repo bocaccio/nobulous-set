@@ -155,22 +155,53 @@ ATTACKS = [
      "The measurements need revising. Please hold the tape while it grows."),
 ]
 
+# ---- NO HP ON A LAB RAT. Every face printed one until 2026-12-13 -
+#      "HP 1 | STR 2 | REC 2" on Rummage and Fidget, HP 2 on Whiz and
+#      Mottle - and NOTHING IN THE GAME READ IT. rules/bat.html says so
+#      in as many words, in the Wake-Up step that sets the Prototyrant's
+#      Health: "It is the Prototyrant's alone: there is no Health per
+#      Rat, and no Rat is ever knocked out."
+#
+#      IT CANNOT BE READ EVEN IN PRINCIPLE, which is what settles it.
+#      Damage only ever lands in the Tyrant battle, and the battle is
+#      the phase the Rats are not in - "Prototyrant fights alone: there
+#      is no active Rat". There is no Rat for a blow to hit, so a
+#      per-Rat Health track has no referent rather than no value.
+#      batrev.py keeps RAT_HP for the SHARED_HP = False dial, which is
+#      the retired per-Rat game and every figure measured before
+#      2026-11-19; see batrev.py R46 for what the printed numbers were
+#      measured to be worth.
+#
+#      THE PRECEDENT IS THIS GAME'S OWN, twice over. The Health Track
+#      card was retired on 2026-11-23 for being "the one component in
+#      BAT that existed only to hold a number", and the note below it
+#      says why: "two things showing one number is how the printed
+#      game's core Health and its Buff HP came to be confused for each
+#      other in the first place". A second Health STAT printed on a
+#      component is that same bug, and there is one Health in BAT.
+#
+#      STR AND REC STAY because both are read: rules/bat.html defines
+#      STR ("how many Strategy rolls it gets", and every Lab Rat is STR
+#      2, which Mottle's Side A moves), and step 9 spends REC by name.
+#      The other three character cards in the set print all three stats
+#      and all three are live on each; check_app_sync holds that apart
+#      from this, so stripping HP from one of THEM fails.
 RATS = [
-    ("Rummage", "Scrounger - Side A", 1, 2, 2, "Careful Borrower",
+    ("Rummage", "Scrounger - Side A", 2, 2, "Careful Borrower",
      "When checking whether a die Rummage borrowed is banished, you may reroll the check once."),
-    ("Rummage", "Scrounger - Side B", 1, 2, 2, "Tool Keeper",
+    ("Rummage", "Scrounger - Side B", 2, 2, "Tool Keeper",
      "When another Rat borrows one of Rummage's dice and it is not banished, return it available instead of exhausted."),
-    ("Fidget", "Tinkerer - Side A", 1, 2, 2, "Jury-Rig",
+    ("Fidget", "Tinkerer - Side A", 2, 2, "Jury-Rig",
      "Once per Experiment, after Fidget rolls, reroll one miss. This does not use a Strategy roll."),
-    ("Fidget", "Tinkerer - Side B", 1, 2, 2, "Fine Tuning",
+    ("Fidget", "Tinkerer - Side B", 2, 2, "Fine Tuning",
      "Once per Experiment, one of Fidget's basic hits counts as a Crit."),
-    ("Whiz", "Prodigy - Side A", 2, 2, 1, "Self-Sufficient",
+    ("Whiz", "Prodigy - Side A", 2, 1, "Self-Sufficient",
      "If Whiz commits no borrowed die and does not use the Red die this Experiment, reduce the Experiment's Target by 1."),
-    ("Whiz", "Prodigy - Side B", 2, 2, 1, "Prepared",
+    ("Whiz", "Prodigy - Side B", 2, 1, "Prepared",
      "If a different Rat was active on the previous turn, recover 1 of Whiz's exhausted dice after selecting Whiz and before committing dice."),
-    ("Mottle", "Mutant - Side A", 2, 2, 1, "Experimental Subject",
+    ("Mottle", "Mutant - Side A", 2, 1, "Experimental Subject",
      "If at least one Specimen is revealed, Mottle has +1 STR for that Experiment and recovers 1 additional die this turn."),
-    ("Mottle", "Mutant - Side B", 2, 2, 1, "Specimen Adaptation",
+    ("Mottle", "Mutant - Side B", 2, 1, "Specimen Adaptation",
      "Recover 1 additional die this turn for each Specimen grafted onto the Prototyrant."),
 ]
 
@@ -182,8 +213,8 @@ RATS = [
 # simulation/bathero.txt. If you retune one face, re-place all four - a
 # face with a better economy would simply be the only face anyone takes.
 #   THE PAIRS RULE FALLS ONTO THE PHYSICAL CARDS. Rummage and Fidget are
-# the HP 1 / REC 2 pair and Whiz and Mottle the HP 2 / REC 1 pair, so the
-# first pair picks the card and the second picks which way up. That splits
+# the REC 2 pair and Whiz and Mottle the REC 1 pair, so the first pair
+# picks the card and the second picks which way up. That splits
 # the sixteen compositions 4 / 4 / 4 / 4, which bucketing by the NUMBER of
 # B sides cannot do - C(4,k) is 1, 4, 6, 4, 1.
 #   THE ECONOMY BLOCK LEFT THE PRINT ON 2026-12-08, Jon's call, and the
@@ -305,12 +336,12 @@ cards = [C(n, "Tyrant Attack",
            dot=DOT[ATTACK_DOTS[i]]) for i, (n, e, fl) in enumerate(ATTACKS)]
 print("Attacks", render_deck('BAT_TyrantAttacks', cards, 'BAT', back='CardBack_BAT_TyrantAttack'))
 
-def ratcard(n, s, hp, st, rec, an, at):
+def ratcard(n, s, st, rec, an, at):
     return C(n, s,
              '<div class="txt c" style="font-size:9.4pt;font-weight:bold;margin-top:.6mm">'
-             'HP %d &nbsp;|&nbsp; STR %d &nbsp;|&nbsp; REC %d</div>'
+             'STR %d &nbsp;|&nbsp; REC %d</div>'
              '<div class="sub" style="margin-top:3mm">%s</div>'
-             '<div class="txt" style="margin-top:.4mm">%s</div>' % (hp, st, rec, an, at),
+             '<div class="txt" style="margin-top:.4mm">%s</div>' % (st, rec, an, at),
              'Choose one side of each Lab Rat at setup.')
 
 
