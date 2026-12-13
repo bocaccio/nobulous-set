@@ -1,3 +1,60 @@
+2026-12-13  WHOSE DICE THE RECOVERY STEP DRAWS FROM
+            (rules/bat.html, steps 8 and 9; no card changed)
+The third finding of the Lab Rat audit, and a contradiction inside the
+book that turned up while reading it.
+
+STEP 9 GAVE THE NUMBER AN OWNER AND THE DICE NONE. It read "Recover dice
+equal to the active Rat's REC" and stopped. Six cards ride on that step
+without naming an owner either - Rapid Metabolism, Neural Overclock, Echo
+Bat, Regenerator Newt and both Mottle sides all say "recover N additional
+dice this turn" - so the one sentence that could have settled it was the
+one that did not. The habit was already there everywhere else: Whiz B
+says "one of Whiz's exhausted dice", Independent Funding says "the lender
+recovers 1 die", Bone Plating says "the active Rat recovers 1 less". Only
+the default was missing.
+
+IT NOW READS: "Recover dice equal to the active Rat's REC, from its own
+exhausted dice only." The first draft spelled the consequence out as well
+- a die exhausted on another Rat's workbench comes back only when that
+Rat is active - and it put the book on FOUR PAGES, which is the trap
+bat.html's own style block has been one paragraph away from since the day
+it was squeezed to three. Two "(if applicable)"s came out of step 8 to
+pay for what was left.
+
+MEASURED BEFORE IT WAS WRITTEN, because the loose reading - any Rat's
+dice, freely chosen - is weakly dominant and could only inflate. Over
+2000 games a rung, per lab turn: recovery asks for 1.76 dice, the active
+Rat can pay 1.72, any Rat could have paid 1.75, and the strict reading
+falls short on 3.1% of turns. The whole ambiguity is worth 0.03 dice a
+turn - the active Rat has just committed, so it nearly always holds more
+exhausted dice than its REC. A win-rate sweep at 6000 games a cell across
+three seeds moved cells in both directions by up to 3 points and could
+not see it at all. So this was a rulebook defect and not a game one, and
+the fix costs nothing.
+
+AND THE BOOK CONTRADICTED ITSELF ABOUT THE RED DIE, one line above. The
+lab sequence said "Exhaust the committed personal dice AND THE RED DIE";
+the Red die section says "in the lab, after Red is used it is set aside
+RATHER THAN EXHAUSTED". Nothing had to be decided - the Red die section,
+the simulation and Red Means Go's reward ("rather than setting it aside")
+all agreed, and only the sequence disagreed.
+
+THAT ONE IS A WHOLE DIE A TURN. Red is communal and belongs to no
+workbench, so an exhausted Red sits in no Rat's exhausted dice, and under
+step 9 as now written it would never come back: one use and Red is gone
+for the rest of the lab. Step 8 now sets it aside, which is what every
+other authority already said.
+
+check_app_sync.py pins all four facts: the book naming an owner, the
+model restricting to it, the two passages agreeing about Red, and the
+recovery step being the thing that clears the set-aside. Six mutations,
+six caught.
+
+One finding of the audit is still open and written down rather than
+touched: every Lab Rat prints an HP that nothing reads. The battle's
+missing second Strategy roll stays declared as a model omission - closing
+it means re-placing the hero.
+
 2026-12-13  FINE TUNING BECOMES A CERTAINTY
             (BAT_Rats re-rendered; no rule text changed)
 Fidget's Side B now prints: "Once per Experiment, one of Fidget's basic

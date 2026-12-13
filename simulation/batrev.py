@@ -1095,13 +1095,13 @@ BATTLE
       settled. THE TWO FIDGET ITEMS WERE TAKEN the next day and R43 below
       is what they came to: the "Strategy phase" / "Strategy roll" split
       on five cards, and "basic hit" with a lab that never priced a hit
-      against a Crit. What that leaves open here: the rules never say
-      WHOSE dice step 9 recovers, which Whiz B's "one of Whiz's exhausted
-      dice" implies and recover() settles as the active Rat's own; every
-      Rat prints an HP that nothing reads, since no Rat has Health and
-      none is ever knocked out; and rules/bat.html promises a second
-      Strategy roll in the BATTLE that this module does not implement and
-      had not declared as an omission until that audit.
+      against a Crit. WHOSE DICE STEP 9 RECOVERS WAS TAKEN on
+      2026-12-13 as well: see R45, which also carries a contradiction
+      inside the book that was found while reading that step. What that
+      leaves open here: every Rat prints an HP that nothing reads, since
+      no Rat has Health and none is ever knocked out; and rules/bat.html
+      promises a second Strategy roll in the BATTLE that this module does
+      not implement and had not declared as an omission until that audit.
 
       AND THE OVERLAP WITH ACCEPTABLE LOSSES was weighed and kept: three
       failures inside one four-Rat rotation against two in a row. Neither
@@ -1240,6 +1240,63 @@ BATTLE
       figure in R43 was measured through, and check_app_sync.py now holds
       the card's wording against the dial in both directions - the reroll
       arm included, so the dial cannot be quietly deleted.
+
+  R45 WHOSE DICE THE RECOVERY STEP DRAWS FROM, 2026-12-13, the third
+      finding of the Lab Rat audit and the last of its wording ones.
+
+      STEP 9 GAVE THE NUMBER AN OWNER AND THE DICE NONE: "Recover dice
+      equal to the active Rat's REC", and nothing after it. Six cards ride
+      on that step without naming one either - Rapid Metabolism, Neural
+      Overclock, Echo Bat, Regenerator Newt and both Mottle sides all say
+      "recover N additional dice this turn" - so the one sentence that
+      could have settled it was the one sentence that did not. Everywhere
+      else in the set an owner IS named as soon as it is not the default:
+      Whiz B says "one of Whiz's exhausted dice", Independent Funding says
+      "the lender recovers 1 die", Bone Plating says "the active Rat
+      recovers 1 less". The habit was there; the default was missing.
+
+      THIS MODULE HAS ALWAYS DRAWN FROM THE ACTIVE RAT'S OWN, and the book
+      says so now. MEASURED FIRST, because the other reading - any Rat's,
+      freely chosen - is WEAKLY DOMINANT: the strict one wastes recovery
+      whenever the active Rat has fewer exhausted dice than its REC, and
+      the loose one never does, so it could only inflate. Over 2000 games
+      a rung, per lab turn:
+
+        recovery asks for          1.76 dice
+        the active Rat can pay     1.72
+        any Rat could have paid    1.75
+        turns where it falls short 3.1%
+
+      SO THE AMBIGUITY WAS WORTH 0.03 DICE A TURN. The active Rat has just
+      committed, so it nearly always holds more exhausted dice than its
+      REC, and the waste case is rare. A great-third sweep at 6000 games a
+      cell on three seeds puts the loose reading +1.2/-0.4/+1.4/+2.0 then
+      -0.7/+1.8/+0.6/+1.6 then +3.2/-3.3/+1.9/+0.4 - both signs, cells
+      moving by 3, a mean inside its own noise. IT CANNOT RESOLVE 0.03
+      DICE A TURN and the per-turn count can, which is the same lesson
+      R43 and R44 record and the third time it has decided a question
+      here. The wording fix was therefore free, and that is a finding
+      about the rulebook rather than about the game.
+
+      AND THE BOOK CONTRADICTED ITSELF ABOUT RED, found while reading the
+      step above it. The lab sequence said "Exhaust the committed personal
+      dice AND THE RED DIE"; the Red die section says "in the lab, after
+      Red is used it is set aside RATHER THAN EXHAUSTED". Nothing had to
+      be decided - the Red die section, this module and Red Means Go's
+      reward ("rather than setting it aside") already agreed, and only the
+      sequence disagreed, so the sequence was wrong.
+          IT IS A WHOLE DIE A TURN, not a quibble. Red is communal and
+      belongs to no workbench, so an EXHAUSTED Red sits in no Rat's
+      exhausted dice and step 9 as now written would never bring it back:
+      one use and Red is gone for the rest of the lab. Set aside, it
+      returns at the next Experiment to a non-active Rat, which is what
+      attempt() does (red_aside = True) and what recover() undoes
+      (red_aside = False) at the end of every Experiment.
+
+      check_app_sync.py pins all four: the book naming an owner, this
+      module restricting to it, the sequence and the Red die section
+      agreeing, and recover() being the thing that clears the set-aside.
+      Six mutations, six caught, including both ways the model can widen.
 
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of

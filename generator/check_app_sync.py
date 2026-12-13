@@ -1458,6 +1458,66 @@ check("Fine Tuning pays what it prints, and batrev agrees",
       and "max(0, roll(basics[0].color" in _satr,
       "the card and batrev disagree about what a basic hit becomes")
 
+# AND THE RECOVERY STEP SAYS WHOSE DICE IT TAKES. Step 9 read "Recover
+# dice equal to the active Rat's REC" and stopped there, which gives the
+# NUMBER an owner and the DICE none. Six cards ride on that step without
+# naming one either - Rapid Metabolism, Neural Overclock, Echo Bat,
+# Regenerator Newt and both Mottle sides all say "recover N additional
+# dice this turn" - so the one sentence that could settle it was the one
+# sentence that did not. Everywhere else in the set an owner IS named when
+# it is not the default: Whiz B says "one of Whiz's exhausted dice",
+# Independent Funding says "the lender recovers 1 die", Bone Plating says
+# "the active Rat recovers 1 less".
+#   batrev.py has always drawn from the ACTIVE RAT'S OWN, and that is what
+# the book says now. MEASURED BEFORE IT WAS WRITTEN, because a wording fix
+# that moves the ladder is not a wording fix: over 2000 games a rung
+# recovery asks for 1.76 dice a lab turn, the active Rat can pay 1.72 of
+# them and any Rat could have paid 1.75 - a gap of 0.03 dice a turn, and
+# the strict reading falls short on 3.1% of turns. The active Rat has just
+# committed, so it nearly always has more exhausted dice than its REC.
+_rec_said = ("Recover dice equal to the active Rat's REC, from its own"
+             " exhausted dice" in _RULES["bat"])
+check("the lab's recovery step says whose dice it takes",
+      _rec_said, "rules/bat.html leaves step 9's owner unsaid")
+check("  ...and batrev draws from that Rat and no other",
+      not _rec_said
+      or ("ex = self.exhausted(rat)" in _satr
+          and 'return [d for d in rat.dice if d.zone == "exhausted"]'
+          in _satr),
+      "the book names an owner batrev does not restrict to")
+
+# AND THE BOOK AGREES WITH ITSELF ABOUT THE RED DIE. The lab sequence said
+# "Exhaust the committed personal dice AND THE RED DIE" while the Red die
+# section four screens later says "in the lab, after Red is used it is set
+# aside RATHER THAN EXHAUSTED" - a flat contradiction inside one book,
+# found while reading the step below it. Nothing had to be decided: the
+# Red die section, batrev.py and Red Means Go's reward ("rather than
+# setting it aside") already agreed, and only the sequence disagreed.
+#   IT MATTERS BECAUSE RED IS COMMUNAL. It belongs to no workbench, so an
+# EXHAUSTED Red is in no Rat's exhausted dice and the step above would
+# never bring it back - one use and gone for the lab. Set aside, it
+# returns at the next Experiment to a non-active Rat. The two readings are
+# a whole die apart every turn, which is why this one is pinned in both
+# directions and in both places.
+#   A CHECK FOR THIS ALREADY EXISTED AND COULD NOT SEE IT. 2000 lines
+# below, "rules/bat.html sets Red aside in the lab and exhausts it in the
+# battle" asserts the Red die SECTION, word for word, and passed every day
+# the sequence contradicted it - because a check that reads one passage
+# cannot see a second passage denying it. That is the gap this pair
+# closes, and the reason it is a new check rather than another clause on
+# that one: the two passages have to be read against EACH OTHER.
+_red_aside = "set aside rather than exhausted" in _RULES["bat"]
+check("the lab sets the Red die aside, in the sequence and in its own section",
+      _red_aside
+      and "set Red aside" in _RULES["bat"]
+      and "and the Red die (if applicable)" not in _RULES["bat"],
+      "the sequence and the Red die section disagree about Red")
+_rec_body = (_satr.split("ex = self.exhausted(rat)")[1].split("def ")[0]
+             if "ex = self.exhausted(rat)" in _satr else "")
+check("  ...and recover() is what brings it back, as the book says",
+      _red_aside and _rec_body.count("self.red_aside = False") == 1,
+      "recover() no longer clears the lab's Red set-aside")
+
 # AND THE SAME WORDS NOWHERE ELSE IN THE FILE, outside its comments. The
 # table check above reads PROTOCOLS, MODS and NOTES, and the Modifications'
 # ownership rule is not in any of them - it is the shared FOOTER literal in
