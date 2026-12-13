@@ -1700,19 +1700,27 @@ Each of these only appears a few turns in.
   `batrev_*.txt` logs in the repository root are untracked working notes, not
   committed results.
 
-- **ONE printed BAT string still says "Upgrade" for the card that soaks a
-  hit, down from three on 2026-12-03**: Piercing Horn, a Power Splice, whose
-  "bypass one Defense Upgrade" is a rule nobody can apply - `batrev` models
-  its +2 damage and not its bypass at all. It is the one that genuinely needs
-  a **battle decision rather than a rename**: what does it bypass when the
-  wall is grafts? The other two were Tyrant Attacks and both are settled -
-  Crushing Blow now names **the exposed graft**, and Predatory Instinct
-  prints no rule at all, because it had stopped doing anything. There was
-  never a check pinning any of this, contrary to what this bullet used to
-  claim; there is one now, and it reads the WORD rather than the sentence:
-  `check_app_sync` refuses any Tyrant Attack card whose effect names a Rat,
-  an Upgrade or a knockout, and holds each card's printed colour word to its
-  own index in `ATTACK_DOTS`.
+- **NO printed BAT string says "Upgrade" for the card that soaks a hit any
+  more. Closed 2026-12-13**, the last of three. Piercing Horn printed
+  "bypass one Defense Upgrade" and needed a **battle decision rather than a
+  rename**: the answer is that **there is nothing to bypass**. The clause
+  fires on the Prototyrant's attack, and on that side the wall is the old
+  Tyrant's one exposed Splice - a Value to be met in a single hit, with no
+  absorber behind it; `batrev` has `GRAFT_SOAK` and no `SPLICE_SOAK`, and
+  the book only lets a Splice's effect fire once it has survived, so even a
+  Defense Splice the old Tyrant retains cannot reduce the blow coming at it.
+  Reaiming it was not available - damage above a Splice's Value is wasted,
+  so any attack-side bypass collapses into "+1 damage", a new card. The
+  clause is cut and the **+2 is untouched**: pricing it out costs the great
+  third **-6.2 / -7.4 / -3.6 / -3.5**, and `batrev` had modelled the flat
+  +2 all along, so `coverage.py`'s FIDELITY list lost a reduction rather
+  than relabelling one. The Yellow condition it hung on was met in **2.1%**
+  of 23,358 real attacks. The other two were Tyrant Attacks, settled
+  2026-12-03 - Crushing Blow names **the exposed graft** and Predatory
+  Instinct prints no rule at all. `check_app_sync` sweeps every BAT and NRJ
+  effect for the retired referents with **no name exempted** now, and pins
+  this decision across the card, the book, `coverage.py` and both of
+  `batrev`'s damage tables.
 
 - **THE TYRANT ATTACK DECK WAS POINTED AT THE WRONG RESOURCE AND WAS
   REPOINTED, 2026-12-03. Closed.** `simulation/whylose.py` is the

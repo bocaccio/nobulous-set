@@ -44,11 +44,49 @@ EXPERIMENTS = [
     ("Degraded Tissue Study", 6, "If successful, raise the Prototyrant's Health by 2.", "The tissue tears neatly along the dotted line Nobulous insists he did not draw."),
 ]
 
+# ---- PIERCING HORN PRINTS NO BYPASS, from 2026-12-13.
+# It printed "Add +2 damage. If you roll a Yellow hit or Crit, bypass one
+# Defense Upgrade when assigning this attack." - the last of the three
+# strings that named the card on the RATS' side that soaks a hit, and the
+# only one rules/bat.html said needed a battle decision rather than a
+# rename. Crushing Blow and Predatory Instinct were settled 2026-12-03.
+#
+# THE DECISION IS THAT THERE IS NOTHING TO BYPASS. The clause fires on the
+# Prototyrant's ATTACK, and on that side the wall is the old Tyrant's one
+# exposed Splice: a Value a blow must meet in a single hit, with no
+# absorber anywhere behind it. A Splice's printed effect fires only in
+# retaliation - the book says "used only if it was not destroyed" - so
+# even a Defense Splice the old Tyrant retains cannot reduce the blow
+# coming at it. The referent was not missing from the model. It was
+# missing from the GAME, exactly as per-Rat Health was that same morning.
+#
+# AND IT COULD NOT BE REAIMED. Damage above a Splice's Value is wasted:
+# nothing chips and nothing carries over, so every attack-side reading of
+# "bypass" collapses into "+1 damage". That is a new card, not a decision
+# about this one. The condition it hung on is all but dead besides - over
+# 23,358 real attacks a Yellow die is committed in 5.2% and lands a hit or
+# Crit in 2.1%, because Yellow is the weakest die and the old Tyrant takes
+# one of the four at setup.
+#
+# THE +2 IS UNTOUCHED, AND IT IS LOAD-BEARING. Pricing it out moves the
+# great third by -6.2 / -7.4 / -3.6 / -3.5 and the direction holds on two
+# further seeds. batrev has always modelled the flat +2 and never the
+# bypass, so cutting the clause makes the card and the model of record
+# agree for the first time: coverage.py's FIDELITY list LOSES a reduction
+# instead of relabelling one.
+#
+# WHAT IT LEAVES, said here so it is not found again as news: two Power
+# Splices at Value 3 both worth +2, one flat and one on "at least one
+# Purple hit is applied". Purple hits on 5/6 and that condition is met in
+# 80.7% of real attacks, so Reinforced Jaw averages about 1.6 against this
+# card's 2.0 - a spread of roughly 0.4 damage an attack at equal Value.
+# Measured, not assumed. It is a balance question if it ever reads as one,
+# and it is not what this change was about.
 UPGRADES = [
     ("Serrated Claws", "P1 - Power", 2, "+1 damage from each Blue or Green basic hit you apply during this attack.", "Fine motor control was sacrificed for a more persuasive handshake."),
     ("Reinforced Jaw", "P2 - Power", 3, "Add +2 damage to this attack if at least one Purple hit is applied.", "The bite test ended when the test fixture stopped existing."),
     ("Capacitor Muscles", "P3 - Power", 3, "Commit one exhausted Purple or Blue die to the current attack. It remains exhausted afterward.", "Why rest a muscle when you can overvolt it?"),
-    ("Piercing Horn", "P4 - Power", 3, "Add +2 damage. If you roll a Yellow hit or Crit, bypass one Defense Upgrade when assigning this attack.", "Evolution took millennia. Nobulous used a drill press."),
+    ("Piercing Horn", "P4 - Power", 3, "Add +2 damage to this attack.", "Evolution took millennia. Nobulous used a drill press."),
     ("Spring-Loaded Legs", "M1 - Mobility", 2, "Roll 1 exhausted Green die. It must match a color already committed to the attack; exhaust it afterward.", "The landing remains an unsolved engineering problem."),
     ("Prehensile Tail", "M2 - Mobility", 3, "Roll 1 exhausted Yellow die. It must match a color already committed to the attack; exhaust it afterward.", "Another limb means another place to hold something dangerous."),
     ("Tripwire Tendons", "M3 - Mobility", 3, "Opponent exhausts one Green die; if unable, one Yellow die, if able.", "The first demonstration trips the observer."),

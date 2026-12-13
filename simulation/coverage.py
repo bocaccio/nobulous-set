@@ -703,9 +703,14 @@ FIDELITY = [
      "every effect becomes a five-slot tuple, so a CONDITIONAL effect is "
      "modelled as its payoff with the condition always met: Serrated Claws "
      "\"+1 damage from each Blue or Green basic hit\" is a flat +1, "
-     "Reinforced Jaw \"+2 if at least one Purple hit is applied\" a flat +2, "
-     "Piercing Horn's Defense bypass is folded into its +2. The tap is "
-     "never wasted, which makes the weak taps look better than they print"),
+     "Reinforced Jaw \"+2 if at least one Purple hit is applied\" a flat "
+     "+2, and its condition is met in 80.7% of real attacks. The tap is "
+     "never wasted, which makes the weak taps look better than they print. "
+     "PIERCING HORN CAME OFF THIS LIST 2026-12-13: it printed a Defense "
+     "bypass this model folded into its +2, and the bypass is gone from the "
+     "card, because the attack side has no absorber for it to get past. The "
+     "flat +2 is now the whole of what the card prints, so it is a "
+     "transcription here and not a reduction"),
     ("BAT", "Splices that break",
      "a breaking Splice banishes a die of its own colour and its printed "
      "effect does not fire; deliberate, and declared in splice_breaks"),

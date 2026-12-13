@@ -1099,7 +1099,10 @@ BATTLE
       2026-12-13 as well: see R45, which also carries a contradiction
       inside the book that was found while reading that step. THE HP
       EVERY RAT PRINTED WAS TAKEN the same day and is R46, the last
-      wording item of the five. What that leaves open here is one thing
+      wording item of the five, and PIERCING HORN'S DEFENSE BYPASS - the
+      one the audit called a decision rather than a wording item - was
+      taken that evening and is R47. What that leaves open here is one
+      thing
       and it is not a wording one: rules/bat.html promises a second
       Strategy roll in the BATTLE that this module does not implement and
       had not declared as an omission until that audit. Closing it means
@@ -1383,6 +1386,90 @@ BATTLE
       both arms of the branch that reads it; and it asserts that the
       set's three OTHER character cards still print all three stats, so a
       pass that tidied HP off one of those would fail instead.
+
+  R47 THE DEFENSE UPGRADE PIERCING HORN COULD NOT BYPASS, 2026-12-13.
+      The card printed "Add +2 damage. If you roll a Yellow hit or Crit,
+      bypass one Defense Upgrade when assigning this attack." It was the
+      last of the three strings naming the card on the RATS' side that
+      soaks a hit, and the only one rules/bat.html said needed a battle
+      decision rather than a rename; Crushing Blow and Predatory Instinct
+      were settled on 2026-12-03.
+
+      THERE IS NOTHING TO BYPASS, and that is the decision. The clause
+      fires on the Prototyrant's ATTACK. On that side the wall is the old
+      Tyrant's one exposed Splice: a Value a blow must meet in a single
+      hit, with no absorber behind it. SPLICE_SOAK does not exist and
+      never did - GRAFT_SOAK is the only soak table in this module, and
+      its comment says "Defence cards only" about the GRAFT side. The book
+      agrees from the other end: a Splice's printed effect is "used only
+      if it was not destroyed", which places it in the retaliation step,
+      so even a Defense Splice the old Tyrant retains cannot reduce the
+      blow coming at it. The referent was not missing from the model. It
+      was missing from the GAME, exactly as per-Rat Health was in R46
+      that same morning.
+
+      AND THE SAME RULING SETTLED CRUSHING BLOW AND DISSOLVED THIS ONE,
+      which is what took ten days to see. Crushing Blow is a Tyrant
+      Attack and faces the Rats, so "the card that soaks a hit" is the
+      exposed graft and there was a referent to name. Piercing Horn
+      faces the other way. The three stale strings shared a referent and
+      NOT a direction, and the 2026-12-03 note grouped them by the first.
+
+      SIX DEFENSE SPLICES HAVE THE MIRROR OF THIS PROBLEM and were left
+      alone: "reduce incoming damage" in the old Tyrant's hands would
+      have to apply to the very blow that decides whether the card
+      survives, and the book only lets a Splice's effect fire once it
+      HAS survived. SPLICE_DAMAGE holds five Power cards and no Defense
+      card for exactly that reason, and it is right not to. That is a
+      question about a category, not about one card's clause.
+
+      IT COULD NOT BE REAIMED EITHER, which is why this is a cut and not
+      a reword. Damage above a Splice's Value is wasted - nothing chips,
+      nothing carries over - so every attack-side reading of "bypass"
+      collapses into "+1 damage", and that is a new card rather than a
+      decision about this one.
+
+      THE CONDITION WAS ALL BUT DEAD BESIDES. Instrumenting the commit
+      loop over 23,358 real attacks in the great third:
+
+        colour   committed   lands a success
+        purple       83.2%            80.7%
+        blue         53.5%            37.4%
+        green        32.8%            19.8%
+        yellow        5.2%             2.1%
+
+      3.43 dice an attack. Yellow is the weakest die in the set and the
+      old Tyrant takes one of the four at setup, so the rider's condition
+      held in about one attack in fifty. A live rule firing at that rate
+      would not have been worth a new mechanic.
+
+      THE +2 IS UNTOUCHED AND IS LOAD-BEARING, 3,000 games a cell:
+
+        arm                            Easy   Stand    Hard   Nobul
+        shipped: Piercing Horn +2     70.3%   54.8%   36.5%   18.5%
+        priced out to nothing         64.1%   47.4%   32.8%   15.0%
+        delta                          -6.2    -7.4    -3.6    -3.5
+        seed 11 delta                  -5.7    -6.1    -4.4    -3.0
+        seed 47 delta                  -5.6    -8.0    -2.0    -3.4
+
+      So nothing here is a dial: this module modelled the flat +2 and
+      never the bypass, and cutting the clause makes the card and the
+      model of record agree for the first time. coverage.py's FIDELITY
+      list LOSES a reduction rather than relabelling one - Piercing Horn
+      came off it, and Serrated Claws and Reinforced Jaw stay on it.
+
+      WHAT IT LEAVES, recorded so it is not found again as news: two
+      Power Splices at Value 3 both worth +2, one flat and one on "at
+      least one Purple hit is applied", a condition met in 80.7% of
+      attacks. Reinforced Jaw therefore averages about 1.6 against this
+      card's 2.0 - roughly 0.4 damage an attack at equal Value. A balance
+      question if it ever reads as one, and not what this change was.
+
+      check_app_sync.py drops the name-keyed exemption the sweep carried
+      for the clause and pins the decision across its three owners, with
+      the card's text read through the same table the sweep reads so a
+      renamed card cannot satisfy it, and with the +2 held in BOTH damage
+      tables, since the card acts from either side of the lab.
 
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of

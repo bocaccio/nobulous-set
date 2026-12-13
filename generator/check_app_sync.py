@@ -1641,32 +1641,39 @@ check("  ...and the ordinary English word survives in flavour, as it must",
 # and 48 effects that no retired-word check has ever covered. Sweeping
 # them found exactly one survivor, and it is one this repository already
 # knows about by name.
-#   PIERCING HORN IS EXEMPT, BY NAME AND WITH ITS REASON. It prints
-# "bypass one Defense Upgrade", and rules/bat.html's own note of
-# 2026-12-03 says why that is NOT a word swap: the three cards that named
-# "the card on the Rats' side that soaks a hit" needed a battle decision,
-# not a rename, because in this design the wall is the ONE exposed graft.
-# Crushing Blow and Predatory Instinct were decided that day; this one was
-# not, and batrev models its +2 and not its bypass (coverage.py declares
-# the fold). So the word here marks an OPEN DESIGN QUESTION and renaming
-# it to "Defense Splice" would hide the question behind live-reading text.
-#   THE EXEMPTION IS ASSERTED FROM BOTH ENDS, so it stays paid for: the
-# card must still carry the clause, and the book must still carry the note
-# that explains why. Decide the bypass and both come out together.
+#   THERE IS NO EXEMPTION ANY MORE, and the one there was lasted a single
+# day. Piercing Horn printed "bypass one Defense Upgrade", and
+# rules/bat.html's note of 2026-12-03 said why that was NOT a word swap:
+# the three stale strings needed a battle decision, and Crushing Blow and
+# Predatory Instinct got theirs that day while this one did not. IT GOT
+# ITS DECISION THAT EVENING - the attack side has no absorber at all, the
+# three shared a referent and not a DIRECTION, so the clause went and the
+# flat +2 stayed. The sweep below therefore runs with no name in it, which
+# is the shape it should have had all along: an exemption keyed to a NAME
+# is the thing AGENTS.md warns about, and it was only tolerable while it
+# was asserted from both ends.
 _EFF_GONE = ("upgrade", "knocked out", "the holder", "held by",
              "while held")
 _eff_ghost = sorted("%s: %r" % (_n, _w) for _n, _t in _eff_all
-                    for _w in _EFF_GONE
-                    if _w in _t.lower() and _n != "Piercing Horn")
+                    for _w in _EFF_GONE if _w in _t.lower())
 check("no card's effect text names a referent the revision deleted",
       not _eff_ghost, "; ".join(_eff_ghost))
-check("  ...and Piercing Horn's exemption is still the open question it was",
-      "bypass one Defense Upgrade" in text("generator/build_bat.py")
-      and "is a rule nobody can apply and nothing measures"
-          in text("rules/bat.html")
-      and "Piercing Horn's Defense bypass is folded into its +2"
-          in text("simulation/coverage.py"),
-      "Piercing Horn changed without the note and the fold changing with it")
+# AND THE DECISION IS PINNED ACROSS ITS THREE OWNERS, read through the
+# same table the sweep reads rather than through the file, so a card
+# renamed out of RATS/UPGRADES cannot satisfy it. The +2 is in BOTH damage
+# tables because the card acts from both sides, and both are the numbers
+# the great third was measured through: pricing them to 0 costs
+# -6.2 / -7.4 / -3.6 / -3.5.
+_horn = [_t for _n, _t in _eff_all if _n == "Piercing Horn"]
+check("  ...and Piercing Horn's bypass is decided, not exempted",
+      len(_horn) == 1 and _horn[0] == "Add +2 damage to this attack."
+      and "THERE IS NOTHING TO BYPASS" in text("rules/bat.html")
+      and "PIERCING HORN CAME OFF THIS LIST" in text("simulation/coverage.py")
+      and "Piercing Horn's Defense bypass is folded"
+          not in text("simulation/coverage.py")
+      and _brev["GRAFT_DAMAGE"]["Piercing Horn"] == 2
+      and _brev["SPLICE_DAMAGE"]["Piercing Horn"] == 2,
+      "Piercing Horn, its note and its price did not move together")
 
 # AND THE BOOK STILL GAVE A RAT THE MODIFICATIONS TO HOLD. The footer came
 # off all six cards on 2026-12-11 and _nrj_loose above is what keeps it

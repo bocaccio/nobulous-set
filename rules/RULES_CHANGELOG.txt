@@ -1,3 +1,87 @@
+2026-12-13  THE DEFENSE UPGRADE PIERCING HORN COULD NOT BYPASS
+            (generator/build_bat.py, generator/check_app_sync.py,
+             rules/bat.html, simulation/coverage.py,
+             simulation/batrev.py docstring, HANDOFF.md;
+             no rule changed, no figure moved)
+The last of the three printed strings naming the card that soaks a hit,
+and the only one rules/bat.html said needed a battle decision rather than
+a rename. Crushing Blow and Predatory Instinct were settled on
+2026-12-03; this one waited ten days because it was the one a word swap
+could not fix - and because the note of that day had the three sharing a
+REFERENT when what they do not share is a DIRECTION, which is the whole
+answer.
+
+THE CARD PRINTED "Add +2 damage. If you roll a Yellow hit or Crit,
+bypass one Defense Upgrade when assigning this attack." It now prints
+"Add +2 damage to this attack." The clause went; the +2 did not move.
+
+THE DECISION IS THAT THERE IS NOTHING TO BYPASS. The clause fires on the
+Prototyrant's ATTACK, and on that side the wall is the old Tyrant's one
+exposed Splice: a Value a blow must meet in a single hit, with no
+absorber behind it. batrev has GRAFT_SOAK and no SPLICE_SOAK, and the
+book agrees from the other end - a Splice's printed effect is "used only
+if it was not destroyed", which puts it in the retaliation step, so even
+a Defense Splice the old Tyrant retains cannot reduce the blow coming at
+it. The referent was not missing from the model. It was missing from the
+GAME, exactly as per-Rat Health was that same morning.
+
+AND THAT IS WHY THE SAME RULING SETTLED ONE CARD AND DISSOLVED ANOTHER.
+Crushing Blow is a Tyrant Attack: it faces the Rats, so "the card that
+soaks a hit" is the exposed graft and there was a referent to name.
+Piercing Horn faces the other way. The three stale strings shared a
+referent and not a direction, and reading them as one deck's problem -
+which the 2026-12-03 note did, then corrected itself about - is what kept
+this one looking like a rename for ten days.
+
+IT COULD NOT BE REAIMED, which is why this is a cut and not a reword.
+Damage above a Splice's Value is wasted - nothing chips and nothing
+carries over - so every attack-side reading of "bypass" collapses into
+"+1 damage", and that is a new card rather than a decision about this
+one.
+
+AND THE CONDITION WAS ALL BUT DEAD ANYWAY. Instrumenting the commit loop
+over 23,358 real attacks: a Yellow die is committed in 5.2% of them and
+lands a hit or Crit in 2.1%. Yellow is the weakest die in the set and the
+old Tyrant takes one of the four at setup. Even with a referent, the
+rider would have fired in about one attack in fifty.
+
+THE +2 IS LOAD-BEARING AND WAS NOT TOUCHED. Priced out to nothing it
+costs the great third -6.2 / -7.4 / -3.6 / -3.5, and the direction holds
+on two further seeds. batrev has modelled the flat +2 and never the
+bypass, so cutting the clause makes the card and the model of record
+agree for the first time: coverage.py's FIDELITY list LOSES a reduction
+instead of relabelling one. Piercing Horn came off that list; Serrated
+Claws and Reinforced Jaw stay on it.
+
+THE CHECK LOST ITS EXEMPTION. The retired-referent sweep added on
+2026-12-13 had "upgrade" among its banned words and Piercing Horn
+exempted by NAME - tolerable only because it was asserted from both ends,
+the card carrying the clause and the book carrying the note. Both are
+gone, so the sweep now runs with no name in it, and a second check pins
+the decision across its three owners: the card's text read through the
+same table the sweep reads, the book's note, coverage.py's reversal, and
+the +2 in BOTH damage tables, since the card acts from either side.
+
+NOT TOUCHED, and said here so it is not found again as news:
+
+  * TWO POWER SPLICES AT VALUE 3 NOW BOTH PRINT +2, one flat and one on
+    "at least one Purple hit is applied" - a condition met in 80.7% of
+    attacks, so Reinforced Jaw averages about 1.6 against this card's
+    2.0. Roughly 0.4 damage an attack at equal Value. Measured, not
+    assumed; it is a balance question if it ever reads as one.
+  * SIX DEFENSE SPLICES PRINT A REDUCTION THAT DOES NOTHING IN THE OLD
+    TYRANT'S HANDS, for the same reason the bypass had nothing to get
+    past: "reduce incoming damage" would have to apply to the blow that
+    decides whether the card survives, and the book only lets a Splice's
+    effect fire once it has survived. The model implements none of it and
+    is right not to. That is a larger question than one card's clause and
+    it was left alone.
+  * NO MEASUREMENT WENT INTO rules/bat.html. check_app_sync refuses a
+    percentage anywhere in a rulebook file, comments included, and the
+    first draft of this note tripped it - which is the check working: a
+    figure in a comment is one promotion away from the prose beside it.
+    The numbers live in build_bat.py beside the card and in batrev's R47.
+
 2026-12-13  THE HP EVERY LAB RAT PRINTED, AND THE WORD 'PART' ON TEN CARDS
             (generator/build_bat.py, generator/build_nrj.py,
              rules/nrj.html; no rule changed, no figure moved)
