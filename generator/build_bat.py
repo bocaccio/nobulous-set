@@ -163,7 +163,7 @@ RATS = [
     ("Fidget", "Tinkerer - Side A", 1, 2, 2, "Jury-Rig",
      "Once per Experiment, after Fidget rolls, reroll one miss. This does not use a Strategy roll."),
     ("Fidget", "Tinkerer - Side B", 1, 2, 2, "Fine Tuning",
-     "Once per Experiment, reroll one of Fidget's basic hits. If the reroll misses, retain the original basic hit."),
+     "Once per Experiment, one of Fidget's basic hits counts as a Crit."),
     ("Whiz", "Prodigy - Side A", 2, 2, 1, "Self-Sufficient",
      "If Whiz commits no borrowed die and does not use the Red die this Experiment, reduce the Experiment's Target by 1."),
     ("Whiz", "Prodigy - Side B", 2, 2, 1, "Prepared",

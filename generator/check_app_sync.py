@@ -1420,14 +1420,16 @@ check("  ...and nrj.html names the two rolls its own cards count from",
 # Fidget's basic hits". The phrase was in none of the four rulebooks until
 # 2026-12-12.
 #   FINE TUNING IS THE CARD THAT COULD NOT BE PLAYED WITHOUT IT, and not
-# for the term alone. The hit already rolled is the floor, so the reroll
-# is worth something only where a Crit is worth MORE than a hit - and the
-# lab, alone in the set, never said what either was worth. The battle
-# prices them ("every hit is 1 damage and every Crit is 2"), aos.html says
-# "a hit is 1 success, a Crit is 2" and nrj.html the same; the lab said
-# only "Hits and Crits count toward the Target", so the card read as a
-# reroll with no stated upside. Both halves are checked, because defining
-# the term without pricing the faces would leave it exactly as dead.
+# for the term alone. It turns one of Fidget's basic hits into a Crit, so
+# the whole card is the difference between the two - and the lab, alone in
+# the set, never said what either was worth. The battle prices them
+# ("every hit is 1 damage and every Crit is 2"), aos.html says "a hit is 1
+# success, a Crit is 2" and nrj.html the same; the lab said only "Hits and
+# Crits count toward the Target", so the card paid in a currency with no
+# printed rate. Both halves are checked, because defining the term without
+# pricing the faces would leave it exactly as dead. (Until 2026-12-13 the
+# card REROLLED the hit and kept the original on a miss, which needed the
+# same clause for the same reason and was worth a sixth as much.)
 _basic = sorted(_g for _g, _s in _STRAT_SRC.items() if "basic hit" in _s)
 _basic_undef = [_g for _g in _basic if "basic hit" not in _RULES[_g].lower()]
 check('a card asks for a "basic hit" only where the book defines one',
@@ -1436,7 +1438,25 @@ check("  ...and the BAT lab prices a hit and a Crit, which is its value",
       "basic hit" not in _STRAT_SRC["bat"]
       or ("count toward the Target: a hit is 1 success and a Crit is 2"
           in _RULES["bat"]),
-      "Fine Tuning rerolls a hit for a Crit the lab does not price")
+      "a basic hit becomes a Crit the lab does not price")
+
+# AND FINE TUNING'S PAYOUT HAS TWO OWNERS, pinned the way Successful
+# Integration's is further down this file and for the same reason: the
+# card and batrev.py said different things about Specimen Adaptation for
+# ten days, and nothing compared them. Side B was strengthened on
+# 2026-12-13 from a reroll worth 1/6 of a success to a CERTAIN Crit,
+# because measured against Side A as printed it was worth a seventh as
+# much - 0.03 an Experiment against 0.18 - and the Prototyrant's face is
+# read off the Rats' A/B composition, so a side nobody picks costs that
+# choice. The reroll survives as the dial it was measured through, which
+# is why this check cannot be satisfied by deleting the question.
+_ft = dict(_rat_eff).get("Fidget Fine Tuning", "")
+check("Fine Tuning pays what it prints, and batrev agrees",
+      "counts as a Crit" in _ft and "reroll" not in _ft.lower()
+      and _brev["FINE_TUNING"] == "crit"
+      and 'if FINE_TUNING == "crit":' in _satr
+      and "max(0, roll(basics[0].color" in _satr,
+      "the card and batrev disagree about what a basic hit becomes")
 
 # AND THE SAME WORDS NOWHERE ELSE IN THE FILE, outside its comments. The
 # table check above reads PROTOCOLS, MODS and NOTES, and the Modifications'

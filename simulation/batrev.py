@@ -1167,24 +1167,18 @@ BATTLE
                               one Crit face), 0.03 an Experiment
 
       SIDE A IS WORTH SEVEN TIMES SIDE B, and that is the finding. Both
-      are once an Experiment, neither has a downside, and Side B is now
-      playable and still not worth taking for the lab - which is what R36
-      said before either word was fixed and why it raised the question
-      rather than answering it. RAISED AGAIN, NOT TAKEN: the Prototyrant's
-      face is read off the Rats' A/B composition, so a side can be worth
-      picking for the face alone, and what Side B should be worth is a
-      design answer and Jon's to give.
-          IF IT IS EVER STRENGTHENED, the measured candidate is "one of
-      Fidget's basic hits counts as a Crit" - the same grants, paying 1
-      each instead of 1/6, which is 0.19 an Experiment and lands on Side
-      A's printed 0.18 almost exactly. It needs no reroll, so it is a
-      certainty where Side A is a gamble, and it needs a basic hit to
-      exist where Side A wants a miss: the two would cover each other's
-      bad Experiment. A LADDER SWEEP CANNOT SETTLE THIS. The gap between
-      the candidates is 0.16 successes an Experiment and Mottle's sweep at
+      are once an Experiment, neither has a downside, and Side B was
+      playable after the two words were fixed and still not worth taking
+      for the lab - which is what R36 said before either word existed and
+      why it raised the question rather than answering it. RAISED AGAIN
+      HERE, and ANSWERED THE NEXT DAY: see R44. The figures in this block
+      are the card as it stood on 2026-12-12 and are reproducible through
+      FINE_TUNING = "reroll".
+          A LADDER SWEEP CANNOT SETTLE A SIDE B. The gap between the
+      candidates was 0.16 successes an Experiment and Mottle's sweep at
       8000 games a cell moved cells by 1 to 3 points between seeds, so the
       per-Experiment statistic above is the instrument and the win rate is
-      not.
+      not. That is why no ladder row appears in R44 either.
 
       AND THE JURY-RIG OVER-GRANT GOT A DIAL, not a fix: JURY_NEEDS_MISS,
       False, with the measured 21.5% beside it. jury_rig is Side A, the
@@ -1202,6 +1196,50 @@ BATTLE
       the tier. MEASURED BEFORE IT WAS WRITTEN DOWN, after a first draft
       of this block asserted the two were equal on the reasoning that the
       stream does not move. The stream does not move; the OUTCOMES do.
+
+  R44 FINE TUNING BECOMES A CERTAINTY, 2026-12-13, on Jon's word after
+      reading R43's figures. The card now prints "Once per Experiment, one
+      of Fidget's basic hits counts as a Crit."
+
+      WHAT IT REPLACED, and why: "reroll one of Fidget's basic hits, and
+      if the reroll misses retain the original". The hit already rolled
+      was a floor, so the card paid +1 exactly when the reroll crit - one
+      face in six on every colour - and R43 measured it at 0.03 successes
+      an Experiment against Side A's 0.18 as printed. A seventh. The
+      Prototyrant's face is read off the Rats' A/B composition, so a side
+      nobody would pick does not merely sit there: it takes a real
+      decision out of the composition.
+
+      WHAT IT IS WORTH NOW, same harness, 2000 games a rung, hero on, per
+      Experiment Fidget runs:
+
+        side A  Jury-Rig      fires on 23.2%, pays 0.99 a grant, 0.23 an
+                              Experiment as modelled and about 0.18 as
+                              printed (R43: 21.5% of its grants have no
+                              miss to reroll)
+        side B  Fine Tuning   fires on 18.6%, pays 1.00 a grant exactly,
+                              0.19 an Experiment
+
+      SO THE TWO SIDES NOW COST THE SAME AND BUY DIFFERENT THINGS, which
+      is the whole point of the pair. Side A is a gamble on a die that
+      pays 0, 1 or 2 and fires whenever Fidget ends short; Side B is a
+      certain +1 that needs a basic hit to already exist. The firing rates
+      say it: A covers the Experiment where everything missed and B does
+      not, B pays exactly when the dice were mediocre rather than bad. The
+      4.6-point gap between 23.2% and 18.6% IS that difference and nothing
+      else - both arms are "Fidget ended short", and only B also wants a 1
+      on the table.
+          THE "RETAIN THE ORIGINAL" CLAUSE WENT with the reroll, because a
+      certainty has nothing to retain. The card is one sentence now.
+
+      NOTHING PUBLISHED MOVED. RAT_ABILITY assigns Side A to every Rat, so
+      no run here plays a B side unless that list is changed by hand:
+      tiers() reads 26.2 / 25.0 / 21.0 before and after, and the hero
+      placement bathero.py asserts at TOL = 0.05 never reaches this branch.
+      The reroll survives as FINE_TUNING = "reroll", which is what every
+      figure in R43 was measured through, and check_app_sync.py now holds
+      the card's wording against the dial in both directions - the reroll
+      arm included, so the dial cannot be quietly deleted.
 
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
@@ -1290,6 +1328,15 @@ STR_PHASES = 2
 # gain but still consumes the roll, which keeps the stream bathero.py
 # asserts at TOL = 0.05 exactly where it is either way.
 JURY_NEEDS_MISS = False
+# R44. FINE TUNING, Fidget's Side B, pays a CERTAIN +1 as of 2026-12-13:
+# "one of Fidget's basic hits counts as a Crit". "reroll" restores the
+# card it replaced - "reroll one of Fidget's basic hits, retain the
+# original if the reroll misses" - which is what every figure in R43 was
+# measured through, and which is worth 1/6 of this one. The reroll reading
+# consumes a die roll and this one does not, so the two do not share a
+# stream; fine_tuning is Side B and inside no published figure, which is
+# why that costs nothing.
+FINE_TUNING = "crit"
 OPENING_RECOVERY = 2       # dice recovered once at the transition
 PASS_RECOVERY_BONUS = 2    # a recovery pass pays REC + 2
 NO_GRAFT_CAP = 3           # dice cap with no graft revealed
@@ -3122,22 +3169,24 @@ class Game(object):
                                                   # reroll; see R43
             successes += jg
 
-        # R36. FINE TUNING, Fidget's Side B: reroll one of its own BASIC
-        # hits and keep the better, so the hit already rolled is the floor
-        # and the gain is max(0, reroll - 1) - exactly +1 when the reroll
-        # crits, which is one face in six on every colour including Red.
-        # Fidget's OWN dice only: Red is communal and a borrowed die
-        # belongs to its lender, so neither is "Fidget's basic hit".
-        #   IT IS STRICTLY WEAKER THAN JURY-RIG AS PRINTED, by a lot -
-        # rerolling a MISS is worth the die's whole EV, about 1.00 on
-        # Purple, where rerolling a basic hit under a floor is worth 1/6.
-        # Both are once an Experiment and neither has a downside, so no
-        # board state prefers Side B for the lab alone. RAISED, NOT
-        # CHANGED: with the Prototyrant face read off the composition, a
-        # lab-dominated side can still be worth taking for the face, which
-        # is a design answer and Jon's to give.
+        # R36/R44. FINE TUNING, Fidget's Side B: one of Fidget's own BASIC
+        # hits counts as a Crit, which is a certain +1 - the hit is already
+        # on the table and a Crit is 2 where a hit is 1. Fidget's OWN dice
+        # only: Red is communal and a borrowed die belongs to its lender,
+        # so neither is "Fidget's basic hit".
+        #   THE DIAL IS THE CARD THIS REPLACED, measured at a seventh of
+        # Side A: FINE_TUNING = "reroll" rerolls the hit under its own
+        # floor, so the gain is max(0, reroll - 1) and pays only when the
+        # reroll crits - one face in six on every colour including Red.
+        # R44 has both sides' figures and why the pair now costs the same
+        # and buys different things; R43 has the two undefined words that
+        # had to be fixed in the book before either reading could be
+        # played at all.
         if rat.ability == "fine_tuning" and successes < target and basics:
-            gain = max(0, roll(basics[0].color, self.rng) - 1)
+            if FINE_TUNING == "crit":
+                gain = 1                          # a hit becomes a Crit
+            else:
+                gain = max(0, roll(basics[0].color, self.rng) - 1)
             self.fine_tuned += 1
             self.fine_gain += gain
             successes += gain
