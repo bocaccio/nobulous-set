@@ -1875,6 +1875,45 @@ check("the Tyrant draws its dice the way the book says it does",
               + _brev["MOD_VALUES"]) < len(_brev["TYRANT_BAG"]),
       "BAG_DRAW drifted from the printed draw, or a part outgrew the bag")
 
+# AND WHICH SIX DICE THOSE ARE, which a note in rules/bat.html claimed for
+# one day the book never said. IT SAYS IT IN SETUP STEP 3 and always has:
+# "give 2 Purple, 2 Blue, 1 Green and 1 Yellow to the old Tyrant", carved
+# out of the Rats' combined pool. TYRANT_BAG is that multiset exactly.
+#   The false claim survived a day of searching because every search was
+# for the word "bag": the retaliation step USES the term and step 3 BUILT
+# the thing without naming it, so the only line that holds the data
+# matched nothing. Step 3 says "as its bag" now, and this check compares
+# the sentence with the list rather than trusting either.
+#   Parsed, not matched as a string, so wrapping a number in <b> or
+# reordering the colours is a formatting change and not a failure - but a
+# changed COUNT is a failure on both sides at once.
+#   Mutation-tested 2026-12-14: nine of nine mutations to the DATA caught -
+# a colour swapped, a die added or dropped on either side, the sentence
+# reworded, the term unnamed, the cap gone, the carve loop renamed. Two
+# mutations to THIS CHECK's own source were not caught, and deliberately
+# have no clause against them. Yesterday's equivalent miss got a clause
+# that pins call-site strings, because the gutted code was in coverage.py
+# and this is a DIFFERENT FILE reading it. Nothing here can do that for
+# itself: a hand that empties the comparison empties the clause guarding
+# it in the same edit. The cross-file pin is worth writing; the self-pin
+# is a comment that looks like a check.
+_bag_sent = re.search(r"From this combined pool[^.]*\.", _RULES["bat"])
+_bag_book = []
+for _n, _c in re.findall(r"(\d+)\s+(Purple|Blue|Green|Yellow)",
+                         _bag_sent.group(0) if _bag_sent else ""):
+    _bag_book += [_c.lower()] * int(_n)
+check("the book says which six dice are in that bag, and the model holds them",
+      _bag_sent is not None
+      and len(_bag_book) == len(_brev["TYRANT_BAG"])
+      and sorted(_bag_book) == sorted(_brev["TYRANT_BAG"])
+      # the term is defined where it is first filled, not only where used
+      and "as its bag" in _RULES["bat"]
+      and "never more than its six" in _RULES["bat"]
+      # and the model carves them out of the Rats' dice, as step 3 says
+      and "for want in TYRANT_BAG:" in _satr,
+      "book %s vs TYRANT_BAG %s"
+      % (sorted(_bag_book), sorted(_brev["TYRANT_BAG"])))
+
 # AND THE BOOK STILL GAVE A RAT THE MODIFICATIONS TO HOLD. The footer came
 # off all six cards on 2026-12-11 and _nrj_loose above is what keeps it
 # off - but rules/nrj.html's Tier II table went on saying "Either a Rat or

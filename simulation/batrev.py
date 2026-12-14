@@ -1573,13 +1573,25 @@ BATTLE
       restores every figure published before today. Worth, on its own,
       +0.8 / -3.3 / -1.6 / +1.3 and |off| 2.3 -> 1.7.
 
-      STILL UNPRINTED, AND NOW LOAD-BEARING: the book says the bag holds
-      six dice and never says WHICH six, or where they come from. The
-      two purple, two blue, one green, one yellow above is this module's
-      invention, shared only with the frozen lab, and while the prefix
-      was in force its last two entries could not matter. Under the
-      printed draw every entry matters to every attack. That is a rules
-      question and it is NOT answered here - see HANDOFF.md.
+      WHICH SIX, ANSWERED 2026-12-14 BY READING THE BOOK AGAIN. The
+      paragraph that stood here said the book never says which six dice
+      the bag holds and that the two purple, two blue, one green, one
+      yellow was this module's invention. BOTH FALSE. rules/bat.html
+      "Setting up the fight" step 3 prints "give 2 Purple, 2 Blue, 1
+      Green and 1 Yellow to the old Tyrant", carved out of the Rats'
+      combined pool - the exact multiset of TYRANT_BAG, which start_battle
+      has always taken from the Rats' own dice. check_app_sync.py parses
+      that sentence now and compares it with this list.
+
+      The claim got here because every search was for the word "bag",
+      and step 3 named six dice without naming the container. One word
+      in the book closes that; the search habit is the lesson. A grep
+      for the TERM finds the step that USES it, not the step that
+      BUILDS it, and the building step is the one that holds the data.
+
+      Still open, one step down and recorded in HANDOFF.md: the printed
+      SHORTAGE procedure takes a banished die of the short colour, and
+      the code above takes the best remaining colour instead.
 
   R50 THE THREE COLOUR-KEYED DEFENCE CARDS, 2026-12-13, which R48 asked
       for by name. Six Defense cards exist; three reduce a flat amount

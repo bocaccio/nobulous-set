@@ -1747,15 +1747,31 @@ Each of these only appears a few turns in.
   Not re-derived: R49 is a bug fix, not a calibration. **Re-measure the
   Note price before the next statement about what a Note costs.**
 
-- **AND THE BOOK STILL DOES NOT SAY WHICH SIX DICE ARE IN THAT BAG. OPEN,
-  2026-12-13.** It names the bag once, in the retaliation step, and never
-  says how it is formed. The two purple / two blue / one green / one
-  yellow is `batrev`'s invention, shared only with the frozen lab, which
-  owns no rule. While the prefix was in force its last two entries could
-  not matter; under the printed draw every entry is read by every attack.
-  **This is a rules question and it is not answered.** It wants a line in
-  `rules/bat.html`'s battle setup, and whatever that line says should be
-  what `TYRANT_BAG` holds.
+- **THE BOOK DOES SAY WHICH SIX DICE ARE IN THAT BAG, AND YESTERDAY'S
+  NOTE SAYING IT DOES NOT IS RETRACTED. 2026-12-14.** `rules/bat.html`
+  "Setting up the fight" step 3 has always printed **"give 2 Purple, 2
+  Blue, 1 Green and 1 Yellow to the old Tyrant"**, carved out of the Rats'
+  combined pool - the exact multiset `TYRANT_BAG` holds and `start_battle`
+  has always taken from the Rats' dice. No design decision was open, no
+  composition needed measuring, and nothing in the ladder moves.
+  `check_app_sync.py` parses that sentence against the list now, both
+  ways round, so neither side can drift alone.
+  **Why it took a day:** every search was for the word **"bag"**. The
+  retaliation step says "the bag"; step 3 handed over six dice and never
+  named the container, so the one place that says WHICH six matched no
+  search and the conclusion was that no place did. Step 3 says "as its
+  bag" now - three words, no rule changed. **A grep for a term finds the
+  step that uses it, not the step that builds it, and the building step
+  holds the data.**
+
+- **THE SHORTAGE PROCEDURE IS THE PART THAT IS ACTUALLY OPEN. 2026-12-14.**
+  Step 3's second sentence says that if a colour is short - borrowing
+  banished too many of them - you take dice **of that colour from the
+  banished set**. `batrev.start_battle` instead takes the best remaining
+  colour by EV, which is a different bag and a slightly harder Tyrant.
+  It bites only when borrowing banished more than two of one colour, so
+  it is rare rather than wrong-every-game, and fixing it is a behaviour
+  change that wants a dial and a re-measure. **Not done.**
 
 - **THE THREE COLOUR-KEYED DEFENSE CARDS ARE MODELLED, which R48 asked for
   by name. 2026-12-13.** Chromatic Plating (Blue+Green), Reactive Shell

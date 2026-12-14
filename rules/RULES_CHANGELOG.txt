@@ -1,3 +1,14 @@
+2026-12-14  THE BAG WAS NEVER UNPRINTED
+  BAT setup step 3 now ends "to the old Tyrant as its bag" - three words,
+  no rule changed. The six dice it hands over (2 Purple, 2 Blue, 1 Green,
+  1 Yellow, carved from the Rats' combined pool) were already the only
+  statement of the bag's composition in the game, and a note added to
+  bat.html yesterday claimed the book never made one. Retracted there, in
+  simulation/batrev.py's R49 and in HANDOFF.md. The claim stood because
+  every search was for the word "bag", which step 3 did not use; naming it
+  there closes the gap, and check_app_sync.py now parses the sentence
+  against TYRANT_BAG so neither side can drift alone. No number moves.
+
 2026-12-13  THE TYRANT WAS NEVER ROLLING ITS OWN BAG
             (simulation/batrev.py, simulation/coverage.py,
              generator/check_app_sync.py, rules/bat.html comment only,
