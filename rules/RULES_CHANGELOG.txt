@@ -1,3 +1,86 @@
+2026-12-13  WHAT A RETAINED SPLICE CAN ACTUALLY DO
+            (rules/bat.html, simulation/coverage.py,
+             generator/check_app_sync.py, simulation/batrev.py docstring,
+             HANDOFF.md; no card changed, no figure moved)
+Pulled on the loose end left by the Piercing Horn change the same day,
+which flagged six Defense Splices that do nothing in the old Tyrant's
+hands. It is not six, it is SIXTEEN OF TWENTY-FOUR, and nothing in this
+repository was counting any of it.
+
+THE BOOK PROMISED MORE THAN THE DECK CAN DELIVER. The retaliation step
+said "A Splice that survived applies its effect as well". Eleven of the
+sixteen Splices and five of the eight Specimens are written for the hand
+that holds dice, a Health track and a recovery step - committing or
+rolling your own dice, recovering, +1 STR, reducing incoming damage - and
+the old Tyrant has none of those. Only five can act on the Rats at all,
+and every one is a damage adder: Serrated Claws, Reinforced Jaw, Piercing
+Horn, Titanium-Toothed Mole, Voltaic Mantis. That is exactly
+batrev.SPLICE_DAMAGE, which is why it has five entries and no Defense
+card. Three more could act in print and are modelled nowhere: Tripwire
+Tendons, Evasive Reflexes and Ghost Gecko.
+
+THE DEFENSE SIX NEEDED A RULING AND NOT A SHRUG. A surviving Splice
+STAYS EXPOSED and is attacked again next round, so "reduce incoming
+damage by 2" had a live reading the book neither granted nor denied: the
+next blow against it. Measured at 3,000 games a cell on the great third,
+against a shipped 70.3 / 54.8 / 36.5 / 18.5:
+
+  the reduction arms once the card has survived a blow
+    the three flat cards     -1.2   -3.3   +0.1   -0.4
+    all six Defense cards    -1.8   -4.0   -0.8   +1.5
+  the card is simply tougher, from the first blow
+    the three flat cards     -9.7  -15.0   -4.2   -3.8
+    all six Defense cards   -30.9  -27.6  -20.5   -9.8
+
+The same card text, read two ways, differs by up to twenty points at a
+rung - the trigger is worth more than the rule. So the book denies it
+outright: a Splice's effect applies to this attack "if it has one that
+can act on you", and "a Splice's own damage reduction never defends it,
+however many blows it has turned aside. Soaking is a graft's job." The
+shipped ladder is the one the figures were measured through, and no dial
+was added because there is no behaviour to restore.
+
+NOT TAKEN, AND PRICED SO IT CAN BE. The mild reading costs about a point
+on average and would move BAT's |off| from 2.3 to 1.9 or 1.6. Against it:
+it is a NEW RULE rather than a reading of an old one; it adds a state to
+the battle that the Armor section's "neither kind chips" reads against;
+and three of the six Defense cards are colour-keyed and modelled nowhere,
+so half the category would ship unmeasured. Model Chromatic Plating,
+Reactive Shell and Prismatic Tortoise first if it is ever wanted.
+
+AND COVERAGE HAD BEEN CERTIFYING 24 OF 24. Both BAT part claims read
+`sum(1 for t in bat.UPGRADE_EFFECTS if t != NO_EFFECT)` - non-zero tuples
+in the RETIRED module, the len()-of-a-card-table shape AGENTS.md names -
+while batrev implements five and three AND SAID SO in its own OMITTED
+list two screens above. Two files disagreeing in writing, for weeks. Both
+claims now count through batrev's own predicate and assert the three
+call sites that read its tables, so neither a name in UPGRADE_NAMES nor a
+tuple in bat.py can satisfy them. They read 5 of 16 and 3 of 8, and the
+set's headline moved from "2 of 274 printed card effects are not
+modelled" to 18 of 274.
+
+THAT IS THE THIRD TIME THIS SHAPE HAS BEEN CAUGHT - the Research Notes on
+2026-12-11, the Rat abilities before them - and the first time it was
+found by asking a question about the CARDS rather than auditing the
+claim. The question was "do these six do anything?", and the answer
+should have come from coverage.py and could not have.
+
+NOT TOUCHED, and said here so it is not found again as news:
+
+  * NO CARD TEXT CHANGED. The sixteen are not defective cards; they are
+    cards whose text belongs to the side that usually holds them. A
+    Splice is fought over in the lab, and losing one should sting
+    because the old Tyrant gets its Value and its dice, not because it
+    gets your recovery step.
+  * THE GRAFT SIDE IS UNTOUCHED AND IS WHERE A DEFENSE CARD EARNS ITS
+    KEEP: graft_soak subtracts before the threshold check, so Thickened
+    Hide, Layered Carapace and Ironback Beetle do defend the
+    Prototyrant. The colour-keyed three do not, there either.
+  * "EITHER USE THE EXPOSED GRAFT'S EFFECT OR COMMIT RED" is an
+    attack-time choice in the book, while graft_soak is applied
+    automatically on defence. That mismatch is older than this change
+    and was left alone.
+
 2026-12-13  THE DEFENSE UPGRADE PIERCING HORN COULD NOT BYPASS
             (generator/build_bat.py, generator/check_app_sync.py,
              rules/bat.html, simulation/coverage.py,

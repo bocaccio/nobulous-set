@@ -1675,6 +1675,75 @@ check("  ...and Piercing Horn's bypass is decided, not exempted",
       and _brev["SPLICE_DAMAGE"]["Piercing Horn"] == 2,
       "Piercing Horn, its note and its price did not move together")
 
+# WHAT A RETAINED SPLICE CAN DO, PINNED FROM BOTH ENDS (R48, 2026-12-13).
+# The book promised that a surviving Splice applies its effect, and sixteen
+# of the twenty-four cannot fire in the old Tyrant's hands: they are
+# written for the side that holds dice, a Health track and a recovery step.
+# The six Defense cards were the ones needing a RULING rather than a shrug,
+# because a surviving Splice stays exposed and is attacked again, so
+# "reduce incoming damage" had a live reading worth -1.2/-3.3/+0.1/-0.4 on
+# the mild trigger and -9.7/-15.0/-4.2/-3.8 on the hard one. The book
+# denies it; this holds the denial against the model that assumes it.
+#   THE NAMES COME FROM THE GENERATOR AND THE NUMBERS FROM batrev, so
+# neither file can drift alone, and no card is listed here by hand.
+_bdmg, _bsoak = _brev["GRAFT_DAMAGE"], _brev["GRAFT_SOAK"]
+_bspl = _brev["SPLICE_DAMAGE"]
+_sp_names = [_u[0] for _u in _gbat["UPGRADES"]] + [_s[0] for _s in
+                                                   _gbat["SPECIMENS"]]
+_sp_text = dict([(_u[0], _u[3]) for _u in _gbat["UPGRADES"]]
+                + [(_s[0], _s[2]) for _s in _gbat["SPECIMENS"]])
+_wall_live = [_n for _n in _sp_names if _n in _bspl]
+_def_names = [_u[0] for _u in _gbat["UPGRADES"] if "Defense" in _u[1]]
+_def_names += [_s[0] for _s in _gbat["SPECIMENS"] if "Defense" in _s[1]]
+check("no Defense card can soak for the old Tyrant, and the book says so",
+      len(_def_names) == 6
+      and not [_n for _n in _def_names if _n in _bspl]
+      # the assignment form only: R47 and R48 both name these tables in
+      # prose to say they do not exist, which a bare substring would read
+      # as the table itself.
+      and "SPLICE_SOAK = " not in _satr and "WALL_SOAK = " not in _satr
+      and "damage reduction never defends it" in _RULES["bat"]
+      and "if it can act on you" in _RULES["bat"],
+      "a Defense card soaks on the wall, or the book stopped denying it")
+# AND ONLY DAMAGE ADDERS REACH THE RATS, which is the general form of it:
+# SPLICE_DAMAGE is the whole of what a retained Splice does, and every name
+# in it that is a Splice or Specimen is one that prints added damage.
+check("  ...and the five that DO act on the Rats are the damage adders",
+      sorted(_wall_live) == ["Piercing Horn", "Reinforced Jaw",
+                             "Serrated Claws", "Titanium-Toothed Mole",
+                             "Voltaic Mantis"]
+      and all("damage" in _sp_text[_n] for _n in _wall_live),
+      "SPLICE_DAMAGE stopped being the damage adders and nothing else")
+# AND COVERAGE COUNTS THE MODEL OF RECORD, NOT THE RETIRED ONE. Both BAT
+# part claims counted non-zero tuples in bat.py until 2026-12-13 and read
+# 16 of 16 and 8 of 8 while batrev implements five and three. The numbers
+# are recomputed here from batrev's own tables against the generator's own
+# names, so a claim edited to agree with itself still fails.
+_cov = text("simulation/coverage.py")
+_cov_up = len([_u[0] for _u in _gbat["UPGRADES"]
+               if _u[0] in _bdmg or _u[0] in _bsoak])
+_cov_sp = len([_s[0] for _s in _gbat["SPECIMENS"]
+               if _s[0] in _bdmg or _s[0] in _bsoak])
+check("coverage counts BAT's parts in the model of record, not the retired one",
+      (_cov_up, _cov_sp) == (5, 3)
+      and 'Claim("BAT", "Splices", 5,' in _cov
+      and 'Claim("BAT", "Specimens", 3,' in _cov
+      and "splice_faces(bat.UPGRADE_NAMES)" in _cov
+      and "splice_faces(bat.SPECIMEN_NAMES)" in _cov
+      and "bat.UPGRADE_EFFECTS if t != bat.NO_EFFECT" not in _cov
+      and "bat.SPECIMEN_EFFECTS if t != bat.NO_EFFECT" not in _cov
+      # AND splice_faces STILL ASSERTS THE THREE CALL SITES. Gutting one
+      # of its reads() to True was the single mutation of 2026-12-13 that
+      # neither gate caught: the claim would then count dict keys alone,
+      # which is the shape the repoint was FOR. Each string has to be in
+      # both files - batrev because it must still do the read, coverage
+      # because it must still require it.
+      and all(_r in _cov and _r in _satr for _r in (
+          "dmg += graft_damage(graft.name)",
+          "hits = max(0, hits - graft_soak(graft.name))",
+          "hits += splice_damage(splice.name)")),
+      "a BAT part claim drifted from batrev's tables, or went back to bat.py")
+
 # AND THE BOOK STILL GAVE A RAT THE MODIFICATIONS TO HOLD. The footer came
 # off all six cards on 2026-12-11 and _nrj_loose above is what keeps it
 # off - but rules/nrj.html's Tier II table went on saying "Either a Rat or

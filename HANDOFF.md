@@ -1700,6 +1700,33 @@ Each of these only appears a few turns in.
   `batrev_*.txt` logs in the repository root are untracked working notes, not
   committed results.
 
+- **SIXTEEN OF BAT'S TWENTY-FOUR SPLICES AND SPECIMENS PRINT AN EFFECT
+  THAT CANNOT FIRE IN THE OLD TYRANT'S HANDS, and the book now says so.
+  2026-12-13.** It promised "A Splice that survived applies its effect as
+  well"; eleven Splices and five Specimens are written for the side that
+  holds dice, a Health track and a recovery step. Only five can act on the
+  Rats and every one is a damage adder, which is exactly `SPLICE_DAMAGE`.
+  The **six Defense cards** needed a ruling rather than a shrug, because a
+  surviving Splice stays exposed and is attacked again, so "reduce incoming
+  damage" had a live reading: the next blow. **The trigger is worth more
+  than the rule** - arming it after a bounce costs **-1.2/-3.3/+0.1/-0.4**,
+  arming it from the first blow **-9.7/-15.0/-4.2/-3.8**, and all six
+  Defense cards from the first blow **-30.9/-27.6/-20.5/-9.8**. The book
+  denies it; no dial was added, because there is no behaviour to restore.
+  **The mild reading is priced and NOT taken** - it would move |off| from
+  2.3 to 1.9, but it is a new rule, it fights the Armor section, and three
+  of the six Defense cards are colour-keyed and modelled nowhere. Model
+  those three first if it is ever wanted. See `batrev`'s R48.
+
+- **`coverage.py` was certifying BAT's parts off the RETIRED module and
+  read 24 of 24; it reads 5 of 16 and 3 of 8 now, and the set's headline
+  moved from 2 of 274 unmodelled to 18 of 274. 2026-12-13.** Both claims
+  counted non-zero five-slot tuples in `bat.py` - the len()-of-a-card-table
+  shape AGENTS.md warns about - while `batrev`'s own OMITTED list declared
+  the gap in writing. Third instance of this shape after the Research Notes
+  and the Rat abilities, and the first found by asking about the cards
+  rather than auditing the claim.
+
 - **NO printed BAT string says "Upgrade" for the card that soaks a hit any
   more. Closed 2026-12-13**, the last of three. Piercing Horn printed
   "bypass one Defense Upgrade" and needed a **battle decision rather than a

@@ -1471,6 +1471,67 @@ BATTLE
       renamed card cannot satisfy it, and with the +2 held in BOTH damage
       tables, since the card acts from either side of the lab.
 
+  R48 WHAT A RETAINED SPLICE CAN ACTUALLY DO, 2026-12-13, found by
+      pulling on R47's loose end. rules/bat.html said "A Splice that
+      survived applies its effect as well", and SIXTEEN OF THE
+      TWENTY-FOUR Splices and Specimens cannot fire on that side of the
+      table at all. Eleven Splices and five Specimens are written for the
+      hand that holds dice, a Health track and a recovery step; the old
+      Tyrant has none of those. Only five can act on the Rats, and every
+      one of them is a damage adder - Serrated Claws, Reinforced Jaw,
+      Piercing Horn, Titanium-Toothed Mole, Voltaic Mantis - which is
+      exactly SPLICE_DAMAGE and why that table has five entries and no
+      Defense card in it. Three more could act in print and are not
+      modelled: Tripwire Tendons, Evasive Reflexes and Ghost Gecko, which
+      tax the Rats' dice or their next attack.
+
+      THE DEFENSE SIX NEEDED A RULING AND NOT A SHRUG, which is what
+      separates them from the other ten. A surviving Splice STAYS EXPOSED
+      - battle_round reads self.splices[0] and only pop(0) on a break - so
+      it is attacked again next round, and "reduce incoming damage by 2"
+      has a live reading the book did not deny: the next blow against it.
+      Measured on a patched copy of this module, 3,000 games a cell, hero
+      on, great third, against a shipped 70.3 / 54.8 / 36.5 / 18.5:
+
+        arm                                Easy   Stand    Hard   Nobul
+        the reduction arms once it has survived a blow
+          the three flat cards             -1.2    -3.3    +0.1    -0.4
+          all six Defense cards            -1.8    -4.0    -0.8    +1.5
+        the card is simply tougher, from the first blow
+          the three flat cards             -9.7   -15.0    -4.2    -3.8
+          all six Defense cards           -30.9   -27.6   -20.5    -9.8
+
+      THE SAME CARD TEXT, READ TWO WAYS, DIFFERS BY UP TO TWENTY POINTS AT
+      A RUNG. The trigger is worth more than the rule. So the book now
+      denies it outright - "a Splice's own damage reduction never defends
+      it, however many blows it has turned aside" - and the shipped ladder
+      is the one the figures were measured through. Nothing changed here:
+      there is no WALL_SOAK dial, because there is no behaviour to restore.
+
+      NOT TAKEN, AND PRICED SO IT CAN BE. The mild reading costs about a
+      point on average and would move BAT's |off| from 2.3 to 1.9 or 1.6.
+      Three things argue against taking it on this pass: it is a NEW RULE
+      and not a reading of an old one; it adds a state to the battle that
+      the Armor section's "neither kind chips" reads against; and three of
+      the six Defense cards are colour-keyed and modelled nowhere, so half
+      the category would ship unmeasured. Model Chromatic Plating,
+      Reactive Shell and Prismatic Tortoise first if this is ever wanted.
+      The harness is scratch work, not committed; its whole content is the
+      four lines of the table above plus the trigger, and rebuilding it is
+      a patched copy of this file with a per-Splice bounce flag.
+
+      AND NOTHING WAS COUNTING ANY OF THIS. coverage.py read BAT Splices
+      and Specimens as `sum(1 for t in bat.UPGRADE_EFFECTS if t !=
+      NO_EFFECT)` - non-zero tuples in the RETIRED module - and so
+      certified 16 of 16 and 8 of 8 while the OMITTED list below said the
+      conditional clauses are not modelled. Both are repointed at this
+      module and read 5 of 16 and 3 of 8; the set's headline moved from
+      "2 of 274 printed card effects are not modelled" to 18 of 274. That
+      is the third time the same shape has been caught - the Research
+      Notes on 2026-12-11 and the Rat abilities before them - and the
+      first time it was found by asking a question about the CARDS rather
+      than auditing the claim.
+
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
     2026-12-11, and coverage.py asserts a call site for each of them in
@@ -1494,6 +1555,11 @@ OMITTED CARD TEXT, declared rather than quietly dropped
     and damage-reduction table in GRAFT_DAMAGE / SPLICE_DAMAGE. The
     conditional ones (colour-contingent damage, reroll and recovery riders,
     "remove a success from the opponent's next attack") are not modelled.
+    COUNTED AT LAST, 2026-12-13: that is eleven of the sixteen Splices and
+    five of the eight Specimens, and coverage.py says so by name since
+    R48. It had certified 24 of 24 off the retired module while this very
+    bullet declared the gap, which is the two files disagreeing in
+    writing for weeks.
   * Diagnostic Trial's look at the next Experiment: the policy has no
     lookahead to spend it on, as in bat.py.
   * Containment Failure's optional Target reduction is declined always.

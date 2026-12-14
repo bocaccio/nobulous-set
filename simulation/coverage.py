@@ -135,6 +135,27 @@ def reads(module, text):
     return 1 if text in inspect.getsource(module) else 0
 
 
+def splice_faces(names):
+    """BAT parts whose printed battle effect the MODEL OF RECORD applies.
+
+    A name counts when batrev.py holds a number for it in one of the tables
+    the attack reads, AND those three reads are still in batrev's source.
+    Being listed in UPGRADE_NAMES satisfies neither half - and nor does a
+    non-zero five-slot tuple beside the name in RETIRED bat.py, which is
+    exactly what these two claims counted until 2026-12-13.
+
+    has_modelled_text is batrev's own predicate and it goes through
+    mod_text, so a Modification switched off by MOD_TEXT drops out here
+    too rather than being certified by a dict key.
+    """
+    live = (reads(batrev, "dmg += graft_damage(graft.name)")
+            and reads(batrev, "hits = max(0, hits - graft_soak(graft.name))")
+            and reads(batrev, "hits += splice_damage(splice.name)"))
+    if not live:
+        return -1                      # fails the claim, loudly
+    return sum(1 for n in names if batrev.has_modelled_text(n))
+
+
 def task_faces(face):
     """NAP Tasks whose printed face has a branch that acts on it.
 
@@ -292,10 +313,49 @@ CLAIMS = [
           note="committing Blue buys a look at the next Experiment and the "
                "policy has no lookahead to spend it on; declared in "
                "bat.UNMODELLED_EXP"),
-    Claim("BAT", "Splices", 16,
-          lambda: sum(1 for t in bat.UPGRADE_EFFECTS if t != bat.NO_EFFECT)),
-    Claim("BAT", "Specimens", 8,
-          lambda: sum(1 for t in bat.SPECIMEN_EFFECTS if t != bat.NO_EFFECT)),
+    # BAT SPLICES AND SPECIMENS, REPOINTED AT THE MODEL OF RECORD
+    # 2026-12-13, and the headline number moved with them. Both claims read
+    # `sum(1 for t in bat.UPGRADE_EFFECTS if t != NO_EFFECT)` until that
+    # day - a count of non-zero tuples in the RETIRED module, the
+    # len()-of-a-card-table shape AGENTS.md names - and so certified 16 of
+    # 16 and 8 of 8 while batrev.py implements five and three AND SAYS SO
+    # IN ITS OWN OMITTED LIST, two screens above. Same defect as the
+    # Research Notes (2026-12-11) and the Rat abilities before them: a
+    # claim about bat.py had stopped being a claim about anything a player
+    # can read. It was found from the other end this time, by asking why
+    # six Defense cards do nothing in the old Tyrant's hands and finding
+    # that nothing in this file had ever said they do nothing in his
+    # either.
+    Claim("BAT", "Splices", 5,
+          lambda: splice_faces(bat.UPGRADE_NAMES),
+          gaps=["Capacitor Muscles", "Spring-Loaded Legs", "Prehensile Tail",
+                "Tripwire Tendons", "Evasive Reflexes", "Chromatic Plating",
+                "Reactive Shell", "Acute Hearing", "Predatory Focus",
+                "Rapid Metabolism", "Neural Overclock"],
+          note="FIVE OF SIXTEEN. batrev reduces a part's battle text to a "
+               "flat damage number or a flat soak, so what it holds is "
+               "Serrated Claws, Reinforced Jaw and Piercing Horn for damage "
+               "and Thickened Hide and Layered Carapace for soak. The "
+               "eleven gaps are the conditional and colour-keyed clauses "
+               "batrev's OMITTED list has always declared: a die committed "
+               "or rolled, a success removed, a die the opponent exhausts, "
+               "recovery, and two Defense cards keyed to colours. ACUTE "
+               "HEARING AND PREDATORY FOCUS ARE A RULE GAP AND NOT A "
+               "POLICY ONE - they grant +1 STR, and the battle's second "
+               "Strategy roll is itself an omission batrev declares, so "
+               "there is nothing in the battle for a STR to add to"),
+    Claim("BAT", "Specimens", 3,
+          lambda: splice_faces(bat.SPECIMEN_NAMES),
+          gaps=["Blink Hare", "Ghost Gecko", "Prismatic Tortoise",
+                "Echo Bat", "Regenerator Newt"],
+          note="THREE OF EIGHT, by the same predicate: Titanium-Toothed "
+               "Mole and Voltaic Mantis for damage, Ironback Beetle for "
+               "soak. Ghost Gecko removes successes, Blink Hare rolls "
+               "exhausted dice, Echo Bat grants STR, Regenerator Newt "
+               "recovers and Prismatic Tortoise is colour-keyed - none of "
+               "which the flat reduction carries into batrev. Every "
+               "Specimen is Value 5 and that is modelled, so a Specimen is "
+               "never INERT; what is missing is its printed clause"),
     # THE SEVEN ARE FIVE RIDERS AND TWO CARDS THAT PRINT NO RULE, rewritten
     # 2026-12-03. This claim was `lambda: bat.ATTACK_COUNT` until then - a
     # literal 7 assigned in the RETIRED module, which cannot fail for any
@@ -700,8 +760,10 @@ CLAIMS = [
 # ---------------------------------------------------------------------------
 FIDELITY = [
     ("BAT", "Splices / Specimens / Modifications",
-     "every effect becomes a five-slot tuple, so a CONDITIONAL effect is "
-     "modelled as its payoff with the condition always met: Serrated Claws "
+     "every effect becomes a flat damage number or a flat soak - a "
+     "five-slot tuple in retired bat.py, two dicts in batrev - so a "
+     "CONDITIONAL effect is modelled as its payoff with the condition "
+     "always met: Serrated Claws "
      "\"+1 damage from each Blue or Green basic hit\" is a flat +1, "
      "Reinforced Jaw \"+2 if at least one Purple hit is applied\" a flat "
      "+2, and its condition is met in 80.7% of real attacks. The tap is "

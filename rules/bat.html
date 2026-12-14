@@ -387,7 +387,8 @@ Set aside the Wake&#8209;Up card.</p>
   <li>It draws dice equal to <b>the exposed Splice&rsquo;s Value</b> &mdash; never more than its six &mdash;
       at random, without looking, rolls them, then returns them to the bag. <b>A Splice you destroyed this
       round still sets that number</b>, but its printed effect does not fire. A Splice that survived applies
-      its effect as well.</li>
+      its effect too, <b>if it can act on you</b>: most are written for your own side and do nothing
+      here.</li>
   <li>The <b>exposed graft defends</b>, whether or not you attacked with it. If the attack <b>meets or
       exceeds its Value</b> that graft is destroyed &mdash; discard it, and it is gone for the rest of the
       game. If it holds, it cycles back into the Prototyrant&rsquo;s pile. Only damage with no graft to
@@ -396,12 +397,72 @@ Set aside the Wake&#8209;Up card.</p>
 <p>Destroy the old Tyrant&rsquo;s last Splice to win. It wins if the Prototyrant&rsquo;s Health reaches
 <b>0</b>, or if its last Splice is still standing when the rounds run out; either way you replay BAT.</p>
 
+<!--
+   2026-12-13 WHAT A RETAINED SPLICE CAN ACTUALLY DO, and why the
+   ruling ended up in the Armor box. 'A Splice that survived applies its effect as well'
+   promised twenty-four cards' worth of effects and SIXTEEN OF THEM
+   CANNOT FIRE on that side of the table: eleven Splices and five
+   Specimens are written for the hand that holds dice, a Health track
+   and a recovery step, and the old Tyrant has none of those. Only
+   five can act on the Rats at all - Serrated Claws, Reinforced Jaw,
+   Piercing Horn, Titanium-Toothed Mole and Voltaic Mantis, every one
+   of them a damage adder - plus Tripwire Tendons, Evasive Reflexes
+   and Ghost Gecko, which tax your dice or your next attack and are
+   not modelled.
+
+   THE DEFENSE SIX ARE THE ONES THAT NEEDED A RULING rather than a
+   shrug, because a surviving Splice STAYS EXPOSED and is attacked
+   again next round. 'Reduce incoming damage by 2' therefore has a
+   live reading the book did not deny: the next blow against it. And
+   the two readings are not close. Measured at 3,000 games a cell on
+   the great third, against a shipped 70.3 / 54.8 / 36.5 / 18.5:
+
+     the reduction arms once the card has survived a blow
+       the three flat cards    -1.2  -3.3  +0.1  -0.4
+       all six Defense cards   -1.8  -4.0  -0.8  +1.5
+     the card is simply tougher, from the first blow
+       the three flat cards    -9.7 -15.0  -4.2  -3.8
+       all six Defense cards  -30.9 -27.6 -20.5  -9.8
+
+   The SAME card text, read two ways, differs by up to twenty points
+   at a rung. That is what a rulebook is for, so the book denies it
+   outright and the ladder is the one the figures were measured
+   through.
+
+   IT COST TWO SENTENCES AND IT NEARLY COST A PAGE. The first draft
+   put the whole ruling in the retaliation bullet and BAT built at
+   FOUR pages; the second got the body back onto three and left the
+   footer alone on a fourth, which build.py reports in its own words -
+   'the footer breaks to page 4 and is alone on it' - and tells you to
+   find the room here rather than shave .foot. The room was in this
+   box: 'A Splice stands until a big enough hit lands; a graft is
+   destroyed the moment a big enough attack finds it and never comes
+   back' said twice what the sentence before it says once. So the
+   ruling sits where armor is DEFINED, which is where it belonged, and
+   the retaliation bullet keeps only the half that is about acting on
+   the Rats. Net change to the page: shorter.
+
+   NOT TAKEN, AND PRICED SO IT CAN BE: the mild reading costs about a
+   point on average and would bring BAT's |off| from 2.3 to 1.9 or
+   1.6. It is a NEW RULE and not a reading of an old one, it adds a
+   state to the battle that the Armor section's 'neither kind chips'
+   reads against, and three of the six Defense cards are colour-keyed
+   and unmodelled - so half the category would ship unmeasured. Model
+   Chromatic Plating, Reactive Shell and Prismatic Tortoise first if
+   this is ever wanted.
+
+   NO MEASUREMENT BELONGS IN THIS FILE, hence none above in figures
+   the parser reads - check_app_sync refuses a percentage anywhere in
+   a rulebook, comments included. The table above is deltas, the
+   shipped row is in simulation/batrev.py's R48, and the harness is
+   recorded there too.
+-->
 <h3>Armor</h3>
 <div class="box">
   <span class="lbl">Two kinds of armor</span>
-  <b>Neither kind chips.</b> A Splice must be met in one blow or it takes nothing; a graft stops an attack
-  dead whatever the blow was worth. A Splice stands until a big enough hit lands; a graft is <b>destroyed the
-  moment a big enough attack finds it</b> and never comes back.
+  <b>Neither kind chips.</b> A Splice must be met in one blow or it takes nothing, and <b>its own
+  damage reduction never defends it</b>; a graft stops an attack dead whatever the blow was worth, and
+  the moment a big enough one finds it, it is <b>gone for good</b>.
 </div>
 
 <h2>Carrying BAT forward</h2>
