@@ -398,6 +398,36 @@ Set aside the Wake&#8209;Up card.</p>
 <b>0</b>, or if its last Splice is still standing when the rounds run out; either way you replay BAT.</p>
 
 <!--
+   2026-12-13 THIS BOOK NEVER SAYS WHICH SIX DICE ARE IN THAT BAG, and
+   as of today that matters. OPEN QUESTION, NOT A RULING - nothing in
+   the prose above or below was changed for it.
+
+   The step above is the only place the bag appears. It says the Tyrant
+   draws from it "at random, without looking" and caps the draw at "its
+   six", and it never says how those six are chosen or where they come
+   from. simulation/batrev.py invents them - two purple, two blue, one
+   green, one yellow, carved out of the Rats' dice - and the frozen lab
+   carries the same six, which is not a second source: the lab owns no
+   rule.
+
+   Until today it could not have mattered. batrev was taking the FIRST
+   `draws` of that list in order rather than drawing at random, and no
+   wall part has a Value above 5, so the sixth die was never rolled in
+   any figure this project published and the fifth almost never. Over
+   111,859 dice the bag came up purple 59.5, blue 40.5, green 0.0,
+   yellow 0.0 - two of its four colours never once. That is batrev's R49,
+   fixed there and not here, because THIS BOOK WAS ALREADY RIGHT.
+
+   Under the printed draw every entry in that bag is read by every
+   attack, and three Defense cards now key off the colours it yields
+   (batrev R50). So the composition wants a line in the battle setup
+   above, and whatever that line says should be what TYRANT_BAG holds.
+   It is not written here because it is a DESIGN decision and not a
+   transcription: six dice out of a seventeen-die pool is a choice about
+   how hard the Tyrant hits and in which colours, and the figures that
+   back the current ladder were all measured through the six above.
+-->
+<!--
    2026-12-13 WHAT A RETAINED SPLICE CAN ACTUALLY DO, and why the
    ruling ended up in the Armor box. 'A Splice that survived applies its effect as well'
    promised twenty-four cards' worth of effects and SIXTEEN OF THEM

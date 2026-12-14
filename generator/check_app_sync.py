@@ -960,8 +960,25 @@ def _plain(rel):
     player does: tags gone, entities resolved, whitespace flattened. Matching
     the raw HTML instead makes a check fail the moment a number is wrapped in
     <b>, which is a formatting change and not an error.
+
+    THE THREE BLOCKS BELOW COME OFF FIRST, added 2026-12-13, because a
+    PLAYER DOES NOT READ THEM EITHER and this function used to hand them
+    over. `<[^>]+>` eats from a "<" to the NEXT ">", and a stylesheet is
+    full of ">" - child selectors - so a style block came apart into
+    fragments at every one of them: some CSS survived, some vanished, and
+    so did the provenance notes this project writes in /* */ inside the
+    style block. Measured on rules/bat.html the day it was found, "margin"
+    and a whole paragraph of the Piercing Horn note were in here while
+    "padding" and ".foot" were not. That made every `in _RULES[...]` check
+    satisfiable BY A NOTE ABOUT the book instead of by the book, which is
+    the shape this file exists to stop - R47's own note names the string
+    its check looks for, so the two were one edit apart from agreeing with
+    each other and nothing else.
     """
     t = text(rel)
+    t = re.sub(r"<!--.*?-->", " ", t, flags=re.S)
+    t = re.sub(r"<style[^>]*>.*?</style>", " ", t, flags=re.S | re.I)
+    t = re.sub(r"<script[^>]*>.*?</script>", " ", t, flags=re.S | re.I)
     t = re.sub(r"<[^>]+>", "", t)
     for a, b in (("&#8209;", "-"), ("&mdash;", " - "), ("&ndash;", "-"),
                  ("&rsquo;", "'"), ("&lsquo;", "'"), ("&ldquo;", '"'),
@@ -973,6 +990,60 @@ def _plain(rel):
 
 _RULES = dict((g, _plain("rules/%s.html" % g))
               for g in ("bat", "nap", "aos", "nrj"))
+# AND NO BOOK HANDS ITS OWN NOTES TO A CHECK (2026-12-13). _plain leaked
+# fragments of the <style> block and of the /* */ provenance notes written
+# inside it, because the tag regex runs from a "<" to the next ">" and CSS
+# child selectors are full of ">". This walks every such note and refuses
+# to find any long word of it in the text the checks read as printed. It
+# is deliberately the WHOLE note and not a sentinel: a sentinel would have
+# to be planted, and the notes that leaked were ordinary prose nobody
+# thought of as a string.
+#   IT MATCHES RUNS OF WORDS AND NOT WORDS. Single words fail honestly -
+# "Prototyrant's" and "difficulty's" are in both a note and the printed
+# page, as they should be, and the first draft of this check reported
+# them. Eight consecutive words shared with a note is not a coincidence.
+_NOTE_RUN = 8
+_note_leak = []
+for _g in ("bat", "nap", "aos", "nrj"):
+    _raw = text("rules/%s.html" % _g)
+    _notes = re.findall(r"/\*(.*?)\*/", _raw, re.S)
+    _notes += [_m.group(1) for _m
+               in re.finditer(r"<!--(.*?)-->", _raw, re.S)]
+    for _note in _notes:
+        _ws = _note.split()
+        for _i in range(0, max(0, len(_ws) - _NOTE_RUN), 3):
+            _run = " ".join(_ws[_i:_i + _NOTE_RUN])
+            if _run in _RULES[_g]:
+                _note_leak.append("%s: %r" % (_g, _run[:52]))
+check("no rulebook's own notes reach the text a check reads as printed",
+      not _note_leak,
+      "; ".join(sorted(set(_note_leak))[:4]) + " (+%d more)"
+      % max(0, len(set(_note_leak)) - 4))
+# AND THE DETECTOR ABOVE HAS TEETH. Raising _NOTE_RUN past the longest note
+# turns that check into a tautology and nothing noticed when it was tried -
+# so the same scan runs against a DELIBERATELY UNSTRIPPED book, where the
+# answer has to be non-empty. This is the half a name cannot satisfy: it
+# fails if the strips are removed AND if the run length is inflated to hide
+# what they catch.
+_note_probe = []
+for _g in ("bat", "nap", "aos", "nrj"):
+    _raw = text("rules/%s.html" % _g)
+    _bare = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", _raw))
+    _notes = re.findall(r"/\*(.*?)\*/", _raw, re.S)
+    for _note in _notes:
+        _ws = _note.split()
+        for _i in range(0, max(0, len(_ws) - _NOTE_RUN), 3):
+            if " ".join(_ws[_i:_i + _NOTE_RUN]) in _bare:
+                _note_probe.append(_g)
+check("  ...and that check would still see a leak if one came back",
+      # the probe alone only goes blind once _NOTE_RUN passes the LONGEST
+      # note, and these notes run to hundreds of words - 400 still passed.
+      # So the dial is bounded here as well: eight words is the claim, and
+      # anything above a dozen is not a sensitivity setting, it is an off
+      # switch.
+      bool(_note_probe) and _NOTE_RUN <= 12,
+      "the detector finds nothing even in an unstripped book, or its run "
+      "length was raised past the point of proving anything")
 
 
 def _num(game, pattern, label):
@@ -1720,14 +1791,15 @@ check("  ...and the five that DO act on the Rats are the damage adders",
 # are recomputed here from batrev's own tables against the generator's own
 # names, so a claim edited to agree with itself still fails.
 _cov = text("simulation/coverage.py")
+_bcol = _brev["GRAFT_SOAK_COLORS"]
 _cov_up = len([_u[0] for _u in _gbat["UPGRADES"]
-               if _u[0] in _bdmg or _u[0] in _bsoak])
+               if _u[0] in _bdmg or _u[0] in _bsoak or _u[0] in _bcol])
 _cov_sp = len([_s[0] for _s in _gbat["SPECIMENS"]
-               if _s[0] in _bdmg or _s[0] in _bsoak])
+               if _s[0] in _bdmg or _s[0] in _bsoak or _s[0] in _bcol])
 check("coverage counts BAT's parts in the model of record, not the retired one",
-      (_cov_up, _cov_sp) == (5, 3)
-      and 'Claim("BAT", "Splices", 5,' in _cov
-      and 'Claim("BAT", "Specimens", 3,' in _cov
+      (_cov_up, _cov_sp) == (7, 4)
+      and 'Claim("BAT", "Splices", 7,' in _cov
+      and 'Claim("BAT", "Specimens", 4,' in _cov
       and "splice_faces(bat.UPGRADE_NAMES)" in _cov
       and "splice_faces(bat.SPECIMEN_NAMES)" in _cov
       and "bat.UPGRADE_EFFECTS if t != bat.NO_EFFECT" not in _cov
@@ -1741,8 +1813,67 @@ check("coverage counts BAT's parts in the model of record, not the retired one",
       and all(_r in _cov and _r in _satr for _r in (
           "dmg += graft_damage(graft.name)",
           "hits = max(0, hits - graft_soak(graft.name))",
-          "hits += splice_damage(splice.name)")),
+          "hits += splice_damage(splice.name)",
+          "hits = max(0, hits - color_soak(graft.name, rolled))")),
       "a BAT part claim drifted from batrev's tables, or went back to bat.py")
+
+# THE COLOUR-KEYED DEFENCE CARDS SOAK THE COLOURS THEY PRINT (R50,
+# 2026-12-13). Three of the six Defense cards reduce damage PER DIE of a
+# named colour, which no flat GRAFT_SOAK entry can hold, so they have a
+# table of their own. The colours are read back OUT OF THE CARD TEXT here
+# rather than listed, because the wrinkle is real: Chromatic Plating names
+# THREE colours and means two - "Yellow dice are unaffected" is a
+# clarification, and a check that scraped colour words would have put
+# yellow in the table and been wrong in the same direction as the card.
+_bcol_aff = dict(
+    (_n, set(_c for _sent in _sp_text[_n].split(".")
+             if "unaffected" not in _sent.lower()
+             for _c in ("purple", "blue", "green", "yellow")
+             if _c in _sent.lower()))
+    for _n in _bcol)
+_col_bad = []
+for _n in sorted(_bcol):
+    _spec = _bcol[_n]
+    if isinstance(_spec, int):
+        if _spec != 2 or "two colors of your choice" not in _sp_text[_n].lower():
+            _col_bad.append("%s: %r vs %r" % (_n, _spec, _sp_text[_n]))
+    elif set(_spec) != _bcol_aff[_n]:
+        _col_bad.append("%s: table %s vs text %s"
+                        % (_n, sorted(_spec), sorted(_bcol_aff[_n])))
+check("each colour-keyed Defence card soaks the colours its own card names",
+      len(_bcol) == 3
+      and sorted(_bcol) == ["Chromatic Plating", "Prismatic Tortoise",
+                            "Reactive Shell"]
+      and all(_n in _def_names for _n in _bcol)
+      and not _col_bad,
+      "; ".join(_col_bad) or "the colour table is not the three Defense cards")
+# AND NO CARD IS COUNTED TWICE. A flat entry and a colour entry would both
+# fire at the defence, which is the one way this table can silently double
+# a card's soak.
+check("  ...and none of them also holds a flat damage or soak entry",
+      not [_n for _n in _bcol
+           if _n in _bdmg or _n in _bsoak or _n in _bspl],
+      "a colour-keyed card is in a flat table as well")
+# THE DRAW THOSE CARDS READ (R49). bat.html prints "at random, without
+# looking", and batrev took the first `draws` of TYRANT_BAG in bag order
+# until 2026-12-13 - purple first, every time, and since no wall part has a
+# Value above 5 the yellow die was never rolled in any figure this project
+# published. A colour-keyed soak measured against that draw measures the
+# bug: Reactive Shell soaked 1.69 a time under it and 1.12 under the
+# printed rule, against Chromatic Plating's 0.88 and 1.03, though the two
+# cards name colour pairs of identical strength (5/6+2/6 and 4/6+3/6).
+# Without replacement, because the book caps the draw at the bag's own six.
+check("the Tyrant draws its dice the way the book says it does",
+      _brev["BAG_DRAW"] == "random"
+      and "at random, without looking" in _RULES["bat"]
+      and 'self.rng.sample(self.bag, draws) if BAG_DRAW == "random"' in _satr
+      and "self.bag[:draws]" in _satr          # the dial still restores it
+      # the Values come from the GENERATOR for Splices and from the card
+      # tables for the other two kinds; batrev imports both from bat.py.
+      and max([_u[2] for _u in _gbat["UPGRADES"]]
+              + [_bat["SPECIMEN_VALUE"]]
+              + _brev["MOD_VALUES"]) < len(_brev["TYRANT_BAG"]),
+      "BAG_DRAW drifted from the printed draw, or a part outgrew the bag")
 
 # AND THE BOOK STILL GAVE A RAT THE MODIFICATIONS TO HOLD. The footer came
 # off all six cards on 2026-12-11 and _nrj_loose above is what keeps it

@@ -1,3 +1,91 @@
+2026-12-13  THE TYRANT WAS NEVER ROLLING ITS OWN BAG
+            (simulation/batrev.py, simulation/coverage.py,
+             generator/check_app_sync.py, rules/bat.html comment only,
+             HANDOFF.md; NO rule, card or printed page changed - the
+             rulebook was already right and its PDF is byte-identical)
+Took R48's recommendation to model the three colour-keyed Defense cards
+first, and could not, because the draw they read was wrong.
+
+THE BOOK HAS ALWAYS SAID "AT RANDOM, WITHOUT LOOKING" and batrev took the
+first `draws` of TYRANT_BAG in bag order - purple, purple, blue, blue,
+green, yellow. No wall part has a Value above 5, so the sixth die was
+never rolled in any figure this project has published. Over 111,859 dice
+the bag came up purple 59.5, blue 40.5, green 0.0, yellow 0.0, against
+33/33/17/17 under the printed draw; the prefix also hit harder than the
+printed draw by 24.1 parts in a hundred of expected damage at Splice Value
+2, 17.2 at 3 and 13.8 at 4, which is every Splice in the game.
+
+NOT A DESIGN QUESTION, BECAUSE TWO OF THE THREE SOURCES ALREADY AGREED.
+playtest/dist/bat.js picks a random bag slot per die. Its draw is WITH
+replacement where the book's is without - "never more than its six" is a
+cap that only means anything if the dice leave the bag - so the frozen lab
+is slightly off too, but it reaches every colour and batrev did not. The
+lab owns no rule and is cited as corroboration, not as a source. Fixed to
+rng.sample; BAG_DRAW = "prefix" restores every earlier figure.
+
+AND THE THREE CARDS ARE DESIGNED EQUAL. Chromatic Plating takes Blue and
+Green, Reactive Shell takes Purple and Yellow: 4/6 + 3/6 against 5/6 +
+2/6, the same 7/6 expected hits a die. Under the prefix they soaked 0.88
+and 1.69. Under the printed draw, 1.03 and 1.12. So the bug had made one
+of them twice the other, and R50 cannot be measured without R49:
+
+  3,000 games a cell, hero on, great third
+  shipped: bag prefix, cards inert    70.3  54.8  36.5  18.5   |off| 2.3
+  R49 alone: drawn at random          71.1  51.5  34.9  19.8   |off| 1.7
+  R49+R50: random draw, cards live    72.6  52.7  38.1  20.8   |off| 1.3
+  R50 alone: prefix, cards live       73.6  52.5  34.0  17.1   |off| 3.5
+
+1.3 is the lowest BAT has measured and it clears the 2.1 bar, on seeds 11
+and 47 as well as 20. BUT peg.HOUSE IS BAT'S OWN HISTORICAL ROW, so that
+is BAT returning toward where it was measured and not an independent
+confirmation. The reason to take the change is that the book and the lab
+both print the rule; the ladder is the bonus and not the argument.
+
+COVERAGE: 7 of 16 Splices and 4 of 8 Specimens, the set 15 of 274
+unmodelled, down from 18. GRAFT_SOAK_COLORS is a table of its own because
+"by 1 each" is PER DIE and no flat entry can hold it.
+
+TWO THINGS LEFT OPEN, both named in HANDOFF.md and neither touched here:
+  * The book says the bag holds six dice and never says WHICH six. The
+    composition is batrev's invention. While the prefix was in force its
+    last two entries could not matter; now every entry is read by every
+    attack. That wants a line in the battle setup, and it is a DESIGN
+    decision - six dice out of seventeen is a choice about how hard the
+    Tyrant hits and in which colours.
+  * The Tier III row moved, 26.2 / 25.0 / 21.0 -> 28.4 / 25.8 / 18.8, so
+    claiming two Notes now costs 9.6 points where it cost 5.2. The 10.5
+    Note price was settled against the old battle and should be
+    re-measured before the next statement about what a Note costs.
+
+AND THE CHECKS WERE READING THE BOOKS' OWN NOTES AS THE BOOKS. Found
+because two of the clauses above ask whether a phrase is in the printed
+text. _plain() stripped markup with a single <[^>]+> pass, which runs from
+a "<" to the NEXT ">", and a stylesheet is full of ">" - so a <style>
+block came apart at every child selector and the provenance notes written
+in /* */ inside it survived into what every rulebook check reads as the
+printed page. On rules/bat.html that day, "margin" and a paragraph of the
+Piercing Horn note were in there while "padding" and ".foot" were not. Any
+"in _RULES[...]" check was therefore satisfiable BY A NOTE ABOUT THE BOOK,
+and R47's note names the string R47's check looks for. Comments, <style>
+and <script> come off first now, and a check walks every note and refuses
+to find eight consecutive words of it in the printed text - words alone
+fail honestly, since "Prototyrant's" belongs in both and the first draft
+said so. It carries a self-test too: raising that run length to 400 turned
+the whole check into a tautology and nothing noticed. No check had been
+relying on the leak, so the fix moved nothing else.
+
+MUTATION TESTED, 4 of 5, and the fifth is the useful one: removing the
+comment strip changes nothing TODAY, because no comment in any book
+currently contains a ">" and the tag regex eats a comment whole without
+one. The mutation that adds a ">" to a comment IS caught. The strip is
+insurance and the check is what makes the insurance real; the pair is
+recorded here rather than counted as 5 of 5.
+
+NOT TOUCHED: no card text, no rules prose, no sheet, no PDF. The one
+rulebook edit is an HTML comment recording the unprinted bag, and
+BAT_Rulebook.pdf rebuilt byte-identical. The lab's with-replacement draw
+is left as it is: playtest/dist/ is frozen and owns no rule.
+
 2026-12-13  WHAT A RETAINED SPLICE CAN ACTUALLY DO
             (rules/bat.html, simulation/coverage.py,
              generator/check_app_sync.py, simulation/batrev.py docstring,

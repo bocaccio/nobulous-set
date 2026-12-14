@@ -1101,13 +1101,17 @@ BATTLE
       EVERY RAT PRINTED WAS TAKEN the same day and is R46, the last
       wording item of the five, and PIERCING HORN'S DEFENSE BYPASS - the
       one the audit called a decision rather than a wording item - was
-      taken that evening and is R47. What that leaves open here is one
-      thing
-      and it is not a wording one: rules/bat.html promises a second
-      Strategy roll in the BATTLE that this module does not implement and
-      had not declared as an omission until that audit. Closing it means
-      re-placing the hero at 20,000 games a cell a face, since the dice
-      cap is the binding constraint there.
+      taken that evening and is R47. What that leaves open here is TWO
+      things and neither is a wording one. First, rules/bat.html promises
+      a second Strategy roll in the BATTLE that this module does not
+      implement and had not declared as an omission until that audit;
+      closing it means re-placing the hero at 20,000 games a cell a face,
+      since the dice cap is the binding constraint there. Second, added
+      2026-12-13: the book says the Tyrant's bag holds six dice and never
+      says WHICH six. R49 made that gap load-bearing by fixing the draw to
+      the printed random one, so the composition this module invented -
+      two purple, two blue, one green, one yellow - is now read by every
+      attack instead of only its purple end.
 
       AND THE OVERLAP WITH ACCEPTABLE LOSSES was weighed and kept: three
       failures inside one four-Rat rotation against two in a row. Neither
@@ -1532,6 +1536,113 @@ BATTLE
       first time it was found by asking a question about the CARDS rather
       than auditing the claim.
 
+  R49 THE TYRANT WAS NEVER ROLLING ITS OWN BAG, 2026-12-13, found on the
+      way to R50. rules/bat.html has always said the Tyrant "draws dice
+      equal to the exposed Splice's Value - never more than its six - at
+      random, without looking". This module took the first `draws` of
+      TYRANT_BAG, IN BAG ORDER:
+
+        TYRANT_BAG = purple, purple, blue, blue, green, yellow
+
+      so the draw was purple-first every time. No wall part has a Value
+      above 5 - Splices 2/3/4, Specimens 4, Modifications 4 and 5 - so the
+      prefix never reached the sixth die at all. Measured over 111,859
+      dice, the bag's own colours came up:
+
+                        prefix        printed draw
+          purple         59.5%            33.3%
+          blue           40.5%            33.4%
+          green           0.0%            16.6%
+          yellow          0.0%            16.7%
+
+      TWO OF THE FOUR COLOURS IN THE BAG WERE NEVER ROLLED, in any figure
+      this project has published. The draw was also simply stronger than
+      the printed one, by +24.1% of expected damage at Value 2, +17.2% at
+      3 and +13.8% at 4, which is every Splice in the game.
+
+      THE BOOK AND THE LAB BOTH ALREADY SAID "AT RANDOM", which is what
+      makes this a bug and not a design question: playtest/dist/bat.js
+      picks `bag[floor(random()*bag.length)]` per die. Its draw is WITH
+      replacement where the book's is without - "never more than its six"
+      is a cap that only means anything if the dice leave the bag - so
+      the lab is slightly off too, but it reaches every colour and this
+      module did not. The lab is frozen and owns no rule; it is cited
+      here as corroboration, not as a source.
+
+      Fixed to rng.sample without replacement. BAG_DRAW = "prefix"
+      restores every figure published before today. Worth, on its own,
+      +0.8 / -3.3 / -1.6 / +1.3 and |off| 2.3 -> 1.7.
+
+      STILL UNPRINTED, AND NOW LOAD-BEARING: the book says the bag holds
+      six dice and never says WHICH six, or where they come from. The
+      two purple, two blue, one green, one yellow above is this module's
+      invention, shared only with the frozen lab, and while the prefix
+      was in force its last two entries could not matter. Under the
+      printed draw every entry matters to every attack. That is a rules
+      question and it is NOT answered here - see HANDOFF.md.
+
+  R50 THE THREE COLOUR-KEYED DEFENCE CARDS, 2026-12-13, which R48 asked
+      for by name. Six Defense cards exist; three reduce a flat amount
+      and were modelled, and three reduce PER DIE OF A COLOUR and were
+      modelled nowhere:
+
+        Chromatic Plating   Blue and Green dice by 1 each
+        Reactive Shell      Purple and Yellow dice by 1 each
+        Prismatic Tortoise  two colours of your choice, 1 per die
+
+      No flat GRAFT_SOAK entry can hold any of them, so GRAFT_SOAK_COLORS
+      is a table of its own: a tuple is the colours the card names, an int
+      is "that many of your choice". "By 1 each" is PER DIE and a die that
+      dealt nothing cannot be reduced, so each die of a named colour is
+      worth min(1, its own damage). The Tortoise's choice is made with the
+      roll on the table - the card says "for this attack" - so it takes
+      the best pair there.
+
+      THE CARDS ARE DESIGNED EQUAL AND THE R49 BUG MADE ONE TWICE THE
+      OTHER. Blue+Green is 4/6+3/6 expected hits a die and Purple+Yellow
+      is 5/6+2/6: the same 7/6. What each actually soaked:
+
+                             prefix     printed draw
+          Chromatic Plating    0.88         1.03
+          Reactive Shell       1.69         1.12
+          Prismatic Tortoise   2.55         1.99
+
+      Which is why R50 is not measurable on its own. On the broken draw it
+      is worth +3.3 / -2.2 / -2.5 / -1.4 and makes the ladder WORSE,
+      |off| 2.3 -> 3.5, because it pays Reactive Shell for purple the
+      Tyrant should not have been rolling. On the printed draw the two
+      together are +2.3 / -2.1 / +1.7 / +2.2:
+
+          3,000 games a cell, hero on, great third
+          shipped: bag prefix, cards inert    70.3  54.8  36.5  18.5   2.3
+          R49 alone: drawn at random          71.1  51.5  34.9  19.8   1.7
+          R49+R50: random draw, cards live    72.6  52.7  38.1  20.8   1.3
+          R50 alone: prefix, cards live       73.6  52.5  34.0  17.1   3.5
+
+      1.3 is the lowest |off| BAT has measured and it clears the 2.1 bar,
+      on seeds 11 (1.7 -> 1.6) and 47 (2.7 -> 2.2) as well as on 20. READ
+      THAT CAREFULLY: peg.HOUSE is BAT's OWN historical great third, so a
+      BAT change scoring well against it is the game returning toward
+      where it was measured and not an independent confirmation. The
+      reason to take this change is that the book and the lab both print
+      the rule; the ladder is the bonus, not the argument.
+
+      AND IT MOVED THE TIER ROW, which no dial can hide and which is the
+      one consequence worth chasing next. At 1,500 games the Tier III
+      column went 26.2 / 25.0 / 21.0 -> 28.4 / 25.8 / 18.8, so THE PRICE
+      OF CLAIMING A NOTE NEARLY DOUBLED: 0 Notes to 2 was -5.2 points and
+      is now -9.6. The 10.5 Note price was settled on 2026-12-11 against
+      the old battle, on the finding that every cheaper price makes the
+      tier free money. It is not re-derived here - that is a calibration
+      and this change is a bug fix - but it was settled against a battle
+      in which the Tyrant rolled purple 59.5% of the time, and it should
+      be re-measured before the next statement about what a Note costs.
+
+      COLOR_SOAK = False restores the three cards to doing nothing in any
+      hand, which is every figure published before today. The harness is
+      scratch work, not committed; it is this file with the two dials
+      flipped four ways plus a tally wrapped round color_soak.
+
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
     2026-12-11, and coverage.py asserts a call site for each of them in
@@ -1551,15 +1662,18 @@ OMITTED CARD TEXT, declared rather than quietly dropped
     Shared Equipment Budget's two-way exchange (modelled as a flat +2 on a
     completed Experiment against one die donated at setup), and
     Cross-Contamination's free first borrow of any colour.
-  * Per-card battle effects for grafts and Splices beyond the flat damage
-    and damage-reduction table in GRAFT_DAMAGE / SPLICE_DAMAGE. The
-    conditional ones (colour-contingent damage, reroll and recovery riders,
-    "remove a success from the opponent's next attack") are not modelled.
-    COUNTED AT LAST, 2026-12-13: that is eleven of the sixteen Splices and
+  * Per-card battle effects for grafts and Splices beyond the damage and
+    damage-reduction tables in GRAFT_DAMAGE / SPLICE_DAMAGE / GRAFT_SOAK /
+    GRAFT_SOAK_COLORS. The remaining ones (reroll and recovery riders, a
+    die the opponent exhausts, "remove a success from the opponent's next
+    attack") are not modelled.
+    COUNTED AT LAST, 2026-12-13: that was eleven of the sixteen Splices and
     five of the eight Specimens, and coverage.py says so by name since
     R48. It had certified 24 of 24 off the retired module while this very
     bullet declared the gap, which is the two files disagreeing in
-    writing for weeks.
+    writing for weeks. NINE AND FOUR since R50 took the three colour-keyed
+    Defence cards off the list the same day - those were never riders, only
+    reductions no FLAT entry could hold.
   * Diagnostic Trial's look at the next Experiment: the policy has no
     lookahead to spend it on, as in bat.py.
   * Containment Failure's optional Target reduction is declined always.
@@ -1950,6 +2064,13 @@ NOTE_PRICE = "choice"
 DEBT_RECLAIMS = True
 BANISH_ON_BREAK = False    # R19: off for the main run
 TYRANT_BAG = ["purple", "purple", "blue", "blue", "green", "yellow"]
+# BAG_DRAW (R49): WHICH of those six the Tyrant rolls. rules/bat.html
+# prints "at random, without looking", and this module took the first
+# `draws` of the list in bag order until 2026-12-13 - purple first,
+# every time. No wall part has a Value above 5, so that prefix never
+# reached the yellow die at all. "random" is the printed procedure;
+# "prefix" restores every figure published before that date.
+BAG_DRAW = "random"
 ROUND_GUARD = 300          # genuine stalls are reported, not won or lost
 COMMIT_MARGIN = 0.0        # extra expected damage the policy wants
 
@@ -2331,6 +2452,17 @@ GRAFT_SOAK = {
     "Layered Carapace": 2,
     "Thickened Hide": 1,
 }
+# R50: the other three Defence cards, whose reduction is PER DIE OF A
+# COLOUR and so cannot be a flat entry above. A tuple is the colours the
+# card names; an int is "that many colours of your choice".
+GRAFT_SOAK_COLORS = {
+    "Chromatic Plating": ("blue", "green"),
+    "Reactive Shell": ("purple", "yellow"),
+    "Prismatic Tortoise": 2,
+}
+# COLOR_SOAK (R50): off restores every figure published before
+# 2026-12-13, when these three did nothing in any hand.
+COLOR_SOAK = True
 # R34: the Modifications' battle text. Their ownership clauses are written
 # for a RAT holding a card - "the holder may not borrow dice", "may not use
 # the Red die", "has 1 less Health", "cannot be selected as active on
@@ -2394,6 +2526,31 @@ def graft_soak(name):
     return GRAFT_SOAK.get(name, 0) if mod_text(name) else 0
 
 
+def color_soak(name, rolled):
+    """R50. What a colour-keyed Defence graft takes off this attack.
+
+    `rolled` is the attack's dice as (colour, damage) pairs. The printed
+    wording is "by 1 each" - per DIE, not per colour - and a die that
+    dealt nothing cannot be reduced, so each die of a named colour is
+    worth min(1, its own damage) and no more. Card bonuses are not dealt
+    by dice and are not reducible here; Terrifying Roar sets hits to 0
+    before this is read, and the floor at the call site keeps it there.
+    """
+    if not COLOR_SOAK or not mod_text(name):
+        return 0
+    spec = GRAFT_SOAK_COLORS.get(name)
+    if spec is None:
+        return 0
+    if isinstance(spec, int):
+        # "two colors of your choice ... for this attack": the choice is
+        # made with the roll on the table, so it is the best pair there.
+        per = {}
+        for c, v in rolled:
+            per[c] = per.get(c, 0) + min(1, v)
+        return sum(sorted(per.values(), reverse=True)[:spec])
+    return sum(min(1, v) for c, v in rolled if c in spec)
+
+
 def graft_effect_bonus(name):
     return GRAFT_EFFECT_BONUS.get(name, 0) if mod_text(name) else 0
 
@@ -2403,7 +2560,9 @@ def has_modelled_text(name):
     False for a Modification with MOD_TEXT off, which is what makes
     forced_unmodelled honest under the dial.
     """
-    return mod_text(name) and (name in GRAFT_DAMAGE or name in GRAFT_SOAK)
+    return mod_text(name) and (name in GRAFT_DAMAGE or name in GRAFT_SOAK
+                               or (COLOR_SOAK
+                                   and name in GRAFT_SOAK_COLORS))
 
 # ======================= THE NRJ OVERLAY MODULES ========================
 # Tiers are not difficulty: I Agenda, II Contamination, III Exploitation,
@@ -4196,7 +4355,10 @@ class Game(object):
         # ---- counterattack. R20: a destroyed Splice still sets the count.
         card = self.draw_attack()
         draws = min(SPLICE_ATTACK_DICE or splice.value, len(self.bag))
-        hits = sum(roll(d.color, self.rng) for d in self.bag[:draws])
+        drawn = (self.rng.sample(self.bag, draws) if BAG_DRAW == "random"
+                 else self.bag[:draws])                            # R49
+        rolled = [(d.color, roll(d.color, self.rng)) for d in drawn]
+        hits = sum(v for _, v in rolled)
         if not broke:
             hits += splice_damage(splice.name)
         direct = 0
@@ -4244,7 +4406,7 @@ class Game(object):
                  " (+1 direct)" if direct else "")
 
         self.apply_attack(target, hits, graft, direct, passed=want_pass,
-                          no_ability=use_direct)
+                          no_ability=use_direct, rolled=rolled)
 
         if card == 6 and not target.down:                             # R17
             second = sum(roll(d.color, self.rng) for d in self.bag[:2])
@@ -4328,7 +4490,7 @@ class Game(object):
         return all(r.down for r in self.rats)
 
     def apply_attack(self, rat, hits, graft, direct, passed,
-                     no_ability=False):
+                     no_ability=False, rolled=()):
         """R15: a revealed graft defends; a Rat is only reached without one.
 
         no_ability is R22: the Rats directed the attack, so the graft keeps
@@ -4339,6 +4501,7 @@ class Game(object):
         if graft is not None:
             if not no_ability:
                 hits = max(0, hits - graft_soak(graft.name))
+                hits = max(0, hits - color_soak(graft.name, rolled))
             thresh = DEFENCE_FLAT or graft.value            # R28
             if (hits >= thresh and PROTO_FACE == "PH3"
                     and "PH3" not in self.face_used):

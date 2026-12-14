@@ -1700,6 +1700,82 @@ Each of these only appears a few turns in.
   `batrev_*.txt` logs in the repository root are untracked working notes, not
   committed results.
 
+- **EVERY RULEBOOK CHECK WAS READING THE BOOK'S OWN NOTES AS IF THEY WERE
+  THE BOOK. 2026-12-13.** `check_app_sync.py`'s `_plain()` took markup off
+  with one `<[^>]+>` pass. That runs from a `<` to the NEXT `>`, and a
+  stylesheet is full of `>` - child selectors - so a `<style>` block came
+  apart at every one of them: fragments of CSS survived, and so did the
+  provenance notes this project writes in `/* */` **inside** that block. On
+  `rules/bat.html` the day it was found, `margin` and a whole paragraph of
+  the Piercing Horn note were in the "printed" text while `padding` and
+  `.foot` were not. **So any `in _RULES[...]` check could be satisfied by a
+  note ABOUT the book instead of by the book** - and R47's own note names
+  the very string its check looks for, so those two were one edit from
+  agreeing with each other and nothing else. Comments, `<style>` and
+  `<script>` now come off first, and a check walks every note refusing to
+  find **eight consecutive words** of it in the printed text. Single words
+  fail honestly: `Prototyrant's` is in both, as it should be, and the
+  first draft reported it. The detector carries its own self-test, because
+  raising that run length to 400 silently turned the check into a
+  tautology and nothing noticed. **Found only because two R50 clauses rest
+  on that function.** All four books were affected; no check had been
+  relying on the leak, so nothing else moved.
+
+- **THE TYRANT WAS NEVER ROLLING ITS OWN BAG, and two of the four colours
+  in it had never been rolled at all. 2026-12-13.** `rules/bat.html` has
+  always said it draws "at random, without looking"; `batrev` took the
+  first `draws` of `TYRANT_BAG` in bag order, which is purple-first, and
+  since no wall part has a Value above 5 the sixth die was never reached.
+  Over 111,859 dice the bag came up purple **59.5%** / blue 40.5% / green
+  **0.0%** / yellow **0.0%**, against 33/33/17/17 under the printed draw -
+  and the prefix was stronger than the printed draw by **+24.1%** of
+  expected damage at Value 2, +17.2% at 3 and +13.8% at 4, which is every
+  Splice in the game. **The book and the frozen lab both already said "at
+  random"** (`playtest/dist/bat.js` picks a random bag slot per die), so
+  this was a `batrev` bug and not a design question. Fixed to
+  `rng.sample` without replacement, because "never more than its six" is
+  a cap that only means something if the dice leave the bag. Dial
+  `BAG_DRAW = "prefix"`. Worth +0.8/-3.3/-1.6/+1.3 alone. See `batrev`'s
+  R49.
+
+- **THE TIER III ROW MOVED AND THE PRICE OF A RESEARCH NOTE NEARLY
+  DOUBLED. 2026-12-13.** 26.2 / 25.0 / 21.0 -> **28.4 / 25.8 / 18.8** at
+  1,500 games, so claiming two Notes costs **-9.6** points where it cost
+  -5.2. The **10.5** Note price was settled on 2026-12-11 on the finding
+  that anything cheaper makes Tier III free money - and it was settled
+  against a battle in which the Tyrant rolled purple 59.5% of the time.
+  Not re-derived: R49 is a bug fix, not a calibration. **Re-measure the
+  Note price before the next statement about what a Note costs.**
+
+- **AND THE BOOK STILL DOES NOT SAY WHICH SIX DICE ARE IN THAT BAG. OPEN,
+  2026-12-13.** It names the bag once, in the retaliation step, and never
+  says how it is formed. The two purple / two blue / one green / one
+  yellow is `batrev`'s invention, shared only with the frozen lab, which
+  owns no rule. While the prefix was in force its last two entries could
+  not matter; under the printed draw every entry is read by every attack.
+  **This is a rules question and it is not answered.** It wants a line in
+  `rules/bat.html`'s battle setup, and whatever that line says should be
+  what `TYRANT_BAG` holds.
+
+- **THE THREE COLOUR-KEYED DEFENSE CARDS ARE MODELLED, which R48 asked for
+  by name. 2026-12-13.** Chromatic Plating (Blue+Green), Reactive Shell
+  (Purple+Yellow) and Prismatic Tortoise (two colours of your choice) all
+  reduce **per die**, which no flat `GRAFT_SOAK` entry can hold, so
+  `GRAFT_SOAK_COLORS` is a table of its own. **The cards are designed
+  equal and the R49 bug made one twice the other** - Blue+Green and
+  Purple+Yellow are both 7/6 expected hits a die, yet they soaked 0.88
+  against 1.69 under the prefix and 1.03 against 1.12 under the printed
+  draw. So R50 is not measurable on its own: on the broken draw it makes
+  the ladder **worse** (|off| 2.3 -> 3.5), because it pays Reactive Shell
+  for purple that should not have been rolled. Together the two are
+  **72.6 / 52.7 / 38.1 / 20.8, |off| 1.3** - the lowest BAT has measured,
+  clearing the 2.1 bar, and better on seeds 11 and 47 too. But `peg.HOUSE`
+  is BAT's **own** historical row, so that is BAT returning toward where
+  it was measured, not independent confirmation; the reason to take the
+  change is that the book and the lab both print the rule. Dial
+  `COLOR_SOAK`. Coverage reads 7 of 16 Splices and 4 of 8 Specimens, and
+  the set 15 of 274 unmodelled. See `batrev`'s R50.
+
 - **SIXTEEN OF BAT'S TWENTY-FOUR SPLICES AND SPECIMENS PRINT AN EFFECT
   THAT CANNOT FIRE IN THE OLD TYRANT'S HANDS, and the book now says so.
   2026-12-13.** It promised "A Splice that survived applies its effect as
