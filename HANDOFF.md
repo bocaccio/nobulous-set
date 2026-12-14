@@ -1747,6 +1747,27 @@ Each of these only appears a few turns in.
   Not re-derived: R49 is a bug fix, not a calibration. **Re-measure the
   Note price before the next statement about what a Note costs.**
 
+- **"SPLICE DECK" NAMED TWO DIFFERENT DECKS, ONE IN EACH BOOK, AND WAS
+  DEFINED IN NEITHER. Fixed 2026-12-14, wording only.** `bat.html`'s
+  battle round drew "the top Splice from the Tyrant's **Splice deck**" -
+  the face-down pile Wake-Up builds, which that step already names **"a
+  face-down deck of Tyrant Splices"** two sections earlier. `nrj.html`'s
+  Tier II removed "6 ordinary Splices from the **Splice deck**" - BAT's
+  pool of **sixteen**, before the Carcass deck is dealt from it, which is
+  a different set of cards at a different moment. So a player reading
+  both books had one undefined term for two things, and a player reading
+  either had a term that book never introduces. Both now use the name
+  their own book defines. **No mechanic moved:** `batrev.py` drops six
+  from `ords = list(range(16))` and samples the carcass from what is
+  left, so NRJ's reading was always the pool and BAT's was always the
+  wall. All four books still 3 pages.
+  **Two older checks had anchored on the old NRJ phrase** as their
+  positive anchor - the one that stops the Modifications being handed to
+  a Rat, and the one that keeps the sixteen called Splices rather than
+  Upgrades - and both failed on the rewording, correctly. Repointed to
+  "16 ordinary Splices". **A rewording is not free when checks quote the
+  prose: grep the gate for the sentence before changing it.**
+
 - **THE BOOK DOES SAY WHICH SIX DICE ARE IN THAT BAG, AND YESTERDAY'S
   NOTE SAYING IT DOES NOT IS RETRACTED. 2026-12-14.** `rules/bat.html`
   "Setting up the fight" step 3 has always printed **"give 2 Purple, 2

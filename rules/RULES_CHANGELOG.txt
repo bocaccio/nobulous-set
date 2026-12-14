@@ -1,3 +1,18 @@
+2026-12-14  "SPLICE DECK" NAMED TWO DECKS AND DEFINED NEITHER
+  Wording only, in both books, each replaced with the name its own book
+  already establishes. BAT's battle round drew "the top Splice from the
+  Tyrant's Splice deck"; the Wake-Up step two sections earlier builds "a
+  face-down deck of Tyrant Splices", so the battle now says that. NRJ's
+  Tier II removed "6 ordinary Splices from the Splice deck", which is
+  BAT's pool of sixteen before the Carcass deck is dealt from it - a
+  different set of cards at a different moment - and now says "6 of BAT's
+  16 ordinary Splices". No mechanic changed: batrev.py drops six from a
+  16-wide list and samples the carcass from what is left, which is what
+  both readings were always meant to describe. All four books still 3
+  pages. check_app_sync.py pins the bare term out and both definitions
+  in, and two older checks that had anchored on the old NRJ phrase are
+  repointed.
+
 2026-12-14  THE BAG'S SHORTAGE PROCEDURE (model only, no rule changed)
   BAT setup step 3 already said to make a short colour up from the
   banished set in that colour; simulation/batrev.py took the best

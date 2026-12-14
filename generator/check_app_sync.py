@@ -1955,8 +1955,52 @@ check("a colour the bag is short of is made up in that colour",
 check("the NRJ book does not hand a Rat a Modification either",
       "may hold them" not in _RULES["nrj"]
       and "Either a Rat or the Tyrant" not in _RULES["nrj"]
-      and "ordinary Splices from the Splice deck" in _RULES["nrj"],
+      # the positive anchor, so deleting the Tier II row cannot satisfy
+      # this. It said "ordinary Splices from the Splice deck" until
+      # 2026-12-14, when "Splice deck" came out of both books: it named
+      # BAT's sixteen here and the battle's face-down pile there.
+      and "16 ordinary Splices" in _RULES["nrj"],
       "rules/nrj.html still gives the Modifications a holder")
+
+# AND "SPLICE DECK" NAMED TWO DIFFERENT DECKS, one in each book, and was
+# defined in neither. 2026-12-14.
+#   bat.html's battle round drew "the top Splice from the Tyrant's Splice
+# deck" - the face-down pile Wake-Up builds, which that step already names
+# "a face-down deck of Tyrant Splices" two sections earlier. nrj.html's
+# Tier II removed "6 ordinary Splices from the Splice deck" - BAT's pool of
+# SIXTEEN, before the Carcass deck is dealt from it, which is a different
+# set of cards at a different moment. A player reading both books had one
+# undefined term for two things; a player reading one had a term the book
+# never introduced.
+#   Both now use the name their own book defines, so this check pins the
+# bare term out and the two definitions in. It does NOT try to verify that
+# every deck a rulebook mentions is defined somewhere - that wants a parse
+# of the prose and would fail on every reasonable rewording. The specific
+# pair is what went wrong and the specific pair is what is held.
+_splice_deck = [_g for _g in ("bat", "nap", "aos", "nrj")
+                if "Splice deck" in _RULES[_g]]
+check("no rulebook says \"Splice deck\", which named two decks and defined none",
+      not _splice_deck
+      # the battle draws from the deck Wake-Up builds, by that name
+      and "form a face-down deck of Tyrant Splices" in _RULES["bat"]
+      and "from the Tyrant Splices deck" in _RULES["bat"]
+      # and Tier II takes its six out of the sixteen, not out of a deck
+      and "16 ordinary Splices" in _RULES["nrj"]
+      and "in with the 16" in _RULES["bat"]
+      and "ordinary Splices" in _RULES["bat"]
+      # which is what the model does: six dropped from a 16-wide pool
+      # BEFORE the carcass is sampled from it
+      and _brev["MODS_DISPLACE"] == 6
+      and "ords = list(range(16))" in _satr
+      and "drop = self.rng.sample(ords, min(MODS_DISPLACE, len(ords)))" in _satr
+      # and the REDUCED list is what the carcass is sampled from. Pinning
+      # the drop alone left it computable and ignorable: swapping `ords`
+      # for range(16) one line down puts all sixteen back in the pool with
+      # the Modifications added on top, and every clause above still held.
+      # A real miss on 2026-12-14, from a mutation written to replace a
+      # no-op one.
+      and 'pool = ([("u", i) for i in ords]' in _satr,
+      "; ".join(_splice_deck) or "a book stopped naming the deck it draws from")
 
 # SUCCESSFUL INTEGRATION'S CLAIM CONDITION HAS TWO OWNERS, and the whole
 # of R35b is what happens when nobody compares them: the card said one
@@ -4411,7 +4455,9 @@ check("BAT's ordinary cards are called Splices wherever a player looks",
       and "deck('Splices', 'BAT_Upgrades_TTS.png'"
       in text("generator/build_catalog.py")
       and "Splice cards (4 each of" in _RULES["bat"]
-      and "ordinary Splices from the Splice deck" in _RULES["nrj"]
+      # reworded 2026-12-14 - see the "Splice deck" check above - but it
+      # is still NRJ calling the sixteen Splices, which is what this asks
+      and "16 ordinary Splices" in _RULES["nrj"]
       # ...AND THE SHEET STEM DID NOT FOLLOW, which is the decision
       # this records rather than an omission: BAT_Upgrades is a
       # filename, and renaming it would re-point every baked art URL
