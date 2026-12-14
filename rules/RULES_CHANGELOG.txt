@@ -1,3 +1,13 @@
+2026-12-14  THE BAG'S SHORTAGE PROCEDURE (model only, no rule changed)
+  BAT setup step 3 already said to make a short colour up from the
+  banished set in that colour; simulation/batrev.py took the best
+  remaining colour of any colour instead, so a shortage built a bag of
+  the wrong colours. Fixed as R51, dial BAG_SHORTAGE. No prose changed
+  and no figure moved: the branch needs borrowing to banish three of one
+  colour and did not fire once in 3,600 battles, so the ladder is
+  identical on three seeds. check_app_sync.py now pins the procedure,
+  its trigger and the model's branch to each other.
+
 2026-12-14  THE BAG WAS NEVER UNPRINTED
   BAT setup step 3 now ends "to the old Tyrant as its bag" - three words,
   no rule changed. The six dice it hands over (2 Purple, 2 Blue, 1 Green,

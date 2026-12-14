@@ -1914,6 +1914,38 @@ check("the book says which six dice are in that bag, and the model holds them",
       "book %s vs TYRANT_BAG %s"
       % (sorted(_bag_book), sorted(_brev["TYRANT_BAG"])))
 
+# AND THE SHORTAGE PROCEDURE, step 3's second sentence (R51). If borrowing
+# banished more of a colour than the bag asks for, the book makes the
+# shortfall up with dice OF THAT COLOUR out of the banished set, so the
+# bag's colour mix survives whatever the Rats did to the pool - which is
+# what the three colour-keyed Defence cards read off it. batrev took the
+# best remaining colour by EV, of any colour, until 2026-12-14: a bag of
+# the wrong COLOURS, not merely the wrong dice.
+#   MEASURED AND IT NEVER FIRED: over 3,600 battles under the old path the
+# bag came out with the wrong colours in 0.00 of them, because borrowing
+# does not banish three of one colour often enough to matter. So this
+# changed no figure and is in for correctness, not for the ladder. The
+# check is the point - the branch is too rare to be caught by playing.
+check("a colour the bag is short of is made up in that colour",
+      _brev["BAG_SHORTAGE"] == "printed"
+      # WHEN, not only WHAT TO DO. Pinning the remedy alone left the
+      # trigger free: "If a color is short - borrowing banished too many
+      # of them" could be inverted to "plentiful ... banished none" with
+      # this check still green, which was a real miss on 2026-12-14. The
+      # cause is named here; the lead-in itself is not, so rewording "is
+      # short" stays a formatting change.
+      and "borrowing banished too many of them" in _RULES["bat"]
+      and "that color from the set of banished dice" in _RULES["bat"]
+      and "remove all other banished dice from the game" in _RULES["bat"]
+      and 'if d.color == want and d.zone == "banished"' in _satr
+      and 'BAG_SHORTAGE == "printed"' in _satr
+      # the dial still restores the figures published before the fix
+      and "max(left, key=lambda d: EV[d.color])" in _satr
+      # and "removed from the game" holds: recovery reads the exhausted
+      # pool only, so no banished die can come back during the battle
+      and '[d for d in self.all_dice() if d.zone == "exhausted"]' in _satr,
+      "BAG_SHORTAGE drifted from step 3, or a banished die can return")
+
 # AND THE BOOK STILL GAVE A RAT THE MODIFICATIONS TO HOLD. The footer came
 # off all six cards on 2026-12-11 and _nrj_loose above is what keeps it
 # off - but rules/nrj.html's Tier II table went on saying "Either a Rat or

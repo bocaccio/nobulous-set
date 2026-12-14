@@ -1764,14 +1764,21 @@ Each of these only appears a few turns in.
   step that uses it, not the step that builds it, and the building step
   holds the data.**
 
-- **THE SHORTAGE PROCEDURE IS THE PART THAT IS ACTUALLY OPEN. 2026-12-14.**
-  Step 3's second sentence says that if a colour is short - borrowing
-  banished too many of them - you take dice **of that colour from the
-  banished set**. `batrev.start_battle` instead takes the best remaining
-  colour by EV, which is a different bag and a slightly harder Tyrant.
-  It bites only when borrowing banished more than two of one colour, so
-  it is rare rather than wrong-every-game, and fixing it is a behaviour
-  change that wants a dial and a re-measure. **Not done.**
+- **THE SHORTAGE PROCEDURE IS FIXED, AND IT MOVED NOTHING. R51,
+  2026-12-14.** Step 3's second sentence makes a short colour up **from
+  the banished set, in that colour**; `batrev.start_battle` took the best
+  remaining colour by EV, of any colour, so a shortage built a bag of the
+  wrong **colours** - which R50's three Defense cards then read. **The
+  branch never fired:** over 3,600 battles the old path produced a wrong
+  bag in 0.00 of them, and the ladder is identical to the decimal on
+  seeds 20, 11 and 47. So **the ladder cannot verify this fix** and a
+  forced probe is the only thing that can: banishing dice by hand, the
+  printed rule rebuilds 2P/2B/1G/1Y in every case and the old one in
+  none. Short of **yellow**, the weakest die, it handed the Tyrant a
+  third **purple**, the strongest - it upgraded the Tyrant exactly where
+  the book compensates it. Dial `BAG_SHORTAGE`, which **restores no
+  number** because there is none to restore; it is on the record for the
+  check to pin, not to reproduce a figure.
 
 - **THE THREE COLOUR-KEYED DEFENSE CARDS ARE MODELLED, which R48 asked for
   by name. 2026-12-13.** Chromatic Plating (Blue+Green), Reactive Shell

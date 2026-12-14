@@ -1589,9 +1589,9 @@ BATTLE
       for the TERM finds the step that USES it, not the step that
       BUILDS it, and the building step is the one that holds the data.
 
-      Still open, one step down and recorded in HANDOFF.md: the printed
-      SHORTAGE procedure takes a banished die of the short colour, and
-      the code above takes the best remaining colour instead.
+      One step down from that, the printed SHORTAGE procedure took a
+      banished die of the short colour where the code above took the
+      best remaining colour. Found the same day and fixed in R51.
 
   R50 THE THREE COLOUR-KEYED DEFENCE CARDS, 2026-12-13, which R48 asked
       for by name. Six Defense cards exist; three reduce a flat amount
@@ -1654,6 +1654,51 @@ BATTLE
       hand, which is every figure published before today. The harness is
       scratch work, not committed; it is this file with the two dials
       flipped four ways plus a tally wrapped round color_soak.
+
+  R51 THE BAG'S SHORTAGE PROCEDURE, 2026-12-14. Setup step 3's second
+      sentence: if a colour is short - borrowing banished too many of
+      them - the shortfall is made up with dice OF THAT COLOUR out of the
+      banished set. start_battle took the best remaining colour by EV, of
+      ANY colour, so a shortage gave the Tyrant a bag of the wrong
+      COLOURS and not merely the wrong dice. With R50 live those colours
+      are read by three Defence cards, which is what made it worth
+      closing.
+
+      IT CHANGES NO FIGURE, AND THAT IS THE RESULT. Over 3,600 battles
+      under the old path the bag came out with the wrong colours in
+      0.00 of them: borrowing does not banish three of one colour often
+      enough to reach the branch. The ladder is identical to the decimal
+      on three seeds -
+
+          3,000 games a cell, hero on, great third
+          shipped: best remaining colour      72.6  52.7  38.1  20.8   1.3
+          R51: printed, that colour           72.6  52.7  38.1  20.8   1.3
+
+      - and the same on seeds 11 and 47. So the ladder cannot verify this
+      fix, and a forced probe is the only thing that can. Banishing dice
+      by hand and calling start_battle:
+
+          banished            printed            best_colour
+          3 purple            2P 2B 1G 1Y        1P 3B 1G 1Y
+          4 purple            2P 2B 1G 1Y        4B 1G 1Y
+          4 yellow            2P 2B 1G 1Y        3P 2B 1G
+          3 purple+4 yellow   2P 2B 1G 1Y        1P 4B 1G
+
+      The printed rule rebuilds the bag as asked in every case; the old
+      one never did. Note the third row: short of YELLOW, the weakest die
+      in the game, the old path handed the Tyrant a THIRD PURPLE, the
+      strongest. That is the shape of the bug - it upgraded the Tyrant
+      exactly where the book compensates it.
+
+      BAG_SHORTAGE = "best_colour" restores the old reading. It restores
+      no NUMBER, because there is no number to restore; it is here to
+      keep what the code used to do on the record and to give the check
+      something to pin, not to reproduce a published figure. Said plainly
+      because every other dial in this file does reproduce one.
+
+      A banished die stays out: recovery reads shared_exhausted(), which
+      selects zone == "exhausted" only, so "remove all other banished
+      dice from the game" needs no separate step.
 
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
@@ -2083,6 +2128,14 @@ TYRANT_BAG = ["purple", "purple", "blue", "blue", "green", "yellow"]
 # reached the yellow die at all. "random" is the printed procedure;
 # "prefix" restores every figure published before that date.
 BAG_DRAW = "random"
+# BAG_SHORTAGE (R51): what happens when the Rats banished more of a colour
+# than the bag asks for. rules/bat.html setup step 3 says to take dice of
+# THAT COLOUR from the banished set; this module took the best remaining
+# colour by EV, of any colour, until 2026-12-14 - a different bag and a
+# harder Tyrant, because the colour the Rats run short of is rarely the
+# strongest one. "printed" is the book; "best_colour" restores every
+# figure published before that date.
+BAG_SHORTAGE = "printed"
 ROUND_GUARD = 300          # genuine stalls are reported, not won or lost
 COMMIT_MARGIN = 0.0        # extra expected damage the policy wants
 
@@ -3889,7 +3942,30 @@ class Game(object):
                         break
                 if pick:
                     break
-            if pick is None:                      # printed shortage procedure
+            if pick is None and BAG_SHORTAGE == "printed":
+                # R51, THE PRINTED PROCEDURE. Step 3's second sentence:
+                # a colour the Rats banished too many of is made up with
+                # dice OF THAT COLOUR from the banished set. The bag's
+                # colour mix therefore survives whatever borrowing did
+                # to the pool, which is what the three colour-keyed
+                # Defence cards read off it (R50).
+                for r in self.rats:
+                    for d in r.dice:
+                        if d.color == want and d.zone == "banished" \
+                                and d not in self.bag:
+                            pick = d
+                            break
+                    if pick:
+                        break
+            if pick is None:
+                # Under the printed rule this is unreachable by
+                # construction - the shortage EXISTS because the colour
+                # was banished, so the banished set holds one - except
+                # where a Rat never had that colour at all. Under
+                # BAG_SHORTAGE = "best_colour" it is the whole procedure,
+                # and it is what this module did until 2026-12-14: the
+                # best remaining colour by EV, of any colour, which hands
+                # the Tyrant purple where the book hands it yellow.
                 left = [d for r in self.rats for d in r.dice
                         if d.zone != "banished" and d not in self.bag]
                 if not left:
