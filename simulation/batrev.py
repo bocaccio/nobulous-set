@@ -1700,6 +1700,94 @@ BATTLE
       selects zone == "exhausted" only, so "remove all other banished
       dice from the game" needs no separate step.
 
+  R52 THE NOTE PRICE, RE-MEASURED AND UNCHANGED, 2026-12-14. 10.5 was
+      settled on 2026-12-11 (R35d, R35e) against a battle in which the
+      Tyrant rolled a purple-first PREFIX of its bag and the three
+      colour-keyed Defence cards did nothing. R49 and R50 fixed both and
+      moved the tier row, so HANDOFF.md said to re-measure before the
+      next statement about what a Note costs. Done. THE PRICE STANDS.
+
+      THE DIALS REPRODUCE THE PUBLISHED FIGURES, which had to be shown
+      first - a re-measurement against a harness that cannot reproduce
+      the old row measures the harness. Standard, pre-hero, great third,
+      TIER III, seeds 11/23/47 at 1,500 games a seed, pooled:
+
+          arm                         0  hoard1 hoard2 spend1 spend2
+          published 2026-12-11     26.9    16.5    8.1   24.7   21.3
+          reproduced on the dials  26.8    16.5    8.1   24.3   21.2
+          the battle as it ships   27.7    15.7   10.1   24.5   19.7
+
+      Worst cell 0.4 points apart, two of five exact, claims a game 1.87
+      to the decimal. BAG_DRAW, COLOR_SOAK and BAG_SHORTAGE do what they
+      promise. Worth saying plainly because batpeg.py no longer
+      reproduces the peg it publishes, and that is the failure this
+      check was guarding against.
+
+      SPENDING COSTS MORE THAN IT DID, on the column R35e says the price
+      is actually set by: -3.2 against not claiming at all, where it was
+      -2.5. The rule is that claiming AND spending must not beat not
+      claiming, and the margin went up rather than down. Both readings
+      are still monotone, which is the test tiers() ends on.
+          Hoarding reshaped without getting cheaper overall: the first
+      Note costs -12.0 where it cost -10.3, the second -5.7 MORE where it
+      cost -8.3 more, so cumulatively -17.6 against -18.7. R35e's "-10.5
+      then -8.3" decay is now "-12.0 then -5.7".
+
+      AND THE TWO CHEAPER PRICES R35e REFUSED STILL HAND THE RUNG A FREE
+      POINT, which is the finding that actually closes this. R35e turned
+      both down because spending one Note BEAT not claiming at +3.3. On
+      the current battle, same conditions:
+
+          price                       0  hoard1 hoard2 spend1 spend2  vs 0
+          the pick (shipped)       27.7    15.7   10.1   24.5   19.7   -3.2
+          the choice alone         27.7    21.3   18.7   32.8   30.6   +5.1
+          the choice, first only   27.7    21.3   14.1   32.8   26.1   +5.1
+
+      DO NOT READ +5.1 AGAINST +3.3 AS THE PRICE GETTING SAFER. The
+      committed one-seed harness, price(), reads the same three arms on
+      seed 11 at -2.6, +3.2 and +3.2, so the cheaper prices' margin is
+      seed-sensitive at this sample size and the +3.3 published in R35e
+      does not carry a stated seed basis. What is robust is the SIGN, on
+      both bases and at both sample sizes: the shipped price costs
+      something and the two cheaper ones pay the rung. The refusal stands
+      as written; "further shut" would be reading decimals that are not
+      there, which is what price()'s own header warns against.
+
+      WITH THE HERO ON, reported separately because the price is set
+      pre-hero - peg.LADDERS["BAT"] is pre-hero and a tier table is read
+      against it, which is tiers()' own reasoning:
+
+          arm                         0  hoard1 hoard2 spend1 spend2  vs 0
+          2026-12-11 battle        26.7    17.2   10.5   22.4   16.6   -4.3
+          the battle as it ships   24.8    17.8   11.0   23.3   18.3   -1.5
+
+      THE HERO COLUMN IS THE ONE TO WATCH. It still costs something, so
+      the rule holds on both readings, but the margin fell from -4.3 to
+      -1.5 where the pre-hero margin rose. Nothing is wrong at -1.5 and
+      nothing here acts on it; it is named so that the next person to
+      move the battle knows which of the two columns is near the line.
+
+      AND A CORRECTION TO THE RECORD, which price() proves outright.
+      HANDOFF.md read the tiers() move (26.2/25.0/21.0 -> 28.4/25.8/18.8)
+      as the cost of CLAIMING, and it is the cost of claiming AND
+      SPENDING: NOTE_SPEND defaults True and tiers() does not touch it,
+      so its "N Notes claimed" rows are the spend column. price() on seed
+      11 prints the shipped arm as 28.4 / 15.0 / 9.6 / 25.8 / 18.8 - its
+      0, spend1 and spend2 cells ARE 28.4 / 25.8 / 18.8, the tiers() row
+      exactly, with the hoarded cells a different pair of numbers
+      entirely. On three seeds the move is -5.6 -> -8.0 rather than
+      -5.2 -> -9.6. It pointed the right way, at the right column, for
+      the wrong stated reason.
+
+      NO DIAL AND NO NEW CHECK, because nothing changed: there is no
+      behaviour to restore and no new invariant to pin. The free-point
+      rule cannot be gated anyway - it is a measurement, and
+      check_app_sync is static - so it stays where it is, asserted
+      inside price() and run by hand. DEBT_RECLAIMS' default and its
+      routing line are already pinned there. The harnesses are scratch
+      work, not committed: this file with the dials flipped, three seeds
+      pooled, and a counter on rewards/rewards_spent.
+
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
     2026-12-11, and coverage.py asserts a call site for each of them in
@@ -5345,6 +5433,14 @@ def price(games=600):
     0.6 points, which is under a third of a game at this sample size. A
     hash of every outcome catches one changed game. Rates are for the
     rows below; the invariant above them is exact.
+
+    THE REFERENCE ROW MOVED ON 2026-12-14 and this prints the new battle,
+    not R35e's. R49 and R50 changed what the Tyrant rolls, so the figures
+    in R35e are reachable from here only with BAG_DRAW = "prefix" and
+    COLOR_SOAK = False. Re-measured at three seeds and 1,500 games in
+    R52, the shipped price reads 27.7 / 15.7 / 10.1 / 24.5 / 19.7 and the
+    two cheaper prices still hand the rung a free point, by +5.1 where
+    they handed it +3.3. The price did not move; the row under it did.
     """
     was = (DEBT_RECLAIMS, TIER, NOTES_CLAIMED, NOTE_SPEND,
            PROTO_HERO, PROTO_FACE)

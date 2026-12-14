@@ -1738,14 +1738,47 @@ Each of these only appears a few turns in.
   `BAG_DRAW = "prefix"`. Worth +0.8/-3.3/-1.6/+1.3 alone. See `batrev`'s
   R49.
 
-- **THE TIER III ROW MOVED AND THE PRICE OF A RESEARCH NOTE NEARLY
-  DOUBLED. 2026-12-13.** 26.2 / 25.0 / 21.0 -> **28.4 / 25.8 / 18.8** at
-  1,500 games, so claiming two Notes costs **-9.6** points where it cost
-  -5.2. The **10.5** Note price was settled on 2026-12-11 on the finding
-  that anything cheaper makes Tier III free money - and it was settled
-  against a battle in which the Tyrant rolled purple 59.5% of the time.
-  Not re-derived: R49 is a bug fix, not a calibration. **Re-measure the
-  Note price before the next statement about what a Note costs.**
+- **THE NOTE PRICE IS RE-MEASURED AND 10.5 STANDS. R52, 2026-12-14.**
+  R49/R50 moved the tier row, so the price settled on 2026-12-11 had been
+  measured against a battle in which the Tyrant rolled a purple-first
+  prefix of its bag. Re-measured at Standard, pre-hero, great third,
+  seeds 11/23/47, 1,500 games a seed, pooled:
+
+  | arm | 0 | hoard1 | hoard2 | spend1 | spend2 |
+  |---|---|---|---|---|---|
+  | published 2026-12-11 | 26.9 | 16.5 | 8.1 | 24.7 | 21.3 |
+  | reproduced on the dials | 26.8 | 16.5 | 8.1 | 24.3 | 21.2 |
+  | the battle as it ships | 27.7 | 15.7 | 10.1 | 24.5 | 19.7 |
+
+  **The dials reproduce the published row** - worst cell 0.4 apart, two of
+  five exact, claims 1.87 to the decimal - which had to be shown before
+  anything was concluded from the third line. On the column R35e says the
+  price is set by, **spending costs MORE than it did: -3.2 against not
+  claiming, where it was -2.5.** Both readings stay monotone. Hoarding
+  reshaped rather than cheapened: -12.0 then -5.7 more, against -10.5 then
+  -8.3.
+  **And the two cheaper prices R35e refused still hand the rung a free
+  point** - spending one Note beats not claiming by **+5.1** on three
+  seeds, and by **+3.2** on the committed one-seed `price()` harness
+  against R35e's published +3.3. **Read the sign, not the decimals:** the
+  cheaper-price margin is seed-sensitive at this sample size and +3.3
+  carries no stated seed basis, so this is "the refusal stands", not "the
+  refusal got stronger". What is robust on both bases is that the shipped
+  price costs something and both cheaper ones pay the rung.
+  **Nothing reopens the price.**
+  **The hero column is the one to watch:** with the hero on, spend1 is
+  **-1.5** where it was -4.3. Still costs something, so the rule holds on
+  both readings, but that margin fell while the pre-hero margin rose.
+  Named, not acted on.
+  **A correction:** the bullet this replaces read the `tiers()` move
+  (26.2/25.0/21.0 -> 28.4/25.8/18.8) as the cost of *claiming*. It is the
+  cost of claiming **and spending** - `NOTE_SPEND` defaults True and
+  `tiers()` does not touch it. `price()` proves it outright: on seed 11
+  its shipped arm is 28.4 / 15.0 / 9.6 / 25.8 / 18.8, whose 0, spend1 and
+  spend2 cells **are** the `tiers()` row 28.4 / 25.8 / 18.8, with the
+  hoarded cells a different pair entirely. On three seeds that move is
+  -5.6 -> -8.0, not -5.2 -> -9.6. Right column, right direction, wrong
+  stated reason.
 
 - **"SPLICE DECK" NAMED TWO DIFFERENT DECKS, ONE IN EACH BOOK, AND WAS
   DEFINED IN NEITHER. Fixed 2026-12-14, wording only.** `bat.html`'s
