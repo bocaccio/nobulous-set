@@ -28,7 +28,28 @@ setup rather than on the cards:
 So the fix is two lines of setup, and no card changes:
 
     six Assemblies offered instead of five  ..........  15.4% -> 4.7%
-    + every colour on >=2 of the 8 Programs  .........  15.4% -> 0.6%
+    + every colour on >=2 of the 10 Programs  ........  15.4% -> 0.6%
+
+RE-MEASURED 2026-12-15, AT THE FLAT FRONTS, and the offer went back to
+five on the strength of it. Every Assembly has asked TWO Programs since
+2026-12-09 where four asked three, which is exactly the slot pressure the
+extra Assembly was bought to relieve - so the gate above is not the gate
+the shipped game has. At the shipped fronts:
+
+    offer / floor         Easy  Standard    Hard  Nobulous   trios
+      4 / >=0           16.16%    16.07%  14.51%    10.64%    2.48
+      4 / >=2            5.29%     5.50%   4.92%     3.77%    3.04
+      5 / >=0            6.04%     6.06%   4.75%     3.08%    6.18
+      5 / >=2 (ships)    0.28%     0.25%   0.14%     0.00%    7.63
+      6 / >=2            0.06%     0.10%   0.03%     0.00%   15.29
+
+The colour floor is doing nearly all of the work and the sixth Assembly
+buys 0.15 of a percentage point. FOUR IS REFUSED ON THIS TABLE and not on
+the ladder, where it places inside the bar: 5.50% dead at Standard is one
+Standard setup in eighteen lost before a die is rolled, which is the
+failure these two dials exist to close. See aosdeck.py, which said in as
+many words on 2026-11-25 that the sixth Assembly "treats the symptom" and
+that "then five offered is fine again" once the deck covers its colours.
 
 The deck check costs about half a reshuffle per setup and a player does it
 by counting dots, which is why it is preferred to redrawing the offer: a
@@ -75,8 +96,12 @@ RECIPES = [(n, rec) for n, rec, _, _ in ASSEMBLIES]
 TIER3 = [(n, rec) for n, rec, _, _ in ASSEMBLIES if n != "Sensor Array"]
 COVERT_RECIPE = (COVERT[0], COVERT[1])
 
-# PRINTED 2026-11-24: six offered, and every colour on at least two Programs.
-OFFER = 6
+# PRINTED 2026-12-15: five offered, and every colour on at least two
+# Programs. It was six from 2026-11-24; the docstring has both tables and
+# simulation/aos.py's OFFER_SIZE is the one the game is played through.
+# check_app_sync.py holds this against it, so the sweep cannot drift away
+# from the game it is a sweep of.
+OFFER = 5
 COLOR_FLOOR = 2
 
 

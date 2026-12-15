@@ -2813,12 +2813,17 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        both measures, so the refusal rests on an easier comparison
 #        than it did and not a harder one. AoS is still the tighter
 #        of the two and the sentence below is written against it.)
-#     shipped AoS                   |off| 1.9   shape 6.7   floor 6.1
+#     shipped AoS                   |off| 1.6   shape 6.5   floor 6.1
 #       (AoS re-measured 2026-12-09, flat fronts and a finale that
 #        forgives two: |off| 2.1 -> 1.9, and it left its floor, which
-#        it was the only family sitting on. The refusal below rests on
-#        the hero beating BOTH shipped families on BOTH measures, and
-#        it still does - 1.5 and 3.1 against 1.9 and 6.7.)
+#        it was the only family sitting on. RE-MEASURED AGAIN
+#        2026-12-15, the Assembly offer cut six -> five: |off| 1.9 ->
+#        1.6 and shape 6.7 -> 6.5 against a floor still at 6.1, so it
+#        moved TOWARDS the peg on both measures and the refusal now
+#        rests on a HARDER comparison than it did. The refusal below
+#        rests on the hero beating BOTH shipped families on BOTH
+#        measures, and it still does - 1.5 and 3.1 against 1.6 and
+#        6.5.)
 #     hero, as it ships             |off| 1.5   shape 3.1   floor 0.0
 # The hero was ALREADY at family standard when the arm was refused - 2.1 at
 # shape 5.1, the row this table carried until 2026-12-03, and better shaped

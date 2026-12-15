@@ -190,8 +190,26 @@ LADDERS = {
     #   ON LEVEL IT IMPROVED, mean |off| 2.12 -> 1.85, and the ENGINEER
     # CAME BACK INTO BAND at 47.3% against the 47% floor where the
     # 2026-12-01 step had left it at 46.2%. All six Technicians are in
-    # band for the first time since that step.
-    "AoS": ((68.1, 51.2, 39.0, 24.9), "simulation/aosgrid.txt",
+    # band for the first time since that step. BOTH OF THOSE WERE
+    # OVERTAKEN ON 2026-12-15 by the entry below this one: the figures
+    # here are the six-Assembly offer's and aos.OFFER_SIZE = 6 is what
+    # reproduces them.
+    #   FIVE ASSEMBLIES OFFERED, 2026-12-15, and the two middle rungs are
+    # the only solo cells that moved: Easy and Nobulous came back at 68.1
+    # and 24.9 byte for byte at the same seed and sample, which is the
+    # control this run carries and the thing that says where the offer
+    # binds. The span is therefore unchanged and so is shape_floor.
+    #   IT IMPROVES ON BOTH READINGS. mean |off| 1.85 -> 1.63 and
+    # shape_error 6.70 -> 6.50 against a floor still at 6.10, so AoS sits
+    # 0.40 above its floor where it sat 0.60, and over_budget()'s middle
+    # step is 0.2 over the allowed 11.9 where it was 0.3.
+    #   AND IT COST THE ENGINEER THE BAND AGAIN. 46.6% against the 47%
+    # floor, 0.4 below, where 2026-12-09 had just brought it back to
+    # 47.3%; the spread widened 6.9 -> 7.5 rather than translating. The
+    # band pins the MEAN, which is 50.7% and inside it. This is the
+    # THIRD live out-of-band number in the set, with NAP's Slacker 0.5
+    # below and it is the smallest of them.
+    "AoS": ((68.1, 50.7, 38.6, 24.9), "simulation/aosgrid.txt",
             "20,000 games a TECHNICIAN a cell - six of them, so 120,000 "
             "games - overall"),
 }

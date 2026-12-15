@@ -1338,14 +1338,21 @@ def layout_assertions():
                     cols = len(list(g.BAT_RAT_DICE.values()))
                     exp = 2 * 4 + 2 + 7 + (3 + cols) * rows + 1
                 elif which == "AoS":
-                    # The Technician, the two decks and the two
-                    # cards they reveal, the Advanced Programs and
-                    # whatever a tier lays face-up beside them; the
-                    # five element mats; and along the bottom the
-                    # Programs finished with, the six Backdoor
-                    # Routines and the banished dice.
-                    exp = (1 + 4 + 1 + 2 + int(g.AOS_MATS)
-                           + 1 + int(g.AOS_BACKDOORS) + 1)
+                    # The Technician, the four Program spaces, the
+                    # Program discard, the Backdoor Routine stack and
+                    # whatever a tier lays face-up beside it; THE
+                    # ASSEMBLY OFFER across the middle row; and along
+                    # the bottom the Programs finished with, the five
+                    # element mats and the banished dice.
+                    #   IT COUNTED AOS_BACKDOORS WHERE IT MEANT
+                    # AOS_OFFER until 2026-12-15, and arrived at the
+                    # right total because both were 6. The Backdoor
+                    # Routines are ONE stack and one space; the offer
+                    # is one space per Assembly. Cutting the offer to
+                    # five is what separated the two numbers and made
+                    # this read 21 against a table of 20.
+                    exp = (1 + 4 + 1 + 1 + 1 + int(g.AOS_OFFER)
+                           + 1 + int(g.AOS_MATS) + 1)
                 elif which == "IMP":
                     # The two candidate stacks and their discard in
                     # the back corner; the Dossier, five deployed
@@ -1770,8 +1777,8 @@ def in_the_bag_assertions():
     """
     bagged = sorted(str(v) for v in g_in_the_bag())
     # THREE, NOT FOUR, since 2026-11-24: the Advanced Programs deck is
-    # gone and the Assemblies that replaced it are dealt at setup - six of
-    # the eight, face up, for the whole game.
+    # gone and the Assemblies that replaced it are dealt at setup - five of
+    # the eight since 2026-12-15, face up, for the whole game.
     #   AND FOUR AGAIN SINCE THE HERO, caught 2026-12-04. The
     # Prototyrant Systems pair joined IN_THE_BAG when the hero shipped
     # and this list did not move with it, so the suite has been one
@@ -2273,19 +2280,23 @@ def aos_assertions():
 
     # THE ASSEMBLY OFFER TOOK THE MIDDLE ROW and the element mats moved
     # down to ROW3; the space the Advanced Programs used to come out onto
-    # holds the Backdoor Routine stack. Six of the eight Assemblies are
-    # face up for the whole game and the other two are in the box, which
+    # holds the Backdoor Routine stack. Five of the eight Assemblies are
+    # face up for the whole game and the other three are in the box, which
     # is a rule and not a convenience: their backs are Targets the player
     # must not have seen.
-    # THIS TABLE IS DEALT AT TIER III, so one of the six is the Covert
+    #   THE COUNT IS READ FROM lua.lua's AOS_OFFER and not typed here, so
+    # this passed unchanged when the offer went six -> five on 2026-12-15.
+    # That is deliberate: the three owners of the number are the model,
+    # the book and the Lua, and check_app_sync.py is what binds them.
+    # THIS TABLE IS DEALT AT TIER III, so one of the five is the Covert
     # Sensor Array and is NOT named "Assembly N" - it is a card of its own
-    # from the NRJ box. Counting only the base cards finds five and reads
+    # from the NRJ box. Counting only the base cards finds four and reads
     # as a missing Assembly, which is what the first version of this did.
     def offered(o):
         return o.name.startswith("Assembly") or o.name == "Covert Sensor Array"
 
     asm = sorted(o.pos[0] for o in w.table.values() if offered(o))
-    want("six Assemblies are dealt, evenly across the middle row",
+    want("the Assembly offer is dealt, evenly across the middle row",
          [round(x, 2) for x in asm],
          [round(float(g.aosMid(k, int(g.AOS_OFFER))), 2)
           for k in range(1, int(g.AOS_OFFER) + 1)])
@@ -3196,10 +3207,13 @@ def finale_assertions():
         # Exams onto the first.
         # AoS DEALS NOTHING AT ITS FINALE any more - the three stages are
         # the Assemblies the player built, which have been on the table
-        # since setup. So the number here is the six dealt at setup, and
-        # what it asserts is that the finale's sweep leaves them alone.
+        # since setup. So the number here is the offer dealt at setup,
+        # and what it asserts is that the finale's sweep leaves them
+        # alone. READ FROM AOS_OFFER, because it was a literal 6 until
+        # 2026-12-15 and the offer is the one thing about AoS setup that
+        # has moved twice.
         dealt = {"NAP": ("Final Exams", 3), "BAT": ("Tyrant Attacks", 7),
-                 "AoS": ("Assemblies", 6)}[game]
+                 "AoS": ("Assemblies", int(g.AOS_OFFER))}[game]
         want("%s: the finale deals %d %s" % (game, dealt[1], dealt[0]),
              out(w, dealt[0]), dealt[1])
 
@@ -3427,10 +3441,16 @@ def finale_assertions():
     w, g = start("Standard", 0, Panel())
     g.setupAoS()
     drain(w)
-    want("AoS deals six Assemblies during setup", out(w, "Assemblies"), 6)
+    # THE COUNT COMES FROM AOS_OFFER, not from a literal: it went six ->
+    # five on 2026-12-15 and the three owners of that number are the model,
+    # rules/aos.html and lua.lua, bound by check_app_sync.py.
+    _offer = int(g.AOS_OFFER)
+    want("AoS deals its whole Assembly offer during setup",
+         out(w, "Assemblies"), _offer)
     g.btnFinale()
     drain(w)
-    want("the finale deals no further Assemblies", out(w, "Assemblies"), 6)
+    want("the finale deals no further Assemblies",
+         out(w, "Assemblies"), _offer)
     want("...and leaves every one of them where it was",
          sorted(round(o.pos[0], 2) for o in w.table.values()
                 if o.name.startswith("Assembly")),

@@ -1261,6 +1261,60 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
+- **AoS NOW OFFERS FIVE ASSEMBLIES, NOT SIX. CHANGED 2026-12-15 on Jon's
+  call, and the interesting part is why six was there.** Six went in on
+  2026-11-24 to close a setup gate that is entirely real - at the
+  handed-over five with no deck check, **15.4% of Standard deals had no
+  buildable trio at all** before a die was rolled - and then the flat
+  fronts of 2026-12-09 closed the same gate from the other side, because
+  every Assembly went from three Build slots to two. Nothing re-ran the
+  sweep. Re-swept at the shipped fronts, five with the colour floor is
+  **0.25% dead against six's 0.10%**: the sixth Assembly was buying 0.15
+  of a percentage point and an offer a player reads as most of the deck.
+  `simulation/aosbuild.py` carries both tables.
+  - **FOUR was measured and refused on the gate, not on the ladder.** It
+    places inside the 2.1 bar; it also leaves 5.50% of Standard setups
+    unbuildable, one in eighteen, which is the failure the offer and the
+    colour floor exist together to close.
+  - **IT IMPROVES THE LADDER ON BOTH READINGS.** mean |off| 1.85 ->
+    **1.63** and shape_error 6.70 -> **6.50** against a floor still at
+    6.10. Easy and Nobulous came back **byte for byte** at the same seed
+    and 120,000 games a cell - 68.1% and 24.9% - so the span and the
+    floor did not move and the offer provably binds in the MIDDLE only.
+    Standard 51.2 -> 50.7, Hard 39.0 -> 38.6, both towards the peg.
+  - **AND IT COST THE ENGINEER THE BAND AGAIN**, three weeks after
+    2026-12-09 handed it back: **46.6% against the 47% floor, 0.4
+    below**, where it read 47.3%. The spread WIDENED 6.9 -> 7.5 rather
+    than translating, so a mean that barely moved does not describe it.
+    The band pins the mean, which is 50.7% and inside it. This is the
+    set's third live out-of-band number and the smallest - NAP's Slacker
+    is 0.5 below the same floor. Shipped knowing that.
+  - **THE FLAT FRONTS' OWN GAIN SURVIVES IT**, which was the one thing
+    worth checking first: three-element BACKS are **37.4% of built
+    Assemblies at six and 37.4% at five**, every one of the eight within
+    0.6 of its own share. A smaller offer could have narrowed which
+    Assemblies get built and undone what 2026-12-09 bought. It does not.
+  - **THE NUMBER HAD FOUR OWNERS AND THE CHECK BOUND TWO.** It lives in
+    `simulation/aos.py` as `OFFER_SIZE`, in `tts/lua.lua` as
+    `AOS_OFFER`, in `simulation/aosbuild.py` as `OFFER`, and in
+    `rules/aos.html` in **four** sentences - the setup step, the
+    leftovers returned to the box, and both halves of the Tier III
+    paragraph. `check_app_sync.py` read the first and one of the last.
+    It now pins the model once and derives the other three plus all four
+    book phrases and both of the mod notebook's spellings, one of which
+    is a word and not a digit. Ten mutations, ten caught.
+  - **AND IT FOUND TWO TESTS WRITTEN FOR A COINCIDENCE.**
+    `tts/test_setup.py` computed the AoS table's space count as
+    `... + int(g.AOS_BACKDOORS) + 1` where it meant `AOS_OFFER`, and got
+    the right total only because **both were 6**. The Backdoor Routines
+    are one stack and one space; the offer is one space per Assembly.
+    A second assertion had a literal `6` for the Assemblies on the
+    table. Both read `AOS_OFFER` now.
+  - **WHAT TO WATCH AT THE TABLE**, because no percentage shows it: an
+    offer of five can fail to contain a colour pairing you want, where
+    six almost always did. Whether that reads as a meaningful setup or
+    as an unlucky one is the question the next AoS sessions answer.
+
 - **`rules/bat.html` CONTRADICTED ITSELF ABOUT THE BATTLE SWEEP. RAISED
   AND FIXED 2026-12-04 - CLOSED, and here for the reasoning rather
   than for a decision.** Under "Setting up the fight" the first of

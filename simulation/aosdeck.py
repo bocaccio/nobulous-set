@@ -112,9 +112,10 @@ def main():
 
     print()
     print("setups with NO buildable trio, worst difficulty of the four.")
-    print("SIX OFFERED is settled; five is kept here only to show what the")
-    print("deck size alone is worth, and whether the colour-floor setup")
-    print("rule can be dropped once the deck covers its own colours.")
+    print("FIVE OFFERED SINCE 2026-12-15, which is the answer this file")
+    print("argued for below: the sixth Assembly treated the symptom and the")
+    print("colour floor treats the cause. Six is kept here only to show what")
+    print("it was ever worth. aosbuild.py has the re-measurement.")
     print("%-6s %10s %10s %10s %10s"
           % ("deck", "5, no chk", "5 + floor", "6, no chk", "6 + floor"))
     for n in sizes:

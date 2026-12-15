@@ -37,6 +37,10 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import aos
 
+# THE DIALS ARE PINNED, NOT INHERITED, which is why this file still
+# reproduces its own figures: aos.OFFER_SIZE shipped at 6 when this was
+# measured and ships at 5 since 2026-12-15, and every number in the
+# docstring above was read through the 6.
 aos.INSTALL_REQUIRES = "nocat"
 aos.OFFER_SIZE = 6
 aos.COLOR_FLOOR = 2

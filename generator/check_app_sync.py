@@ -462,18 +462,72 @@ _collide = sorted(a[2] for a in _gasm if a[2] in _progs)
 check("exactly one Assembly back shares a name with a Program still in play",
       _collide == ["Carry a Moving Load"], "%r" % (_collide,))
 
-# THE SETUP NUMBERS, in the book, the lab and the model. Six offered and a
-# colour floor of two are not decoration: at the handed-over five with no
-# floor, 15.4% of Standard setups cannot build three Assemblies at all.
-check("the model offers six Assemblies and floors the colours at two",
-      sa["OFFER_SIZE"] == 6 and sa["COLOR_FLOOR"] == 2,
+# THE SETUP NUMBERS, in the book, the Lua, the sweep and the model. FOUR
+# OWNERS, and until 2026-12-15 this check bound two of them: the number
+# that decides how many Assemblies a player is dealt also lives in
+# tts/lua.lua as AOS_OFFER and in simulation/aosbuild.py as OFFER, and
+# neither was read here. The offer going six -> five is what found it.
+#
+# IT IS PINNED ONCE AND DERIVED THREE TIMES, deliberately. A check that
+# only compared the four against each other would pass with all four
+# wrong, which is the shape that let the Wake-Up card ship unprinted; a
+# check that typed 5 into four places would need four edits and would
+# still not say they are the same number. So the model is the anchor, the
+# anchor is pinned against the one literal below, and the book, the Lua
+# and the sweep are checked against the anchor.
+check("the model offers five Assemblies and floors the colours at two",
+      sa["OFFER_SIZE"] == 5 and sa["COLOR_FLOOR"] == 2,
       "offer %r floor %r" % (sa.get("OFFER_SIZE"), sa.get("COLOR_FLOOR")))
+_offer = sa["OFFER_SIZE"]
+check("...and tts/lua.lua deals that many, so the table matches the model",
+      re.search(r"^AOS_OFFER = (\d+)$", text("tts/lua.lua"), re.M)
+      and int(re.search(r"^AOS_OFFER = (\d+)$",
+                        text("tts/lua.lua"), re.M).group(1)) == _offer,
+      "lua %r model %r"
+      % (re.search(r"^AOS_OFFER = (\d+)", text("tts/lua.lua"), re.M),
+         _offer))
+check("...and simulation/aosbuild.py sweeps the offer the game deals",
+      py_tables("simulation/aosbuild.py").get("OFFER") == _offer,
+      "sweep %r model %r"
+      % (py_tables("simulation/aosbuild.py").get("OFFER"), _offer))
 # AGAINST THE RAW BOOK, not _RULES: that is built further down this file
 # and strips the tags these phrases are made of.
+#   ALL FOUR PHRASES ARE DERIVED FROM THE OFFER, including the two the
+# Tier III paragraph prints, because the Covert Sensor Array takes one of
+# the places and the remaining seven supply the rest - so a change to the
+# offer moves four sentences and not one. The book said "always one of the
+# 6" for three weeks while the Covert card was one of six; it would have
+# gone on saying so.
 _aoshtml = text("rules/aos.html")
-check("...and rules/aos.html prints both",
-      "reveal <b>6</b> of them" in _aoshtml
-      and "at least two</b> of your 10 Programs" in _aoshtml)
+check("...and rules/aos.html prints the offer and the floor",
+      "reveal <b>%d</b> of them" % _offer in _aoshtml
+      and "Return the other %d to the box" % (len(ga["ASSEMBLIES"]) - _offer)
+          in _aoshtml
+      and "at least two</b> of your 10 Programs" in _aoshtml,
+      "offer %d, box %d" % (_offer, len(ga["ASSEMBLIES"]) - _offer))
+check("...and its Tier III paragraph counts the Covert card into that offer",
+      "always one of the %d</b> revealed" % _offer in _aoshtml
+      and "other %d come from the remaining %d"
+          % (_offer - 1, len(ga["ASSEMBLIES"]) - 1) in _aoshtml,
+      "one of %d, other %d of %d"
+      % (_offer, _offer - 1, len(ga["ASSEMBLIES"]) - 1))
+# AND THE MOD'S OWN NOTEBOOK SAYS IT IN WORDS, which no derived phrase
+# above reaches: build_mod.py writes the setup summary a player reads at
+# the table, and it spelled "reveals 6 of the 8 Assemblies" in prose.
+_bmod = text("tts/build_mod.py")
+check("...and the mod's notebook tells the player the same number",
+      "reveals %d of the 8 Assemblies" % _offer in _bmod
+      and "%d go back in the box unturned" % (len(ga["ASSEMBLIES"]) - _offer)
+          in _bmod,
+      "notebook: %r"
+      % (re.search(r"reveals (\d+) of the 8 Assemblies", _bmod),))
+# THE SAME NUMBER SPELLED OUT, one paragraph further down the notebook,
+# where no digit appears to catch it. A word does not look like a stale
+# constant and that is exactly why it survives a change.
+_WORDS = {4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
+check("...and its Tier III sentence spells that offer the same",
+      "one of the %s." % _WORDS[_offer] in _bmod,
+      "wanted %r" % ("one of the %s." % _WORDS[_offer],))
 
 # THE FINALE'S THRESHOLD, which is the whole endgame: at most TWO failed
 # elements across three stages since 2026-12-09, and at least 1 Health. It

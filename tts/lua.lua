@@ -856,7 +856,7 @@ AOS_BACKDOORS = 6
 -- one you want - and it is the right shape for six reference cards you
 -- read once and claim at most two of, where it was the wrong shape for
 -- five mats you put dice on every single Program.
-AOS_OFFER = 6
+AOS_OFFER = 5
 AOS_BACKDOOR_X = AOS_RIGHT - AOS_COL
 
 -- The NAP Time Slot column, down the left. It has to clear the dice at
@@ -3258,13 +3258,17 @@ function setupAoS()
                 aosMid(1, AOS_MATS), AOS_ROW3, FACEUP)
     end
   end)
-  -- THE ASSEMBLY OFFER. Six of the eight, design side up, there for the
-  -- whole game: the other two go back in the bag UNTURNED, because their
-  -- backs are Targets a player must not have seen.
+  -- THE ASSEMBLY OFFER. Five of the eight since 2026-12-15, design side
+  -- up, there for the whole game: the other three go back in the bag
+  -- UNTURNED, because their backs are Targets a player must not have
+  -- seen. It was six from 2026-11-24, bought against a setup gate the
+  -- flat fronts of 2026-12-09 had already closed - simulation/aos.py's
+  -- OFFER_SIZE carries the sweep and check_app_sync.py holds the two
+  -- numbers together.
   --
   -- TIER III SWAPS THE SENSOR ARRAY and guarantees the Covert one a place,
   -- so it cannot be dealt by cutting a shuffled nine: the standard Sensor
-  -- Array leaves, five of the remaining seven are cut to, and the Covert
+  -- Array leaves, four of the remaining seven are cut to, and the Covert
   -- card is merged in afterwards. 'Assembly 4' is the Sensor Array because
   -- the nickname is its index in aos.ASSEMBLIES; check_app_sync.py holds
   -- that position so a reordered table fails here rather than at the table.

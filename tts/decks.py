@@ -90,8 +90,9 @@ DECKS = [
          game='AoS', label='Unstable Programs', card='Unstable Program'),
     dict(key='AoS_Volatile', count=8, w=8, h=1, back='unique', land=False,
          game='AoS', label='Volatile Programs', card='Volatile Program'),
-    # THE ASSEMBLIES ARE NOT A DECK YOU DRAW FROM. Six are revealed at
-    # setup design side up and stay there; the back is the finale stage
+    # THE ASSEMBLIES ARE NOT A DECK YOU DRAW FROM. lua.lua's AOS_OFFER
+    # are revealed at setup design side up and stay there - five of the
+    # eight since 2026-12-15, six before it; the back is the finale stage
     # the built Assembly becomes, which is why this is 'unique' backs and
     # not a shared one. The card nickname is 'Assembly N' in the order of
     # aos.ASSEMBLIES, and setupAoS drops 'Assembly 4' - the standard

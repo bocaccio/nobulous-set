@@ -1,3 +1,109 @@
+FIVE ASSEMBLIES OFFERED INSTEAD OF SIX, 2026-12-15.  One line of setup,
+no card changed, and the reason is that the figure the sixth Assembly was
+bought with had already been paid off by something else.  Six went in on
+2026-11-24 to close a setup gate - 15.4% of Standard deals with no
+buildable trio at all - and the flat fronts of 2026-12-09 took every
+Assembly from three Build slots to two, which is the same slot pressure
+from the other side.  Re-swept at the shipped fronts, five with the
+colour floor reads 0.25% dead against six's 0.10%: the sixth Assembly
+buys 0.15 of a percentage point.  simulation/aosbuild.py has the table
+and rules/RULES_CHANGELOG.txt has the argument; this file is the
+measurement.
+
+  rung        solo    was    change
+  Easy       68.1%  68.1%     same
+  Standard   50.7%  51.2%     -0.5
+  Hard       38.6%  39.0%     -0.4
+  Nobulous   24.9%  24.9%     same
+
+THE TWO ENDS CAME BACK BYTE FOR BYTE, which is the control this run
+carries and is also the finding.  Easy and Nobulous returned 68.1% and
+24.9% at the same seed and the same 120,000 games a cell, so the offer
+binds in the MIDDLE and nowhere else: at Easy the deck is colour-rich
+enough that a fifth Assembly is as good as a sixth, and at Nobulous the
+three-round deadline binds long before the offer does.  The tier columns
+all moved a little, as they must - a tier is played through the same
+offer - and the deal-again column is computed from the mix alone, so it
+is unchanged by construction and is NOT a control here.
+
+IT IMPROVES ON BOTH READINGS AT ONCE, which the 2026-12-09 entry below
+could not say.  Mean |off| against BAT's great third goes 1.85 -> 1.63,
+with the two rungs that moved both moving TOWARDS the target: off is now
+-2.4 / +0.3 / +0.1 / +3.7 where it was -2.4 / +0.8 / +0.5 / +3.7.  And
+because the span did not move, shape_floor did not either: shape_error
+falls 6.70 -> 6.50 against a floor still at 6.10, so AoS sits 0.40 above
+its floor where it sat 0.60, and peg.over_budget()'s middle step is 0.2
+over the allowed 11.9 where it was 0.3.  Easy and Nobulous are the two
+rungs still worth arguing about and neither of them moved today.
+
+AND IT COST THE ENGINEER THE BAND, three weeks after 2026-12-09 handed it
+back.  THE ENGINEER READS 46.6%, 0.4 BELOW THE 47% FLOOR, where it read
+47.3% in band; the spread WIDENED 6.9 -> 7.5 rather than translating, so
+this was not extrapolable from a mean that barely moved and had to be
+run.  architect 53.0, debugger 54.0, optimizer 50.6, engineer 46.6,
+operator 51.1, compiler 49.1.  The band pins the MEAN and the mean is
+50.7% and inside it.  This is the SET'S THIRD live out-of-band number -
+NAP's Slacker sits 0.5 below the same floor and AoS's own engineer sat
+0.8 below it from 2026-12-01 to 2026-12-09 - and it is the smallest of
+the three.  It was shipped knowing that: 0.4 on one Technician against
+0.22 of mean |off| and 0.20 of shape error on the whole ladder.
+
+WHAT FIVE BUYS THAT NO PERCENTAGE SHOWS: all four printed colour pairings
+are on the table in 32 of the 56 possible deals instead of 24 of 28 - 57%
+against 86% - so an offer that cannot build one of the pairings becomes
+something a player meets rather than a curiosity.  That is a count of
+subsets and not a sample: the eight Assemblies carry four pairings twice
+each.
+
+AND THE FLAT FRONTS' OWN GAIN SURVIVES IT, which was the one thing worth
+checking before this shipped.  The three-element BACKS were what
+2026-12-09 was really buying - 4.6% of reveals before it, 37.6% after -
+and a smaller offer could have undone that by narrowing which Assemblies
+get built.  It does not: three-element backs are 37.4% of built
+Assemblies at six and 37.4% at five, and every one of the eight stays
+within 0.6 of its own share.  Measured at Standard, 6,000 games an arm.
+
+FOUR WAS REFUSED, AND NOT ON THE LADDER.  Four offered places inside the
+2.1 bar as well, but 5.50% of Standard setups have no buildable trio at
+all with the colour floor in place - one setup in eighteen thrown away
+before a die is rolled - which is the failure the offer and the floor
+exist together to close.
+
+AoS  Automaton of Shale - the whole grid, one run.
+20000 games per Technician per cell, mean of the six, seed 20 - so 120000 games
+a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2.
+
+  difficulty = the Routine/Specialized/Unstable/Volatile mix
+
+                               no NRJ    Tier I   Tier II  Tier III  deal-again
+  Easy  5/2/3/0                  68.1%     56.9%     53.0%     56.1%       25.7%
+  Standard  1/4/5/0              50.7%     38.1%     34.6%     36.6%        6.0%
+  Hard  0/4/4/2                  38.6%     27.2%     24.0%     25.4%        8.0%
+  Nobulous  0/2/3/5              24.9%     15.3%     13.3%     14.4%       25.6%
+
+  target          70.5%     50.4%     38.5%     21.2%   simulation/peg.py, BAT's great third, normal wake
+  off             -2.4      +0.3      +0.1      +3.7 
+  steps           17.4      12.1      13.7    target steps 20.1 / 11.9 / 17.3
+  Standard against the community band: 50.7% (in band)
+  the solo ladder is monotone, which is the one shape it must have.
+
+  EVERY TECHNICIAN AT STANDARD, 20000 games each.
+    architect     53.0%   in band
+    debugger      54.0%   in band
+    optimizer     50.6%   in band
+    engineer      46.6%   0.4 below
+    operator      51.1%   in band
+    compiler      49.1%   in band
+                   7.5    spread, 46.6 to 54.0
+
+  Finished in 3851s.
+
+----------------------------------------------------------------------
+EVERYTHING BELOW PREDATES 2026-12-15 and was measured with SIX
+Assemblies offered.  simulation/aos.py's OFFER_SIZE = 6 puts that back;
+below the next divider the fronts and the finale differ too.
+----------------------------------------------------------------------
+
 FLAT FRONTS AND A FINALE THAT FORGIVES TWO, 2026-12-09.  Every Assembly
 asks two Programs where four asked three, and the finale allows two
 failed elements where it allowed one, the second costing 1 Health.  No

@@ -9,7 +9,7 @@ misses its Target fails; two failed Elements in one Program is a Catastrophic
 Failure and costs 1 HP.
 
 ASSEMBLIES, 2026-11-24. A clean run - no failed element - also lets you
-INSTALL that Program in a Build slot on one of six revealed Assemblies, and
+INSTALL that Program in a Build slot on one of five revealed Assemblies, and
 the game is won by building three of them within three rounds and then
 running their backs as three stages of one final Program, with at most two
 failed elements across the whole of it.
@@ -110,13 +110,46 @@ def restore_big_fronts():
     ALL_ASSEMBLIES[:] = ASSEMBLIES + [COVERT]
 _LONGC = {"P": "purple", "B": "blue", "G": "green", "Y": "yellow"}
 
-# SIX OFFERED AND A COLOUR FLOOR ON THE DECK, both measured in
-# simulation/aosbuild.py. At the handed-over five with no floor, 15.4% of
-# Standard setups could not build three Assemblies AT ALL before a die was
-# rolled. Six takes that to 4.7%, the floor alone to 7.5%, the two together
-# to 0.6%. Set OFFER_SIZE to 5 and COLOR_FLOOR to 0 to reproduce the spec
-# as written.
-OFFER_SIZE = 6
+# FIVE OFFERED AND A COLOUR FLOOR ON THE DECK, both measured in
+# simulation/aosbuild.py - and the six this shipped with from 2026-11-24
+# to 2026-12-15 was bought with a figure that the flat fronts of
+# 2026-12-09 had already paid off. The gate it was answering is real: at
+# the handed-over five with no floor, 15.4% of Standard setups could not
+# build three Assemblies AT ALL before a die was rolled, and six took that
+# to 4.7%. But every Assembly asks TWO Programs now where four asked
+# three, so the same sweep re-run at the shipped fronts reads 6.06% for
+# five with no floor, and the colour floor alone takes five to 0.25%.
+# Six's own 0.10% buys 0.15 of a percentage point and an offer a player
+# reads as "most of the deck".
+#
+#   offer / floor         Easy  Standard    Hard  Nobulous   buildable trios
+#     4 / >=0           16.16%    16.07%  14.51%    10.64%              2.48
+#     4 / >=2            5.29%     5.50%   4.92%     3.77%              3.04
+#     5 / >=0            6.04%     6.06%   4.75%     3.08%              6.18
+#     5 / >=2 (ships)    0.28%     0.25%   0.14%     0.00%              7.63
+#     6 / >=2            0.06%     0.10%   0.03%     0.00%             15.29
+#
+# FOUR IS STILL INSIDE THE LADDER'S BAR and was refused on this gate
+# alone: 5.50% dead at Standard is one setup in eighteen thrown away
+# before a die is rolled, which is the failure this pair of dials exists
+# to close.
+#
+# WHAT FIVE BUYS BESIDES THE 0.15: in the base game all four printed
+# colour pairings are on the table 32 deals in 56 at five against 24 in 28
+# at six - 57% against 86% - so a missing pairing becomes something that
+# happens. Exact, not sampled: the eight Assemblies carry four pairings
+# twice each, so this is a count of subsets. Tier III differs, because
+# the Covert Sensor Array is guaranteed a place and carries BY. Three
+# Assemblies are built from the offer either way, and the trio count says
+# five still leaves seven buildable trios to choose between.
+#
+# Set OFFER_SIZE to 6 to reproduce any AoS figure published between
+# 2026-11-24 and 2026-12-15 - the flat-fronts row of aosgrid.txt and
+# everything above that file's 2026-12-15 divider. The ladder itself is
+# not typed here: peg.LADDERS owns it and check_app_sync.py fails any
+# simulation file that copies it onto a line. Set OFFER_SIZE to 5 with
+# COLOR_FLOOR 0 for the spec as handed over.
+OFFER_SIZE = 5
 COLOR_FLOOR = 2
 
 # Which Assembly the next clean Program goes into. "greedy" finishes the
@@ -1541,9 +1574,10 @@ class Game(object):
                 self.rng.shuffle(picks)
                 self.programs = [{"id": i, "deck": d, "pid": p, "status": "regulated"}
                                  for i, (d, p) in enumerate(picks)]
-        # THE ASSEMBLY OFFER. Six of the eight design side up for the whole
-        # game; Tier III swaps the Covert Sensor Array in for the standard
-        # Sensor Array and guarantees it a place.
+        # THE ASSEMBLY OFFER. OFFER_SIZE of the eight design side up for
+        # the whole game - five since 2026-12-15, six before it; Tier III
+        # swaps the Covert Sensor Array in for the standard Sensor Array
+        # and guarantees it a place.
         base = list(range(len(ASSEMBLIES)))
         if tier == "III":
             rest = [i for i in base if ALL_ASSEMBLIES[i][0] != "Sensor Array"]

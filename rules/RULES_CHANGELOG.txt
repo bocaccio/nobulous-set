@@ -1,3 +1,48 @@
+2026-12-15  AoS OFFERS FIVE ASSEMBLIES, NOT SIX
+  One line of setup. No card text, no Target and no Assembly changed.
+
+  SETUP STEP 4 now reads "Shuffle the 8 Assemblies and reveal 5 of them,
+  design side up. That is your offer for the whole game. Return the other
+  3 to the box without turning them over." It was 6 revealed and 2
+  returned. You still build THREE Assemblies to win, and you still choose
+  them from the offer.
+
+  TIER III follows it: the Covert Sensor Array is still always one of the
+  revealed Assemblies, and the other 4 now come from the remaining 7
+  where 5 did.
+
+  WHY: the sixth Assembly was bought on 2026-11-24 to close a setup gate,
+  and the flat fronts of 2026-12-09 closed it instead. At the handed-over
+  five with no deck check, 15.4% of Standard setups could not build three
+  Assemblies AT ALL before a die was rolled - a loss dealt at setup that
+  no play can answer. Six took that to 4.7%, and the colour-floor deck
+  check took it to 0.6%. But every Assembly has asked TWO Programs since
+  2026-12-09 where four asked three, which is the same slot pressure from
+  the other side. Re-swept at the fronts the game actually prints, five
+  with the colour floor is 0.25% dead and six is 0.10%. The sixth
+  Assembly buys 0.15 of a percentage point.
+
+  FOUR WAS MEASURED AND REFUSED. It places inside the difficulty bar, but
+  5.50% of Standard setups have no buildable trio with the colour floor
+  in place - one setup in eighteen - which is the failure the offer and
+  the deck check exist together to close.
+
+  WHAT IT CHANGES AT THE TABLE: the offer is a choice again rather than
+  most of the deck. All four printed colour pairings are on the table in
+  32 of the 56 possible deals instead of 24 of 28 - 57% against 86% - so
+  an offer that cannot build one of the pairings is now something a
+  player meets. Five still leaves seven buildable trios to pick from.
+
+  DIFFICULTY: Easy and Nobulous did not move at all, measured at 120,000
+  games a rung; Standard reads 50.7% where it read 51.2% and Hard 38.6%
+  where it read 39.0%. The offer binds in the middle and nowhere else -
+  Easy deals a colour-rich deck and Nobulous runs out of rounds first.
+  Both moving rungs moved TOWARDS the set's difficulty target.
+
+  COMPONENTS DID NOT CHANGE. All 8 Assemblies are still printed and still
+  in the box; three now sit it out instead of two, and their backs are
+  still Targets a player must not have seen.
+
 2026-12-14  THE LAB PHASE, PART TWO: A FEW 2s AND 5s KEPT
   Hours after the flattening below, and a change to four cards only.
 

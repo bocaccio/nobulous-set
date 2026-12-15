@@ -509,6 +509,65 @@ AoS  Automaton of Shale
   to 1 at the rung whose character is Unstable-heavy.
   See simulation/aosshape.txt and aosgrid.txt.
 
+  FIVE ASSEMBLIES OFFERED INSTEAD OF SIX, 2026-12-15, and only the two
+  MIDDLE rungs moved.  One line of setup and no card changed.  Six went
+  in on 2026-11-24 against a setup gate - 15.4% of Standard deals with
+  no buildable trio - and the flat fronts below took every Assembly from
+  three Build slots to two, which is the same pressure from the other
+  side.  Re-swept at the shipped fronts, five with the colour floor is
+  0.25% dead against six's 0.10%, so the sixth Assembly buys 0.15 of a
+  percentage point.  Four was refused on that gate and not on the
+  ladder: it places inside the bar, and 5.50% of Standard setups have no
+  buildable trio at all.
+
+  THE TWO ENDS CAME BACK BYTE FOR BYTE at the same seed and the same
+  120,000 games a cell - Easy 68.1%, Nobulous 24.9% - which is the
+  control and is also the finding: the offer binds in the middle and
+  nowhere else.  At Easy the deck is colour-rich enough that a fifth
+  Assembly is as good as a sixth; at Nobulous the three-round deadline
+  binds long before the offer does.  The deal-again column is computed
+  from the mix alone, so it is unchanged by construction and is not a
+  control here.
+
+  IT IMPROVES ON BOTH READINGS AT ONCE, which the entry below could not
+  say.  Mean |off| 1.85 -> 1.63, both moving rungs moving TOWARDS BAT's
+  great third: off is -2.4 / +0.3 / +0.1 / +3.7.  The span did not move,
+  so neither did shape_floor - shape_error falls 6.70 -> 6.50 against a
+  floor still at 6.10, AoS sits 0.40 above it where it sat 0.60, and
+  the middle step is 0.2 over the allowed 11.9 where it was 0.3.
+
+  AND IT COST THE ENGINEER THE BAND, three weeks after the entry below
+  handed it back.  ENGINEER 46.6%, 0.4 BELOW THE 47% FLOOR, where it
+  read 47.3%; the spread WIDENED 6.9 -> 7.5 rather than translating, so
+  a mean that barely moved does not describe it - architect 53.0,
+  debugger 54.0, optimizer 50.6, engineer 46.6, operator 51.1, compiler
+  49.1.  The mean is 50.7% and in band, which is what the band pins.
+  This is the SET'S THIRD live out-of-band number, with NAP's Slacker
+  0.5 below the same floor, and it is the smallest of them.  Shipped
+  knowing that: 0.4 on one Technician against 0.22 of mean |off| and
+  0.20 of shape error on the whole ladder.
+
+  THE FLAT FRONTS' OWN GAIN SURVIVES IT, which was the one thing worth
+  checking first.  Three-element BACKS are 37.4% of built Assemblies at
+  six and 37.4% at five, every one of the eight within 0.6 of its own
+  share - so a smaller offer did not narrow which Assemblies get built.
+  Measured at Standard, 6,000 games an arm.  And all four printed colour
+  pairings are on the table in 32 of the 56 possible deals instead of 24
+  of 28 - 57% against 86%, a count of subsets and not a sample - so an
+  offer that cannot build a pairing is now something a player meets.
+
+  difficulty = the Routine/Specialized/Unstable/Volatile mix
+
+                         no NRJ   Tier I  Tier II Tier III deal-again
+  Easy  5/2/3/0           68.1%    56.9%    53.0%    56.1%      25.7%
+  Standard  1/4/5/0       50.7%    38.1%    34.6%    36.6%       6.0%
+  Hard  0/4/4/2           38.6%    27.2%    24.0%    25.4%       8.0%
+  Nobulous  0/2/3/5       24.9%    15.3%    13.3%    14.4%      25.6%
+
+  EVERY TABLE AND EVERY PARAGRAPH BELOW THIS ONE WAS MEASURED WITH SIX
+  ASSEMBLIES OFFERED.  simulation/aos.py's OFFER_SIZE = 6 puts that
+  back; see simulation/aosgrid.txt.
+
   FLAT FRONTS AND A FINALE THAT FORGIVES TWO, 2026-12-09, and every
   one of the sixteen cells moved.  Every Assembly asks two Programs
   where four asked three; the finale allows two failed elements where
