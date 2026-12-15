@@ -3953,6 +3953,17 @@ Not your job to fix, but worth knowing if Jon raises them:
     Value, all 13 carcass cards are grafted or retained either way, and mean
     graft Value held at 23.5–23.7 across every arm. What a Target change
     moves is *which* Splice each side gets.
+    **`batpeg.py` agrees at its own sample.** That table is hero-on over
+    three seeds; `batpeg` is the published harness, pre-hero, one seed. Its
+    header warns that a bare 3,000-game run is not the peg and that
+    comparing one against the published row invents drift — which it did,
+    reading the change as −3.6 at Standard. At **20,000 a rung**: normal
+    wake |off| 1.52 → 1.75, all games 2.17 → **1.97**, which crosses *into*
+    the 2.1 bar from outside it, with Standard moving 48.7 → 49.9 toward
+    the peg. Two harnesses and two hero settings put the change between
+    −0.20 and +0.23 of |off|. **Neither `batpeg` row is the peg** — it has
+    not reproduced the committed row since 2026-12-08 and that gap is
+    pre-existing and unrelated.
   - **The lab it buys**: mode at Target 3 (35.1%), Target 1 surviving at
     7.4% as the reprieve Jon asked for by name, Target 6 retired, borrowing
     **23.9% overall and 32.4% from Experiment 5** against a brief of a

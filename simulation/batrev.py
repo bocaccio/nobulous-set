@@ -1856,6 +1856,30 @@ BATTLE
       That had to be shown before any of the rest means anything, and it
       is the check batpeg.py can no longer pass for the peg itself.
 
+      AND batpeg AGREES, AT ITS OWN SAMPLE. The table above is hero-on
+      and pooled over three seeds; batpeg is the PUBLISHED harness, is
+      pre-hero and runs one seed, so it is the second opinion. Its header
+      is explicit that a bare 3,000-game run is not the peg and that
+      comparing one against the published row invents drift - which it
+      did here first, reading the change as -3.6 at Standard. At 20,000 a
+      rung, which IS the peg's sample:
+
+          arm            wake    Easy   Std  Hard   Nob   |off|
+          before R53   normal    71.2  48.7  37.7  18.3    1.52
+          before R53   all       70.2  47.6  36.6  17.5    2.17
+          after  R53   normal    72.2  49.9  36.4  18.5    1.75
+          after  R53   all       71.8  49.2  36.1  18.2    1.97
+
+      +0.23 on the normal-wake column and -0.20 on all games, which
+      CROSSES INTO the 2.1 bar from outside it. Standard moved 48.7 ->
+      49.9, toward the peg. Two harnesses, two sample bases and two hero
+      settings put this change between -0.20 and +0.23 of |off|, so the
+      0.10 above is not a lucky seed.
+          DO NOT READ EITHER batpeg ROW AS THE PEG. It has not reproduced
+      the committed row since 2026-12-08 and that gap is pre-existing and
+      unrelated; what is being read here is the difference between two
+      runs of the same harness.
+
       WHAT IT COST: 0.10 of |off|, 1.74 -> 1.84, still inside the 2.1
       bar and closer to the shipped row than either single-lever arm.
       The lab's texture turns out to be NEARLY FREE to tune, and the
