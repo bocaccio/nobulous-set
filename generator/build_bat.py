@@ -21,27 +21,50 @@ SPEC_FTR = ('Target = the two revealed Splices&rsquo; combined Value minus this 
 # room back - check_cards.py's ink pass measures the result.
 # If tapping is ever wanted, it belongs in the rulebook first.
 
+# THE VALUE IS THE TARGET'S SUBTRAHEND AND NOTHING ELSE in the base game
+# (Target = Splice A + Splice B - this, minimum 1), so it is the one number
+# that reshapes the Lab Phase without touching a graft's dice cap, its
+# destruction threshold or a Splice's attack.
+#
+# FLATTENED TO 3 AND 4 ON 2026-12-14, from four each of 2, 3, 4, 5 and 6.
+# Measured at Standard over 3000 games, the old spread put the Target's MODE
+# on its own floor: Target 1 was 26.6 per cent of every Experiment played and
+# succeeded 99.4 per cent of the time, and Target 3 or less was 64.5 per cent
+# of them at 85 to 99. The mean Target sat right on the dice in hand - the
+# shape was wrong, not the average. Ten 3s and ten 4s put the mode at Target
+# 3 (35.1 per cent), leave 7.4 per cent at Target 1 as the occasional
+# reprieve, and retire Target 6 entirely. See R53 in simulation/batrev.py.
+#
+# THE ORDER IS LOAD-BEARING. The list runs easiest Target to hardest, and the
+# restrictive effects were deliberately put where the Target is low: Endurance
+# Trial costs a Strategy roll and sat at 6, Structural Stress Trial hands out
+# an extra Splice and sat at 2. Flattening by position keeps that pairing -
+# the first ten take 3, the last ten take 4 - so no card got its restriction
+# and a harder Target in the same change. Full-Spectrum and Workspace
+# Efficiency are the only two that move relative to the rest, from the middle
+# of the old range to the harder half; audit_pnp.py and the per-card rates in
+# the commit for this change are where that was checked.
 EXPERIMENTS = [
-    ("Baseline Calibration", 2, "Flip the active Lab Rat to its other side. That side remains active until another effect flips it.", "Nobulous checks your pulse, then marks the equipment fit for use."),
-    ("Fine Motor Trial", 2, "A Yellow die must be committed to this Experiment. If unable to do so, increase the Target by 1.", "Tiny claws. Tiny screws. Absolutely no margin for error."),
-    ("Structural Stress Trial", 2, "Reveal 1 additional Splice for this Experiment. Resolve the normal graft choice using all revealed options.", "Nobulous calls the third prototype a control. Nobody asks what it controls."),
-    ("Contaminated Tissue", 2, "Discard the revealed Splices and reveal 2 new Splices. These become the Splices for this Experiment.", "The sample was sterile until Nobulous explained his definition of sterile."),
+    ("Baseline Calibration", 3, "Flip the active Lab Rat to its other side. That side remains active until another effect flips it.", "Nobulous checks your pulse, then marks the equipment fit for use."),
+    ("Fine Motor Trial", 3, "A Yellow die must be committed to this Experiment. If unable to do so, increase the Target by 1.", "Tiny claws. Tiny screws. Absolutely no margin for error."),
+    ("Structural Stress Trial", 3, "Reveal 1 additional Splice for this Experiment. Resolve the normal graft choice using all revealed options.", "Nobulous calls the third prototype a control. Nobody asks what it controls."),
+    ("Contaminated Tissue", 3, "Discard the revealed Splices and reveal 2 new Splices. These become the Splices for this Experiment.", "The sample was sterile until Nobulous explained his definition of sterile."),
     ("Performance Trial", 3, "Discard the top 2 cards of the Experiment deck face down without resolving them.", "The schedule has been accelerated by removing the parts involving caution."),
     ("Load-Bearing Trial", 3, "A Purple die must be committed to this Experiment. If unable to do so, discard this Experiment and draw another one, replacing any revealed Splices.", "Add weight until something fails. Preferably not the researcher."),
     ("Diagnostic Trial", 3, "If you commit a Blue die to this Experiment, you may look at the next Experiment and return it to the top of the deck.", "The instruments say everything is fine. The smoke has submitted a dissenting report."),
     ("Rapid Response Trial", 3, "A Green die must be committed to this Experiment. If unable to do so, discard the stronger revealed Splice and continue the Experiment.", "There is no time to do it right, only time to make it testable."),
-    ("Full-Spectrum Trial", 4, "Committed dice must include 3 different colors.", "Nobulous requested versatility. The equipment requested mercy."),
-    ("Workspace Efficiency Study", 4, "You may only commit two dice to this Experiment.", "Four researchers. One bench. Zero lessons learned."),
+    ("Full-Spectrum Trial", 3, "Committed dice must include 3 different colors.", "Nobulous requested versatility. The equipment requested mercy."),
+    ("Workspace Efficiency Study", 3, "You may only commit two dice to this Experiment.", "Four researchers. One bench. Zero lessons learned."),
     ("Restricted Materials Trial", 4, "Place the Red die on the active Rat. Red cannot be used for this Experiment.", "The best reagent is unavailable for reasons marked administrative."),
     ("Independent Performance Trial", 4, "You cannot borrow a die during this Experiment.", "Your colleagues may observe from behind the glass. Nobulous has disconnected the intercom."),
-    ("Resource Depletion Study", 5, "During your second Strategy roll, you may commit no additional dice.", "There was a second prototype. Past tense."),
-    ("Reliability Trial", 5, "Hits and Crits on Purple and Blue dice in the first Strategy roll must be rerolled.", "It only fails when you need it, which is remarkably consistent."),
-    ("Reagent Exclusion Trial", 5, "Randomly select one available die belonging to the active Rat. That die cannot be committed to this Experiment.", "Science advances rapidly once you stop checking the labels."),
-    ("Containment Failure", 5, "You may choose to reduce the Target by 2. If you do, before committing, roll a Yellow die. On a hit or Crit, banish one available Blue die. Otherwise, banish that Yellow die.", "The blast shield performed exactly as specified. The blast did not."),
-    ("Endurance Trial", 6, "STR is 1 for this Experiment.", "The experiment is repeatable. Unfortunately, so is the overtime."),
-    ("Field Retrofit Trial", 6, "If successful, you may swap one of the active Rat's grafts with one of the revealed Splices. Specimens cannot be swapped.", "The replacement fits perfectly once you stop asking what it replaced."),
-    ("Methodological Optimization", 6, "Reduce the Target to 0. The old Tyrant retains the stronger revealed Splice and your Prototyrant grafts the weaker. If tied, you choose which it takes.", "Why test both prototypes when the Prototyrant can test the better one?"),
-    ("Degraded Tissue Study", 6, "If successful, raise the Prototyrant's Health by 2.", "The tissue tears neatly along the dotted line Nobulous insists he did not draw."),
+    ("Resource Depletion Study", 4, "During your second Strategy roll, you may commit no additional dice.", "There was a second prototype. Past tense."),
+    ("Reliability Trial", 4, "Hits and Crits on Purple and Blue dice in the first Strategy roll must be rerolled.", "It only fails when you need it, which is remarkably consistent."),
+    ("Reagent Exclusion Trial", 4, "Randomly select one available die belonging to the active Rat. That die cannot be committed to this Experiment.", "Science advances rapidly once you stop checking the labels."),
+    ("Containment Failure", 4, "You may choose to reduce the Target by 2. If you do, before committing, roll a Yellow die. On a hit or Crit, banish one available Blue die. Otherwise, banish that Yellow die.", "The blast shield performed exactly as specified. The blast did not."),
+    ("Endurance Trial", 4, "STR is 1 for this Experiment.", "The experiment is repeatable. Unfortunately, so is the overtime."),
+    ("Field Retrofit Trial", 4, "If successful, you may swap one of the active Rat's grafts with one of the revealed Splices. Specimens cannot be swapped.", "The replacement fits perfectly once you stop asking what it replaced."),
+    ("Methodological Optimization", 4, "Reduce the Target to 0. The old Tyrant retains the stronger revealed Splice and your Prototyrant grafts the weaker. If tied, you choose which it takes.", "Why test both prototypes when the Prototyrant can test the better one?"),
+    ("Degraded Tissue Study", 4, "If successful, raise the Prototyrant's Health by 2.", "The tissue tears neatly along the dotted line Nobulous insists he did not draw."),
 ]
 
 # ---- PIERCING HORN PRINTS NO BYPASS, from 2026-12-13.

@@ -1,3 +1,54 @@
+2026-12-14  THE LAB PHASE: FLATTER EXPERIMENT VALUES, A SHORTER BORROW TABLE
+  Two rule changes and two card changes, all in BAT, plus two NRJ Protocol
+  cards that keyed off the range being changed.
+
+  THE 20 EXPERIMENT CARDS now print 3 or 4 - ten of each - where they
+  printed four each of 2, 3, 4, 5 and 6. The value is subtracted from the
+  two revealed Splice values to set the Target, and in the base game it
+  does nothing else, so this reshapes the Lab Phase without touching a
+  graft's dice cap, the damage needed to break a retained Splice, or how
+  many dice one rolls when attacking. The Target line in the book now reads
+  "Every Experiment value is 3 or 4" in place of "range from 2 to 6".
+    WHY: the average Target was already sitting on the dice a Rat has in
+  hand; the spread was the problem. More than a quarter of all Experiments
+  landed on Target 1, which is all but automatic, and about two thirds
+  landed at Target 3 or under. The commonest Target is now 3, a thin slice
+  stays at 1 as an occasional reprieve, and Target 6 is retired.
+    THE ORDER OF THE DECK IS UNCHANGED, and that matters: the list runs
+  easiest Target to hardest, and the Experiments that take something away
+  sit where the Target is low. Flattening by position keeps every
+  restriction paired with the Target it was written against.
+
+  THE BORROW TABLE is two bands instead of four: 0-3 grafts held may take
+  Purple, Blue, Green or Yellow; 4 or more may take Blue, Green or Yellow.
+    WHY: a graft is taken on a failed Experiment as well as a successful
+  one, so the count climbs by exactly one each turn and "Grafts held" was
+  only ever another way of writing the Experiment number - every game read
+  the same four rows in the same order. The late rows allowed Green or
+  Yellow alone, and those are the colours a Rat does not have available,
+  because recovery takes the strong ones back first. Borrowing was
+  unavailable through the whole back half of a lab, which is exactly where
+  the Rats want it. The in-game notebook carries the same two bands.
+
+  TWO NRJ PROTOCOLS were written against the old range and neither
+  survived it. ACCELERATED TRIALS helped "Experiments with printed Target
+  5+", which after the flattening is no Experiment at all; it now reads
+  "printed Target 4", and its cost is 1 die rather than 2, because the
+  trigger now fires on half the deck instead of two fifths and the card
+  pays per firing. INDEPENDENT FUNDING taxed "printed Target 4 or lower",
+  which after the flattening is every Experiment - a conditional cost that
+  had become unconditional; it now reads "printed Target 3". Each card
+  keeps its intent: one helps the harder Experiments, the other taxes the
+  easier ones.
+
+  All four books still 3 pages. check_app_sync.py now compares the 20
+  Experiment values across the cards, the model and the book - which
+  nothing did before - holds the effect pairing by card name, reads the
+  notebook as the fourth owner of the borrow table, and requires every
+  threshold that names an Experiment value to be a value the deck actually
+  prints and to split the deck. R53 in simulation/batrev.py has the
+  figures and the dials that restore each old reading.
+
 2026-12-14  "SPLICE DECK" NAMED TWO DECKS AND DEFINED NEITHER
   Wording only, in both books, each replaced with the name its own book
   already establishes. BAT's battle round drew "the top Splice from the

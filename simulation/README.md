@@ -513,6 +513,18 @@ borrow table's own ordering: under the shipped policy every alternative
 reading looks like a gift, and under a competent one all sixteen cells go
 the other way.
 
+**This paragraph is about `bat.py`, the retired module, and its
+`BORROW_POLICY` — not about `batrev`'s `LAB_BORROW`, which arrived
+2026-12-14 as R53 and is a different dial on a different model.** The
+design decision named above was taken for `batrev` on that date: its
+`borrow_for` had refused any borrow one allowed die could not close on its
+own, which is nobody's play, and it now takes the best allowed die whenever
+the attempt is short. `bat.py`'s `BORROW_POLICY` is untouched and every
+figure in this section still stands on it. Jon's reported play in the second
+column — a purple and a blue, "an occasional green or yellow for borrowing
+purposes" — is the evidence that a player does borrow, and it is cited in
+R53 for exactly that.
+
 #### The battle was rewritten
 
 The Tyrant battle this model describes is not the one in the older sections

@@ -1788,6 +1788,193 @@ BATTLE
       work, not committed: this file with the dials flipped, three seeds
       pooled, and a counter on rewards/rewards_spent.
 
+  R53 THE LAB'S TEXTURE, 2026-12-14. Jon played the lab and reported it
+      relaxed at Standard. It was, and not for the reason either of us
+      first gave.
+
+      THE MEAN WAS ALREADY RIGHT AND THE SHAPE WAS WRONG. Standard,
+      3,000 games, the lab as it stood: mean Target 2.61 against a mean
+      hand of 2.56 expected successes, so the Target sat on the dice.
+      But the distribution was a ramp running DOWN from its own floor -
+
+          Target        1     2     3     4     5     6
+          share      26.6% 19.1% 18.8% 16.4% 10.6%  3.6%
+          success    99.4% 95.9% 85.0% 62.0% 39.1% 19.0%
+
+      Target 1 was a quarter of every Experiment played and essentially
+      automatic; Target 3 or less was 64.5% of them at 85 to 99. The
+      min-1 floor manufactured about 11 of those 26.6 points on its own,
+      because the Experiment value (2 to 6, mean 4) was nearly as large
+      as the combined Splice value (mean 6.6) and had the wider spread,
+      so it was the dominant variance in the formula and it clipped.
+
+      THE REC 2 RAT IS A TRAP, which is the part of the brief that was
+      wrong. Jon's reading was that a high Target is cheap because you
+      can route it to a REC 2 Rat. Sorting choose_rat on REC first costs
+      13.6 points of great third at Standard, 51.9 -> 38.3, and drops
+      Experiment success 80.3% -> 61.1%: the two REC 2 Rats then work
+      every Experiment into exhaustion while the REC 1 pair sit on four
+      fresh dice each. DICE IN HAND BEAT RECOVERY. Flat REC brackets what
+      recovery is worth in aggregate - all-REC-1 43.3, all-REC-2 52.8 -
+      so it is the TARGETING of it that does not pay. The shipped sort
+      already takes a REC 2 Rat on 65% of Target 4+ as a tie-break, since
+      rats[0..1] are the pair and max() keeps the first maximal element,
+      so the only move a REC-aware player has left is taking a REC 2 Rat
+      with FEWER dice, and that is the costly one. Measured with an
+      UNCONDITIONAL preference, which over-applies the idea; the
+      conditional version cannot be worth more than that tie-break.
+
+      AND BORROWING WAS DEAD FOR THE BACK HALF OF EVERY LAB. The old
+      table lost a colour per band, and the band is not a restriction at
+      all: the Prototyrant takes a graft on a FAILED Experiment as well
+      as a successful one, so the count rose by exactly 1 a turn -
+      0.00, 1.00 ... 7.00, no variance over 3,000 games - and "Grafts
+      held" was only ever the Experiment number. From Experiment 5 the
+      rows allowed Green or Yellow alone, and those are exactly the
+      colours nobody has available, because recovery takes the strong
+      ones back first. A lendable die of an allowed colour existed 6 to
+      17% of the time there, against a 26 to 27% want rate - the highest
+      in the game.
+
+      THREE THINGS CHANGED, each with a dial above that restores it.
+      Measured at 2,000 games a cell, seeds 11/23/47 pooled, great
+      third, against the HISTORICAL peg in peg.py - which is BAT's own
+      frozen row, so it is a bar and not proof. The four figures are not
+      retyped here: check_app_sync forbids a published ladder on one line
+      in any file under simulation/ but peg.py, and this is exactly the
+      file that forbidding is aimed at.
+
+          arm                 Easy   Std  Hard   Nob  |off|  brw%  late%  T=1%
+          as it ships now     72.6  51.5  36.6  18.8   1.84  24.1   32.4   7.1
+          dials to 12-13      72.6  51.3  36.9  18.8   1.74   2.9    0.0  26.4
+          cards back only     73.0  52.2  35.6  19.5   2.19  21.4   27.9  26.5
+          table back only     71.0  49.8  35.8  18.1   1.73  12.7    5.6   7.3
+          policy back only    71.0  50.8  37.4  17.3   1.48   6.5    0.2   7.3
+
+      THE DIALS REPRODUCE THE PUBLISHED ROW EXACTLY - all four rungs,
+      |off|, the borrow rate and the Target-1 share, to the decimal.
+      That had to be shown before any of the rest means anything, and it
+      is the check batpeg.py can no longer pass for the peg itself.
+
+      WHAT IT COST: 0.10 of |off|, 1.74 -> 1.84, still inside the 2.1
+      bar and closer to the shipped row than either single-lever arm.
+      The lab's texture turns out to be NEARLY FREE to tune, and the
+      reason is conservation: the battle reads total graft Value, all 13
+      carcass cards are grafted or retained either way, and a failed
+      Experiment still grafts the worse Splice. Mean graft Value held at
+      23.5 to 23.7 across every arm tried. What a Target change moves is
+      WHICH Splice each side ends up with, not how much there is.
+
+      THE LAB IT BUYS, same 3,000 games at Standard:
+
+          Target        1     2     3     4     5
+          share       7.4% 20.7% 35.1% 25.2%  6.9%
+          success    98.4% 97.1% 87.0% 72.4% 53.8%
+          borrow      0.1%  6.3% 21.3% 40.5% 58.4%
+
+      The shares are over EVERY Experiment, so they sum to 95.3 and not
+      to 100: Methodological Optimization sets the Target to 0 and is the
+      other 4.7%, which attempt() passes without rolling.
+          The mode is Target 3, Target 1 survives at 7.4% as the
+      occasional reprieve Jon asked for by name, and Target 6 is retired.
+      Borrowing is 23.9% overall and 32.0% from Experiment 5 on this
+      basis - 32.4% on the pooled four-rung table above - against a brief
+      of a quarter to a third. In the back half the Target sits within 0.15
+      to 0.38 of the hand's expected successes, where it used to sit
+      0.59 to 1.47 below. Banishment went from 0.01 to 0.31 dice a game,
+      so the borrow is a cost and not a freebie.
+
+      IT DOES NOT MAKE THE LAB HARDER AND IS NOT MEANT TO. Experiment
+      success rose, 80.7% -> 84.6%, because borrowing closes the gaps the
+      new Targets open. What rose much further is how many Experiments
+      are a DECISION: 64.5% were at Target 3 or less at 85 to 99%, and
+      now 67.2% are at Target 3 or 4 with a 21 to 41% chance the Rats
+      reach for someone else's die. Arms that make the lab genuinely
+      harder exist - four each of 2, 3 and 4, mean Target 3.38 - and
+      cost 6 to 13 points of great third, which the battle would have to
+      pay back in rounds. Not taken.
+
+      WHAT THIS LEAVES OPEN. LAB_BORROW "short_best" is an UPPER bound on
+      a player and "decisive" is the lower one; the truth is between, and
+      no figure here can say where. Full-Spectrum Trial and Workspace
+      Efficiency Study are the only two cards whose Target moved relative
+      to the rest, from the middle of the old range into the harder half -
+      Workspace Efficiency caps the attempt at two dice, so it is the one
+      to watch at the table.
+
+      AND IT BROKE THREE NRJ CARDS, which is the part worth copying down
+      rather than the part worth being pleased about. Two Protocols read
+      an Experiment's PRINTED value and both were written against a range
+      of two to six:
+
+          Accelerated Trials helped "printed Target 5+", which after the
+          flattening is no Experiment at all.
+          Independent Funding taxed "printed Target 4 or lower", which
+          after the flattening is EVERY Experiment, so a conditional cost
+          became an unconditional one.
+          Controlled Failure's spend policy, CF_DISCARD_AT = 5, is model
+          and not card, and stopped triggering for the same reason.
+
+      THE TIER I TABLE SHOWED IT AS A COINCIDENCE, which is the thing to
+      recognise next time: Accelerated Trials and Questionable
+      Methodology printed byte-identical figures on all four columns.
+      Two different cards agreeing to the decimal is what two no-ops look
+      like, and no other output said anything was wrong.
+
+      RETUNED TO THE SAME INTENT - Accelerated Trials to the dear half,
+      Independent Funding to the cheap half, both now 10 of 20 where they
+      were 8 and 12. THE TRIGGER ALONE WAS NOT ENOUGH: Accelerated Trials
+      pays per firing, so firing more often made it a trap at its old
+      price. Standard, 1,200 games a seed over three seeds, against the
+      six-card baseline:
+
+          cost          great third   vs baseline
+          two dice            42.5          -4.2
+          one die             46.8          +0.1
+          none                54.8          +8.1
+
+      where the card measured +2.3 before any of this. The cost is one
+      die now; ACCEL_DICE is the dial. Five of the six Protocols then sit
+      within 3.6 points of their pre-R53 figures, which is seed noise at
+      this sample.
+
+      AND NOTHING HELD A THRESHOLD AGAINST THE DECK IT READS. That is why
+      one family's card change could kill another family's cards in
+      silence - check_app_sync now asserts every Experiment-value
+      threshold is a value the deck actually prints AND splits it, as
+      reachability rather than as a pair of numbers, so a future re-spread
+      fails here instead of going quiet.
+
+      QUESTIONABLE METHODOLOGY IS AN OUTLIER AND WAS ALREADY ONE: -25.7
+      of great third before R53, -28.0 after. The move is noise; the
+      -25.7 is not. It is four times the next worst Protocol and it is
+      not mine to fix in this change. RAISED, NOT ACTED ON.
+
+      AND THE CARD MAY NOT MEAN WHAT THIS MODULE READS. It prints "From
+      Experiment 5 on", while Accelerated Trials beside it says "printed
+      Target 5+" - so the deck has a phrase for the value and this card
+      does not use it. "From Experiment 5 on" reads naturally as the
+      fifth Experiment of the lab, a turn and not a value. METHOD_READS
+      ships at "value" because that is what every published Tier I figure
+      was measured through, and "turn" is implemented beside it. ALSO
+      RAISED, NOT DECIDED: the two readings are different cards, and
+      which one is printed is Jon's call.
+
+      AND THE TIER III ROW MOVED AND IS STILL MONOTONE, which is the one
+      test R52 ends on. tiers() on seed 11 reads 23.6 / 21.0 / 15.6 of
+      great third at 0, 1 and 2 Notes claimed, where it read 28.4 / 25.8 /
+      18.8 before R53 - the whole row down about five points, which is the
+      lab change propagating, and still decreasing. Claiming does not beat
+      not claiming, so the free-point rule holds and the 10.5 price R52
+      settled is not reopened by this. WORTH RE-READING ANYWAY before the
+      next statement about what a Note costs: R52's own figures were
+      measured through the pre-R53 lab.
+          ONE SCARE ON THE WAY THERE, recorded because it looked like a
+      bug and was not: with the NRJ Protocols still keyed to the old range
+      the row came out 24.0 / 27.0 / 16.2, which is NOT monotone and reads
+      exactly like a tier that pays you to claim. It was the dead cards,
+      not the price.
+
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
     2026-12-11, and coverage.py asserts a call site for each of them in
@@ -1870,6 +2057,17 @@ SPECIMENS_IN_POOL = {"Easy": 5, "Standard": 7, "Hard": 7, "Nobulous": 8}
 LEVELS = ("Easy", "Standard", "Hard", "Nobulous")
 
 EXPERIMENTS_DEALT = 8      # six, then a three-card packet with the Wake-Up
+
+
+def exp_value(exp):
+    """An Experiment's printed value - the Target's subtrahend (R53).
+
+    One reader for the table, so EXPERIMENT_SPREAD cannot be wired into
+    some of the three call sites and not the others.
+    """
+    table = (EXPERIMENT_TARGETS if EXPERIMENT_SPREAD == "flat"
+             else PRE_FLAT_TARGETS)
+    return table[exp]
 WAKEUP_PACKET = 3
 TARGET_FLOOR = 1
 STR_PHASES = 2
@@ -2117,7 +2315,7 @@ CSC_SPEND_AT = 1
 # high and takes the replacement from the undealt reserve, so the clock is
 # untouched (R3). It does NOT peek first: the replacement can be worse,
 # which is what the card says.
-CF_DISCARD_AT = 5
+CF_DISCARD_AT = 4           # R53: the deck's hard half is 4, not 5+
 NOTE_SPEND = True
 # ACCEPTABLE LOSSES KEEPS ITS PRINTED REWARD, and the story of why is worth
 # keeping. Its reward - choose which part is Spliced after a failure -
@@ -2818,6 +3016,48 @@ PROTOCOL_NAMES = ["Cross-Contamination", "Shared Equipment Budget",
 # worth +0.5 / +0.2 / +1.6 / -0.0.
 BORROW_BANDS = True
 
+# ----------------------------------------------------------------- R53
+# THE LAB'S TEXTURE, 2026-12-14. Three dials, because three things moved
+# and every BAT figure in this repository was measured through the other
+# side of all three. Set all three to their second value and this module
+# plays the lab as it stood on 2026-12-13.
+#
+# EXPERIMENT_SPREAD: the 20 printed Experiment values. "flat" is ten 3s
+# and ten 4s, the cards as they now print; "2to6" is four each of 2, 3,
+# 4, 5 and 6. The value is the Target's subtrahend and, at TIER "none",
+# nothing else - the Protocols that read it do not fire there - so this
+# is the lever that reshapes the phase without touching a graft's dice
+# cap or a Splice's attack.
+EXPERIMENT_SPREAD = "flat"            # "flat" | "2to6"
+PRE_FLAT_TARGETS = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4,
+                    5, 5, 5, 5, 6, 6, 6, 6]
+# BORROW_STEPS: how many colours the restriction table takes away. "two"
+# is the printed table, 0-3 grafts any colour and 4 or more no Purple;
+# "four" is one colour lost per band. bat.BORROWABLE holds the printed
+# one, so the dial carries the old rows here rather than there.
+BORROW_STEPS = "two"                  # "two" | "four"
+PRE_TWO_STEP = {0: ["purple", "blue", "green", "yellow"],
+                1: ["blue", "green", "yellow"],
+                2: ["green", "yellow"],
+                3: ["yellow"]}
+# LAB_BORROW: WHEN to reach for one, which is a POLICY and not a rule -
+# the book says what a Rat MAY borrow and never what it should.
+# "decisive" was this module's only behaviour until today and it refuses
+# any borrow that ONE allowed die cannot close on its own, which no
+# player does: it borrowed on 2.9% of Experiments and 0.0% from
+# Experiment 5 on. "short_best" takes the best allowed die whenever the
+# attempt is short, which is what a table does.
+#   IT IS AN UPPER BOUND ON A PLAYER, not the truth. It pays nothing for
+# banishment, and a Yellow borrowed late misses four times in six, so the
+# die is usually gone for the battle. "decisive" is the lower bound and a
+# table sits between them. Read a borrow rate from here as a bracket.
+#   JON'S OWN PLAY IS THE EVIDENCE THAT A PLAYER BORROWS AT ALL, reported
+# 2026-11-18 and quoted in simulation/README.md: he holds a purple and a
+# blue with "an occasional green or yellow for borrowing purposes". A Rat
+# keeping weak dice FOR borrowing is not a Rat that borrows only when one
+# die settles the Target, which is what "decisive" models.
+LAB_BORROW = "short_best"             # "short_best" | "decisive"
+
 # THE SPLICE ECONOMY, 2026-11-26. Before this every Experiment took BOTH
 # revealed cards out of the Carcass deck and the Tyrant's pile reshuffled
 # back in on demand (R4), so the deck never ran out and a card the Tyrant
@@ -2843,11 +3083,26 @@ RETAIN_NO_RESHUFFLE = True
 BOTTOM_ON_SUCCESS = True
 ZERO_DICE_NO_GRAFT = True
 CONTAM_PICKS = 3
-METHOD_FLOOR = 5           # Experiment number at which it fires
+METHOD_FLOOR = 4           # printed Target at which it fires (R53)
+# METHOD_READS: WHICH "5" THE CARD MEANT, and it is not settled. Questionable
+# Methodology prints "From Experiment 5 on", while Accelerated Trials beside
+# it says "printed Target 5+" - so the deck does have a phrase for the value,
+# and this card does not use it. "From Experiment 5 on" reads naturally as
+# the FIFTH Experiment of the lab, which is a turn and not a value, and this
+# module has always read it as the value. Shipping "value" because that is
+# what every published Tier I figure was measured through; "turn" is the
+# reading the card's own words support. RAISED, NOT DECIDED - see R53.
+METHOD_READS = "value"     # "value" | "turn"
 PROTOCOL_EFFECTS = True    # off measures the tier as pool changes alone
 TIER_RANK = {"none": 0, "I": 1, "II": 2, "III": 3}
-ACCEL_FLOOR_REV = 5        # Experiment number Accelerated Trials helps
-FUNDING_CEIL = 4           # and the one Independent Funding taxes
+ACCEL_FLOOR_REV = 4        # printed Target Accelerated Trials helps (R53)
+# ACCEL_DICE: what the -1 Target costs. Two dice was priced against a
+# trigger that fired on 8 of the 20 Experiments; with the deck flat the
+# dear half is 10 of 20, so the same cost is paid more often - measured
+# at +2.3 great third before R53 and -4.2 after, which turns a Protocol
+# a player wants into one they do not. See R53.
+ACCEL_DICE = 1             # two measured -4.2; see R53
+FUNDING_CEIL = 3           # and the one Independent Funding taxes (R53)
 # Independent Funding bills the printed TWO dice in bat.py, where it
 # measures in band. Here Targets of 4 or less are most of the deck and the
 # lab decides the battle, so two dice measured -24 points of great-lab win
@@ -3307,7 +3562,7 @@ class Game(object):
 
         eff = EXPERIMENT_EFFECT.get(exp)
         name = EXPERIMENT_NAMES[exp]
-        number = EXPERIMENT_TARGETS[exp]
+        number = exp_value(exp)
 
         # R35b CONTROLLED FAILURE: discard a revealed Experiment and take
         # the replacement from the undealt reserve, so the Experiment deck -
@@ -3320,11 +3575,11 @@ class Game(object):
                 self.say("  Controlled Failure: %s (number %d) discarded "
                          "for %s (number %d) (R35b).",
                          EXPERIMENT_NAMES[exp], number,
-                         EXPERIMENT_NAMES[alt], EXPERIMENT_TARGETS[alt])
+                         EXPERIMENT_NAMES[alt], exp_value(alt))
                 exp = alt
                 eff = EXPERIMENT_EFFECT.get(exp)
                 name = EXPERIMENT_NAMES[exp]
-                number = EXPERIMENT_TARGETS[exp]
+                number = exp_value(exp)
             elif alt is not None:
                 self.exp_reserve.append(alt)      # not spent, not drawn
 
@@ -3345,8 +3600,10 @@ class Game(object):
         # reclaims the stronger revealed part at once and a replacement is
         # revealed, so the Rats pick from a fresh pair with the best card
         # already gone. Conservation holds: it goes to the discard.
+        _method_at = (self.experiments + 1 if METHOD_READS == "turn"
+                      else number)
         if (PROTOCOL_EFFECTS and self.protocol == "Questionable Methodology"
-                and number >= METHOD_FLOOR and len(parts) >= 2):
+                and _method_at >= METHOD_FLOOR and len(parts) >= 2):
             taken = max(parts, key=part_value)
             parts = [q for q in parts if q is not taken]
             self.reclaimed += 1
@@ -3426,7 +3683,7 @@ class Game(object):
             # printed: Target 5+ gets -1, paid for in two of the active
             # Rat's dice before the attempt
                 target = max(TARGET_FLOOR, target - 1)
-                paid = self.tax_dice(rat, 2, "purple")
+                paid = self.tax_dice(rat, ACCEL_DICE, "purple")
                 self.say("  Accelerated Trials: Target -1, %d dice exhausted.", paid)
             elif (self.protocol == "Independent Funding"
                   and number <= FUNDING_CEIL
@@ -3675,13 +3932,18 @@ class Game(object):
         if (PROTOCOL_EFFECTS and mod_text(MOD_NO_BORROW)
                 and self.holds_mod(MOD_NO_BORROW)):
             return None                               # R34: Extra Limbs
-        allowed = bat.BORROWABLE[self.borrow_row()]
+        allowed = (bat.BORROWABLE if BORROW_STEPS == "two"
+                   else PRE_TWO_STEP)[self.borrow_row()]
         pool = [(o, d) for o in self.rats if o is not rat and not o.down
                 for d in self.available(o) if d.color in allowed]
         if not pool:
             return None
         lender, die = max(pool, key=lambda od: EV[od[1].color])
-        if EV[die.color] < need:
+        # R53. "decisive" refuses a borrow that cannot close the gap by
+        # itself; "short_best" takes it anyway, because a die that covers
+        # part of a shortfall still pays when the rest of the hand is
+        # already on the table.
+        if LAB_BORROW == "decisive" and EV[die.color] < need:
             return None
         return lender, die
 

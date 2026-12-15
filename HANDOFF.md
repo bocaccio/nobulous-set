@@ -3910,6 +3910,101 @@ Not your job to fix, but worth knowing if Jon raises them:
   pool is 4/4/4/4/1, so the average die is 0.77 and an element on Target+1
   dice is nowhere near safe.
 
+- **BAT'S LAB PHASE WAS RELAXED AT STANDARD, AND NOT FOR THE REASON EITHER
+  OF US GAVE. CHANGED 2026-12-14, R53.** Jon played it and reported the lab
+  too easy. The **mean Target was already right** — 2.61 against a mean hand
+  of 2.56 expected successes — and the **shape** was wrong: with Experiment
+  values spread 2 to 6, the Target ran downhill from its own floor.
+  **Target 1 was 26.6% of every Experiment played and succeeded 99.4%**, and
+  Target 3 or less was 64.5% of them at 85–99%. The minimum-1 clamp made
+  about 11 of those 26.6 points by itself, because the subtracted Experiment
+  value was nearly as large as the two Splice values added together and had
+  the wider spread.
+  - **The REC 2 Rat is a trap, which was Jon's own explanation and is
+    wrong.** Sorting the active-Rat choice on REC first costs **13.6 points
+    of great third at Standard** (51.9 → 38.3) and drops Experiment success
+    80.3 → 61.1%: the two REC 2 Rats work every Experiment into exhaustion
+    while the REC 1 pair sit on four fresh dice each. **Dice in hand beat
+    recovery.** Flat REC brackets what recovery is worth in aggregate —
+    all-REC-1 43.3, all-REC-2 52.8 — so it is the *targeting* that does not
+    pay. The shipped sort already takes a REC 2 Rat on 65% of Target 4+ as a
+    tie-break, so the only move a REC-aware player has left is taking one
+    with *fewer* dice. Measured with an unconditional preference, which
+    over-applies the idea.
+  - **Borrowing was dead for the back half of every lab.** The graft count
+    rises by **exactly 1 a turn** — 0.00, 1.00 … 7.00, no variance over
+    3,000 games, because a *failed* Experiment still grafts the worse
+    Splice — so "Grafts held" was only ever the Experiment number and every
+    game read the same four rows in the same order. From Experiment 5 the
+    rows allowed Green or Yellow alone, which are **exactly the colours
+    recovery leaves exhausted**: a lendable die of an allowed colour existed
+    6–17% of the time there, against a 26–27% want rate, the highest in the
+    game.
+  - **Three things changed**, each with a dial in `batrev` that restores it:
+    the 20 Experiment values are now **ten 3s and ten 4s**
+    (`EXPERIMENT_SPREAD`), the borrow table is **two bands, 0–3 any colour
+    and 4+ no Purple** (`BORROW_STEPS`), and `borrow_for` no longer refuses
+    a borrow one die cannot close alone (`LAB_BORROW`). **The dials
+    reproduce the pre-change row exactly** — 72.6 / 51.3 / 36.9 / 18.8,
+    |off| 1.74, borrow 2.9%, late 0.0%, Target-1 26.4% — on every figure, to
+    the decimal.
+  - **It cost 0.10 of |off|**, 1.74 → 1.84, inside the 2.1 bar, because the
+    lab's texture is **nearly free to tune**: the battle reads total graft
+    Value, all 13 carcass cards are grafted or retained either way, and mean
+    graft Value held at 23.5–23.7 across every arm. What a Target change
+    moves is *which* Splice each side gets.
+  - **The lab it buys**: mode at Target 3 (35.1%), Target 1 surviving at
+    7.4% as the reprieve Jon asked for by name, Target 6 retired, borrowing
+    **23.9% overall and 32.4% from Experiment 5** against a brief of a
+    quarter to a third, and banishment up from 0.01 to 0.31 dice a game so
+    the borrow is a cost. **It does not make the lab harder and is not meant
+    to** — Experiment success *rose*, 80.7 → 84.6%. What rose much further
+    is how many Experiments are a decision.
+  - **IT BROKE THREE NRJ CARDS, which is the part to copy down.** Two
+    Protocols read an Experiment's printed value and both were written
+    against a range of two to six: **Accelerated Trials** helped "printed
+    Target 5+", which the flattening made *no* Experiment, and
+    **Independent Funding** taxed "4 or lower", which it made *every*
+    Experiment. `CF_DISCARD_AT = 5` stopped triggering for the same reason.
+    **The Tier I table showed it as a coincidence:** Accelerated Trials and
+    Questionable Methodology printed byte-identical figures on all four
+    columns, which is what two no-ops look like. Retuned to the same intent;
+    the **trigger alone was not enough**, because Accelerated Trials pays
+    per firing, so firing on 10 of 20 instead of 8 made it a trap at two
+    dice (−4.2 of great third against +0.1 at one die and +8.1 at none,
+    where the card measured +2.3 before any of this). Its cost is **one
+    die** now, dial `ACCEL_DICE`. Five of six Protocols then sit within 3.6
+    points of their pre-R53 figures.
+  - **A CHANGE TO ONE FAMILY'S CARDS CAN KILL ANOTHER FAMILY'S IN SILENCE,
+    and nothing was watching.** `check_app_sync.py` did not compare the 20
+    Experiment values *anywhere* — not the cards to the model, not either to
+    the book — even though `bat.py`'s own comment says the table is "read
+    straight off the cards". Six checks were added: the values elementwise
+    cards-to-model, the book's range derived from the card data, **the
+    effect pairing by name** (reverse both lists and they still agree while
+    every restriction has swapped onto the wrong Target), the notebook's
+    borrow rows as the **fourth owner** of that table, the three dials and
+    their call sites, and **every Experiment-value threshold as
+    reachability** — it must be a value the deck prints *and* split the
+    deck, so a future re-spread fails there instead of going quiet. All 19
+    mutations written against them were caught.
+  - **STILL OPEN, RAISED NOT ACTED ON.** (1) **Questionable Methodology is
+    an outlier and was already one**: −25.7 of great third before R53,
+    −28.0 after. The move is noise; the −25.7 is not, and it is four times
+    the next worst Protocol. (2) **The card may not mean what the model
+    reads.** It prints "From Experiment 5 on" while Accelerated Trials
+    beside it says "printed Target 5+" — so the deck *has* a phrase for the
+    value and this card does not use it. "From Experiment 5 on" reads
+    naturally as the fifth Experiment, a turn and not a value.
+    `METHOD_READS` ships at `"value"`, which is what every published Tier I
+    figure was measured through, with `"turn"` implemented beside it. Which
+    one is printed is Jon's call. (3) `LAB_BORROW = "short_best"` is an
+    **upper bound on a player** and `"decisive"` the lower one — it pays
+    nothing for banishment — so read a borrow rate from the model as a
+    bracket. (4) **Workspace Efficiency Study** caps the attempt at two dice
+    and moved from the middle of the old range into the harder half; it is
+    the one card to watch at the table.
+
 ---
 
 ## 11. Definition of done

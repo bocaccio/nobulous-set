@@ -220,7 +220,7 @@ Splice before the rounds run out to win.</p>
       <b>wakes early</b> &mdash; the lab phase ends, any Splice you revealed this turn stays on the carcass. Go to
       <em>Wake&#8209;Up</em>.</li>
   <li>Determine the <b>Target Value</b>: Splice A value + Splice B value &minus; Experiment value,
-      <b>minimum 1</b>. Experiment values range from <b>2</b> to <b>6</b>.</li>
+      <b>minimum 1</b>. Every Experiment value is <b>3</b> or <b>4</b>.</li>
   <li>Choose one Rat to be the active rat and place the <b>Recovery die</b> on it. Do this <em>after</em> revealing the Experiment
       and the two Splices. The same Rat may be chosen on consecutive turns.</li>
   <li>Place the set&#8209;aside Red die (if available) on a <b>non&#8209;active</b> Rat.</li>
@@ -277,10 +277,8 @@ what its Value means:</p>
 roll (1 die max). The color it may take depends on the number of grafts the Prototyrant has:</p>
 <table>
   <tr><th>Grafts held</th><th>May borrow</th></tr>
-  <tr><td>0&ndash;1</td><td>Purple, Blue, Green or Yellow</td></tr>
-  <tr><td>2&ndash;3</td><td>Blue, Green or Yellow</td></tr>
-  <tr><td>4&ndash;5</td><td>Green or Yellow</td></tr>
-  <tr><td>6 or more</td><td>Yellow only</td></tr>
+  <tr><td>0&ndash;3</td><td>Purple, Blue, Green or Yellow</td></tr>
+  <tr><td>4 or more</td><td>Blue, Green or Yellow</td></tr>
 </table>
 <p>After the Experiment resolves, roll the borrowed die by itself. On a miss it is <b>banished</b> &mdash;
 removed from the game permanently. On a hit or Crit it returns to its owner exhausted. <b>Put a banished die
@@ -515,4 +513,35 @@ the Splice it retains.</p>
 <div class="foot">BAT &middot; The Nobulous Set &middot; fan expansion for 20 Strong &middot; prototype rules,
 not affiliated with Chip Theory Games</div>
 </div>
+
+<!-- 2026-12-14 THE LAB'S TEXTURE, and why two numbers above moved.
+   Jon played the lab and found it relaxed on the Standard rung. The mean
+   Target was already sitting on the dice a Rat has in hand; the SHAPE was
+   the problem. With Experiment values spread from two to six, the Target
+   ran downhill from its own minimum - better than a quarter of every
+   Experiment landed on Target 1, which is all but automatic, and about
+   two thirds landed at Target 3 or under. The minimum-1 clamp made a good
+   part of that pile by itself, because the subtracted Experiment value
+   was nearly as big as the two Splice values added together and had the
+   wider spread, so it was the thing that decided the Target and it kept
+   bottoming out. Ten Experiments at 3 and ten at 4 put the commonest
+   Target at 3, keep a thin slice at 1 as an occasional reprieve, and
+   retire Target 6.
+
+   AND THE BORROW TABLE WAS A SCHEDULE, NOT A RESTRICTION. A graft is
+   taken on a failed Experiment as well as a successful one, so the count
+   climbs by exactly one each turn and "Grafts held" was only ever another
+   way of writing the Experiment number - every game read the same four
+   rows in the same order. Worse, the late rows allowed Green or Yellow
+   alone, and those are the colours a Rat does not have available, since
+   recovery takes the strong ones back first. Borrowing was therefore
+   unavailable through the whole back half of a lab, which is exactly
+   where the Rats want it. Two bands instead of four keeps the escalation
+   and leaves a borrow worth asking for.
+
+   THE VALUE DOES NOTHING ELSE. An Experiment's value is the Target's
+   subtrahend and nothing more, so this reshapes the Lab Phase without
+   touching a graft's dice cap, the damage needed to break a retained
+   Splice, or how many dice one attacks with. R53 in simulation/batrev.py
+   has the figures and the three dials that restore the old readings. -->
 </body></html>

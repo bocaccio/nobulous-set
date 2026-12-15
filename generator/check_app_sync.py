@@ -78,6 +78,16 @@ def _ev(n, env):
     raise ValueError("not a literal")
 
 
+def bat_colors():
+    """The four non-Red die colours, from the module that owns them."""
+    sys.path.insert(0, os.path.join(ROOT, "simulation"))
+    try:
+        import dice
+        return list(dice.COLORS)
+    finally:
+        sys.path.pop(0)
+
+
 def js_array(rel, name):
     """The array literal assigned to `name` in a dist JS file."""
     with io.open(os.path.join(ROOT, rel), encoding="utf-8") as f:
@@ -1071,6 +1081,14 @@ _rulenum_missing = []
 # it describes BAT. Both are loaded, and the retirement is checked below so
 # that bat.py cannot quietly become the model of record again.
 _bat = py_tables("simulation/bat.py")        # retired, card tables only
+# ...AND A NAME THAT NOTHING REBINDS. `_bat` is reused three times
+# further down this file - for rules/bat.html's text, for a list of
+# bag names and for BAT's ladder figures - so a check written below
+# any of those and reading `_bat["SOME_TABLE"]` raises TypeError on a
+# list instead of comparing anything. That is how R53's first draft
+# failed, which is the cheap version of this bug; the expensive one
+# is a predicate that happens to be truthy against the wrong object.
+_batt = py_tables("simulation/bat.py")
 _brev = py_tables("simulation/batrev.py")    # the model of record
 
 
@@ -7021,16 +7039,32 @@ check("rules/bat.html's borrow table reads the Prototyrant's grafts, and "
       # the row reads - so a third rewrite of the rationale passes and
       # swapping in a different subject still fails.
       and "grafts the Prototyrant" in _RULES["bat"]
-      # BANDED 2026-11-26, two grafts to a row. The old table saturated
-      # at "3 or more" while the Prototyrant finishes the lab holding
-      # six to eight, so the rule spent most of every game on its bottom
-      # row. ALL FOUR BOUNDARIES ARE CHECKED, because the bands ARE the
-      # rule now - a book that printed three of them and dropped one
-      # would still contain "6 or more" and pass a laxer predicate.
+      # BANDED 2026-11-26, two grafts to a row, and CUT TO TWO STEPS on
+      # 2026-12-14 (R53): 0-3 any colour, 4 or more no Purple. The four
+      # bands were a fixed schedule rather than a restriction - a graft
+      # is taken on a failed Experiment too, so the count rose by
+      # exactly 1 a turn - and the late rows allowed only the colours
+      # recovery leaves exhausted, so borrowing was dead for the back
+      # half of every lab.
+      #   BOTH BOUNDARIES AND BOTH RETIRED ROWS ARE CHECKED, because the
+      # bands ARE the rule: a book that printed one band and dropped the
+      # other would still contain "0-3" and pass a laxer predicate, and
+      # one that kept a stale row alongside the new pair would print two
+      # tables' worth of rule and pass it too.
       # &ndash; resolves to "-" in _plain, so these are what a player reads.
-      and all(_b in _RULES["bat"]
-              for _b in ("0-1", "2-3", "4-5", "6 or more"))
+      and all(_b in _RULES["bat"] for _b in ("0-3", "4 or more"))
       and "3 or more" not in _RULES["bat"]
+      and "6 or more" not in _RULES["bat"]
+      and "Yellow only" not in _RULES["bat"]
+      and "<td>Green or Yellow</td>" not in text("rules/bat.html")
+      # ...and the table the model looks up says the same thing. Rows 0
+      # and 1 are one band and rows 2 and 3 are the other, which is what
+      # "two steps" means where the lookup is still a row index.
+      and _batt["BORROWABLE"][0] == _batt["BORROWABLE"][1]
+      and _batt["BORROWABLE"][2] == _batt["BORROWABLE"][3]
+      and sorted(_batt["BORROWABLE"][0]) == sorted(bat_colors())
+      and "purple" not in _batt["BORROWABLE"][2]
+      and len(_batt["BORROWABLE"][2]) == 3
       # The model reads the band, and the dial that restores the old
       # reading ships OFF - every BAT figure published before the band
       # was measured with it off, and BAT is the peg NAP and AoS use.
@@ -7496,6 +7530,138 @@ for _fam, (_lfigs, _, _) in sorted(_pegt["LADDERS"].items()):
                                  _line) for _w in _want):
                     _quoted.append("simulation/%s:%d types %s's whole ladder"
                                    % (_base, _i, _fam))
+# THE EXPERIMENT VALUE WAS AN UNCOMPARED NUMBER until 2026-12-14. It is
+# printed on 20 cards by build_bat.py, typed again as EXPERIMENT_TARGETS in
+# bat.py for both models to read, and described in rules/bat.html - and no
+# check in this file held any pair of those against each other. bat.py's own
+# comment says it is "read straight off the cards", which was a promise and
+# not a test; the comment right below it records the last time the two
+# disagreed, when a rise printed onto the cards was then added a second time
+# in the model and seven Experiments were charged for it twice.
+#   SO THIS COMPARES THE CARDS TO THE TABLE ELEMENTWISE, in order. A count or
+# a multiset would pass a deck whose values had been shuffled onto the wrong
+# cards, and the ORDER is the thing that carries the design: the list runs
+# easiest Target to hardest and the restrictive effects sit where the Target
+# is low. Endurance Trial costs a Strategy roll, so it must stay in the
+# cheap half; Structural Stress Trial hands out an extra Splice, so it must
+# stay in the dear half.
+_exp_cards = [_e[1] for _e in _gbat["EXPERIMENTS"]]
+check("the 20 Experiment values are the same on the cards and in the model",
+      _exp_cards == _batt["EXPERIMENT_TARGETS"]
+      and len(_exp_cards) == 20,
+      "cards %r vs model %r" % (_exp_cards, _batt.get("EXPERIMENT_TARGETS")))
+# ...AND THE BOOK PRINTS THE RANGE THE CARDS ACTUALLY CARRY, which is the
+# third owner and the one a player reads. Derived from the card data rather
+# than typed, so flattening or re-spreading the deck fails here until the
+# sentence is rewritten - the whole point of R53 having a dial.
+_exp_lo, _exp_hi = min(_exp_cards), max(_exp_cards)
+check("...and rules/bat.html prints the values the cards carry",
+      ("Every Experiment value is %d or %d" % (_exp_lo, _exp_hi))
+      in _RULES["bat"]
+      and _exp_hi - _exp_lo == 1
+      and set(_exp_cards) == set((_exp_lo, _exp_hi))
+      # The sentence it replaced must be gone, not merely outvoted.
+      and "range from" not in _RULES["bat"],
+      "the book's range is not the deck's (%d..%d)" % (_exp_lo, _exp_hi))
+# ...AND THE PAIRING SURVIVES, which the elementwise check above cannot see.
+# Reverse BOTH the card list and the model's table and they still agree,
+# while every restriction has swapped onto the wrong Target. The design is
+# that a card which TAKES something away sits where the Target is low, and a
+# high Experiment value IS a low Target - it is the subtrahend. So this
+# names six cards and reads the value actually paired with each, which a
+# count, a multiset or a sorted comparison cannot do.
+_exp_by_name = dict((_e[0], _e[1]) for _e in _gbat["EXPERIMENTS"])
+check("...and a restrictive Experiment still sits where the Target is low",
+      # these take something away, so they hold the HIGH value
+      _exp_by_name["Endurance Trial"] == _exp_hi
+      and _exp_by_name["Resource Depletion Study"] == _exp_hi
+      and _exp_by_name["Independent Performance Trial"] == _exp_hi
+      and _exp_by_name["Restricted Materials Trial"] == _exp_hi
+      # ...and these hand something out, so they hold the LOW one
+      and _exp_by_name["Structural Stress Trial"] == _exp_lo
+      and _exp_by_name["Baseline Calibration"] == _exp_lo,
+      "a restriction was moved onto a harder Target, or a bonus onto an "
+      "easier one")
+# AND EVERY THRESHOLD THAT READS AN EXPERIMENT'S VALUE HAS TO BE A VALUE THE
+# DECK PRINTS. Nothing held these against the card data until 2026-12-14, and
+# flattening BAT's Experiments to 3 and 4 killed two NRJ Protocols outright in
+# the same change: Accelerated Trials helped "printed Target 5+", which was
+# then no Experiment at all, and Independent Funding taxed "4 or lower",
+# which was then every one of them - a conditional cost turned unconditional.
+# Both are printed cards in a different family's deck, which is exactly the
+# kind of cross-family break no per-file check can see.
+#   THE PREDICATE IS REACHABILITY AND PARTITION, not a pair of numbers. A
+# threshold must select SOME Experiments and not ALL of them, measured
+# against the values build_bat.py actually prints, so this keeps working
+# through any future re-spread instead of pinning today's answer.
+_nrj_src = text("generator/build_nrj.py")
+_accel_m = re.search(r'"Experiments with printed Target (\d+) have', _nrj_src)
+_fund_m = re.search(r'printed Target (\d+), exhaust', _nrj_src)
+_accel_n = int(_accel_m.group(1)) if _accel_m else None
+_fund_n = int(_fund_m.group(1)) if _fund_m else None
+_deck = set(_exp_cards)
+_accel_hits = [_v for _v in _exp_cards if _accel_n is not None and _v >= _accel_n]
+_fund_hits = [_v for _v in _exp_cards if _fund_n is not None and _v <= _fund_n]
+check("an Experiment-value threshold is a value the deck prints, and splits it",
+      _accel_n in _deck and _fund_n in _deck
+      # each one fires on some Experiments and not on all of them
+      and 0 < len(_accel_hits) < len(_exp_cards)
+      and 0 < len(_fund_hits) < len(_exp_cards)
+      # Accelerated Trials helps the dear half, Independent Funding taxes
+      # the cheap half - the intent, which a bare reachability test misses
+      and _accel_n == max(_deck) and _fund_n == min(_deck)
+      # ...and batrev's own floors are the numbers the cards print
+      and _brev["ACCEL_FLOOR_REV"] == _accel_n
+      and _brev["FUNDING_CEIL"] == _fund_n
+      # the two model-only floors have to be reachable too, or the card
+      # they gate is dead without any card text being wrong
+      and min(_deck) <= _brev["CF_DISCARD_AT"] <= max(_deck)
+      and min(_deck) <= _brev["METHOD_FLOOR"] <= max(_deck),
+      "Accelerated %r on %d of %d, Funding %r on %d of %d, deck %r"
+      % (_accel_n, len(_accel_hits), len(_exp_cards),
+         _fund_n, len(_fund_hits), len(_exp_cards), sorted(_deck)))
+# AND THE NOTEBOOK IS THE FOURTH OWNER OF THE BORROW TABLE. It is the rules
+# text some tables read INSTEAD of the book - that is this file's own
+# finding, from the four days it went on printing a word every rulebook had
+# dropped - and nothing held its borrow rows against the book's until R53
+# moved them. Matched on the two band labels and the colour lists, so a
+# reworded lead-in passes and a stale row does not.
+_nb = text("tts/build_mod.py")
+check("the notebook's borrow table is the book's",
+      '"  0-3 grafts held: Purple, Blue, Green or Yellow\\n"' in _nb
+      and '"  4 or more: Blue, Green or Yellow\\n"' in _nb
+      and "6+: Yellow" not in _nb
+      and "4-5: Green or Yellow" not in _nb
+      and "grafts the Prototyrant holds" in _nb,
+      "the notebook and rules/bat.html disagree on what narrows a borrow")
+# THE THREE R53 DIALS SHIP AT THE PRINTED GAME. Each one changes the Lab
+# Phase for every game batrev plays, so one left flipped silently
+# invalidates every BAT figure in this repository, and none of the three is
+# visible in any output a reader would check - the same argument the
+# BORROW_BANDS and BORROW_POLICY checks above are built on.
+#   THE PREDICATES ARE ABOUT THE CALL SITES, not the dial names. A dial
+# whose value is never looked up is decoration, and EXPERIMENT_SPREAD had
+# three call sites to wire - which is why exp_value() exists and why the
+# raw subscript must be gone from the module entirely.
+check("the three dials R53 added ship at the printed game, and are read",
+      'EXPERIMENT_SPREAD = "flat"' in _satr
+      and 'BORROW_STEPS = "two"' in _satr
+      and 'LAB_BORROW = "short_best"' in _satr
+      # one reader for the Experiment value, and no site that bypasses it
+      and "def exp_value(exp):" in _satr
+      and "EXPERIMENT_TARGETS[exp]" not in _satr
+      and "EXPERIMENT_TARGETS[alt]" not in _satr
+      and _satr.count("exp_value(") == 4
+      # ...the table lookup really goes through its dial...
+      and 'allowed = (bat.BORROWABLE if BORROW_STEPS == "two"' in _satr
+      # ...and the policy gate is conditional rather than deleted, so
+      # restoring it is a dial and not an edit.
+      and 'if LAB_BORROW == "decisive" and EV[die.color] < need:' in _satr
+      # The things each dial restores exist, so deleting them cannot pass.
+      and "PRE_FLAT_TARGETS = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4," in _satr
+      and 'PRE_TWO_STEP = {0: ["purple", "blue", "green", "yellow"],' in _satr,
+      "an R53 dial moved, or nothing reads it")
+
 check("no file but peg.py carries a published ladder on one line",
       not _quoted, "; ".join(_quoted))
 

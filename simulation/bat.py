@@ -183,7 +183,13 @@ UNMODELLED_EXP = {
 # authoritative text. The model used to keep a base table of its own and add
 # TARGET_DELTA = 1 to it; when that rise was adopted and printed onto the
 # cards, seven Experiments ended up charged for it twice.
-EXPERIMENT_TARGETS = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6]
+# FLATTENED TO 3 AND 4 ON 2026-12-14 - ten of each, in card order.
+# build_bat.py carries why; R53 in batrev.py carries the figures.
+# Written out rather than [3] * 10 + [4] * 10 so check_app_sync's
+# py_tables can read it: its _ev handles Add and not Mult, and a
+# table it cannot parse is a table it silently stops comparing.
+EXPERIMENT_TARGETS = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+                      4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
 
 # difficulty -> (Specimens shuffled into the Upgrade deck, Buff HP)
 # (Specimens shuffled into the Upgrade deck, the Tyrant's starting Buff HP).
@@ -347,11 +353,28 @@ FIRST_ATTACK_FREE = True
 # Mass, Reflexes and Crushing Blow are Green; Predatory Instinct, Roar and
 # Unstable Growth are Yellow; Adaptive Strike is the lone Blue.
 
+# KEYED BY ROW, NOT BY GRAFT COUNT. batrev.borrow_row() banded two grafts
+# to a row on 2026-11-26, so row 0 is 0-1 grafts, row 1 is 2-3, row 2 is 4-5
+# and row 3 is 6 or more.
+#
+# CUT TO TWO STEPS ON 2026-12-14, from one colour lost per row. The rows
+# were a fixed schedule and not a restriction: the Prototyrant takes a graft
+# on a FAILED Experiment as well as a successful one, so the count rises by
+# exactly 1 each turn - measured 0.00, 1.00 ... 7.00 with no variance over
+# 3000 games - and "Grafts held" was therefore only ever the Experiment
+# number. From Experiment 5 the old rows allowed Green or Yellow alone, and
+# those are exactly the colours nobody has available, because recovery takes
+# the strong ones back first: a lendable die of an allowed colour existed 6
+# to 17 per cent of the time there. Borrowing was dead for the back half of
+# every lab, which is where the Rats most want it.
+#
+# The duplication is deliberate: the row is the lookup, and the book prints
+# the same thing as two bands, 0-3 and 4 or more. See R53 in batrev.py.
 BORROWABLE = {
     0: ["purple", "blue", "green", "yellow"],
-    1: ["blue", "green", "yellow"],
-    2: ["green", "yellow"],
-    3: ["yellow"],
+    1: ["purple", "blue", "green", "yellow"],
+    2: ["blue", "green", "yellow"],
+    3: ["blue", "green", "yellow"],
 }
 
 # WHICH NUMBER PICKS THE ROW. The printed rule reads off the borrower's own

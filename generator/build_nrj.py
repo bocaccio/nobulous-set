@@ -132,12 +132,41 @@ def T(x, cls='txt'):
     return '<div class="%s">%s</div>' % (cls, x)
 
 
+# ---- THE TWO PROTOCOLS THAT READ AN EXPERIMENT'S PRINTED TARGET, retuned
+# 2026-12-14 when BAT flattened its 20 Experiment values to ten 3s and ten 4s
+# (R53 in simulation/batrev.py). BOTH CARDS WERE WRITTEN AGAINST A RANGE OF
+# TWO TO SIX AND NEITHER SURVIVED IT.
+#
+# Accelerated Trials helped "printed Target 5+", which after the flattening
+# is no Experiment at all - a printed card that cannot fire. Independent
+# Funding taxed "printed Target 4 or lower", which is now EVERY Experiment,
+# so a conditional cost became an unconditional one. The Tier I table made
+# both visible at once: Accelerated Trials and Questionable Methodology
+# printed byte-identical figures on all four columns, which is what two
+# different no-ops look like, and Independent Funding fell to the worst of
+# the six.
+#
+# RETUNED TO THE SAME INTENT, not to the same fraction. Accelerated Trials
+# helps the harder half and Independent Funding taxes the easier half, which
+# is what each card is for; the halves are now 10 of 20 where they were 8 and
+# 12. check_app_sync holds both thresholds against the deck the cards
+# actually print, which nothing did before this - that is why a change to
+# BAT could kill two NRJ cards in silence.
+#
+# AND THE COST CAME DOWN WITH THE TRIGGER, which the retune alone did not
+# fix. Accelerated Trials paid two dice for its -1 Target against a trigger
+# that fired on 8 of the 20 Experiments; the flat deck's dear half is 10 of
+# 20, so the same bill arrives more often. Measured at Standard, 1,200 games
+# a seed over three seeds, against the six-card baseline: two dice -4.2 of
+# great third, one die +0.1, none at all +8.1, where the card measured +2.3
+# before any of this. Two dice turned a Protocol a player wants into one
+# they do not, so the cost is one die. ACCEL_DICE in batrev.py is the dial.
 PROTOCOLS = [
  ("Cross-Contamination", "The first time each Rat borrows a die, it may borrow any color. If that die is banished, the batch is spoiled: on each of your next 3 completed Experiments, the old Tyrant chooses which Splice it reclaims."),
  ("Shared Equipment Budget", "At setup, randomly select 1 personal die and place it in a common Equipment pool. After completing an Experiment, the active Rat may exchange up to 2 personal dice with Equipment dice."),
- ("Accelerated Trials", "Experiments with printed Target 5+ have -1 Target. Before every such attempt, exhaust 2 of the active Rat's available dice, Purple first; if it holds no Purple, exhaust its weakest."),
+ ("Accelerated Trials", "Experiments with printed Target 4 have -1 Target. Before every such attempt, exhaust 1 of the active Rat's available dice, Purple first; if it holds no Purple, exhaust its weakest."),
  ("Questionable Procurement", "Shuffle 1 additional random Specimen into the Splice deck."),
- ("Independent Funding", "At the start of each Experiment with printed Target 4 or lower, exhaust 2 of the active Rat's available dice, Blue first; if it holds no Blue, exhaust its weakest. The grant funds ambitious work only. When a Rat lends a die and that Experiment is completed, the lender recovers 1 die."),
+ ("Independent Funding", "At the start of each Experiment with printed Target 3, exhaust 2 of the active Rat's available dice, Blue first; if it holds no Blue, exhaust its weakest. The grant funds ambitious work only. When a Rat lends a die and that Experiment is completed, the lender recovers 1 die."),
  ("Questionable Methodology", "From Experiment 5 on, after the two Splices are revealed, the old Tyrant reclaims the stronger one at once and a replacement is revealed. This is not optional."),
 ]
 # R34: THESE SIX WERE WRITTEN FOR A RAT THAT HELD THEM, and no Rat has
