@@ -209,7 +209,49 @@ LADDERS = {
     # band pins the MEAN, which is 50.7% and inside it. This is the
     # THIRD live out-of-band number in the set, with NAP's Slacker 0.5
     # below and it is the smallest of them.
-    "AoS": ((68.1, 50.7, 38.6, 24.9), "simulation/aosgrid.txt",
+    #   NINE DISTINCT ASSEMBLY FRONTS, 2026-12-15, and the figures above
+    # are superseded by the ones below. Every Assembly BACK was re-coloured
+    # so that no two Assemblies read the same front and all six colour
+    # pairs appear; no Target and no element count moved. The whole of the
+    # change is which two colours each back asks for.
+    #   READ THIS ROW AS A RE-MEASUREMENT AND NOT AS A MOVE. The change was
+    # measured BEFORE it shipped at eight seeds and 96,000 games an arm:
+    # Standard came back -0.44 +/- 0.32 against a colour-rotation CONTROL
+    # of +0.24 +/- 0.31, both indistinguishable from zero, which is what
+    # aos.py's comment argues from first principles - the dice pool carries
+    # four of every colour, LIMITATIONS carries one per colour, and
+    # choose_trio never reads a back. This grid is ONE seed. Its Standard
+    # moved +0.2, the opposite sign to that point estimate and a fifth of
+    # its standard error. Nothing here says the deck got easier or harder.
+    # The row is published because the row has to be the deck that ships.
+    #   ON LEVEL IT GAVE BACK WHAT THE OFFER CUT BOUGHT: mean |off| 1.63 ->
+    # 1.82, off now -2.6 / +0.5 / +0.5 / +3.7. That is 0.19 of mean |off|
+    # against a bar of 2.1, and it is the same size as the cells' own
+    # resolution.
+    #   AND AoS IS ON ITS SHAPE FLOOR AGAIN, which is the one figure here
+    # worth a second look - shape_error 6.50 -> 6.30 against a floor that
+    # ROSE 6.10 -> 6.30, so over_budget() is EMPTY for the first time since
+    # 2026-12-09 and the middle step is 11.9 against the allowed 11.9.
+    # IT IS THREE COINCIDENT 0.2s AND NOT AN ACHIEVEMENT: Easy fell 0.2,
+    # which narrowed the span 43.2 -> 43.0, which raised the floor 0.2 onto
+    # an error that fell 0.2. A different seed can take it straight back.
+    # Do not spend anything to keep it.
+    #   WHICH MAKES THE 2026-12-09 PARAGRAPH ABOVE STALE IN ITS LAST LINE -
+    # "anything that still says AoS is on its floor is stale" was true for
+    # six days and is now false. That is what these blocks are dated for;
+    # the standing is computed by over_budget() and never read off prose.
+    #   THE ENGINEER DID NOT MOVE AT ALL, 46.6% both times, still 0.4 below
+    # the 47% floor and still the smallest of the set's three live
+    # out-of-band numbers. The spread is 7.5 both times. architect 53.5,
+    # debugger 54.1, optimizer 51.0, engineer 46.6, operator 51.6, compiler
+    # 48.7; the mean is 50.9% and the band pins the mean.
+    #   WHAT IT ACTUALLY COST IS NOT IN THIS ROW. A player who reads the
+    # Advanced colors line and dodges the long backs gains 1.76 points at
+    # Standard where the old deck's look-alike fronts let them gain 0.76 -
+    # see simulation/aosgrid.txt. The published ladder is measured with the
+    # BLIND choose_trio, as every AoS row here always has been, so this row
+    # describes a first game and not a fifth.
+    "AoS": ((67.9, 50.9, 39.0, 24.9), "simulation/aosgrid.txt",
             "20,000 games a TECHNICIAN a cell - six of them, so 120,000 "
             "games - overall"),
 }
@@ -292,12 +334,15 @@ DELIBERATE = {
                      "SHAPE FLOOR AT ALL rather than 0 - they set the "
                      "span short of the target's 49.3, and "
                      "shape_floor() is exactly that shortfall. THIS NOTE "
-                     "SAID 7.5 AND A SPAN OF 41.8 AND BOTH MOVED ON "
-                     "2026-12-09, when the fronts went flat and the "
-                     "finale went to two forgiven elements: the span is "
-                     "43.2, the floor 6.1 and the error 6.7, so the "
-                     "ladder NO LONGER SITS ON ITS FLOOR - it was the "
-                     "only family in the set that did. These two ends "
+                     "HAS CARRIED THREE DIFFERENT FLOORS AND NOW CARRIES "
+                     "NONE: it said 7.5 at a span of 41.8, then 6.1 at "
+                     "43.2 from 2026-12-09, then 6.3 at 43.0 from "
+                     "2026-12-15, and whether the ladder SITS on it has "
+                     "been true, false and true again across those runs. "
+                     "over_budget() returns that standing and this "
+                     "sentence no longer asserts it - every run that "
+                     "moves an END moves the floor, and both ends are "
+                     "exactly what this note is about. These two ends "
                      "are still the only AoS numbers left to argue "
                      "about, and the argument is still the class floor "
                      "and not the mix; simulation/aosgrid.txt.",
@@ -331,8 +376,12 @@ def ladder_steps(figures):
     answered by moving one rung: NAP's Hard on 2026-11-30 (12.0 -> 8.4) and
     AoS's Standard on 2026-12-01 (11.9 -> 7.5). Both were nearly even
     ladders where the target is not, and both now step unevenly after it.
-    AoS IS ON ITS FLOOR and NAP IS 1.8 ABOVE ITS OWN, which shape_floor()
-    below explains; see simulation/napshape.py and aosshape.py.
+    WHERE EACH SITS AGAINST ITS OWN FLOOR IS COMPUTED, NOT TYPED HERE -
+    over_budget() answers it and shape_floor() below explains it; see
+    simulation/napshape.py and aosshape.py. This sentence used to assert
+    it, and it was wrong from 2026-12-09, when AoS left its floor, to
+    2026-12-15, when AoS landed back on it. Six days of a standing claim
+    about a quantity one line of arithmetic returns.
       NO STEP LIST IS TYPED HERE ANY MORE, which is the point. It used to
     carry NAP's and AoS's and they were last wrong on 2026-11-27, when they
     described ladders two steps old - a stale step list in the docstring of

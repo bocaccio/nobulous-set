@@ -1261,6 +1261,85 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
+- **ALL NINE AoS ASSEMBLIES NOW READ AS NINE DIFFERENT OPTIONS. CHANGED
+  2026-12-15 on Jon's call, later the same day as the offer cut below,
+  and it reverses a capitalised instruction in
+  `rules/RULES_CHANGELOG.txt` on purpose.** Every Assembly BACK was
+  re-coloured; no Target, no element count, no card text and no rule
+  moved. Five of the nine used to print an Advanced colors line that
+  just repeated their own Build colours - Drive Train built Purple and
+  Yellow and warned you about Purple and Yellow - so on those five the
+  line posed no question. Worse, three PAIRS printed an identical front
+  over backs of different length, and **in 48 of the 56 possible offers
+  of five, two cards on the table were the same option as far as a
+  player could see. It is 0 of 56 now**, and all **six** colour pairs
+  appear on the Advanced side where five did. Six is the ceiling: two
+  colours out of four is six pairs, and eight base Assemblies must
+  repeat two. The two repeats sit on cards with different Builds.
+  - **THE 2026-12-09 ENTRY SAYS "DO NOT 'FIX' THESE AS DUPLICATES" AND
+    IT WAS OVERRULED, NOT MISSED.** It was right about what the pairs
+    were for: identical fronts over a two-element back and a three, so
+    the flip is a whew or an oh-shit. The trade is that the surprise was
+    charged for in the choice, where five cards read as three options.
+    Jon's criterion is that the cards must *feel* like different
+    options. The surprise survives in the backs' LENGTHS, which still
+    vary and which no front announces.
+  - **DIFFICULTY DID NOT MOVE, AND THAT WAS ESTABLISHED BEFORE IT
+    SHIPPED.** Eight seeds, 96,000 games an arm, against a
+    colour-rotation **control** known a priori to change nothing: the
+    re-pairing read -0.44 ± 0.32 and the control +0.24 ± 0.31, both
+    indistinguishable from zero. The dice pool holds four of every
+    colour, `LIMITATIONS` one card per colour, and `choose_trio()` never
+    reads a back, so which two colours a stage asks is symmetric by
+    construction. **An earlier THREE-seed reading gave mean -0.87 with
+    every seed negative and was wrong** - the matched control beside it
+    is the only reason that was caught.
+  - **THE PUBLISHED GRID MOVED 0.2 TO 0.4 ANYWAY AND THOSE ARE NOT A
+    DIRECTION.** 67.9 / 50.9 / 39.0 / 24.9, with Standard's +0.2 the
+    *opposite sign* to the eight-seed estimate and a fifth of its
+    standard error. mean |off| 1.63 → **1.82** against a 2.1 bar.
+  - **AoS IS ON ITS SHAPE FLOOR AGAIN AND IT IS A COINCIDENCE OF THREE
+    0.2s.** shape_error 6.50 → 6.30 against a floor that **rose** 6.10 →
+    6.30, so `peg.over_budget()` is empty for the first time since
+    2026-12-09 and the middle step is 11.9 against the allowed 11.9.
+    Easy fell 0.2, the span narrowed 43.2 → 43.0, the floor rose onto an
+    error that had fallen. **Do not spend anything to keep it**; a
+    different seed can take it back.
+  - **WHAT IT REALLY COST IS NOT IN THE GRID.** A player who reads the
+    Advanced colors line and dodges the three-element backs gains
+    **3.01 points at Standard on the new deck against 0.76 on the old**,
+    each dodging only what it actually reveals, 75,000 games a cell - so
+    the re-pairing **hands an experienced player +1.76** that the
+    look-alike pairs used to deny them. The published ladder is measured
+    with a player who does *not* read the line, as every AoS row always
+    has been, so **AoS reads about 1.9 high for somebody on their fifth
+    game** and that gap is recorded rather than tuned away. The mix was
+    NOT stepped: one card is worth 1.76 the other way (1/4/5/0 →
+    0/5/5/0 reads 48.64% against 50.40%), so stepping lands the
+    experienced player and drops a first game to about 48.6. A ladder
+    that describes a third game better than a first is the wrong trade
+    for a campaign game.
+  - **THE COVERT SENSOR ARRAY IS STILL A PERFECT FORGERY** of the Sensor
+    Array - same Build, same Advanced colors, three elements against two.
+    The two are never in one offer. `check_app_sync.py` now **names**
+    that pair rather than counting pairs, so no other pair can take its
+    place, and a new check fails if any two Assemblies read the same
+    front. Eight mutations, eight caught.
+  - **RE-PAIRING THE *FRONTS* IS STILL UNDONE AND IS NOT FREE.** The
+    eight still use only four BUILD pairings, two cards each, so at a
+    glance the Build rings still read as four pairs; Purple-with-Blue
+    and Green-with-Yellow appear on no Assembly's Build side. That
+    change moves what an Assembly asks you to *build*, so it moves
+    buildability, the colour floor and the dead-setup rate, and wants
+    `simulation/aosbuild.py`'s sweep re-run as well as the grid. Raised
+    with Jon, not started.
+  - **THE FROZEN LAB NOW SHOWS NEW ART OVER AN OLD CATALOG.**
+    `deploy.py` promoted the two Assembly sheets into
+    `playtest/dist/assets/`, but `playtest/dist/catalog.json` still
+    carries the old `advancedColors`. `export_aos_assemblies.py` would
+    reconcile them and was deliberately not run - `AGENTS.md` says the
+    lab is not an owner of any rule.
+
 - **AoS NOW OFFERS FIVE ASSEMBLIES, NOT SIX. CHANGED 2026-12-15 on Jon's
   call, and the interesting part is why six was there.** Six went in on
   2026-11-24 to close a setup gate that is entirely real - at the
@@ -1347,21 +1426,33 @@ Each of these only appears a few turns in.
   because a reversal of either is a different game and not a reword.
   `rules/RULES_CHANGELOG.txt` carries the entry.
 
-- **THE SHAPE QUESTION HAS NOW BEEN PUT TO ALL THREE FAMILIES AND IS
-  CLOSED, AND AoS IS ON ITS FLOOR.** NAP's Hard rung stepped to 3
-  Setbacks on 2026-11-30, taking its shape error 12.0 to 8.4; AoS's
-  Standard stepped 2/3/5/0 to 1/4/5/0 on 2026-12-01, taking its 11.9 to
-  **7.5, which is exactly the floor its own span allows** -
-  `peg.over_budget()` is empty, every step at or under its target step,
-  so **no AoS mix with these two ends can score better**. AoS is the only
-  pegged family of which that can be said: NAP sits 1.8 above its floor
-  because the cell it wanted does not exist, and BAT is the target. The
-  arithmetic is one line and lives in `peg.shape_floor` - the three steps
-  sum to the span, so a ladder shorter than the target is short of its
-  steps in total however they are arranged. **Nothing on either pegged
-  ladder is left to spend on shape.** The target is `simulation/peg.py`,
-  BAT's great third on the normal wake. `python peg.py` prints all of
-  this, including the deliberate gaps; do not retype it.
+- **THE SHAPE QUESTION HAS BEEN PUT TO ALL THREE FAMILIES AND IS CLOSED.
+  EVERY FIGURE IN THIS BULLET IS FROM 2026-12-01 AND THREE LATER RUNS
+  HAVE MOVED THEM; `python peg.py` prints the live ones.** NAP's Hard
+  rung stepped to 3 Setbacks on 2026-11-30, taking its shape error 12.0
+  to 8.4; AoS's Standard stepped 2/3/5/0 to 1/4/5/0 on 2026-12-01,
+  taking its 11.9 to 7.5, **which was exactly the floor its span allowed
+  that day**. The arithmetic is the part that keeps: it is one line in
+  `peg.shape_floor` - the three steps sum to the span, so a ladder
+  shorter than the target is short of its steps in total however they
+  are arranged, and the floor is a **plateau**, not a point.
+  - **WHICH IS WHY THE "AoS IS ON ITS FLOOR" CLAIM HAS NOW BEEN TRUE,
+    FALSE AND TRUE AGAIN, AT THREE DIFFERENT NUMBERS.** 7.5 on
+    2026-12-01; **false** from 2026-12-09, when the flat fronts widened
+    the span 41.8 → 43.2 and the floor fell further than the error, so
+    AoS sat 0.6 above; 0.4 above after the offer cut of 2026-12-15; and
+    **on it again at 6.30 later that same day**, because Easy fell 0.2
+    and the floor rose to meet it. A floor is a statement about the two
+    ENDS, so any run that moves an end moves it. **Never read this
+    standing off prose - `peg.over_budget()` returns it, and anything
+    that asserts it in a sentence is one run from being wrong.** The
+    same sentence in `peg.ladder_steps`'s own docstring was wrong for
+    six days and has been replaced with a pointer.
+  - NAP has sat 1.8 above its own floor since 2026-11-30 because the
+    cell it wanted does not exist, and BAT is the target. The target is
+    `simulation/peg.py`, BAT's great third on the normal wake. `python
+    peg.py` prints all of this, including the deliberate gaps; do not
+    retype it.
 
 - **NRJ WAS ASKED THE SAME QUESTION ON 2026-12-01 AND ITS ANSWER IS A
   RULES QUESTION, NOT A NUMBER. Nothing shipped.**

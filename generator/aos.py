@@ -179,24 +179,78 @@ LIMITATIONS = [
 # below reads it off the back. It is there to tell a player which colours the
 # finale will ask of this Assembly while concealing how many elements it has
 # and what the Targets are, so a stored copy could only ever drift out of
-# agreement with the thing it describes. Four of the nine print front slots
-# in different colours from their own back (Balance Gyro, Sensor Array,
-# Traction Module, Covert Sensor Array); that is the concealment working, not
-# a transcription error, and it is why nothing may derive one from the other.
+# agreement with the thing it describes. SINCE 2026-12-15 NO ASSEMBLY
+# prints front slots in its own back's two colours: five are wholly
+# disjoint and four share exactly one colour, so the line always says
+# something the Build line does not. That is the concealment working,
+# not a transcription error, and it is why nothing may derive one from
+# the other.
+#
+# WHAT THE LINE IS FOR, 2026-12-15: "which combination of Advanced
+# colours do I want to deal with later". Before that date five of the
+# nine printed the same two colours twice, once as Build and once as
+# Advanced - Drive Train, Control Array, Load Frame, Power Regulator,
+# the Articulated Arm - and on those the finale question had no answer
+# of its own: choosing what to build chose what you would face, so there
+# was no trade to weigh. A player who learned to skip the line on those
+# five then met Balance Gyro, where Build is Purple-Green and the finale
+# asks Blue-Yellow. An inconsistently informative line is the one that
+# gets ignored.
+#
+# AND ALL SIX COLOUR PAIRS ARE ON THE ADVANCED SIDE NOW, where five
+# were. Six is the ceiling, not a choice: a back is two colours over two
+# or three elements - a third colour would announce a three-element back
+# - and four colours make six pairs, so eight base cards must repeat two
+# of them. The two repeats sit on cards whose BUILD differs (Power
+# Regulator and the Articulated Arm both ask Purple-Blue; Load Frame and
+# the Traction Module both ask Green-Yellow), so no two cards in one
+# offer are ever the same option: 0 of the 56 base-game offers of five
+# hold a duplicate, where 48 of 56 did.
+#
+# COLOUR IDENTITY ITSELF IS FREE, which is why the cost below is about
+# readability and not about colours. The pool is four of each colour
+# plus one red, there is exactly one Limitation per colour, choose_trio
+# never reads a back and KEEP_INSTALLED is False, so nothing in the
+# model can see WHICH two colours a back asks for - only its element
+# count and its Targets, and the re-pairing moved neither. Measured on
+# the way, on an intermediate deck that still kept the pairs: -0.44 at
+# Standard over 96,000 games an arm, against a control that merely
+# rotates every back's colours one step and read +0.24, both inside a
+# standard error of 0.32.
+#
+# WHAT IT COST: THE LOOK-ALIKE PAIRS ARE GONE. Three pairs used to
+# print the SAME front - same Build, same Advanced - over a two-element
+# back and a three: Drive Train with Load Frame, Control Array with
+# Power Regulator, Sensor Array with the Covert one. You could not tell
+# a short back from a long one while choosing, and
+# rules/RULES_CHANGELOG.txt calls that "the whew and the oh-shit" and
+# says in capitals not to fix it as duplication. IT WAS RETIRED ON
+# PURPOSE, on this measurement: the concealment is worth 0.76 points at
+# Standard as the shipped deck built it (se 0.42), because five of the
+# nine were already readable and one of those, the Articulated Arm, is
+# a long back. Full readability is worth 3.01, so the re-pairing newly
+# hands an experienced player 1.76 points and a first-time player
+# nothing. The lever that pays it back is one card in LEVELS["Standard"],
+# the way 2026-11-30 stepped it.
+#
+# THE SENSOR ARRAY AND THE COVERT ONE STILL MATCH, and must: the Covert
+# card is a forgery of the card it replaces at Tier III and the two are
+# never in one offer. check_app_sync.py allows that pair by name and no
+# other pair at all.
 #
 # Keyed by the ASSEMBLY name, never by the Advanced Program name: "Carry a
 # Moving Load" is also a Specialized Program, and REQ_MAP and FLAVOR are
 # name-keyed dicts that would silently overwrite each other. See
 # check_app_sync.py, which asserts the two stay distinct cards.
 ASSEMBLIES = [
-    ("Drive Train",     ["P", "Y"],      "Rapid Approach",         [("P", 3), ("Y", 3)]),
-    ("Control Array",   ["B", "G"],      "Correct a Heading",      [("B", 2), ("G", 4)]),
+    ("Drive Train",     ["P", "Y"],      "Rapid Approach",         [("B", 3), ("G", 3)]),
+    ("Control Array",   ["B", "G"],      "Correct a Heading",      [("P", 2), ("Y", 4)]),
     ("Balance Gyro",    ["P", "G"],      "Recover from a Stumble", [("B", 3), ("Y", 3)]),
     ("Sensor Array",    ["B", "Y"],      "Unobserved Entry",       [("P", 4), ("G", 2)]),
-    ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("P", 3), ("P", 2), ("Y", 3)]),
-    ("Power Regulator", ["B", "G"],      "Sustain Peak Output",     [("B", 3), ("B", 2), ("G", 2)]),
-    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("G", 3), ("G", 2)]),
-    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("P", 3), ("B", 3)]),
+    ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("G", 3), ("G", 2), ("Y", 3)]),
+    ("Power Regulator", ["B", "G"],      "Sustain Peak Output",     [("P", 3), ("P", 2), ("B", 2)]),
+    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("B", 3), ("B", 2)]),
+    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("G", 3), ("Y", 3)]),
 ]
 
 # The ninth Assembly, printed in the NRJ supplement and offered only in a

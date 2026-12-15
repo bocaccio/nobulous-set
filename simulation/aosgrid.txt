@@ -1,3 +1,140 @@
+NINE DISTINCT ASSEMBLY FRONTS, 2026-12-15.  Every Assembly BACK was
+re-coloured so that no two Assemblies read the same front and all six
+colour pairs appear on the Advanced colors line.  NO TARGET AND NO
+ELEMENT COUNT MOVED - the whole of the change is which two colours each
+back asks for.  Before it, five of the nine Assemblies printed an
+Advanced line that merely repeated their own Build colours, and three
+PAIRS printed an identical front over backs of different length: 48 of
+the 56 possible offers of five held two cards a player could not tell
+apart.  That is 0 of 56 now.  generator/aos.py has the reasoning and
+rules/RULES_CHANGELOG.txt has the design argument - including the
+reversal of its own 2026-12-09 instruction not to "fix" those pairs.
+This file is the measurement.
+
+  rung        solo    was    change
+  Easy       67.9%  68.1%     -0.2
+  Standard   50.9%  50.7%     +0.2
+  Hard       39.0%  38.6%     +0.4
+  Nobulous   24.9%  24.9%     same
+
+READ THAT TABLE AS A RE-MEASUREMENT AND NOT AS A MOVE, which is the one
+thing this run needs said over it.  The change was measured BEFORE it
+shipped, at EIGHT seeds and 96,000 games an arm: Standard came back
+-0.44 +/- 0.32 against a colour-rotation CONTROL of +0.24 +/- 0.31, both
+indistinguishable from zero.  That is also what the arithmetic says it
+must be - fresh_dice() carries four of every colour and one red,
+LIMITATIONS carries exactly one card per colour, choose_trio() reads
+only Build slots and never a back, and KEEP_INSTALLED is False, so WHICH
+two colours a back asks is invisible to the model by construction.  The
+grid above is ONE seed.  Standard moved +0.2 here, the OPPOSITE SIGN to
+that eight-seed point estimate and a fifth of its standard error.
+Nothing in this run says the deck got easier or harder.  The row is
+published because peg.LADDERS has to carry the deck that ships.
+
+AN EARLIER THREE-SEED READING SAID OTHERWISE AND WAS WRONG, recorded
+because it nearly shipped as a finding: three seeds gave -0.62, -1.18,
+-0.79, mean -0.87, every one negative, which reads as a real effect
+until the matched control is run beside it.  THE CONTROL IS THE WHOLE
+METHOD HERE.  A colour rotation changes exactly as much as a re-pairing
+does and is known a priori to change nothing; running it on the same
+seeds is what turned -0.87 into noise.  See also the standing note that
+this harness shares one random stream per cell, so it RANKS arms and
+does not PLACE them.
+
+ON LEVEL IT GAVE BACK WHAT THE OFFER CUT BOUGHT, hours earlier the same
+day: mean |off| against BAT's great third goes 1.63 -> 1.82, off now
+-2.6 / +0.5 / +0.5 / +3.7 where it was -2.4 / +0.3 / +0.1 / +3.7.  The
+bar is 2.1 and both readings clear it.  0.19 of mean |off| is the size
+of the cells' own resolution and should not be read as a direction.
+
+AND AoS IS ON ITS SHAPE FLOOR AGAIN, which is the figure in this run
+worth a second look and the one most likely to be misread.  shape_error
+falls 6.50 -> 6.30 against a floor that ROSE 6.10 -> 6.30, so
+peg.over_budget() is EMPTY for the first time since 2026-12-09 and the
+middle step is 11.9 against the allowed 11.9 exactly.
+  IT IS THREE COINCIDENT 0.2s AND NOT AN ACHIEVEMENT.  Easy fell 0.2,
+which narrowed the span 43.2 -> 43.0, which raised the floor by that
+same 0.2 onto an error that had itself fallen 0.2.  A floor is a
+statement about the two ENDS and nothing was spent on either end today.
+A different seed can take it straight back, so NOTHING SHOULD BE SPENT
+TO KEEP IT - and the 2026-12-09 entry's closing line below, that
+"anything that still says AoS is on its floor is stale", was true for
+six days and is now false.  That is what these entries are dated for.
+
+THE ENGINEER DID NOT MOVE AT ALL: 46.6% both times, still 0.4 below the
+47% floor, still the smallest of the set's three live out-of-band
+numbers and still the only one in this family.  The spread is 7.5 both
+times.  architect 53.5, debugger 54.1, optimizer 51.0, engineer 46.6,
+operator 51.6, compiler 48.7 - five of the six drifted +-0.5 and the
+sixth sat still, which is what a change the model cannot see looks like
+from six directions at once.  The mean is 50.9% and the band pins the
+mean.
+
+WHAT IT ACTUALLY COST IS NOT IN THIS GRID, and it is the only real
+figure of the day.  A player who READS the Advanced colors line and
+dodges the three-element backs gains 3.01 points at Standard on the new
+deck and 0.76 on the old one - 75,000 games a cell, each deck dodging
+only what it actually reveals - SO THE RE-PAIRING HANDS AN EXPERIENCED
+PLAYER +1.76 THAT THE LOOK-ALIKE PAIRS USED TO DENY THEM.  That is what
+those pairs were FOR, and retiring them was a decision about perception
+taken knowing the price.  A naive +3.13 was measured first by comparing
+fully blind against fully informed; it is wrong because the OLD deck was
+never fully concealed - the Articulated Arm already read truthfully and
+already had a long back.  The honest figure is the like-for-like one.
+  THE PUBLISHED LADDER IS MEASURED WITH THE BLIND choose_trio(), as
+every AoS row in this file always has been, so the grid above describes
+a first game and not a fifth.  Standard reads about 1.9 high for a
+player who has learned to read the line, and that gap is recorded here
+rather than tuned away: one card of the Standard mix is worth -1.76
+points (1/4/5/0 -> 0/5/5/0 reads 48.64% against 50.40%, se 0.35), so
+stepping the mix would land the experienced player on target and drop a
+first game to about 48.6.  A ladder that describes somebody's third game
+better than their first is the wrong trade for a campaign game.
+aos.LEVELS["Standard"] is unchanged at (1, 4, 5, 0).
+
+AoS  Automaton of Shale - the whole grid, one run.
+20000 games per Technician per cell, mean of the six, seed 20 - so 120000 games
+a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2.
+
+  difficulty = the Routine/Specialized/Unstable/Volatile mix
+
+                               no NRJ    Tier I   Tier II  Tier III  deal-again
+  Easy  5/2/3/0                  67.9%     56.9%     52.8%     56.1%       25.7%
+  Standard  1/4/5/0              50.9%     38.2%     34.5%     36.6%        6.0%
+  Hard  0/4/4/2                  39.0%     27.0%     24.1%     25.4%        8.0%
+  Nobulous  0/2/3/5              24.9%     15.4%     13.5%     14.3%       25.6%
+
+  target          70.5%     50.4%     38.5%     21.2%   simulation/peg.py, BAT's great third, normal wake
+  off             -2.6      +0.5      +0.5      +3.7 
+  steps           17.0      11.9      14.1    target steps 20.1 / 11.9 / 17.3
+  Standard against the community band: 50.9% (in band)
+  the solo ladder is monotone, which is the one shape it must have.
+
+  EVERY TECHNICIAN AT STANDARD, 20000 games each.
+    architect     53.5%   in band
+    debugger      54.1%   in band
+    optimizer     51.0%   in band
+    engineer      46.6%   0.4 below
+    operator      51.6%   in band
+    compiler      48.7%   in band
+                   7.5    spread, 46.6 to 54.1
+
+  Finished in 5535s.
+
+  THE DEAL-AGAIN COLUMN IS UNCHANGED BY CONSTRUCTION and is NOT a
+  control for this change: it is computed from the mix alone, and no
+  mix moved.  The control this run has is the eight-seed colour
+  rotation above, and the two ends: Nobulous came back at 24.9% byte
+  for byte.
+
+----------------------------------------------------------------------
+EVERYTHING BELOW PREDATES THE 2026-12-15 RE-PAIRING and was measured
+with five of the nine Assembly fronts repeating their own Build colours
+and three PAIRS of fronts identical.  No ladder below is reproducible by
+a dial: the Assembly backs' colours live in simulation/aos.py's
+ASSEMBLIES table and git is what puts the old ones back.
+----------------------------------------------------------------------
+
 FIVE ASSEMBLIES OFFERED INSTEAD OF SIX, 2026-12-15.  One line of setup,
 no card changed, and the reason is that the figure the sixth Assembly was
 bought with had already been paid off by something else.  Six went in on

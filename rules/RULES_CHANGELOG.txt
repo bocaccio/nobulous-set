@@ -1,3 +1,79 @@
+2026-12-15  NINE ASSEMBLIES THAT READ AS NINE OPTIONS
+  Every Assembly BACK re-coloured. No Target, no element count, no card
+  text and no rule changed. The whole of the change is which two colours
+  each Advanced Program asks for - and therefore what the Advanced colors
+  line on the front says.
+
+  WHAT WAS WRONG: five of the nine Assemblies printed an Advanced colors
+  line that merely repeated their own Build colours. Drive Train built
+  Purple and Yellow and warned you about Purple and Yellow. So did Load
+  Frame. Control Array and Power Regulator both built Blue and Green and
+  both warned about Blue and Green. The line was there to pose a question
+  of its own - WHICH COMBINATION OF ADVANCED COLOURS DO I WANT TO DEAL
+  WITH LATER - and on five cards it answered "the same ones you are
+  building with", which is no question at all.
+
+  WORSE, THREE PAIRS WERE INDISTINGUISHABLE. Same Build, same Advanced,
+  different back. In 48 of the 56 possible offers of five, two of the
+  cards on the table were the same option as far as a player could see.
+  It is 0 of 56 now.
+
+  NOW: all nine print Build colours their own back does not ask for -
+  five wholly disjoint, four sharing exactly one colour - and all SIX
+  colour pairs appear on the Advanced side where five did. Six is the
+  ceiling, not a near miss: two colours out of four is six pairs, and
+  eight base Assemblies have to repeat two of them. The two that repeat
+  (Purple-Blue on Power Regulator and Articulated Arm, Green-Yellow on
+  Load Frame and Traction Module) sit on cards with DIFFERENT Build
+  colours, so no two Assemblies are ever the same option.
+
+  THIS REVERSES "DO NOT 'FIX' THESE AS DUPLICATES", 2026-12-09, below.
+  That instruction was right about what the pairs were FOR - one back of
+  two elements and one of three behind identical fronts, so the flip is
+  a whew or an oh-shit - and it is being overruled deliberately, not
+  tidied away by somebody who did not read it. The pairs bought a
+  surprise at the flip and charged for it in the choice, where a player
+  looking at five cards could not tell five options from three. The
+  choice is the longer-lived moment and it is where the Advanced colors
+  line is read; the surprise survives in the backs' LENGTHS, which still
+  vary and are still not announced by any front.
+
+  AND IT IS NOT THE CHANGE THAT ENTRY NAMED AS SEPARATE. That one said
+  "re-pairing the FRONTS would restore" Purple-with-Blue and
+  Green-with-Yellow. This did not touch a front's Build colours: the
+  eight still use only four BUILD pairings, two cards each, and
+  Purple-with-Blue and Green-with-Yellow still appear on no Assembly's
+  BUILD side. That change moves what an Assembly asks you to build, so it
+  moves buildability, the colour floor and the dead-setup rate, and it
+  still wants simulation/aosbuild.py's sweep re-run. It remains separate
+  and remains undone.
+
+  THE COVERT SENSOR ARRAY IS STILL A PERFECT FORGERY of the Sensor
+  Array - same Build, same Advanced colors, three elements against two -
+  which is the whole of what that card is for. It is the ONE pair that is
+  meant to read alike, the two are never in the same offer, and
+  generator/check_app_sync.py now names it rather than counting it, so no
+  other pair can quietly take its place.
+
+  WHAT IT COSTS, MEASURED: a player who reads the Advanced colors line
+  and avoids the long backs gains 1.76 points at Standard that the
+  look-alike pairs used to deny them - 3.01 on the new deck against 0.76
+  on the old, each dodging only what it really reveals, 75,000 games a
+  cell. That is the price of the decision and it was known before it
+  shipped. The published ladder is measured with a player who does NOT
+  read the line, as it always has been, so AoS reads about 1.9 high for
+  somebody on their fifth game. The mix was NOT stepped to absorb it: one
+  card is worth 1.76 the other way, so stepping would land the
+  experienced player and drop a first game to about 48.6.
+
+  AT THE TABLE THE DIFFICULTY DID NOT MOVE. Measured at eight seeds and
+  96,000 games an arm before it shipped, against a colour-rotation
+  control that is known to change nothing: both indistinguishable from
+  zero. The dice pool holds four of every colour and the Limitations deck
+  one card per colour, so WHICH two colours a finale stage asks for is
+  symmetric. simulation/aosgrid.txt has the published grid and the
+  warning not to read its 0.2s as a direction.
+
 2026-12-15  AoS OFFERS FIVE ASSEMBLIES, NOT SIX
   One line of setup. No card text, no Target and no Assembly changed.
 

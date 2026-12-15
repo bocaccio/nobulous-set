@@ -434,13 +434,47 @@ check("simulation/aos.py can put the 2-and-3 slot mix back",
 _LONGA = {"P": "purple", "B": "blue", "G": "green", "Y": "yellow"}
 
 # THE ADVANCED COLORS LINE IS DERIVED, and the point of saying so here is
-# that four of the nine print FRONT slots in colours their own back
-# never asks for. That is the concealment working. If this ever came out
-# as nine, somebody had derived one face from the other.
+# that every one of the nine prints FRONT slots in colours its own back
+# does not ask for. That is the concealment working: a line repeating the
+# Build line tells a player nothing, and five of the nine repeated it
+# until the re-pairing of 2026-12-15.
+#   THE COUNT WAS FOUR UNTIL THEN, and this comment said that nine would
+# mean somebody had derived one face from the other. That was backwards:
+# deriving either face from the other makes all nine AGREE, so the
+# derivation symptom is ZERO here and never was nine. Nine is now the
+# intended state and the count stays pinned, because any drift in either
+# table moves it and a human should look at a deck that conceals less.
 _hidden = [a[0] for a in _gasm
            if {_LONGA[c] for c in a[1]} != {_LONGA[c] for c, _ in a[3]}]
-check("four Assemblies build in colours their own back never asks",
-      len(_hidden) == 4, "%r" % (_hidden,))
+check("no Assembly builds in its own back's two colours",
+      len(_hidden) == 9, "%r" % (_hidden,))
+
+# AND NO TWO CARDS IN ONE OFFER MAY READ THE SAME, 2026-12-15. This is
+# the invariant the three checks above do NOT cover, and the reason the
+# look-alike pairs went three weeks unexamined: those group by BUILD
+# SLOTS alone, while a player reads the whole front - the slots AND the
+# derived Advanced colors line. Until today three pairs printed both the
+# same, so the two cards were one option under two names, and two of
+# those pairs collided in 48 of the 56 base-game offers of five.
+#   THE COVERT PAIR IS NAMED, NOT COUNTED. That card is a forgery of the
+# Sensor Array it replaces at Tier III - the whole of what it is for -
+# and lua.lua drops the card it copies, so the two are never in one
+# offer. Any OTHER collision is a duplicate option, whatever it is
+# called, and a count would let one trade places with this one.
+#   COMPARED AS SETS, because a player reads two colours and not their
+# order: a back that printed the same pair the other way round would
+# read identically on the shelf.
+def _advset(els):
+    return frozenset(_LONGA[c] for c, _ in els)
+
+
+_sigs = {}
+for _a in _gasm:
+    _sigs.setdefault((frozenset(_LONGA[c] for c in _a[1]), _advset(_a[3])),
+                     []).append(_a[0])
+_dups = sorted(tuple(sorted(v)) for v in _sigs.values() if len(v) > 1)
+check("no two Assemblies read the same front, but the Covert forgery",
+      _dups == [("Covert Sensor Array", "Sensor Array")], "%r" % (_dups,))
 
 # THE MOD DROPS 'Assembly 4' AT TIER III, because a card's nickname is its
 # index in this table and the standard Sensor Array is the card the Covert

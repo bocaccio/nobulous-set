@@ -39,8 +39,16 @@ from dice import COLORS, EV, FACES, policy_value, roll
 
 # ASSEMBLIES (2026-11-24), replacing the eight standalone Advanced
 # Programs. One card, two faces, two different jobs: the front is the
-# design filled during the game - BUILD slots filled by cleanly-run
-# Programs - and the back is the finale stage it becomes.
+# design filled during the game - BUILD slots filled by Programs that
+# SURVIVED their run, which is INSTALL_REQUIRES "nocat" and not "clean";
+# this comment said "cleanly-run" until 2026-12-15, three weeks after the
+# rule changed and four days after the printed front was corrected - and
+# the back is the finale stage it becomes.
+#
+# THE BACKS WERE RE-PAIRED 2026-12-15 so that no Assembly's Advanced
+# colors line repeats its own Build line. Element counts and Targets did
+# not move, and nothing in this model can see which two colours a back
+# asks for; generator/aos.py carries the reasoning and the figures.
 #
 # (name, build slots, Advanced Program name, [(colour, Target), ...])
 #
@@ -48,14 +56,14 @@ from dice import COLORS, EV, FACES, policy_value, roll
 # replaces the standard Sensor Array. check_app_sync.py holds this table
 # against generator/aos.py, which is where the cards are printed from.
 ASSEMBLIES = [
-    ("Drive Train",     ["P", "Y"],      "Rapid Approach",         [("P", 3), ("Y", 3)]),
-    ("Control Array",   ["B", "G"],      "Correct a Heading",      [("B", 2), ("G", 4)]),
+    ("Drive Train",     ["P", "Y"],      "Rapid Approach",         [("B", 3), ("G", 3)]),
+    ("Control Array",   ["B", "G"],      "Correct a Heading",      [("P", 2), ("Y", 4)]),
     ("Balance Gyro",    ["P", "G"],      "Recover from a Stumble", [("B", 3), ("Y", 3)]),
     ("Sensor Array",    ["B", "Y"],      "Unobserved Entry",       [("P", 4), ("G", 2)]),
-    ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("P", 3), ("P", 2), ("Y", 3)]),
-    ("Power Regulator", ["B", "G"],      "Sustain Peak Output",    [("B", 3), ("B", 2), ("G", 2)]),
-    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("G", 3), ("G", 2)]),
-    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("P", 3), ("B", 3)]),
+    ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("G", 3), ("G", 2), ("Y", 3)]),
+    ("Power Regulator", ["B", "G"],      "Sustain Peak Output",    [("P", 3), ("P", 2), ("B", 2)]),
+    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("B", 3), ("B", 2)]),
+    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("G", 3), ("Y", 3)]),
 ]
 COVERT = ("Covert Sensor Array", ["B", "Y"], "Erase the Audit Trail",
           [("P", 2), ("G", 3), ("G", 2)])
@@ -1498,10 +1506,22 @@ def choose_trio(offer, programs, rng):
     """Which three of the offer to go for.
 
     FEWEST SLOTS FIRST, among the trios that can actually be built: every
-    slot is a Program that has to be run clean, and three rounds is not
-    many. Ties broken at random so the model does not always build the
-    same machine. None when no trio is buildable, which the colour floor
-    and the offer of six make rare - 0.6% of setups - but not impossible.
+    slot is a Program that has to SURVIVE its run - INSTALL_REQUIRES has
+    been "nocat" and not "clean" since 2026-11-25, and this docstring
+    said "run clean" until 2026-12-15 - and three rounds is not many.
+    Ties broken at random so the model does not always build the same
+    machine.
+        THE HEADLINE RULE HAS BEEN INERT SINCE 2026-12-09. Every front
+    is two slots now, so every trio is six and they all tie: the
+    tiebreak decides, and this policy is uniform-random over the
+    buildable trios. That is the flat fronts working - a player cannot
+    see which backs are short, so the model must not prefer them - and
+    restore_big_fronts() gives the rule something to sort again.
+        None when no trio is buildable, which the colour floor and the
+    offer of FIVE make rare - 0.25% of Standard setups, the "5 / >=2
+    (ships)" row of the gate table above. It said "the offer of six"
+    and 0.6% until 2026-12-15: both were measured through the 2-and-3
+    slot fronts, and the offer had moved.
     """
     cols = [set(program_colors(p["deck"], p["pid"])) for p in programs]
     best = []
