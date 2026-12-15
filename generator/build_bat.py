@@ -26,6 +26,16 @@ SPEC_FTR = ('Target = the two revealed Splices&rsquo; combined Value minus this 
 # that reshapes the Lab Phase without touching a graft's dice cap, its
 # destruction threshold or a Splice's attack.
 #
+# FLATTENED ON 2026-12-14 and WIDENED BACK A STEP THE SAME DAY (R54): two
+# 2s, eight 3s, eight 4s and two 5s, from four each of 2, 3, 4, 5 and 6.
+# Jon liked the 3/4 centre and wanted a few 2s and 5s kept, which is what
+# this is. THE MEAN IS UNCHANGED at 3.5, so the Target's mean does not move
+# either - only its tails - and the two cards at each end are the ones that
+# ORIGINALLY held that end, so nothing was promoted into an extreme it was
+# not written for. Three of each measured |off| 3.42, well outside the 2.1
+# bar, and one of each measured 1.50; two is what was asked for and reads
+# 1.82 against the 1.84 this replaced.
+#
 # FLATTENED TO 3 AND 4 ON 2026-12-14, from four each of 2, 3, 4, 5 and 6.
 # Measured at Standard over 3000 games, the old spread put the Target's MODE
 # on its own floor: Target 1 was 26.6 per cent of every Experiment played and
@@ -45,8 +55,8 @@ SPEC_FTR = ('Target = the two revealed Splices&rsquo; combined Value minus this 
 # of the old range to the harder half; audit_pnp.py and the per-card rates in
 # the commit for this change are where that was checked.
 EXPERIMENTS = [
-    ("Baseline Calibration", 3, "Flip the active Lab Rat to its other side. That side remains active until another effect flips it.", "Nobulous checks your pulse, then marks the equipment fit for use."),
-    ("Fine Motor Trial", 3, "A Yellow die must be committed to this Experiment. If unable to do so, increase the Target by 1.", "Tiny claws. Tiny screws. Absolutely no margin for error."),
+    ("Baseline Calibration", 2, "Flip the active Lab Rat to its other side. That side remains active until another effect flips it.", "Nobulous checks your pulse, then marks the equipment fit for use."),
+    ("Fine Motor Trial", 2, "A Yellow die must be committed to this Experiment. If unable to do so, increase the Target by 1.", "Tiny claws. Tiny screws. Absolutely no margin for error."),
     ("Structural Stress Trial", 3, "Reveal 1 additional Splice for this Experiment. Resolve the normal graft choice using all revealed options.", "Nobulous calls the third prototype a control. Nobody asks what it controls."),
     ("Contaminated Tissue", 3, "Discard the revealed Splices and reveal 2 new Splices. These become the Splices for this Experiment.", "The sample was sterile until Nobulous explained his definition of sterile."),
     ("Performance Trial", 3, "Discard the top 2 cards of the Experiment deck face down without resolving them.", "The schedule has been accelerated by removing the parts involving caution."),
@@ -63,8 +73,8 @@ EXPERIMENTS = [
     ("Containment Failure", 4, "You may choose to reduce the Target by 2. If you do, before committing, roll a Yellow die. On a hit or Crit, banish one available Blue die. Otherwise, banish that Yellow die.", "The blast shield performed exactly as specified. The blast did not."),
     ("Endurance Trial", 4, "STR is 1 for this Experiment.", "The experiment is repeatable. Unfortunately, so is the overtime."),
     ("Field Retrofit Trial", 4, "If successful, you may swap one of the active Rat's grafts with one of the revealed Splices. Specimens cannot be swapped.", "The replacement fits perfectly once you stop asking what it replaced."),
-    ("Methodological Optimization", 4, "Reduce the Target to 0. The old Tyrant retains the stronger revealed Splice and your Prototyrant grafts the weaker. If tied, you choose which it takes.", "Why test both prototypes when the Prototyrant can test the better one?"),
-    ("Degraded Tissue Study", 4, "If successful, raise the Prototyrant's Health by 2.", "The tissue tears neatly along the dotted line Nobulous insists he did not draw."),
+    ("Methodological Optimization", 5, "Reduce the Target to 0. The old Tyrant retains the stronger revealed Splice and your Prototyrant grafts the weaker. If tied, you choose which it takes.", "Why test both prototypes when the Prototyrant can test the better one?"),
+    ("Degraded Tissue Study", 5, "If successful, raise the Prototyrant's Health by 2.", "The tissue tears neatly along the dotted line Nobulous insists he did not draw."),
 ]
 
 # ---- PIERCING HORN PRINTS NO BYPASS, from 2026-12-13.

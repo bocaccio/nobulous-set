@@ -1,3 +1,32 @@
+2026-12-14  THE LAB PHASE, PART TWO: A FEW 2s AND 5s KEPT
+  Hours after the flattening below, and a change to four cards only.
+
+  EXPERIMENT VALUES are now two 2s, eight 3s, eight 4s and two 5s, where
+  the entry below had made them ten 3s and ten 4s. The 3-and-4 centre was
+  right and the extremes were missed, so the two cards at each end of the
+  deck take the extreme back. They are the four that held it before the
+  flattening: Baseline Calibration and Fine Motor Trial print 2 again, and
+  Methodological Optimization and Degraded Tissue Study print 5 where they
+  printed 6. The other sixteen are unchanged.
+
+  THE AVERAGE DID NOT MOVE, so neither did the average Target - what comes
+  back is the occasional very hard Experiment and the occasional very easy
+  one. Target 6 returns at about one Experiment in eighty. Three cards at
+  each end was measured and costs too much across the four difficulties;
+  two does not.
+
+  TWO NRJ PROTOCOLS go back to range wording, because with four values in
+  the deck there is a dear half and a cheap half again:
+    - Accelerated Trials: "Experiments with printed Target 4+ have -1
+      Target" (was "printed Target 4")
+    - Independent Funding: "each Experiment with printed Target 3 or lower"
+      (was "printed Target 3")
+  Each still applies to ten of the twenty Experiments, so neither card
+  changed in strength - only in what it says.
+
+  RULEBOOK: the Lab Phase now reads "Experiment values run from 2 to 5, and
+  most are 3 or 4." The borrow table is unchanged from the entry below.
+
 2026-12-14  THE LAB PHASE: FLATTER EXPERIMENT VALUES, A SHORTER BORROW TABLE
   Two rule changes and two card changes, all in BAT, plus two NRJ Protocol
   cards that keyed off the range being changed.

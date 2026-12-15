@@ -3964,6 +3964,43 @@ Not your job to fix, but worth knowing if Jon raises them:
     −0.20 and +0.23 of |off|. **Neither `batpeg` row is the peg** — it has
     not reproduced the committed row since 2026-12-08 and that gap is
     pre-existing and unrelated.
+
+- **Two 2s and two 5s went back in the same day (R54).** Jon liked the 3/4
+  centre and asked for a few of each extreme kept, so the deck prints
+  **two 2s, eight 3s, eight 4s and two 5s**. The mean is still 3.5, so the
+  Target's mean does not move either — only its tails. **Two of each is
+  free and three is not**: 2/8/8/2 reads |off| 1.82 against R53's 1.84,
+  while 3/7/7/3 reads **3.42** with Nobulous at 15.6, outside the bar.
+  One of each reads best of all at 1.50, but one card is not "a few".
+  Position-preserving again, and the four values that moved are the four
+  cards that *originally* held that end.
+  - The lab now: mean Target 2.94, Experiment success 83.0%, **borrow
+    25.2%**, banished 0.32 a game, mode at Target 3 (31.2%), Target 0-or-1
+    on 14.1%, Target 6 back at **1.2%** — one Experiment in eighty.
+    Borrowing is spread across the whole lab now (0/18/22/15/24/34/37/28 by
+    Experiment) rather than bunched at the end.
+  - `EXPERIMENT_SPREAD` has **three** readings — `"printed"`, `"flat"`
+    (R53's ten 3s and ten 4s) and `"2to6"`. The deck moved twice in one day
+    and both earlier states carry published figures, so both tables are
+    frozen in `batrev.py` rather than left in git.
+  - **The two NRJ Protocols went back to range wording** — "printed Target
+    4+" and "printed Target 3 or lower", their original shape. Each still
+    fires on 10 of the 20, so no price moved and `ACCEL_FLOOR_REV` /
+    `FUNDING_CEIL` are unchanged. All six Protocols print distinct Tier I
+    figures; Tier III is 26.8 / 23.4 / 14.0, still monotone.
+  - **Two R53 checks had to be widened**, which is the lesson worth
+    keeping: both were written against a *two-value* deck, where "the dear
+    half" and "the maximum" are the same test. The effect pairing now tests
+    the half, split at the median card, with a clause asserting each half
+    really is ten of the twenty — `>=` is vacuous against a flat deck. The
+    threshold check now asserts a **partition** instead of `== max(_deck)`,
+    which would have demanded the card name the rarest value in the game.
+    Twelve mutations, twelve caught.
+  - Still open, unchanged by this: **Questionable Methodology** is −28 of
+    great third and reads "From Experiment 5 on" where its neighbour says
+    "printed Target 4+", so the deck has a phrase for the value and this
+    card does not use it. `METHOD_READS` ships at `"value"` with `"turn"`
+    implemented beside it. Which the card means is a design question.
   - **The lab it buys**: mode at Target 3 (35.1%), Target 1 surviving at
     7.4% as the reprieve Jon asked for by name, Target 6 retired, borrowing
     **23.9% overall and 32.4% from Experiment 5** against a brief of a

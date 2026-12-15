@@ -7555,14 +7555,26 @@ check("the 20 Experiment values are the same on the cards and in the model",
 # than typed, so flattening or re-spreading the deck fails here until the
 # sentence is rewritten - the whole point of R53 having a dial.
 _exp_lo, _exp_hi = min(_exp_cards), max(_exp_cards)
+# The two commonest values, which R54 made a different thing from the two
+# extremes - the book prints BOTH facts, because a player needs both: what
+# can turn up at all, and what usually does.
+_exp_common = sorted(sorted(set(_exp_cards),
+                            key=lambda v: -_exp_cards.count(v))[:2])
 check("...and rules/bat.html prints the values the cards carry",
-      ("Every Experiment value is %d or %d" % (_exp_lo, _exp_hi))
+      ("Experiment values run from %d to %d" % (_exp_lo, _exp_hi))
       in _RULES["bat"]
-      and _exp_hi - _exp_lo == 1
-      and set(_exp_cards) == set((_exp_lo, _exp_hi))
-      # The sentence it replaced must be gone, not merely outvoted.
-      and "range from" not in _RULES["bat"],
-      "the book's range is not the deck's (%d..%d)" % (_exp_lo, _exp_hi))
+      and ("most are %d or %d" % tuple(_exp_common)) in _RULES["bat"]
+      # ...and "most" is TRUE: the two named values really are the bulk of
+      # the deck, so the sentence cannot go on passing once the spread
+      # widens past what it claims.
+      and sum(_exp_cards.count(_v) for _v in _exp_common) * 2 > len(_exp_cards)
+      # Both sentences this replaced must be gone, not merely outvoted:
+      # "range from 2 to 6" went at R53, "Every Experiment value is 3 or 4"
+      # at R54.
+      and "range from" not in _RULES["bat"]
+      and "Every Experiment value is" not in _RULES["bat"],
+      "the book's range is not the deck's (%d..%d, mostly %r)"
+      % (_exp_lo, _exp_hi, _exp_common))
 # ...AND THE PAIRING SURVIVES, which the elementwise check above cannot see.
 # Reverse BOTH the card list and the model's table and they still agree,
 # while every restriction has swapped onto the wrong Target. The design is
@@ -7571,15 +7583,24 @@ check("...and rules/bat.html prints the values the cards carry",
 # names six cards and reads the value actually paired with each, which a
 # count, a multiset or a sorted comparison cannot do.
 _exp_by_name = dict((_e[0], _e[1]) for _e in _gbat["EXPERIMENTS"])
+# THE HALVES, NOT THE EXTREMES (R54). This read "== _exp_hi" and
+# "== _exp_lo" while the deck held exactly two values, where half and
+# extreme are the same test. With four values they are not, and Endurance
+# Trial sitting at 4 rather than 5 is correct, so the test is the half it
+# belongs to. The split is taken at the median card, so each half really is
+# ten of the twenty whatever the spread - which the last clause asserts,
+# because ">= _exp_mid" is vacuous if the deck is flat.
+_exp_mid = sorted(_exp_cards)[len(_exp_cards) // 2]
 check("...and a restrictive Experiment still sits where the Target is low",
-      # these take something away, so they hold the HIGH value
-      _exp_by_name["Endurance Trial"] == _exp_hi
-      and _exp_by_name["Resource Depletion Study"] == _exp_hi
-      and _exp_by_name["Independent Performance Trial"] == _exp_hi
-      and _exp_by_name["Restricted Materials Trial"] == _exp_hi
-      # ...and these hand something out, so they hold the LOW one
-      and _exp_by_name["Structural Stress Trial"] == _exp_lo
-      and _exp_by_name["Baseline Calibration"] == _exp_lo,
+      # these take something away, so they belong to the DEAR half
+      _exp_by_name["Endurance Trial"] >= _exp_mid
+      and _exp_by_name["Resource Depletion Study"] >= _exp_mid
+      and _exp_by_name["Independent Performance Trial"] >= _exp_mid
+      and _exp_by_name["Restricted Materials Trial"] >= _exp_mid
+      # ...and these hand something out, so they belong to the CHEAP half
+      and _exp_by_name["Structural Stress Trial"] < _exp_mid
+      and _exp_by_name["Baseline Calibration"] < _exp_mid
+      and sum(1 for _v in _exp_cards if _v >= _exp_mid) * 2 == len(_exp_cards),
       "a restriction was moved onto a harder Target, or a bonus onto an "
       "easier one")
 # AND EVERY THRESHOLD THAT READS AN EXPERIMENT'S VALUE HAS TO BE A VALUE THE
@@ -7595,8 +7616,8 @@ check("...and a restrictive Experiment still sits where the Target is low",
 # against the values build_bat.py actually prints, so this keeps working
 # through any future re-spread instead of pinning today's answer.
 _nrj_src = text("generator/build_nrj.py")
-_accel_m = re.search(r'"Experiments with printed Target (\d+) have', _nrj_src)
-_fund_m = re.search(r'printed Target (\d+), exhaust', _nrj_src)
+_accel_m = re.search(r'"Experiments with printed Target (\d+)\+ have', _nrj_src)
+_fund_m = re.search(r'printed Target (\d+) or lower, exhaust', _nrj_src)
 _accel_n = int(_accel_m.group(1)) if _accel_m else None
 _fund_n = int(_fund_m.group(1)) if _fund_m else None
 _deck = set(_exp_cards)
@@ -7609,7 +7630,14 @@ check("an Experiment-value threshold is a value the deck prints, and splits it",
       and 0 < len(_fund_hits) < len(_exp_cards)
       # Accelerated Trials helps the dear half, Independent Funding taxes
       # the cheap half - the intent, which a bare reachability test misses
-      and _accel_n == max(_deck) and _fund_n == min(_deck)
+      # AS A PARTITION SINCE R54, not as max and min: with four values in
+      # the deck the dear half is two of them, and "== max(_deck)" would
+      # demand the card name the rarest value in the game instead of the
+      # half it is for.
+      and len(_accel_hits) * 2 == len(_exp_cards)
+      and len(_fund_hits) * 2 == len(_exp_cards)
+      and len(_accel_hits) + len(_fund_hits) == len(_exp_cards)
+      and _fund_n < _accel_n
       # ...and batrev's own floors are the numbers the cards print
       and _brev["ACCEL_FLOOR_REV"] == _accel_n
       and _brev["FUNDING_CEIL"] == _fund_n
@@ -7644,7 +7672,7 @@ check("the notebook's borrow table is the book's",
 # three call sites to wire - which is why exp_value() exists and why the
 # raw subscript must be gone from the module entirely.
 check("the three dials R53 added ship at the printed game, and are read",
-      'EXPERIMENT_SPREAD = "flat"' in _satr
+      'EXPERIMENT_SPREAD = "printed"' in _satr
       and 'BORROW_STEPS = "two"' in _satr
       and 'LAB_BORROW = "short_best"' in _satr
       # one reader for the Experiment value, and no site that bypasses it
@@ -7659,6 +7687,12 @@ check("the three dials R53 added ship at the printed game, and are read",
       and 'if LAB_BORROW == "decisive" and EV[die.color] < need:' in _satr
       # The things each dial restores exist, so deleting them cannot pass.
       and "PRE_FLAT_TARGETS = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4," in _satr
+      # R54 added a THIRD reading, and both frozen tables have published
+      # figures standing on them, so both have to still be here and both
+      # have to still be wired into the dispatch.
+      and "R53_FLAT_TARGETS = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3," in _satr
+      and '"flat": R53_FLAT_TARGETS,' in _satr
+      and '"2to6": PRE_FLAT_TARGETS}[EXPERIMENT_SPREAD]' in _satr
       and 'PRE_TWO_STEP = {0: ["purple", "blue", "green", "yellow"],' in _satr,
       "an R53 dial moved, or nothing reads it")
 

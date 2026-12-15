@@ -1999,6 +1999,94 @@ BATTLE
       exactly like a tier that pays you to claim. It was the dead cards,
       not the price.
 
+  R54 TWO 2s AND TWO 5s BACK, 2026-12-14, hours after R53. Jon liked the
+      3-and-4 centre and asked for a few 2s and 5s kept. The deck prints
+      two 2s, eight 3s, eight 4s and two 5s.
+          THE MEAN IS UNCHANGED at 3.5, which is why this is a small
+      change and not a second re-tune: the Target's MEAN does not move
+      either, only its tails. Every arm below has mean value 3.5, so the
+      sweep reads variance alone.
+
+          2s/3s/4s/5s      Easy   Std  Hard   Nob  |off| borrow%  T=1%  T>=5%
+          0/10/10/0 (R53)  72.6  51.5  36.6  18.8   1.84   24.1    7.1    7.0
+          1/9/9/1          72.3  51.6  37.7  18.9   1.50   24.9    9.0    9.2
+          2/8/8/2 (ships)  71.5  48.7  37.0  18.1   1.82   25.7    9.0   11.0
+          3/7/7/3          69.6  47.9  33.8  15.6   3.42   25.9   10.7   13.3
+
+      2000 games a cell, seeds 11/23/47 pooled, great third. TWO OF EACH IS
+      FREE and three is not: 3/7/7/3 costs 1.58 of |off| and leaves the 2.1
+      bar, with Nobulous at 15.6 and Hard at 33.8. One of each reads BEST of
+      the four at 1.50 - better than R53 and better than the 1.74 before it -
+      but one card is not "a few", and 1.82 against 1.84 is no cost at all.
+          A WARNING IN THAT TABLE. A single-seed Standard-only sweep ranked
+      3/7/7/3 at 49.4 great third, which looks like a mild cost; the four-rung
+      three-seed placement puts it 1.58 outside the bar. Rank with the cheap
+      sweep, place with the full one - the shared-seed trap, again.
+
+          POSITION-PRESERVING, like R53. The deck runs hardest Target to
+      easiest, so the two cards at each end take the extreme, and the four
+      that moved are the four that ORIGINALLY held that end: Baseline
+      Calibration and Fine Motor Trial printed 2 before R53 and print 2
+      again; Methodological Optimization and Degraded Tissue Study printed 6
+      and now print 5. Nothing was promoted into an extreme it was not
+      written for, and only 4 of the 20 values differ from R53.
+
+          THE LAB AS IT NOW SHIPS. Standard, 3000 games, seed 11:
+
+          Target     0     1     2     3     4     5     6
+          share    5.1%  9.0% 19.5% 31.2% 24.4%  9.6%  1.2%
+          success  100%  98.6% 96.3% 86.8% 72.9% 51.4% 35.1%
+          borrow  23.3%  0.2%  5.8% 21.1% 40.1% 59.8% 67.7%
+
+      mean Target 2.94, Experiment success 83.0%, borrow 25.2%, banished
+      0.32 dice a game. Target 0 is Methodological Optimization, which sets
+      the Target rather than subtracting from it.
+          BORROWING SPREAD OUT, which R53 did not manage. By Experiment:
+      0 / 18 / 22 / 15 / 24 / 34 / 37 / 28 per cent, against R53's
+      0 / 20 / 25 / 17 / 26 / 38 / 41 / 31 concentrated the same way but
+      from a flatter deck. The gap between Target and expected successes in
+      hand runs -1.10 early and -0.08 to -0.28 late, so the lab tightens as
+      the Rats wear down, which is the shape asked for.
+          AGAINST THE BRIEF: a quarter to a third borrowing (25.2%), an
+      occasional reprieve (Target 0 or 1 on 14.1% of Experiments), and the
+      Target near the hand the rest of the time (Target 2 to 5 on 84.7%).
+      Target 6 is back at 1.2% - about one Experiment in eighty, which is
+      an event rather than a tier.
+
+          THE DIAL GREW A THIRD READING. EXPERIMENT_SPREAD is "printed",
+      "flat" or "2to6": the cards as they print, R53's ten 3s and ten 4s,
+      and the four-each deck before either change. Both earlier states have
+      published figures standing on them and the deck moved twice in one
+      day, so both tables are frozen here rather than left in git.
+
+          THE TWO NRJ PROTOCOLS WENT BACK TO RANGE WORDING, which is the
+      happy half of R53's cross-family breakage. With four values there is a
+      dear half and a cheap half again, so Accelerated Trials reads "printed
+      Target 4+" and Independent Funding "printed Target 3 or lower" - their
+      original shape, and a truer statement of what each card is for than
+      naming one exact value. EACH STILL FIRES ON 10 OF THE 20, so no price
+      moved: ACCEL_FLOOR_REV and FUNDING_CEIL are unchanged at 4 and 3, and
+      the Tier I table has all six Protocols distinct (Accelerated Trials
+      19.9/2.2/13.4/44.0, Independent Funding 20.6/2.0/12.8/47.0). Tier III
+      is 26.8 / 23.4 / 14.0, still monotone, so R52's price is not reopened.
+
+          AND TWO CHECKS HAD TO BE WIDENED, which is the part worth
+      remembering. Both were written at R53 against a TWO-VALUE deck, where
+      "the dear half" and "the maximum" are the same test:
+        - the effect pairing read `== _exp_hi` / `== _exp_lo`. With four
+          values Endurance Trial sitting at 4 rather than 5 is correct, so
+          it now tests the HALF, split at the median card - plus a clause
+          asserting each half really is ten of the twenty, because `>=` is
+          vacuous against a flat deck.
+        - the threshold check read `_accel_n == max(_deck)`, which would
+          demand the card name the rarest value in the game. It now asserts
+          a PARTITION: each fires on half the deck and the two halves cover
+          it exactly.
+      Twelve mutations were written against the widened set and all twelve
+      were caught, including the two that matter - a deck flattened back
+      (which trips the vacuity clause) and a deck whose cards and model
+      agree while every effect sits on the wrong Target.
+
 OMITTED CARD TEXT, declared rather than quietly dropped
   * NO LONGER OMITTED: ALL SIX RESEARCH NOTES' REWARDS are modelled as of
     2026-12-11, and coverage.py asserts a call site for each of them in
@@ -2089,8 +2177,9 @@ def exp_value(exp):
     One reader for the table, so EXPERIMENT_SPREAD cannot be wired into
     some of the three call sites and not the others.
     """
-    table = (EXPERIMENT_TARGETS if EXPERIMENT_SPREAD == "flat"
-             else PRE_FLAT_TARGETS)
+    table = {"printed": EXPERIMENT_TARGETS,
+             "flat": R53_FLAT_TARGETS,
+             "2to6": PRE_FLAT_TARGETS}[EXPERIMENT_SPREAD]
     return table[exp]
 WAKEUP_PACKET = 3
 TARGET_FLOOR = 1
@@ -3046,13 +3135,21 @@ BORROW_BANDS = True
 # side of all three. Set all three to their second value and this module
 # plays the lab as it stood on 2026-12-13.
 #
-# EXPERIMENT_SPREAD: the 20 printed Experiment values. "flat" is ten 3s
-# and ten 4s, the cards as they now print; "2to6" is four each of 2, 3,
-# 4, 5 and 6. The value is the Target's subtrahend and, at TIER "none",
+# EXPERIMENT_SPREAD: the 20 printed Experiment values. "printed" reads the
+# cards, which carry two 2s, eight 3s, eight 4s and two 5s since R54;
+# "flat" is R53's ten 3s and ten 4s; "2to6" is four each of 2, 3, 4, 5 and
+# 6, the deck before either change. The value is the Target's subtrahend
+# and, at TIER "none",
 # nothing else - the Protocols that read it do not fire there - so this
 # is the lever that reshapes the phase without touching a graft's dice
 # cap or a Splice's attack.
-EXPERIMENT_SPREAD = "flat"            # "flat" | "2to6"
+# THREE readings since R54, because the deck moved twice in one day and
+# both earlier states have figures published against them. "printed" is
+# whatever build_bat.py prints and bat.py carries; the other two are frozen
+# here so nothing has to go hunting through git to reproduce a number.
+EXPERIMENT_SPREAD = "printed"         # "printed" | "flat" | "2to6"
+R53_FLAT_TARGETS = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
+                    4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
 PRE_FLAT_TARGETS = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4,
                     5, 5, 5, 5, 6, 6, 6, 6]
 # BORROW_STEPS: how many colours the restriction table takes away. "two"

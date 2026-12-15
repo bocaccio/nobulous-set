@@ -161,12 +161,21 @@ def T(x, cls='txt'):
 # great third, one die +0.1, none at all +8.1, where the card measured +2.3
 # before any of this. Two dice turned a Protocol a player wants into one
 # they do not, so the cost is one die. ACCEL_DICE in batrev.py is the dial.
+#
+# AND BOTH WENT BACK TO RANGE WORDING ON R54, the same day, when two 2s
+# and two 5s were put back into BAT's Experiment deck. With four values
+# there is a dear half and a cheap half again, so the cards read "printed
+# Target 4+" and "printed Target 3 or lower" - their original shape, and
+# a truer statement of what each card is for than naming one exact value
+# was. EACH STILL FIRES ON 10 OF THE 20, so neither price moved and
+# neither needed re-measuring: ACCEL_FLOOR_REV and FUNDING_CEIL are
+# unchanged at 4 and 3, and only the printed sentence changed.
 PROTOCOLS = [
  ("Cross-Contamination", "The first time each Rat borrows a die, it may borrow any color. If that die is banished, the batch is spoiled: on each of your next 3 completed Experiments, the old Tyrant chooses which Splice it reclaims."),
  ("Shared Equipment Budget", "At setup, randomly select 1 personal die and place it in a common Equipment pool. After completing an Experiment, the active Rat may exchange up to 2 personal dice with Equipment dice."),
- ("Accelerated Trials", "Experiments with printed Target 4 have -1 Target. Before every such attempt, exhaust 1 of the active Rat's available dice, Purple first; if it holds no Purple, exhaust its weakest."),
+ ("Accelerated Trials", "Experiments with printed Target 4+ have -1 Target. Before every such attempt, exhaust 1 of the active Rat's available dice, Purple first; if it holds no Purple, exhaust its weakest."),
  ("Questionable Procurement", "Shuffle 1 additional random Specimen into the Splice deck."),
- ("Independent Funding", "At the start of each Experiment with printed Target 3, exhaust 2 of the active Rat's available dice, Blue first; if it holds no Blue, exhaust its weakest. The grant funds ambitious work only. When a Rat lends a die and that Experiment is completed, the lender recovers 1 die."),
+ ("Independent Funding", "At the start of each Experiment with printed Target 3 or lower, exhaust 2 of the active Rat's available dice, Blue first; if it holds no Blue, exhaust its weakest. The grant funds ambitious work only. When a Rat lends a die and that Experiment is completed, the lender recovers 1 die."),
  ("Questionable Methodology", "From Experiment 5 on, after the two Splices are revealed, the old Tyrant reclaims the stronger one at once and a replacement is revealed. This is not optional."),
 ]
 # R34: THESE SIX WERE WRITTEN FOR A RAT THAT HELD THEM, and no Rat has

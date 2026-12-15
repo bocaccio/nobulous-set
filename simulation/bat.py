@@ -183,13 +183,14 @@ UNMODELLED_EXP = {
 # authoritative text. The model used to keep a base table of its own and add
 # TARGET_DELTA = 1 to it; when that rise was adopted and printed onto the
 # cards, seven Experiments ended up charged for it twice.
-# FLATTENED TO 3 AND 4 ON 2026-12-14 - ten of each, in card order.
+# FLATTENED 2026-12-14 and widened back a step the same day (R54):
+# two 2s, eight 3s, eight 4s, two 5s, in card order. Mean 3.5 either way.
 # build_bat.py carries why; R53 in batrev.py carries the figures.
 # Written out rather than [3] * 10 + [4] * 10 so check_app_sync's
 # py_tables can read it: its _ev handles Add and not Mult, and a
 # table it cannot parse is a table it silently stops comparing.
-EXPERIMENT_TARGETS = [3, 3, 3, 3, 3, 3, 3, 3, 3, 3,
-                      4, 4, 4, 4, 4, 4, 4, 4, 4, 4]
+EXPERIMENT_TARGETS = [2, 2, 3, 3, 3, 3, 3, 3, 3, 3,
+                      4, 4, 4, 4, 4, 4, 4, 4, 5, 5]
 
 # difficulty -> (Specimens shuffled into the Upgrade deck, Buff HP)
 # (Specimens shuffled into the Upgrade deck, the Tyrant's starting Buff HP).
