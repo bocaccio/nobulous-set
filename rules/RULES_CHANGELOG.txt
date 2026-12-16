@@ -1,4 +1,59 @@
+2026-12-16  THREE BAT RULES ADOPTED, AND THE DIFFICULTY TARGET RE-PLACED
+  Jon's revision of rules/bat.html left three rules disagreeing with the
+  model, the mod or both.  All three were measured before anything was
+  adopted, and all three are now the game.
+
+  THE FIRST ATTACK IS REVEALED.  Battle setup shuffles the 7 Tyrant Attack
+  cards face-down and then reveals one, "but do not apply the effect (the
+  card is there for the Commit Color)", so the discard no longer starts
+  empty and the first attack honours a colour like every other.  THIS COST
+  NOTHING, because the live model had been playing it all along: batrev
+  seeds attack_color off the top Attack card in startBattle and has no
+  free-first-attack branch, so every BAT figure in this repository already
+  had it.  Only the retired bat.py (FIRST_ATTACK_FREE, now False) and the
+  mod (which shuffled and turned nothing) were behind.  The 2026-11-17
+  measurement that took the reveal OUT priced it at 20,000 games a cell:
+  restricting the first attack is +2.0 / +0.7 / -0.1 / +0.2, a small BUFF,
+  because the colour rule's own "two dice of one other color" fallback
+  hands the Rats an extra die on the opening blow.
+
+  THE BORROW TABLE HAS THREE TIERS.  0-3 grafts borrow any colour, 4 or 5
+  no Purple, and 6 OR MORE Green or Yellow only.  batrev.BORROW_TIERS,
+  default "three"; "two" puts Blue back in the top row.
+
+  THE TYRANT'S BAG IS CARVED FROM THE AVAILABLE DICE.  Step 3 sweeps the
+  Rats' dice into two piles - available and exhausted, banished excluded -
+  and the Tyrant's 2 Purple, 2 Blue, 1 Green and 1 Yellow come out of the
+  AVAILABLE pile, falling back to the exhausted one and then, "if
+  necessary", to the banished set.  It was one combined pool.
+  batrev.BAG_SOURCE, default "available"; "any" restores the old carve.
+
+  WHAT THE TWO COST, TOGETHER: about 1.05 points.  The control is a matched
+  20,000-game pair, same harness and seed, in simulation/batpeg_r55.txt -
+  70.3 / 48.1 / 35.2 / 17.9 with both dials back against 69.6 / 46.6 /
+  34.7 / 16.4 with them on, so -0.7 / -1.5 / -0.5 / -1.5.  MEASURED APART
+  AT 9,000 GAMES THEY READ 1.3 AND 1.1 and looked additive; they are not,
+  and both of those were inside their own noise.  Do not split the 1.05.
+
+  AND THE TARGET WAS RE-PLACED THROUGH THEM.  simulation/peg.py now reads
+  69.6 / 46.6 / 34.7 / 16.4, where it read 70.5 / 50.4 / 38.5 / 21.2 - a
+  move of about 3.3 points at the mean, only ~1.05 of it bought by these
+  rules and the other ~2.3 drift the repository already knew about and had
+  not re-pegged through (batpeg.py read 68.5 / 46.6 / 35.8 / 18.6 on
+  2026-12-08 with neither rule in it).  simulation/batpeg.txt IS UNTOUCHED
+  and still reproduces the old row; a new file was written beside it.
+
+  TWO CONSEQUENCES, NEITHER SETTLED.  NAP and AoS were placed against the
+  old row at |off| 2.20 and 2.05 and now read 4.97 and 4.47, neither
+  re-measured nor re-tuned - the 2026-12-02 refusal predicted exactly this
+  and is the reason the target had been held still.  AND BAT'S STANDARD IS
+  0.4 BELOW THE 47-57% COMMUNITY BAND for the first time; the band is the
+  base game's and does not move, so check_app_sync.py now fails on it by
+  name and will go on failing until BAT's dials or the other two families
+  are moved.  That failure is the point of re-placing rather than freezing.
+
 2026-12-16  "BASIC HIT" RETIRED, AND THE FIFTH ELEMENT MAT WITH IT
+
   Two BAT cards reworded and one AoS component dropped. Neither came out
   of a check; both came out of reading the 18 failures the BAT rules
   revision of the same day produced, and both are Jon's calls.

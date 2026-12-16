@@ -350,7 +350,27 @@ ATTACK_COLORS = ["green", "blue", "yellow", "green", "yellow", "green", "yellow"
 #
 # False restores the behaviour every figure published before 2026-11-17 was
 # measured through: a random color in force from the first attack onward.
-FIRST_ATTACK_FREE = True
+#
+# AND THAT IS THE PRINTED RULE AGAIN SINCE 2026-12-16. Jon's revision of
+# rules/bat.html has setup REVEAL an Attack card - "but do not apply the
+# effect (the card is there for the Commit Color)" - so the discard no
+# longer starts empty and the first attack honours a colour like every
+# other. The three clauses this dial was paired with are gone from the
+# book with it.
+#   SO THE DEFAULT FLIPPED AND THE MEASUREMENT ABOVE IS THE PRICE, read
+# right to left: restricting the first attack is worth +2.0 / +0.7 / -0.1
+# / +0.2, and only Easy clears the noise. It is a small BUFF rather than
+# the nerf it reads as, for the reason given above - the colour rule's own
+# "two dice of one other color" fallback hands the Rats an extra die on
+# the opening blow, and that is worth more than the constraint costs.
+#   THE LIVE MODEL NEVER NEEDED THE DIAL. batrev.py seeds attack_color
+# from the top Attack card in startBattle and has no free-first-attack
+# path at all, so every batrev figure in this repository - the whole
+# shipped ladder - was ALREADY measured through the revised rule. This
+# module is retired; the flip keeps it honest about what the book says
+# rather than changing anything that is published.
+FIRST_ATTACK_FREE = False
+
 # Mass, Reflexes and Crushing Blow are Green; Predatory Instinct, Roar and
 # Unstable Growth are Yellow; Adaptive Strike is the lone Blue.
 
@@ -371,12 +391,20 @@ FIRST_ATTACK_FREE = True
 #
 # The duplication is deliberate: the row is the lookup, and the book prints
 # the same thing as two bands, 0-3 and 4 or more. See R53 in batrev.py.
+# THREE TIERS SINCE 2026-12-16, which is what rules/bat.html prints: 0-3
+# grafts any colour, 4 or 5 no Purple, 6 OR MORE Green or Yellow. Rows 0
+# and 1 are the first band, row 2 the second, row 3 the third - the
+# lookup already bands 6+ into row 3, so the third tier is colours in a
+# row the model was reading anyway. batrev.BORROW_TIERS = "two" restores
+# row 3 to Blue, Green or Yellow, which every BAT figure published before
+# that date was measured through; it is worth about 1.3 points.
 BORROWABLE = {
     0: ["purple", "blue", "green", "yellow"],
     1: ["purple", "blue", "green", "yellow"],
     2: ["blue", "green", "yellow"],
-    3: ["blue", "green", "yellow"],
+    3: ["green", "yellow"],
 }
+
 
 # WHICH NUMBER PICKS THE ROW. The printed rule reads off the borrower's own
 # Upgrade count, so success makes borrowing worse and being behind makes it

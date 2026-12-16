@@ -1,0 +1,52 @@
+THE PEG RE-PLACED, R55, 2026-12-16 - and batpeg.txt is NOT this file.
+Jon re-placed the target this day, which is the design call batpeg.py's own
+note left open and HANDOFF.md carried. The old row has its own provenance in
+batpeg.txt and that file is untouched on purpose: 70.5 / 50.4 / 38.5 / 21.2
+is still reproducible from it, and nothing else can produce it.
+  WHAT MOVED. Two rules were adopted after measuring - the borrow table's
+third tier (6 or more grafts, Green or Yellow only) and the Tyrant's bag
+carved from the AVAILABLE dice rather than the combined pool.
+  THE CONTROL, which is the only honest way to read their cost: both dials
+put back, same harness, same 20,000 games a rung, same seed 20, reads
+
+  great third, normal wake: 70.3 / 48.1 / 35.2 / 17.9
+  great third, all games:   70.2 / 47.6 / 34.7 / 17.4
+
+so the two rules cost -0.7 / -1.5 / -0.5 / -1.5, about 1.05 points between
+them. The rest of the gap to the old row is drift the repository already
+knew about: batpeg.py read 68.5 / 46.6 / 35.8 / 18.6 on 2026-12-08 with
+neither rule in it, which is ~2.3 points of the ~3.3-point move.
+  AND 1.05 CORRECTS THE FIGURES THEY WERE ADOPTED ON. Apart, at 9,000 games
+a rung, they read 1.3 and 1.1 and looked additive; together at 20,000
+against this control they cost less than either looked worth alone. Both
+9,000-game deltas were inside their own noise. Do not split the 1.05.
+
+  THE COLUMN peg.py READS is "great third, normal wake", the first of the
+two summary rows below, not the all-games row under it.
+
+THE PEG RE-MEASURED - 20000 games a rung, seed 20, batch() shape.
+batrev.py as it ships: PARTS_AT_SETUP [13], SPECIMENS_IN_POOL [5, 7, 7, 8],
+ROUNDS [12, 10, 9, 8], GRAFT_REVEAL 2, WAKEUP_PACKET 3.  Thirds are split by graft Value
+at Wake-Up, by batrev.thirds_of, which is how BAT's own brief reads the game.
+
+rung       overall    poor     mid   GREAT GREAT|nml  early%   rnds   wall
+----------------------------------------------------------------------------
+Easy         41.0%   14.3%   39.8%   69.1%    69.6%    2.4% 11.23  6.03
+Standard     21.9%    3.3%   16.5%   46.0%    46.6%    2.9%  9.80  6.04
+Hard         13.8%    0.7%    6.6%   34.1%    34.7%    2.8%  8.93  6.04
+Nobulous      5.9%    0.0%    1.8%   16.0%    16.4%    3.1%  7.99  6.06
+
+BAT's GREAT third, normal wake: 69.6 / 46.6 / 34.7 / 16.4
+BAT's GREAT third, all games:   69.1 / 46.0 / 34.1 / 16.0
+BAT's OVERALL column:           41.0 / 21.9 / 13.8 / 5.9
+The composite this replaces:    63.7 / 52.8 / 37.8 / 25.8
+
+THE 20 STRONG COMMUNITY BAND is 47-57%, mean 53.0%, and it was set for an
+OVERALL win rate.  Standard reads:
+  great third, normal wake    46.6%   0.4 below the band
+  great third, all games      46.0%   1.0 below the band
+  overall                     21.9%   25.1 below the band
+
+THE SET'S OTHER TWO LADDERS, as peg.py holds them:
+  AoS  66.3 / 49.8 / 38.2 / 24.3   simulation/aosgrid.txt
+  NAP  64.7 / 50.2 / 41.2 / 21.3   simulation/napgrid.txt

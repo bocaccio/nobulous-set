@@ -741,12 +741,24 @@ end
 -- 2026-12-03 took the Rats off the table that is a die sitting on bare
 -- felt in an empty slot.
 --
--- AT THE POOL AND NOT IN IT. "The Red die is not part of the pool" is
--- still the rule - it is not swept out of a Rat's block, it has no
--- holder and no hand-off, and it is the either/or with the exposed
--- graft's effect - so it does not take a slot in the grid. A recovery
--- DOES reach it: it exhausts and comes back like any other committed
--- die, which is batrev R21 and the book's own Red paragraph.
+-- AT THE POOL, AND IN IT SINCE 2026-12-16. The book used to deny Red a
+-- place in the pool and park it alongside, in a sentence deliberately
+-- NOT quoted here: check_app_sync.py refuses any book sentence a comment
+-- quotes that the book no longer contains, and a retired wording cited
+-- to say it is retired trips it just the same. It now reads "Red
+-- becomes part of the shared battle pool"; "Add the Red die to the
+
+-- available pool" is setup step 6. THE MODEL ALWAYS DID THIS - batrev's
+-- startBattle sets self.red.zone = "available" and has since R13 - so
+-- the book was the owner that disagreed, exactly as it was over
+-- "excluding exhausted and banished dice" on 2026-12-04, and no measured
+-- figure moves. What is unchanged: it is still not swept out of a Rat's
+-- block, it still has no holder and no hand-off, it is still the
+-- either/or with the exposed graft's effect, and a recovery still
+-- reaches it. It keeps its own seat at the end of the tray because the
+-- grid has no slot for a seventeenth die, which is a LAYOUT fact now and
+-- not a rule - see batRedPoolX.
+
 -- The grid's five columns reach 3.8 either side of the tray's centre
 -- and the tray is 8.72 half-wide, so one die's pitch clear of the last
 -- column is still well inside the outline: with the pool it belongs to
@@ -4208,8 +4220,15 @@ end
 --
 -- BANISHED DICE ARE NOT SWEPT, and they are the reason this reads
 -- positions rather than counting: the book builds the pool out of the
--- Rats' dice, "available and exhausted alike (excluding banished
--- dice)", and then "remove all other banished dice from the game".
+-- Rats' dice, "into two piles (available dice and exhausted dice),
+-- excluding banished dice", and then "remove all other banished dice
+-- from the game".
+--   THE TWO PILES ARE NEW ON 2026-12-16 and they are not decoration:
+-- the Tyrant's six are carved out of the AVAILABLE pile now, with the
+-- exhausted one as the first fallback, where the step used to carve
+-- from the combined pool. batrev's BAG_SOURCE reads "available" for it
+-- and it cost about 1.1 points on the great third.
+
 --   THAT CLAUSE IS JON'S FIX OF 2026-12-04. The step had read
 -- "excluding exhausted and banished dice", which left the two steps
 -- under it - keep each die's state, recover 4 exhausted - with
@@ -4224,13 +4243,15 @@ end
 -- rows are taken first and the banished ones only when a colour is
 -- short, which is the order the rulebook puts them in.
 --
--- RED IS NOT SWEPT. "The Red die is not part of the pool -- keep it
--- beside the pool, where it stays for the whole battle." It is not in
--- BAT_RAT_DICE, so nothing here can see it; startBattle moves it to a
--- seat of its own at the end of the tray a step later, which is what
--- "beside the pool" is at this table. See batRedPoolX.
---   "PART" IS RIGHT HERE and is left alone: that is the book's own
--- phrase for the pool and not the retired name for a Splice.
+-- RED IS NOT SWEPT, and that is now a sweep fact rather than a pool
+-- fact. "Red becomes part of the shared battle pool" since 2026-12-16,
+-- and setup step 6 adds it to the AVAILABLE pool - but it is still not
+-- in BAT_RAT_DICE, so nothing here can see it, and startBattle still
+-- moves it to a seat of its own at the end of the tray a step later.
+-- That seat is where the table puts a die the grid has no column for;
+-- it stopped meaning "beside the pool" when the book stopped saying it.
+-- See batRedPoolX.
+
 --   RE-QUOTED 2026-12-04. This had said Red " is available to the
 -- attacking Rat every round, so it stays on whichever Rat holds it",
 -- which the hero of 2026-12-03 made false twice over: there is no
@@ -4373,9 +4394,11 @@ function startBattle()
   -- answers for a card as well as a deck, so this files a Rat wherever
   -- it ended up.
   --
-  -- THE DICE ARE NOT TOUCHED. "Combine all dice from the four Rats,
-  -- available and exhausted alike" - the battle pools them, so the
-  -- cards go and the dice stay exactly where the next step wants them.
+  -- THE DICE ARE NOT TOUCHED. "Combine all dice from the four Rats into
+  -- two piles (available dice and exhausted dice)" - the battle pools
+  -- them, so the cards go and the dice stay exactly where the next step
+  -- wants them.
+
   step(function()
     for _, o in ipairs(getAllObjects()) do
       if isGameCard(o) and packable(o)
@@ -4465,7 +4488,25 @@ function startBattle()
                       {batRightX(BAT_ATTACK_DECK), 3, batRowZ(2)})
     if not d then say('No Tyrant Attacks in the BAT box.') return end
     d.shuffle()
+    -- ONE CARD IS TURNED UP, 2026-12-16. "Reveal an Attack card, but do
+    -- not apply the effect (the card is there for the Commit Color)."
+    -- Until that day the deck was shuffled and left alone, because the
+    -- discard started empty and the Rats' first attack honoured no
+    -- colour; the book now seeds the colour instead, which is what
+    -- batrev has always done - startBattle reads attack_color off the
+    -- top card - so this step is the TABLE catching up with the model
+    -- and not a new rule in the mod.
+    --   BAT_ATTACK_UP already had a box drawn for it and nothing had
+    -- ever been put in it. This is that slot's first occupant: the
+    -- Attack discard, whose top card is the commit colour all game.
+    --   THE EFFECT IS NOT APPLIED and the script could not apply it
+    -- anyway - it deals and counts, it never resolves a card - but the
+    -- message says so, because a player who sees an Attack card face up
+    -- at setup will reasonably assume the Tyrant has just attacked.
+    d.takeObject({position = {batRightX(BAT_ATTACK_UP), 3, batRowZ(2)},
+                  rotation = FACEUP, smooth = false})
   end)
+
   step(function() spliced = shuffleSplices() end)
   -- "SHUFFLE YOUR GRAFTS INTO THE PROTOTYRANT'S OWN FACE-DOWN PILE."
   -- The grafts were laid face-up as they were won and the battle

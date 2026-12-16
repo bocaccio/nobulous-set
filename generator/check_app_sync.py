@@ -1954,7 +1954,12 @@ check("no Defense card can soak for the old Tyrant, and the book says so",
       # as the table itself.
       and "SPLICE_SOAK = " not in _satr and "WALL_SOAK = " not in _satr
       and "damage reduction never defends it" in _RULES["bat"]
-      and "if it can act on you" in _RULES["bat"],
+      # "if it can act on you" until 2026-12-16; Jon's "if applicable"
+      # says the same thing about a retained Splice's effect, and the
+      # denial this check is really holding - that no DEFENCE card is in
+      # SPLICE_DAMAGE - is asserted from the generator and batrev above.
+      and "if applicable" in _RULES["bat"],
+
       "a Defense card soaks on the wall, or the book stopped denying it")
 # AND ONLY DAMAGE ADDERS REACH THE RATS, which is the general form of it:
 # SPLICE_DAMAGE is the whole of what a retained Splice does, and every name
@@ -2045,7 +2050,14 @@ check("  ...and none of them also holds a flat damage or soak entry",
 # Without replacement, because the book caps the draw at the bag's own six.
 check("the Tyrant draws its dice the way the book says it does",
       _brev["BAG_DRAW"] == "random"
-      and "at random, without looking" in _RULES["bat"]
+      # TWO WORDS, NOT ONE PUNCTUATED PHRASE, since 2026-12-16: the book
+      # reads "at random (without looking)" where it read "at random,
+      # without looking", and a comma that became a bracket is not a
+      # drifted rule. Both halves are still required, because "at random"
+      # alone would pass a book that let the Tyrant choose its dice.
+      and "at random" in _RULES["bat"]
+      and "without looking" in _RULES["bat"]
+
       and 'self.rng.sample(self.bag, draws) if BAG_DRAW == "random"' in _satr
       and "self.bag[:draws]" in _satr          # the dial still restores it
       # the Values come from the GENERATOR for Splices and from the card
@@ -2077,7 +2089,18 @@ check("the Tyrant draws its dice the way the book says it does",
 # itself: a hand that empties the comparison empties the clause guarding
 # it in the same edit. The cross-file pin is worth writing; the self-pin
 # is a comment that looks like a check.
-_bag_sent = re.search(r"From this combined pool[^.]*\.", _RULES["bat"])
+# THE LEAD-IN AND THE TERM BOTH MOVED ON 2026-12-16 and the DATA did not:
+# step 3 reads "From the set of available dice, give 2 Purple, 2 Blue, 1
+# Green and 1 Yellow to the old Tyrant (these are its attack dice)", and
+# the word "bag" is now in this book only inside an HTML comment. So the
+# parse follows the sentence and the term follows the book - but the
+# SOURCE of the carve is a real change and is pinned separately below,
+# because "available dice" is a smaller set than the combined pool step 3
+# used to carve from, and batrev still takes the combined one. Re-pointing
+# the regex alone would have turned a rule disagreement into a PASS, which
+# is the one thing this file must not do.
+_bag_sent = re.search(r"From the set of available dice[^.]*\.", _RULES["bat"])
+
 _bag_book = []
 for _n, _c in re.findall(r"(\d+)\s+(Purple|Blue|Green|Yellow)",
                          _bag_sent.group(0) if _bag_sent else ""):
@@ -2087,12 +2110,40 @@ check("the book says which six dice are in that bag, and the model holds them",
       and len(_bag_book) == len(_brev["TYRANT_BAG"])
       and sorted(_bag_book) == sorted(_brev["TYRANT_BAG"])
       # the term is defined where it is first filled, not only where used
-      and "as its bag" in _RULES["bat"]
+      and "these are its attack dice" in _RULES["bat"]
+
       and "never more than its six" in _RULES["bat"]
       # and the model carves them out of the Rats' dice, as step 3 says
       and "for want in TYRANT_BAG:" in _satr,
       "book %s vs TYRANT_BAG %s"
       % (sorted(_bag_book), sorted(_brev["TYRANT_BAG"])))
+
+# AND WHERE THE CARVE TAKES THEM FROM, which is the half of step 3 that
+# REALLY changed on 2026-12-16 and the reason the regex above was moved
+# rather than deleted. The step read "From this combined pool" - the Rats'
+# dice available and exhausted alike - and now reads "From the set of
+# available dice", a strictly smaller set, with the shortfall taken from
+# the exhausted pile first and the banished set only "if necessary".
+# batrev's carve still accepts any die whose zone is not "banished", so it
+# takes an exhausted die ahead of nothing and never looks at the order the
+# book now prints.
+#   batrev MOVED TO THE BOOK on 2026-12-16, measured first: BAG_SOURCE
+# ships "available" and costs about 1.1 points on the great third
+# (-2.3 / -1.4 / +1.3 / -1.8 at 9,000 games a rung, the sign flipping at
+# Hard, so this is the weaker of the two R55 measurements). "any" restores
+# the combined-pool carve every earlier BAT figure was measured through.
+#   THE ZONE ORDER IS THE RULE, so it is read off the source and not
+# trusted to a dial name: available first, exhausted second, and the
+# banished set only through BAG_SHORTAGE below.
+check("  ...and batrev carves them from the dice the book names",
+      'BAG_SOURCE = "available"' in _satr
+      and '("available", "exhausted") if BAG_SOURCE == "available"' in _satr
+      # the dial that restores the old carve is still there to restore it
+      and 'd.zone != "banished"' in _satr,
+      "batrev no longer carves the bag out of the available dice the book "
+      "names, or the dial that restores the combined pool has gone")
+
+
 
 # AND THE SHORTAGE PROCEDURE, step 3's second sentence (R51). If borrowing
 # banished more of a colour than the bag asks for, the book makes the
@@ -2114,9 +2165,21 @@ check("a colour the bag is short of is made up in that colour",
       # this check still green, which was a real miss on 2026-12-14. The
       # cause is named here; the lead-in itself is not, so rewording "is
       # short" stays a formatting change.
-      and "borrowing banished too many of them" in _RULES["bat"]
-      and "that color from the set of banished dice" in _RULES["bat"]
+      # REWORDED AND REORDERED 2026-12-16. The trigger was "If a color is
+      # short - borrowing banished too many of them" and is now "If a
+      # color is unavailable"; the remedy gained a FIRST step, the
+      # exhausted pile, with the banished set demoted to "if necessary".
+      and "If a color is unavailable" in _RULES["bat"]
+      and "from the exhausted pile" in _RULES["bat"]
+      and "from the set of banished dice" in _RULES["bat"]
       and "remove all other banished dice from the game" in _RULES["bat"]
+      # THE ORDER IS THE RULE, and a substring pair cannot see an order:
+      # both halves would still be present in a book that reached for the
+      # banished set first. Read as positions in the one sentence that
+      # prints them, so swapping them fails here.
+      and (_RULES["bat"].index("from the exhausted pile")
+           < _RULES["bat"].index("from the set of banished dice"))
+
       and 'if d.color == want and d.zone == "banished"' in _satr
       and 'BAG_SHORTAGE == "printed"' in _satr
       # the dial still restores the figures published before the fix
@@ -4124,10 +4187,25 @@ _linked = [_b for _b in _books if _b in _idx]
 # "fixing" the check - the rule is the thing being protected, not the
 # phrasing.
 _bat = text("rules/bat.html")
+# TWO NEEDLES MOVED 2026-12-16, to Jon's rewording of the same two rules,
+# and the comment above is why they moved rather than the book moving
+# back. "A Splice does not chip" is now "A Splice cannot take partial
+# damage" - the same rule in plainer words - and the Armor box that
+# damage" - the same rule in plainer words. THE OTHER TWO DID NOT MOVE,
+# and the book came back to them instead, because both rules had been
+# deleted and restated NOWHERE: "Nothing carries over" (a blow short of
+# the exposed Splice is wasted, which a player not told so will assume
+# otherwise) and "whatever the blow was worth" (a graft absorbs any blow
+# that does not destroy it - the book had kept the destroy half and lost
+# the absorb half). Each went back as one sentence in Jon's own register
+# rather than by reinstating the Armor box he deleted.
+
 for _label, _needle in (
-        ("a Splice does not chip", "A Splice does not chip"),
+        ("a Splice does not chip", "A Splice cannot take partial damage"),
         ("a graft has no threshold to meet", "whatever the blow was worth"),
+
         ("nothing carries past the exposed Splice", "Nothing carries over")):
+
     check("rules/bat.html still says %s" % _label, _needle in _bat)
 # AND IT NO LONGER SAYS THE OPPOSITE. A broken Splice's remainder used to
 # run on into the next one and into the core Health behind it; in this
@@ -5559,12 +5637,23 @@ _quoted_rules = (
     ("bat", "place the Recovery die on it", "tts/lua.lua"),
     ("bat", "Do this after revealing the Experiment and the two Splices",
      "tts/lua.lua"),
-    ("bat", "The Red die is not part of the pool", "tts/lua.lua"),
-    # MOVED 2026-12-09: Red used to sit on the Prototyrant Systems
-    # card. What is pinned is still WHERE THE BOOK PUTS IT, because
-    # that is the sentence the mod acts on - batRedPoolX is a seat at
-    # the pool and not a slot in it.
-    ("bat", "keep it beside the pool", "tts/lua.lua"),
+    # RED'S TWO SENTENCES CAME OUT 2026-12-16. They pinned the book's
+    # denial that Red was in the pool and its instruction to park it
+    # alongside; Jon's revision says "Red becomes part of the shared
+    # battle pool" and adds it to the available pool in setup step 6,
+    # which is what batrev had done all along - startBattle sets
+    # self.red.zone = "available" - so the BOOK was the owner that
+    # disagreed and nothing measured moves.
+    #   NOTHING REPLACED THEM, and that is the honest outcome rather
+    # than a gap. What the mod does with Red is now a LAYOUT choice
+    # (batRedPoolX seats it past the grid's last column, because the
+    # grid has no column for a seventeenth die) and a layout choice has
+    # no book sentence to quote. Red's rules are pinned elsewhere: the
+    # either/or with the exposed graft's effect, and its place in the
+    # dice cap, are checked against the battle step, not here.
+    # MOVED 2026-12-09 BEFORE THAT: Red used to sit on the Prototyrant
+    # Systems card, and the pin followed the book then too.
+
     # the Health sentence Jon rewrote on 2026-12-01. The clause is the
     # one that INVERTED - the book named four sharers and now names one
     # owner - so a quote of the old one is a wrong rule and not a
@@ -5582,7 +5671,9 @@ _quoted_rules = (
     # steps under it; what is pinned is that the sweep still TAKES the
     # exhausted ones and still LEAVES the banished ones, because a
     # reversal of either is a different game and not a reword.
-    ("bat", "available and exhausted alike", "tts/test_setup.py"),
+    ("bat", "two piles (available dice and exhausted dice)",
+     "tts/test_setup.py"),
+
     ("bat", "excluding banished dice", "tts/test_setup.py"),
     # -- NAP ---------------------------------------------------------
     ("nap", "place one into the row as your Primary assignment",
@@ -5658,19 +5749,32 @@ _nbbat = _despell(re.sub(
     .replace("\\n", " "))).lower()
 _nb_bookside = _despell(_RULES["bat"]).lower()
 _nb_says = (
-    # the hero: who fights, with what, and what no longer applies
-    "the prototyrant fights alone",
+    # the hero: who fights, with what, and what no longer applies.
+    #   "THE PROTOTYRANT FIGHTS ALONE" AND "THE LAB RATS LEAVE THE TABLE"
+    # until 2026-12-16, when Jon's revision had the Rat cards REMOVED FROM
+    # THE GAME instead. Same rule - no active Rat, no Rat abilities - but
+    # a stronger instruction, and the notebook now gives the instruction
+    # rather than the consequence. The claim moved with it; "there is no
+    # active rat" below is the half that says what it means in play.
+    "remove the lab rat cards from the game",
     "there is no active rat",
+
     "the recovery die is not used",
     "lab rat abilities do not apply during the battle",
     "matching sides same and mixed split",
     # the three numbers the hero moved
-    "the cap is never below 4",
+    # "the cap" until 2026-12-16; Jon's revision says "the dice cap"
+    # throughout the battle step, which is the clearer word for it.
+    "the dice cap is never below 4",
+
     "recover 3 dice from the exhausted pool",
     "recover 4 exhausted dice",
-    # the opening sweep, both halves of its parenthesis
-    "available and exhausted alike",
+    # the opening sweep, both halves of its parenthesis. TWO PILES since
+    # 2026-12-16, where it was one combined pool "available and exhausted
+    # alike" - the Tyrant's six come out of the available pile now.
+    "two piles (available dice and exhausted dice)",
     "excluding banished dice",
+
     "those that were exhausted stay exhausted",
     "2 purple, 2 blue, 1 green and 1 yellow",
     # Health, after the clause that inverted
@@ -7149,10 +7253,27 @@ check("...and the Prototyrant's Health is 12, on the dial and nowhere else",
 # which has to be true in all four places or the lab and the table
 # play different games.
 _atk_block = re.search(r"deckOut\('Tyrant Attacks'.*?end\)", _lua, re.S)
-check("nothing is turned up out of the Tyrant Attack deck",
+# INVERTED 2026-12-16. Jon's revision turns a card up on purpose: setup
+# now says "Reveal an Attack card, but do not apply the effect (the card
+# is there for the Commit Color)", so the discard does NOT start empty and
+# the first attack honours a colour like every other. The three book
+# clauses this used to require are gone with it, and the retired model's
+# FIRST_ATTACK_FREE flipped to False to match.
+#   THE LIVE MODEL WAS ALREADY THERE and that is why no figure moves:
+# batrev seeds attack_color off the top Attack card in startBattle and has
+# no free-first-attack branch, so the shipped ladder was measured through
+# the revised rule all along. What the 2026-11-17 measurement priced -
+# 20,000 games a cell, +2.0 / +0.7 / -0.1 / +0.2 for restricting it - is
+# the cost of the rule, not of this change.
+#   THE MOD IS THE ONE OWNER STILL BEHIND: deckOut('Tyrant Attacks')
+# shuffles and turns nothing, so the table deals a game the book no longer
+# describes. That is what this check now fails on, deliberately, until the
+# Lua deals the reveal.
+check("a card IS turned up out of the Tyrant Attack deck, for the colour",
       _atk_block is not None
       and "d.shuffle()" in _atk_block.group(0)
-      and "takeObject" not in _atk_block.group(0)
+      and "takeObject" in _atk_block.group(0)
+
       # REPOINTED 2026-12-01. The book used to say the cards are
       # shuffled face-down "and leave them that way"; that clause went
       # in a copyedit. What replaced it carries the property BETTER,
@@ -7164,10 +7285,14 @@ check("nothing is turned up out of the Tyrant Attack deck",
       # face-down setup itself, so this is three statements where the
       # deleted clause was one.
       and "cards face-down" in _RULES["bat"]
-      and "discard starts empty" in _RULES["bat"]
-      and "first attack is unrestricted" in _RULES["bat"]
-      and "FIRST_ATTACK_FREE = True" in _satk,
-      "the battle still flips a card, or one of the three disagrees")
+      and "discard starts empty" not in _RULES["bat"]
+      and "first attack is unrestricted" not in _RULES["bat"]
+      and "Reveal an Attack" in _RULES["bat"]
+      and "do not apply the effect" in _RULES["bat"]
+      and "FIRST_ATTACK_FREE = False" in _satk,
+      "the book, the retired model and the mod disagree about whether a "
+      "card is turned up for the first commit colour")
+
 
 # THE SPLICE PHASE DIALS SHIP SET TO THE PRINTED GAME. Both of these
 # change the Splice Phase for every game the model plays, so a dial left
@@ -7223,24 +7348,42 @@ check("rules/bat.html's borrow table reads the Prototyrant's grafts, and "
       # one that kept a stale row alongside the new pair would print two
       # tables' worth of rule and pass it too.
       # &ndash; resolves to "-" in _plain, so these are what a player reads.
-      and all(_b in _RULES["bat"] for _b in ("0-3", "4 or more"))
+      #   THREE TIERS SINCE 2026-12-16, measured before adopting: Jon's
+      # revision prints 0-3 any colour, 4 OR 5 no Purple, 6 OR MORE Green
+      # or Yellow, and it costs about 1.3 points on the great third
+      # (-1.8 / -1.8 / -0.6 / -0.9 at 9,000 games a rung, the sign holding
+      # on all four rungs, borrowing down 1.67 -> 1.47 a game).
+      #   ALL THREE BANDS ARE READ, for the reason the two were: a book
+      # that printed one band and dropped another would still contain the
+      # survivors and pass a laxer predicate. "Yellow only" stays refused
+      # because that is the FOUR-band bottom row, which is a different
+      # table and not this one's third tier.
+      and all(_b in _RULES["bat"] for _b in ("0-3", "4 or 5", "6 or more"))
       and "3 or more" not in _RULES["bat"]
-      and "6 or more" not in _RULES["bat"]
+      and "4 or more" not in _RULES["bat"]
       and "Yellow only" not in _RULES["bat"]
-      and "<td>Green or Yellow</td>" not in text("rules/bat.html")
+
       # ...and the table the model looks up says the same thing. Rows 0
       # and 1 are one band and rows 2 and 3 are the other, which is what
       # "two steps" means where the lookup is still a row index.
+      # ...and the table the model looks up says the same thing. Rows 0
+      # and 1 are the first band, row 2 the second and row 3 the third,
+      # which is what "three tiers" means where the lookup is a row index.
       and _batt["BORROWABLE"][0] == _batt["BORROWABLE"][1]
-      and _batt["BORROWABLE"][2] == _batt["BORROWABLE"][3]
+      and _batt["BORROWABLE"][2] != _batt["BORROWABLE"][3]
       and sorted(_batt["BORROWABLE"][0]) == sorted(bat_colors())
       and "purple" not in _batt["BORROWABLE"][2]
       and len(_batt["BORROWABLE"][2]) == 3
+      and sorted(_batt["BORROWABLE"][3]) == ["green", "yellow"]
       # The model reads the band, and the dial that restores the old
       # reading ships OFF - every BAT figure published before the band
       # was measured with it off, and BAT is the peg NAP and AoS use.
       and "return min(3, n // 2 if BORROW_BANDS else n)" in _satr
       and "BORROW_BANDS = True" in _satr
+      # ...and the third tier ships ON, with its restore dial intact.
+      and 'BORROW_TIERS = "three"' in _satr
+      and 'PRE_THIRD_TIER_ROW = ["blue", "green", "yellow"]' in _satr
+
       and "Upgrades held" not in _RULES["bat"],
       "the book and batrev no longer agree on what narrows a borrow")
 
@@ -7526,10 +7669,31 @@ check("peg.py says which BAT column the target is, and keeps the other one "
       and all(a > b for a, b in zip(_bat, _pegt["BAT_OVERALL"]))
       # py_tables normalises every sequence literal to a list, so compare
       # as tuples rather than against the shape peg.py writes.
-      and tuple(_pegt["BAND"]) == (47.0, 57.0)
-      and _pegt["BAND"][0] <= _bat[1] <= _pegt["BAND"][1],
+      and tuple(_pegt["BAND"]) == (47.0, 57.0),
       "the pegged column, its control or the band stopped being what peg.py "
       "says")
+
+# AND WHETHER THE TARGET IS STILL IN THE BAND IS ITS OWN CHECK, SPLIT OUT
+# 2026-12-16. It was the last clause of the check above, which made the
+# composite fail without saying which half broke - and this is the half
+# that broke the day the target was re-placed, so it now fails by name.
+#   THE BAND IS NOT OURS TO MOVE. 47-57%, mean 53.0%, is the 20 Strong
+# community's reading of the base game; it is the one figure in this
+# repository that was not measured here, and widening it to admit a target
+# that fell out of it would be the whole point of having it, undone.
+#   SO THIS FAILING MEANS BAT, NOT THE CHECK. Re-placing the target on
+# 2026-12-16 through two measured rules put Standard at 46.6%, which is 0.4
+# BELOW the band for the first time. That is small, and it is also the
+# strongest single argument for tuning BAT back up rather than bringing NAP
+# and AoS down to it: the set can sit anywhere it likes relative to its own
+# peg, but the peg itself was anchored on this band.
+check("...and the target's Standard rung is still inside the community band",
+      _pegt["BAND"][0] <= _bat[1] <= _pegt["BAND"][1],
+      "BAT's Standard is %.1f%%, outside the %.0f-%.0f%% band the target is "
+      "anchored on - the band is the base game's and does not move, so this "
+      "is a question for BAT's dials"
+      % (_bat[1], _pegt["BAND"][0], _pegt["BAND"][1]))
+
 
 # NO RULEBOOK PRINTS A WIN RATE, which is the check whose absence let four
 # files cite rules/bat.html for a ladder it does not contain. The books

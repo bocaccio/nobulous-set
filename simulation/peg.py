@@ -133,9 +133,42 @@ PEG_COLUMN = "great third, normal wake"
 #
 # figures, the output file they must be findable in, how they were measured
 LADDERS = {
-    "BAT": ((70.5, 50.4, 38.5, 21.2), "simulation/batpeg.txt",
+    # RE-PLACED 2026-12-16 BY JON'S CALL, which is the decision every note
+    # above this line says was still open. It was 70.5 / 50.4 / 38.5 / 21.2
+    # and its provenance is STILL simulation/batpeg.txt, untouched, because
+    # nothing else can produce that row and overwriting it would have been
+    # the one unrecoverable half of this change. The new row has a file of
+    # its own beside it.
+    #   WHAT IS IN THE MOVE, and the two parts are not the same kind of
+    # thing. Only ABOUT 1.05 POINTS OF IT WAS BOUGHT by the two rules; the
+    # other ~2.3 is DRIFT the repository already knew about and had not
+    # re-pegged through. The control is simulation/batpeg_r55.txt's own
+    # pair: 70.3 / 48.1 / 35.2 / 17.9 with both dials put back, against
+    # 69.6 / 46.6 / 34.7 / 16.4 with them on - same harness, same 20,000
+    # games a rung, same seed, so -0.7 / -1.5 / -0.5 / -1.5.
+    #   AND THAT CORRECTS THE FIGURES THE RULES WERE ADOPTED ON. Measured
+    # apart at 9,000 games a rung they read 1.3 (third tier) and 1.1 (bag),
+    # which summed to 2.4 and looked additive; measured TOGETHER against a
+    # matched control at 20,000 they cost 1.05 between them - less than
+    # either looked worth alone. The 9,000-game deltas were inside their own
+    # noise and both were high. Do not quote 1.3 or 1.1 as a cost; quote
+    # 1.05 for the pair, and do not split it, because nothing here measured
+    # the halves at a sample that could tell them apart.
+
+    #   AND THIS RE-OPENS NAP AND AOS, exactly as the 2026-12-02 refusal
+    # predicted it would. Both were placed against the old row at |off| 2.1
+    # and 2.05; against this one they are far outside the 2.1 bar, and
+    # neither has been re-measured or re-tuned. That is not a bug in this
+    # row - it is the set's gap, which the old target was holding still
+    # rather than closing. The next call is whether NAP and AoS come down
+    # to BAT or BAT goes back up to them; until one of those happens, the
+    # two families' |off| figures in this file are HONEST and FAILING, and
+    # that is the point of re-placing rather than freezing.
+    "BAT": ((69.6, 46.6, 34.7, 16.4), "simulation/batpeg_r55.txt",
             "20,000 games a rung, seed 20, great third on the normal wake, "
-            "PROTO_HERO off - the pre-hero battle, kept as the target"),
+            "PROTO_HERO off - the pre-hero battle, re-placed 2026-12-16 "
+            "with the R55 borrow tier and available-dice bag in it"),
+
     # HARD STEPPED 35.4 -> 40.0 ON 2026-11-30, the shape question
     # closing: 5 Cr / 4 Sb became 5 Cr / 3 Sb. See nap.LEVELS and
     # simulation/napshape.txt. Easy, Standard and Nobulous came back
@@ -343,7 +376,9 @@ LADDERS = {
 # BAT's OVERALL column, recorded so that the two can never be confused
 # again - and asserted to differ from the pegged column, because the whole
 # failure was one being read as the other.
-BAT_OVERALL = (40.4, 23.3, 15.4, 7.6)
+# RE-MEASURED WITH THE TARGET, 2026-12-16: it was (40.4, 23.3, 15.4, 7.6).
+BAT_OVERALL = (41.0, 21.9, 13.8, 5.9)
+
 
 # AND ONE LADDER IN THE SET IS DELIBERATELY NOT PEGGED HERE, recorded so
 # that nobody applies HOUSE or BAND to it by reflex. The Imposter finale
@@ -379,7 +414,8 @@ DELIBERATE = {
                      "THE RUNG MOVED TWICE ON 2026-12-10 AND NOBODY CHOSE "
                      "EITHER MOVE: the colour rule's gate lifting on stored "
                      "progress took it 64.5 -> 65.7, and FINF leaving the "
-                     "game took it back to 64.7, so the gap is -5.8. THE "
+                     "game took it back to 64.7, so the gap was -5.8 and is "
+                     "-4.9 since the target was re-placed on 2026-12-16. THE "
                      "DECISION IS UNCHANGED through both - the call was "
                      "about the feel of this rung, not about its distance "
                      "from a target this rung says least about, and 64.7 is "
@@ -396,11 +432,18 @@ DELIBERATE = {
                      "BOTH CELL FIGURES PREDATE 2026-12-10, when this rung "
                      "moved twice and nobody chose either move: the colour "
                      "rule took 5 Cr / 3 Sb to 41.6% and FINF leaving the "
-                     "game took it to 41.2%, so the overshoot is +2.7 "
+                     "game took it to 41.2%, so the overshoot was +2.7 and "
+                     "is +6.5 since the target was re-placed on 2026-12-16 "
+                     "- this rung is the set's worst cell now "
                      "against the +1.5 this note was written about. THE "
                      "ARGUMENT IS UNTOUCHED - there is still nothing "
                      "between 35.4 and 41.2 - and the re-peg that was open "
-                     "this morning closed without a decision. BUT 5 Cr / "
+                     "that morning closed without a decision, and the one "
+                     "re-opened on 2026-12-16 closed WITH one: Jon adopted "
+                     "two measured rules and re-placed the target through "
+                     "them, so this overshoot is now 6.5 and NAP has not "
+                     "been re-measured against it. BUT 5 Cr / "
+
                      "4 Sb HAS NOT BEEN RE-MEASURED WITHOUT FINF: 35.4 is "
                      "a FINF figure, so the lower cell's distance is not "
                      "known to a tenth today. simulation/napgrid.txt.",
@@ -410,7 +453,10 @@ DELIBERATE = {
                      "- dead on - and deals no Unstable Program at all, so "
                      "it was refused and 5/2/3/0 ships at -4.1. BOTH FIGURES ARE "
                      "THE 2026-11-27 PAIR, measured against each other the "
-                     "day the ruling was made; this rung reads -4.2 today, "
+                     "day the ruling was made; this rung reads -3.3 today "
+                     "- it read -4.2 until the target was re-placed on "
+                     "2026-12-16 and the RUNG did not move, the peg came "
+                     "down to it - "
                      "and the refused cell has not been re-measured since, so "
                      "do not read the gap between them off two dates. "
                      "Recorded "
@@ -420,7 +466,10 @@ DELIBERATE = {
     ("AoS", "Nobulous"): "THE SAME RULING, the same day: 0/3/0/7 reads "
                      "+0.6 and deals no Unstable Program, so 0/2/3/5 "
                      "ships at +3.4 - again the 2026-11-27 pair, and this "
-                     "rung reads +3.1 today. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
+                     "rung reads +7.9 today, where it read +3.1 against the "
+                     "target before 2026-12-16: this end is the one the "
+                     "re-placement hurt, because the peg came down and this "
+                     "rung was already above it. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
                      "SHAPE FLOOR AT ALL rather than 0 - they set the "
                      "span short of the target's 49.3, and "
                      "shape_floor() is exactly that shortfall. THIS NOTE "

@@ -280,8 +280,11 @@ diagonal, shifted, so each dial still moves one step a rung:
 >
 > **NOBULOUS WENT 6 TO 7 CREDITS ON 2026-11-27 AND IT STANDS**: it was 4.5
 > points too easy and it lands at +0.6. **EASY WENT 3 TO 2 THE SAME DAY AND
-> CAME BACK THE SAME EVENING.** Against `peg.py`'s 70.5 / 50.4 / 38.5 / 21.2
-> the ladder reads **-6.0 / -0.4 / +1.5 / +0.6**. Neither Setback count has
+> CAME BACK THE SAME EVENING.** Against the `peg.py` target of that day -
+> 70.5 / 50.4 / 38.5 / 21.2, which is NOT the target any more; it was
+> re-placed on 2026-12-16 and NAP now reads -4.9 / +3.6 / +6.5 / +4.9
+> against it - the ladder read **-6.0 / -0.4 / +1.5 / +0.6**.
+ Neither Setback count has
 > moved since 2026-11-25, so the sixth printed Setback card is still unspent
 > and no card is reprinted. The control was exact: Easy, Standard and Hard
 > came back byte for byte identical in all twelve of their cells, and so did

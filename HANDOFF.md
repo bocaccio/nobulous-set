@@ -403,6 +403,47 @@ expires.
 
 ## 9. Things that will look like bugs and are not
 
+- **`check_app_sync.py` FAILS ON PURPOSE, ONE CHECK, SINCE 2026-12-16, AND
+  IT IS NOT A BUG TO FIX IN THE CHECK.** "...and the target's Standard rung
+  is still inside the community band" reports that BAT's Standard is
+  **46.6%, 0.4 below the 47-57% band** the target is anchored on. The band
+  is the 20 Strong community's reading of the BASE game - the one figure in
+  this repository that was not measured here - so widening it to admit the
+  target would undo the whole point of having it. **The failure means BAT,
+  not the check.** It appeared when Jon re-placed the difficulty target
+  through two measured rules; it clears when BAT's dials come back up or
+  the band is argued about on its own terms, and not before.
+  - It was the last clause of a composite check, which failed without
+    saying which half broke. Split out the day it started failing, so the
+    one thing that is wrong fails by its own name.
+
+- **THE DIFFICULTY TARGET MOVED ON 2026-12-16, SO EVERY `|off|` IN THE
+  REPOSITORY GOT WORSE AND NOTHING WAS RE-MEASURED.** `peg.LADDERS["BAT"]`
+  read 70.5 / 50.4 / 38.5 / 21.2 and now reads 69.6 / 46.6 / 34.7 / 16.4.
+  NAP went 2.20 -> 4.97, AoS 2.05 -> 4.47 and the hero 1.5 -> 4.70 **with
+  all three ladders exactly where they were.** Do not read those as fresh
+  defects or go looking for what broke in NAP: the peg came down, which is
+  what re-placing a target does to everything measured against it.
+  - **Only ~1.05 of the ~3.3-point move was bought by the two rules.** The
+    rest is drift the repository already knew about and had not re-pegged
+    through - `batpeg.py` read 68.5 / 46.6 / 35.8 / 18.6 on 2026-12-08 with
+    neither rule in it and said in its own header that the call was open.
+  - **The refusal of 2026-12-02 lost the level half of its argument.** It
+    rested on the hero beating BOTH shipped families on BOTH measures; on
+    level it now beats only NAP (4.70 against 4.97) and sits BEHIND AoS's
+    4.47. It still stands, because it was deliberately re-recorded as
+    resting on SHAPE when the level margin fell to 0.15 on 2026-12-15, and
+    the hero's 3.1 still beats 7.3 and 11.1 comfortably. Do not quote the
+    level half.
+  - **`simulation/batpeg.txt` IS UNTOUCHED AND MUST STAY THAT WAY.** That
+    row is one nothing else can produce. The new row got a new file,
+    `simulation/batpeg_r55.txt`, which also carries the matched control.
+    Re-place the target again and do the same: a new file, never that one.
+  - **WHICH WAY IT CLOSES IS STILL OPEN.** Either NAP and AoS come down to
+    BAT, or BAT goes back up to them. The band failure above is the
+    strongest single argument for the second, and nothing has been done.
+
+
 - **A COVERAGE CLAIM THAT CANNOT FAIL PASSED FOR SIX WEEKS WHILE THE CARD
   IT COVERED WAS UNREACHABLE (2026-12-16).** `coverage.py` held
   `Claim("AoS", "Element mats", 5, lambda: 5)`. Both sides are the same

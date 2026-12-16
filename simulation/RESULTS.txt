@@ -23,6 +23,42 @@ BAT's great third on the normal wake, 20,000 games a rung.  EVERY
 DELTA WRITTEN IN THIS FILE BEFORE THAT DATE is against the retired
 composite; the two that matter are corrected in place and say so.
 
+  AND THE TARGET WAS RE-PLACED ON 2026-12-16, to 69.6 / 46.6 / 34.7 /
+16.4 out of simulation/batpeg_r55.txt - same harness, same sample, same
+seed, with two rules in it that Jon adopted after measuring them: the
+borrow table's third tier, 6 or more grafts borrowing Green or Yellow
+only, and the Tyrant's six dice carved from the AVAILABLE pile rather
+than the combined one.
+  ONLY ABOUT 1.05 POINTS OF THE MOVE WAS BOUGHT THAT WAY.  The control
+is the matched pair in simulation/batpeg_r55.txt: both dials put back,
+same harness, same 20,000 games a rung, same seed, reads 70.3 / 48.1 /
+35.2 / 17.9 against the 69.6 / 46.6 / 34.7 / 16.4 that ships, so the
+two rules cost -0.7 / -1.5 / -0.5 / -1.5 between them.  The other ~2.3
+points is drift the repository already knew about and had not
+re-pegged through, batpeg.py having read 68.5 / 46.6 / 35.8 / 18.6 on
+2026-12-08 with neither rule in it.
+  AND THAT CORRECTS THE FIGURES THE RULES WERE ADOPTED ON.  Measured
+apart at 9,000 games a rung they read 1.3 and 1.1, which summed to 2.4
+and looked additive; measured together at 20,000 against a control they
+cost 1.05 - less than either looked worth alone.  Both 9,000-game
+deltas were inside their own noise and both were high.  Do not quote
+1.3 or 1.1 as a cost, and do not split the 1.05: nothing here measured
+the halves at a sample that could tell them apart.
+
+  simulation/batpeg.txt IS UNTOUCHED and still reproduces the old row,
+which is the half of the 2026-12-02 refusal that survived whole: that
+row is one nothing else can produce.  A NEW FILE WAS WRITTEN BESIDE IT.
+  TWO THINGS FOLLOW AND NEITHER IS SETTLED.  NAP and AoS were placed
+against the old row at |off| 2.20 and 2.05; against this one they read
+4.98 and 4.48, and neither has been re-measured or re-tuned - the
+2026-12-02 refusal predicted 3.8 and 4.2 and the target has drifted
+further since.  AND BAT'S STANDARD IS 0.4 BELOW THE 47-57% COMMUNITY
+BAND for the first time, which is the band the target is anchored on
+and the one figure here that was not measured in this repository.  Both
+are arguments for tuning BAT back up rather than bringing the other two
+families down; neither has been acted on.
+
+
 ==================================================================
 NAP  Nobulous Apprenticeship Program
 ==================================================================

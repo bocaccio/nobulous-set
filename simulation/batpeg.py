@@ -54,13 +54,29 @@ import peg
 # (the likely cause is the 2026-12-03 Tyrant Attack repoint, which moved the
 # PRE-HERO battle too and was never followed by a re-run), not a bug here.
 #
-# SO DO NOT "FIX" peg.py FROM A RE-RUN, AND DO NOT OVERWRITE batpeg.txt.
-# peg.LADDERS["BAT"] is a DELIBERATELY FROZEN pre-hero column and the four
-# published numbers are what NAP's 2.1, AoS's 2.1 and the hero's 2.1 are all
-# measured against. Re-pegging to a fresh run puts NAP at 3.8 and AoS at 4.2
-# - the move refused on 2026-12-02 - and regenerating batpeg.txt destroys the
-# provenance of a row nothing else can produce. Whether the target stays
-# historical or is re-frozen is a design call; HANDOFF.md carries it.
+# STILL DO NOT OVERWRITE batpeg.txt - BUT THE COLUMN IS NO LONGER FROZEN.
+# Jon made the design call on 2026-12-16 and re-placed the target through two
+# rules he had measured first: the borrow table's third tier and the Tyrant's
+# bag carved from the available dice, about 1.05 points between them against
+# a matched control at this sample - NOT the 1.3 and 1.1 they read apart at
+# 9,000 games, which were both inside their own noise. peg.LADDERS["BAT"]
+
+# now reads out of simulation/batpeg_r55.txt - go there or to peg.py for the
+# four figures, which are deliberately not typed again here - and this script
+# with those rules in it is what reproduces them.
+
+#   batpeg.txt IS UNTOUCHED AND STAYS THAT WAY, which is the half of the
+# 2026-12-02 argument that survived whole: 70.5 / 50.4 / 38.5 / 21.2 is a row
+# nothing else can produce, and overwriting the file would have been the one
+# unrecoverable part of this change. A NEW FILE WAS WRITTEN BESIDE IT instead.
+# If you re-place the target again, do the same: a new file, never this one.
+#   AND THE PREDICTION CAME TRUE, so do not read NAP's and AoS's figures as
+# fresh defects. Re-pegging put them at 4.98 and 4.48 against the 2.1 bar -
+# the 2026-12-02 refusal said 3.8 and 4.2, against a target that has since
+# drifted further - and NEITHER FAMILY HAS BEEN RE-MEASURED OR RE-TUNED. The
+# gap is the set's, it was always there, and the old target was holding it
+# still rather than closing it. Which way it closes is the next call.
+
 G = int(sys.argv[1]) if len(sys.argv) > 1 else 3000
 
 # Everything that would reproduce an older reading has to be ON, i.e. at its

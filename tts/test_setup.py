@@ -2729,9 +2729,10 @@ def battle_dice_assertions():
           or abs(o.pos[0]) + w.die_half > FELT_X], [])
 
     # A BANISHED DIE IS NOT SWEPT: rules/bat.html builds the pool from
-    # the Rats' dice "available and exhausted alike (excluding banished
-    # dice)" - banished is the only word left in that parenthesis since
-    # 2026-12-04, and the
+    # the Rats' dice "into two piles (available dice and exhausted
+    # dice), excluding banished dice" - two piles since 2026-12-16,
+    # because the Tyrant's six are carved out of the available one, and
+
     # position is the only record there is, so this puts three Greens
     # in the banished corner and one on the Rat it was borrowed from,
     # which is where rules/bat.html now says a banished die goes.
@@ -3278,8 +3279,13 @@ def finale_assertions():
             no extra cards in two of the three games. What it used to
             do was turn a SECOND Tyrant Attack face-up, which changed
             the commit colour and shortened the deck, and was only
-            ever visible in the split. Nothing is flipped now, so the
-            split is what would catch a re-deal instead.
+            ever visible in the split. ONE IS FLIPPED AGAIN SINCE
+            2026-12-16, so that failure is live once more and this is
+            what stands between it and the table: a second press would
+            make the split [(1, False), (1, False), (5, True)] where the
+            first leaves [(1, False), (6, True)], and the COUNT stays 7
+            through both, which is why the split is the claim.
+
             """
             return sorted((len(o.kids) or 1, o.is_face_down)
                           for o in w.table.values()
@@ -3445,19 +3451,27 @@ def finale_assertions():
          out(w, "Tyrant Attacks"), 7)
     attacks = [o for o in w.table.values()
                if o.name.startswith(names_of("Tyrant Attacks"))]
-    # ONE DECK OF SEVEN, FACE-DOWN, AND NOTHING BESIDE IT. A card was
-    # turned up here onto the discard space to seed the first commit
-    # colour, which also showed the table one of the seven attacks it
-    # was about to face; Jon, 2026-11-17, would rather have the free
-    # first attack. The deck is one card longer for it, so the count
-    # is part of the claim and not just the facing.
-    want("...as one face-down deck of seven, with nothing turned up",
+    # SIX FACE-DOWN AND ONE TURNED UP, AND THAT IS THE RULE AGAIN SINCE
+    # 2026-12-16. A card was turned up here until 2026-11-17, when Jon
+    # took it out for the free first attack; his revision of that date
+    # puts it back - "Reveal an Attack card, but do not apply the
+    # effect (the card is there for the Commit Color)" - because the
+    # free first attack was measured at +2.0 / +0.7 / -0.1 / +0.2 and
+    # batrev had gone on seeding the colour regardless.
+    #   THE TOTAL IS STILL SEVEN, so the count alone could never have
+    # caught this in either direction: it is the SPLIT that carries the
+    # rule, which is why both halves are asserted here and the discard
+    # space is checked for exactly one card rather than for emptiness.
+    want("...as a face-down deck of six with one Attack turned up",
          sorted((len(o.kids) or 1, o.is_face_down) for o in attacks),
-         [(7, True)])
-    want("...and the Attack discard space empty",
+         [(1, False), (6, True)])
+    want("...and that one card is on the Attack discard space",
          [o.name for o in w.table.values()
           if abs(o.pos[0] - float(g.batRightX(int(g.BAT_ATTACK_UP)))) < 0.05
-          and abs(o.pos[2] - float(g.batRowZ(2))) < 0.05], [])
+          and abs(o.pos[2] - float(g.batRowZ(2))) < 0.05
+          and o.name.startswith(names_of("Tyrant Attacks"))],
+         [o.name for o in attacks if not o.is_face_down])
+
     # THE LAB'S CLOCK GOES IN THE BOX AND NOTHING ELSE DOES.
     want("...and the Experiment deck is back in the box",
          [o.name for o in w.table.values()

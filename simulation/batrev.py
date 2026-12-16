@@ -2534,7 +2534,25 @@ BAG_DRAW = "random"
 # harder Tyrant, because the colour the Rats run short of is rarely the
 # strongest one. "printed" is the book; "best_colour" restores every
 # figure published before that date.
+# AND THE POOL IT CARVES FROM MOVED ON 2026-12-16. rules/bat.html step 3 now
+# sweeps the Rats' dice "into two piles (available dice and exhausted dice),
+# excluding banished dice" and takes the Tyrant's six out of the AVAILABLE
+# one, falling back to the exhausted pile and then, through BAG_SHORTAGE
+# below, to the banished set. batrev took any unbanished die until that day,
+# so the BOOK was the owner that changed and this followed it.
+#   MEASURED FIRST: -2.3 / -1.4 / +1.3 / -1.8 on the great third at 9,000
+# games a rung, the sign flipping at Hard, which made it the weaker of the
+# two R55 readings even before the control. DO NOT QUOTE 1.1 POINTS AS ITS
+# COST - the 20,000-game control the same day puts this dial and
+# BORROW_TIERS TOGETHER at 1.05, so this row was high too, and nothing has
+# measured the halves apart at a sample that could tell them apart. See
+# simulation/batpeg_r55.txt. "any" restores the combined-pool carve every
+# BAT figure before 2026-12-16 was measured through.
+BAG_SOURCE = "available"              # "available" | "any"
+
+
 BAG_SHORTAGE = "printed"
+
 ROUND_GUARD = 300          # genuine stalls are reported, not won or lost
 COMMIT_MARGIN = 0.0        # extra expected damage the policy wants
 
@@ -2806,14 +2824,16 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 # that beats it on BOTH measures on BOTH streams - Wake-Up 3 plus all eight
 # Specimens at every rung, |off| 1.5 and shape 4.3 against 2.1 and 5.1. It
 # was REFUSED on 2026-12-02, and not for want of evidence:
-#     shipped NAP                   |off| 2.2   shape 11.1  floor 5.9
+#     shipped NAP                   |off| 5.0   shape 11.1  floor 5.9
+
 #       (NAP re-measured 2026-12-10, the colour rule's gate lifting
 #        on stored progress: |off| 2.1 -> 2.6 and shape 8.4 -> 10.0,
 #        the floor falling 6.6 -> 5.8. It moved AWAY from the peg on
 #        both measures, so the refusal rests on an easier comparison
 #        than it did and not a harder one. AoS is still the tighter
 #        of the two and the sentence below is written against it.)
-#     shipped AoS                   |off| 2.1   shape 7.3   floor 7.3
+#     shipped AoS                   |off| 4.5   shape 7.3   floor 7.3
+
 #       (AoS re-measured 2026-12-09, flat fronts and a finale that
 #        forgives two: |off| 2.1 -> 1.9, and it left its floor, which
 #        it was the only family sitting on. RE-MEASURED 2026-12-15, the
@@ -2849,7 +2869,32 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        colours do feed the model, so that grid could have moved and
 #        did not: every rung landed within 0.1. The hero's shape margin
 #        is 3.0 points now and the refusal is unchanged.)
-#     hero, as it ships             |off| 1.5   shape 3.1   floor 0.0
+#     hero, as it ships             |off| 4.7   shape 3.1   floor 0.0
+#   ALL THREE |off| FIGURES ABOVE WERE RE-READ ON 2026-12-16, WHEN JON
+# RE-PLACED THE TARGET, and the level column is the whole of what changed:
+# NAP 2.2 -> 5.0, AoS 2.1 -> 4.5, the hero 1.5 -> 4.7. NOTHING WAS
+# RE-MEASURED. peg.LADDERS["BAT"] came down - see peg.py or
+# simulation/batpeg_r55.txt for the row, which is deliberately not typed
+# again here - and all three ladders are where they were;
+
+# the shape and floor columns are untouched because shape is read off a
+# ladder's own span and does not care where the target sits.
+#   AND THE REFUSAL'S OWN PREMISE INVERTED ON LEVEL. The sentence this
+# table was built to support is "the hero beats BOTH shipped families on
+# BOTH measures", and on level it now beats only one: 4.7 against NAP's 5.0
+# but BEHIND AoS's 4.5. THE REFUSAL STILL STANDS, because it was recorded as
+# resting on SHAPE - see the AoS block above, where the margin was
+# deliberately moved onto shape when the level margin fell to 0.15 on
+# 2026-12-15 - and on shape the hero's 3.1 still beats 7.3 and 11.1 by a
+# wide margin. But the level half of the argument is gone, so do not quote
+# it, and if the refusal is ever re-opened it has to be re-argued on shape
+# alone or re-measured outright.
+#   THESE THREE FIGURES SAY NOTHING ABOUT WHETHER THE RE-PEG WAS RIGHT.
+# They all got worse because the peg moved, which is what re-placing a
+# target does to everything measured against it; whether NAP and AoS come
+# down to BAT or BAT goes back up to them is the open call, and peg.py's
+# BAT block carries it.
+
 # The hero was ALREADY at family standard when the arm was refused - 2.1 at
 # shape 5.1, the row this table carried until 2026-12-03, and better shaped
 # than either family that shipped. So the Specimen arm bought 0.6 of level
@@ -3187,6 +3232,43 @@ PRE_FLAT_TARGETS = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4,
 # "four" is one colour lost per band. bat.BORROWABLE holds the printed
 # one, so the dial carries the old rows here rather than there.
 BORROW_STEPS = "two"                  # "two" | "four"
+# ----------------------------------------------------------------- R55
+# THE BOOK'S THIRD BORROW TIER, 2026-12-16. rules/bat.html printed a
+# two-row table - 0-3 any colour, 4 or more no Purple - and Jon's
+# revision made it three: 0-3 any colour, 4 or 5 no Purple, 6 OR MORE
+# GREEN OR YELLOW ONLY. borrow_row() already bands 6+ into row 3, so the
+# new row needs no new band, only new colours in the one the model
+# already looks up there.
+#   "two" IS EVERY BAT FIGURE IN THIS REPOSITORY. The third tier is a
+# nerf and BAT is the peg NAP and AoS are measured against, so this ships
+# at the table the ladder was placed through until a measured number says
+# otherwise.
+#   AND READ rules/bat.html's OWN COMMENT BEFORE TURNING IT ON. The
+# four-band table was cut to two on 2026-12-14 (R53) for exactly this
+# shape: "the late rows allowed Green or Yellow alone, and those are the
+# colours a Rat does not have available, since recovery takes the strong
+# ones back first. Borrowing was therefore unavailable through the whole
+# back half of a lab, which is exactly where the Rats want it." The
+# Prototyrant finishes the lab holding six to eight grafts, so row 3 is
+# where most of every game's borrowing happens, and Green-or-Yellow-only
+# is the row that was measured dead. This dial exists to price that
+# again rather than to argue it.
+#   ADOPTED 2026-12-16, after measuring: -1.8 / -1.8 / -0.6 / -0.9 on the
+# great third at 9,000 games a rung, with borrowing down from 1.67 to 1.47 a
+# game, which is how the dial was shown to reach the mechanism at all. The
+# sign held on all four rungs, and bat.BORROWABLE now carries the printed
+# three-tier table. "two" restores the two-tier reading every BAT figure
+# before this date was measured through, by putting Blue back in row 3.
+#   DO NOT QUOTE 1.3 POINTS AS ITS COST. That was the mean of the row above
+# and the row was inside its own noise: the 20,000-game control run the same
+# day puts THIS DIAL AND BAG_SOURCE TOGETHER at 1.05 points, less than
+# either looked worth alone, and nothing has measured the halves at a sample
+# that could tell them apart. See simulation/batpeg_r55.txt.
+
+BORROW_TIERS = "three"                # "three" | "two"
+PRE_THIRD_TIER_ROW = ["blue", "green", "yellow"]
+
+
 PRE_TWO_STEP = {0: ["purple", "blue", "green", "yellow"],
                 1: ["blue", "green", "yellow"],
                 2: ["green", "yellow"],
@@ -4083,8 +4165,13 @@ class Game(object):
         if (PROTOCOL_EFFECTS and mod_text(MOD_NO_BORROW)
                 and self.holds_mod(MOD_NO_BORROW)):
             return None                               # R34: Extra Limbs
+        row = self.borrow_row()
         allowed = (bat.BORROWABLE if BORROW_STEPS == "two"
-                   else PRE_TWO_STEP)[self.borrow_row()]
+                   else PRE_TWO_STEP)[row]
+        if BORROW_TIERS == "two" and row == 3:
+            allowed = PRE_THIRD_TIER_ROW      # R55: Blue back in the 6+ row
+
+
         pool = [(o, d) for o in self.rats if o is not rat and not o.down
                 for d in self.available(o) if d.color in allowed]
         if not pool:
@@ -4435,14 +4522,34 @@ class Game(object):
         self.bag = []
         for want in TYRANT_BAG:
             pick = None
-            for r in self.rats:
-                for d in r.dice:
-                    if d.color == want and d.zone != "banished" \
-                            and d not in self.bag:
-                        pick = d
+            # R55, BAG_SOURCE. "any" takes the first die of the colour
+            # whose zone is not banished, available or exhausted alike,
+            # which is what step 3 said until 2026-12-16 ("From this
+            # combined pool") and what every BAT figure here was measured
+            # through. "available" is Jon's revision: the carve comes out
+            # of the AVAILABLE dice, and the exhausted pile is the first
+            # fallback rather than an equal source.
+            #   IT IS A NERF AND NOT A RESHUFFLE. The six dice leave the
+            # shared pool either way; what changes is WHICH six. Taking an
+            # exhausted die leaves the Rats an available one and taking an
+            # available die leaves them an exhausted one, and the opening
+            # recovery only turns a few of those round - so "available"
+            # hands the Rats a poorer pool at the same count.
+            zones = (("available", "exhausted") if BAG_SOURCE == "available"
+                     else (None,))
+            for zone in zones:
+                for r in self.rats:
+                    for d in r.dice:
+                        if (d.color == want and d not in self.bag
+                                and (d.zone == zone if zone
+                                     else d.zone != "banished")):
+                            pick = d
+                            break
+                    if pick:
                         break
                 if pick:
                     break
+
             if pick is None and BAG_SHORTAGE == "printed":
                 # R51, THE PRINTED PROCEDURE. Step 3's second sentence:
                 # a colour the Rats banished too many of is made up with
