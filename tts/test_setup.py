@@ -73,6 +73,22 @@ for _d in DECKS:
 # of the overlap and off-the-felt checks without saying so.
 LAND["Candidates"] = False
 
+# WHICH DECKS HAVE NO CARD BACK AT ALL, derived and never typed. A deck
+# with back='unique' is DUPLEX: its "back" sheet is a second GAME FACE,
+# the Overheated side of a Program, the B side of a Lab Rat, the Targets
+# on an Assembly. Turning such a deck over does not conceal it. It shows
+# the same card on its other side, which is a state the game has not put
+# it in and reads as a legal card - so a wrong face is INVISIBLE in a way
+# a wrong back never is.
+#   READ OFF decks.py SO A NEW DUPLEX DECK IS COVERED THE DAY IT LANDS,
+# and under both names, because a card of a deck is named for one of its
+# kind and a Program card is a "Routine Program" to the table.
+DUPLEX = set()
+for _d in DECKS:
+    if _d.get("back") == "unique":
+        DUPLEX.add(_d["label"])
+        DUPLEX.add(_d.get("card", _d["label"]))
+
 
 def is_card(o):
     """A card or a deck of them - not the overlay, the panel or a die."""
@@ -1247,6 +1263,43 @@ def layout_assertions():
                 # and comes out wrong at the table.
                 want(t + " nothing was merged into a falling deck",
                      w.midair[:3], [])
+                # AND NO DUPLEX DECK IS DEALT ON ITS OTHER GAME FACE
+                # (2026-12-15). The AoS Program deck was set FACEDOWN
+                # from the day the mod was first built, and a Program's
+                # "back" is its OVERHEATED side: every setup laid out a
+                # pile of Programs that had already overheated, at every
+                # rung, and 2713 assertions passed over it. Nothing read
+                # the orientation of a dealt deck against whether that
+                # deck HAS a back to show - is_face_down existed and was
+                # asked only of one Lab Rat.
+                #   IT WAS FOUND AT THE TABLE AND NOT HERE, which is the
+                # argument for the check: the art was right, every URL
+                # resolved, check_app_sync.py passed, and the one place
+                # the mistake showed was a player looking at the felt.
+                #   THE CLAIM IS UNIVERSAL AND HAS NO EXCEPTION LIST.
+                # Every other duplex deck - the Rats, the Technicians,
+                # the Apprentices, the Assemblies, the Covert one, the
+                # Imposters - already names FACEUP at its own deckOut
+                # call. A deliberate B side is dealt as a CARD during
+                # play (see BAT_PROTO_FACES), not left as a turned deck
+                # by a setup, so nothing here needs excusing. If a setup
+                # ever does need to leave one turned, do not widen this:
+                # give it its own named keep-list with the reason, the
+                # way check_app_sync.py names the Covert forgery.
+                #   IT MATCHES A DECK'S LABEL AND NOT A NUMBERED CARD,
+                # WHICH IS THE WHOLE OF ITS SCOPE AND IS DELIBERATE. A
+                # deck answers to 'Routine Programs' and a card to
+                # 'Routine Program 3', and DO NOT "fix" this by
+                # stripping the digits: a face-down CARD is the game's
+                # own state - an overheated Program, a chosen B-side
+                # character (showChar turns one on a.back) - and
+                # flagging it would make the check fail on correct play.
+                # A face-down DECK is never a state; it is six Programs
+                # claiming to have overheated before the game began.
+                turned = sorted(o.name for o in w.table.values()
+                                if o.name in DUPLEX and o.is_face_down)
+                want(t + " no double-sided deck is dealt on its back",
+                     turned[:3], [])
                 # MARKERS THAT ARE MEANT TO BE ON A CARD are not part
                 # of the pool this is about. BAT's setup puts the
                 # Recovery die on the active Rat's corner and the Red

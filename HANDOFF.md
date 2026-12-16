@@ -1261,6 +1261,58 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
+- **THE AoS PROGRAM DECK WAS DEALT FACE DOWN, WHICH MEANS EVERY PROGRAM
+  STARTED OVERHEATED. FIXED 2026-12-15, reported from the table.** A
+  Program is double-sided - Regulated one way, **Overheated** the other -
+  so its TTS deck is built with `back='unique'` and its "back" is not a
+  card back at all but the Overheated **face**. `deckOut` defaults to
+  `FACEDOWN`, which is right for the Limitations beside it and wrong
+  here, and `setupAoS` then turned the merged deck over twice more. **It
+  has been wrong since the mod was first built** (`1e853b3`).
+  - **A WRONG FACE IS INVISIBLE IN A WAY A WRONG BACK NEVER IS.** The
+    pile did not read as an error: it read as a legal stack of Programs,
+    on a side the game had not put them on. Turning a duplex deck over
+    **conceals nothing** - it is the same card either way - so the
+    face-down state bought no hidden information and only misstated the
+    state.
+  - **EVERY CHECK PASSED OVER IT AND THE ONLY PLACE IT SHOWED WAS THE
+    FELT.** The art was right - `render_duplex('AoS_%s', reg, over, …)`
+    puts Regulated on the face sheet - every URL resolved,
+    `check_published.py` read 0 missing, `check_app_sync.py` 0 failed,
+    and `test_setup.py` passed **2713 assertions**. `is_face_down`
+    existed and was asked of exactly one object in the whole harness, a
+    dealt Lab Rat.
+  - **THE PROGRAM DECK WAS THE ONLY ONE WRONG.** All eleven duplex decks
+    were audited across every setup, difficulty and tier: the Rats, the
+    Technicians, the Apprentices, the Assemblies, the Covert one and the
+    Imposters each name `FACEUP` at their own `deckOut` call. The four
+    Program decks were the only ones left on the default.
+  - **THE STAGING DECKS ARE TURNED TOO, not just the one they merge
+    into.** `moveN`'s `takeObject` names no rotation, so a card taken
+    from a face-down deck comes off face down; turning only the final
+    deck leaves that to how TTS resolves a flipped card inside a stack.
+    The harness cannot see that difference - it records a rotation only
+    when one is passed - so this is belt and braces on purpose.
+  - **A FACE-UP PILE SHOWS THE NEXT PROGRAM, and that is inherent rather
+    than a cost of the fix.** A physical deck of double-sided cards
+    cannot be face down either, whichever way it is stacked. A round
+    runs *every* Program still available, so the order leaks little, and
+    the rules already draw the distinction: setup step 6 shuffles the
+    Limitations "into a face-down deck" and step 1 says only to shuffle
+    the Programs together. **No rule changed; the mod was not obeying
+    the one that was printed.**
+  - **THE CHECK THAT NOW HOLDS IT**: `test_setup.py` asserts that no
+    duplex deck is dealt on its back, in every setup at every difficulty
+    and tier (+64 assertions, 2713 → 2777). `DUPLEX` is **derived from
+    `decks.py`** - `back == 'unique'`, under both the deck's label and
+    its card name - so a new duplex deck is covered the day it lands.
+    Reverting the fix fails it 16 times. **It matches a deck's LABEL and
+    not a numbered card, deliberately**: a face-down *card* is the game's
+    own state, an overheated Program or a chosen B-side character, and
+    stripping the digits to "improve" the check would make it fail on
+    correct play.
+
+
 - **ALL SIX AoS BUILD PAIRINGS NOW PRINT. CHANGED 2026-12-15 on Jon's
   call, hours after the backs below, and it is the other half of the same
   question.** Exactly two cards moved: the Articulated Arm builds

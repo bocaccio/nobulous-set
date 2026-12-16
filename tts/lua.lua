@@ -3175,10 +3175,31 @@ function setupAoS()
     -- cuts both ways: so can a refactor. Nor can this comment SPELL
     -- that call out, with a placeholder in the quotes: the scanner read
     -- the placeholder as a fourth deck and failed on it.
+    -- FACEUP, AND SO IS EVERY LINE BELOW THAT TURNS THIS DECK. A
+    -- Program is DOUBLE SIDED - Regulated one way, Overheated the other
+    -- - so its deck is built with back='unique' and its "back" is not a
+    -- card back at all but the Overheated FACE. deckOut defaults to
+    -- FACEDOWN, which is right for the Limitations beside it and wrong
+    -- here: it does not conceal the top card, it shows the same card on
+    -- the wrong side, and the whole pile reads as a stack of Programs
+    -- that have already overheated. Reported from the table 2026-12-15
+    -- and present since the mod was first built.
+    --   THE STAGING DECKS ARE TURNED TOO, not just the deck they merge
+    -- into, because moveN's takeObject names no rotation and a card
+    -- taken from a face-down deck comes off face down. Turning only the
+    -- final deck leaves that to how TTS resolves a flipped card inside
+    -- a stack, which is not a thing to rely on when the fix is a word.
+    --   A FACE-UP PILE SHOWS THE NEXT PROGRAM, and that is inherent and
+    -- not a cost of this change: a physical deck of double-sided cards
+    -- cannot be face down either, whichever way you stack it. A round
+    -- runs EVERY Program still available - rules/aos.html - so the
+    -- order leaks little. Note which way the rules ask for: setup step 6
+    -- shuffles the Limitations "into a face-down deck" and step 1 says
+    -- only to shuffle the Programs together.
     local function progDeck(i)
-      if i == 1 then return deckOut('Routine Programs', pad(1)) end
-      if i == 2 then return deckOut('Specialized Programs', pad(3)) end
-      return deckOut('Unstable Programs', pad(4))
+      if i == 1 then return deckOut('Routine Programs', pad(1), FACEUP) end
+      if i == 2 then return deckOut('Specialized Programs', pad(3), FACEUP) end
+      return deckOut('Unstable Programs', pad(4), FACEUP)
     end
     -- Specialized first, then Unstable, then Routine: the order is the
     -- preference on a tie, which Hard needs at 4 and 4.
@@ -3208,7 +3229,7 @@ function setupAoS()
     -- that rung as well as the new Hard.
     if prog then
       prog.setPosition({aosCol(AOS_PROGRAMS), 3, AOS_ROW1})
-      prog.setRotation(FACEDOWN)
+      prog.setRotation(FACEUP)
     end
   end)
   -- VOLATILE IN A STEP OF ITS OWN, and put away again in the same one.
@@ -3218,7 +3239,7 @@ function setupAoS()
   -- before that step runs. Dealt at all only when the rung asks for it.
   step(function()
     if mix[4] and mix[4] > 0 then
-      local vol = deckOut('Volatile Programs', pad(2))
+      local vol = deckOut('Volatile Programs', pad(2), FACEUP)
       prog = moveN(vol, prog, mix[4])
       putHome(vol)
     end
@@ -3227,7 +3248,7 @@ function setupAoS()
     if prog then
       prog.shuffle()
       prog.setPosition({aosCol(AOS_PROGRAMS), 3, AOS_ROW1})
-      prog.setRotation(FACEDOWN)
+      prog.setRotation(FACEUP)
     end
   end)
   step(function()
