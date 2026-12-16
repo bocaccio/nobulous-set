@@ -179,6 +179,30 @@ LABEL_PT = 34
 # What size each label was actually drawn at, so main() can check.
 DREW = []
 
+# AND THE GEOMETRY THAT WAS DRAWN, game by game, written out beside the
+# picture as templates/table_layout.json.
+#
+# build_mod.py FINDS the overlay by filename rather than drawing it, so
+# a layout constant can move, every check in the repository pass, and
+# the table still show the old picture. That happened on 2026-12-16:
+# the fifth element mat was dropped, the card sheet was re-rendered in
+# the same commit and the overlay was not, so AoS dealt four mats onto
+# a felt painted with five boxes at the five-mat pitch and not one of
+# them sat on its own space. test_setup.py compares this file with what
+# the script says now, which fails until make_template.py is re-run.
+#
+# BAT, AoS AND THE IMPOSTER ONLY. NAP's overlay is drawn from where a
+# setup put the cards rather than from a box list, so there is nothing
+# pure to sign.
+LAYOUT = {}
+
+
+def _sign(game, boxes):
+    """Record one game's boxes, rounded, in the order they are drawn."""
+    LAYOUT[game] = [[round(float(b.x), 3), round(float(b.z), 3),
+                     round(float(b.hw), 3), round(float(b.hd), 3)]
+                    for b in boxes.values()]
+
 # HOW BIG THE CHIP AND THE DIAL ARE DRAWN. Both are Custom_Tokens at
 # CHIP_SCALE, and both get the same ring. It is a constant rather than
 # two literals because BAT's Health label is now placed off the BOTTOM
@@ -273,6 +297,7 @@ def draw_bat(d, lua):
     they had come from. A mat that lies is worse than a mat with no
     labels on it.
     """
+    _sign("BAT", lua.globals().batBoxes())
     for b in lua.globals().batBoxes().values():
         card(d, float(b.x), float(b.z), float(b.hw), float(b.hd),
              PEN["snap"], 4)
@@ -444,6 +469,7 @@ def draw_aos(d, lua):
     they are on the card itself.
     """
     g = lua.globals()
+    _sign("AoS", g.aosBoxes())
     for b in g.aosBoxes().values():
         card(d, float(b.x), float(b.z), float(b.hw), float(b.hd),
              PEN["snap"], 4)
@@ -488,6 +514,7 @@ def draw_imp(d, lua):
     an Exhibit standing in front of you is a card you can read.
     """
     g = lua.globals()
+    _sign("IMP", g.impBoxes())
     for b in g.impBoxes().values():
         card(d, float(b.x), float(b.z), float(b.hw), float(b.hd),
              PEN["snap"], 4)
@@ -686,6 +713,10 @@ def main():
     # run out of its box, so asking for LABEL_PT is not the same as
     # getting it. This fails the build rather than shipping a picture
     # whose three box labels disagree by two points.
+    sig = os.path.join(OUT, "table_layout.json")
+    io.open(sig, "w", encoding="utf-8").write(
+        json.dumps(LAYOUT, indent=1, sort_keys=True) + "\n")
+    wrote.append(sig)
     sizes = sorted(set(pt for _, pt in DREW))
     assert len(sizes) == 1, "box labels came out at %r: %r" % (sizes, DREW)
     print("  %d box labels, all at %dpt" % (len(DREW), sizes[0]))

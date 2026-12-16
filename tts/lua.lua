@@ -3268,14 +3268,14 @@ function setupAoS()
     lim = deckOut('Limitations', {aosCol(AOS_LIMITS), 3, AOS_ROW1})
     if STATE.tier >= 2 then lim = merge(lim, deckOut('Corrupted Limitations', pad(2))) end
     if lim then lim.shuffle() end
-    -- THE FIVE MATS IN THEIR PRINTED ORDER, 1 to 5 left to right,
-    -- Jon's call 2026-11-30. spread() put them out in deck order,
-    -- which came out 5, 1, 2, 3, 4: it deals off the top from the
-    -- second space rightwards and leaves the deck's own last card
-    -- standing on the first. Numbered mats are the one row on this
-    -- felt where that is visible and wrong - every element must
-    -- receive a die, so the row is read along, and a player counting
-    -- 1 to 5 found the 5 at the near end.
+    -- THE MATS IN THEIR PRINTED ORDER, 1 to AOS_MATS left to right,
+    -- Jon's call 2026-11-30, when there were five of them. spread()
+    -- put them out in deck order, which came out 5, 1, 2, 3, 4: it
+    -- deals off the top from the second space rightwards and leaves
+    -- the deck's own last card standing on the first. Numbered mats
+    -- are the one row on this felt where that is visible and wrong -
+    -- every element must receive a die, so the row is read along, and
+    -- a player counting up found the last mat at the near end.
     --
     -- Dealt from the far end back for the reason takeNamed gives: the
     -- deck keeps its last card, so mat 1 is the one left standing.
@@ -3290,6 +3290,29 @@ function setupAoS()
       mats.setRotation(FACEUP)
       snapFirst(CARD_NAME['Element Mats'] or 'Element Mat',
                 aosMid(1, AOS_MATS), AOS_ROW3, FACEUP)
+      -- AND LOCKED ONCE THEY HAVE LANDED, Jon's call 2026-12-16, for
+      -- NAP's reason the other way round. The Time Slots are locked
+      -- because nothing is ever put ON them; these are locked because
+      -- everything is. Every die this game allocates is dropped onto a
+      -- mat, a card under a falling die slides, and a mat that has slid
+      -- carries its dice off the element they were allocated to - which
+      -- is the one thing on this table a player cannot reconstruct by
+      -- looking, because the dice say how many and the mat says which.
+      --
+      -- SAFE TO BAG. clearBoxes unlocks what it finds before putHome
+      -- and Pack up's post() unlocks before every put, so a locked mat
+      -- still goes home; the Time Slots have relied on both since they
+      -- were locked.
+      --
+      -- 0.9s RATHER THAN NOW, the same wait NAP uses: snapFirst
+      -- re-places mat 1 four frames from here.
+      local label = CARD_NAME['Element Mats'] or 'Element Mat'
+      Wait.time(function()
+        for _, o in ipairs(getAllObjects()) do
+          local n = o.getName() or ''
+          if n ~= '' and n:sub(1, #label) == label then o.setLock(true) end
+        end
+      end, 0.9)
     end
   end)
   -- THE ASSEMBLY OFFER. Five of the eight since 2026-12-15, design side

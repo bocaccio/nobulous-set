@@ -1901,6 +1901,46 @@ def overlay_assertions():
              [])
 
 
+def overlay_current_assertions():
+    """THE PICTURE ON THE FELT IS NOT REDRAWN BY THE BUILD.
+
+    build_mod.py FINDS images/<game>_Table_<hash>.jpg rather than
+    drawing it, so a layout constant can move, every other check in
+    this repository pass, and the table still show the old picture.
+    It happened on 2026-12-16: the fifth element mat was dropped, the
+    card sheet was re-rendered in the same commit, the overlay was
+    not, and AoS dealt four mats onto a felt painted with five boxes
+    at the five-mat pitch - so not one mat sat on its own space, and
+    there was a fifth box nothing could ever land in.
+
+    make_template.py writes the geometry it drew into
+    templates/table_layout.json beside the picture. This compares it
+    with what the script says NOW. It is a number rather than a name,
+    so no rename can satisfy it; re-run tts/make_template.py and the
+    two agree again.
+
+    NAP IS NOT HERE. Its overlay is drawn from where a setup put the
+    cards rather than from a box list, so there is nothing pure to
+    sign. The other three are painted from *Boxes() alone.
+    """
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        "templates", "table_layout.json")
+    want("make_template.py has written templates/table_layout.json",
+         os.path.exists(path), True)
+    if not os.path.exists(path):
+        return
+    saved = json.loads(io.open(path, encoding="utf-8").read())
+    w, g = start("Standard", 3, Panel())
+    for game, boxes in (("BAT", g.batBoxes), ("AoS", g.aosBoxes),
+                        ("IMP", g.impBoxes)):
+        live = [[round(float(b.x), 3), round(float(b.z), 3),
+                 round(float(b.hw), 3), round(float(b.hd), 3)]
+                for b in boxes().values()]
+        want("the %s overlay in images/ was drawn from the layout the"
+             " script has now - if not, re-run tts/make_template.py" % game,
+             live, saved.get(game))
+
+
 # A POSITION THE SCRIPT WILL READ AS ONE. batOnRat and batBanishedHas
 # are asked about a point rather than about an object, and they reach
 # for p.x and p.z - which a Python dict does not answer to. This does.
@@ -2380,6 +2420,23 @@ def aos_assertions():
          sorted(set(round(o.pos[2], 2) for o in w.table.values()
                     if o.name.startswith("Element Mat"))),
          [round(float(g.AOS_ROW3), 2)])
+    # NAILED DOWN, because every die in this game is dropped onto one.
+    # THE FIRST OF THEM IS THE DECK OBJECT, still carrying the deck's
+    # own name after collapsing to one card, which is why the lock is
+    # taken on the prefix and counted rather than named.
+    _m = [o for o in w.table.values() if o.name.startswith("Element Mat")]
+    want("...and every one of them is locked",
+         (len(_m), sorted(set(o.locked for o in _m))),
+         (int(g.AOS_MATS), [True]))
+    # AND NOTHING ELSE AoS DEALS IS. An Assembly is turned over by hand
+    # when it is built and a locked card cannot be picked up, so the
+    # lock going wide would take the finale with it. The books are
+    # furniture, like NAP's.
+    want("...and nothing else AoS deals is",
+         sorted(o.name for o in w.table.values()
+                if o.locked and not o.name.startswith("Element Mat")
+                and not o.name.endswith(" Rules")
+                and not o.name.endswith("Table")), [])
     want("AoS prints nothing in red", w.errors[:2], [])
 
 
@@ -4927,6 +4984,7 @@ def main():
     round_trip_assertions()
     in_the_bag_assertions()
     overlay_assertions()
+    overlay_current_assertions()
     bat_assertions()
     aos_assertions()
     chip_face_assertions()

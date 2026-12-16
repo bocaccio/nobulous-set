@@ -403,6 +403,33 @@ expires.
 
 ## 9. Things that will look like bugs and are not
 
+- **THE FOUR AoS ELEMENT MATS CANNOT BE PICKED UP, SINCE 2026-12-16, AND
+  THAT IS THE POINT.** They are locked once they land, the way NAP's
+  Time Slots are, for the reason the other way round: the Time Slots are
+  locked because nothing is ever put on them, the mats because
+  everything is. Every die AoS allocates is dropped onto a mat, a card
+  under a falling die slides, and a mat that has slid carries its dice
+  off the element they were allocated to - which is the one thing on
+  that table a player cannot reconstruct by looking, because the dice
+  say how many and the mat says which. Pack up and `clearBoxes` both
+  unlock what they bag, so a locked mat still goes home.
+
+- **THE TABLE OVERLAY IS NOT REDRAWN BY THE BUILD, AND IT SHIPPED STALE
+  ONCE (2026-12-16).** `build_mod.py` FINDS `images/<game>_Table_<hash>.jpg`
+  rather than drawing it, so when the fifth element mat was dropped in
+  `05bf52e` the card sheet was re-rendered in that commit and the
+  overlay was not: AoS dealt four mats onto a felt painted with five
+  boxes at the five-mat pitch, so not one mat sat on its own space and
+  there was a fifth box nothing could ever land in. Every check in the
+  repository passed. **Run `python tts/make_template.py` in the same
+  change as any move to a layout constant in `lua.lua`.**
+  - `make_template.py` now writes `tts/templates/table_layout.json`, the
+    geometry it drew, and `test_setup.py` compares it with what the
+    script says now - so the stale overlay fails by name instead of
+    reaching the table. BAT, AoS and the Imposter only: NAP's overlay is
+    drawn from where a setup put the cards, so there is nothing pure to
+    sign.
+
 - **`check_app_sync.py` FAILS ON PURPOSE, ONE CHECK, SINCE 2026-12-16, AND
   IT IS NOT A BUG TO FIX IN THE CHECK.** "...and the target's Standard rung
   is still inside the community band" reports that BAT's Standard is
@@ -439,9 +466,17 @@ expires.
     row is one nothing else can produce. The new row got a new file,
     `simulation/batpeg_r55.txt`, which also carries the matched control.
     Re-place the target again and do the same: a new file, never that one.
-  - **WHICH WAY IT CLOSES IS STILL OPEN.** Either NAP and AoS come down to
-    BAT, or BAT goes back up to them. The band failure above is the
-    strongest single argument for the second, and nothing has been done.
+  - **WHICH WAY IT CLOSES IS STILL OPEN, AND JON HELD IT THE SAME DAY.**
+    Either NAP and AoS come down to BAT, or BAT goes back up to them. The
+    band failure above is the strongest single argument for the second.
+    Asked which way, Jon said **"Don't retune anything for now"** on
+    2026-12-16, so the answer is neither yet: the three ladders and every
+    dial behind them stay exactly where they are, and the band check goes
+    on failing by design. DO NOT CLEAR THAT FAILURE BY TUNING. A failing
+    check is the cheap reminder that the call is open; silencing it with a
+    dial move nobody asked for would spend the one argument in this
+    decision that is external to the repository. Re-open it only when Jon
+    does.
 
 
 - **A COVERAGE CLAIM THAT CANNOT FAIL PASSED FOR SIX WEEKS WHILE THE CARD
