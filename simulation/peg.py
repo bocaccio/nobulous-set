@@ -299,7 +299,43 @@ LADDERS = {
     # has learnt the set. That is the arithmetic minimum and not a choice,
     # and it costs an experienced player nothing further: since the backs
     # were re-coloured all eight base fronts already named their card.
-    "AoS": ((68.0, 50.8, 39.1, 24.8), "simulation/aosgrid.txt",
+    # A REQUIRED-COLOUR SHORTFALL FAILS THE WHOLE STAGE, 2026-12-15, and
+    # this row is a BUG FIX rather than a design change - the rulebook has
+    # always printed it. rules/aos.html on the finale: "Every element
+    # carries a required color ... If you cannot supply one, lose 1 Health
+    # as usual and EVERY ELEMENT IN THAT STAGE COUNTS AS FAILED." The model
+    # returned a flat 1 from that branch whatever deck it was in, which is
+    # right for an ordinary Program and wrong for a finale stage, and it
+    # fires on 3.57% of them. See FINALE_REQ_FAILS_STAGE in aos.py; set it
+    # False to reproduce any AoS figure published before this date.
+    #   SO EVERY AoS LADDER BEFORE TODAY WAS OPTIMISTIC, by 1.7 at Easy,
+    # 1.0 at Standard, 0.9 at Hard and 0.5 at Nobulous. Not by much, and
+    # for a reason worth writing down: a shortfall already costs 1 Health
+    # out of a starting 2 and already spends one of the two failures the
+    # finale forgives, so the games it mis-scored were overwhelmingly lost
+    # either way. The mis-scoring was real and concentrated almost entirely
+    # on games that were going to lose.
+    #   IT COST THIS ROW MOST OF ITS HEADROOM. |off| 1.78 -> 2.05 against a
+    # bar of 2.1, so AoS now clears it by five hundredths. shape 6.10 ->
+    # 7.30 with the floor rising to meet it, so the family is still ON its
+    # floor and over_budget() is still empty - Easy falling 1.7 against
+    # Nobulous's 0.5 shortened the span 43.2 -> 42.0, and a shorter span IS
+    # a higher floor. Standard 49.8% stays in band.
+    #   AND IT NEARLY COST AoS ITS PLACE as the tighter of the two shipped
+    # families: 2.05 against NAP's 2.20, a margin of 0.15 where it was 0.42
+    # this morning. batrev.py's refusal is written against AoS as the
+    # tighter one, and that sentence now rests on 0.15.
+    #   DATED 2026-12-15 THROUGHOUT, WHICH IS WHEN THE BUG WAS FOUND AND
+    # FIXED AND WHEN THIS GRID WAS STARTED; it ran 4,704s and finished after
+    # midnight, so git will date the commit 2026-12-16. The other dates in
+    # this block are the day of the change, as everywhere else in the file.
+    #   MEASURED AT 120,000 GAMES A CELL, forecast at 72,000
+    # first: the forecast said 66.2 / 49.9 / 38.2 / 24.5 and the grid says
+    # 66.3 / 49.8 / 38.2 / 24.3. A SINGLE CELL SAID THE OPPOSITE - one
+    # Technician at one seed over 3,000 games read +0.10, the wrong sign,
+    # and very nearly closed this as harmless. Rank with a cheap sweep;
+    # never place with one.
+    "AoS": ((66.3, 49.8, 38.2, 24.3), "simulation/aosgrid.txt",
             "20,000 games a TECHNICIAN a cell - six of them, so 120,000 "
             "games - overall"),
 }
@@ -372,13 +408,19 @@ DELIBERATE = {
                      "2026-11-27. Jon's ruling is that Specialized AND "
                      "Unstable deal at all four rungs; 4/6/0/0 reads +0.0 "
                      "- dead on - and deals no Unstable Program at all, so "
-                     "it was refused and 5/2/3/0 ships at -4.1. Recorded "
+                     "it was refused and 5/2/3/0 ships at -4.1. BOTH FIGURES ARE "
+                     "THE 2026-11-27 PAIR, measured against each other the "
+                     "day the ruling was made; this rung reads -4.2 today, "
+                     "and the refused cell has not been re-measured since, so "
+                     "do not read the gap between them off two dates. "
+                     "Recorded "
                      "here on 2026-12-01, when the shape question closed "
                      "and these two ends became the family's only "
                      "remaining gaps. simulation/aosclass.txt.",
     ("AoS", "Nobulous"): "THE SAME RULING, the same day: 0/3/0/7 reads "
                      "+0.6 and deals no Unstable Program, so 0/2/3/5 "
-                     "ships at +3.4. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
+                     "ships at +3.4 - again the 2026-11-27 pair, and this "
+                     "rung reads +3.1 today. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
                      "SHAPE FLOOR AT ALL rather than 0 - they set the "
                      "span short of the target's 49.3, and "
                      "shape_floor() is exactly that shortfall. THIS NOTE "

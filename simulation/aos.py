@@ -21,8 +21,8 @@ handed over measures 2.7% at Standard where the AoS it replaced measured
 gets shorter and worse every time one lands. It is exactly SIX since
 2026-12-09, when the fronts went flat - every Assembly asks two Programs,
 so the build load stopped depending on which three you picked. simulation/aosdeadline.py is
-the measurement and prices each lever; ROUNDS, BUILD_TARGET, FINALE_ALLOWED
-and KEEP_INSTALLED are the dials.
+the measurement and prices each lever; ROUNDS, BUILD_TARGET, FINALE_ALLOWED,
+FINALE_RECOVERY, FINALE_ESCALATION and KEEP_INSTALLED are the dials.
 
 UNIFORM FRONTS, 2026-12-09. Every Assembly asks TWO Programs and the
 finale forgives TWO failed elements. The slot count was forecasting the
@@ -223,6 +223,107 @@ FINALE_ALLOWED = 2
 # FINALE_ALLOWED = 1 and restore_big_fronts() to reproduce an older
 # figure; on its own it would price a rule nothing ever played.
 FINALE_CAT_COSTS_HP = True
+
+# WHAT RECOVERY LANDS BETWEEN THE FINALE'S STAGES. Three readings:
+#
+#   "rec"       the flat REC refill, as it ships and as every published
+#               AoS figure was measured
+#   "none"      no Recovery at all between stages
+#   "elements"  one die per ELEMENT of the stage just run, so 2 or 3,
+#               and NOT capped by REC - which is the sharp end of it,
+#               because it nullifies the +1 REC Program Reward inside
+#               the finale and makes a 2-element stage refill less than
+#               a 3-element one
+#
+# Jon asked for "none" and then for "elements" on 2026-12-15; both are
+# measured in simulation/aosfinale.txt. Leave it at "rec" to reproduce a
+# published row.
+#
+# rules/aos.html: "Recover after the last construction run, and again
+# between stages." That second clause is what resets the pool twice
+# inside the finale, and it is the whole reason a finale of 18 to 22
+# successes is reachable at all - the entire 17-die pool rolled ONCE is
+# worth 13.17 expected successes, so one allocation across all nine
+# elements could not reach even the easiest trio.
+#
+# SET IT False AND THE THREE STAGES SHARE ONE DEPLETING POOL. Exhausted
+# dice already persist across Programs - self.exhausted is cleared only
+# in __init__ - so suppressing the refill is the whole of the change: a
+# die burnt in stage 1 is still gone in stage 3. That is "one monster
+# Program" in substance without touching a single printed Target, which
+# is what Jon asked to have measured on 2026-12-15.
+#
+# IT SUPPRESSES THE FLAT REC AND NOTHING ELSE. Optimal Implementation's
+# "recover 2 exhausted dice" is a printed ELEMENT result inside a stage,
+# not a Recovery between Programs, and the Debugger's dbg_rec / dbg_clean
+# are printed abilities; all three still pay. Only the rulebook's own
+# between-Program refill is withheld, which is the sentence under test.
+#
+# The recovery after the LAST CONSTRUCTION RUN is untouched: run_program
+# applies the refill at its own end, so that one lands on the last
+# construction Program and never reaches this branch.
+FINALE_RECOVERY = "rec"
+FINALE_RECOVERY_MODES = ("rec", "none", "elements")
+
+# THE FINALE ESCALATES WITH THE DAMAGE YOU BUILT IT OUT OF. Jon's idea,
+# 2026-12-15: every OVERHEATED Program installed in an Assembly raises a
+# Target on the Advanced Program its back becomes.
+#
+# WHY IT IS THE RIGHT SHAPE WHERE THE RECOVERY DIALS ARE NOT. Measured the
+# same day: a finale stage is entered with ~16 dice available against a
+# Target+1 cap that lets only ~9 be placed, so the CAP binds and the pool
+# does not. Taking dice away (FINALE_RECOVERY) moves ~2 against a ~7-dice
+# surplus and barely registers; lowering Targets lowers the cap and makes
+# the surplus WORSE. Raising a Target raises the cap, which is the only
+# move that lets the idle dice be spent and so is the only one that can
+# make "2 or 3 dice on a Target of 3" a question again.
+#
+# THE FUEL IS THERE: Overheated cards among the six installed run 2.40 at
+# Easy, 3.21 at Standard, 3.53 at Hard and 4.14 at Nobulous, and almost
+# every game has between 2 and 5 - see simulation/aosfinale.txt. Note what
+# that gradient does: the penalty is heaviest where the game is already
+# hardest, so this STEEPENS the ladder rather than translating it.
+#
+#   "off"         as it ships; no published figure moves
+#   "first"       Jon's literal version - the whole count onto the FIRST
+#                 element of every stage. At Standard that is +3.21 on one
+#                 element, taking it from Target ~2.6 to ~5.8 with a cap of
+#                 ~7 dice, which needs 6 successes from 7 dice three times
+#                 over against a finale that forgives two. Expect it to be
+#                 lethal; it is measured because it is the stated idea.
+#   "spread"      the same count, round-robin across the stage's elements
+#   "own"         only the Overheated cards in THAT Assembly's own slots,
+#                 onto its first element. Self-limiting at +2, because an
+#                 Assembly has two Build slots, and it ties the consequence
+#                 to the card that caused it.
+#   "own_spread"  per-Assembly, spread across its elements
+#
+# FINALE_ESCALATION_PER is a DIVISOR - 2 prices the move at "+1 per two
+# Overheated installs". FINALE_ESCALATION_CAP caps the total rise on one
+# stage, or None for no cap.
+# WHETHER A REQUIRED-COLOUR SHORTFALL FAILS THE WHOLE STAGE, which is what
+# rules/aos.html prints for the finale: "Every element carries a required
+# color ... If you cannot supply one, lose 1 Health as usual and EVERY
+# ELEMENT IN THAT STAGE COUNTS AS FAILED."
+#
+# THE MODEL CHARGED ONE FAILURE, NOT THE STAGE, until 2026-12-15 - the
+# shortfall branch returns a flat 1 whatever deck it is in, which is right
+# for an ordinary Program ("treat the Program as failed for Regulated/
+# Overheated progression") and wrong for a finale stage. It fires on 3.57%
+# of finale stages as the game ships, charging 251 failures where the rules
+# charge 637 at Standard, so EVERY PUBLISHED AoS FIGURE BEFORE THAT DATE IS
+# OPTIMISTIC. Set it False to reproduce one.
+#
+# It matters most to anything that starves the pool of a COLOUR: the
+# shortfall rate trebles to 10.8% under FINALE_RECOVERY "none", which is
+# most of why that arm measured -7.4 at Standard.
+FINALE_REQ_FAILS_STAGE = True
+
+FINALE_ESCALATION = "off"
+FINALE_ESCALATION_MODES = ("off", "first", "spread", "own", "own_spread")
+FINALE_ESCALATION_PER = 1
+FINALE_ESCALATION_CAP = None
+
 KEEP_INSTALLED = False
 
 ELEMENT_COUNTS = {
@@ -1613,6 +1714,17 @@ class Game(object):
         # slot -> the Program id installed in it, or None.
         self.slots = {ix: [None] * len(ALL_ASSEMBLIES[ix][1])
                       for ix in self.offer}
+        # WHETHER THE CARD IN THAT SLOT IS ON ITS OVERHEATED FACE. The model
+        # used to discard this: install() is called straight off the run and
+        # prog["status"] = "overheated" only happens in the branch where the
+        # install did NOT happen, so a Program that failed an element and was
+        # installed was never marked at all. rules/aos.html is explicit that
+        # it should be - "one failed element costs you the Reward and flips
+        # the card to Overheated, and it may still be installed" - and
+        # nothing read an installed card's face, so the loss was invisible
+        # until FINALE_ESCALATION made it load-bearing.
+        self.slots_over = {ix: [False] * len(ALL_ASSEMBLIES[ix][1])
+                           for ix in self.offer}
         self.plan = choose_trio(self.offer, self.programs, self.rng)
         self.returning = []
         self.finale_failed = 0
@@ -1916,6 +2028,35 @@ class Game(object):
             return len(self.available) < sum(targets)
         return False
 
+    def escalation(self, pid, n):
+        """Target rise on this finale stage, from the Overheated installs.
+
+        Returns one increment per element. See FINALE_ESCALATION for the
+        readings and for why raising a Target is the only move that reaches
+        the finale's actual constraint, which is the Target+1 cap and not
+        the size of the pool.
+        """
+        if FINALE_ESCALATION == "off":
+            return [0] * n
+        assert FINALE_ESCALATION in FINALE_ESCALATION_MODES, FINALE_ESCALATION
+        if FINALE_ESCALATION in ("own", "own_spread"):
+            k = sum(1 for v in self.slots_over.get(pid, ()) if v)
+        else:
+            # Every Assembly that was BUILT - an unbuilt one has no card in
+            # any slot, so its row is all False and adds nothing.
+            k = sum(1 for cells in self.slots_over.values()
+                    for v in cells if v)
+        k //= max(1, FINALE_ESCALATION_PER)
+        if FINALE_ESCALATION_CAP is not None:
+            k = min(k, FINALE_ESCALATION_CAP)
+        out = [0] * n
+        if FINALE_ESCALATION in ("first", "own"):
+            out[0] = k
+        else:
+            for i in range(k):
+                out[i % n] += 1
+        return out
+
     def sacrifice_allocate(self, targets, locked=None):
         """Give up one element deliberately and spend its dice elsewhere.
 
@@ -2106,7 +2247,20 @@ class Game(object):
         return sum(self.element_values(index, dice))
 
     def run_program(self, deck, pid, face, slot=None, allow_dump=True):
+        # DID THIS CALL ALREADY CHARGE THE CATASTROPHIC FAILURE'S HEALTH?
+        # The finale loop used to infer it from "failed < 2", which held
+        # only while the early returns below could never report two. The
+        # required-colour shortfall now can, so the answer is recorded
+        # rather than deduced - an inference that is true by coincidence is
+        # the same trap as a check a rename can satisfy.
+        self._cat_charged = False
         targets = [t + TARGET_DELTA for t in self.targets_for(deck, pid, face)]
+        if deck == "Advanced" and FINALE_ESCALATION != "off":
+            # pid IS the Assembly index in the finale - built() returns the
+            # offer's indices and the finale loop walks them - so escalation
+            # can read that Assembly's own slots.
+            targets = [t + b for t, b
+                       in zip(targets, self.escalation(pid, len(targets)))]
 
         if allow_dump and self.want_abandon(deck, targets):
             # Declared before the roll: pay in Health, and the card is gone.
@@ -2213,6 +2367,12 @@ class Game(object):
                 self.hp -= 1
                 self.completed += 1
                 REQ_SHORT[0] += 1
+                if deck == "Advanced" and FINALE_REQ_FAILS_STAGE:
+                    # "every element in that stage counts as failed". No
+                    # dice were rolled, so the exhaust-2-misses save cannot
+                    # reach it either - the rulebook asks for "misses still
+                    # showing" and there are none.
+                    return len(targets)
                 return 1        # one failure: flips Regulated, no Catastrophic
 
         if self.tech == "optimize" and targets:
@@ -2247,6 +2407,15 @@ class Game(object):
         misses_on_failed = 0   # misses available to negate a Catastrophic
         leaked = 0
         recovery = max(0, self.rec + RECOVERY_DELTA)   # plus the Optimal bonus
+        if deck == "Advanced" and FINALE_RECOVERY != "rec":
+            # See FINALE_RECOVERY. Set HERE rather than adjusted at the end,
+            # so the bonuses added below are the only other thing that can
+            # refill a die inside the finale and the flat REC never enters
+            # the sum at all. len(targets) is this stage's element count -
+            # targets carries one entry per element - so "elements" refills
+            # 2 on a two-element back and 3 on a three-element one.
+            assert FINALE_RECOVERY in FINALE_RECOVERY_MODES, FINALE_RECOVERY
+            recovery = len(targets) if FINALE_RECOVERY == "elements" else 0
         used_debug = used_optimize = False
         carry = 0              # link: a surplus success held for a later element
         link_spent = cache_spent = analyse_spent = save2_spent = False
@@ -2570,6 +2739,10 @@ class Game(object):
         for _ in range(min(recovery, len(self.exhausted))):
             self.available.append(self.exhausted.pop())
         if failed >= 2:
+            # Charged or negated, the Catastrophic is RESOLVED here; the
+            # negate rule buys off the Health and the finale must not then
+            # charge it again.
+            self._cat_charged = True
             if NEGATE_STATS is not None:
                 NEGATE_STATS[min(misses_on_failed, 9)] += 1
             if (MISSES_TO_NEGATE
@@ -2713,7 +2886,7 @@ class Game(object):
                 while worst in self.lim_queue:
                     self.lim_queue.remove(worst)
 
-    def install(self, prog):
+    def install(self, prog, over=False):
         """Put a cleanly-run Program into a Build slot, if one takes it.
 
         ONE SLOT AND ONE COLOUR, chosen now from the Program's printed
@@ -2757,6 +2930,7 @@ class Game(object):
             return False
         _, ix, k = best
         self.slots[ix][k] = prog["id"]
+        self.slots_over[ix][k] = bool(over)
         if not KEEP_INSTALLED:
             prog["status"] = "installed"
         self.installed += 1
@@ -2851,7 +3025,10 @@ class Game(object):
             _ok = (failed == 0 if INSTALL_REQUIRES == "clean"
                    else failed <= 1 if INSTALL_REQUIRES == "nocat"
                    else failed >= 0)
-            if _ok and self.install(prog):
+            # ON ITS OVERHEATED FACE if it RAN on that face, or if this run
+            # failed an element and so flipped it - see slots_over.
+            _over = face == "back" or failed >= 1
+            if _ok and self.install(prog, _over):
                 if len(self.built()) >= BUILD_TARGET:
                     break           # the last Assembly ends the rounds at once
                 continue
@@ -2944,7 +3121,7 @@ class Game(object):
             if (FINALE_CAT_COSTS_HP and not self._finale_cat
                     and self.finale_failed >= 2):
                 self._finale_cat = True
-                if failed < 2:
+                if not self._cat_charged:
                     self.hp -= 1
                     if self.hp <= 0:
                         return False

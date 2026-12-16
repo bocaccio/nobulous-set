@@ -1,3 +1,80 @@
+A REQUIRED-COLOUR SHORTFALL FAILS THE WHOLE FINALE STAGE, 2026-12-15.  A BUG
+FIX, not a design change: rules/aos.html has always printed it.  "Every
+element carries a required color ... If you cannot supply one, lose 1 Health
+as usual and EVERY ELEMENT IN THAT STAGE COUNTS AS FAILED."  simulation/aos.py
+returned a flat 1 from that branch whatever deck it was in - right for an
+ordinary Program, where the rulebook asks only that it be "treated as failed
+for Regulated/Overheated progression", and wrong for a finale stage.  It
+fires on 3.57% of finale stages as the game ships.  FINALE_REQ_FAILS_STAGE
+= False reproduces any AoS figure published before this date.
+
+  rung        solo    was    change
+  Easy       66.3%  68.0%     -1.7
+  Standard   49.8%  50.8%     -1.0
+  Hard       38.2%  39.1%     -0.9
+  Nobulous   24.3%  24.8%     -0.5
+
+SO EVERY AoS LADDER BEFORE TODAY WAS OPTIMISTIC, and by less than the rule
+suggests it should be.  A shortfall already costs 1 Health out of a starting
+2 and already spends one of the two failures the finale forgives, so a game
+that hits one is usually lost whichever way it is scored; the mis-scoring was
+concentrated almost entirely on games that were going to lose anyway.
+
+IT COST THE ROW MOST OF ITS HEADROOM.  |off| 1.78 -> 2.05 against a bar of
+2.1, which AoS now clears by five hundredths; shape 6.10 -> 7.30 with the
+floor rising to meet it, so the family is still ON its floor and
+over_budget() is still empty.  Easy falling 1.7 against Nobulous's 0.5
+shortened the span 43.2 -> 42.0, and a shorter span IS a higher floor.  It
+also nearly cost AoS its place as the tighter of the two shipped families:
+2.05 against NAP's 2.20, a margin of 0.15 where it was 0.42 this morning.
+
+AND THE ENGINEER WENT FURTHER OUT.  45.4% at Standard, 1.6 below the band,
+where it was 46.5% and 0.5 below; the spread widened 7.5 -> 7.2 at the top
+but the floor dropped.  The Engineer's Redundancy raises an element's cap to
+Target + 2, which is dice spent against a cap that was never binding, so it
+buys the least of the six from a finale and loses the most when one ends
+early.  It was already the weakest Technician and this did not help it.
+
+A SINGLE CELL SAID THE OPPOSITE.  One Technician at one seed over 3,000
+games read +0.10 - the wrong sign - and very nearly closed this as harmless.
+The 72,000-game forecast said 66.2 / 49.9 / 38.2 / 24.5 and the grid below
+says 66.3 / 49.8 / 38.2 / 24.3.  Rank with a cheap sweep; never place with
+one.
+
+AoS  Automaton of Shale - the whole grid, one run.
+20000 games per Technician per cell, mean of the six, seed 20 - so 120000 games
+a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2.
+
+  difficulty = the Routine/Specialized/Unstable/Volatile mix
+
+                               no NRJ    Tier I   Tier II  Tier III  deal-again
+  Easy  5/2/3/0                  66.3%     55.3%     51.4%     53.5%       25.7%
+  Standard  1/4/5/0              49.8%     37.1%     33.4%     35.1%        6.0%
+  Hard  0/4/4/2                  38.2%     26.0%     23.4%     24.5%        8.0%
+  Nobulous  0/2/3/5              24.3%     15.0%     13.0%     13.7%       25.6%
+
+  target          70.5%     50.4%     38.5%     21.2%   simulation/peg.py, BAT's great third, normal wake
+  off             -4.2      -0.6      -0.3      +3.1 
+  steps           16.4      11.6      14.0    target steps 20.1 / 11.9 / 17.3
+  Standard against the community band: 49.8% (in band)
+  the solo ladder is monotone, which is the one shape it must have.
+
+  EVERY TECHNICIAN AT STANDARD, 20000 games each.
+    architect     52.6%   in band
+    debugger      52.5%   in band
+    optimizer     49.7%   in band
+    engineer      45.4%   1.6 below
+    operator      51.2%   in band
+    compiler      47.7%   in band
+                   7.2    spread, 45.4 to 52.6
+
+  Finished in 4704s.
+
+======================================================================
+EVERYTHING BELOW PREDATES THE REQUIRED-COLOUR FIX and was measured with a
+finale stage that charged one failure for a shortfall instead of all of
+its elements.  FINALE_REQ_FAILS_STAGE = False puts that back.
+
 SIX BUILD PAIRINGS, 2026-12-15.  The FRONT side of the Assembly cards was
 re-paired hours after the backs were, so that all six pairings of two
 colours are now some Assembly's Build design.  EXACTLY TWO CARDS MOVED -

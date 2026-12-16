@@ -1261,6 +1261,45 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
+- **A REQUIRED-COLOUR SHORTFALL NOW FAILS THE WHOLE FINALE STAGE, AND EVERY
+  AoS LADDER BEFORE 2026-12-15 WAS OPTIMISTIC.** `rules/aos.html` has always
+  printed it - "If you cannot supply one, lose 1 Health as usual and every
+  element in that stage counts as failed" - and `simulation/aos.py` returned
+  a flat 1 from that branch whatever deck it was in. Right for an ordinary
+  Program, wrong for a finale stage, and it fires on 3.57% of them. The
+  published ladder is now 66.3 / 49.8 / 38.2 / 24.3; `FINALE_REQ_FAILS_STAGE
+  = False` reproduces any figure from before that date.
+  - **IT COST THE ROW MOST OF ITS HEADROOM.** |off| 1.78 to 2.05 against a
+    bar of 2.1, so AoS clears it by five hundredths. shape 6.10 to 7.30 with
+    the floor rising with it, so the family is still on its floor and
+    `over_budget()` is still empty - Easy fell 1.7 against Nobulous's 0.5,
+    which shortened the span, and a shorter span IS a higher floor. It also
+    nearly cost AoS its place as the tighter of the two shipped families:
+    2.05 against NAP's 2.20, a margin of 0.15 where it was 0.42 that
+    morning. `batrev.py`'s refusal is written against AoS being the tighter,
+    so that sentence now rests on 0.15 and names the figure.
+  - **A SINGLE CELL SAID THE OPPOSITE, AND NEARLY CLOSED IT AS HARMLESS.**
+    One Technician at one seed over 3,000 games read +0.10 - the wrong sign.
+    The 72,000-game forecast said 66.2 / 49.9 / 38.2 / 24.5 and the full grid
+    said 66.3 / 49.8 / 38.2 / 24.3. Rank with a cheap sweep; never place with
+    one, and do not reason about a bug's size from a sample that small.
+  - **THE PRINTED VALUE IN `batrev.py` IS 2.1 AND 2.0 WOULD FAIL THE CHECK.**
+    `check_app_sync.py` compares the printed figure against what `peg.py`
+    computes with a tolerance of 0.05, and the real value is 2.05 - which
+    lands as 2.0500000000000007, so the gap to 2.0 is a hair OVER the
+    tolerance and the gap to 2.1 is a hair under. It is the reverse of what
+    rounding half upward suggests. Test which value passes rather than
+    deducing it; this one was deduced wrongly first.
+  - **THE FIX CAME OUT OF A DESIGN INVESTIGATION, NOT A CHECK.** Nothing in
+    the repository was looking for it. It surfaced while measuring why
+    `FINALE_RECOVERY = "none"` cost 7.4 points at Standard, which turned out
+    to be required-colour starvation: the shortfall rate trebles to 10.8% of
+    stages when the between-stage Recovery is removed. Under that dial the
+    difference between charging one failure and charging the stage is the
+    difference between a hard finale and an unplayable one, so the bug would
+    have become load-bearing the moment anything starved the pool of a
+    colour.
+
 - **THE AoS PROGRAM DECK WAS DEALT FACE DOWN, WHICH MEANS EVERY PROGRAM
   STARTED OVERHEATED. FIXED 2026-12-15, reported from the table.** A
   Program is double-sided - Regulated one way, **Overheated** the other -

@@ -2813,7 +2813,7 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        both measures, so the refusal rests on an easier comparison
 #        than it did and not a harder one. AoS is still the tighter
 #        of the two and the sentence below is written against it.)
-#     shipped AoS                   |off| 1.8   shape 6.1   floor 6.1
+#     shipped AoS                   |off| 2.1   shape 7.3   floor 7.3
 #       (AoS re-measured 2026-12-09, flat fronts and a finale that
 #        forgives two: |off| 2.1 -> 1.9, and it left its floor, which
 #        it was the only family sitting on. RE-MEASURED 2026-12-15, the
@@ -2825,10 +2825,21 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        back ON its floor and the two measures now point opposite
 #        ways. Both of those moves are 0.2-point cell differences at
 #        one seed and the change was measured free before it shipped -
-#        see peg.py's AoS block. The refusal below rests on the hero
+#        see peg.py's AoS block.  RE-MEASURED A FOURTH TIME THE SAME
+#        DAY and this one is a BUG FIX, not a design change: a
+#        required-colour shortfall fails the whole finale stage, which
+#        rules/aos.html has always printed. |off| 1.8 -> 2.1 and shape
+#        6.3 -> 7.3 against a floor that rose with it, so AoS is still
+#        on its floor and has moved AWAY from the peg on both measures.
+#        THE SENTENCE BELOW CALLING AoS THE TIGHTER OF THE TWO IS NOW
+#        WORTH 0.15, not the 0.42 it was worth this morning - 2.05
+#        against NAP's 2.20. If NAP is ever re-measured upward by a
+#        fifth of a point the comparison inverts and this refusal rests
+#        on NAP instead, so check both before leaning on it. The refusal below rests on the hero
 #        beating BOTH shipped families on BOTH measures, and it still
-#        does: 1.5 and 3.1 against 1.8 and 6.3. ON LEVEL THAT IS AN
-#        EASIER COMPARISON THAN THE 1.6 IT REPLACED, so the refusal is
+#        does: 1.5 and 3.1 against 2.1 and 7.3. ON LEVEL THAT IS AN
+#        EASIER COMPARISON THAN THE 1.6 IT REPLACED, and the fix above
+#        made it easier again on BOTH measures, so the refusal is
 #        recorded as resting on shape, where the hero's margin is 3.2
 #        points and not 0.3. RE-MEASURED A THIRD TIME THE SAME DAY,
 #        the Build colours on the Assembly fronts re-paired so all six
