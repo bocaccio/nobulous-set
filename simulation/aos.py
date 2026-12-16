@@ -319,6 +319,121 @@ FINALE_RECOVERY_MODES = ("rec", "none", "elements")
 # most of why that arm measured -7.4 at Standard.
 FINALE_REQ_FAILS_STAGE = True
 
+# THE FINALE AS ONE ALLOCATION - Jon's first reading of it, 2026-12-15:
+# "I thought the three assemblies were all flipped at once to create one
+# 'monster' program to be completed." Both owners say staged today, and
+# rules/aos.html prints "reveal and resolve one stage at a time", so this
+# is a DESIGN PROPOSAL and not a reading of the printed game.
+#
+# WHY IT IS THE ONLY STRUCTURE THAT REACHES THE PROBLEM. Measured
+# 2026-12-15: a staged finale is entered with ~16 dice against a Target+1
+# cap that admits ~9, so no allocation decision exists. Nothing closes a
+# seven-die gap - removing the between-stage Recovery moves ~2, and the
+# escalation arms lift the cap to 11.9 at best while reading 32.5% at
+# Standard. Merging the stages multiplies the ELEMENT COUNT instead: nine
+# elements at Target 1 cap out at 18 against ~16 available, so the pool
+# binds everywhere and every element is a live "one die or two".
+#
+# AND IT INVERTS THE ARGUMENT AGAINST LOW TARGETS. Jon's objection - that
+# a Target of 1 or 2 is a dead decision next to committing 2 or 3 dice to
+# a Target of 3 - holds for a 2-element stage, where you can always cap
+# out and the Target value is the only tension there is. It does not carry
+# to nine elements, where the scarcity comes from the COUNT and a Target
+# of 1 is a real question because you cannot afford two dice everywhere.
+#
+# WHAT IT COSTS ELSEWHERE, and neither is modelled as a choice: three
+# Limitations become one, which is a straight gift, and one Strategy pool
+# covers nine elements instead of three covering two or three, which is
+# the reverse. Weigh the measured figure knowing both moved.
+FINALE_MODE = "stages"
+FINALE_MODES = ("stages", "monster")
+
+# HOW A MONSTER'S TARGETS COME OFF THE PRINTED BACKS. "printed" sums to
+# 18-22 against a pool worth 13.17 expected successes, so it is scored for
+# reference and not as a candidate.
+# IT APPLIES TO A STAGED FINALE TOO, which is what Jon's two decisions of
+# 2026-12-15 and 2026-12-16 need together: "go with minus 1" and "split it
+# into three parts with no recovery". Three parts at no Recovery read 38.1%
+# at Standard against a band floor of 47.0, so the structure cannot stand
+# at the printed Targets and a shift is the compensator.
+FINALE_TARGETS = "printed"
+FINALE_TARGET_MODES = ("printed", "minus1", "minus2", "half", "flat1",
+                       "flat2")
+
+# RED MAY FUND A REQUIRED-COLOUR DOT, in the finale only. NOT a printed
+# rule - rules/aos.html says red "can never satisfy a dot" - and it is
+# here because merging the stages makes the dots unfundable outright.
+# THREE OF THE 84 TRIOS DEMAND FIVE GREEN DICE AND THE POOL HOLDS FOUR:
+# Load Frame + Covert Sensor Array carry two green dots each, and any
+# third Assembly with a green dot - Traction Module, Sensor Array or
+# Drive Train - makes five. Those trios cannot be allocated at all, at any
+# Target, so a monster finale loses outright on 3.6% of trios by
+# construction and no Target change touches it. Nineteen more trios
+# demand exactly four of one colour, which is fundable only by spending
+# every die of it. choose_trio() reads the BUILD colours and not these
+# dots, so it does not steer away from them.
+#   This dial is the cheapest of the fixes to measure. The others are
+# real design changes: fewer dots on the three-element backs, or a
+# re-colouring of the nine so no trio can exceed four.
+FINALE_RED_FUNDS_DOT = False
+
+# EVERY DIE COMES BACK BEFORE THE FINALE. Not a printed rule either -
+# rules/aos.html gives the finale the ordinary "Recover after the last
+# construction run" and nothing more.
+#
+# WHY A MERGED FINALE NEEDS IT AND A STAGED ONE DOES NOT. Staged, a stage
+# funds 2 or 3 dots and recovers before the next, so the colour demand is
+# never more than a stage wide. Merged, all ~7 dots are funded at once out
+# of a pool that construction has thinned, and the shortfall branch fires
+# on 28.9% of finales - "cannot supply a required colour", which is not a
+# hard allocation but a finale that never gets allocated at all. Red
+# funding a dot halves it to 12.5% and is still a printed-rule change.
+# This is the alternative that leaves the colour rules alone: come to the
+# climax with the whole pool.
+FINALE_FULL_REFRESH = False
+
+# THE WHOLE MONSTER IS FACE UP, SO A PLAYER RESERVES COLOURS FOR IT. Jon's
+# design, 2026-12-16: turn all three Assembly backs over at once but resolve
+# them one part at a time, with no Recovery between - which keeps at most 3
+# elements on the table, so the 5 printed mats already cover it.
+#
+# WITHOUT THIS THE MODEL CANNOT PRICE THAT DESIGN AT ALL, and the gap sits
+# exactly where the damage is. Measured 2026-12-16, no Recovery between
+# parts: dice are NOT what runs out - 14.6 available against a cap-out of
+# 8.9, so every element still fills to its cap and the allocation still does
+# not bind. COLOURS run out. The pool cannot fund the dots on 5.7% of parts
+# against 1.5% with Recovery, and the shortfall branch fires on 10.8%
+# against 3.4%. The entire -10.3 at Standard is parts that are never played,
+# not parts that are hard.
+#   And colour starvation is precisely what seeing the later parts prevents:
+# a player who can read two green dots on part 3 does not spend their last
+# green on part 1. allocate() funds this part's dots and then fills
+# greedily, so it makes exactly the mistake the reveal exists to stop.
+#
+# WHAT IT DOES: holds back the colours the REMAINING parts' dots demand
+# before this part is allocated, then returns them once the plan is fixed -
+# the same mechanism `locked` already uses, and for the same reason. It is
+# foresight about COLOUR only. It is not lookahead about Targets, and a real
+# player has that too, so even with this on the figure is a floor.
+FINALE_FORESIGHT = False
+
+# THE SACRIFICE KNOWS THE FINALE'S FAILURE BUDGET. sacrifice_allocate took
+# no deck and read neither FINALE_ALLOWED nor finale_failed, so in the
+# finale it wrote off an element without knowing a failure there was one
+# of only two allowed and the third loses outright. It fires on 7.1% of
+# finale stages as the game ships and 16.5% with the between-stage
+# Recovery removed, so the blindness was cheap but real - and a monster
+# finale, where one allocation covers every element, is exactly where it
+# stops being cheap.
+#   IT DEFAULTS **OFF**, WHICH IS NOT AN ENDORSEMENT OF THE BLIND VERSION.
+# True is worth +2.0 at Standard, because declining a sacrifice the budget
+# cannot afford is simply better play and ALLOC_MODE is set to the best
+# line on purpose - so the published ladder UNDERSTATES skilled play by
+# about two points. It is off only so that turning it on stays a decision
+# with its own grid run, rather than riding in on an experiment that was
+# measuring something else. Turning it on is a republish.
+FINALE_SACRIFICE_AWARE = False
+
 FINALE_ESCALATION = "off"
 FINALE_ESCALATION_MODES = ("off", "first", "spread", "own", "own_spread")
 FINALE_ESCALATION_PER = 1
@@ -1013,6 +1128,29 @@ ARCH_HP_WEIGHT = 12.0
 #   COMMIT_MARGIN how many expected successes to throw past the requirement
 # ---------------------------------------------------------------------------
 DICE_ORDER = "strongest"
+
+
+def monster_target(t):
+    """One printed Advanced Target as a merged finale would print it.
+
+    See FINALE_TARGETS. The floor is 1 everywhere: an element with
+    a Target of 0 would be met by the die the allocation floor already
+    forces onto it, which is not a decision.
+    """
+    m = FINALE_TARGETS
+    if m == "printed":
+        return t
+    if m == "minus1":
+        return max(1, t - 1)
+    if m == "minus2":
+        return max(1, t - 2)
+    if m == "half":
+        return max(1, (t + 1) // 2)
+    if m == "flat1":
+        return 1
+    if m == "flat2":
+        return 2
+    raise AssertionError(m)
 
 
 def pick_order(seq, rng=None):
@@ -1725,6 +1863,15 @@ class Game(object):
         # until FINALE_ESCALATION made it load-bearing.
         self.slots_over = {ix: [False] * len(ALL_ASSEMBLIES[ix][1])
                            for ix in self.offer}
+        # THE MONSTER'S OWN TARGETS AND DOTS, or None for a staged finale.
+        # run_program looks an Advanced stage up by pid; a monster is three
+        # backs at once and belongs to no pid, so it is handed in rather
+        # than written into the module tables, which are shared across
+        # every game in a run.
+        self._adv_override = None
+        # Colours held back for the finale's later parts - see
+        # FINALE_FORESIGHT. A Counter, or None outside the finale.
+        self._finale_reserve = None
         self.plan = choose_trio(self.offer, self.programs, self.rng)
         self.returning = []
         self.finale_failed = 0
@@ -2057,7 +2204,7 @@ class Game(object):
                 out[i % n] += 1
         return out
 
-    def sacrifice_allocate(self, targets, locked=None):
+    def sacrifice_allocate(self, targets, locked=None, deck=None):
         """Give up one element deliberately and spend its dice elsewhere.
 
         The victim is the highest Target: the element that costs most to
@@ -2074,6 +2221,14 @@ class Game(object):
         # Filling every element to its cap costs this much.
         need = sum(t + 1 for t in targets)
         if ALLOC_MODE == "sacrifice_short" and len(pool) >= need:
+            return self.allocate(targets, locked)
+        if (FINALE_SACRIFICE_AWARE and deck == "Advanced"
+                and FINALE_ALLOWED is not None
+                and FINALE_ALLOWED - self.finale_failed < 2):
+            # A DELIBERATE FAILURE HERE SPENDS THE LAST ONE THE FINALE
+            # FORGIVES, and the next costs the game outright. Give up an
+            # element only while one is still left in hand afterwards;
+            # otherwise play it honestly and let the dice decide.
             return self.allocate(targets, locked)
         self.wide = set()           # allocate() owns the Engineer's widening
         plan = [list(x) for x in locked] if locked else [[] for _ in targets]
@@ -2255,6 +2410,10 @@ class Game(object):
         # the same trap as a check a rename can satisfy.
         self._cat_charged = False
         targets = [t + TARGET_DELTA for t in self.targets_for(deck, pid, face)]
+        if deck == "Advanced" and self._adv_override is not None:
+            targets = list(self._adv_override[0])
+        if deck == "Advanced" and FINALE_TARGETS != "printed":
+            targets = [monster_target(t) for t in targets]
         if deck == "Advanced" and FINALE_ESCALATION != "off":
             # pid IS the Assembly index in the finale - built() returns the
             # offer's indices and the finale loop walks them - so escalation
@@ -2347,6 +2506,8 @@ class Game(object):
         if REQUIRED_COLORS:
             REQ_TRIED[0] += 1
             dots = PROGRAM_REQS[deck][pid]
+            if deck == "Advanced" and self._adv_override is not None:
+                dots = self._adv_override[1]
             missing = False
             for i, color in enumerate(dots[:len(targets)]):
                 if not color:
@@ -2354,6 +2515,14 @@ class Game(object):
                 if color in self.available:
                     self.available.remove(color)
                     locked[i].append(color)
+                elif (FINALE_RED_FUNDS_DOT and deck == "Advanced"
+                      and "red" in self.available):
+                    # NOT the printed rule - see FINALE_RED_FUNDS_DOT. The
+                    # red die stands in for the missing colour, which is
+                    # the cheapest way to make a merged finale's dots
+                    # fundable at all.
+                    self.available.remove("red")
+                    locked[i].append("red")
                 else:
                     missing = True
                     break
@@ -2382,6 +2551,15 @@ class Game(object):
                 targets[worst] -= 1
         if self.bkd:
             self.spend_refill(targets)
+        _reserved = []
+        if self._finale_reserve and deck == "Advanced":
+            # Out of `available` so no allocator can spend them, exactly as
+            # the dot dice above are. Put back once the plan is fixed.
+            for _c, _n in self._finale_reserve.items():
+                for _ in range(_n):
+                    if _c in self.available:
+                        self.available.remove(_c)
+                        _reserved.append(_c)
         dumping = allow_dump and (
             ALLOC_MODE == "dump"
             or (ALLOC_MODE == "dump_hard" and deck in DUMP_DECKS))
@@ -2390,11 +2568,12 @@ class Game(object):
         elif ALLOC_MODE in ("sacrifice", "sacrifice_short"):
             # Triage is a legal way to play a Program, not a way of ducking
             # it, so it is NOT gated on allow_dump.
-            plan = self.sacrifice_allocate(targets, locked)
+            plan = self.sacrifice_allocate(targets, locked, deck)
         else:
             plan = self.allocate(targets, locked)
         if self.corrupt_card:
             self.corrupt_plan(plan, targets, locked)
+        self.available += _reserved      # see FINALE_FORESIGHT
         # The required dice were taken out of `available` so no allocator
         # could spend them twice. Put them back now the plan is fixed: the
         # resolution loop below removes every die in the plan from
@@ -3096,12 +3275,54 @@ class Game(object):
         # Failure on that one Program and ends the game there - which also
         # retires the exhaust-2-misses save, since what it buys off is
         # Health and the second failure no longer costs Health.
-        for pid in adv:
+        if FINALE_FULL_REFRESH:
+            # Every exhausted die comes back before the Assemblies turn.
+            self.available += self.exhausted
+            self.exhausted = []
+        if FINALE_MODE == "monster":
+            assert FINALE_MODE in FINALE_MODES, FINALE_MODE
+            assert FINALE_TARGETS in FINALE_TARGET_MODES, FINALE_TARGETS
+            # ALL THREE BACKS AS ONE PROGRAM: one Limitation, one Strategy
+            # pool, one allocation over every element. Order still comes
+            # from the shuffle above, so the elements appear in the order
+            # the stages would have.
+            mt, md = [], []
+            for pid in adv:
+                base = PROGRAM_TARGETS["Advanced"]["front"][pid]
+                mt += list(base)      # run_program applies the shift
+                md += list(PROGRAM_REQS["Advanced"][pid][:len(base)])
+            self._adv_override = (mt, md)
+            failed = self.run_program("Advanced", adv[0], "front")
+            if failed < 0:
+                failed = len(mt)
+            self._adv_override = None
+            self.finale_failed += failed
+            self.advanced_done += 1
+            if (FINALE_CAT_COSTS_HP and not self._finale_cat
+                    and self.finale_failed >= 2):
+                self._finale_cat = True
+                if not self._cat_charged:
+                    self.hp -= 1
+            if self.hp <= 0 or (FINALE_ALLOWED is not None
+                                and self.finale_failed > FINALE_ALLOWED):
+                return False
+            return True
+        for _k, pid in enumerate(adv):
             if self.hp <= 0:
                 return False
+            if FINALE_FORESIGHT:
+                # Every part is face up, so the colours the LATER parts
+                # demand are not available to this one.
+                import collections as _c
+                self._finale_reserve = _c.Counter(
+                    col for _p in adv[_k + 1:]
+                    for col in PROGRAM_REQS["Advanced"][_p][
+                        :len(PROGRAM_TARGETS["Advanced"]["front"][_p])]
+                    if col)
             failed = self.run_program("Advanced", pid, "front")
             if failed < 0:
                 failed = len(PROGRAM_TARGETS["Advanced"]["front"][pid])
+            self._finale_reserve = None
             self.finale_failed += failed
             self.advanced_done += 1
             # THE THREE STAGES ARE ONE PROGRAM, so the second failed
