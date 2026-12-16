@@ -403,6 +403,36 @@ expires.
 
 ## 9. Things that will look like bugs and are not
 
+- **A COVERAGE CLAIM THAT CANNOT FAIL PASSED FOR SIX WEEKS WHILE THE CARD
+  IT COVERED WAS UNREACHABLE (2026-12-16).** `coverage.py` held
+  `Claim("AoS", "Element mats", 5, lambda: 5)`. Both sides are the same
+  literal, so it asserted nothing, and it went on asserting nothing for
+  the whole time AoS printed a FIFTH element allocation mat that no
+  Program could ever use: one mat holds one element's dice and the
+  deepest Program in the set carries four. `AGENTS.md` already warns that
+  a claim must be a predicate a NAME cannot satisfy and that `len()` of a
+  card table is not one - `lambda: 5` is the weaker form of the same
+  mistake and the warning did not name it. **Every number in that file
+  that is a count of something the model reads should be derived from the
+  model**; `_DEEPEST_PROGRAM` is how the mat count is held now, and
+  `check_app_sync.py`'s `rulenum` for the mats reads it too, so printing a
+  5-element Program asks for the fifth mat back instead of leaving a hole.
+  The mat was in twelve places - renderer, catalog, rulebook Components,
+  `CARD_MANIFEST`, `README`, the mod's `AOS_MATS` and three literal `5`s
+  in `test_setup.py` - and nothing compared any of them to a Program.
+
+- **RETIRING A WORD CAN DISARM A CHECK THAT HAS NOTHING TO DO WITH THE
+  WORD (2026-12-16).** `check_app_sync.py` required BAT's lab to print "a
+  hit is 1 success and a Crit is 2" only *while* a BAT card said "basic
+  hit". Fine Tuning turns a hit into a Crit, so that sentence is the
+  card's entire value - but the guard was keyed to the VOCABULARY, and
+  the day "basic hit" became "hit" on both cards the guard went quiet
+  with a PASS rather than a failure. It is keyed to the card's payout
+  now (`"counts as a Crit"`). Look for the same shape anywhere a check
+  reads `X not in <source> or <requirement>`: the escape hatch is
+  load-bearing, and removing X is a way to satisfy it that nobody
+  intended.
+
 - **The BAT Buff HP card is a one-card deck and a mat, not a playing card.**
   *SUPERSEDED 2026-11-20: no Buff HP card is in the live game, and the Health
   track card that followed it left the print on 2026-11-23 - nothing in this

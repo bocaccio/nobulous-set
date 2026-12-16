@@ -1,3 +1,63 @@
+2026-12-16  "BASIC HIT" RETIRED, AND THE FIFTH ELEMENT MAT WITH IT
+  Two BAT cards reworded and one AoS component dropped. Neither came out
+  of a check; both came out of reading the 18 failures the BAT rules
+  revision of the same day produced, and both are Jon's calls.
+
+  SERRATED CLAWS now reads "+1 damage from each Blue or Green hit you
+  apply during this attack", where it read "basic hit", and FINE TUNING
+  (Fidget, Side B) reads "one of Fidget's hits counts as a Crit". The
+  term "basic hit" was in no card and no rulebook before 2026-12-12 and
+  is in none again; STR, the other term the revision stopped defining,
+  needed nothing, because STR is 20 STRONG'S OWN WORD, defined in the
+  base rulebook every player of this set already owns and which this
+  repository deliberately does not reproduce.
+
+  WHAT IT COSTS, HONESTLY: Serrated Claws is a real buff. A Blue or Green
+  CRIT now earns its +1 as well, where before only a non-Crit hit did. NO
+  PUBLISHED BAT FIGURE MOVES, and no published BAT figure covers it
+  either: batrev.py has never counted the card's hits at all - it is a
+  flat GRAFT_DAMAGE of 1 with its condition assumed met - so the model
+  cannot see the difference in either direction. That is declared as a
+  WIDENED reduction in coverage.FIDELITY rather than left to be
+  rediscovered. Fine Tuning is unchanged in play: a Crit that "counts as
+  a Crit" is a no-op, so the card still means the hit a player picks is
+  the non-Crit one.
+
+  THE PRICING GUARD WAS RE-ARMED IN THE SAME CHANGE, because retiring the
+  words would otherwise have disarmed it silently. check_app_sync.py
+  required the lab to print "a hit is 1 success and a Crit is 2" only
+  WHILE a BAT card said "basic hit" - so the day the phrase went, the
+  requirement went with it, while Fine Tuning still pays in exactly that
+  difference and is worth nothing without it. The trigger is the card's
+  payout now ("counts as a Crit"), not its vocabulary.
+
+  THE FIFTH ELEMENT ALLOCATION MAT IS GONE. AoS ships four, and the AoS
+  card count falls 54 -> 53. ONE MAT HOLDS ONE ELEMENT'S DICE - the card
+  says so, "Place all dice assigned to this element here before running
+  the Program" - and four is the deepest Program the set prints: every
+  Unstable and Volatile Program carries 4 elements and 7 of the other 16
+  do, an Assembly BACK carries 2 or 3, and nothing in NRJ adds an element
+  to a Program. Its Limitations constrain how dice land on the elements
+  already printed, its Interference names the first and the second, and
+  the ninth Assembly it ships carries 3. There was never a fifth element
+  to put dice on, and the mat had been printed, counted and laid out
+  since 2026-11 regardless.
+
+  NO RULE CHANGED WITH IT. aos.html's setup says "Lay out the element
+  mats" and never said how many; the only place the number was printed to
+  a player was the Components list.
+
+  IT WAS IN TWELVE PLACES AND IS DERIVED IN THREE OF THEM NOW.
+  build_aos.py renders the deck, build_catalog.py names the cells,
+  aos.html counts them, CARD_MANIFEST and README carry totals, and the
+  mod had AOS_MATS plus three literal 5s in test_setup.py. The three that
+  are checks - check_app_sync.py's rulenum, coverage.py's Claim, and the
+  mod's tests - now read the deepest Program or AOS_MATS instead of
+  holding a number, so printing a 5-element Program asks for the fifth
+  mat back rather than leaving a hole. coverage.py's claim had been
+  `Claim("AoS", "Element mats", 5, lambda: 5)`, a predicate that cannot
+  fail, which is why it passed for the six weeks the mat was unreachable.
+
 2026-12-15  SIX BUILD PAIRINGS ON THE ASSEMBLY FRONTS
   Two Assembly cards re-coloured on their BUILD side. The Articulated Arm
   builds Green and Yellow where it built Purple and Green; the Traction

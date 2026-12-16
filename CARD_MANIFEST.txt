@@ -345,7 +345,8 @@ DECK SHEETS AND BACKS
   it the day after. The sections below that still describe it are HISTORY.
   DECK                           GRID    ORIENT     BACK
   AoS_Assemblies                 8x1     portrait   AoS_Assemblies_TTS_back.png  (Unique Backs)
-  AoS_ElementMats                5x1     portrait   CardBack_AoS_ElementMat
+  AoS_ElementMats                4x1     portrait   CardBack_AoS_ElementMat
+
   AoS_Limitations                6x1     portrait   CardBack_AoS_Limitation
   AoS_Routine                    8x1     portrait   AoS_Routine_TTS_back.png  (Unique Backs)
   AoS_Specialized                8x1     portrait   AoS_Specialized_TTS_back.png  (Unique Backs)
@@ -398,7 +399,8 @@ CARD BACKS
                                       Programs and Advanced Programs are
                                       two-sided and Technicians are two-sided,
                                       so they have no shared back.
-        CardBack_AoS_ElementMat       the five element mats.  A mat is not a
+        CardBack_AoS_ElementMat       the four element mats.  A mat is not a
+
                                       deck you draw from and this line read
                                       "(none - mats)" until 2026-12-09, while
                                       build_aos.py had been rendering the back

@@ -234,7 +234,8 @@ CATALOG['aos']['decks'] += [
     # The mats carry no data list to count, and they render at BIG rather
     # than a card size, so the count comes from the loop in build_aos.py.
     deck('Element mats', 'AoS_ElementMats_TTS.png',
-         ['Element mat %d' % i for i in range(1, 6)],
+         ['Element mat %d' % i for i in range(1, 5)],
+
          'Element allocation mat', 'CardBack_AoS_ElementMat.png'),
 ]
 # Every AoS deck renders through build_aos.BIG, which sets its own header

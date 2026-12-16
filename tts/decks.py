@@ -111,7 +111,8 @@ DECKS = [
     # card object a back, so it may as well be the one that says what
     # the object is. check_app_sync now holds the three owners of a
     # deck's back together.
-    dict(key='AoS_ElementMats', count=5, w=5, h=1, back='CardBack_AoS_ElementMat',
+    dict(key='AoS_ElementMats', count=4, w=4, h=1, back='CardBack_AoS_ElementMat',
+
          land=False, game='AoS', label='Element Mats', card='Element Mat'),
     # ---- NRJ -------------------------------------------------------------
     dict(key='NRJ_BAT_Protocols', count=6, w=6, h=1, back='CardBack_NRJ_Protocol',

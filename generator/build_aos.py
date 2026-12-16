@@ -164,8 +164,24 @@ tech_a = [techcard(*t) for t in TECHS[0::2]]
 tech_b = [techcard(*t) for t in TECHS[1::2]]
 print('Technicians', render_duplex('AoS_Technicians', tech_a, tech_b, 'AoS', LANDSCAPE, BIG), 'two-sided')
 
+# ONE MAT PER ELEMENT, AND FOUR IS THE DEEPEST PROGRAM IN THE SET. Every
+# Routine, Specialized, Unstable and Volatile Program carries 3 or 4
+# elements (23 of the 32 carry 4, and Unstable and Volatile are 4 across
+# the board), and an Assembly BACK - the finale stage - carries 2 or 3.
+# Nothing in NRJ adds an element to a Program: its Limitations constrain
+# how dice land on the elements already printed ("the first element must
+# receive more dice than the last"), its Interference names the first and
+# second, and the ninth Assembly it ships carries 3. So there has never
+# been a fifth element to put dice on.
+#   A FIFTH MAT PRINTED FROM 2026-11 TO 2026-12-16 ANYWAY, counted in
+# aos.html's Components, in the README's AoS total, in CARD_MANIFEST and
+# in the mod's layout. It is gone on every one of those, and
+# check_app_sync.py now DERIVES the number from the deepest Program
+# rather than holding a 4 of its own, so printing a 5-element Program
+# would ask for the mat back instead of silently leaving a hole.
 cards = []
-for i in range(1, 6):
+for i in range(1, 5):
+
     cards.append('<div class="card" style="--a:%s">'
                  # Hand-rolled header, so the set's depth has to be applied
                  # explicitly or the mats are the one odd card out. It goes

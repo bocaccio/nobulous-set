@@ -1444,7 +1444,8 @@ def notebook():
          "  AoS  -- builds the 10-card Program deck from your\n"
          "          difficulty's mix of Routine / Specialized /\n"
          "          Unstable / Volatile, shuffles the\n"
-         "          Limitations, lays out the five element mats, and\n"
+         "          Limitations, lays out the four element mats, and\n"
+
          "          reveals 5 of the 8 Assemblies design side up. The other\n"
          "          3 go back in the box unturned. At Tier III the Covert\n"
          "          Sensor Array replaces the standard one and is always\n"

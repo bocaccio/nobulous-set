@@ -440,7 +440,7 @@ def draw_aos(d, lua):
 
     aosBoxes() is the list the setup makes its snap points from, so a
     box on the felt and a space you can drop onto cannot disagree.
-    Everything is labelled except the five element mats, which say what
+    Everything is labelled except the four element mats, which say what
     they are on the card itself.
     """
     g = lua.globals()
@@ -464,7 +464,7 @@ def draw_aos(d, lua):
           float(g.AOS_DISCARD_Z), fit=fit)
     label(d, "SET ASIDE", float(g.AOS_TECH_X), r3, fit=fit)
     label(d, "BANISHED\nDICE", float(g.AOS_RIGHT), r3, fit=fit)
-    # THE ASSEMBLY SPACES ARE LABELLED, unlike the five element mats
+    # THE ASSEMBLY SPACES ARE LABELLED, unlike the four element mats
     # below them, which say what they are on the card. An Assembly space
     # holds an Assembly card AND the Programs installed into it, so the label
     # is there for the empty table and for the moment a built Assembly is

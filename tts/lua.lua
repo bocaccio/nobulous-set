@@ -783,7 +783,7 @@ function batBag()
 end
 
 -- ------------------------------------------------------------ the AoS table
--- FIVE ELEMENT MATS ACROSS THE MIDDLE, because that is where the dice
+-- FOUR ELEMENT MATS ACROSS THE MIDDLE, because that is where the dice
 -- go and it is the only part of this game that needs room around it:
 -- every element must receive at least one die, and an element holds up
 -- to its Target plus one. The decks and the two cards they reveal run
@@ -795,7 +795,7 @@ end
 -- them, and somewhere for what has been finished with.
 AOS_COL = CARD_W - 0.02
 AOS_ROW1 = 13.635                      -- decks and what they reveal
-AOS_ROW2 = 3.335                       -- the five element mats
+AOS_ROW2 = 3.335                       -- the four element mats
 AOS_ROW3 = -6.965                      -- set aside, and what a tier adds
 AOS_BOX_HW = (AOS_COL - 0.25) / 2
 AOS_BOX_HD = (CARD_L - 0.30) / 2
@@ -840,7 +840,8 @@ AOS_PROGRAM, AOS_LIMIT = 3, 4          -- and what each has revealed
 -- else. aosCol(5) is free.
 AOS_DISCARD_X = AOS_RIGHT
 AOS_DISCARD_Z = AOS_ROW2
-AOS_MATS = 5
+AOS_MATS = 4
+
 AOS_BACKDOORS = 6
 
 -- THE ASSEMBLY OFFER TOOK THE MIDDLE ROW, 2026-11-24, because it is what

@@ -2248,7 +2248,7 @@ def bat_assertions():
 def aos_assertions():
     """The AoS table.
 
-    FIVE ELEMENT MATS ACROSS THE MIDDLE, because that is where the
+    FOUR ELEMENT MATS ACROSS THE MIDDLE, because that is where the
     dice go: every element must receive at least one die and an
     element holds up to its Target plus one, so that row is the only
     part of this table that needs room around it. The decks and the
@@ -2372,7 +2372,7 @@ def aos_assertions():
          [o.name for o in w.table.values() if o.name == "Assemblies"], [])
     mats = sorted(o.pos[0] for o in w.table.values()
                   if o.name.startswith("Element Mat"))
-    want("the five element mats are a row across the lower half",
+    want("the four element mats are a row across the lower half",
          [round(x, 2) for x in mats],
          [round(float(g.aosMid(k, int(g.AOS_MATS))), 2)
           for k in range(1, int(g.AOS_MATS) + 1)])
@@ -3513,7 +3513,7 @@ def finale_assertions():
          sorted(set(o.is_face_down for o in w.table.values()
                     if o.name.startswith("Assembly"))), [False])
     want("...and the element mats, which every stage still needs",
-         out(w, "Element Mats"), 5)
+         out(w, "Element Mats"), int(g.AOS_MATS))
     want("...with the Program deck put away",
          [o.name for o in w.table.values()
           if o.name.startswith("Specialized Program")
@@ -5047,7 +5047,9 @@ def main():
                  6 if tier >= 2 else 0)
             want(t + " AoS Interference dealt",
                  out(a, "Nobulous Interference"), 1 if tier >= 1 else 0)
-            want(t + " AoS element mats", out(a, "Element Mats"), 5)
+            want(t + " AoS element mats",
+                 out(a, "Element Mats"),
+                 int(a.lua.globals().AOS_MATS))
 
             i = run(lvl, tier, "IMP")
             dos = deck(i, "Exhibits")

@@ -1577,25 +1577,40 @@ check("  ...and the patterns bite both ways round, and spare the Red die",
                        " Experiment's Target by 1."),
       "the hold patterns do not bite what they are for")
 
-# AND A LAB RAT CARD MAY GRANT +1 STR ONLY WHILE THE BOOK SAYS WHAT STR IS.
-# Mottle's Side A is the one card in the set that moves a Rat off STR 2,
-# and until 2026-12-11 rules/bat.html named STR exactly once - "STR 2 gives
-# a second Strategy roll here too", in the BATTLE, where Lab Rat abilities
-# do not apply and the Rats have left the table. So STR 3 had no printed
-# meaning, the lab phase never said it had Strategy rolls at all, and the
-# card's first clause was unplayable rather than merely weak. batrev.py
-# grants the roll (attempt()'s `phases += 1`), so the fix was the book's
-# and no measured figure moved. THE IMPLICATION IS THE CHECK: print the
-# grant only while the definition is there to read.
+# AND A LAB RAT CARD MAY GRANT +1 STR ONLY WHILE A RAT PRINTS AN STR TO
+# ADD IT TO. Mottle's Side A is the one card in the set that moves a Rat
+# off STR 2, and until 2026-12-11 rules/bat.html named STR exactly once -
+# "STR 2 gives a second Strategy roll here too", in the BATTLE, where Lab
+# Rat abilities do not apply and the Rats have left the table. So STR 3
+# had no printed meaning and the card's first clause was unplayable
+# rather than merely weak. batrev.py grants the roll (attempt()'s
+# `phases += 1`), so the fix was the book's and no measured figure moved.
+#   WHAT THE CHECK ASKS FOR CHANGED ON 2026-12-16, BECAUSE THE TERM IS
+# NOT OURS. STR is 20 Strong's own word, defined in 20 Strong's own
+# rulebook, which every player of this fan set already owns and which
+# this repository deliberately does not reproduce - see README.md on the
+# dice and the Chip. A Nobulous book restating it was never the thing
+# holding the card up, and bat.html stopped restating it that day.
+#   SO THE DEPENDENCY THAT IS REALLY LOCAL IS THE BASELINE, not the
+# definition: "+1 STR" needs a printed number to be +1 to, and that
+# number is on the Rat's own face - build_bat.py prints "STR n | REC n"
+# on every one of the eight. Drop STR from the faces and the grant
+# dangles again exactly as it did, with no book to catch it. THAT is
+# checked here; the meaning of the word is checked by owning 20 Strong.
+# Deleting the faces' STR to satisfy this would fail the pairing below,
+# which is the same guard the HP check uses and for the same reason.
 _rat_str = [_n for _n, _t in _rat_eff if "STR" in _t]
-_str_defined = "STR is how many Strategy rolls" in _RULES["bat"]
-check("a Lab Rat grants +1 STR only because the book now defines STR",
-      not _rat_str or _str_defined,
-      "%r grant STR; rules/bat.html does not say what STR is" % (_rat_str,))
-check("  ...and the lab phase is where it says it, not just the battle",
-      not _str_defined
-      or "every Lab Rat is STR 2" in _RULES["bat"],
-      "STR is defined without saying what every Rat's is")
+_str_printed = "'STR %d &nbsp;|&nbsp; REC %d</div>'" in text(
+    "generator/build_bat.py")
+_str_values = sorted(set(_r[2] for _r in _grat))
+check("a Lab Rat grants +1 STR only because every Rat face prints an STR",
+      not _rat_str or _str_printed,
+      "%r grant STR; no Rat face prints one" % (_rat_str,))
+check("  ...and that printed STR is a number, the same one, on all eight",
+      _str_values == [2],
+      "the Rat faces print STR %r, so +1 STR has no single baseline"
+      % (_str_values,))
+
 
 # AND THE SET SPEAKS ONE WORD FOR A STRATEGY ROLL. Five cards said
 # "Strategy phase" - Resource Depletion Study, Reliability Trial, Jury-Rig,
@@ -1630,10 +1645,24 @@ check("  ...and nrj.html names the two rolls its own cards count from",
       "an NRJ card counts Strategy rolls the book does not name")
 
 # AND A CARD ASKS FOR A "BASIC HIT" ONLY WHILE A BOOK HAS ONE. Two BAT
-# cards do: Serrated Claws, "+1 damage from each Blue or Green basic hit
+# cards did: Serrated Claws, "+1 damage from each Blue or Green basic hit
 # you apply during this attack", and Fidget's Side B, "reroll one of
 # Fidget's basic hits". The phrase was in none of the four rulebooks until
 # 2026-12-12.
+#   NEITHER CARD SAYS IT NOW, 2026-12-16: both read "hit", and the term is
+# retired rather than defined. Serrated Claws is a real buff by that - a
+# Blue or Green CRIT now earns its +1 as well, which it did not before -
+# and the models never counted the hits at all (GRAFT_DAMAGE is a flat 1),
+# so no published BAT figure moves and none covers the buff either. It is
+# declared as a widened reduction in coverage.FIDELITY. Fine Tuning is
+# unchanged in play: a Crit that "counts as a Crit" is a no-op, so the
+# card still means the hit the player picks is the non-Crit one.
+#   THE FIRST CHECK IS KEPT POINTING THE OLD WAY ON PURPOSE. It is now
+# vacuous, and it should be: if the phrase ever comes back it has to come
+# back with a definition, and a check that only ever passed because the
+# words went is a check that stops asking the question the day they
+# return. The SECOND one could not be left that way - see below.
+
 #   FINE TUNING IS THE CARD THAT COULD NOT BE PLAYED WITHOUT IT, and not
 # for the term alone. It turns one of Fidget's basic hits into a Crit, so
 # the whole card is the difference between the two - and the lab, alone in
@@ -1649,11 +1678,20 @@ _basic = sorted(_g for _g, _s in _STRAT_SRC.items() if "basic hit" in _s)
 _basic_undef = [_g for _g in _basic if "basic hit" not in _RULES[_g].lower()]
 check('a card asks for a "basic hit" only where the book defines one',
       not _basic_undef, "%r print it undefined" % (_basic_undef,))
-check("  ...and the BAT lab prices a hit and a Crit, which is its value",
-      "basic hit" not in _STRAT_SRC["bat"]
+# THE PRICING GUARD WAS HUNG ON THE WORD, AND THE WORD HAS GONE. It read
+# `"basic hit" not in _STRAT_SRC["bat"] or ...`, so retiring the phrase on
+# 2026-12-16 would have satisfied it vacuously and quietly taken the lab's
+# "a hit is 1 success and a Crit is 2" out of anybody's care - while Fine
+# Tuning still pays in exactly that difference and is worth nothing
+# without it. The trigger is the CARD'S PAYOUT now, not its vocabulary,
+# which is the thing that was actually load-bearing all along.
+check("  ...and the BAT lab prices a hit and a Crit, which is Fine Tuning's"
+      " whole value",
+      "counts as a Crit" not in _STRAT_SRC["bat"]
       or ("count toward the Target: a hit is 1 success and a Crit is 2"
           in _RULES["bat"]),
-      "a basic hit becomes a Crit the lab does not price")
+      "a hit becomes a Crit the lab does not price")
+
 
 # AND FINE TUNING'S PAYOUT HAS TWO OWNERS, pinned the way Successful
 # Integration's is further down this file and for the same reason: the
@@ -2229,7 +2267,16 @@ rulenum("nap", r"draw (\d+) Final Exams", 3, "how many exams are sat")
 _aos = sa
 rulenum("aos", r"(\d+) Limitation cards", len(_aos["LIMITATIONS"]),
         "the Limitation deck size")
-rulenum("aos", r"(\d+) Element allocation mats", 5, "the element mats")
+# ONE MAT PER ELEMENT, so the count is the deepest Program in the set and
+# NOT a number kept here. It was a literal 5 until 2026-12-16 and the
+# fifth mat had never been reachable: the deepest Program carries 4
+# elements and an Assembly back 3, and no NRJ card adds one. A literal
+# would have had to be edited to 4 by the same hand that edited the book,
+# which is the drift this file exists to catch, so it is derived - print a
+# 5-element Program and this asks for the fifth mat back.
+_deepest = max(max(_r) for _r in _aos["ELEMENT_COUNTS"].values())
+rulenum("aos", r"(\d+) Element allocation mats", _deepest, "the element mats")
+
 rulenum("aos", r"never above (\d+)", 6, "the Health cap")
 rulenum("aos", r"Optimal Implementation: recover (\d+) exhausted dice",
         _aos["OPTIMAL_BONUS"], "what Optimal Implementation recovers")

@@ -116,7 +116,7 @@ EXPERIMENTS = [
 # Measured, not assumed. It is a balance question if it ever reads as one,
 # and it is not what this change was about.
 UPGRADES = [
-    ("Serrated Claws", "P1 - Power", 2, "+1 damage from each Blue or Green basic hit you apply during this attack.", "Fine motor control was sacrificed for a more persuasive handshake."),
+    ("Serrated Claws", "P1 - Power", 2, "+1 damage from each Blue or Green hit you apply during this attack.", "Fine motor control was sacrificed for a more persuasive handshake."),
     ("Reinforced Jaw", "P2 - Power", 3, "Add +2 damage to this attack if at least one Purple hit is applied.", "The bite test ended when the test fixture stopped existing."),
     ("Capacitor Muscles", "P3 - Power", 3, "Commit one exhausted Purple or Blue die to the current attack. It remains exhausted afterward.", "Why rest a muscle when you can overvolt it?"),
     ("Piercing Horn", "P4 - Power", 3, "Add +2 damage to this attack.", "Evolution took millennia. Nobulous used a drill press."),
@@ -265,7 +265,7 @@ RATS = [
     ("Fidget", "Tinkerer - Side A", 2, 2, "Jury-Rig",
      "Once per Experiment, after Fidget rolls, reroll one miss. This does not use a Strategy roll."),
     ("Fidget", "Tinkerer - Side B", 2, 2, "Fine Tuning",
-     "Once per Experiment, one of Fidget's basic hits counts as a Crit."),
+     "Once per Experiment, one of Fidget's hits counts as a Crit."),
     ("Whiz", "Prodigy - Side A", 2, 1, "Self-Sufficient",
      "If Whiz commits no borrowed die and does not use the Red die this Experiment, reduce the Experiment's Target by 1."),
     ("Whiz", "Prodigy - Side B", 2, 1, "Prepared",

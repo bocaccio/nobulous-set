@@ -313,7 +313,14 @@ RAT_SIDE_KEYS = ("careful_borrower", "tool_keeper",      # Rummage A / B
 # (damage, soak, successes removed, dice the opponent exhausts, dice
 # recovered), which is a reduction and not a transcription - see FIDELITY.
 # ---------------------------------------------------------------------------
+# ONE MAT PER ELEMENT, so the deepest Program in the set is the mat count.
+# Read off aos.ELEMENT_COUNTS, which covers the four Program decks AND the
+# Assembly backs the finale runs, so a new deck or a redesigned back moves
+# it here without an edit.
+_DEEPEST_PROGRAM = max(max(_r) for _r in aos.ELEMENT_COUNTS.values())
+
 CLAIMS = [
+
     Claim("BAT", "Experiments", 19,
           lambda: len(bat.EXPERIMENT_EFFECT),
           gaps=["Diagnostic Trial"],
@@ -614,8 +621,19 @@ CLAIMS = [
     Claim("AoS", "Technicians", 6,
           lambda: len(aos.TECHS),
           note="6 abilities on 3 duplex cards, all six referenced"),
-    Claim("AoS", "Element mats", 5, lambda: 5,
-          note="allocation mats, not effects"),
+    # A LITERAL ON BOTH SIDES UNTIL 2026-12-16, which is the shape this
+    # file warns about everywhere else: `5, lambda: 5` cannot fail, so it
+    # went on passing for the six weeks a fifth mat was printed and
+    # unreachable. One mat per element, so the count IS the deepest
+    # Program the set prints - and that is the number aos.py allocates
+    # against, which makes it a predicate rather than a tally.
+    Claim("AoS", "Element mats", _DEEPEST_PROGRAM, lambda: _DEEPEST_PROGRAM,
+          note="allocation mats, not effects - one per element, and the "
+               "count is the deepest Program printed (4: every Unstable "
+               "and Volatile Program, and 7 of the other 16). An Assembly "
+               "back carries at most 3 and no NRJ card adds an element, "
+               "so there has never been a fifth to put dice on"),
+
 
     # -----------------------------------------------------------------------
     # NRJ. The tier modules, plus the finale. The three fungible-token
@@ -775,7 +793,11 @@ FIDELITY = [
      "tuple in retired bat.py, three dicts in batrev - and where that "
      "number is FLAT a CONDITIONAL effect is modelled as its payoff with "
      "the condition always met: Serrated Claws "
-     "\"+1 damage from each Blue or Green basic hit\" is a flat +1, "
+     "\"+1 damage from each Blue or Green hit\" is a flat +1 - and the "
+     "gap GREW on 2026-12-16, when \"basic hit\" became \"hit\" and a "
+     "Crit started earning the +1 too: this flat number never counted "
+     "hits and still does not, so it under-reads the card by more than "
+     "it used to. "
      "Reinforced Jaw \"+2 if at least one Purple hit is applied\" a flat "
      "+2, and its condition is met in 80.7% of real attacks. The tap is "
      "never wasted, which makes the weak taps look better than they print. "

@@ -152,8 +152,7 @@ ol.seq li { margin-bottom: 0.95mm; }
   <p class="tagline">Four scientists, one scrapped monster, and not enough of it to go around.</p>
   <p class="blurb">An earlier Tyrant failed because nobody could control it. Four Lab Rats are stripping the
   carcass for <b>Splices</b> and building a <b>Prototyrant</b> they can direct. Every Experiment grafts one
-  Splice onto their creation but leaves another in place &mdash; the question is never how
-  many you get, it is <em>which ones</em>. Then the old thing wakes up, and you find out whether you built enough.</p>
+  Splice onto their creation but leaves another in place. Then the old thing wakes up, and you find out whether you built enough.</p>
 </div>
 
 <div class="body">
@@ -220,8 +219,8 @@ Splice before the rounds run out to win.</p>
       <b>wakes early</b> &mdash; the lab phase ends, any Splice you revealed this turn stays on the carcass. Go to
       <em>Wake&#8209;Up</em>.</li>
   <li>Determine the <b>Target Value</b>: Splice A value + Splice B value &minus; Experiment value,
-      <b>minimum 1</b>. Experiment values run from <b>2</b> to <b>5</b>, and most are <b>3</b> or <b>4</b>.</li>
-  <li>Choose one Rat to be the active rat and place the <b>Recovery die</b> on it. Do this <em>after</em> revealing the Experiment
+      <b>minimum 1</b>. For example, if the Splice A value is 3, Splice B value is 5, and Experiment value is 4: Target = 3 + 5 - 4 = 4.</li>
+  <li>Choose one Rat to be the active rat; place the <b>Recovery die</b> on it. Do this <em>after</em> revealing the Experiment
       and the two Splices. The same Rat may be chosen on consecutive turns.</li>
   <li>Place the set&#8209;aside Red die (if available) on a <b>non&#8209;active</b> Rat.</li>
   <li>Resolve any ability that triggers after selection but before dice are committed.</li>
@@ -232,12 +231,9 @@ Splice before the rounds run out to win.</p>
 
 <h3>Committing and rolling</h3>
 <p>The active Rat may commit any number of its own available dice, plus Red if it holds it, plus at most one
-borrowed die. Hits and Crits count toward the Target: a <b>hit</b> is 1 success and a <b>Crit</b> is 2.
-A hit that is not a Crit is a <b>basic hit</b>.</p>
-<p>A Rat&rsquo;s <b>STR</b> is how many <b>Strategy rolls</b> it gets in an Experiment, and every Lab Rat is
-<b>STR 2</b>: commit dice and roll them, then &mdash; having seen what they did &mdash; commit more of what is
-left and roll again. Successes from both rolls add up toward the Target. An effect that grants
-<b>+1 STR</b> gives one further roll, and one that costs you a Strategy roll takes one away.</p>
+borrowed die. Hits and Crits count toward the Target: a <b>hit</b> is 1 success and a <b>Crit</b> is 2.</p>
+<p>A Rat&rsquo;s <b>STR</b> is the number of <b>Strategy rolls</b> it gets for an Experiment. You may commit 
+additional dice between strategy rolls and re-roll any unapplied dice from previous strategy rolls.</p>
 
 <div class="box">
   <span class="lbl">Success</span>
@@ -258,27 +254,25 @@ old Tyrant retains the better Splice. <b>No Splice is grafted onto the Prototyra
 
 <h2>Splices</h2>
 <p>Every Splice &mdash; ordinary or Specimen &mdash; has a <b>category</b> (Power, Mobility, Defense or
-Senses), a <b>Value</b>, and a printed <b>effect</b>. Specimens are all Value 4. Which side holds it decides
-what its Value means:</p>
+Senses), a <b>Value</b>, and a printed <b>effect</b>. Below is a description of what the Value means:</p>
 <ul>
   <li><b>In the lab</b>, Value is the stake: the two revealed Values set the Target, and the higher one determines
       what the old Tyrant retains when you fail.</li>
   <li><b>Added to the Prototyrant</b> it becomes a <b>graft</b>: its Value is the <b>dice cap</b> for the
-      round it is exposed during the battle and the <b>threshold</b> an incoming attack must meet to destroy it. Its
-      printed effect is yours to use.</li>
+      round it is exposed during the battle and the <b>threshold</b> an incoming attack must meet to destroy it.</li>
   <li><b>Retained by the old Tyrant</b> it stays a <b>Splice</b>: its Value is the damage you must land in
-      one blow to break it and the number of dice it rolls when attacking you. A Splice&rsquo;s printed effect is
-      used only if it was not destroyed.</li>
+      one blow to break it and the number of dice the old Tyrant rolls when attacking you.</li>
 </ul>
 <p>There is no limit on grafts. Your Prototyrant will finish the lab phase holding six, seven or eight grafts.</p>
 
 <h2>Borrowing</h2>
-<p>The active Rat may borrow <b>one</b> available non&#8209;Red die from another Rat before either Strategy
-roll (1 die max). The color it may take depends on the number of grafts the Prototyrant has:</p>
+<p>The active Rat may borrow <b>one</b> available non&#8209;Red die from another Rat before a Strategy
+roll (1 die max for the experiment). The color it may take depends on the number of grafts the Prototyrant has:</p>
 <table>
   <tr><th>Grafts held</th><th>May borrow</th></tr>
   <tr><td>0&ndash;3</td><td>Purple, Blue, Green or Yellow</td></tr>
-  <tr><td>4 or more</td><td>Blue, Green or Yellow</td></tr>
+  <tr><td>4 or 5</td><td>Blue, Green or Yellow</td></tr>
+  <tr><td>6 or more</td><td>Green or Yellow</td></tr>
 </table>
 <p>After the Experiment resolves, roll the borrowed die by itself. On a miss it is <b>banished</b> &mdash;
 removed from the game permanently. On a hit or Crit it returns to its owner exhausted. <b>Put a banished die
@@ -293,14 +287,10 @@ on the card of the Rat it was borrowed from:</b> no exhausted die of that color 
       on any <b>non&#8209;active</b> Rat. If Red was not used it is not set aside, and this step is
       skipped.</li>
 </ul>
-<p><b>During the battle</b>, Red leaves the Rats: it sits <b>beside the shared battle pool</b>
-and not in it, with no holder, no set&#8209;aside and no hand&#8209;off, and the Prototyrant may
-commit it on any attack while it is available. Two things stay true:</p>
+<p><b>During the battle</b>, Red becomes part of the shared battle pool.</p>
 <ul>
-  <li>It <b>counts toward the exposed graft&rsquo;s dice cap</b>, so taking it costs you a
-      pooled die.</li>
-  <li>It <b>exhausts</b> like any other committed die and only comes back during recovery &mdash;
-      to its place beside the pool, where it waits.</li>
+  <li>It <b>counts toward the exposed graft&rsquo;s dice cap</b>.</li>
+  <li>It <b>exhausts</b> like any other committed die and only comes back during recovery.</li>
 </ul>
 
 <h2>Wake&#8209;Up</h2>
@@ -311,32 +301,27 @@ Set aside the Wake&#8209;Up card.</p>
   <li>Combine any remaining cards in the Carcass deck with the Retained Splices. Shuffle them to
       form a face&#8209;down deck of <b>Tyrant Splices</b>.</li>
   <li>Shuffle the <b>grafts</b> into the Prototyrant&rsquo;s own face&#8209;down pile.</li>
-  <li>Set the Prototyrant&rsquo;s <b>Health</b> to <b>12</b> on the chip dial. It is the
-      Prototyrant&rsquo;s alone: there is no Health per Rat, and <b>no Rat is ever knocked
-      out</b>.</li>
+  <li>Set the Prototyrant&rsquo;s <b>Health</b> to <b>12</b> on the chip dial.</li>
 </ol>
 
 <h2>The Tyrant battle</h2>
 <h3>Setting up the fight</h3>
 <ol class="seq">
-  <li>Shuffle the 7 <b>Tyrant Attack</b> cards face&#8209;down. The Attack
-      discard starts empty, so the Rats&rsquo; first attack is unrestricted.</li>
-  <li>Combine all dice from the four Rats, <b>available and exhausted alike</b>
-      (excluding banished dice).</li>
-  <li>From this combined pool, give <b>2 Purple, 2 Blue, 1 Green and 1 Yellow</b> to the old Tyrant as its <b>bag</b>.
-      <br><b>If a color is short</b> &mdash; borrowing banished too many of them &mdash; take dice of that
-      color from the set of banished dice; remove all other banished dice from the game.</li>
-  <li>The dice remaining in the combined pool form the <b>shared battle pool</b>: dice that were
-      available stay available, those that were exhausted stay exhausted. <b>The Red die is not part
-      of the pool</b> &mdash; keep it beside the pool, where it stays for the whole battle.</li>
+  <li>Shuffle the 7 <b>Tyrant Attack</b> cards face&#8209;down. Reveal an Attack
+      card, but do not apply the effect (the card is there for the <b>Commit Color</b>, see <em>Committing by Color</em>).</li>
+  <li>Combine all dice from the four Rats into two piles (available dice and exhausted dice),
+      excluding banished dice.</li>
+  <li>From the set of available dice, give <b>2 Purple, 2 Blue, 1 Green and 1 Yellow</b> to the old Tyrant 
+      (these are its attack dice). <br><b>If a color is unavailable</b> take the corresponding dice from 
+    the exhausted pile, or if necessary, from the set of banished dice; remove all other banished dice from the game.</li>
+  <li>The remaining dice form the <b>shared battle pool</b> for the Prototyrant: dice that were
+      available stay available, those that were exhausted stay exhausted. <b>Add the Red die to the available pool.</b></li>
   <li>Recover <b>4</b> exhausted dice.</li>
-  <li><b>Seat the Prototyrant.</b> The sides the Lab Rats were set to choose the card and the face:
-      <b>Rummage &amp; Fidget</b> choose the card and <b>Whiz &amp; Mottle</b> the side, matching
-      sides <b>Same</b> and mixed <b>Split</b>. Put that face up, the other card back in the box.</li>
-  <li><b>The Lab Rats leave the table</b>; their dice are already in the pool. The
-      <b>Prototyrant fights alone</b>: there is no active Rat, the <b>Recovery die</b> is not used,
-      and <em>Lab Rat abilities do not apply during the battle</em>. The face on the Systems card is
-      the only printed ability that does.</li>
+  <li><b>Seat the Prototyrant.</b> The sides the Lab Rats were set to determine the <em>Hero</em> card and face:
+      <b>Rummage &amp; Fidget</b> determine the card, <b>Whiz &amp; Mottle</b> the side, matching
+      sides <b>Same</b> and mixed <b>Split</b>. Put that card face up; return the other card to the box.</li>
+  <li><b>Remove the Lab Rat cards from the game.</b> There is no active Rat, and the <em>Lab Rat abilities do not 
+      apply during the battle</em>. The printed ability on the Prototyrant <em>Hero</em> card is now used.</li>
 </ol>
 
 <h3>A battle round</h3>
@@ -345,36 +330,34 @@ Set aside the Wake&#8209;Up card.</p>
   <b>Tyrant Splices</b> deck. Choose <b>one</b> graft to use and expose; the other is <b>set aside</b> until the
       pile is next shuffled. When the pile runs out, shuffle the grafts that survived and carry on.</li>
   <li><b>Commit dice</b> from the shared pool, <b>up to the exposed graft&rsquo;s Value</b> and
-      <b>honoring the commit color</b>, and roll them. Every hit is 1 damage and every Crit is 2, and
-      <b>STR 2</b> gives a second Strategy roll here too. <b>With a graft exposed the cap is never
-      below 4</b>, whatever its Value. With no graft revealed at all, the cap is <b>3</b>.</li>
+      <b>honoring the commit color</b>, roll them. <b>With a graft exposed the dice cap is never
+      below 4</b>, whatever its Value. With no graft revealed at all, the dice cap is <b>3</b>.</li>
   <li><b>Either use the exposed graft&rsquo;s effect or commit Red &mdash; not both.</b> Red counts toward
-      the cap. Dice a graft&rsquo;s effect explicitly adds may exceed it.</li>
-  <li><b>Apply the damage.</b> <b>A Splice does not chip:</b> your blow must <b>meet its printed Value in
-      this one attack</b> or it bounces off and the whole attack is wasted. Nothing carries over to the next
-      Splice. Meet it and the Splice is destroyed outright &mdash; and if it was the last one, <b>the Rats
-      win immediately</b>.</li>
+      the dice cap. Dice a graft&rsquo;s effect explicitly adds may exceed the cap.</li>
+  <li><b>Apply the damage.</b> <b>A Splice cannot take partial damage:</b> your blow must <b>meet its printed Value in
+      this one attack</b> or it bounces off and the whole attack is wasted. Meet or exceed the Splice value and it 
+    is destroyed outright &mdash; if this was the last Splice, <b>the Rats win immediately</b>.</li>
   <li><b>Retaliation.</b> The old Tyrant attacks even if you just broke the Splice that was facing you
-      (below).</li>
+      (see below).</li>
   <li><b>Count the round.</b> If its last Splice is still standing when your difficulty&rsquo;s rounds are
       used up, it finishes the job and the Rats lose.</li>
 </ol>
 
 <div class="box">
   <span class="lbl">The recovery pass</span>
-  Before committing dice the Prototyrant may <b>pass</b>: make no attack and forgo the exposed
+  Before committing dice, the Prototyrant may <b>pass</b>: make no attack and forgo the exposed
   graft&rsquo;s effect. The old Tyrant retaliates as normal and the graft defends as normal. Afterwards
   recover <b>3</b> dice from the exhausted pool. You may pass with a graft revealed.
 </div>
 
 <div class="box">
   <span class="lbl">Committing by color</span>
-  Every Tyrant Attack card has a colored dot in the top&#8209;right corner of its title band (3 Green,
-  3 Yellow and 1 Blue). <b>That dot is the commit color.</b> The one that counts is on the
-  <b>top card of the Attack discard</b>, which is empty until the Tyrant has attacked &mdash; the
-  Rats&rsquo; first attack is unrestricted. When the Prototyrant attacks it must commit
+  Every Tyrant Attack card has a colored dot in the top&#8209;right corner of its title band. 
+  <b>That dot is the commit color.</b> The one that counts is on the
+  <b>top card of the Attack discard</b>. When the Prototyrant attacks it must commit
   <b>at least one die of that color</b>. If no die of that color is available in the shared pool, it must
-  instead commit <b>two dice of one other color</b>. <b>Red never counts</b> towards the commit color.
+  instead commit <b>two dice of one other color</b>. If you are unable to satisfy the commit color,
+  lose <b>1 health</b>.
 </div>
 
 <h3>The old Tyrant&rsquo;s retaliation</h3>
@@ -382,18 +365,17 @@ Set aside the Wake&#8209;Up card.</p>
   <li>Reveal the top <b>Tyrant Attack</b> card and apply it. Discard it face&#8209;up afterwards; reshuffle
       the discard if the deck runs out. Its color dot is now the <b>commit color</b> for the next
       attack.</li>
-  <li>It draws dice equal to <b>the exposed Splice&rsquo;s Value</b> &mdash; never more than its six &mdash;
-      at random, without looking, rolls them, then returns them to the bag. <b>A Splice you destroyed this
+  <li>The tyrant commits dice equal to <b>the exposed Splice&rsquo;s Value</b> &mdash; never more than its six &mdash;
+      at random (without looking), rolls them, then returns them all to its available pool. <b>A Splice you destroyed this
       round still sets that number</b>, but its printed effect does not fire. A Splice that survived applies
-      its effect too, <b>if it can act on you</b>: most are written for your own side and do nothing
-      here.</li>
+      its effect too, if applicable.</li>
   <li>The <b>exposed graft defends</b>, whether or not you attacked with it. If the attack <b>meets or
-      exceeds its Value</b> that graft is destroyed &mdash; discard it, and it is gone for the rest of the
-      game. If it holds, it cycles back into the Prototyrant&rsquo;s pile. Only damage with no graft to
+      exceeds the graft Value</b>, it is destroyed &mdash; remove it from the game.
+      If it is not destroyed, it cycles back into the Prototyrant&rsquo;s pile. Only damage with no graft to
       absorb it reaches the <b>Prototyrant&rsquo;s Health</b>.</li>
 </ol>
 <p>Destroy the old Tyrant&rsquo;s last Splice to win. It wins if the Prototyrant&rsquo;s Health reaches
-<b>0</b>, or if its last Splice is still standing when the rounds run out; either way you replay BAT.</p>
+<b>0</b> or if its last Splice is still standing when the rounds run out.</p>
 
 <!--
    2026-12-14 WHICH SIX DICE ARE IN THAT BAG: the setup step above says
@@ -493,14 +475,6 @@ Set aside the Wake&#8209;Up card.</p>
    shipped row is in simulation/batrev.py's R48, and the harness is
    recorded there too.
 -->
-<h3>Armor</h3>
-<div class="box">
-  <span class="lbl">Two kinds of armor</span>
-  <b>Neither kind chips.</b> A Splice must be met in one blow or it takes nothing, and <b>its own
-  damage reduction never defends it</b>; a graft stops an attack dead whatever the blow was worth, and
-  the moment a big enough one finds it, it is <b>gone for good</b>.
-</div>
-
 <h2>Carrying BAT forward</h2>
 <p><em>Only relevant if you are playing the Nobulous Research Journal (NRJ) campaign, which is Tier III
 only. Skip otherwise.</em></p>
