@@ -2813,7 +2813,7 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        both measures, so the refusal rests on an easier comparison
 #        than it did and not a harder one. AoS is still the tighter
 #        of the two and the sentence below is written against it.)
-#     shipped AoS                   |off| 1.8   shape 6.3   floor 6.3
+#     shipped AoS                   |off| 1.8   shape 6.1   floor 6.1
 #       (AoS re-measured 2026-12-09, flat fronts and a finale that
 #        forgives two: |off| 2.1 -> 1.9, and it left its floor, which
 #        it was the only family sitting on. RE-MEASURED 2026-12-15, the
@@ -2830,7 +2830,14 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        does: 1.5 and 3.1 against 1.8 and 6.3. ON LEVEL THAT IS AN
 #        EASIER COMPARISON THAN THE 1.6 IT REPLACED, so the refusal is
 #        recorded as resting on shape, where the hero's margin is 3.2
-#        points and not 0.3.)
+#        points and not 0.3. RE-MEASURED A THIRD TIME THE SAME DAY,
+#        the Build colours on the Assembly fronts re-paired so all six
+#        pairings print: |off| 1.8 -> 1.8 and shape 6.3 -> 6.1 against
+#        a floor that FELL to 6.1, so AoS is still on its floor and the
+#        row above carries the new shape. Unlike the backs, Build
+#        colours do feed the model, so that grid could have moved and
+#        did not: every rung landed within 0.1. The hero's shape margin
+#        is 3.0 points now and the refusal is unchanged.)
 #     hero, as it ships             |off| 1.5   shape 3.1   floor 0.0
 # The hero was ALREADY at family standard when the arm was refused - 2.1 at
 # shape 5.1, the row this table carried until 2026-12-03, and better shaped

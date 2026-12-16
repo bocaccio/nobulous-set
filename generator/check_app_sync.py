@@ -404,21 +404,57 @@ check("...and the backs still vary, so the flip has something to reveal",
 # Assemblies by the pair of colours their slots ask for, and every group
 # with more than one card in it has to hold more than one back length.
 # It does, three times over - Drive Train against Load Frame, Control
-# Array against Power Regulator, Sensor Array and the Traction Module
-# against the Covert Sensor Array - and those three pairs ARE the
-# mechanism, not a duplication to be tidied away. A set that printed
-# identical fronts over identical back lengths would pass both checks
-# above and conceal nothing.
+# Array against Power Regulator, and the Sensor Array against the Covert
+# one. A set that printed identical fronts over identical back lengths
+# would pass both checks above and conceal nothing.
+#   THOSE THREE USED TO BE THE LOOK-ALIKE PAIRS and are no longer: since
+# 2026-12-15 each of the three differs in its Advanced colors line, so
+# they share RINGS and not a front. The Traction Module was a fourth
+# member of the Sensor Array's ring group until the Build re-pairing
+# moved it to Purple-Blue, where it is alone.
+#   AND THE CLAIM WAS NARROWED ON 2026-12-15, because the deck stopped
+# satisfying the broad one and this check could not see it. Grouping by
+# BUILD SLOTS models a player reading the rings; a player who has learned
+# the deck reads the Advanced colors line too, and since that line went
+# distinct ALL EIGHT base fronts name their own card. So the property the
+# game actually holds is "hidden to a first game", and that is what the
+# first check below says. Asking it of the whole front instead would fail
+# on seven of eight and would be the right check for a claim nobody is
+# making - the experienced player's gain is MEASURED, at 1.76 points, not
+# forbidden. See generator/aos.py.
+#   THE SECOND CHECK IS THE ONE THE BUILD RE-PAIRING NEEDED. Six Build
+# pairs over nine cards leaves at least three worn by a SINGLE Assembly,
+# and a front no other Assembly shares names the card and so names its
+# back even to a first-timer. Three is the arithmetic minimum and three
+# is what shipped, so the count is PINNED and the three are NAMED: a
+# fourth is a failure and not a drift. Before 2026-12-15 there were none
+# and this check simply forbade them.
+#   KEYED ON THE SORTED PAIR, because a player reads two rings and not
+# their order; the first version keyed on the list as written, so
+# ["P","B"] and ["B","P"] would have been two different fronts.
 _byfront = {}
 for _a in _gasm + _sasm:
-    _byfront.setdefault(tuple(_a[1]), set()).add(len(_a[3]))
-_tells = sorted(k for k, v in _byfront.items() if len(v) == 1)
-# A SINGLE CARD ON A FRONT COUNTS AS TELLING, because a front no other
-# Assembly shares names the card and so names its back. None is unique
-# today; the first version of this check asked only that SOME front
-# concealed, which held while three of the four gave the length away.
-check("no Assembly front tells you how long its back is",
+    _byfront.setdefault(tuple(sorted(_a[1])), set()).add((_a[0], len(_a[3])))
+_tells = sorted(k for k, v in _byfront.items()
+                if len(v) > 1 and len({_n for _, _n in v}) == 1)
+_alone = sorted(next(iter(v))[0] for v in _byfront.values() if len(v) == 1)
+check("every Assembly front that two cards share still hides its back's "
+      "length",
       not _tells, "the front of %r forecasts its back" % (_tells,))
+check("...and exactly three fronts are worn by one Assembly, these three",
+      _alone == ["Articulated Arm", "Balance Gyro", "Traction Module"],
+      "%r" % (_alone,))
+
+# AND ALL SIX BUILD PAIRINGS ARE PRINTED, 2026-12-15, which is the other
+# half of that change and the half a player sees first. The eight fronts
+# carried FOUR pairings two cards each until then, so the rings read as
+# four pairs however distinct the line beneath them was, and
+# Purple-with-Blue and Green-with-Yellow were on no Assembly. Counted
+# over the BASE eight, because the Covert card is a forgery of one of
+# them and would otherwise make a pairing look twice as common as it is.
+_bpairs = {tuple(sorted(_a[1])) for _a in ga["ASSEMBLIES"]}
+check("every pairing of two colours is some Assembly's Build design",
+      len(_bpairs) == 6, "%d of 6: %r" % (len(_bpairs), sorted(_bpairs)))
 
 # AND THE OLD SHAPE KEEPS ITS DIAL, because every AoS figure published
 # before 2026-12-09 was measured through two-and-three fronts and one

@@ -1,3 +1,53 @@
+2026-12-15  SIX BUILD PAIRINGS ON THE ASSEMBLY FRONTS
+  Two Assembly cards re-coloured on their BUILD side. The Articulated Arm
+  builds Green and Yellow where it built Purple and Green; the Traction
+  Module builds Purple and Blue where it built Blue and Yellow. No
+  Target, no element count, no Advanced colors line, no card text and no
+  rule changed.
+
+  WHAT WAS WRONG: the entry below this one gave all nine Assemblies a
+  distinct Advanced colors line and said in as many words that it had
+  NOT touched the Build side - the nine cards still carried only four of
+  the six possible pairings, two cards each, and Purple-with-Blue and
+  Green-with-Yellow appeared on no Assembly's Build rings at all. Two of
+  the four colour pairs a player can be asked to build simply did not
+  exist in the game.
+
+  NOW: all six pairings print. Every offer of five therefore shows more
+  distinct build problems - 4.29 of the six on average where it showed
+  3.57 of four, and offers holding two cards that ask the same two
+  colours fall from 56 of 56 to 36 of 56.
+
+  IT IS FREE AT THE TABLE, AND THAT WAS CHECKED BEFORE IT WAS BUILT.
+  Unlike the backs, Build colours are what the solver actually reads, so
+  this change could have moved the game. simulation/aosbuild.py sweeps a
+  candidate for DEAD DEALS - offers where no legal trio can be built -
+  and this one came back 0.29% at Standard against 0.28% for the shipped
+  layout. The full grid agrees: 68.0 / 50.8 / 39.1 / 24.8 against 67.9 /
+  50.9 / 39.0 / 24.9, every rung inside the resolution of 120,000 games
+  a cell.
+
+  DO NOT READ "FREE" AS A PROPERTY OF HAVING SIX PAIRINGS. The sweep
+  found a FOUR-pairing layout that deals 2.25% dead at Standard - eight
+  times the shipped rate - and a six-pairing one that deals 0.28%. WHICH
+  two pairings are doubled decides the gate; how many exist does not.
+  generator/aos.py carries the table and says not to interpolate in it.
+
+  WHAT IT COSTS: three Assemblies now wear a Build pairing no other card
+  wears - the Balance Gyro, the Articulated Arm and the Traction Module -
+  so to a player who has learnt the set those three rings name the card.
+  That is forced arithmetic and not a choice: six pairings over nine
+  cards split 2+2+2+1+1+1 at best. It costs such a player nothing extra,
+  because the entry below already gave all eight base Assemblies a
+  distinct Advanced colors line, which names the card by itself. The
+  concealment that remains is for a FIRST game, and that is what
+  generator/check_app_sync.py now claims rather than the old broader
+  claim it could no longer see was false.
+
+  THE COVERT SENSOR ARRAY IS STILL A PERFECT FORGERY of the Sensor
+  Array, and the Traction Module is no longer a third card wearing those
+  rings: it moved to Purple-Blue, where it is alone.
+
 2026-12-15  NINE ASSEMBLIES THAT READ AS NINE OPTIONS
   Every Assembly BACK re-coloured. No Target, no element count, no card
   text and no rule changed. The whole of the change is which two colours
@@ -45,8 +95,11 @@
   Purple-with-Blue and Green-with-Yellow still appear on no Assembly's
   BUILD side. That change moves what an Assembly asks you to build, so it
   moves buildability, the colour floor and the dead-setup rate, and it
-  still wants simulation/aosbuild.py's sweep re-run. It remains separate
-  and remains undone.
+  still wants simulation/aosbuild.py's sweep re-run. It remains separate.
+  IT WAS DONE HOURS LATER THE SAME DAY - see the entry above this one.
+  The paragraph is left as written because it is the record of what that
+  change did and did not touch, and because the sweep it asked for is
+  what priced the next one.
 
   THE COVERT SENSOR ARRAY IS STILL A PERFECT FORGERY of the Sensor
   Array - same Build, same Advanced colors, three elements against two -

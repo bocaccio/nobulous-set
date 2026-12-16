@@ -509,6 +509,62 @@ AoS  Automaton of Shale
   to 1 at the rung whose character is Unstable-heavy.
   See simulation/aosshape.txt and aosgrid.txt.
 
+  SIX BUILD PAIRINGS, 2026-12-15, later the same day again, and the grid
+  below is this one.  The FRONT side was re-paired after the backs were:
+  EXACTLY TWO CARDS MOVED, the Articulated Arm from Purple-Green to
+  Green-Yellow and the Traction Module from Blue-Yellow to Purple-Blue,
+  so that all six pairings of two colours are now some Assembly's Build
+  design.  No Target, no element count and no Advanced colors line
+  changed.  Before it the nine cards carried four pairings between them
+  and 56 of the 56 possible offers of five held two cards asking the
+  same two colours; that is 36 of 56 now, and distinct pairings per
+  offer go 3.57 of 4 to 4.29 of 6.
+
+  THIS GRID RE-MEASURES WHERE THE BACKS' GRID ONLY CONFIRMED.  A back's
+  colours are invisible to the model by construction, but BUILD colours
+  feed it directly - choose_trio() reads build_slots and every Program
+  install is a colour match - so this change could genuinely have moved
+  the ladder.  It came back flat: Easy +0.1, Standard -0.1, Hard +0.1,
+  Nobulous -0.1, which at 120,000 games a cell is the resolution and not
+  a result.  It was priced before it was built and the price held:
+  aosbuild.py gives 0.29% dead deals at Standard against 0.28% shipped,
+  buildable trios 7.63 -> 7.65, per-Assembly buildability flat to within
+  0.02 on all eight, and the 16 Build slots still ask B4 G4 P4 Y4.
+
+  DO NOT REASON ABOUT THIS FROM THE COUNT OF PAIRINGS.  The sweep found
+  a FOUR-pairing layout dealing 2.25% dead at Standard, eight times the
+  shipped rate, and a six-pairing one dealing 0.28%.  WHICH two pairings
+  get doubled decides the gate; how many exist does not.  The table is
+  in generator/aos.py; re-sweep any new layout rather than interpolating.
+
+  ON LEVEL AND ON SHAPE it is the same non-event.  mean |off| 1.82 ->
+  1.78 against a 2.1 bar, off now -2.5 / +0.4 / +0.6 / +3.6.  shape_error
+  6.30 -> 6.10 against a floor that FELL 6.30 -> 6.10, over_budget()
+  still empty.  THAT PAIR OF MOVES IS ONE FACT AND NOT TWO: while no step
+  exceeds its target step, summed absolute error EQUALS the span
+  shortfall by arithmetic - peg.shape_floor's docstring carries the
+  identity - so shape_error tracks the span alone, and being "on the
+  floor" is the same statement as over_budget() being empty.  Easy +0.1
+  and Nobulous -0.1 widened the span 43.0 -> 43.2 and the floor followed
+  it down.  THE PARAGRAPH BELOW CALLS THE SAME EFFECT "THREE COINCIDENT
+  0.2s"; coincidence understates it, the arithmetic is forced.
+
+  THE ENGINEER IS 46.5%, 0.5 below the 47% band floor where it was 0.4,
+  and still the smallest of the set's three live out-of-band numbers.
+  The spread is 7.5 for the third reading running - architect 53.5,
+  debugger 54.0, optimizer 50.5, engineer 46.5, operator 51.9, compiler
+  48.6.  The mean is 50.8% and in band, which is what the band pins.
+
+  WHAT IT COST IS THREE FRONTS THAT NAME THEIR OWN CARD, and that is the
+  arithmetic minimum and not a choice: six pairings over nine cards force
+  a 2+2+2+1+1+1 split, so the Balance Gyro, the Articulated Arm and the
+  Traction Module each wear a Build pairing no other card wears.  It
+  costs an EXPERIENCED player nothing further - since the backs were
+  re-coloured all eight base fronts already named their card through the
+  Advanced colors line, which is the +1.76 the paragraph below prices.
+  generator/check_app_sync.py pins the count at three and names the three.
+  See simulation/aosgrid.txt.
+
   NINE DISTINCT ASSEMBLY FRONTS, 2026-12-15, later the same day.  Every
   Assembly BACK was re-coloured so that no two Assemblies read the same
   front and all six colour pairs appear on the Advanced colors line.  NO
@@ -612,21 +668,26 @@ AoS  Automaton of Shale
   checking first.  Three-element BACKS are 37.4% of built Assemblies at
   six and 37.4% at five, every one of the eight within 0.6 of its own
   share - so a smaller offer did not narrow which Assemblies get built.
-  Measured at Standard, 6,000 games an arm.  And all four printed colour
-  pairings are on the table in 32 of the 56 possible deals instead of 24
-  of 28 - 57% against 86%, a count of subsets and not a sample - so an
-  offer that cannot build a pairing is now something a player meets.
+  Measured at Standard, 6,000 games an arm.  And an offer that cannot
+  build every printed colour pairing is now something a player meets -
+  at six Assemblies 24 of the 28 possible deals held all the pairings
+  then on the cards, against 32 of 56 at five, 86% against 57%, a count
+  of subsets and not a sample.  THOSE FIGURES WERE WRITTEN WHEN THE
+  CARDS CARRIED FOUR PAIRINGS; they carry six since the Build re-pairing
+  above and six cannot all reach a table of five, so the live measure is
+  distinct pairings per offer, 4.29 of 6.
 
   difficulty = the Routine/Specialized/Unstable/Volatile mix
 
                          no NRJ   Tier I  Tier II Tier III deal-again
-  Easy  5/2/3/0           67.9%    56.9%    52.8%    56.1%      25.7%
-  Standard  1/4/5/0       50.9%    38.2%    34.5%    36.6%       6.0%
-  Hard  0/4/4/2           39.0%    27.0%    24.1%    25.4%       8.0%
-  Nobulous  0/2/3/5       24.9%    15.4%    13.5%    14.3%      25.6%
+  Easy  5/2/3/0           68.0%    57.1%    53.0%    56.2%      25.7%
+  Standard  1/4/5/0       50.8%    38.1%    34.7%    36.6%       6.0%
+  Hard  0/4/4/2           39.1%    27.0%    24.1%    25.3%       8.0%
+  Nobulous  0/2/3/5       24.8%    15.3%    13.3%    14.1%      25.6%
 
-  EVERY TABLE AND EVERY PARAGRAPH BELOW THIS ONE PREDATES THE 2026-12-15
-  RE-PAIRING, and was measured with five of the nine Assembly fronts
+  EVERY TABLE AND EVERY PARAGRAPH BELOW THIS ONE PREDATES BOTH 2026-12-15
+  RE-PAIRINGS, backs and Build colours, and was measured with four Build
+  pairings over the nine cards, five of the nine Assembly fronts
   repeating their own Build colours and three PAIRS of fronts identical.
   No dial puts that back: the backs' colours live in simulation/aos.py's
   ASSEMBLIES table and git is what restores them.  EVERYTHING BELOW ALSO

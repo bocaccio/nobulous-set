@@ -1261,6 +1261,77 @@ Each of these only appears a few turns in.
 
 ## 10. Known open items
 
+- **ALL SIX AoS BUILD PAIRINGS NOW PRINT. CHANGED 2026-12-15 on Jon's
+  call, hours after the backs below, and it is the other half of the same
+  question.** Exactly two cards moved: the Articulated Arm builds
+  Green-Yellow where it built Purple-Green, the Traction Module builds
+  Purple-Blue where it built Blue-Yellow. No Target, no element count, no
+  Advanced colors line, no card text and no rule moved. The nine used to
+  carry four of the six possible pairings between them, so
+  Purple-with-Blue and Green-with-Yellow were build problems **the game
+  never posed at all**. Offers of five now show 4.29 distinct pairings of
+  six on average where they showed 3.57 of four, and offers holding two
+  cards that ask the same two colours fall **56 of 56 → 36 of 56**.
+  - **THIS ONE COULD HAVE MOVED THE GAME AND THE BACKS' CHANGE COULD
+    NOT.** A back's colours are invisible to the model by construction;
+    Build colours are read by `choose_trio()` and every Program install
+    is a colour match. So the backs' grid confirmed an argument and this
+    grid genuinely re-measured. **It came back flat**: 68.0 / 50.8 / 39.1
+    / 24.8 against 67.9 / 50.9 / 39.0 / 24.9, every rung within 0.1,
+    which at 120,000 games a cell is the resolution. mean |off| 1.82 →
+    **1.78**.
+  - **IT WAS PRICED BEFORE IT WAS BUILT.** `simulation/aosbuild.py`
+    sweeps a candidate assignment for **dead deals** - offers where no
+    legal trio of Programs can be built - and this one read 0.29% at
+    Standard against the shipped 0.28%. Buildable trios per offer 7.63 →
+    7.65; per-Assembly buildability flat to within 0.02 on all eight,
+    spread 0.16 both ways; the 16 Build slots still ask B4 G4 P4 Y4.
+  - **DO NOT REASON ABOUT THIS FROM THE COUNT OF PAIRINGS.** The sweep
+    found a **four**-pairing layout that deals **2.25%** dead at Standard,
+    eight times the shipped rate, and a six-pairing one that deals 0.28%.
+    *Which* two pairings are doubled decides the gate; how many exist
+    does not. `generator/aos.py` has the table; re-sweep a new layout
+    rather than interpolating inside it.
+  - **THE COST IS THREE FRONTS THAT NAME THEIR OWN CARD, AND IT IS
+    FORCED.** Six pairings over nine cards split 2+2+2+1+1+1 at best, so
+    the Balance Gyro, the Articulated Arm and the Traction Module each
+    wear rings no other card wears. It costs an experienced player
+    **nothing extra** - the backs' change already gave all eight base
+    Assemblies a distinct Advanced colors line, which names the card on
+    its own. That is the +1.76 priced below, not a second charge.
+  - **THE OLD FRONT INVARIANT WAS ALREADY VOID AND THE CHECK COULD NOT
+    SEE IT.** "No Assembly front tells you how long its back is" grouped
+    by **Build slots** while a player reads the whole front, and since
+    the backs were re-coloured **seven of the eight full fronts forecast
+    their back's length**. The claim was **narrowed in wording** rather
+    than the predicate being weakened: it now says it models a
+    first-time player, the singleton count is **pinned at three and the
+    three are named**, and a third check asserts all six pairings print.
+    Asking the broad version of the whole front would fail on seven of
+    eight and would be the right check for a claim nobody is making -
+    the experienced player's gain is **measured, at 1.76 points, not
+    forbidden**.
+  - **A MUTATION TEST WENT VOID RATHER THAN FINDING A HOLE.** "Traction
+    Module forges the Sensor Array" was a one-field back change that
+    only forged while Traction shared Sensor's Build rings. On
+    Purple-Blue it produces a **legal deck**, so it passes correctly; a
+    two-field version is caught by three checks. Both were run side by
+    side to tell those two outcomes apart.
+  - **AoS IS STILL ON ITS SHAPE FLOOR AND THAT IS ONE FACT, NOT TWO.**
+    shape_error 6.30 → 6.10 against a floor that **fell** 6.30 → 6.10,
+    `peg.over_budget()` still empty. While no step exceeds its target,
+    summed absolute error **equals** the span shortfall by arithmetic -
+    `peg.shape_floor`'s docstring carries the identity - so shape_error
+    tracks the span alone and "on the floor" is the same statement as
+    that list being empty. The bullet below calls the same effect a
+    coincidence of three 0.2s; **coincidence understates it**, the
+    arithmetic is forced. A falling shape_error with that list empty
+    means the ladder got **longer at the ends**, not better shaped.
+  - **THE ENGINEER IS 46.5%**, 0.5 below the 47% band floor where it was
+    0.4, still the smallest of the set's three live out-of-band numbers.
+    Spread 7.5 for the third reading running; the mean is 50.8% and the
+    band pins the mean.
+
 - **ALL NINE AoS ASSEMBLIES NOW READ AS NINE DIFFERENT OPTIONS. CHANGED
   2026-12-15 on Jon's call, later the same day as the offer cut below,
   and it reverses a capitalised instruction in
@@ -1325,14 +1396,13 @@ Each of these only appears a few turns in.
     that pair rather than counting pairs, so no other pair can take its
     place, and a new check fails if any two Assemblies read the same
     front. Eight mutations, eight caught.
-  - **RE-PAIRING THE *FRONTS* IS STILL UNDONE AND IS NOT FREE.** The
-    eight still use only four BUILD pairings, two cards each, so at a
-    glance the Build rings still read as four pairs; Purple-with-Blue
-    and Green-with-Yellow appear on no Assembly's Build side. That
-    change moves what an Assembly asks you to *build*, so it moves
-    buildability, the colour floor and the dead-setup rate, and wants
-    `simulation/aosbuild.py`'s sweep re-run as well as the grid. Raised
-    with Jon, not started.
+  - **RE-PAIRING THE *FRONTS* WAS STILL UNDONE WHEN THIS WAS WRITTEN AND
+    WAS DONE HOURS LATER** - see the bullet above. It was right that the
+    change was not free to assume: Build colours are what `choose_trio()`
+    actually reads, so it moves buildability, the colour floor and the
+    dead-setup rate, and the `simulation/aosbuild.py` sweep this bullet
+    asked for is exactly what priced it. It measured free and the grid
+    agreed.
   - **THE FROZEN LAB NOW SHOWS NEW ART OVER AN OLD CATALOG.**
     `deploy.py` promoted the two Assembly sheets into
     `playtest/dist/assets/`, but `playtest/dist/catalog.json` still
@@ -1440,14 +1510,27 @@ Each of these only appears a few turns in.
     FALSE AND TRUE AGAIN, AT THREE DIFFERENT NUMBERS.** 7.5 on
     2026-12-01; **false** from 2026-12-09, when the flat fronts widened
     the span 41.8 → 43.2 and the floor fell further than the error, so
-    AoS sat 0.6 above; 0.4 above after the offer cut of 2026-12-15; and
-    **on it again at 6.30 later that same day**, because Easy fell 0.2
-    and the floor rose to meet it. A floor is a statement about the two
-    ENDS, so any run that moves an end moves it. **Never read this
-    standing off prose - `peg.over_budget()` returns it, and anything
-    that asserts it in a sentence is one run from being wrong.** The
-    same sentence in `peg.ladder_steps`'s own docstring was wrong for
-    six days and has been replaced with a pointer.
+    AoS sat 0.6 above; 0.4 above after the offer cut of 2026-12-15; **on
+    it again at 6.30 later that same day**, because Easy fell 0.2 and the
+    floor rose to meet it; and **on it at 6.10** after the Build
+    re-pairing hours after that, the span going back to 43.2 and the
+    floor back down with it. A floor is a statement about the two ENDS,
+    so any run that moves an end moves it. **Never read this standing
+    off prose - `peg.over_budget()` returns it, and anything that
+    asserts it in a sentence is one run from being wrong.** The same
+    sentence in `peg.ladder_steps`'s own docstring was wrong for six days
+    and has been replaced with a pointer.
+  - **AND "ON THE FLOOR" IS NOT A SECOND FACT ALONGSIDE AN EMPTY
+    `over_budget()` - IT IS THE SAME ONE.** `peg.shape_floor`'s docstring
+    carries the identity: summed absolute error **equals** the span
+    shortfall exactly when no step exceeds its own target step. So while
+    that list is empty, `shape_error` is pinned to the span by
+    arithmetic and moves only when an END moves. Reporting the two as
+    separate findings - "the error fell AND it is on its floor" - reads
+    as two pieces of evidence and is one tautology; the 2026-12-15
+    entries above each did it once before this was written down. A
+    falling `shape_error` with that list empty means **the ladder got
+    longer at the ends**, not better shaped.
   - NAP has sat 1.8 above its own floor since 2026-11-30 because the
     cell it wanted does not exist, and BAT is the target. The target is
     `simulation/peg.py`, BAT's great third on the normal wake. `python

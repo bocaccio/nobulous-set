@@ -251,7 +251,55 @@ LADDERS = {
     # see simulation/aosgrid.txt. The published ladder is measured with the
     # BLIND choose_trio, as every AoS row here always has been, so this row
     # describes a first game and not a fifth.
-    "AoS": ((67.9, 50.9, 39.0, 24.9), "simulation/aosgrid.txt",
+    #   SIX BUILD PAIRINGS, 2026-12-15, and the figures above are
+    # superseded by the ones below. The FRONT side was re-paired the same
+    # day as the backs and is a different kind of change: two cards moved,
+    # the Articulated Arm from Purple-Green to Green-Yellow and the
+    # Traction Module from Blue-Yellow to Purple-Blue, so that all six
+    # pairings of two colours are now some Assembly's Build design.
+    #   THIS ROW IS A RE-MEASUREMENT AND THE BACKS' ROW WAS NOT. Build
+    # colours FEED the model - choose_trio reads build_slots and every
+    # Program install is a colour match - where a back's colours are
+    # invisible to it. So the backs' grid could only confirm an argument
+    # from first principles and this grid could genuinely have moved.
+    #   IT CAME BACK FLAT. 67.9 / 50.9 / 39.0 / 24.9 -> 68.0 / 50.8 / 39.1
+    # / 24.8, every rung within 0.1, which at 120,000 games a cell is the
+    # resolution and not a result. mean |off| 1.82 -> 1.78, off now -2.5 /
+    # +0.4 / +0.6 / +3.6. The gate measure predicted this before the build:
+    # aosbuild's dead-deal rate at Standard is 0.29% for this assignment
+    # against 0.28% for the shipped one.
+    #   DO NOT READ "FREE" AS A PROPERTY OF SIX PAIRINGS. The sweep found a
+    # FOUR-pairing layout that deals 2.25% dead at Standard, eight times
+    # the shipped rate, and a six-pairing one that deals 0.28%. Which two
+    # pairings get doubled decides it; how many pairings exist does not.
+    # See generator/aos.py for the table and do not interpolate in it.
+    #   AND THE FLOOR MOVED WITH THE SPAN AGAIN, which is the one line of
+    # the paragraph above worth rewriting. shape_error 6.30 -> 6.10 against
+    # a floor that FELL 6.30 -> 6.10, over_budget() still empty. Easy +0.1
+    # and Nobulous -0.1 widened the span 43.0 -> 43.2 and the floor
+    # followed it down.
+    #   "THREE COINCIDENT 0.2s" UNDERSTATES IT: it is not coincidence at
+    # all. shape_floor()'s own docstring carries the identity - summed
+    # absolute error equals the span shortfall EXACTLY when no step
+    # exceeds its target step - so while over_budget() is empty,
+    # shape_error IS the floor by arithmetic and tracks the span alone.
+    # BEING ON THE FLOOR IS THE SAME STATEMENT AS over_budget() BEING
+    # EMPTY. Do not report them as two facts, and do not read a falling
+    # shape_error as shape improving while that list is empty; it means
+    # the ladder got longer at the ends.
+    #   THE ENGINEER IS STILL THE SET'S SMALLEST OUT-OF-BAND NUMBER, 46.5%
+    # against the 47% floor, 0.5 below where it was 0.4. The spread is 7.5
+    # for the third reading running. architect 53.5, debugger 54.0,
+    # optimizer 50.5, engineer 46.5, operator 51.9, compiler 48.6; the mean
+    # is 50.8% and the band pins the mean.
+    #   WHAT THIS CHANGE COST IS NOT ON LEVEL EITHER. Six pairings over
+    # nine cards leaves at least three fronts worn by a single Assembly -
+    # 2+2+2+1+1+1 is the best split - so the Balance Gyro, the Articulated
+    # Arm and the Traction Module each name their own card to a player who
+    # has learnt the set. That is the arithmetic minimum and not a choice,
+    # and it costs an experienced player nothing further: since the backs
+    # were re-coloured all eight base fronts already named their card.
+    "AoS": ((68.0, 50.8, 39.1, 24.8), "simulation/aosgrid.txt",
             "20,000 games a TECHNICIAN a cell - six of them, so 120,000 "
             "games - overall"),
 }
@@ -334,11 +382,12 @@ DELIBERATE = {
                      "SHAPE FLOOR AT ALL rather than 0 - they set the "
                      "span short of the target's 49.3, and "
                      "shape_floor() is exactly that shortfall. THIS NOTE "
-                     "HAS CARRIED THREE DIFFERENT FLOORS AND NOW CARRIES "
+                     "HAS CARRIED FOUR DIFFERENT FLOORS AND NOW CARRIES "
                      "NONE: it said 7.5 at a span of 41.8, then 6.1 at "
-                     "43.2 from 2026-12-09, then 6.3 at 43.0 from "
-                     "2026-12-15, and whether the ladder SITS on it has "
-                     "been true, false and true again across those runs. "
+                     "43.2 from 2026-12-09, then 6.3 at 43.0 and then 6.1 "
+                     "at 43.2 again, both on 2026-12-15, and whether the "
+                     "ladder SITS on it has been true, false and true "
+                     "again across those runs. "
                      "over_budget() returns that standing and this "
                      "sentence no longer asserts it - every run that "
                      "moves an END moves the floor, and both ends are "

@@ -62,8 +62,8 @@ ASSEMBLIES = [
     ("Sensor Array",    ["B", "Y"],      "Unobserved Entry",       [("P", 4), ("G", 2)]),
     ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("G", 3), ("G", 2), ("Y", 3)]),
     ("Power Regulator", ["B", "G"],      "Sustain Peak Output",    [("P", 3), ("P", 2), ("B", 2)]),
-    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("B", 3), ("B", 2)]),
-    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("G", 3), ("Y", 3)]),
+    ("Articulated Arm", ["G", "Y"],      "Place a Fragile Load",   [("P", 2), ("B", 3), ("B", 2)]),
+    ("Traction Module", ["P", "B"],      "Cross Broken Ground",    [("G", 3), ("Y", 3)]),
 ]
 COVERT = ("Covert Sensor Array", ["B", "Y"], "Erase the Audit Trail",
           [("P", 2), ("G", 3), ("G", 2)])
@@ -142,14 +142,19 @@ _LONGC = {"P": "purple", "B": "blue", "G": "green", "Y": "yellow"}
 # before a die is rolled, which is the failure this pair of dials exists
 # to close.
 #
-# WHAT FIVE BUYS BESIDES THE 0.15: in the base game all four printed
-# colour pairings are on the table 32 deals in 56 at five against 24 in 28
-# at six - 57% against 86% - so a missing pairing becomes something that
-# happens. Exact, not sampled: the eight Assemblies carry four pairings
-# twice each, so this is a count of subsets. Tier III differs, because
-# the Covert Sensor Array is guaranteed a place and carries BY. Three
-# Assemblies are built from the offer either way, and the trio count says
-# five still leaves seven buildable trios to choose between.
+# WHAT FIVE BUYS BESIDES THE 0.15 - AND THE ARGUMENT CHANGED SHAPE ON
+# 2026-12-15, when the Build side went from four printed pairings to all
+# six. It used to be that all FOUR pairings were on the table in 32 deals
+# of 56 at five against 24 of 28 at six, 57% against 86%, so a missing
+# pairing became something a player meets. SIX pairings cannot all be on
+# a table of five at all, so the measure is now how many DISTINCT
+# pairings an offer shows: 3.57 of a possible 4 before, 4.29 of 6 now,
+# and the offers in which two cards ask the same two colours fall from 56
+# of 56 to 36 of 56. Exact, not sampled, both times - a count of subsets.
+# Tier III differs, because the Covert Sensor Array is guaranteed a place
+# and carries BY. Three Assemblies are built from the offer either way,
+# and the trio count says five still leaves seven buildable trios to
+# choose between.
 #
 # Set OFFER_SIZE to 6 to reproduce any AoS figure published between
 # 2026-11-24 and 2026-12-15 - the flat-fronts row of aosgrid.txt and

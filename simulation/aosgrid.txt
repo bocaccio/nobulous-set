@@ -1,3 +1,105 @@
+SIX BUILD PAIRINGS, 2026-12-15.  The FRONT side of the Assembly cards was
+re-paired hours after the backs were, so that all six pairings of two
+colours are now some Assembly's Build design.  EXACTLY TWO CARDS MOVED -
+the Articulated Arm from Purple-Green to Green-Yellow, the Traction
+Module from Blue-Yellow to Purple-Blue.  No Target, no element count and
+no Advanced colors line changed.  Before it the nine cards carried four
+Build pairings between them and 56 of the 56 possible offers of five
+held two cards asking the same two colours; that is 36 of 56 now, and
+distinct pairings per offer go 3.57 of 4 to 4.29 of 6.
+
+  rung        solo    was    change
+  Easy       68.0%  67.9%     +0.1
+  Standard   50.8%  50.9%     -0.1
+  Hard       39.1%  39.0%     +0.1
+  Nobulous   24.8%  24.9%     -0.1
+
+THIS RUN IS A RE-MEASUREMENT AND THE BACKS' RUN WAS NOT, which is the
+difference worth stating over the table.  A back's colours are invisible
+to the model by construction - the paragraph below says why - but BUILD
+colours feed it directly: choose_trio() reads build_slots and every
+Program install is a colour match.  So this grid could genuinely have
+moved the ladder and the backs' grid could only confirm an argument.  It
+came back flat anyway, every rung within 0.1, which at 120,000 games a
+cell is the resolution and not a result.
+
+IT WAS PRICED BEFORE IT WAS BUILT and the price was right.  aosbuild.py
+sweeps a candidate assignment for DEAD DEALS - offers where no legal
+trio of Programs can be built - and this one came back 0.29% at Standard
+against 0.28% for the shipped layout, 0.28/0.14/0.00 at the other three
+rungs against 0.28/0.14/0.00.  Buildable trios per offer 7.63 -> 7.65.
+Per-Assembly buildability is flat to within 0.02 on every one of the
+eight, spread 0.16 both ways, and the 16 Build slots still ask B4 G4 P4
+Y4.
+
+DO NOT REASON ABOUT THIS FROM THE COUNT OF PAIRINGS.  The sweep found a
+FOUR-pairing layout that deals 2.25% dead at Standard - eight times the
+shipped rate - and a six-pairing one that deals 0.28%.  WHICH two
+pairings get doubled decides the gate; how many pairings exist does not.
+generator/aos.py carries the full table.  Re-sweep for any new layout
+and do not interpolate inside that one.
+
+WHAT IT COST IS THREE FRONTS THAT NAME THEIR OWN CARD, and that is the
+arithmetic minimum rather than a choice: six pairings over nine cards
+force a 2+2+2+1+1+1 split, so three Assemblies - the Balance Gyro, the
+Articulated Arm and the Traction Module - wear a Build pairing no other
+card wears.  It costs an EXPERIENCED player nothing further, because
+since the backs were re-coloured all eight base fronts already named
+their card through the Advanced colors line.  generator/check_app_sync.py
+pins the count at three and names the three.
+
+ON LEVEL AND ON SHAPE it is the same non-event.  mean |off| 1.82 -> 1.78,
+off now -2.5 / +0.4 / +0.6 / +3.6.  shape_error 6.30 -> 6.10 against a
+floor that FELL 6.30 -> 6.10, over_budget() still empty.  THAT PAIR OF
+MOVES IS ONE FACT AND NOT TWO: while no step exceeds its target step,
+summed absolute error EQUALS the span shortfall by arithmetic - see
+peg.shape_floor's docstring - so shape_error tracks the span alone and
+being "on the floor" is the same statement as over_budget() being empty.
+Easy +0.1 and Nobulous -0.1 widened the span 43.0 -> 43.2 and the floor
+followed it down.  A falling shape_error with that list empty means the
+ladder got LONGER AT THE ENDS, not better shaped.
+
+THE ENGINEER IS 46.5%, 0.5 below the 47% band floor where it was 0.4,
+and still the smallest of the set's three live out-of-band numbers.  The
+spread is 7.5 for the third reading running.  The band pins the MEAN,
+which is 50.8%.
+
+------------------------------------------------------------------
+AoS  Automaton of Shale - the whole grid, one run.
+20000 games per Technician per cell, mean of the six, seed 20 - so 120000 games
+a cell. Deal-again is 200000 analytic replays of the first deal, COLOR_FLOOR = 2.
+
+  difficulty = the Routine/Specialized/Unstable/Volatile mix
+
+                               no NRJ    Tier I   Tier II  Tier III  deal-again
+  Easy  5/2/3/0                  68.0%     57.1%     53.0%     56.2%       25.7%
+  Standard  1/4/5/0              50.8%     38.1%     34.7%     36.6%        6.0%
+  Hard  0/4/4/2                  39.1%     27.0%     24.1%     25.3%        8.0%
+  Nobulous  0/2/3/5              24.8%     15.3%     13.3%     14.1%       25.6%
+
+  target          70.5%     50.4%     38.5%     21.2%   simulation/peg.py, BAT's great third, normal wake
+  off             -2.5      +0.4      +0.6      +3.6 
+  steps           17.1      11.7      14.4    target steps 20.1 / 11.9 / 17.3
+  Standard against the community band: 50.8% (in band)
+  the solo ladder is monotone, which is the one shape it must have.
+
+  EVERY TECHNICIAN AT STANDARD, 20000 games each.
+    architect     53.5%   in band
+    debugger      54.0%   in band
+    optimizer     50.5%   in band
+    engineer      46.5%   0.5 below
+    operator      51.9%   in band
+    compiler      48.6%   in band
+                   7.5    spread, 46.5 to 54.0
+
+  Finished in 4142s.
+
+==================================================================
+EVERYTHING BELOW PREDATES THE BUILD RE-PAIRING, 2026-12-15.  The run
+immediately below is the nine-distinct-BACKS grid it superseded; read
+its own header for what it measured.
+==================================================================
+
 NINE DISTINCT ASSEMBLY FRONTS, 2026-12-15.  Every Assembly BACK was
 re-coloured so that no two Assemblies read the same front and all six
 colour pairs appear on the Advanced colors line.  NO TARGET AND NO

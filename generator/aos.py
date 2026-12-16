@@ -233,6 +233,51 @@ LIMITATIONS = [
 # nothing. The lever that pays it back is one card in LEVELS["Standard"],
 # the way 2026-11-30 stepped it.
 #
+# AND ALL SIX PAIRS ARE ON THE BUILD SIDE TOO, 2026-12-15, which is the
+# change the entry above called separate and left undone. The eight
+# fronts used to carry four Build pairings, two cards each, so the
+# rings - the loudest thing on the card - still read as four pairs at a
+# glance however distinct the Advanced line underneath them was.
+# Purple-with-Blue and Green-with-Yellow appeared on no Assembly at all.
+# TWO CARDS MOVED and no other: the Articulated Arm goes Purple-Green ->
+# Green-Yellow and the Traction Module Blue-Yellow -> Purple-Blue. The
+# other six keep the Build they were printed with.
+#
+# IT IS FREE ON THE SETUP GATE AND THAT HAD TO BE MEASURED, because
+# Build colours are the one thing on an Assembly that decides whether a
+# deal can be built at all - aosbuild.py's whole subject. Dead Standard
+# setups read 0.28% against the shipped 0.28%, three seeds of 20,000
+# deals each, with mean buildable trios 7.65 against 7.63.
+#   WHICH TWO PAIRS GET DOUBLED IS THE WHOLE OF IT, and the sweep is
+# worth keeping: the six pairs can be laid out with Purple-Yellow and
+# Blue-Green doubled, as here, for 0.28% - or with Purple-Blue and
+# Green-Yellow doubled for 0.90%, or Purple-Green and Blue-Yellow for
+# 0.91%, or Purple-Yellow and Green-Yellow for 1.27%. A four-pair
+# layout can be worse than every one of those: PB/GY/PG/BY reads 2.25%,
+# nine times the shipped rate. SO DO NOT REASON ABOUT THIS FROM THE
+# COUNT OF PAIRS. The deck is not quite colour-symmetric - Specialized
+# prints purple 5 and yellow 5 against blue 4 and green 4 - and every
+# layout here asks each colour on exactly four of the sixteen slots, so
+# the demand is level and the difference is in WHICH TRIOS can be
+# coloured. Re-sweep aosbuild.py for any new layout; do not interpolate.
+#
+# WHAT IT COST: THREE FRONTS NOW NAME THEIR OWN CARD. Six pairs over
+# nine cards leaves at least three worn by a single Assembly - 2+2+2 and
+# three singletons is the best split there is - so the Balance Gyro
+# (Purple-Green), the Articulated Arm (Green-Yellow) and the Traction
+# Module (Purple-Blue) are each the only Assembly with their rings, and
+# their rings therefore forecast how long their back is. That was true
+# of none of them yesterday.
+#   WHAT IT COST AN EXPERIENCED PLAYER IS NOTHING, because that reader
+# had already lost it: since the Advanced line went distinct, ALL EIGHT
+# base fronts name their own card to anybody who has learned the deck,
+# and the one pair that still conceals - the Sensor Array and the Covert
+# one - is never in an offer together. The three singletons move three
+# cards from "hidden to a first game only" to "hidden to nobody", and
+# the other five stay hidden to a first game. check_app_sync.py pins
+# that count at THREE and names the three, so a fourth is a failure and
+# not a drift.
+#
 # THE SENSOR ARRAY AND THE COVERT ONE STILL MATCH, and must: the Covert
 # card is a forgery of the card it replaces at Tier III and the two are
 # never in one offer. check_app_sync.py allows that pair by name and no
@@ -249,8 +294,8 @@ ASSEMBLIES = [
     ("Sensor Array",    ["B", "Y"],      "Unobserved Entry",       [("P", 4), ("G", 2)]),
     ("Load Frame",      ["P", "Y"],      "Carry a Moving Load",    [("G", 3), ("G", 2), ("Y", 3)]),
     ("Power Regulator", ["B", "G"],      "Sustain Peak Output",     [("P", 3), ("P", 2), ("B", 2)]),
-    ("Articulated Arm", ["P", "G"],      "Place a Fragile Load",   [("P", 2), ("B", 3), ("B", 2)]),
-    ("Traction Module", ["B", "Y"],      "Cross Broken Ground",    [("G", 3), ("Y", 3)]),
+    ("Articulated Arm", ["G", "Y"],      "Place a Fragile Load",   [("P", 2), ("B", 3), ("B", 2)]),
+    ("Traction Module", ["P", "B"],      "Cross Broken Ground",    [("G", 3), ("Y", 3)]),
 ]
 
 # The ninth Assembly, printed in the NRJ supplement and offered only in a
