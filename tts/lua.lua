@@ -3389,11 +3389,28 @@ function setupAoS()
   step(function()
     STATE.backdoors = 0
     refreshPanel()
-    say('AoS ready -- ' .. STATE.difficulty .. '. The 8-card Program deck is' ..
-        ' built and shuffled: ' .. mix[1] .. ' Routine, ' .. mix[2] ..
-        ' Specialized, ' .. mix[3] .. ' Unstable. Choose a Technician at' ..
+    -- COUNTED AND NAMED FROM AOS_MIX, not written out. This sentence
+    -- said "The 8-card Program deck ... Routine, Specialized, Unstable"
+    -- until 2026-12-16, a fortnight after the deck grew to ten and
+    -- Volatile was added as a fourth class - so it under-counted the
+    -- deck by two and left out five of the ten cards at Nobulous. The
+    -- same stale pair of numbers was still in aos.py's own header on
+    -- 2026-11-25. A class with none of it in the mix is not named.
+    local names = {'Routine', 'Specialized', 'Unstable', 'Volatile'}
+    local total, classes = 0, {}
+    for i = 1, 4 do
+      local n = mix[i] or 0
+      total = total + n
+      if n > 0 then table.insert(classes, n .. ' ' .. names[i]) end
+    end
+    say('AoS ready -- ' .. STATE.difficulty .. '. The ' .. total ..
+        '-card Program deck is built and shuffled: ' ..
+        table.concat(classes, ', ') .. '. Choose a Technician at' ..
         ' 2 HP / 2 STR / 3 REC. All 17 dice start available and EVERY' ..
-        ' ELEMENT MUST RECEIVE AT LEAST ONE DIE.' ..
+        ' ELEMENT MUST RECEIVE AT LEAST ONE DIE. ALLOCATING IS NOT' ..
+        ' SPENDING: an element gives its dice back when it resolves,' ..
+        ' except one that fails, beats its Target by 2 or more, or took' ..
+        ' an extra Strategy roll.' ..
         (STATE.tier >= 1 and ' TIER I: your Nobulous Interference card is face-up.' or '') ..
         (STATE.tier >= 2 and ' TIER II: the 6 Corrupted Limitations are shuffled into the Limitation deck.' or '') ..
         (STATE.tier >= 3 and ' TIER III: the 6 Backdoor Routines are face-up; claim at most 2 per game.' or ''))

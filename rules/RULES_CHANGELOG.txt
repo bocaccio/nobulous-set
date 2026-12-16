@@ -1,3 +1,32 @@
+2026-12-16  AoS SAYS IN THE SEQUENCE THAT ALLOCATING IS NOT SPENDING
+  The exhaustion gradient had its own section and was stated nowhere in
+  "Running a Program", so the six numbered steps read as allocate, roll,
+  recover - which is exhaust-and-recover as every other game in the set
+  does it, and that is not what AoS does.  Jon read his own rules that way
+  on 2026-12-16 and worked out that a 2-3-2 Program allocating 6 or 7 dice
+  could not be sustained by REC 3.  It is sustained because the dice come
+  BACK: measured over 1800 of them, a 2-3-2 fills all three elements to
+  the Target+1 cap - ten dice - and leaves the pool exactly where it was
+  63% of the time, up 19%, down 18%, mean -0.04.
+
+  So the sequence has a seventh step between Execute and Recover: "Take
+  the surviving dice back.  Allocating is not spending: an element returns
+  its dice when it resolves, and only the exhaustion gradient below burns
+  any."  No rule changed - the gradient, the cap and REC are untouched.
+
+  KEPT TO THREE PAGES.  The first draft of the step spelled out all three
+  burn cases and took the book to four, which check_app_sync.py pins
+  against; the short form fits.  The gradient table two sections down is
+  still where the cases are listed.
+
+  AND THE MOD'S SETUP MESSAGE WAS TWO FORTNIGHTS STALE.  It announced "The
+  8-card Program deck ... Routine, Specialized, Unstable" when the deck
+  has held ten cards and four classes since 2026-11-25 - so it under-
+  counted by two and never named Volatile, which is five of the ten at
+  Nobulous.  The sentence now counts AOS_MIX and names the classes it
+  finds, so it cannot drift again, and it carries the allocating-is-not-
+  spending line too.
+
 2026-12-16  THREE BAT RULES ADOPTED, AND THE DIFFICULTY TARGET RE-PLACED
   Jon's revision of rules/bat.html left three rules disagreeing with the
   model, the mod or both.  All three were measured before anything was
