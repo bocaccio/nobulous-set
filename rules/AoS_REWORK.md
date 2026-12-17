@@ -140,9 +140,8 @@ it does it.
     guaranteed at two appearances a card. **Recommended**, now that the
     Overheat cards are generated on the flip and no longer depend on this
     branch for fuel.
-- **A mission's base Target**, since +1 and +2 only mean something against
-  it. This is now the main open number: with the allowance settled, nothing
-  else in the finale can be priced until a mission's demand is known.
+- ~~A mission's base Target~~ — priced at **5** on 2026-12-17, see "Pricing
+  the Target" below. Costs for threats and Assembly effects can now follow.
 - **The allowance per rung.** The obvious ladder is 3 / 2 / 1 / 0, which
   puts Nobulous at "complete every mission" — check that against the
   per-Technician spread before trusting the mean, since AoS has already
@@ -358,3 +357,111 @@ Standard the player holds two write-offs. So each badly stacked mission
 threatens to spend one. The pile on the table and the allowance on the mat
 are the same clock read from two ends, which is what a doom counter should
 feel like.
+
+---
+
+## Pricing the Target, 2026-12-17
+
+Exact distributions, not simulation: every die is a d6 and the pools are
+small, so each figure below is a convolution and not a sample. Dice are
+purple [1,1,1,1,2,0] EV 1.000, blue [1,1,1,2,0,0] 0.833, green
+[1,1,2,0,0,0] 0.667, yellow [1,2,0,0,0,0] 0.500, red [1,1,1,1,1,2] 1.167;
+the 17-die pool is EV 13.167.
+
+### A mission's base Target is 5
+
+Binary scoring prices against a PERCENTILE, never a mean: a Target set at
+the expected value is a coin flip. And the unit that pays a mission is a
+whole Assembly's output, not an arbitrary handful of dice, so the Target
+has to sit against what ONE Assembly produces.
+
+Filled first out of a full pool - its colour dots committed, then the best
+free dice - each back clears 5:
+
+| back | cap | dice | EV | >=5 | >=6 (+1) | >=7 (+2) |
+|---|---|---|---|---|---|---|
+| Cross Broken Ground | 6 | G Y R P P P | 5.33 | 69.7% | 43.7% | 21.4% |
+| Recover from a Stumble | 6 | B Y R P P P | 5.50 | 74.6% | 48.3% | 24.2% |
+| Rapid Approach | 6 | B G R P P P | 5.67 | 78.5% | 53.5% | 27.9% |
+| Correct a Heading | 6 | P Y R P P P | 5.67 | 79.5% | 52.8% | 26.9% |
+| Unobserved Entry | 6 | P G R P P P | 5.83 | 82.9% | 58.3% | 31.1% |
+| Erase the Audit Trail | 7 | P G G R P P P | 6.50 | 90.0% | 72.8% | 48.8% |
+| Sustain Peak Output | 7 | P P B R P P B | 6.83 | 93.8% | 80.6% | 58.1% |
+| Place a Fragile Load | 7 | P B B R P P P | 6.83 | 93.8% | 80.6% | 58.1% |
+| Carry a Moving Load | 8 | G G Y R P P P P | 7.00 | 92.9% | 79.8% | 59.7% |
+
+**Why 5 and not 6 or 7.** At 5 a well-fed Assembly clears 70-94% and a
+thinly fed one does not, so funding IS the decision. At 6 the worst back
+is 43.7% and the mission needs two Assemblies, which leaves one for
+everything else. At 7 only the big backs can do it alone.
+
+**And the Overheat rise bites at 5 without being lethal.** +1 takes a
+typical back from 78% to 54% and +2 to 31%, so a +1 mission is a hard ask
+and a +2 is usually a write-off - which is what the allowance is for.
+
+**The back you built shows up here for free.** Cross Broken Ground clears a
+base mission at 69.7% and Carry a Moving Load at 92.9%: a 23-point spread
+out of capacity alone, with no card text. That is "what does this thing
+DO" answered in the arithmetic.
+
+### The third Assembly starves, and that is the game
+
+Capacity is 18-22 against 17 dice, so somebody always goes short. Fill
+greedily and the last Assembly gets the dregs - measured across three
+trios, a third Assembly left with EV 1.00, 1.50 or 2.83 and no chance at
+all of clearing 5:
+
+```
+  Rapid + Correct + Recover      5.67 / 4.67 / 2.83
+  Carry + Sustain + Place        7.00 / 5.17 / 1.00
+  Rapid + Carry + Erase          5.67 / 6.00 / 1.50
+```
+
+This is not a fault. Spread evenly and three Assemblies sit near EV 4.4
+and each clears 5 at about half; concentrate and two clear it comfortably
+while the third does nothing. **Two hot and one cold, or three lukewarm,
+is the decision every turn** - and it is exactly what a tower defense
+should ask, since you cannot man every tower. The surplus the old finale
+had is gone and the shortfall replaced it.
+
+### What the finale can and cannot be
+
+At base 5, one Assembly a mission and Overheat cards raising some:
+
+| missions | raised | N=3 | N=2 | N=1 |
+|---|---|---|---|---|
+| 6 | 0 | 97.6% | 87.5% | 60.6% |
+| 6 | 4 | 85.5% | 58.6% | 25.7% |
+| 7 | 2 | 89.6% | 67.7% | 34.6% |
+| 9 | 0 | 88.6% | 68.4% | 37.8% |
+| 9 | 4 | 67.1% | 38.7% | 14.3% |
+
+**The allowance fix is confirmed numerically**: at every allowance and
+every raise count, nine missions is harder than six. 68.4% against 87.5%
+at N=2 clean. Three-element backs are the hard pick again, so the flat
+fronts go on concealing a penalty exactly as they were built to.
+
+**AND HERE IS THE CONSTRAINT THAT GOVERNS EVERYTHING ELSE.** To land on
+the 46.6% Standard peg, construction must REACH the finale this often:
+
+```
+  finale 50%  ->  construction must reach 93.2%
+  finale 60%  ->  construction must reach 77.7%
+  finale 70%  ->  construction must reach 66.6%
+  finale 76%  ->  construction must reach 61.3%
+  finale 85%  ->  construction must reach 54.8%
+  finale 95%  ->  construction must reach 49.1%   <- today
+```
+
+Measured reach is about 46% at a 14-card deck on clean/nocat and about
+53% shipped. **So the finale cannot be a 50/50 gate and still hit the
+peg** - at 50% it would need a construction phase that almost never fails,
+which is not a game. The affordable band is roughly **75-85%**, which is
+N=2 at Standard with six or seven missions, and it still demands
+construction reach 55-61% against today's 46-53%.
+
+That gap is the next piece of work and it is measurable, not mysterious:
+deck size and the install bar are the two levers, and deck 20 already
+measured 52.5%. The finale is being made interesting rather than deadly,
+and that is the right trade - 95% to ~80% is the whole difference between
+a formality and a phase.
