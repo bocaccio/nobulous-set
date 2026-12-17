@@ -1782,6 +1782,40 @@ OVERHEAT_RETRY_LIMIT = -1
 # 2.7%, where the Reward and the slot came off the same failure, so it is
 # worth a dial rather than an assumption.
 CF_COSTS_HP = True
+
+# WHERE THE OVERHEAT CARDS COME FROM, and what happens when they run out.
+# Jon settled both on 2026-12-17.
+#
+# OVERHEAT_ON_FLIP: a Regulated run that fails ONE element flips the card
+# AND puts an Overheat card in the finale deck. The flip IS the overheat
+# event - the card is physically turning to the side named for it - and it
+# is also where the fuel is. A one-failure Regulated run lands on roughly
+# 40-45% of first appearances, so a 10-card deck yields about 4 cards a
+# game; generating only on the Overheated face yields under 1 unless
+# OVERHEAT_RETRY stays, and that loop reads 6.7-25.2%.
+#
+# AN OVERHEAT CARD COSTS NOTHING HERE - no dice, no Health, no card. The
+# whole cost lands in the finale, so this dial is anticipatory pressure
+# and on its own it cannot move a construction figure.
+#
+# OVERHEAT_SUPPLY: how many Overheat cards exist, 4 or 5 in the design.
+# NEEDING ONE WHEN NONE REMAIN LOSES THE GAME, which is what terminates a
+# phase where a flipped card goes back into the deck. -1 for an unlimited
+# supply, which is the shipped behaviour and measures nothing.
+#
+# THESE TWO TOGETHER ARE A LOSS CONDITION THAT NO FIGURE IN
+# aosrewrite.txt INCLUDES. Every construction number measured before
+# 2026-12-17 ran with an unlimited supply.
+OVERHEAT_ON_FLIP = False
+OVERHEAT_SUPPLY = -1
+
+# STARTING HEALTH, 2 on the printed mat and capped at 6 by an `hp` Reward.
+# A lever for the rework and nothing else: the rework makes a Catastrophic
+# Failure commoner - a flipped card goes back in the deck and is run
+# again - and at 2 Health two of them end the game before any Reward has
+# landed. Raising it is a change to the Technician mat, so it is the
+# costliest lever here and should be the last one tried.
+START_HP = 2
 # A DECLARED abandon: take the Program out of the deck for a fixed price in
 # Health, before anything is rolled. Never available on an Advanced Program.
 #   none   no such action - the shipped rules
@@ -1924,7 +1958,7 @@ class Game(object):
         self.tech = tech
         self.deck = deck
         self.tier = tier
-        self.hp = 2
+        self.hp = START_HP
         self.str_ = 2
         self.rec = 3
         self.cycle = 1
@@ -2008,6 +2042,9 @@ class Game(object):
         # retries each Program has spent - see OVERHEAT_RETRY.
         self.overheat_cards = 0
         self._oh_retries = {}
+        # Set when the Overheat supply ran out - see OVERHEAT_SUPPLY. It is
+        # a loss of its own, so it is counted apart from Health.
+        self.oh_exhausted = False
         self.advanced_done = 0
         self.completed = 0
         # Programs actually put in front of the player, which KEEP_LAST
@@ -3312,6 +3349,17 @@ class Game(object):
         return [ix for ix in self.offer
                 if self.slots[ix] and all(c is not None for c in self.slots[ix])]
 
+    def _add_overheat(self):
+        """One Overheat card into the finale deck; none left loses the game.
+
+        See OVERHEAT_ON_FLIP and OVERHEAT_SUPPLY. The pile is visible on the
+        table, so this is the one loss a player can see coming.
+        """
+        self.overheat_cards += 1
+        if 0 <= OVERHEAT_SUPPLY < self.overheat_cards:
+            self.oh_exhausted = True
+            self.hp = 0
+
     def play(self):
         guard = 0
         while self.hp > 0 and guard < 200:
@@ -3406,6 +3454,9 @@ class Game(object):
                     prog["status"] = "aside"
                 elif prog["status"] == "regulated":
                     prog["status"] = "overheated"
+                    if OVERHEAT_ON_FLIP:
+                        # See OVERHEAT_ON_FLIP: the flip is the overheat.
+                        self._add_overheat()
                     if DECK_CLOCK:
                         # "place it back in the program deck" - at the
                         # bottom, so the rest of the deck is seen first.
@@ -3422,7 +3473,7 @@ class Game(object):
                     # faced again. failed >= 2 never reaches here: it is
                     # the Catastrophic branch above, which retires the card
                     # and whose Health run_program has already charged.
-                    self.overheat_cards += 1
+                    self._add_overheat()
                     self._oh_retries[pid] = self._oh_retries.get(pid, 0) + 1
                     self.queue.append(pid)
                 elif self.intf == "all_overheated" and self.may_recycle(prog):
