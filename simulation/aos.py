@@ -1063,6 +1063,45 @@ PUSH_REROLL = True
 # exceeded, so this only ever fills less: 0 is the calibrated policy.
 FILL_MARGIN = 0
 
+# THE SAME MARGIN, SPLIT BY FACE: (regulated, overheated). None keeps the
+# single FILL_MARGIN above for both, which is the shipped behaviour.
+#
+# JON, 2026-12-17: "players will push their luck more on the regulated side
+# (try to complete a program with fewer dice) and be more conservative with
+# an overheated program."
+#
+# THIS IS THE CROSS-PROGRAM BANKING the model otherwise cannot do. A player
+# does not plan two Programs ahead; they hold back on the cheap face as a
+# STANDING POLICY, and the dice that survive are there when the hard face
+# comes back. (-1, 0) is that policy: one die short of the cap on every
+# Regulated element, full to the cap on every Overheated one.
+#
+# MEASURED AND IT IS AN ARTEFACT, 2026-12-17. (-1,0) reads REACH 1.0% at
+# deck 14 against 19.1%, and (-2,0) reads 0.0%. THE +1 DIE IS NOT SLACK, IT
+# IS LOAD-BEARING: at exactly Target dice an element needs every die to
+# succeed, so dropping one does not model pushing your luck, it models an
+# allocation that cannot pass. (1,1) reads 11.1% and is ILLEGAL - it fills
+# past the rules cap and starves later elements. Both ends of this dial are
+# outside the game.
+#
+# AND players.py SAYS WHY, and said it first: "AoS has the least room of the
+# three by construction - Target + 1 is a RULES cap, so an AoS player can
+# fill less but never more, and three of these profiles leave its column
+# untouched." Its `strategic` profile - "as many dice as the Target needs
+# and no more, with a sense of the odds... what Jon calls the aggressive
+# player" - is ALREADY the policy these models run. The aggressive player
+# is the baseline, not an alternative to it.
+#
+# SO AoS'S RISK DIAL CANNOT LIVE IN DICE ALLOCATION. Use this dial to show
+# that, not to tune with.
+#
+# IT WOULD HAVE BEEN A GAMBLE AND NOT FREE. Under the rework a Regulated failure flips
+# the card and sends it back, so pushing luck there BUYS MORE OVERHEATED
+# RUNS - and an Overheated failure is what generates an Overheat card and
+# risks the retire. Whether the deeper pool pays for the extra trips is the
+# measurement, not a thing to reason out.
+FILL_MARGINS = None
+
 # ---------------------------------------------------------------------------
 # Exact success distributions - what the Architect decides on
 # ---------------------------------------------------------------------------
@@ -1816,6 +1855,50 @@ OVERHEAT_SUPPLY = -1
 # landed. Raising it is a change to the Technician mat, so it is the
 # costliest lever here and should be the last one tried.
 START_HP = 2
+
+# HOW MANY FAILED ELEMENTS MAKE A CATASTROPHIC FAILURE, 2 in the design.
+# A lever for the rework: most Programs print three or four elements, so
+# at 2 a card is retired for failing two of three, and the retry loop puts
+# a card in front of the player often enough that the chance of hitting it
+# somewhere is high - Health deaths run 51-58% of all games. Raising it to
+# 3 retires only a card that failed three, which cannot happen at all on a
+# three-element Program.
+#
+# IT GOVERNS ALL THREE CONSTRUCTION SITES - the retire, the Health charge
+# and the Backdoor buy-off - because a threshold that retired on 3 while
+# charging Health on 2 would be two rules wearing one name. The STAGED
+# finale's own catastrophic still reads a literal 2; the rework replaces
+# that phase, and REACH is measured before it.
+CF_THRESHOLD = 2
+
+# HOW A SHORT POOL IS SPREAD ACROSS A PROGRAM'S ELEMENTS.
+#
+# "greedy", the shipped policy: fill element 0 to its cap, then element 1,
+# and let the last element starve when the pool runs dry. It maximises the
+# chance the early elements pass and CONCENTRATES ALL THE RISK IN ONE
+# PLACE, which manufactures exactly-one-failure runs.
+#
+# "spread": give every element its own Target before padding any of them to
+# Target+1. That is what a player maximising the chance of a CLEAN run
+# does, and under the rework a clean run is the only thing that installs.
+#
+# JON RAISED THIS, 2026-12-17: facing a limited Overheat supply a player
+# would pour dice into an Overheated Program rather than lose to the supply
+# or to a Catastrophic. He is right that the policy is myopic, though not
+# that more dice are available - Target+1 is a RULES cap and allocate()
+# already fills to it. What the policy cannot do is choose WHERE a short
+# pool goes, and the greedy fill chooses the worst place for a ruleset that
+# punishes one failure. THE POLICY WAS CALIBRATED WHEN ONE FAILURE STILL
+# INSTALLED; under clean/clean it is silently wrong, which is the same trap
+# as pricing a card gross when its cost is charged net.
+#
+# STILL BEYOND IT, and worth knowing before trusting any figure here:
+# allocate() sees only the pool as it stands. There is no cross-Program
+# planning, so the model can NEVER bank dice on a Regulated card to have
+# them in hand for the Overheated one coming back, and it never reads the
+# Overheat pile.
+FILL_ORDER = "greedy"
+FILL_ORDERS = ("greedy", "spread")
 # A DECLARED abandon: take the Program out of the deck for a fixed price in
 # Health, before anything is rolled. Never available on an Advanced Program.
 #   none   no such action - the shipped rules
@@ -2045,6 +2128,16 @@ class Game(object):
         # Set when the Overheat supply ran out - see OVERHEAT_SUPPLY. It is
         # a loss of its own, so it is counted apart from Health.
         self.oh_exhausted = False
+        # The face the current Program is being run on; see FILL_MARGINS.
+        self._face = "front"
+        # HOW MANY DICE WERE EXHAUSTED WHEN THE FINALE BEGAN. The pool is
+        # never refreshed - fresh_dice() is called here and nowhere else,
+        # and self.exhausted is cleared only here - so the finale inherits
+        # exactly what construction left. Jon, 2026-12-17: a conservative
+        # player installs cleanly and then has more exhausted dice to
+        # contend with, which is why pushing your luck is not optional.
+        # Nothing measured before today reported this number.
+        self.exh_at_finale = None
         self.advanced_done = 0
         self.completed = 0
         # Programs actually put in front of the player, which KEEP_LAST
@@ -2215,16 +2308,31 @@ class Game(object):
             if spare >= 2 and hard:
                 order = sorted(hard, key=lambda i: -targets[i])
                 self.wide = set(order[:min(2, spare // 2)])
-        # The cap is Target + 1, and the loop below cannot exceed it.
+        # The cap is Target + 1, and the loops below cannot exceed it.
+        caps = []
         for i, t in enumerate(targets):
             # Undocumented Dependencies caps the first element at its Target,
             # taking away the free Target + 1 die there.
             cap = t if (i == 0 and self.intf == "cap_first") else t + 1
             if i in getattr(self, "wide", set()):
                 cap = t + 2
-            cap = max(1, cap + policy_value(FILL_MARGIN, self))
-            while pool and len(plan[i]) < cap:
-                plan[i].append(pool.pop(0))
+            _m = FILL_MARGIN
+            if FILL_MARGINS is not None:
+                # See FILL_MARGINS: the two faces are played differently.
+                _m = FILL_MARGINS[1 if self._face == "back" else 0]
+            caps.append(max(1, cap + policy_value(_m, self)))
+        if FILL_ORDER == "spread":
+            # See FILL_ORDER: every element to its own Target first, and the
+            # Target+1 padding only once none is short.
+            for pad in (False, True):
+                for i, t in enumerate(targets):
+                    want = caps[i] if pad else min(caps[i], t)
+                    while pool and len(plan[i]) < want:
+                        plan[i].append(pool.pop(0))
+        else:
+            for i in range(len(targets)):
+                while pool and len(plan[i]) < caps[i]:
+                    plan[i].append(pool.pop(0))
         return plan
 
     def corrupt_plan(self, plan, targets, locked):
@@ -2576,6 +2684,13 @@ class Game(object):
         # rather than deduced - an inference that is true by coincidence is
         # the same trap as a check a rename can satisfy.
         self._cat_charged = False
+        # allocate() needs the face - see FILL_MARGINS - and it is reached
+        # through four call sites, so it is recorded rather than threaded.
+        self._face = face
+        if deck == "Advanced" and self.exh_at_finale is None:
+            # The handoff: captured on the first Advanced run, before this
+            # one allocates. See exh_at_finale in __init__.
+            self.exh_at_finale = len(self.exhausted)
         targets = [t + TARGET_DELTA for t in self.targets_for(deck, pid, face)]
         if deck == "Advanced" and self._adv_override is not None:
             targets = list(self._adv_override[0])
@@ -3062,7 +3177,8 @@ class Game(object):
         # Root Access: treat one failed element as successful. Under the pooled
         # model this is every charge, spent in any cycle to save a Program from
         # Catastrophic Failure - the only thing that costs Health.
-        if failed >= 2 and self.backdoors > 0 and self.spend_backdoor():
+        if (failed >= CF_THRESHOLD and self.backdoors > 0
+                and self.spend_backdoor()):
             self.backdoors -= 1
             failed -= 1
         elif failed and deck == "Advanced" and self.bkd.get("root"):
@@ -3106,7 +3222,7 @@ class Game(object):
             recovery += 2
         for _ in range(min(recovery, len(self.exhausted))):
             self.available.append(self.exhausted.pop())
-        if failed >= 2:
+        if failed >= CF_THRESHOLD:
             # Charged or negated, the Catastrophic is RESOLVED here; the
             # negate rule buys off the Health and the finale must not then
             # charge it again.
@@ -3449,7 +3565,7 @@ class Game(object):
                 else:
                     prog["status"] = "aside"
             elif failed > 0:
-                if failed >= 2 and CF_SETS_ASIDE:
+                if failed >= CF_THRESHOLD and CF_SETS_ASIDE:
                     # Catastrophic: retired on the spot, Regulated or not.
                     prog["status"] = "aside"
                 elif prog["status"] == "regulated":
