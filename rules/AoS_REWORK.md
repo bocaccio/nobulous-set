@@ -89,10 +89,24 @@ it does it.
 7. **Overheat cards raise the next mission's Target.** On revealing one,
    keep revealing until a mission appears; that mission's Target rises by
    **+1 per Overheat card revealed**, to a **maximum of +2**.
-8. **Scoring is binary**: complete a mission and take its points, or get
-   nothing from it.
-9. **Mission points are the difficulty dial**, taking the place the rounds
-   column would have had.
+8. **Scoring is binary**: a mission is completed or it is not. There is
+   no partial credit and no accumulating score.
+9. **The difficulty rung sets a FAILURE ALLOWANCE** — complete all but N
+   missions — taking the place the rounds column would have had.
+   *Settled 2026-12-17, replacing an accumulating points total. The total
+   inverted the element count: more missions against a fixed total made
+   each mission worth less, so a three-element trio was SAFER, and with
+   capacity and Overheat stacking pointing the same way the trio choice
+   collapsed from a trade into a right answer. An allowance scales with
+   the mission count instead — at an allowance of 2, a 6-mission trio must
+   complete 4 of 6 and a 9-mission trio 7 of 9, so more elements means a
+   higher required FRACTION and three-element backs are the hard pick
+   again, exactly as today. Binary scoring is native to it, and the
+   grammar matches the construction phase's "at most N failed elements",
+   so one rule shape covers the whole game.*
+   *What it costs: an allowance is not a climb. The mission deck becomes a
+   gauntlet to survive rather than a track to advance along, which is
+   thinner than the reverse-tower-defense sketch's "ten mission progress".*
    *This gives the ladder a SECOND AXIS. Today AoS's entire difficulty is
    the deck mix, which only shapes construction; the Imposter finale has
    been cut on two axes since 2026-11-16. The upside is that the mix stops
@@ -127,14 +141,15 @@ it does it.
     Overheat cards are generated on the flip and no longer depend on this
     branch for fuel.
 - **A mission's base Target**, since +1 and +2 only mean something against
-  it. With binary scoring a mission at +2 you cannot complete costs its
-  whole value, so the player needs either a reason to keep funding it or an
-  explicit way to write it off — the triage decision construction already
-  has and the current finale does not.
-- **Mission points per mission, and the total per difficulty rung.** With
-  6–9 missions against a fixed total, a short-mission trio means fewer and
-  larger opportunities plus less Overheat exposure, and a long one the
-  reverse. That trade should be deliberate rather than fallen into.
+  it. This is now the main open number: with the allowance settled, nothing
+  else in the finale can be priced until a mission's demand is known.
+- **The allowance per rung.** The obvious ladder is 3 / 2 / 1 / 0, which
+  puts Nobulous at "complete every mission" — check that against the
+  per-Technician spread before trusting the mean, since AoS has already
+  lost a Technician to the band floor.
+- ~~Mission points per mission and the total per rung~~ — dissolved by the
+  allowance. Missions need no printed point value, which makes the mission
+  card a Target and little else.
 - **The security deck's identity and size.** The cheapest candidate is the
   Programs you did not install: already in hand, already carrying values
   and colours, and thematically the systems that did not make the cut.
@@ -159,8 +174,11 @@ it does it.
   tower-defense shape and stops the player facing an empty pool.
 - **The turn loop itself**: threat arrives, standing threats advance,
   allocate, roll, spend successes on progress or on threats, recover.
-- **The payload ratchet** — reserving a die each turn past half progress,
-  so the back half is harder than the front.
+- **The payload ratchet** — reserving a die each turn once the payload is
+  secured, so the back half is harder than the front. **It lost its
+  trigger**: the sketch keyed it to "five progress" and there is no
+  progress track any more. The replacement is a mission count — once half
+  your missions are completed — but that has to be stated, not assumed.
 
 ---
 
@@ -320,3 +338,23 @@ matters more than the trio trade, the alternative is to print a capacity
 on each back independent of its element count - but that re-prices nine
 cards and throws away the property that made the capacity reading free,
 namely that the printed numbers already sit where they need to.
+
+---
+
+## What the allowance settled on its own
+
+**The write-off budget now exists.** The open question was that a mission
+raised to +2 and left uncompleted costs its whole value, so the player
+needs an explicit way to abandon one - the triage decision the
+construction phase has and the staged finale does not. **The allowance IS
+that budget.** At 2 you may deliberately abandon two missions, and
+choosing WHICH two, knowing an Overheat card may raise one you were
+counting on, is the decision the finale has never had. It did not need a
+new rule; it fell out of the difficulty dial.
+
+**And it gives the Overheat cards their teeth in a legible currency.**
+Four or five cards across 6-9 missions raises roughly half of them, and at
+Standard the player holds two write-offs. So each badly stacked mission
+threatens to spend one. The pile on the table and the allowance on the mat
+are the same clock read from two ends, which is what a doom counter should
+feel like.
