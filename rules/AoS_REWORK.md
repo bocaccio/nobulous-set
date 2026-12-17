@@ -787,6 +787,11 @@ FULL pool - the best case there is, one card, nothing else exhausted:
 | **Unstable [3,2,3,2]** | **14** | **3** | **28.5%** |
 | **Volatile [3,3,3,2]** | **15** | **2** | **21.7%** |
 
+> **THIS TABLE IS ALSO ONE CARD A CLASS AND DICE ONLY.** `[3,2,3]` is a
+> THREE-element Specialized and five of the eight are four-element, so the
+> 50.1% is the easiest member of its class standing in for the class. The
+> in-situ figure is 22.6% at Standard.
+
 **THE CLEAN-INSTALL BAR IS INCOMPATIBLE WITH FOUR-ELEMENT PROGRAMS.** The
 hard rungs ARE the four-element classes, and a clean sweep of four elements
 is 22-29% at best - against six installs needed, with two failures
@@ -837,6 +842,12 @@ dice, P(clean) 41.6-42.4%) and **Volatile (2,4,5)** (sum 11, 14 dice,
 
 P(clean) by class goes from 59.6 / 50.1 / 28.5 / 21.7 to
 **59.6 / 50.1 / 42.0 / 27.7**.
+
+> **DO NOT ORDER THE CLASSES BY THIS ROW.** Measured in situ it reads
+> ~61-66 / ~19-27 / ~36-54 / ~19-20 - Specialized is out by 27 points and
+> below Unstable, not above it. The proxy models one card per class out of
+> a full pool and ignores the colour dots. See "the class order is
+> inverted" at the end of this file.
 
 | rung, deck 14 | no punt | punt cheap | punt flip | skill gap | OHcard |
 |---|---|---|---|---|---|
@@ -900,15 +911,18 @@ for - and every harder rung rises with skill. The diagonal is
 **68.8 / 43.5 / 21.8 / 14.9** against the then-published 69.6 / 46.6 / 34.7 /
 16.4.
 
-**THE TARGET MOVED ON 2026-12-17, AFTER THIS WAS MEASURED, and the gap got
-worse.** `peg.LADDERS["BAT"]` reads **71.0 / 48.1 / 36.2 / 17.7** now - a
-flat +1.4 at every rung, from `batrev`'s pass threshold being corrected, not
-from any rule (see `simulation/batpeg_margin.txt`). Against that row the
-diagonal is off **-2.2 / -4.6 / -14.4 / -2.8**, mean |off| **6.0** where it
-was 4.58. The rework ladder was NOT re-measured; the peg moved under it.
+**THE TARGET MOVED ON 2026-12-17, AFTER THIS WAS MEASURED.**
+`peg.LADDERS["BAT"]` reads **71.0 / 48.1 / 36.2 / 17.7** now - a flat +1.4
+at every rung, from `batrev`'s pass threshold being corrected, not from any
+rule (see `simulation/batpeg_margin.txt`). The rework ladder was NOT
+re-measured; the peg moved under it.
 
-Three of four rungs still sit close on REACH ALONE (68.8 vs 71.0, 43.5 vs
-48.1, 14.9 vs 17.7). **HARD IS THE WEAK RUNG**, now 14 points under. And since these
+**AND THE OFFSETS TYPED HERE FIRST - -2.2 / -4.6 / -14.4 / -2.8, mean 6.0 -
+COMPARED TWO DIFFERENT QUANTITIES.** This diagonal is REACH and the target
+is a WIN RATE. See the section below for the comparable figures; the short
+version is that the finale wins ~96% at every rung, so the real offsets are
+about four points worse than that row and **HARD IS THE WEAK RUNG by 17.5
+points, not 14**. And since these
 are reach figures the finale still multiplies down from them, so reach
 near the peg means a final win rate BELOW it - which is the same
 equal-phases gap, now measured per rung instead of once.
@@ -933,3 +947,154 @@ means anything.
 `steady` at Hard and Nobulous - but by 2.5 points against a +/-2.2-point
 sampling error at 400 games a cell. That is noise, not a result, and the
 instrument's behaviour in BAT is still an open question.
+
+---
+
+## The Hard rung, 2026-12-17 - and the class order is inverted
+
+Asked for after the peg moved. The answer is not a Hard-rung tuning: the
+rework's class order is wrong, and re-laddering Hard against the current
+cards would be fitting a number to a defect.
+
+### Three corrections before any of it means anything
+
+**1. REACH IS NOT THE WIN RATE, and this document has compared them
+throughout.** Measured together at 6,000 games a rung, default policy,
+three elements, deck 14:
+
+| rung | REACH | WIN | target | off | HP0 | no-trio | finale |
+|---|---|---|---|---|---|---|---|
+| Easy | 67.6% | 65.1% | 71.0% | **-5.9** | 21.6% | 10.8% | 96.3% |
+| Standard | 43.5% | 41.8% | 48.1% | **-6.3** | 40.0% | 16.6% | 96.2% |
+| Hard | 19.4% | 18.7% | 36.2% | **-17.5** | 68.8% | 11.8% | 96.6% |
+| Nobulous | 12.8% | 12.3% | 17.7% | **-5.4** | 78.8% | 8.4% | 96.0% |
+
+**2. THE FINALE DOES NOT LADDER AT ALL** - 96.3 / 96.2 / 96.6 / 96.0, flat
+to within noise. So construction carries the entire difficulty ladder, and
+the "two phases equally hard" principle at the top of this file **is not
+being tested**: the reworked finale is not in `aos.py`. What the model runs
+is the SHIPPED finale (`FINALE_MODE "stages"`, `FINALE_ALLOWED 2`, printed
+Targets), which `aos.py` has called a formality since 2026-11-25. Every
+reach figure in this document is therefore within ~4% of its own win rate,
+which is why comparing the two columns looked harmless.
+
+**3. THE SHIPPED GAME'S HARD RUNG IS FINE.** Shipped AoS reads 38.2% at
+Hard against the new target's 36.2%, **+2.0**. This hole is the rework's
+alone and nothing printed is in question.
+
+### Hard dies of Health, and Health does not fix it
+
+HP0 runs 21.6 / 40.0 / **68.8** / 78.8 across the rungs while no-trio stays
+flat at 8-17%, so the rework dies of Health and not of clock. The obvious
+lever does not work. At 2,400 games a cell, three elements:
+
+| arm | Easy | Standard | Hard | Nobulous |
+|---|---|---|---|---|
+| printed (HP 2, CF charges) | 67.3% | 41.8% | 19.0% | 11.6% |
+| **HP 3** | **70.7%** | **47.0%** | **19.8%** | **14.7%** |
+| CF charges the card only | 65.7% | 43.5% | 21.3% | 12.7% |
+| both | 71.0% | 45.5% | 21.2% | 14.4% |
+
+**HP 2 -> 3 is worth +3.4 / +5.2 / +0.8 / +3.1.** It lifts three rungs by
+three to five points and moves Hard by EIGHT TENTHS, with HP0 still at 65%.
+At Hard an extra Health point buys one more failed card, not a built
+Assembly, because the per-card success probability is what binds there.
+(The card-only charge is +1.7 to +2.3 on two rungs and NEGATIVE at Easy;
+all of it is inside 2 sigma at this sample, so do not price it from here.
+START_HP 2 and `CF_COSTS_HP` True are both PRINTED, so either arm is a
+component or rule change to raise, not to adopt.)
+
+### The only lever that moves Hard is composition - and it exposed the defect
+
+Each Volatile card is worth about **-4.5 points of reach** at Hard: 0 Vol
+37.3%, 1 Vol 31.2%, 2 Vol 27.9%, 3 Vol 21.6%, 4 Vol 19.3% at HP 2, deck 14.
+
+But swapping ONE Specialized for ONE Unstable **GAINS 4.9 points** -
+(0,6,7,1) reads 36.0% against (0,7,6,1)'s 31.0%, on three seeds at 9,000
+games a cell with a spread of 0.9. That is backwards: Unstable is supposed
+to be the HARDER class.
+
+### THE CLASS ORDER IS INVERTED, and `three_element_hard()` did it
+
+| class | 4-element cards | dots a card | Target sum |
+|---|---|---|---|
+| Routine | 2 of 8 | 1.00 | 7.38 |
+| **Specialized** | **5 of 8** | **2.25** | 9.12 |
+| Unstable | **0 of 8** | 1.00 | 9.00 (was 10.12) |
+| Volatile | **0 of 8** | 1.00 | 11.00 |
+
+The three-element change took Unstable's Target sum from 10.12 to **9.00,
+below Specialized's 9.12**, while leaving Specialized as **the only class
+that still mostly prints four elements and the only one carrying more than
+one colour dot**. The class the change was built to fix is now easier than
+the class above it, on every axis but Target.
+
+**THE REAL PER-CLASS CLEAN RATE, measured in situ** - the share of runs
+coming out with zero failed elements, in real games at each rung, HP 3:
+
+| rung | Routine | Specialized | Unstable | Volatile |
+|---|---|---|---|---|
+| Easy | 65.8% | **26.9%** | 54.4% | - |
+| Standard | 61.0% | **22.6%** | 47.6% | - |
+| Hard | - | **18.9%** | 39.8% | 20.2% |
+| Nobulous | - | **18.3%** | 35.8% | 18.7% |
+
+**SPECIALIZED IS THE HARDEST CLASS IN THE GAME.** It is below Volatile at
+Hard (18.9 against 20.2) and at Nobulous (18.3 against 18.7), and it is
+meant to be the second EASIEST.
+
+**AND THE P(clean) TABLE IN THIS FILE IS WHY NOBODY SAW IT.** That table
+reads 59.6 / 50.1 / 42.0 / 27.7; in situ the classes read ~61-66 / ~19-27 /
+~36-54 / ~19-20. Routine matches. **Specialized is out by 27 points and in
+the wrong place in the order.** The table models ONE representative card
+per class out of a FULL pool and it picked `[3,2,3]`, a THREE-element
+Specialized, when five of the eight are four-element - and it ignores the
+required-colour dots entirely. A one-card dice-only proxy cannot order
+classes that differ in element count and dot count.
+
+**Both halves are priced.** Cutting Specialized to one dot a card lifts
+every Hard mix by 6-7 points but closes only 1.9 of the 4.9 inversion, so
+the dots are about two fifths of it and the element count is the rest.
+
+### What follows
+
+The ladder (7,3,4,0) / (2,6,6,0) / (0,5,5,4) / (0,3,4,7) is built on
+Routine < Specialized < Unstable < Volatile. **That order no longer holds**,
+so Hard cannot be re-laddered until the cards are fixed. The cheapest fix
+is the same move already made for the other two classes: take Specialized's
+five four-element cards to three elements, which also removes the last
+four-element cards outside Routine.
+
+### The candidates, for when the order is fixed
+
+HP 3, deck 14, three elements, 9,000 games a cell on three seeds. Hard
+wants REACH **37.7%** (36.2 target over a 0.96 finale):
+
+| (R,S,U,V) | deck | REACH |
+|---|---|---|
+| (0,5,5,4) today | 14 | 20.7% |
+| (0,6,6,2) | 14 | 28.6% |
+| (0,7,6,1) | 14 | 31.0% |
+| (0,6,7,1) | 14 | 36.0% |
+| (1,6,6,1) | 14 | 36.4% |
+| (0,7,7,0) | 14 | 40.1% |
+
+**Do not adopt one of these yet.** Every row is measured through the
+inverted class order, so the cell that lands today is the cell that
+exploits the defect.
+
+### What is still short after all of it
+
+Under HP 3 the other three rungs read 70.4 / 45.6 / - / 13.9 against the
+74.0 / 50.1 / - / 18.4 that a 96% finale demands, so **a uniform ~4 points
+remain at every rung** even with Hard set aside. That is a level gap, not a
+shape gap, and no lever measured today closes it.
+
+### A harness error, recorded so it is not repeated
+
+The first per-class measurement counted `len(self.built())` before and
+after `run_program` and read **0.0% for every class at every rung**.
+`install()` is a separate call, so nothing is ever built inside
+`run_program`. The clean rate comes off its RETURN value, which is the
+count of failed elements. A column of identical zeroes is the same tell as
+two byte-identical blocks.
