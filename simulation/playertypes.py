@@ -70,6 +70,37 @@ a commitment margin is uncapped. It just says nothing about the BAT that
 ships. `players.py` has the same stale import, and its BAT column is
 equally the retired battle.
 
+### AND ON THE MODEL OF RECORD, BAT DOES NOT VALIDATE THIS INSTRUMENT
+
+Re-pointed at batrev and the great third, 6,000 games a cell (so 2,000 in
+the third, +/-0.86 to +/-1.12 points), each class against ITS rung's
+optimum:
+
+    player      Easy   Standard   Hard   Nobulous
+    careful    70.9%     49.2%   31.6%     18.2%
+    steady     69.2%     49.0%   36.2%     18.1%
+    bold       68.5%     46.9%   38.0%     18.6%
+    sharp      71.4%     48.0%   34.6%     18.2%
+
+NOT MONOTONIC. `careful` tops Standard, `bold` tops Hard, and Nobulous is
+FLAT inside one standard error. The diagonal is 70.9 / 49.0 / 38.0 / 18.2,
+and Standard sits against the pegged 46.5%, so the harness is sound even
+though the ordering is not.
+
+THE GREAT THIRD IS POLICY-INSENSITIVE NEAR THE OPTIMUM, and that is the
+reason. It conditions on the best third of setups by graft Value at
+Wake-Up - the games already going well - so how precisely they are played
+matters less than it does over all games. The sweep shows the curve going
+flat above +1.0 at Nobulous (18.3 / 19.7 / 19.4 at +1.0 / +1.5 / +2.5),
+which is why no class separates there. Sensitivity is not uniform: Hard
+spreads 6.4 points and is the one rung where play quality clearly shows.
+
+SO THE EARLIER MONOTONIC RESULT WAS DOUBLY AN ARTIFACT - the retired model
+AND a single global optimum, which together made every deviation cost
+uniformly. Separation in the real BAT would have to be measured on
+something other than the pegged figure, and whether that is worth having is
+open.
+
 ### The four classes, and the rung each is for
 
   careful   Easy      averse, moderately optimized
