@@ -156,3 +156,79 @@ element stage.  The comment above SHIPPED had said nothing leaks, which
 was a promise and not a test; setcfg() now asserts that every dial an arm
 passes is in TOUCHED, and TOUCHED reads its values off the module instead
 of restating them.
+
+========================================================================
+THE OVERHEAT-CARD RULESET, 2026-12-17
+========================================================================
+Jon's third construction proposal: clean to install on EITHER face, a
+Catastrophic Failure retires the card and costs 1 Health, and a single
+failed element on the OVERHEATED face puts an Overheat card into the
+finale deck and sends the Program back to the deck to be faced again.
+See OVERHEAT_RETRY and CF_COSTS_HP in aos.py.
+
+MEASURED IN A SEPARATE RUN of this file with those arms added - same
+harness, same 400 games a Technician, same seed 20, so the rows are
+comparable with the tables above; they are not from one invocation.
+
+                         deck   win  inst/6   ran  HP0  no-trio  gone  OHcard  OH|fin
+  shipped control          10  50.6%   5.11  10.16  37%    9.8%  0.76   0.00    0.00
+  the ruleset              10   6.7%   2.95  15.19  49%   43.7%  4.17   3.26    1.17
+  the ruleset              12  10.0%   3.12  16.92  56%   33.5%  4.55   3.44    1.52
+  the ruleset              14  18.2%   3.55  18.16  58%   23.3%  4.46   3.39    1.36
+  the ruleset              16  23.2%   3.62  18.62  58%   18.3%  4.58   3.13    1.60
+  CF costs the card only   12  10.1%   3.17  18.36  46%   43.3%  5.07   4.10    1.62
+  CF costs the card only   14  19.3%   3.71  19.88  46%   33.7%  5.00   4.05    1.61
+  CF costs the card only   16  25.2%   3.80  20.70  51%   23.3%  5.10   3.79    1.58
+  card only, retry cap 2   14  18.5%   3.68  18.52  43%   38.1%  5.19   2.55    1.02
+  at most 1 retry a card   12   9.1%   3.07  14.93  52%   38.3%  4.72   1.50    0.61
+  at most 2 retries        12  10.6%   3.16  15.74  53%   35.9%  4.56   2.22    0.98
+  nothing retires a card   12  13.1%   3.16  23.00  86%    0.2%  0.00  11.16    7.80
+  nothing retires a card   10   9.3%   3.03  23.68  90%    0.5%  0.00  13.25   11.26
+
+IT DOES FIX THE STARVATION, which is what it was for.  FINALE_ESCALATION
+keys on how many INSTALLED parts carry the stamp and a strict bar selects
+those away; this keys on the FAILED RUN, so a card that fails three times
+and then installs clean has added three Overheat cards and arrives as a
+clean part.  The fuel measures how hard the build was, not what survived
+it, and the install rewrite FEEDS it instead of starving it.
+
+AND IT STILL DOES NOT CLOSE - 6.7% to 25.2%.  THE RETRY LOOP MULTIPLIES
+EXPOSURE TO THE ONE THING THAT RETIRES A CARD.  The game runs 15 to 21
+Programs against the shipped 10, every one of them another Catastrophic
+roll, and 4.2 to 5.2 of the deck is retired against six slots to fill.
+
+SPLITTING THE CATASTROPHIC CHARGE DOES NOT RESCUE IT.  Charging the card
+and not the Health moves HP0 58% -> 46% and pushes no-trio 23.3% -> 33.7%
+and retirements 4.46 -> 5.00, for 18.2% -> 19.3%.  The deaths relocate;
+the cards still go.  NOR DO CAPS: a cap converts a retry into a
+retirement, 1.50 Overheat cards at limit 1 and 9.1%, 2.22 at limit 2 and
+10.6%, against 3.44 and 10.0% uncapped.
+
+AND NOTHING RETIRING A CARD BREAKS TERMINATION, exactly as the dial's own
+note predicted: 23 Programs run, 11 to 13 Overheat cards, HP0 86% to 90%,
+and no-trio falls to 0.2% because the deck can no longer run out.  The
+loop needs a terminator and Health is the wrong one.
+
+SO THE WALL IS THE CLEAN-INSTALL BAR, in every version measured: 5.8%
+clean/clean plain, 6.7-25.2% clean/clean with the loop, 44.2% at
+clean/nocat and deck 14.  A ONE-FAILURE RUN HAS TO BE ABLE TO INSTALL
+SOMEWHERE.  The version that keeps the design intent is for a one-failure
+run on the Overheated face to INSTALL THE CARD AND ADD THE OVERHEAT CARD -
+the card is completed and installed, and the Overheat card is the price of
+installing it damaged rather than the price of another attempt.  That
+restores termination at two appearances, keeps the deck, lands on the
+economy that measured 44.2%, and still generates the fuel from the event
+the design means to punish.
+
+ONE NUMBER THE FINALE DESIGN NEEDS, and it is not the headline.  Overheat
+cards run 3.1 to 4.1 a game, but only 1.0 to 1.6 IN THE GAMES THAT REACH
+THE FINALE: the games that generate a lot are the games that die, so a
+threat count built on the headline would be built on a selection effect.
+
+AND EVERY WIN RATE IN THIS FILE IS CONSTRUCTION PLUS A FORMALITY.  Games
+that reach the finale win it 94-96% of the time throughout, so these
+columns measure the construction phase and almost nothing else.  THE
+FINALE IS BEING REWORKED AS A REVERSE TOWER DEFENSE (Jon, 2026-12-17), and
+a finale with teeth subtracts from every row here - so construction has to
+land ABOVE the peg, not on it, and the figure to tune against from here is
+the STATE HANDED OVER: six parts, the Overheat count, the Health left.

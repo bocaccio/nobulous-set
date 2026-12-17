@@ -40,7 +40,8 @@ BASE = dict(aos.LEVELS)
 # default that moves cannot leave a stale copy here saying otherwise.
 TOUCHED = ("DECK_CLOCK", "INSTALL_BARS", "CF_SETS_ASIDE", "OVERHEAT_BURN",
            "INSTALL_REQUIRES", "RECOVERY_DELTA", "FINALE_ESCALATION",
-           "FINALE_ESCALATION_PER", "FINALE_ESCALATION_CAP")
+           "FINALE_ESCALATION_PER", "FINALE_ESCALATION_CAP",
+           "OVERHEAT_RETRY", "OVERHEAT_RETRY_LIMIT", "CF_COSTS_HP")
 SHIPPED = dict((k, getattr(aos, k)) for k in TOUCHED)
 
 # The install ladder Jon asked for, with the Overheated face asking for
@@ -52,6 +53,12 @@ LADDER = dict(DECK_CLOCK=True, INSTALL_BARS=("clean", "nocat"),
 # Unstable, no Volatile. Eight is the most any one class can supply.
 MIX = {10: (1, 4, 5, 0), 12: (1, 5, 6, 0), 14: (2, 6, 6, 0),
        16: (2, 7, 7, 0), 18: (2, 8, 8, 0), 20: (4, 8, 8, 0)}
+# Jon's Overheat-card ruleset, 2026-12-17: clean to install on EITHER face,
+# a Catastrophic Failure retires the card, and a single failed element on
+# the Overheated face puts an OVERHEAT CARD in the finale deck and sends the
+# Program back to be faced again. See OVERHEAT_RETRY in aos.py.
+RETRY = dict(DECK_CLOCK=True, INSTALL_BARS=("clean", "clean"),
+             CF_SETS_ASIDE=True, OVERHEAT_RETRY=True)
 
 
 def setcfg(**kw):
@@ -182,6 +189,22 @@ def main():
          dict(LADDER, FINALE_ESCALATION="own")),
         ("spread, the whole count", 14,
          dict(LADDER, FINALE_ESCALATION="spread")),
+    ])
+
+    table("THE OVERHEAT-CARD RULESET - a failed Overheated run adds a card"
+          " to the finale deck", [
+        ("deck 10", 10, RETRY),
+        ("deck 12", 12, RETRY),
+        ("deck 14", 14, RETRY),
+        ("deck 16", 16, RETRY),
+        ("deck 14, the CF costs the card only", 14,
+         dict(RETRY, CF_COSTS_HP=False)),
+        ("deck 16, the CF costs the card only", 16,
+         dict(RETRY, CF_COSTS_HP=False)),
+        ("deck 12, at most 1 retry a card", 12,
+         dict(RETRY, OVERHEAT_RETRY_LIMIT=1)),
+        ("deck 14, at most 2 retries a card", 14,
+         dict(RETRY, OVERHEAT_RETRY_LIMIT=2)),
     ])
 
     table("AND WHETHER REC PAYS FOR IT", [

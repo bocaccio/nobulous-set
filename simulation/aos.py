@@ -1726,6 +1726,62 @@ DECK_CLOCK = False
 INSTALL_BARS = None
 OVERHEAT_BURN = "off"
 OVERHEAT_BURN_MODES = ("off", "all", "half")
+
+# AN OVERHEATED PROGRAM THAT FAILS ONE ELEMENT IS NOT LOST - it goes back
+# into the Program deck and must be run again, and the consequence is a
+# physical OVERHEAT CARD added to the finale deck. Jon's design,
+# 2026-12-17, and it is the version that resolves the starvation measured
+# in aosrewrite.txt rather than working around it.
+#
+#   WHY IT INVERTS THAT FINDING. FINALE_ESCALATION keys on how many
+# INSTALLED parts carry the Overheated stamp, and a strict install bar
+# SELECTS THOSE AWAY - 3.24 of six shipped, 1.41 under the ladder at deck
+# 14, 0.62 at deck 20 - so the stricter the build, the less fuel the
+# deferred consequence has. This keys on the FAILED RUN instead. A card
+# that fails its Overheated face three times and then installs clean has
+# added three Overheat cards and arrives as a clean part, so the fuel
+# measures HOW HARD THE BUILD WAS and not what survived it. The install
+# rewrite now FEEDS the consequence: every one-failure Regulated run
+# creates another card that can generate one.
+#
+#   THE THREE TIERS EACH PAY IN A DIFFERENT CURRENCY, which is what makes
+# this an escalation rather than three sizes of the same fine:
+#     Regulated, one failure   the CARD gets harder, and you must come
+#                              back to it - paid in difficulty
+#     Overheated, one failure  the FINALE gets harder - paid in the future
+#     two failures, either     the card dies and 1 Health - paid now
+#
+#   TERMINATION IS NO LONGER FREE. Jon's earlier ruleset gave every card
+# at most two appearances, which is what let DECK_CLOCK end a phase with
+# no round count. A card can now cycle indefinitely: one failed element
+# costs it nothing it cannot pay. What bounds it is the Overheat cards
+# themselves - every turn of the loop makes the finale worse - plus the
+# chance of a Catastrophic Failure ending the card. OVERHEAT_RETRY_LIMIT
+# caps the loop per CARD for anyone who wants the guarantee back; -1 is
+# unlimited, and play()'s own guard still stops a runaway.
+#
+#   WHAT AN OVERHEAT CARD DOES IS NOT MODELLED HERE, because the finale
+# it goes into is not designed yet. OVERHEAT_CARDS counts them so the
+# generation rate can be read off before anything is built on it. NOTE
+# THAT THE PRINTED FINALE HAS NO DECK TO SHUFFLE THEM INTO: the three
+# backs are revealed and resolved, nothing is drawn. The one deck the
+# finale does draw from is the LIMITATIONS - rules/aos.html, "Each stage
+# counts as one Program for Limitation, Strategy and Recovery. Reveal 1
+# Limitation per stage" - so that is where they would land without a new
+# structure.
+OVERHEAT_RETRY = False
+OVERHEAT_RETRY_LIMIT = -1
+
+# A CATASTROPHIC FAILURE CHARGES TWICE under CF_SETS_ASIDE: the card AND
+# the Health. That is affordable when a card is run once or twice, and it
+# is not when OVERHEAT_RETRY lengthens a game from 10 Programs to 18,
+# because every extra Program is another Catastrophic roll and each one
+# takes a card out of a deck that has six slots to fill AND a point off a
+# pool of two. Set this False to charge the card only.
+#   CHARGING ONE FAILED ELEMENT TWICE IS THE PATTERN THAT PRODUCED THE
+# 2.7%, where the Reward and the slot came off the same failure, so it is
+# worth a dial rather than an assumption.
+CF_COSTS_HP = True
 # A DECLARED abandon: take the Program out of the deck for a fixed price in
 # Health, before anything is rolled. Never available on an Advanced Program.
 #   none   no such action - the shipped rules
@@ -1948,6 +2004,10 @@ class Game(object):
         # no queue rebuild to count, so a cycle is this many draws.
         self._deck_n = max(1, len(self.queue))
         self._pass_end = self._deck_n
+        # Overheat cards this game has put into the finale deck, and the
+        # retries each Program has spent - see OVERHEAT_RETRY.
+        self.overheat_cards = 0
+        self._oh_retries = {}
         self.advanced_done = 0
         self.completed = 0
         # Programs actually put in front of the player, which KEEP_LAST
@@ -3028,7 +3088,7 @@ class Game(object):
                 NEG_USED[0] += 1
                 if SAVES is not None:
                     SAVES[-1] += 1
-            else:
+            elif CF_COSTS_HP:
                 self.hp -= 1
         elif failed == 0 and deck in PROGRAM_REWARDS:
             # The fork: bank a Backdoor Routine instead of taking the reward.
@@ -3352,6 +3412,19 @@ class Game(object):
                         self.queue.append(pid)
                     else:
                         retry = RETRY_IMMEDIATE
+                elif (OVERHEAT_RETRY
+                      and (OVERHEAT_RETRY_LIMIT < 0
+                           or self._oh_retries.get(pid, 0)
+                           < OVERHEAT_RETRY_LIMIT)):
+                    # See OVERHEAT_RETRY. One failed element on the
+                    # Overheated face costs an OVERHEAT CARD in the finale
+                    # deck, and the Program goes back into the deck to be
+                    # faced again. failed >= 2 never reaches here: it is
+                    # the Catastrophic branch above, which retires the card
+                    # and whose Health run_program has already charged.
+                    self.overheat_cards += 1
+                    self._oh_retries[pid] = self._oh_retries.get(pid, 0) + 1
+                    self.queue.append(pid)
                 elif self.intf == "all_overheated" and self.may_recycle(prog):
                     # "cycle it to the bottom of its deck instead of setting
                     # it aside" - the Program comes back, RECYCLE_LIMIT times.
