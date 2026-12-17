@@ -1939,6 +1939,35 @@ ABANDON_DECKS = ("Unstable",)
 # pool cannot cover. Jon names this case first, and it is the one where
 # attempting is provably bad rather than merely unlucky.
 ABANDON_RETURNS = False
+
+# PUNTING: spend as little as possible on a Program you do not want.
+#
+# JON, 2026-12-17, and it is NOT the ABANDON_MODE mechanic: "someone might
+# allocate the minimum number of dice and allow a catastrophic failure. For
+# another program, the player might optimize for only a single failure
+# (minimal dice loss)... the goal is to punt on the program with a
+# calculated loss to either dice or HP."
+#
+# So a punt is not a declared abandon at a fixed price. It is CHOOSING
+# WHICH PRICE TO PAY by how you allocate, and the choice is made per
+# Program, not as a policy over all of them. FILL_MARGINS was measured as a
+# GLOBAL margin and read 1.0%, which says nothing about this: it punted on
+# every card, and installs fell 3.55 to 1.78. Selective punting is a
+# different mechanic and this is it.
+#
+# THE MODEL OTHERWISE SPENDS DICE ON CARDS IT CANNOT USE. install() matches
+# the Program's printed dots against the open slots of self.plan and
+# returns False when nothing takes it - but that happens AFTER run_program
+# has allocated, rolled and resolved. A Program fitting no open slot is
+# funded to the cap, run clean, and thrown away. Across ~18 runs that is
+# the largest unforced cost in the phase.
+#
+#   "cheap"  minimum dice everywhere: the Catastrophic is expected, so the
+#            card is retired for 1 Health and almost no dice
+#   "flip"   fund every element but the cheapest: one failure expected, so
+#            the card flips back and costs dice but no Health
+PUNT_MODE = "off"
+PUNT_MODES = ("off", "cheap", "flip")
 # A failed Program is played again immediately, on its new Overheated face,
 # with dumping and abandoning both forbidden on that retry. Failing the
 # retry sets the card aside exactly as now, so the card still costs two
@@ -2152,6 +2181,7 @@ class Game(object):
         self.oh_exhausted = False
         # The face the current Program is being run on; see FILL_MARGINS.
         self._face = "front"
+        self._punt = False
         # HOW MANY DICE WERE EXHAUSTED WHEN THE FINALE BEGAN. The pool is
         # never refreshed - fresh_dice() is called here and nowhere else,
         # and self.exhausted is cleared only here - so the finale inherits
@@ -2343,6 +2373,22 @@ class Game(object):
                 # See FILL_MARGINS: the two faces are played differently.
                 _m = FILL_MARGINS[1 if self._face == "back" else 0]
             caps.append(max(1, cap + policy_value(_m, self)))
+        if getattr(self, "_punt", False):
+            assert PUNT_MODE in PUNT_MODES, PUNT_MODE
+            if PUNT_MODE == "cheap":
+                # Minimum everywhere; the Catastrophic is the intended
+                # outcome and the dice are what is being saved.
+                caps = [min(c, max(1, MIN_DICE_PER_ELEMENT)) for c in caps]
+            else:
+                # "flip": fund the n-1 CHEAPEST elements and sacrifice the
+                # DEAREST, so exactly one failure is the intended outcome at
+                # the least dice. Jon caught this the other way round on
+                # 2026-12-17: starving the cheapest pays for both expensive
+                # elements AND still fails, and the die not spent is the one
+                # that was buying the most rather than the least.
+                drop = max(range(len(targets)), key=lambda i: targets[i])
+                caps = list(caps)
+                caps[drop] = min(caps[drop], max(1, MIN_DICE_PER_ELEMENT))
         if FILL_ORDER == "spread":
             # See FILL_ORDER: every element to its own Target first, and the
             # Target+1 padding only once none is short.
@@ -2719,6 +2765,9 @@ class Game(object):
         # allocate() needs the face - see FILL_MARGINS - and it is reached
         # through four call sites, so it is recorded rather than threaded.
         self._face = face
+        # See PUNT_MODE: decided before allocation, which is the point.
+        self._punt = (PUNT_MODE != "off" and deck != "Advanced"
+                      and not self.fits_plan(deck, pid))
         if deck == "Advanced" and self.exh_at_finale is None:
             # The handoff: captured on the first Advanced run, before this
             # one allocates. See exh_at_finale in __init__.
@@ -3451,6 +3500,27 @@ class Game(object):
             prog["status"] = "installed"
         self.installed += 1
         return True
+
+    def fits_plan(self, deck, pid):
+        """Could a clean run of this Program take an open slot?
+
+        The same match install() makes, asked BEFORE the dice are spent.
+        See PUNT_MODE. True when there is no plan to judge against, so a
+        missing plan never looks like a card worth punting.
+        """
+        if not self.plan:
+            return True
+        colors = program_colors(deck, pid)
+        if not colors:
+            return False
+        for ix in self.plan:
+            cells = self.slots[ix]
+            if all(cells):
+                continue
+            for k, need in enumerate(build_slots(ix)):
+                if cells[k] is None and need in colors:
+                    return True
+        return False
 
     def replan(self):
         """Re-aim at a trio the remaining Programs can still finish.

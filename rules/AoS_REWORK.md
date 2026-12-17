@@ -739,3 +739,79 @@ finale is already short, so a pool that depletes as it is played would bind
 every turn. That is dice mattering in the phase where dice ARE the
 decision, rather than a deficit inherited from a phase that is over.
 UNTESTED in the new structure.
+
+---
+
+## The ladder, and why the clean bar cannot hold it
+
+Two principles, both Jon's, both 2026-12-17: the two phases should feel
+about equally hard, so each wants ~68% at Standard; and the expected win
+rate should align player type with setup difficulty, so the DIAGONAL of the
+policy-by-rung matrix should be roughly flat and the skill gap should widen
+as the rung hardens. REACH only - the finale is not in these figures.
+
+| rung | deck | no punt | punt cheap | punt flip | skill gap |
+|---|---|---|---|---|---|
+| Easy | 10 | 27.0% | 24.7% | 25.4% | -1.6 |
+| Standard | 10 | 7.1% | 5.6% | 5.8% | -1.3 |
+| Hard | 10 | 1.6% | 1.4% | 1.3% | -0.2 |
+| Nobulous | 10 | 0.0% | 0.1% | 0.0% | +0.1 |
+| **Easy** | **14** | **54.1%** | 42.3% | 53.7% | **-0.4** |
+| **Standard** | **14** | **19.1%** | 18.0% | 19.4% | **+0.2** |
+| **Hard** | **14** | **3.0%** | 3.2% | 3.2% | **+0.2** |
+| **Nobulous** | **14** | **0.7%** | 0.7% | 0.7% | **+0.0** |
+
+The deck-14 ladder keeps the shipped shape - Easy Routine-heavy, Nobulous
+Volatile-heavy - at (7,3,4,0) / (2,6,6,0) / (0,5,5,4) / (0,3,4,7).
+
+**THERE IS NO SKILL GRADIENT. Zero at every rung, both ladders.** And the
+surplus explanation offered for the deck-10 ladder was wrong: punting is no
+better at 14, at 20 (exactly 0.0) or at 24 (-10 on cheap). `fits_plan`
+punting is not the skill in AoS, and the most obvious case of Jon's
+decision is worth nothing. The honest reading is that the proxy is too
+crude OR the skill lives elsewhere, and this table cannot tell them apart.
+
+**AND THE HARD END DOES NOT FUNCTION.** Hard 3.0% and Nobulous 0.7%. Easy
+at 54.1% is the only rung with breathing room, and it sits below its own
+published 69.6%.
+
+### Why, and it is not a tuning problem
+
+P(clean run) by class, every element funded to Target+1 best-first out of a
+FULL pool - the best case there is, one card, nothing else exhausted:
+
+| card | dice to fund | left of 17 | P(clean) |
+|---|---|---|---|
+| Routine [2,3,2] | 10 | 7 | 59.6% |
+| Specialized [3,2,3] | 11 | 6 | 50.1% |
+| **Unstable [3,2,3,2]** | **14** | **3** | **28.5%** |
+| **Volatile [3,3,3,2]** | **15** | **2** | **21.7%** |
+
+**THE CLEAN-INSTALL BAR IS INCOMPATIBLE WITH FOUR-ELEMENT PROGRAMS.** The
+hard rungs ARE the four-element classes, and a clean sweep of four elements
+is 22-29% at best - against six installs needed, with two failures
+retiring the card. Funding one Volatile card takes 15 of 17 dice, so it
+cannot even be attempted properly while anything else is exhausted.
+
+So this is the install bar again, reached from the ladder instead of from
+the mean - and this time with a REASON rather than a magnitude. It is not
+"nocat is worth +18.7". It is that **the hard end of the ladder is defined
+by four-element cards and the rule demands all four**.
+
+### The two ways out
+
+1. **Loosen the bar on the Overheated face.** One failure installs there,
+   so a four-element card gets a real second chance; the Regulated face
+   keeps the clean requirement and the flip still happens. Measured at 61.6%
+   reach (deck 16) and 68.9% (deck 14, with the raised Catastrophic
+   threshold) - the 68% both principles ask for. Jon ruled this out on
+   2026-12-17, before the ladder was measured.
+2. **Take the hard classes down to three elements** and express their
+   difficulty in Targets instead of element count. That is a card-data
+   change to 16 cards, and AGENTS.md says to raise a suspected design error
+   rather than act on it - this is that raise.
+
+Nothing else measured today spans the gap: Health is worth +2 to +5, the
+Catastrophic charge +2, spread +0.2, punting 0, the burn -5, and a bigger
+deck works only by adding Routine, which is the same as making the ladder
+easier rather than making the rule work.
