@@ -67,21 +67,50 @@ THE CONFIGURATION THESE FIGURES ARE MEASURED THROUGH
 THE LADDER AS IT SHIPS. The brief is not an overall win rate any more: a
 GREAT lab should still be a challenge at 40-50% on Standard and a POOR lab
 should be close to hopeless, so the figures below are split into thirds by
-the Prototyrant's total graft Value at Wake-Up. 2000 games a rung.
+the Prototyrant's total graft Value at Wake-Up. 2000 games a rung, seed 20.
+RE-MEASURED 2026-12-17 AT COMMIT_MARGIN 0.5, with the 0.0 reading beside it
+as the matched control - same harness, same games, same seed:
 
     rung         win%  poorW   midW greatW   wall  rnds  pass  near%
-    Easy        37.8%  14.3%  34.0%  65.0%   6.03 10.97  4.87  28.0%
-    Standard    23.4%   5.1%  18.4%  46.5%   6.02  9.71  4.23  23.5%
-    Hard        16.5%   1.4%  11.1%  37.1%   5.97  8.86  3.72  22.3%
-    Nobulous     8.9%   0.5%   4.6%  21.6%   6.01  7.96  3.24  17.9%
+    Easy        43.5%  16.1%  43.7%  70.7%   6.05 11.21  4.97  23.2%
+    Standard    22.8%   4.2%  16.3%  47.9%   6.07  9.78  4.29  24.1%
+    Hard        16.4%   1.5%   7.5%  40.1%   6.06  8.90  3.78  23.1%
+    Nobulous     6.5%   0.0%   2.2%  17.3%   6.06  7.98  3.38  19.4%
 
-Standard's great third is 46.5%, mid-band. The wall is 6 Splices against
+    the same run at 0.0, the threshold every earlier figure used:
+    Easy        42.4%  14.3%  41.6%  71.2%   6.03 11.23  5.16  23.7%
+    Standard    21.9%   1.7%  16.0%  47.9%   6.08  9.79  4.45  22.9%
+    Hard        14.7%   0.6%   6.3%  37.1%   6.03  8.92  3.89  22.8%
+    Nobulous     5.2%   0.0%   2.1%  13.7%   6.05  7.98  3.48  19.6%
+
+THE OVERALL COLUMN RISES ON EVERY RUNG and the great third rises only at the
+HARD END: -0.5 / 0.0 / +3.0 / +3.6. READ THE TOP TWO ROWS' DELTAS AS NOISE,
+not as a result - 2,000 games a rung puts about 667 in each third, so a cell
+here carries about +-1.9, and the 9,000-game sweep beside COMMIT_MARGIN
+disagrees with this run at three of the four rungs (it has Easy +1.1,
+Standard +2.6, Hard level and Nobulous +4.8). The two samples agree on ONE
+thing, which is therefore the only claim this pair supports: the hard end
+gains. BOTH ARE WRONG ABOUT THE SHAPE. simulation/batpeg_margin.txt settles
+it at 20,000 games a rung - a FLAT +1.4 / +1.5 / +1.5 / +1.3 on the pegged
+column, every rung gaining the same amount - so neither the 2,000-game pair
+above nor the 9,000-game sweep beside COMMIT_MARGIN should be read for which
+rung the change helps. That file is the authority; these two rank values.
+
+AND THIS WHOLE TABLE MOVED FOR A SECOND REASON. The 0.0 row above does not
+reproduce the row that stood here before 2026-12-17 either - that one read
+Easy 65.0 / Standard 46.5 / Hard 37.1 / Nobulous 21.6 on the great third -
+because the GAME has moved since it was written, through the R55 borrow
+tier and the available-dice bag among others. So do not attribute the gap
+between the old table and this one to the threshold: only the delta between
+the two rows above is this dial's, and it is measured here on purpose.
+
+Standard's great third is 47.9%, mid-band. The wall is 6 Splices against
 about 7 grafts on every rung, because only the CLOCK changes - Easy 12
 rounds, Standard 10, Hard 9, Nobulous 8, which is printed BAT's own limit.
-near% is losses with one Splice still standing: 18-28%, so the clock stays
+near% is losses with one Splice still standing: 19-24%, so the clock stays
 visible as a threat rather than a formality.
 
-WHAT A POOR LAB IS WORTH, and the thing to decide: 5.1% on Standard. The
+WHAT A POOR LAB IS WORTH, and the thing to decide: 4.2% on Standard. The
 brief wants that grim, and it is - but it is grim from Wake-Up, not from
 round 8. No battle-side dial changes it. Seven were priced (R22-R29) and
 every one lifted the strong build more than the weak one, because
@@ -121,7 +150,10 @@ Protocols re-expressed, three re-priced, and the Research Note's price
 rewritten because the printed wording charges twice here.
 
 `batrev.py tiers`, 4000 games a cell, seed 11, PROTO_HERO off, great third
-over ALL games - and a tier must never make its own game easier:
+over ALL games - and a tier must never make its own game easier. MEASURED
+AT COMMIT_MARGIN 0.0 and not re-run since it moved to 0.5 on 2026-12-17, so
+read the LEVELS as stale by a point or three; the ORDERING is what this
+table is for and a threshold common to every cell cannot reverse it:
 
     rung        none      I     II    III (0 Notes)
     Easy       67.7%  60.2%  44.0%   44.0%
@@ -2554,7 +2586,39 @@ BAG_SOURCE = "available"              # "available" | "any"
 BAG_SHORTAGE = "printed"
 
 ROUND_GUARD = 300          # genuine stalls are reported, not won or lost
-COMMIT_MARGIN = 0.0        # extra expected damage the policy wants
+# THE PASS THRESHOLD, and NOT a commitment size: the battle asks
+# `want_pass = ... expect < need - COMMIT_MARGIN`, so a HIGHER value swings
+# while expecting to fall SHORT of the Target and is therefore BOLDER. The
+# comment that stood here, "extra expected damage the policy wants", reads
+# as a commitment unless `wants` is taken in the old sense of LACKS, and
+# that misreading inverted BAT's whole risk axis in playertypes.py until
+# 2026-12-17.
+#   RE-SITED 2026-12-17 from 0.0 to 0.5, swept at 9,000 games a rung -
+# 3,000 of them in the great third, so about +-0.9 on each cell:
+#     margin     -0.5    0.0    0.5    1.0    1.5    2.0    3.0
+#     Easy       59.1   69.3   70.4   63.3   63.7   62.7   59.1
+#     Standard   37.3   47.8   50.4   44.9   44.7   43.7   40.6
+#     Hard       21.0   35.8   35.7   31.1   29.3   26.8   25.8
+#     Nobulous    6.2   13.7   18.5   17.8   18.5   17.3   15.9
+# ONE optimum, 0.5, at every rung. Hard is a tie inside the noise (35.8
+# against 35.7) and the other three peak here, Nobulous by 4.8 points. An
+# earlier pass at 2,000 games a cell put four DIFFERENT optima on the four
+# rungs, and the clock-slack explanation built for that drift is withdrawn
+# with it: at this sample there is no drift to explain.
+#   AND THE SWEEP'S SHAPE IS WRONG TOO, re-measured at 20,000 games a rung
+# the same day in simulation/batpeg_margin.txt. The gain is a FLAT
+# +1.4 / +1.5 / +1.5 / +1.3 on the pegged column, not the lopsided one this
+# sweep shows. DO NOT QUOTE +4.8 AT NOBULOUS - it is +1.3, and Hard is not
+# level either. The sweep is kept because it is where 0.5 was CHOSEN and it
+# ranks the seven values, which is what a sweep is good for; it is not the
+# authority on what the change is worth, and nothing about the clock or
+# about the hardest rung explains a lift that is the same size everywhere.
+#   SO EVERY BAT FIGURE MEASURED BEFORE 2026-12-17 RAN AT 0.0, through a
+# policy that passes more often than it should. The tables further down
+# this docstring, in RESULTS.txt and in the batpeg*.txt files are 0.0
+# figures unless they say otherwise; only the four-rung ladder at the top
+# of this file has been re-measured here.
+COMMIT_MARGIN = 0.5
 
 # How many of the Prototyrant's grafts are revealed each battle round. 1 is
 # the handoff's rule. 2 reveals two, uses and exposes one and sets the other

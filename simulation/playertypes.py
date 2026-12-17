@@ -157,6 +157,10 @@ OPTIMUM = {"nap": -1, "nrj": 2, "bat": 0.0, "aos": 0}
 # almost five points of great third on the hardest rung. Standard's 50.4%
 # sits against the pegged 46.5%, so the model has been UNDER-PLAYING BAT
 # and the published rungs understate what correct play reaches.
+# AND THE SHIPPED DIAL WAS MOVED TO 0.5 THE SAME DAY, by Jon's call, so
+# batrev now plays its own optimum and this table no longer describes a
+# gap between the model and correct play. What it still records is which
+# BAT figures are stale: everything measured before 2026-12-17 ran at 0.0.
 BAT_OPTIMUM = {"Easy": 0.5, "Standard": 0.5, "Hard": 0.5, "Nobulous": 0.5}
 
 # How far the margin moves at risk 0.0, by game. Positive buys safety by

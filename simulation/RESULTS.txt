@@ -58,6 +58,31 @@ and the one figure here that was not measured in this repository.  Both
 are arguments for tuning BAT back up rather than bringing the other two
 families down; neither has been acted on.
 
+  AND ONE OF THEM HAPPENED BY ACCIDENT ON 2026-12-17, without a card, a
+rule or a ladder changing.  batrev.COMMIT_MARGIN - the BATTLE'S PASS
+THRESHOLD, the dial that decides whether the Rats swing while expecting to
+fall short of the Target - moved from 0.0 to 0.5, which a 9,000-game sweep
+put at the optimum on every rung.  Re-measured through batpeg.py at the
+same 20,000 games a rung and the same seed, BAT reads 71.0 / 48.1 / 36.2 /
+17.7 on the pegged column against the committed row's 69.6 / 46.6 / 34.7 /
+16.4: a FLAT +1.4 / +1.5 / +1.5 / +1.3, every rung gaining the same amount
+and all four outside the +-0.6 that sample carries.  See
+simulation/batpeg_margin.txt.
+  SO BAT'S STANDARD IS BACK INSIDE THE 47-57% BAND at 48.1%, where the
+paragraph above records it 0.4 below.  WHICH SIDE OF THE BAND BAT SAT ON
+WAS DECIDED BY A POLICY CONSTANT, not by the game.
+  AND RAISING BAT HELPS NAP AND AoS, which is the opposite of what
+re-pegging normally costs them, because BAT is the LOW family at three of
+the four rungs.  Projected by hand from those rows - peg.py has NOT been
+run on it, because LADDERS["BAT"] is deliberately unchanged - AoS goes
+4.47 -> 3.75 and NAP 4.97 -> 4.25 on mean |off|, Easy worse for both and
+the other three rungs better, both still failing the 2.1 bar.
+  WHETHER THE TARGET MOVES IS STILL JON'S CALL and has NOT been made, so
+peg.LADDERS["BAT"] remains a 0.0 measurement of a model that now runs at
+0.5, and BAT's own |off| of zero is true by construction rather than by
+measurement.  EVERY OTHER BAT FIGURE IN THIS FILE WAS ALSO MEASURED AT 0.0
+and none has been re-run.
+
 
 ==================================================================
 NAP  Nobulous Apprenticeship Program
@@ -435,7 +460,9 @@ BAT  Build-a-Tyrant
   record; bat.py, which table.py runs for this column, models the
   game that design replaced.  The ladder that ships is thirds by
   the Prototyrant's graft Value at Wake-Up, not an overall win
-  rate - Standard's great third, 46.5%, is the figure the design
+  rate - Standard's great third, 48.1% since the pass
+  threshold was corrected on 2026-12-17 and 46.5% when this note
+  was written, is the figure the design
   is pegged to.  Run `python batrev.py batch`; read batrev.py's
   docstring for the working.  Left in place as the recorded
   evidence for the fixes measured against it.

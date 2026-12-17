@@ -164,10 +164,30 @@ LADDERS = {
     # to BAT or BAT goes back up to them; until one of those happens, the
     # two families' |off| figures in this file are HONEST and FAILING, and
     # that is the point of re-placing rather than freezing.
+    #   AND THIS ROW IS A COMMIT_MARGIN 0.0 MEASUREMENT OF A MODEL THAT NOW
+    # RUNS AT 0.5. batrev's pass threshold moved on 2026-12-17 - it is the
+    # dial that decides whether the Rats swing while expecting to fall short
+    # of the Target, and 0.0 was globally too timid. Re-measured through the
+    # same command, sample and seed in simulation/batpeg_margin.txt, BAT
+    # reads 71.0 / 48.1 / 36.2 / 17.7: a FLAT +1.4 / +1.5 / +1.5 / +1.3.
+    #   THE ROW IS LEFT ALONE DELIBERATELY. Re-placing the target is a
+    # design call and it is Jon's, as the 2026-12-16 one was; so until it is
+    # made, BAT'S OWN |off| OF ZERO IS TRUE BY CONSTRUCTION AND NOT BY
+    # MEASUREMENT - the peg family is the one family whose figure this file
+    # cannot show drifting, and it has drifted 1.4 points.
+    #   WHICH WAY IT WOULD GO IS UNUSUAL: BAT is the LOW family at three of
+    # the four rungs, so raising it IMPROVES both others. Projected by hand
+    # from those rows, AoS goes 4.47 -> 3.75 and NAP 4.97 -> 4.25 on mean
+    # |off|, both still failing the 2.1 bar, Easy worse and the other three
+    # rungs better for each. That is the 'tune BAT up rather than bring the
+    # other two down' option RESULTS.txt names, arrived at by policy rather
+    # than by design - which is the thing to be careful about, not a reason
+    # to refuse it.
     "BAT": ((69.6, 46.6, 34.7, 16.4), "simulation/batpeg_r55.txt",
             "20,000 games a rung, seed 20, great third on the normal wake, "
             "PROTO_HERO off - the pre-hero battle, re-placed 2026-12-16 "
-            "with the R55 borrow tier and available-dice bag in it"),
+            "with the R55 borrow tier and available-dice bag in it - and at "
+            "COMMIT_MARGIN 0.0, which batrev left on 2026-12-17"),
 
     # HARD STEPPED 35.4 -> 40.0 ON 2026-11-30, the shape question
     # closing: 5 Cr / 4 Sb became 5 Cr / 3 Sb. See nap.LEVELS and

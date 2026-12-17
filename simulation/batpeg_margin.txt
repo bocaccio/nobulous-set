@@ -1,0 +1,86 @@
+BAT RE-MEASURED THROUGH ITS OWN OPTIMAL PASS THRESHOLD, 2026-12-17.
+This is NOT a re-placed target. peg.LADDERS["BAT"] still reads 69.6 / 46.6 /
+34.7 / 16.4 out of batpeg_r55.txt, and neither that file nor batpeg.txt is
+touched here. What this file records is that the row no longer describes the
+shipped model: batrev.COMMIT_MARGIN moved from 0.0 to 0.5 the same day, and
+BAT measures 1.4 points higher at every rung because of it.
+
+WHAT THE DIAL IS. A PASS THRESHOLD, not a commitment size. The battle asks
+`want_pass = ... expect < need - COMMIT_MARGIN`, so a HIGHER value swings
+while expecting to fall SHORT of the Target. The comment that stood beside
+it, "extra expected damage the policy wants", reads as a commitment unless
+`wants` is taken in the old sense of LACKS - and that misreading inverted
+BAT's risk axis in playertypes.py for most of a day.
+
+THE MEASUREMENT - python batpeg.py 20000, the same command, sample and seed
+(20) that produced batpeg_r55.txt, batrev.py otherwise exactly as it ships,
+PROTO_HERO off. 20,000 games a rung puts about 6,667 in the great third, so
+a cell here carries roughly +-0.6.
+
+rung       overall    poor     mid   GREAT GREAT|nml  early%   rnds   wall
+----------------------------------------------------------------------------
+Easy         43.3%   16.0%   43.3%   70.6%    71.0%    2.3% 11.14  6.04
+Standard     23.1%    3.6%   18.2%   47.4%    48.1%    3.0%  9.78  6.05
+Hard         14.7%    0.7%    8.0%   35.5%    36.2%    3.0%  8.91  6.04
+Nobulous      6.5%    0.1%    2.1%   17.3%    17.7%    3.4%  7.98  6.05
+
+  great third, normal wake   71.0 / 48.1 / 36.2 / 17.7   <- peg.py's column
+  great third, all games     70.6 / 47.4 / 35.5 / 17.3
+  overall                    43.3 / 23.1 / 14.7 /  6.5
+
+AGAINST THE COMMITTED ROW, which is the matched control because it is the
+same command at the same sample and seed with the dial at 0.0:
+
+  0.0 (batpeg_r55.txt)       69.6 / 46.6 / 34.7 / 16.4
+  0.5 (this file)            71.0 / 48.1 / 36.2 / 17.7
+  delta                      +1.4 / +1.5 / +1.5 / +1.3
+
+A FLAT LIFT, and that is the finding. Every rung gains the same 1.3 to 1.5
+points, all four well outside the +-0.6 this sample carries.
+
+AND IT CORRECTS TWO SMALLER READINGS TAKEN THE SAME DAY, both of which
+reported a LOPSIDED gain and neither of which survives:
+
+  9,000 games a rung, margin sweep   +1.1 / +2.6 /  0.0 / +4.8
+  2,000 games a rung, matched pair   -0.5 /  0.0 / +3.0 / +3.6
+  20,000 games a rung, this file     +1.4 / +1.5 / +1.5 / +1.3
+
+The 9,000-game sweep is where the dial was CHOSEN, and it put the whole
+gain at Nobulous (+4.8) with Hard level; the 2,000-game pair put it at Hard
+and Nobulous with Easy slightly DOWN. They disagree with each other and
+both disagree with this file. 3,000 and 667 games in a third carry about
++-0.9 and +-1.9, which is enough to manufacture either shape. DO NOT QUOTE
++4.8 AT NOBULOUS: the figure is +1.3. The CHOICE of 0.5 survives the
+correction - it is better or level at every rung on both readings and on
+this one - but the STORY that it rescues the hardest rung specifically does
+not, and nothing about the clock or about Nobulous explains a lift that is
+the same size everywhere.
+
+TWO CONSEQUENCES, AND NEITHER IS ACTED ON HERE.
+
+  1. BAT'S STANDARD IS BACK INSIDE THE COMMUNITY BAND. The 47-57% band is
+     what the target is anchored on, and the committed row's 46.6% sat 0.4
+     BELOW it - recorded in RESULTS.txt as one of two arguments for tuning
+     BAT UP rather than bringing NAP and AoS down. This reads 48.1%, inside
+     it, with no card, rule or ladder changed. A policy constant is what
+     decided which side of the band BAT's Standard rung sat on.
+
+  2. RE-PLACING THE TARGET WOULD HELP BOTH OTHER FAMILIES, which is the
+     opposite of what re-pegging usually costs them, because BAT is the LOW
+     family at three of the four rungs. Projected by hand from the rows
+     above - peg.py has NOT been run on it, because LADDERS["BAT"] is
+     deliberately unchanged:
+
+                against 0.0 row              against 0.5 row
+       AoS   -3.3/+3.2/+3.5/+7.9  4.47   -4.7/+1.7/+2.0/+6.6  3.75
+       NAP   -4.9/+3.6/+6.5/+4.9  4.97   -6.3/+2.1/+5.0/+3.6  4.25
+
+     Both mean |off| figures fall, against a 2.1 bar both still fail. Easy
+     gets worse for both families and the other three rungs get better.
+
+WHETHER THE TARGET MOVES IS A DESIGN CALL AND IT IS JON'S, exactly as the
+2026-12-16 re-placement was. batpeg.py's own note sets the procedure: a new
+file beside the old ones, never over them, which is what this is. Until
+that call is made, peg.LADDERS["BAT"] is a 0.0 measurement of a model that
+now runs at 0.5, and BAT's own |off| of zero is true by construction rather
+than by measurement.
