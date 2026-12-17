@@ -1660,6 +1660,72 @@ DUMP_DECKS = ("Unstable",)
 # the BEST line at Standard, 74.9% against 73.7% honest: the one thing it
 # was meant to prevent.
 CF_SETS_ASIDE = False
+
+# ======================================================================
+# JON'S CONSTRUCTION REWRITE, 2026-12-17. Three dials that are one
+# design: no rounds, a per-face install bar, and a failure on the
+# Overheated face paid in DICE. Every one defaults to the shipped game.
+#
+#   DECK_CLOCK    False: three rounds, as printed. True: NO ROUNDS -
+#       one continuous deck, a Program that flips goes back into it at
+#       once, and construction ends when the deck is empty. THE DECK
+#       WAS ALWAYS THE CLOCK: aosdeadline.txt measures four rounds at
+#       2.8% against three at 2.7% and five at 2.5%, so the round count
+#       was inert and what bound was the deck shrinking on every
+#       install. This deletes the inert rule and keeps the real one.
+#       The phase still terminates without ROUNDS because every card
+#       gets at most two appearances and then installs or leaves.
+#         `cycle` GOES ON COUNTING A PASS THROUGH THE DECK, so the
+#       per-cycle Technician abilities keep the cadence they were
+#       priced on. Without that this dial would silently re-price six
+#       Technicians: the Optimizer's cadence is the strongest of them,
+#       67.8% once per Program against 53.3% per cycle and 48.9% per
+#       game, so collapsing cycles into one game would cost it about
+#       4.4 points and the measurement would be of that, not of a deck
+#       rule.
+#
+#   INSTALL_BARS  None: INSTALL_REQUIRES applies to both faces, as it
+#       always has. A 2-tuple sets the bar per face - ("clean",
+#       "nocat") is the rewrite: a Regulated Program must run clean to
+#       install, and an Overheated one needs only to stay off a
+#       Catastrophic Failure.
+#         THE ASYMMETRY IS THE POINT. A Regulated failure is DEFERRED -
+#       the card flips and comes back - and an Overheated one has to be
+#       PAID, because there is no third face to escalate onto. Lowering
+#       the bar on the face that is already harder is what keeps the
+#       Overheated run an allocation DECISION: when a single failure
+#       kills the card there is no triage to do and the only play is to
+#       fill every element to the Target+1 cap, which makes the
+#       highest-stakes Program in the game the one with no question in
+#       it. ("clean", "clean") is the all-or-nothing version, kept so
+#       the cost of that cliff can be measured rather than asserted.
+#
+#   OVERHEAT_BURN  "off": the printed gradient, where a failed element
+#       exhausts its own dice and nothing else. "all": a failure on the
+#       OVERHEATED face exhausts the WHOLE allocation. Jon's call,
+#       2026-12-17, and taken in dice rather than Health for two
+#       reasons that are both already written down here - ABANDON_MODE's
+#       note says dice are what AoS is actually short of, and charging
+#       the card AND the Health for one failed element is the double
+#       charge that made INSTALL_REQUIRES "clean" read 2.7%.
+#         IT IS THE SECOND SIDE OF THE DECISION. The gradient already
+#       punishes under-funding; this punishes over-funding, so "put
+#       everything on it" stops being free and the Overheated
+#       allocation becomes two-sided.
+#         "half" burns half the allocation, rounded up, because the
+#       magnitude is a measurement and "all" may be too steep: a
+#       Program allocates about nine dice against a REC of 3, so one
+#       bad Overheated run can cost three Programs of recovery and
+#       compound into a spiral. The SHAPE is Jon's decision; the SIZE
+#       is this dial's job.
+#         IT CANNOT REACH THE FINALE. Every stage is run on its "front"
+#       face - see the two run_program("Advanced", ...) calls - so the
+#       face gate below is also a finale gate.
+# ======================================================================
+DECK_CLOCK = False
+INSTALL_BARS = None
+OVERHEAT_BURN = "off"
+OVERHEAT_BURN_MODES = ("off", "all", "half")
 # A DECLARED abandon: take the Program out of the deck for a fixed price in
 # Health, before anything is rolled. Never available on an Advanced Program.
 #   none   no such action - the shipped rules
@@ -1878,6 +1944,10 @@ class Game(object):
         self.installed = 0
         self.queue = [p["id"] for p in self.programs]
         self.rng.shuffle(self.queue)
+        # A PASS THROUGH THE DECK, for DECK_CLOCK: with no rounds there is
+        # no queue rebuild to count, so a cycle is this many draws.
+        self._deck_n = max(1, len(self.queue))
+        self._pass_end = self._deck_n
         self.advanced_done = 0
         self.completed = 0
         # Programs actually put in front of the player, which KEEP_LAST
@@ -2585,6 +2655,12 @@ class Game(object):
         failed = 0
         misses_on_failed = 0   # misses available to negate a Catastrophic
         leaked = 0
+        # EVERY DIE THIS ALLOCATION GAVE BACK, for OVERHEAT_BURN. Dice are
+        # fungible colour tokens, so one entry here is one die returned and
+        # the burn below removes one instance per entry; it cannot be read
+        # off `plan` alone, because a die on a failed element never came
+        # back and must not be charged twice.
+        returned = []
         recovery = max(0, self.rec + RECOVERY_DELTA)   # plus the Optimal bonus
         if deck == "Advanced" and FINALE_RECOVERY != "rec":
             # See FINALE_RECOVERY. Set HERE rather than adjusted at the end,
@@ -2812,6 +2888,7 @@ class Game(object):
                     order2 = sorted(dice, key=lambda c: EV[c])
                     self.exhausted += order2[:-2]
                     self.available += order2[-2:]
+                    returned += order2[-2:]
                 else:
                     self.exhausted += dice      # the whole Element exhausts
             else:
@@ -2836,6 +2913,7 @@ class Game(object):
                     burn = max(0, burn - 2)
                 self.exhausted += order[:burn]
                 self.available += order[burn:]  # the rest come straight back
+                returned += order[burn:]
                 # link: bank one success from an element that cleared with room.
                 if self.tech in ("link","link2") and not link_spent and total >= t + (2 if self.tech=="link2" else 1):
                     link_spent = True
@@ -2846,6 +2924,7 @@ class Game(object):
                     cache_spent = True
                     self.available += self.exhausted[-burn:] if burn else []
                     if burn:
+                        returned += self.exhausted[-burn:]
                         del self.exhausted[-burn:]
                 if total == t:                  # Optimal Implementation
                     recovery += OPTIMAL_BONUS
@@ -2904,6 +2983,19 @@ class Game(object):
                 worst = min(self.available, key=lambda c: EV[c])
                 self.available.remove(worst)
                 self.exhausted.append(worst)
+        if OVERHEAT_BURN != "off" and face == "back" and failed:
+            # THE WHOLE ALLOCATION, not just the failed element's dice.
+            # Ordered worst-first so "half" gives up the weakest dice, which
+            # is what a player would choose and what every other partial
+            # burn in this module already does.
+            assert OVERHEAT_BURN in OVERHEAT_BURN_MODES, OVERHEAT_BURN
+            take = sorted(returned, key=lambda c: EV[c])
+            if OVERHEAT_BURN == "half":
+                take = take[:(len(take) + 1) // 2]
+            for c in take:
+                if c in self.available:
+                    self.available.remove(c)
+                    self.exhausted.append(c)
         if RECOVERY_ON_CLEAN and failed:
             # The flat REC refill is what keeps the pool in equilibrium; gate
             # it on a clean Program and a bad one leaves you short for the
@@ -3167,7 +3259,7 @@ class Game(object):
             # DO NOT RUN THE LAST PROGRAM IN THE DECK. One card left is
             # a card you have identified by elimination, so the cycle
             # ends there and it goes back in for the next one.
-            if KEEP_LAST and len(self.queue) == 1:
+            if KEEP_LAST and not DECK_CLOCK and len(self.queue) == 1:
                 self.queue = []
             if not self.queue:
                 # A ROUND BOUNDARY IS WHERE AN ABANDONED ASSEMBLY'S
@@ -3176,33 +3268,61 @@ class Game(object):
                 for rid in self.returning:
                     if self.programs[rid]["status"] == "returning":
                         self.programs[rid]["status"] = "overheated"
+                        if DECK_CLOCK:
+                            # No boundary to wait for: the card is back in
+                            # the deck the moment the deck asks for it.
+                            self.queue.append(rid)
                 self.returning = []
                 self.replan()
-                active = [p for p in self.programs
-                          if p["status"] not in ("aside", "removed",
-                                                 "installed", "returning")]
-                if self.cycle < ROUNDS and active:
-                    self.cycle += 1
-                    self.negates_left = NEGATES_PER_CYCLE or -1
-                    if self.tech in OPT_CYCLE_TECHS:
-                        self._opt_long = False   # a new cycle, a new use
-                    if self.tech in DBG_LONG_TECHS:
-                        self._dbg_long = False
-                    self.queue = [p["id"] for p in active]
-                    self.rng.shuffle(self.queue)
+                if DECK_CLOCK:
+                    # THE DECK IS THE CLOCK. Nothing is rebuilt - a flipped
+                    # Program was appended where it failed - so an empty
+                    # queue means every card has installed or gone, and
+                    # that is the deadline.
+                    if not self.queue:
+                        break  # into Advanced Programming
                 else:
-                    break  # into Advanced Programming
+                    active = [p for p in self.programs
+                              if p["status"] not in ("aside", "removed",
+                                                     "installed", "returning")]
+                    if self.cycle < ROUNDS and active:
+                        self.cycle += 1
+                        self.negates_left = NEGATES_PER_CYCLE or -1
+                        if self.tech in OPT_CYCLE_TECHS:
+                            self._opt_long = False   # a new cycle, a new use
+                        if self.tech in DBG_LONG_TECHS:
+                            self._dbg_long = False
+                        self.queue = [p["id"] for p in active]
+                        self.rng.shuffle(self.queue)
+                    else:
+                        break  # into Advanced Programming
             pid = (self.queue.pop(self.rng.randrange(len(self.queue)))
                    if DRAW_RANDOM else self.queue.pop(0))
             prog = self.programs[pid]
             self.ran += 1
+            if DECK_CLOCK and self.ran > self._pass_end:
+                # See DECK_CLOCK: a pass through the deck is still a cycle
+                # for everything that is priced per cycle.
+                self._pass_end += self._deck_n
+                self.cycle += 1
+                self.negates_left = NEGATES_PER_CYCLE or -1
+                if self.tech in OPT_CYCLE_TECHS:
+                    self._opt_long = False
+                if self.tech in DBG_LONG_TECHS:
+                    self._dbg_long = False
             face = "back" if prog["status"] == "overheated" else "front"
             failed = self.run_program(prog["deck"], prog["pid"], face,
                                       slot=pid)
             # A CLEAN RUN IS ALSO AN INSTALL, and the install is how the
             # game is won: the Reward and the slot come off the same run.
-            _ok = (failed == 0 if INSTALL_REQUIRES == "clean"
-                   else failed <= 1 if INSTALL_REQUIRES == "nocat"
+            _bar = INSTALL_REQUIRES
+            if INSTALL_BARS is not None:
+                # See INSTALL_BARS: the Regulated face and the Overheated
+                # face can ask for different things, and the whole design
+                # is that the harder face asks for less.
+                _bar = INSTALL_BARS[1] if face == "back" else INSTALL_BARS[0]
+            _ok = (failed == 0 if _bar == "clean"
+                   else failed <= 1 if _bar == "nocat"
                    else failed >= 0)
             # ON ITS OVERHEATED FACE if it RAN on that face, or if this run
             # failed an element and so flipped it - see slots_over.
@@ -3226,7 +3346,12 @@ class Game(object):
                     prog["status"] = "aside"
                 elif prog["status"] == "regulated":
                     prog["status"] = "overheated"
-                    retry = RETRY_IMMEDIATE
+                    if DECK_CLOCK:
+                        # "place it back in the program deck" - at the
+                        # bottom, so the rest of the deck is seen first.
+                        self.queue.append(pid)
+                    else:
+                        retry = RETRY_IMMEDIATE
                 elif self.intf == "all_overheated" and self.may_recycle(prog):
                     # "cycle it to the bottom of its deck instead of setting
                     # it aside" - the Program comes back, RECYCLE_LIMIT times.
