@@ -51,6 +51,25 @@ AoS also carries the one policy lever that the cap does not pin:
 `PUNT_MODE`, declining a Program that fits no open slot. Recognising that
 is a judgement, so `PUNT_CHANCE` is driven by `opt` rather than by risk.
 
+### BAT'S COLUMN HERE MEASURED THE WRONG GAME, 2026-12-17
+
+The first version of this file ran `bat.py` and read a WIN RATE. Both are
+wrong and its BAT figures - 90.3 / 88.5 / 83.2 / 72.6 on the diagonal - are
+VOID. `rules/bat.html` adopted the scavenged-Tyrant design on 2026-11-20
+and `batrev.py` is BAT's model of record; `bat.py` models the battle that
+design replaced, which is why RESULTS.txt's BAT grid says so at the top of
+itself. AND BAT IS NOT PEGGED TO A WIN RATE AT ALL: the ladder is thirds by
+the Prototyrant's graft Value at Wake-Up, and Standard's GREAT THIRD, 46.5%,
+is the figure the design answers to. A win rate off the retired model is not
+comparable to anything published.
+
+The monotonicity that measurement did establish is a property of the
+MIXTURE and still holds - rows ordered careful -> sharp on all four rungs at
+12,000 games a cell, +/-0.37 - so the instrument does separate players where
+a commitment margin is uncapped. It just says nothing about the BAT that
+ships. `players.py` has the same stale import, and its BAT column is
+equally the retired battle.
+
 ### The four classes, and the rung each is for
 
   careful   Easy      averse, moderately optimized
@@ -65,7 +84,7 @@ import sys
 import time
 
 import aos
-import bat
+import batrev
 import nap
 import nrj
 import table
@@ -75,12 +94,26 @@ ALL_GAMES = len(sys.argv) > 2 and sys.argv[2] == "all"
 RUNGS = ("Easy", "Standard", "Hard", "Nobulous")
 
 # The shipped optimum each game's margin is defined against.
-OPTIMUM = {"nap": -1, "nrj": 2, "bat": 1.20, "aos": 0}
+OPTIMUM = {"nap": -1, "nrj": 2, "bat": 0.0, "aos": 0}
+
+# AND BAT'S OPTIMUM DRIFTS BY RUNG, measured 2026-12-17 on the model of
+# record against the GREAT THIRD: 0.0 / 0.0 / +0.5 / +1.5. At Nobulous the
+# shipped global 0.0 reads 13.7% where +1.5 reads 19.7% - six points, about
+# four standard errors. Standard's 47.9% at 0.0 sits against the pegged
+# 46.5%, which is what validates this harness where the retired model's win
+# rates never could.
+#
+# SO "OPTIMAL" IS NOT ONE NUMBER IN BAT, and a player who commits heavily is
+# NEARER right on the hard rungs, not further. The mixture below therefore
+# measures each class against ITS RUNG'S optimum; using one global value
+# would have scored the careful player as wrong at Nobulous when they were
+# closer to correct than the shipped policy.
+BAT_OPTIMUM = {"Easy": 0.0, "Standard": 0.0, "Hard": 0.5, "Nobulous": 1.5}
 
 # How far the margin moves at risk 0.0, by game. Positive buys safety by
 # over-committing; AoS is NEGATIVE because its cap means safety is the
 # default and boldness is what costs dice. See the module docstring.
-AVERSE = {"nap": 4, "nrj": 3, "bat": 0.40, "aos": 0}
+AVERSE = {"nap": 4, "nrj": 3, "bat": 1.0, "aos": 0}
 # AoS IS ZERO IN BOTH DIRECTIONS: it has no risk axis. Target + 1 is a
 # rules cap so nothing heavier can be committed, and filling BELOW the cap
 # is not boldness but an error - FILL_MARGIN -1 measured -30 points on
@@ -91,7 +124,7 @@ AVERSE = {"nap": 4, "nrj": 3, "bat": 0.40, "aos": 0}
 # most. AoS risk is expressed through PUNT_MODE instead - declining a
 # Program you have judged not worth funding, which is what separates a
 # deliberate risk from a mistake.
-BOLD = {"nap": 0, "nrj": -1, "bat": -0.05, "aos": 0}
+BOLD = {"nap": 0, "nrj": -1, "bat": -0.5, "aos": 0}
 
 # `opt` SPANS WIDELY ON PURPOSE. The first version ran 0.55 to 0.95 and
 # every row landed inside noise, because a deviation taken only 45% of the
@@ -115,15 +148,16 @@ def mixed(game_key, risk, opt):
     the draw happens per decision rather than per game - which is the point
     of a mixture over a single shifted margin.
     """
-    best = OPTIMUM[game_key]
     span = AVERSE[game_key] * (1.0 - risk) + BOLD[game_key] * risk
-    off = best + span
     if game_key == "bat":
+        # Per-rung optimum; see BAT_OPTIMUM.
         def margin(g):
-            return best if g.rng.random() < opt else off
+            best = BAT_OPTIMUM.get(getattr(g, "diff", "Standard"), 0.0)
+            return best if g.rng.random() < opt else best + span
     else:
+        best = OPTIMUM[game_key]
         def margin(g):
-            return best if g.rng.random() < opt else int(round(off))
+            return best if g.rng.random() < opt else int(round(best + span))
     return margin
 
 
@@ -132,7 +166,7 @@ def profile(risk, opt):
     return {
         "nap": {"COMMIT_MARGIN": mixed("nap", risk, opt)},
         "nrj": {"COMMIT_MARGIN": mixed("nrj", risk, opt)},
-        "bat": {"THRESHOLD_MARGIN": mixed("bat", risk, opt)},
+        "bat": {"COMMIT_MARGIN": mixed("bat", risk, opt)},
         # AoS: the margin goes NEGATIVE as the player gets bolder, and the
         # punt is gated by optimization rather than by risk.
         "aos": {"FILL_MARGIN": mixed("aos", risk, opt),
@@ -140,7 +174,7 @@ def profile(risk, opt):
     }
 
 
-MODULES = {"nap": nap, "aos": aos, "bat": bat, "nrj": nrj}
+MODULES = {"nap": nap, "aos": aos, "bat": batrev, "nrj": nrj}
 
 
 def apply(prof):
@@ -164,8 +198,16 @@ def aos_at(rung, games):
 
 
 def bat_at(rung, games):
-    return 100.0 * bat.run(rung, games, card_effects=True, sides="random",
-                           tier="none")
+    """BAT's GREAT THIRD - the figure the design is pegged to, 46.5% at
+    Standard - not a win rate, and off batrev, the model of record."""
+    import random
+    rng = random.Random(20)
+    out = []
+    for _ in range(games):
+        g = batrev.Game(rung, rng)
+        r = g.play()
+        out.append((g.gate["graft_value"], r == "win"))
+    return batrev.thirds_of(out)[2]
 
 
 def nap_at(rung, games):
