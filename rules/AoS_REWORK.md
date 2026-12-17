@@ -878,3 +878,51 @@ Volatile card looks lighter than a Routine [2,2,2,2]. Difficulty would be
 carried by the printed numbers alone. The four physical element allocation
 mats are unaffected: Routine and Specialized still print four-element
 cards, so no component count changes.
+
+---
+
+## The diagonal, read with the player model
+
+`simulation/playertypes.py` builds four player classes on two axes - risk
+propensity and strategic optimization - one per rung, and validates on the
+DIAGONAL. Jon, 2026-12-17. Deck 14, three elements, REACH only:
+
+| player | Easy | Standard | Hard | Nobulous |
+|---|---|---|---|---|
+| careful | **68.8%** | 42.1% | 19.8% | 13.6% |
+| steady | 67.8% | **43.5%** | 20.5% | 12.6% |
+| bold | 67.6% | 43.7% | **21.8%** | 13.2% |
+| sharp | 68.5% | 44.2% | 21.5% | **14.9%** |
+
+**THE SHAPE IS RIGHT.** Easy is flat - 68.8 / 67.8 / 67.6 / 68.5, so skill
+buys nothing and a risk-averse player has the breathing room the rung is
+for - and every harder rung rises with skill. The diagonal is
+**68.8 / 43.5 / 21.8 / 14.9** against the published 69.6 / 46.6 / 34.7 /
+16.4.
+
+Three of four rungs sit close on REACH ALONE (68.8 vs 69.6, 43.5 vs 46.6,
+14.9 vs 16.4). **HARD IS THE WEAK RUNG**, 13 points under. And since these
+are reach figures the finale still multiplies down from them, so reach
+near the peg means a final win rate BELOW it - which is the same
+equal-phases gap, now measured per rung instead of once.
+
+**THE SPREAD IS ONLY ~2 POINTS**, so AoS has a thin player axis even in the
+rework. That is the Target+1 cap again: the only lever the cap does not pin
+is the punt, so optimization has one thing to act on rather than several.
+
+### What the model cost to get right
+
+Two corrections, both committed with the module. `BOLD["aos"] = -1` made
+boldness an ERROR - a global negative fill margin is the -30-point move,
+not a strategy - so a "bold" AoS player was strictly dominated and the
+ladder inverted, `bold` reading 60.8% at Easy against `careful`'s 68.3%.
+AoS has no risk axis; its risk is the punt. And `opt` spanning only
+0.55-0.95 diluted every deviation into noise, because a margin taken 45% of
+the time collapses toward the optimum where players.py's cautious player
+commits BAT at 1.6 ALWAYS. The classes must be separable before a diagonal
+means anything.
+
+**BAT IS NOT VALIDATED.** Its rows are non-monotonic - `bold` below
+`steady` at Hard and Nobulous - but by 2.5 points against a +/-2.2-point
+sampling error at 400 games a cell. That is noise, not a result, and the
+instrument's behaviour in BAT is still an open question.

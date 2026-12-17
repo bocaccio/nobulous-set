@@ -2031,6 +2031,13 @@ ABANDON_RETURNS = False
 #            the card flips back and costs dice but no Health
 PUNT_MODE = "off"
 PUNT_MODES = ("off", "cheap", "flip")
+
+# HOW OFTEN A PUNT-WORTHY PROGRAM IS ACTUALLY PUNTED, 1.0 being every
+# time. This is the OPTIMIZATION axis of playertypes.py: recognising that
+# a card cannot take an open slot is a judgement, and a player who makes
+# it most of the time is not the same player as one who makes it always.
+# PUNT_MODE says WHICH punt; this says whether it is seen at all.
+PUNT_CHANCE = 1.0
 # A failed Program is played again immediately, on its new Overheated face,
 # with dumping and abandoning both forbidden on that retry. Failing the
 # retry sets the card aside exactly as now, so the card still costs two
@@ -2830,7 +2837,9 @@ class Game(object):
         self._face = face
         # See PUNT_MODE: decided before allocation, which is the point.
         self._punt = (PUNT_MODE != "off" and deck != "Advanced"
-                      and not self.fits_plan(deck, pid))
+                      and not self.fits_plan(deck, pid)
+                      and (PUNT_CHANCE >= 1.0
+                           or self.rng.random() < PUNT_CHANCE))
         if deck == "Advanced" and self.exh_at_finale is None:
             # The handoff: captured on the first Advanced run, before this
             # one allocates. See exh_at_finale in __init__.
