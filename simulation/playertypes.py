@@ -101,6 +101,21 @@ uniformly. Separation in the real BAT would have to be measured on
 something other than the pegged figure, and whether that is worth having is
 open.
 
+### AND BAT'S PASS THRESHOLD IS TOO COARSE TO SEPARATE THE TOP TWO
+
+With the stream decoupled, probed at Standard: a flat +0.50 gives 6,418
+passes and 23.1%; `bold` (20% of decisions to +0.66) and `sharp` (5% to
++0.58) give 6,418 and 23.1% - IDENTICAL TO THE REFERENCE, so neither
+deviation changes a single decision. `careful` (-0.41) reads 7,023 / 17.1%
+and `steady` (+0.34) 6,394 / 24.6%.
+
+So `expect < need - MARGIN` does not resolve differences of ~0.2, though
+0.0 against +0.5 resolves clearly. THE MODEL SEPARATES careful AND steady
+IN BAT AND CANNOT SEPARATE bold FROM sharp: their characteristic errors are
+smaller than the decision grain. That is a limit of the game's policy
+surface, not of the mixture, and widening SPREAD to force a difference
+would be inventing players to suit the instrument.
+
 ### The four classes, and the rung each is for
 
   careful   Easy      averse, moderately optimized
@@ -111,6 +126,7 @@ open.
 VALIDATE ON THE DIAGONAL: careful at Easy, steady at Standard, bold at
 Hard, sharp at Nobulous. A column is a player on the wrong rung.
 """
+import random
 import sys
 import time
 
@@ -127,24 +143,40 @@ RUNGS = ("Easy", "Standard", "Hard", "Nobulous")
 # The shipped optimum each game's margin is defined against.
 OPTIMUM = {"nap": -1, "nrj": 2, "bat": 0.0, "aos": 0}
 
-# AND BAT'S OPTIMUM DRIFTS BY RUNG, measured 2026-12-17 on the model of
-# record against the GREAT THIRD: 0.0 / 0.0 / +0.5 / +1.5. At Nobulous the
-# shipped global 0.0 reads 13.7% where +1.5 reads 19.7% - six points, about
-# four standard errors. Standard's 47.9% at 0.0 sits against the pegged
-# 46.5%, which is what validates this harness where the retired model's win
-# rates never could.
+# BAT'S OPTIMUM DOES NOT DRIFT BY RUNG. An earlier reading here said
+# 0.0 / 0.0 / +0.5 / +1.5 and it was an ARTIFACT OF SAMPLE SIZE: four
+# optima sited on 2,000 games a cell, which is +/-1.5 points in the third.
+# Re-measured at 9,000 (3,000 in the third, +/-0.71 to +/-0.91) the answer
+# is +0.5 at Easy, Standard and Nobulous, with Hard a tie between 0.0 and
+# +0.5 at 35.8 vs 35.7. One value, every rung. The table is kept per-rung
+# only so a future re-measurement can disagree in one place.
 #
-# SO "OPTIMAL" IS NOT ONE NUMBER IN BAT, and a player who commits heavily is
-# NEARER right on the hard rungs, not further. The mixture below therefore
-# measures each class against ITS RUNG'S optimum; using one global value
-# would have scored the careful player as wrong at Nobulous when they were
-# closer to correct than the shipped policy.
-BAT_OPTIMUM = {"Easy": 0.0, "Standard": 0.0, "Hard": 0.5, "Nobulous": 1.5}
+# BUT THE SHIPPED VALUE IS 0.0 AND +0.5 BEATS IT EVERYWHERE: Easy 69.3 to
+# 70.4, Standard 47.8 to 50.4, NOBULOUS 13.7 to 18.5, Hard unmoved. So
+# batrev's pass threshold is globally a little too timid, and it costs
+# almost five points of great third on the hardest rung. Standard's 50.4%
+# sits against the pegged 46.5%, so the model has been UNDER-PLAYING BAT
+# and the published rungs understate what correct play reaches.
+BAT_OPTIMUM = {"Easy": 0.5, "Standard": 0.5, "Hard": 0.5, "Nobulous": 0.5}
 
 # How far the margin moves at risk 0.0, by game. Positive buys safety by
 # over-committing; AoS is NEGATIVE because its cap means safety is the
 # default and boldness is what costs dice. See the module docstring.
-AVERSE = {"nap": 4, "nrj": 3, "bat": 1.0, "aos": 0}
+# BAT'S SIGN IS THE OTHER WAY ROUND, and was wrong here until 2026-12-17.
+# batrev.COMMIT_MARGIN is a PASS THRESHOLD, not a commitment size:
+# `want_pass = ... expect < need - COMMIT_MARGIN`. A HIGHER value swings
+# while expecting to fall short of `need`, so it is BOLDNESS; a negative
+# one passes unless the swing comfortably clears. The dial's own comment,
+# "extra expected damage the policy wants", reads as commitment unless
+# `wants` is taken in the old sense of LACKS - which is what the code
+# means. Set averse positive and the cautious player plays bolder than the
+# sharp one, which is exactly what disordered the first BAT diagonal.
+# HOW FAR A WHOLLY UNOPTIMIZED PLAYER LANDS FROM THE OPTIMUM, by game.
+# Sized so the extremes reach the values players.py's archetypes used: NAP
+# 3 against an optimum of -1, BAT +/-2 around +0.5. AoS IS ZERO - see
+# below.
+SPREAD = {"nap": 4, "nrj": 3, "bat": 2.0, "aos": 0}
+AVERSE = {"nap": 4, "nrj": 3, "bat": -1.0, "aos": 0}
 # AoS IS ZERO IN BOTH DIRECTIONS: it has no risk axis. Target + 1 is a
 # rules cap so nothing heavier can be committed, and filling BELOW the cap
 # is not boldness but an error - FILL_MARGIN -1 measured -30 points on
@@ -155,7 +187,7 @@ AVERSE = {"nap": 4, "nrj": 3, "bat": 1.0, "aos": 0}
 # most. AoS risk is expressed through PUNT_MODE instead - declining a
 # Program you have judged not worth funding, which is what separates a
 # deliberate risk from a mistake.
-BOLD = {"nap": 0, "nrj": -1, "bat": -0.5, "aos": 0}
+BOLD = {"nap": 0, "nrj": -1, "bat": 1.0, "aos": 0}
 
 # `opt` SPANS WIDELY ON PURPOSE. The first version ran 0.55 to 0.95 and
 # every row landed inside noise, because a deviation taken only 45% of the
@@ -172,6 +204,27 @@ CLASSES = [
 ]
 
 
+# THE MIXTURE DRAWS FROM ITS OWN STREAM, NOT THE GAME'S.
+#
+# It drew from the Game's rng, and that silently broke the measurement: the
+# DRAW consumes a value the dice would otherwise have taken, so the act of
+# sampling perturbs the game whatever the sample says. Probed at Standard on
+# 2026-12-17, `bold` and `sharp` came out byte-identical - 6519 passes,
+# 14719 rounds, 20.1% - though one deviates 20% of the time and the other
+# 5%, because their deviation values (+0.66, +0.58) are decision-equivalent
+# to the optimum and the only thing left was the shared perturbation. A flat
+# +0.50 read 6418 passes, so BOTH differed from the policy they were meant
+# to approximate, in the same wrong way. THE EXACT MATCH WAS THE TELL, the
+# third time in this package that two identical blocks meant a harness bug
+# rather than a result.
+_MIX = random.Random(97)
+
+
+def reseed(seed=97):
+    """Reset the mixture stream so a cell is reproducible."""
+    _MIX.seed(seed)
+
+
 def mixed(game_key, risk, opt):
     """The mixture: the optimum with probability `opt`, else disposition.
 
@@ -179,16 +232,26 @@ def mixed(game_key, risk, opt):
     the draw happens per decision rather than per game - which is the point
     of a mixture over a single shifted margin.
     """
-    span = AVERSE[game_key] * (1.0 - risk) + BOLD[game_key] * risk
+    # SKILL SETS THE SIZE OF AN ERROR, RISK ONLY ITS DIRECTION.
+    #
+    # The first version scaled magnitude with `risk`, which made the BOLDEST
+    # class deviate FURTHEST - sharp landed 0.8 past BAT's optimum while
+    # steady landed 0.2 short of it - so steady's frequent mild errors beat
+    # sharp's rare severe ones and the rows would not order. A better
+    # player's mistakes are rarer AND smaller, so magnitude comes off
+    # (1 - opt) and `risk` now only says which way the residual error
+    # leans: above 0.5 bold, below 0.5 averse.
+    reach = SPREAD[game_key] * (1.0 - opt)
+    span = reach * (2.0 * risk - 1.0)
     if game_key == "bat":
         # Per-rung optimum; see BAT_OPTIMUM.
         def margin(g):
             best = BAT_OPTIMUM.get(getattr(g, "diff", "Standard"), 0.0)
-            return best if g.rng.random() < opt else best + span
+            return best if _MIX.random() < opt else best + span
     else:
         best = OPTIMUM[game_key]
         def margin(g):
-            return best if g.rng.random() < opt else int(round(best + span))
+            return best if _MIX.random() < opt else int(round(best + span))
     return margin
 
 
