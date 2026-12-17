@@ -116,6 +116,69 @@ def restore_big_fronts():
         if a[0] in BIG_FRONTS:
             ASSEMBLIES[i] = (a[0], BIG_FRONTS[a[0]], a[2], a[3])
     ALL_ASSEMBLIES[:] = ASSEMBLIES + [COVERT]
+def three_element_hard(unstable=(2, 3, 4), volatile=(2, 4, 5)):
+    """Take Unstable and Volatile from FOUR elements to THREE.
+
+    JON'S CALL, 2026-12-17, against the alternative of loosening the
+    install bar on the Overheated face: the hard rungs carry their
+    difficulty in TARGETS instead of in element count.
+
+    WHY, measured the same day: a clean install is the bar on both faces
+    under the rework, and P(clean run) by class - every element funded to
+    the Target+1 cap, best dice first, out of a FULL pool - reads Routine
+    59.6%, Specialized 50.1%, Unstable 28.5%, VOLATILE 21.7%. All eight
+    Unstable and all eight Volatile cards print four elements, the hard
+    rungs ARE those classes, and six installs are needed while two
+    failures retire a card. Deck-14 Hard measured 3.0% and Nobulous 0.7%.
+    THE CLEAN BAR IS INCOMPATIBLE WITH FOUR-ELEMENT PROGRAMS: cutting an
+    element removes a whole multiplicative factor, and raising a Target
+    costs less than the factor removed.
+
+    THE MULTISET IS THE UNIT, as PROGRAM_TARGETS' own Volatile note says -
+    one multiset permuted, so no card in a class is harder than another.
+    Three elements leaves far fewer permutations, and a class of eight
+    identical fronts would undo the distinctness work of 2026-12-15, so
+    the pick is the SIX-permutation multisets with a spread under a point:
+
+        (2,3,4)  sum  9, 12 dice, 6 perms, P(clean) 41.6-42.4%
+        (2,4,5)  sum 11, 14 dice, 6 perms, P(clean) 27.3-28.0%
+
+    which puts the ladder at 59.6 / 50.1 / 42.0 / 27.7 against today's
+    59.6 / 50.1 / 28.5 / 21.7. (3,3,3) and (4,4,4) were refused for having
+    ONE permutation each; (3,3,4) grades more smoothly at 35.0% but has
+    three.
+
+    NOT PRINTED. This mutates the model's tables only - generator/aos.py
+    still prints four elements, and check_app_sync.py holds the two
+    against each other, so calling this does NOT make the model agree with
+    the cards. It is here to measure the proposal, not to ship it.
+    """
+    for deck, ms in (("Unstable", unstable), ("Volatile", volatile)):
+        perms = sorted(set(itertools.permutations(ms)))
+        n = len(PROGRAM_TARGETS[deck]["front"])
+        fronts = [list(perms[i % len(perms)]) for i in range(n)]
+        PROGRAM_TARGETS[deck]["front"] = fronts
+        # Backs raise the RINGED element by 1, as every AoS deck does; the
+        # ring is the dotted element, so read it off PROGRAM_REQS.
+        backs = []
+        for i, f in enumerate(fronts):
+            dots = PROGRAM_REQS[deck][i]
+            k = next((j for j, c in enumerate(dots[:3]) if c), 0)
+            b = list(f)
+            b[k] += 1
+            backs.append(b)
+        PROGRAM_TARGETS[deck]["back"] = backs
+        # One dot per card in both classes: keep it, in three slots.
+        reqs = []
+        for dots in PROGRAM_REQS[deck]:
+            col = next((c for c in dots if c), None)
+            k = next((j for j, c in enumerate(dots) if c), 0)
+            row = [None, None, None]
+            row[min(k, 2)] = col
+            reqs.append(row)
+        PROGRAM_REQS[deck] = reqs
+
+
 _LONGC = {"P": "purple", "B": "blue", "G": "green", "Y": "yellow"}
 
 # FIVE OFFERED AND A COLOUR FLOOR ON THE DECK, both measured in

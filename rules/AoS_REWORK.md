@@ -815,3 +815,66 @@ Nothing else measured today spans the gap: Health is worth +2 to +5, the
 Catastrophic charge +2, spread +0.2, punting 0, the burn -5, and a bigger
 deck works only by adding Routine, which is the same as making the ladder
 easier rather than making the rule work.
+
+---
+
+## Three elements: JON'S CALL, and it works
+
+Chosen 2026-12-17 over loosening the install bar: Unstable and Volatile
+drop to THREE elements and carry their difficulty in Targets.
+`aos.three_element_hard()` models it. NOT PRINTED - the generator still
+prints four, so calling it makes the model DISAGREE with the cards and
+check_app_sync.py will say so.
+
+The multiset is the unit, as PROGRAM_TARGETS' Volatile note already says -
+one multiset permuted, so no card in a class is harder than another. Three
+elements leaves few permutations, and eight identical fronts would undo the
+distinctness work of 2026-12-15, so the pick is the SIX-permutation
+multisets whose spread is under a point: **Unstable (2,3,4)** (sum 9, 12
+dice, P(clean) 41.6-42.4%) and **Volatile (2,4,5)** (sum 11, 14 dice,
+27.3-28.0%). (3,3,3) and (4,4,4) were refused for having ONE permutation;
+(3,3,4) grades more smoothly at 35.0% but has three.
+
+P(clean) by class goes from 59.6 / 50.1 / 28.5 / 21.7 to
+**59.6 / 50.1 / 42.0 / 27.7**.
+
+| rung, deck 14 | no punt | punt cheap | punt flip | skill gap | OHcard |
+|---|---|---|---|---|---|
+| Easy | **67.3%** | 41.6% | 67.0% | -0.3 | 1.22 |
+| Standard | 41.8% | 32.1% | **46.2%** | **+4.5** | 2.16 |
+| Hard | 19.0% | 16.4% | **21.3%** | **+2.3** | 2.46 |
+| Nobulous | 11.6% | 11.1% | **15.5%** | **+3.9** | 2.09 |
+
+Four elements read 54.1 / 19.1 / 3.0 / 0.7 with a skill gap of zero.
+
+**THE STRUCTURAL FAILURE IS FIXED.** Hard 3.0% to 21.3%, Nobulous 0.7% to
+15.5%. The hard rungs function.
+
+**AND THE SKILL GRADIENT EXISTS NOW**, in the shape Jon asked for: -0.3 at
+Easy, where a player who funds every Program still reaches 67.3% and needs
+no cleverness, then +4.5 / +2.3 / +3.9 as the rungs harden. Punting is
+worth something exactly where the design wants it to be. This is the first
+AoS policy lever that is not pinned by the Target+1 cap.
+
+### What is still short, and it is now a TUNING gap
+
+Standard reaches 46.2% where both principles want ~68%, so the finale
+would have to be near-perfect to land the published 46.6%. Hard at 21.3%
+is the weak rung - the others sit close to their published figures
+(67.3 vs 69.6, 46.2 vs 46.6, 15.5 vs 16.4), Hard sits 13 points under
+34.7%. Those are gaps the measured levers can reach: Health 3 was +2 to
++5, the Catastrophic charge on the card only +2.
+
+**AND THE PILE NOW UNDER-GENERATES AT EASY**: OHcard 1.22, against a pile
+of four or five. An Easy game that never overheats never meets the
+finale's own mechanic.
+
+### The cost to raise before cutting any card
+
+Element count stops reading as difficulty. Today it carries no signal -
+Specialized is mostly four-element and Routine prints two - but after this
+the two HARDEST classes are the only ones consistently showing three, so a
+Volatile card looks lighter than a Routine [2,2,2,2]. Difficulty would be
+carried by the printed numbers alone. The four physical element allocation
+mats are unaffected: Routine and Specialized still print four-element
+cards, so no component count changes.
