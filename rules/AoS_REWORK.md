@@ -465,3 +465,80 @@ deck size and the install bar are the two levers, and deck 20 already
 measured 52.5%. The finale is being made interesting rather than deadly,
 and that is the right trade - 95% to ~80% is the whole difference between
 a formality and a phase.
+
+---
+
+## Closing the construction gap, 2026-12-17
+
+Standard, 2400 games a cell, seed 20 for every arm - RANKS, does not
+place. REACH is what matters: three Assemblies built with Health left.
+The finale must then win 46.6/REACH to hit the peg, so reach wants 55-61%.
+
+### First, two corrections
+
+**The gap was wider than reported.** The 44.2% quoted all day came from an
+arm with `CF_SETS_ASIDE` False, where two failed elements did NOT retire
+the card. Under the settled rule it is **REACH 38.0% at deck 14** and
+52.8% at deck 20.
+
+**And `RECOVERY_ON_CLEAN` was swept the wrong way round.** It means only a
+clean Program refills the pool - a tightening, not a loosening. Measured
+at 2.1% reach with 97.7% Health deaths, which confirms the dial's own
+note: the flat REC refill is what holds the pool in equilibrium, and
+gating it collapses the game. It is not a lever for this gap.
+
+### The one lever that matters
+
+| at deck 16, supply unlimited | REACH | ran | OHcard | OHpart |
+|---|---|---|---|---|
+| nothing changed (clean/nocat) | 42.9% | 15.61 | 5.86 | 1.03 |
+| the CF costs the card only | 44.8% | 16.57 | 6.19 | 1.05 |
+| starting Health 3 | 47.5% | 16.82 | 6.27 | 1.08 |
+| starting Health 4 | 50.1% | 17.62 | 6.51 | 1.15 |
+| Health 3 + the CF costs the card only | 50.3% | 17.80 | 6.54 | 1.14 |
+| **one failure installs on BOTH faces** | **61.6%** | 9.98 | 1.15 | 3.03 |
+| **Health 3 + installs on both** | **69.8%** | 10.74 | 1.37 | 3.19 |
+
+At deck 20 the same shape: 52.8% plain, 63.3% with Health 3 and the card-
+only charge, **69.5%** with installs-on-both, 75.5% with both.
+
+**Health and the Catastrophic charge are small.** Health 3 is worth +4.6
+and the card-only charge +1.9; together +7.4, which takes deck 16 to 50.3%
+and still misses the band. **The install bar is worth +18.7 on its own.**
+
+**And it unties the generation knot in the same move.** Installing on one
+failure means the card never flips, so `ran` falls 15.61 to 9.98 and
+flip-generation collapses from 5.86 to 1.15 - while DAMAGED INSTALLS rise
+from 1.03 to 3.03. That is exactly the 2-3 a 4-5 pile wants. The change
+that fixes reach fixes the rate.
+
+### But it deletes the mechanic it is supposed to serve
+
+With one failure installing on the Regulated face, a card never flips and
+the Overheated side is never played. `OHpart` counts parts STAMPED
+overheated, not cards run on the back - so the stamp survives and the beat
+does not. Bought that way, the numbers cost the design.
+
+**THE FIX IS TO MAKE IT A CHOICE.** A one-failure Regulated run offers:
+install it damaged now, or flip it and send it back for a clean install
+later. That brackets between 42.9% and 61.6%, keeps the Overheated side in
+play, and is a decision rather than a dice outcome. Jon floated this shape
+himself on 2026-12-17 from the other direction - "thinking about whether
+there should be an option to not install an overheated program".
+
+It also escapes a trap the fixed rules cannot. **`OHpart` FALLS as the
+deck grows** - 1.58 at deck 10, 1.12 at 14, 0.61 at 20 - because a bigger
+deck offers more cards to pick clean installs from. So deck size, the
+lever that fixes reach while keeping the flip, starves install-keyed
+generation: deck 20 with Health 3 and the card-only charge reaches 63.3%
+but carries 0.70 damaged parts, not enough for a pile of four. Under a
+choice, installing damaged is a decision and not an accident, so the rate
+stops depending on the deck.
+
+### What still needs measuring
+
+The choice needs a policy in the model before it can be priced, and the
+policy is the design: install when the slot is needed, flip when there is
+deck left to wait for. A naive always-install reads 61.6% and a naive
+never-install 42.9%; where a real player lands between them is the number
+that decides whether Health 3 is needed at all.
