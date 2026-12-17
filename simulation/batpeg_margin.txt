@@ -1,9 +1,14 @@
-BAT RE-MEASURED THROUGH ITS OWN OPTIMAL PASS THRESHOLD, 2026-12-17.
-This is NOT a re-placed target. peg.LADDERS["BAT"] still reads 69.6 / 46.6 /
-34.7 / 16.4 out of batpeg_r55.txt, and neither that file nor batpeg.txt is
-touched here. What this file records is that the row no longer describes the
-shipped model: batrev.COMMIT_MARGIN moved from 0.0 to 0.5 the same day, and
-BAT measures 1.4 points higher at every rung because of it.
+THE PEG RE-PLACED AGAIN, 2026-12-17 - THE SECOND TIME IN TWO DAYS, and the
+two moves are not the same kind of thing. peg.LADDERS["BAT"] reads 71.0 /
+48.1 / 36.2 / 17.7 out of THIS file. batpeg.txt and batpeg_r55.txt are both
+untouched, as the procedure in batpeg.py requires: a new file beside the old
+ones, never over them. Each of the three rows is still reproducible from its
+own file.
+  WHAT MOVED IS A POLICY CONSTANT AND NOT A RULE. batrev.COMMIT_MARGIN went
+from 0.0 to 0.5 - no card, no rule, no ladder, no dial a player can see - and
+BAT measures 1.4 points higher at every rung because of it. The 2026-12-16
+re-placement was two adopted RULES plus accumulated drift; this one is the
+model having been playing its own game slightly wrong.
 
 WHAT THE DIAL IS. A PASS THRESHOLD, not a commitment size. The battle asks
 `want_pass = ... expect < need - COMMIT_MARGIN`, so a HIGHER value swings
@@ -56,7 +61,7 @@ this one - but the STORY that it rescues the hardest rung specifically does
 not, and nothing about the clock or about Nobulous explains a lift that is
 the same size everywhere.
 
-TWO CONSEQUENCES, AND NEITHER IS ACTED ON HERE.
+TWO CONSEQUENCES, AND BOTH ARE NOW IN THE FILE.
 
   1. BAT'S STANDARD IS BACK INSIDE THE COMMUNITY BAND. The 47-57% band is
      what the target is anchored on, and the committed row's 46.6% sat 0.4
@@ -65,22 +70,49 @@ TWO CONSEQUENCES, AND NEITHER IS ACTED ON HERE.
      it, with no card, rule or ladder changed. A policy constant is what
      decided which side of the band BAT's Standard rung sat on.
 
-  2. RE-PLACING THE TARGET WOULD HELP BOTH OTHER FAMILIES, which is the
+  2. RE-PLACING THE TARGET HELPED BOTH OTHER FAMILIES, which is the
      opposite of what re-pegging usually costs them, because BAT is the LOW
      family at three of the four rungs. Projected by hand from the rows
-     above - peg.py has NOT been run on it, because LADDERS["BAT"] is
-     deliberately unchanged:
+     above BEFORE the row moved, and peg.py confirms every figure since:
 
                 against 0.0 row              against 0.5 row
-       AoS   -3.3/+3.2/+3.5/+7.9  4.47   -4.7/+1.7/+2.0/+6.6  3.75
-       NAP   -4.9/+3.6/+6.5/+4.9  4.97   -6.3/+2.1/+5.0/+3.6  4.25
+       AoS   -3.3/+3.2/+3.5/+7.9  4.48   -4.7/+1.7/+2.0/+6.6  3.75
+       NAP   -4.9/+3.6/+6.5/+4.9  4.98   -6.3/+2.1/+5.0/+3.6  4.25
 
+     The two old figures land on a half-cent boundary - 4.475 and 4.975
+     exactly - so 4.48/4.98 here and 4.47/4.97 from a %.2f are the same
+     numbers, and the repository's own spelling is kept.
      Both mean |off| figures fall, against a 2.1 bar both still fail. Easy
      gets worse for both families and the other three rungs get better.
 
-WHETHER THE TARGET MOVES IS A DESIGN CALL AND IT IS JON'S, exactly as the
-2026-12-16 re-placement was. batpeg.py's own note sets the procedure: a new
-file beside the old ones, never over them, which is what this is. Until
-that call is made, peg.LADDERS["BAT"] is a 0.0 measurement of a model that
-now runs at 0.5, and BAT's own |off| of zero is true by construction rather
-than by measurement.
+JON MADE THE CALL THE SAME DAY AND THE TARGET MOVED, so the projections in
+point 2 above are now the live figures and peg.py computes them: AoS 3.75,
+NAP 4.25, both still failing the 2.1 bar.
+
+AND THIS ONE IS A PURE LEVEL MOVE, which the 2026-12-16 one was not. A FLAT
+lift preserves the span - 53.2 to 53.3 - and the three steps sum to the span,
+so the target's shape is all but unchanged: 23.0 / 11.9 / 18.3 becomes 22.9 /
+11.9 / 18.5. shape_floor() is exactly the span shortfall, so both families'
+floors move a tenth (AoS 11.20 -> 11.30, NAP 9.80 -> 9.90) while their LEVEL
+improves by about three quarters of a point each. Nothing about either
+family's shape argument changes, and no shape work is re-opened.
+
+THREE THINGS IN peg.py WERE ALREADY STALE FROM 2026-12-16 and are corrected
+in the same change, so do not read them as this re-placement's doing:
+  * ladder_steps()'s docstring still typed 20.1 / 11.9 / 17.3, the
+    PRE-12-16 target's steps.
+  * The AoS Nobulous note still called the target's span 49.3, likewise
+    pre-12-16.
+  * The NAP Hard note called that rung the set's worst cell. It was not,
+    even then: AoS Nobulous read +7.9 against +6.5. It is not now either -
+    AoS Nobulous +6.6 and NAP Easy -6.3 against NAP Hard's +5.0.
+A derived figure typed into prose goes stale the next time the thing it was
+derived from moves, and all three did.
+
+ONE FIGURE IN THE AoS NOBULOUS NOTE IS NOT RESOLVED HERE AND IS NOT MINE.
+That note quotes AoS shape floors of 6.10 and 6.30 at spans of 43.2 and 43.0.
+The AoS row in peg.py spans 42.0, and shape_floor() against any of the three
+targets gives 7.30, 11.20 or 11.30 - so those sentences describe an AoS
+LADDER that is no longer the one in the file, its ends having moved after
+they were written. Re-running them is AoS work, not peg work, and nothing
+here depends on it.

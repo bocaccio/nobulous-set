@@ -430,53 +430,86 @@ expires.
     drawn from where a setup put the cards, so there is nothing pure to
     sign.
 
-- **`check_app_sync.py` FAILS ON PURPOSE, ONE CHECK, SINCE 2026-12-16, AND
-  IT IS NOT A BUG TO FIX IN THE CHECK.** "...and the target's Standard rung
-  is still inside the community band" reports that BAT's Standard is
-  **46.6%, 0.4 below the 47-57% band** the target is anchored on. The band
-  is the 20 Strong community's reading of the BASE game - the one figure in
-  this repository that was not measured here - so widening it to admit the
-  target would undo the whole point of having it. **The failure means BAT,
-  not the check.** It appeared when Jon re-placed the difficulty target
-  through two measured rules; it clears when BAT's dials come back up or
-  the band is argued about on its own terms, and not before.
+- **`check_app_sync.py` PASSES WHOLE AGAIN SINCE 2026-12-17, and the
+  deliberate failure it carried for a day is GONE because the thing it was
+  reporting got fixed.** "...and the target's Standard rung is still inside
+  the community band" reported BAT's Standard at **46.6%, 0.4 below the
+  47-57% band**. It reads **48.1%** now. 0 checks fail; if one fails for
+  you, it is new.
+  - **It cleared the way the old note said it would** - "it clears when
+    BAT's dials come back up" - and not by tuning. `batrev.COMMIT_MARGIN`
+    was found MISCALIBRATED: it is the battle's PASS THRESHOLD, and 0.0
+    passes more often than optimal play does. At 0.5 BAT measures 1.4
+    points higher at every rung, Standard among them. Jon approved the
+    dial and then re-placed the target through it, both on 2026-12-17.
+  - **BUT THE BAND ARGUMENT IS NOW SPENT, and that is worth knowing.** The
+    old note called it "the one argument in this decision that is external
+    to the repository" and said not to silence it with a dial move. It was
+    not silenced by one - the dial was WRONG and a model correction fixed
+    it - but the effect on the decision is the same: the strongest external
+    argument for bringing BAT up rather than NAP and AoS down no longer
+    exists, because BAT came up. Whatever is left of that call has to be
+    argued on the repository's own figures.
   - It was the last clause of a composite check, which failed without
     saying which half broke. Split out the day it started failing, so the
-    one thing that is wrong fails by its own name.
+    one thing that is wrong fails by its own name. Keep it split.
 
-- **THE DIFFICULTY TARGET MOVED ON 2026-12-16, SO EVERY `|off|` IN THE
-  REPOSITORY GOT WORSE AND NOTHING WAS RE-MEASURED.** `peg.LADDERS["BAT"]`
-  read 70.5 / 50.4 / 38.5 / 21.2 and now reads 69.6 / 46.6 / 34.7 / 16.4.
-  NAP went 2.20 -> 4.97, AoS 2.05 -> 4.47 and the hero 1.5 -> 4.70 **with
+- **THE DIFFICULTY TARGET MOVED TWICE, ON 2026-12-16 AND 2026-12-17, SO
+  EVERY `|off|` IN THE REPOSITORY MOVED TWICE AND NOTHING WAS RE-MEASURED
+  EITHER TIME.** `peg.LADDERS["BAT"]` read 70.5 / 50.4 / 38.5 / 21.2, then
+  69.6 / 46.6 / 34.7 / 16.4, and now reads **71.0 / 48.1 / 36.2 / 17.7**
+  out of `simulation/batpeg_margin.txt`. NAP went 2.20 -> 4.97 -> **4.25**,
+  AoS 2.05 -> 4.47 -> **3.75** and the hero 1.5 -> 4.70 -> **3.3**, **with
   all three ladders exactly where they were.** Do not read those as fresh
-  defects or go looking for what broke in NAP: the peg came down, which is
-  what re-placing a target does to everything measured against it.
+  defects or go looking for what broke in NAP: the peg moved, which is what
+  re-placing a target does to everything measured against it.
+  - **THE TWO MOVES ARE DIFFERENT IN KIND.** 2026-12-16 adopted two RULES
+    and carried accumulated drift with them. 2026-12-17 changed a POLICY
+    CONSTANT in the model - no card, no rule, no ladder, nothing a player
+    can see - because `batrev` had been playing BAT slightly wrong.
+  - **THE SECOND IS A PURE LEVEL MOVE.** A flat 1.4-point lift preserves
+    the span (53.2 -> 53.3) and the three steps sum to the span, so the
+    target's shape barely changed (23.0 / 11.9 / 18.3 -> 22.9 / 11.9 /
+    18.5) and both families' shape FLOORS moved a tenth. **No shape work
+    is re-opened** and neither family's shape argument changes.
+  - **ALL THREE FAMILIES' STANDARD RUNGS ARE IN BAND** for the first time:
+    BAT 48.1%, AoS 49.8%, NAP 50.2%.
+  - **`shape_floor()` AND `shape_error()` DO MOVE WITH THE TARGET**, and
+    `batrev.py` said for a day that they did not - "shape is read off a
+    ladder's own span and does not care where the target sits". The floor
+    is exactly (target span - family span). Both columns had been sitting
+    at the PRE-12-16 target's values; corrected 2026-12-17.
   - **Only ~1.05 of the ~3.3-point move was bought by the two rules.** The
     rest is drift the repository already knew about and had not re-pegged
     through - `batpeg.py` read 68.5 / 46.6 / 35.8 / 18.6 on 2026-12-08 with
     neither rule in it and said in its own header that the call was open.
-  - **The refusal of 2026-12-02 lost the level half of its argument.** It
-    rested on the hero beating BOTH shipped families on BOTH measures; on
-    level it now beats only NAP (4.70 against 4.97) and sits BEHIND AoS's
-    4.47. It still stands, because it was deliberately re-recorded as
-    resting on SHAPE when the level margin fell to 0.15 on 2026-12-15, and
-    the hero's 3.1 still beats 7.3 and 11.1 comfortably. Do not quote the
-    level half.
+  - **The refusal of 2026-12-02 lost the level half of its argument on
+    2026-12-16 and GOT IT BACK on 2026-12-17.** It rests on the hero
+    beating BOTH shipped families on BOTH measures. Through the middle row
+    it beat only NAP on level (4.70 against 4.97) and sat BEHIND AoS's
+    4.47; it now beats both (3.3 against NAP 4.2 and AoS 3.8) and its
+    shape margin is wider too (5.3 against 11.3 and 12.7). It never
+    stopped standing, because it was deliberately re-recorded as resting
+    on SHAPE when the level margin fell to 0.15 on 2026-12-15. **The
+    figures in `batrev.py`'s own refusal block are the ones to quote**;
+    `check_app_sync.py` pins them to `peg.py`'s arithmetic, so a stale row
+    there fails by name.
   - **`simulation/batpeg.txt` IS UNTOUCHED AND MUST STAY THAT WAY.** That
     row is one nothing else can produce. The new row got a new file,
     `simulation/batpeg_r55.txt`, which also carries the matched control.
     Re-place the target again and do the same: a new file, never that one.
-  - **WHICH WAY IT CLOSES IS STILL OPEN, AND JON HELD IT THE SAME DAY.**
-    Either NAP and AoS come down to BAT, or BAT goes back up to them. The
-    band failure above is the strongest single argument for the second.
-    Asked which way, Jon said **"Don't retune anything for now"** on
-    2026-12-16, so the answer is neither yet: the three ladders and every
-    dial behind them stay exactly where they are, and the band check goes
-    on failing by design. DO NOT CLEAR THAT FAILURE BY TUNING. A failing
-    check is the cheap reminder that the call is open; silencing it with a
-    dial move nobody asked for would spend the one argument in this
-    decision that is external to the repository. Re-open it only when Jon
-    does.
+  - **WHICH WAY IT CLOSES IS STILL OPEN, AND THE EXTERNAL ARGUMENT FOR ONE
+    SIDE IS NOW GONE.** Either NAP and AoS come down to BAT, or BAT goes
+    further up to them. Asked which way on 2026-12-16, Jon said **"Don't
+    retune anything for now"**, and **that still holds: no ladder and no
+    game dial has moved.** What moved on 2026-12-17 was a model policy
+    constant that was wrong, and the band failure cleared as a consequence
+    - so the strongest argument for raising BAT rather than lowering the
+    other two has been spent, by a correction rather than by a choice. The
+    gap that remains is NAP 4.25 and AoS 3.75 against a 2.1 bar, and it has
+    to be argued on the repository's own figures now. **Still do not clear
+    a check by tuning** - that rule was about silencing a reminder with a
+    dial move nobody asked for, and it was not what happened here.
 
 
 - **A COVERAGE CLAIM THAT CANNOT FAIL PASSED FOR SIX WEEKS WHILE THE CARD

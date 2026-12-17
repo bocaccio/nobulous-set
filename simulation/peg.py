@@ -177,17 +177,17 @@ LADDERS = {
     # cannot show drifting, and it has drifted 1.4 points.
     #   WHICH WAY IT WOULD GO IS UNUSUAL: BAT is the LOW family at three of
     # the four rungs, so raising it IMPROVES both others. Projected by hand
-    # from those rows, AoS goes 4.47 -> 3.75 and NAP 4.97 -> 4.25 on mean
+    # from those rows, AoS goes 4.48 -> 3.75 and NAP 4.98 -> 4.25 on mean
     # |off|, both still failing the 2.1 bar, Easy worse and the other three
     # rungs better for each. That is the 'tune BAT up rather than bring the
     # other two down' option RESULTS.txt names, arrived at by policy rather
     # than by design - which is the thing to be careful about, not a reason
     # to refuse it.
-    "BAT": ((69.6, 46.6, 34.7, 16.4), "simulation/batpeg_r55.txt",
+    "BAT": ((71.0, 48.1, 36.2, 17.7), "simulation/batpeg_margin.txt",
             "20,000 games a rung, seed 20, great third on the normal wake, "
-            "PROTO_HERO off - the pre-hero battle, re-placed 2026-12-16 "
-            "with the R55 borrow tier and available-dice bag in it - and at "
-            "COMMIT_MARGIN 0.0, which batrev left on 2026-12-17"),
+            "PROTO_HERO off - the pre-hero battle, re-placed 2026-12-17 "
+            "through batrev's corrected pass threshold, with the R55 "
+            "borrow tier and available-dice bag still in it"),
 
     # HARD STEPPED 35.4 -> 40.0 ON 2026-11-30, the shape question
     # closing: 5 Cr / 4 Sb became 5 Cr / 3 Sb. See nap.LEVELS and
@@ -434,8 +434,10 @@ DELIBERATE = {
                      "THE RUNG MOVED TWICE ON 2026-12-10 AND NOBODY CHOSE "
                      "EITHER MOVE: the colour rule's gate lifting on stored "
                      "progress took it 64.5 -> 65.7, and FINF leaving the "
-                     "game took it back to 64.7, so the gap was -5.8 and is "
-                     "-4.9 since the target was re-placed on 2026-12-16. THE "
+                     "game took it back to 64.7, so the gap was -5.8, then "
+                     "-4.9 when the target was re-placed on 2026-12-16, and is "
+                     "-6.3 since it was re-placed again on 2026-12-17 through "
+                     "batrev's corrected pass threshold. THE "
                      "DECISION IS UNCHANGED through both - the call was "
                      "about the feel of this rung, not about its distance "
                      "from a target this rung says least about, and 64.7 is "
@@ -453,15 +455,23 @@ DELIBERATE = {
                      "moved twice and nobody chose either move: the colour "
                      "rule took 5 Cr / 3 Sb to 41.6% and FINF leaving the "
                      "game took it to 41.2%, so the overshoot was +2.7 and "
-                     "is +6.5 since the target was re-placed on 2026-12-16 "
-                     "- this rung is the set's worst cell now "
-                     "against the +1.5 this note was written about. THE "
+                     "was +6.5 when the target was re-placed on 2026-12-16 and "
+                     "is +5.0 since the 2026-12-17 re-placement lifted the "
+                     "target 1.4 points at every rung "
+                     "- "
+                     "against the +1.5 this note was written about. IT IS NOT THE "
+                     "SET'S WORST CELL, and this note said it was: AoS Nobulous "
+                     "is +6.6 and NAP Easy -6.3 against this rung's +5.0. THAT "
+                     "SENTENCE WAS ALREADY WRONG BEFORE 2026-12-17 - AoS Nobulous "
+                     "was +7.9 against the 2026-12-16 target where this rung was "
+                     "+6.5 - so it is corrected here, not caused here. THE "
                      "ARGUMENT IS UNTOUCHED - there is still nothing "
                      "between 35.4 and 41.2 - and the re-peg that was open "
                      "that morning closed without a decision, and the one "
                      "re-opened on 2026-12-16 closed WITH one: Jon adopted "
                      "two measured rules and re-placed the target through "
-                     "them, so this overshoot is now 6.5 and NAP has not "
+                     "them, so this overshoot was 6.5, and it is 5.0 since the "
+                     "2026-12-17 re-placement. NAP has not "
                      "been re-measured against it. BUT 5 Cr / "
 
                      "4 Sb HAS NOT BEEN RE-MEASURED WITHOUT FINF: 35.4 is "
@@ -473,10 +483,12 @@ DELIBERATE = {
                      "- dead on - and deals no Unstable Program at all, so "
                      "it was refused and 5/2/3/0 ships at -4.1. BOTH FIGURES ARE "
                      "THE 2026-11-27 PAIR, measured against each other the "
-                     "day the ruling was made; this rung reads -3.3 today "
-                     "- it read -4.2 until the target was re-placed on "
-                     "2026-12-16 and the RUNG did not move, the peg came "
-                     "down to it - "
+                     "day the ruling was made; this rung reads -4.7 today "
+                     "- it read -4.2, then -3.3 when the target was re-placed "
+                     "on 2026-12-16 and the RUNG did not move, the peg coming "
+                     "down to it, and -4.7 since 2026-12-17 took the peg back "
+                     "UP past where it started: three targets, and this rung "
+                     "has not moved once - "
                      "and the refused cell has not been re-measured since, so "
                      "do not read the gap between them off two dates. "
                      "Recorded "
@@ -486,12 +498,13 @@ DELIBERATE = {
     ("AoS", "Nobulous"): "THE SAME RULING, the same day: 0/3/0/7 reads "
                      "+0.6 and deals no Unstable Program, so 0/2/3/5 "
                      "ships at +3.4 - again the 2026-11-27 pair, and this "
-                     "rung reads +7.9 today, where it read +3.1 against the "
-                     "target before 2026-12-16: this end is the one the "
-                     "re-placement hurt, because the peg came down and this "
-                     "rung was already above it. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
+                     "rung reads +6.6 today, where it read +3.1 against the "
+                     "target before 2026-12-16 and +7.9 against that one: "
+                     "this end is the one a re-placement moves most, because "
+                     "the peg moves and this rung sits above it either way. BOTH ENDS TOGETHER ARE WHY AoS HAS A "
                      "SHAPE FLOOR AT ALL rather than 0 - they set the "
-                     "span short of the target's 49.3, and "
+                     "span short of the target's 53.3 - 49.3 until 2026-12-16, "
+                     "and this sentence did not follow it then - and "
                      "shape_floor() is exactly that shortfall. THIS NOTE "
                      "HAS CARRIED FOUR DIFFERENT FLOORS AND NOW CARRIES "
                      "NONE: it said 7.5 at a span of 41.8, then 6.1 at "
@@ -527,9 +540,20 @@ def ladder_steps(figures):
     """The three gaps between rungs - the SHAPE, as against the level.
 
     Worth printing beside the target because the two ends are chased on it.
-    BAT's great third steps 20.1 / 11.9 / 17.3, and its rungs are set by the
+    BAT's great third steps 22.9 / 11.9 / 18.5, and its rungs are set by the
     ROUND LIMIT (12/10/9/8) - a round is not worth the same at every rung,
     so the ladder it hands the other two to copy is an irregular one.
+      THAT ROW WAS 20.1 / 11.9 / 17.3 HERE UNTIL 2026-12-17 and had been
+    wrong since 2026-12-16: the re-placement that day moved the target and
+    nothing recomputed this line, which is the standing hazard of typing a
+    derived figure into prose. The 2026-12-17 re-placement barely touched
+    it - 23.0 / 11.9 / 18.3 to 22.9 / 11.9 / 18.5 - because a FLAT lift of
+    1.4 points at every rung preserves the span, and the span is what the
+    steps sum to. SO THAT RE-PLACEMENT IS A PURE LEVEL MOVE: mean |off|
+    improved for both families (AoS 4.48 -> 3.75, NAP 4.98 -> 4.25) while
+    their shape floors moved a tenth (AoS 11.20 -> 11.30, NAP 9.80 ->
+    9.90). The 2026-12-16 one moved both at once, which is why its
+    consequences were harder to read.
     Pegging a LEVEL to it is a different proposition from pegging a SHAPE
     to it.
       BOTH TUNED FAMILIES HAVE NOW BEEN ASKED WHICH THE SET WANTS, and both

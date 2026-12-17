@@ -2888,7 +2888,7 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 # that beats it on BOTH measures on BOTH streams - Wake-Up 3 plus all eight
 # Specimens at every rung, |off| 1.5 and shape 4.3 against 2.1 and 5.1. It
 # was REFUSED on 2026-12-02, and not for want of evidence:
-#     shipped NAP                   |off| 5.0   shape 11.1  floor 5.9
+#     shipped NAP                   |off| 4.2   shape 12.7  floor 9.9
 
 #       (NAP re-measured 2026-12-10, the colour rule's gate lifting
 #        on stored progress: |off| 2.1 -> 2.6 and shape 8.4 -> 10.0,
@@ -2896,7 +2896,7 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        both measures, so the refusal rests on an easier comparison
 #        than it did and not a harder one. AoS is still the tighter
 #        of the two and the sentence below is written against it.)
-#     shipped AoS                   |off| 4.5   shape 7.3   floor 7.3
+#     shipped AoS                   |off| 3.8   shape 11.3  floor 11.3
 
 #       (AoS re-measured 2026-12-09, flat fronts and a finale that
 #        forgives two: |off| 2.1 -> 1.9, and it left its floor, which
@@ -2933,16 +2933,38 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        colours do feed the model, so that grid could have moved and
 #        did not: every rung landed within 0.1. The hero's shape margin
 #        is 3.0 points now and the refusal is unchanged.)
-#     hero, as it ships             |off| 4.7   shape 3.1   floor 0.0
-#   ALL THREE |off| FIGURES ABOVE WERE RE-READ ON 2026-12-16, WHEN JON
-# RE-PLACED THE TARGET, and the level column is the whole of what changed:
-# NAP 2.2 -> 5.0, AoS 2.1 -> 4.5, the hero 1.5 -> 4.7. NOTHING WAS
-# RE-MEASURED. peg.LADDERS["BAT"] came down - see peg.py or
-# simulation/batpeg_r55.txt for the row, which is deliberately not typed
-# again here - and all three ladders are where they were;
-
-# the shape and floor columns are untouched because shape is read off a
-# ladder's own span and does not care where the target sits.
+#     hero, as it ships             |off| 3.3   shape 5.3   floor 0.9
+#   ALL NINE FIGURES ABOVE HAVE BEEN RE-READ TWICE, ON 2026-12-16 AND
+# 2026-12-17, EACH TIME BECAUSE JON RE-PLACED THE TARGET. NOTHING WAS
+# RE-MEASURED EITHER TIME and all three ladders are where they were; see
+# peg.py or simulation/batpeg_margin.txt for the row, which is deliberately
+# not typed again here. On level:
+#     NAP   2.2 -> 5.0 -> 4.2       AoS   2.1 -> 4.5 -> 3.8
+#     hero  1.5 -> 4.7 -> 3.3
+#   AND THE CLAIM THAT ONLY THE LEVEL COLUMN MOVES WAS WRONG. This block
+# said the shape and floor columns were untouched "because shape is read
+# off a ladder's own span and does not care where the target sits". Shape
+# error is measured against the TARGET'S steps, and shape_floor() is
+# exactly (target span - family span), so BOTH columns move whenever the
+# target does. They moved a long way on 2026-12-16 and nothing followed
+# them, so all three shape/floor pairs above sat at the PRE-12-16 target's
+# values for a day. What they really did:
+#     NAP   shape 11.1 -> 13.0 -> 12.7     floor 5.9 -> 9.8 -> 9.9
+#     AoS   shape  7.3 -> 11.2 -> 11.3     floor 7.3 -> 11.2 -> 11.3
+#     hero  shape  3.1 ->  5.2 ->  5.3     floor 0.0 -> 0.8 -> 0.9
+# THAT IS THIS BLOCK'S OWN ERROR and not a consequence of either
+# re-placement, which is why it is corrected rather than dated.
+#   THE 2026-12-02 REFUSAL IS UNAFFECTED AND ITS MARGIN IS WIDER. It rests
+# on the hero beating both shipped families on both measures, and it does
+# so by more than before: 3.3 and 5.3 against AoS's 3.8 and 11.3 and NAP's
+# 4.2 and 12.7. The shape margin it is recorded as resting on is 6.0 points
+# against AoS now, not the 3.0 written above.
+#   WHY THE SECOND RE-PLACEMENT IMPROVED EVERY ROW: it was a FLAT lift of
+# 1.4 points at each rung, batrev's own pass threshold having moved 0.0 ->
+# 0.5, and all three ladders sit mostly ABOVE the target, so raising it
+# closes the gap. A flat lift preserves the span - 53.2 -> 53.3 - and the
+# steps sum to the span, so the floors moved a tenth. That is what
+# distinguishes it from the 2026-12-16 move, which changed both at once.
 #   AND THE REFUSAL'S OWN PREMISE INVERTED ON LEVEL. The sentence this
 # table was built to support is "the hero beats BOTH shipped families on
 # BOTH measures", and on level it now beats only one: 4.7 against NAP's 5.0

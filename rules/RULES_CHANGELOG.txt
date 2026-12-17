@@ -1,3 +1,31 @@
+2026-12-17  NO RULE CHANGED, AND THE DIFFICULTY TARGET MOVED AGAIN
+  This entry exists so the 2026-12-16 entry below cannot be read as
+  current.  Where it says simulation/peg.py "now reads 69.6 / 46.6 /
+  34.7 / 16.4", that is the row of 2026-12-16; peg.LADDERS["BAT"] reads
+  71.0 / 48.1 / 36.2 / 17.7 out of simulation/batpeg_margin.txt.
+
+  NOTHING A PLAYER TOUCHES CHANGED.  No card, no rule, no ladder, no
+  setup step, no component count - and no rulebook, mod or generator file
+  was edited for it.  What moved is batrev.COMMIT_MARGIN, a POLICY
+  CONSTANT inside the model: the battle's PASS THRESHOLD, which decides
+  whether the Rats swing while expecting to fall short of the Target.  It
+  was 0.0, which passes more often than optimal play does; 0.5 is the
+  optimum at every rung, and BAT measures a FLAT +1.4 points higher
+  everywhere because of it.  So the model had been playing BAT slightly
+  wrong and the printed game was never in question.
+
+  THE CONSEQUENCE FOR THE 2026-12-16 ENTRY'S TWO OPEN ITEMS.  NAP and AoS
+  read 4.25 and 3.75 now, not 4.97 and 4.47, with their ladders still
+  unmoved.  AND BAT'S STANDARD IS BACK INSIDE THE 47-57% BAND at 48.1%,
+  so check_app_sync.py passes whole again - but the band was the only
+  argument external to this repository for raising BAT rather than
+  lowering the other two, and it is spent.
+
+  A FLAT LIFT IS A PURE LEVEL MOVE.  The span is preserved, 53.2 -> 53.3,
+  and the three steps sum to the span, so the target's shape is all but
+  unchanged and both families' shape floors moved a tenth.  No shape work
+  is re-opened.
+
 2026-12-16  AoS SAYS IN THE SEQUENCE THAT ALLOCATING IS NOT SPENDING
   The exhaustion gradient had its own section and was stated nowhere in
   "Running a Program", so the six numbered steps read as allocate, roll,

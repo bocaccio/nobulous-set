@@ -897,11 +897,18 @@ DIAGONAL. Jon, 2026-12-17. Deck 14, three elements, REACH only:
 **THE SHAPE IS RIGHT.** Easy is flat - 68.8 / 67.8 / 67.6 / 68.5, so skill
 buys nothing and a risk-averse player has the breathing room the rung is
 for - and every harder rung rises with skill. The diagonal is
-**68.8 / 43.5 / 21.8 / 14.9** against the published 69.6 / 46.6 / 34.7 /
+**68.8 / 43.5 / 21.8 / 14.9** against the then-published 69.6 / 46.6 / 34.7 /
 16.4.
 
-Three of four rungs sit close on REACH ALONE (68.8 vs 69.6, 43.5 vs 46.6,
-14.9 vs 16.4). **HARD IS THE WEAK RUNG**, 13 points under. And since these
+**THE TARGET MOVED ON 2026-12-17, AFTER THIS WAS MEASURED, and the gap got
+worse.** `peg.LADDERS["BAT"]` reads **71.0 / 48.1 / 36.2 / 17.7** now - a
+flat +1.4 at every rung, from `batrev`'s pass threshold being corrected, not
+from any rule (see `simulation/batpeg_margin.txt`). Against that row the
+diagonal is off **-2.2 / -4.6 / -14.4 / -2.8**, mean |off| **6.0** where it
+was 4.58. The rework ladder was NOT re-measured; the peg moved under it.
+
+Three of four rungs still sit close on REACH ALONE (68.8 vs 71.0, 43.5 vs
+48.1, 14.9 vs 17.7). **HARD IS THE WEAK RUNG**, now 14 points under. And since these
 are reach figures the finale still multiplies down from them, so reach
 near the peg means a final win rate BELOW it - which is the same
 equal-phases gap, now measured per rung instead of once.
