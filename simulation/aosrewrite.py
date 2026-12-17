@@ -25,11 +25,23 @@ BASE = dict(aos.LEVELS)
 # check_app_sync.py fails any simulation module that types one on a line;
 # the Standard figure is quoted in the header text below and nowhere else.
 
-# Every dial this file touches, at its shipped value, so an arm states only
-# what it changes and nothing leaks from the arm before it.
-SHIPPED = dict(DECK_CLOCK=False, INSTALL_BARS=None, CF_SETS_ASIDE=False,
-               OVERHEAT_BURN="off", INSTALL_REQUIRES="nocat",
-               RECOVERY_DELTA=0)
+# EVERY DIAL THIS FILE TOUCHES, so an arm states only what it changes and
+# nothing leaks from the arm before it.
+#
+# THAT SENTENCE WAS A PROMISE AND NOT A TEST, and it was false for one run:
+# the first version of this list left the three FINALE_ESCALATION dials out,
+# so the arm after "spread, the whole count, per 2" ran at PER = 2 as well
+# and three modes printed byte-identical rows. The tell was the output -
+# "own" and "own_spread" cannot agree to a tenth of a point on a three-
+# element stage - and the fix is the assert in setcfg(), which makes a dial
+# that is not listed here fail loudly instead of leaking quietly.
+#
+# AND THE VALUES ARE READ OFF THE MODULE rather than restated, so a shipped
+# default that moves cannot leave a stale copy here saying otherwise.
+TOUCHED = ("DECK_CLOCK", "INSTALL_BARS", "CF_SETS_ASIDE", "OVERHEAT_BURN",
+           "INSTALL_REQUIRES", "RECOVERY_DELTA", "FINALE_ESCALATION",
+           "FINALE_ESCALATION_PER", "FINALE_ESCALATION_CAP")
+SHIPPED = dict((k, getattr(aos, k)) for k in TOUCHED)
 
 # The install ladder Jon asked for, with the Overheated face asking for
 # LESS than the Regulated one - see INSTALL_BARS in aos.py for why the
@@ -43,6 +55,11 @@ MIX = {10: (1, 4, 5, 0), 12: (1, 5, 6, 0), 14: (2, 6, 6, 0),
 
 
 def setcfg(**kw):
+    # See TOUCHED: a dial an arm sets but SHIPPED does not reset is a dial
+    # that leaks into every arm after it.
+    unlisted = sorted(k for k in kw if k not in SHIPPED)
+    assert not unlisted, ("not in TOUCHED, so it would leak into the next"
+                          " arm: %s" % ", ".join(unlisted))
     cfg = dict(SHIPPED)
     cfg.update(kw)
     for k, v in cfg.items():
@@ -57,33 +74,46 @@ def cell(mix, rung="Standard", **kw):
     n = GAMES * len(aos.TECHS)
     wins = hp0 = nofin = 0
     inst = ran = 0.0
+    # OH/3 and the finale's own win rate: the deferred consequence is keyed
+    # to the Overheated parts that REACH the finale, and how many do is
+    # itself an outcome of the install bar - see the note in aosrewrite.txt.
+    over = fin_n = fin_w = 0.0
     for t in aos.TECHS:
         for _ in range(GAMES):
             g = aos.Game("Specialized", rng, "none", composition=mix, tech=t)
-            wins += bool(g.play())
+            w = bool(g.play())
+            wins += w
             ran += g.ran
             inst += sum(1 for ix in g.offer for c in (g.slots[ix] or [])
                         if c is not None)
+            built = g.built()
             if g.hp <= 0:
                 hp0 += 1
-            elif len(g.built()) < aos.BUILD_TARGET:
+            elif len(built) < aos.BUILD_TARGET:
                 nofin += 1
+            if g.hp > 0 and len(built) >= aos.BUILD_TARGET:
+                fin_n += 1
+                fin_w += w
+                over += sum(1 for ix in built[:aos.BUILD_TARGET]
+                            for v in g.slots_over.get(ix, ()) if v)
     aos.LEVELS.update(BASE)
     return (100.0 * wins / n, inst / n, ran / n,
-            100.0 * hp0 / n, 100.0 * nofin / n)
+            100.0 * hp0 / n, 100.0 * nofin / n,
+            over / max(1.0, fin_n), 100.0 * fin_w / max(1.0, fin_n))
 
 
-HEAD = ("%-38s %5s %7s %8s %6s %7s %8s"
-        % ("", "deck", "win", "installs", "ran", "HP0", "no-trio"))
+HEAD = ("%-38s %5s %7s %8s %6s %7s %8s %6s %7s"
+        % ("", "deck", "win", "installs", "ran", "HP0", "no-trio",
+           "OH/3", "finale"))
 
 
 def table(title, rows):
     print(title)
     print(HEAD)
     for name, size, kw in rows:
-        w, i, r, h, nf = cell(MIX[size], **kw)
-        print("%-38s %5d %6.1f%% %8.2f %6.2f %6.1f%% %7.1f%%"
-              % (name, size, w, i, r, h, nf))
+        w, i, r, h, nf, ov, fw = cell(MIX[size], **kw)
+        print("%-38s %5d %6.1f%% %8.2f %6.2f %6.1f%% %7.1f%% %6.2f %6.1f%%"
+              % (name, size, w, i, r, h, nf, ov, fw))
         sys.stdout.flush()
     print()
 
@@ -94,7 +124,11 @@ def main():
     print("(%d a cell), mean of the six, seed 20 for every arm. The peg is"
           " 46.6%%." % (GAMES * 6))
     print("6 Build slots have to be filled. 'ran' is Programs put in front"
-          " of the player.\n")
+          " of the player.")
+    print("OH/3 is Overheated parts among the six installed in the three"
+          " BUILT Assemblies;")
+    print("'finale' is the share of games reaching the finale that win"
+          " it.\n")
 
     table("THE PIECES, one at a time, on the shipped 10-card deck", [
         ("SHIPPED - three rounds, nocat install", 10, {}),
@@ -116,6 +150,38 @@ def main():
         ("no burn", 14, LADDER),
         ("burn HALF the allocation", 14, dict(LADDER, OVERHEAT_BURN="half")),
         ("burn ALL of it - Jon's call", 14, dict(LADDER, OVERHEAT_BURN="all")),
+    ])
+
+    table("THE CONSEQUENCE DEFERRED INTO THE FINALE instead, on the"
+          " shipped install bar", [
+        ("shipped bars + deck clock, no consequence", 10,
+         dict(DECK_CLOCK=True)),
+        ("own, +1 per TWO Overheated parts", 10,
+         dict(DECK_CLOCK=True, FINALE_ESCALATION="own",
+              FINALE_ESCALATION_PER=2)),
+        ("own, +1 per Overheated part", 10,
+         dict(DECK_CLOCK=True, FINALE_ESCALATION="own")),
+        ("own_spread, +1 each", 10,
+         dict(DECK_CLOCK=True, FINALE_ESCALATION="own_spread")),
+        ("spread, the whole count, per 2", 10,
+         dict(DECK_CLOCK=True, FINALE_ESCALATION="spread",
+              FINALE_ESCALATION_PER=2)),
+        ("spread, the whole count", 10,
+         dict(DECK_CLOCK=True, FINALE_ESCALATION="spread")),
+        ("first, the whole count, per 2", 10,
+         dict(DECK_CLOCK=True, FINALE_ESCALATION="first",
+              FINALE_ESCALATION_PER=2)),
+        ("first, the whole count", 10,
+         dict(DECK_CLOCK=True, FINALE_ESCALATION="first")),
+    ])
+
+    table("AND THE SAME DIAL UNDER THE INSTALL LADDER, which starves it",
+          [
+        ("the ladder, deck 14, no consequence", 14, LADDER),
+        ("own, +1 per Overheated part", 14,
+         dict(LADDER, FINALE_ESCALATION="own")),
+        ("spread, the whole count", 14,
+         dict(LADDER, FINALE_ESCALATION="spread")),
     ])
 
     table("AND WHETHER REC PAYS FOR IT", [

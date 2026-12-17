@@ -1,38 +1,57 @@
 JON'S CONSTRUCTION REWRITE - Standard only, 400 games per Technician
 (2400 a cell), mean of the six, seed 20 for every arm. The peg is 46.6%.
 6 Build slots have to be filled. 'ran' is Programs put in front of the player.
+OH/3 is Overheated parts among the six installed in the three BUILT Assemblies;
+'finale' is the share of games reaching the finale that win it.
 
 THE PIECES, one at a time, on the shipped 10-card deck
-                                        deck     win installs    ran     HP0  no-trio
-SHIPPED - three rounds, nocat install     10   50.6%     5.11  10.16   37.0%     9.8%
-the deck clock ALONE                      10   48.9%     5.06   9.78   34.7%    13.3%
-as written: clean/clean, CF removes       10    5.8%     2.85  12.40   37.2%    56.8%
-...softened to clean/nocat                10   20.5%     3.78  12.21   35.9%    42.0%
-...and CF flipping as printed             10   31.2%     4.03  13.06   45.9%    21.5%
+                                        deck     win installs    ran     HP0  no-trio   OH/3  finale
+SHIPPED - three rounds, nocat install     10   50.6%     5.11  10.16   37.0%     9.8%   3.24   95.0%
+the deck clock ALONE                      10   48.9%     5.06   9.78   34.7%    13.3%   3.20   94.1%
+as written: clean/clean, CF removes       10    5.8%     2.85  12.40   37.2%    56.8%   0.34   95.9%
+...softened to clean/nocat                10   20.5%     3.78  12.21   35.9%    42.0%   1.58   93.2%
+...and CF flipping as printed             10   31.2%     4.03  13.06   45.9%    21.5%   1.99   95.8%
 
 HOW BIG THE DECK HAS TO BE to buy the ladder back
-                                        deck     win installs    ran     HP0  no-trio
-the ladder, deck 10                       10   31.2%     4.03  13.06   45.9%    21.5%
-the ladder, deck 12                       12   35.2%     3.94  13.97   52.1%    11.2%
-the ladder, deck 14                       14   44.2%     4.26  15.19   48.0%     5.4%
-the ladder, deck 16                       16   44.0%     4.10  15.54   51.0%     2.4%
-the ladder, deck 18                       18   42.5%     4.01  15.83   54.4%     1.0%
-the ladder, deck 20                       20   52.5%     4.39  16.43   44.7%     0.2%
+                                        deck     win installs    ran     HP0  no-trio   OH/3  finale
+the ladder, deck 10                       10   31.2%     4.03  13.06   45.9%    21.5%   1.99   95.8%
+the ladder, deck 12                       12   35.2%     3.94  13.97   52.1%    11.2%   1.66   95.8%
+the ladder, deck 14                       14   44.2%     4.26  15.19   48.0%     5.4%   1.41   94.9%
+the ladder, deck 16                       16   44.0%     4.10  15.54   51.0%     2.4%   1.19   94.4%
+the ladder, deck 18                       18   42.5%     4.01  15.83   54.4%     1.0%   0.94   95.2%
+the ladder, deck 20                       20   52.5%     4.39  16.43   44.7%     0.2%   0.62   95.4%
 
 THE BURN, on the base that is not already dead (deck 14)
-                                        deck     win installs    ran     HP0  no-trio
-no burn                                   14   44.2%     4.26  15.19   48.0%     5.4%
-burn HALF the allocation                  14   26.3%     4.05  14.75   68.0%     2.0%
-burn ALL of it - Jon's call               14   18.5%     3.96  14.38   76.0%     0.9%
+                                        deck     win installs    ran     HP0  no-trio   OH/3  finale
+no burn                                   14   44.2%     4.26  15.19   48.0%     5.4%   1.41   94.9%
+burn HALF the allocation                  14   26.3%     4.05  14.75   68.0%     2.0%   0.88   87.7%
+burn ALL of it - Jon's call               14   18.5%     3.96  14.38   76.0%     0.9%   0.50   80.1%
+
+THE CONSEQUENCE DEFERRED INTO THE FINALE instead, on the shipped install bar
+                                        deck     win installs    ran     HP0  no-trio   OH/3  finale
+shipped bars + deck clock, no consequence    10   48.9%     5.06   9.78   34.7%    13.3%   3.20   94.1%
+own, +1 per TWO Overheated parts          10   47.2%     5.08   9.72   36.4%    12.2%   3.16   92.0%
+own, +1 per Overheated part               10   46.2%     5.12   9.71   35.7%    11.9%   3.13   88.2%
+own_spread, +1 each                       10   46.0%     5.13   9.86   35.2%    13.5%   3.16   89.8%
+spread, the whole count, per 2            10   42.9%     5.07   9.71   37.5%    11.8%   3.09   84.7%
+spread, the whole count                   10   28.8%     5.13   9.76   38.9%    12.1%   3.13   58.8%
+first, the whole count, per 2             10   42.8%     5.13   9.74   37.6%    11.8%   3.19   84.5%
+first, the whole count                    10   31.9%     5.07   9.76   39.5%    12.6%   3.08   66.7%
+
+AND THE SAME DIAL UNDER THE INSTALL LADDER, which starves it
+                                        deck     win installs    ran     HP0  no-trio   OH/3  finale
+the ladder, deck 14, no consequence       14   44.2%     4.26  15.19   48.0%     5.4%   1.41   94.9%
+own, +1 per Overheated part               14   43.7%     4.28  15.17   48.2%     5.3%   1.39   94.0%
+spread, the whole count                   14   38.3%     4.29  15.20   48.2%     4.9%   1.39   81.8%
 
 AND WHETHER REC PAYS FOR IT
-                                        deck     win installs    ran     HP0  no-trio
-half + REC 4                              14   48.0%     4.95  16.31   43.0%     5.4%
-all  + REC 4                              14   30.5%     4.78  16.02   61.7%     2.4%
-half + REC 4, deck 16                     16   53.3%     5.01  17.42   41.2%     2.0%
-all  + REC 4, deck 16                     16   35.6%     4.86  16.90   57.7%     0.6%
-half + REC 5, deck 14                     14   68.4%     5.50  17.09   20.2%     8.2%
-all  + REC 5, deck 14                     14   47.0%     5.32  16.63   44.1%     3.6%
+                                        deck     win installs    ran     HP0  no-trio   OH/3  finale
+half + REC 4                              14   48.0%     4.95  16.31   43.0%     5.4%   0.98   93.0%
+all  + REC 4                              14   30.5%     4.78  16.02   61.7%     2.4%   0.59   84.8%
+half + REC 4, deck 16                     16   53.3%     5.01  17.42   41.2%     2.0%   0.85   93.9%
+all  + REC 4, deck 16                     16   35.6%     4.86  16.90   57.7%     0.6%   0.50   85.3%
+half + REC 5, deck 14                     14   68.4%     5.50  17.09   20.2%     8.2%   1.08   95.5%
+all  + REC 5, deck 14                     14   47.0%     5.32  16.63   44.1%     3.6%   0.71   89.9%
 
 
 ========================================================================
@@ -40,42 +59,36 @@ WHAT IT SAYS
 ========================================================================
 
 THE ROUNDS WERE INERT AND DELETING THEM IS FREE.  The deck clock alone
-reads 48.9% against the shipped 50.6%, which is about a point and a half
-on 2400 games a cell - and aosdeadline.txt already had the other half of
-this, four rounds at 2.8% against three at 2.7% and five at 2.5%.  What
-bound was never the round count; it was the deck shrinking on every
-install.  This deletes the rule that did nothing and keeps the one that
-did.  NOTE WHERE THE POINT AND A HALF GOES: no-trio 9.8% -> 13.3% and
-HP0 37.0% -> 34.7%.  Nothing got harder.  A round boundary reshuffles,
-and a reshuffle is a second look at a card you have already seen, so
-losing it costs a little information and no Health.
+reads 48.9% against the shipped 50.6%, and aosdeadline.txt already had
+the other half of this: four rounds at 2.8% against three at 2.7% and
+five at 2.5%.  What bound was never the round count; it was the deck
+shrinking on every install.  This deletes the rule that did nothing and
+keeps the one that did.  NOTE WHERE THE POINT AND A HALF GOES: no-trio
+9.8% -> 13.3% and HP0 37.0% -> 34.7%.  Nothing got harder.  A round
+boundary reshuffles, and a reshuffle is a second look at a card already
+seen, so what is lost is information and not survivability.
 
-AS WRITTEN IT IS A ROUT - 5.8% at Standard, which is the same country as
-the 2.7% that INSTALL_REQUIRES "clean" measured on 2026-11-25.  The
-mechanism is in the columns and it is NOT the install bar: 2.85 Build
-slots filled of the 6 needed, 56.8% of games unable to build a trio at
-all, and 4.78 of the ten Programs REMOVED FROM THE GAME.  Half the deck
-is destroyed in a game that needs six of ten cards installed.
+AS WRITTEN IT IS A ROUT - 5.8% at Standard, the same country as the 2.7%
+that INSTALL_REQUIRES "clean" measured on 2026-11-25.  The mechanism is
+in the columns and it is NOT the install bar: 2.85 Build slots filled of
+the 6 needed, 56.8% of games unable to build a trio at all, and 4.78 of
+the ten Programs REMOVED FROM THE GAME.
 
-AND THE REMOVAL IS THE EXPENSIVE HALF, not the bar.  Softening the
-Overheated face from clean to nocat buys 14.7 points (5.8 -> 20.5); then
-letting a Catastrophic Failure FLIP the card as printed, instead of
-removing it, buys 10.7 more (20.5 -> 31.2).  Both are worth having and
-the second is nearly free to concede: the printed escalation already
-makes a bad failure cost something, and CF_SETS_ASIDE was measured and
-refused once before, on 2026-11-03, for flattening the ladder.
+AND THE REMOVAL IS THE EXPENSIVE HALF.  Softening the Overheated face
+from clean to nocat buys 14.7 points (5.8 -> 20.5); then letting a
+Catastrophic Failure FLIP the card as printed, instead of removing it,
+buys 10.7 more (20.5 -> 31.2).  CF_SETS_ASIDE was measured and refused
+once before, on 2026-11-03, for flattening the ladder; this is the
+second time it has not earned its place.
 
 THE LADDER THEN COSTS 19 POINTS AND A 14-CARD DECK BUYS IT BACK - 31.2%
-at ten, 44.2% at fourteen, against a peg of 46.6%.  "Slightly bigger" is
-four cards, not one.
+at ten, 44.2% at fourteen.  "Slightly bigger" is four cards, not one.
   DECK SIZE IS NOT A CLEAN DIAL ABOVE FOURTEEN and these cells confound
 size with composition: 16 reads 44.0% and 18 reads 42.5%, BELOW 14, then
 20 jumps to 52.5% - because (2,8,8,0) has emptied both middle classes and
-only (4,8,8,0) can add anything, which adds Routine.  Do not read the
-column as a size curve past 14.  The reason it stops paying is in HP0,
-which climbs 48.0 -> 51.0 -> 54.4 as the deck grows: IN A GAME WITH NO
-ROUNDS A BIGGER DECK IS MORE EXPOSURE, NOT MORE SLACK.  Every extra card
-is another Program run and another chance to be charged Health.
+only (4,8,8,0) can add anything, which adds Routine.  The reason it stops
+paying is in HP0, which climbs 48.0 -> 51.0 -> 54.4 as the deck grows: IN
+A GAME WITH NO ROUNDS A BIGGER DECK IS MORE EXPOSURE, NOT MORE SLACK.
 
 THE BURN KILLS THROUGH HEALTH, NOT THROUGH DICE.  At deck 14: no burn
 44.2%, half 26.3%, all 18.5% - and HP0 goes 48.0% -> 68.0% -> 76.0%
@@ -83,22 +96,63 @@ while installs barely move (4.26 -> 4.05 -> 3.96).  The dice cost
 converts: a starved pool cannot fund the next Program's elements, two
 unfunded elements are a Catastrophic Failure, and that is Health.  This
 is the REC-3 spiral, and it is why the magnitude could not be guessed.
+  REC IS WHAT PAYS FOR IT, in pairs that cannot be mixed: half + REC 4
+reads 48.0% and all + REC 5 reads 47.0%, where half + REC 5 reads 68.4%,
+which is Easy.  Jon declined the REC rise on 2026-12-17 - "part of the
+challenge is when the failure occurs", and under an all-or-nothing burn
+a failure on the FIRST element forfeits the whole allocation, so nothing
+is left to push the player through the rest of the card except the
+Health charge.  The printed gradient already does that job: a failed
+element burns its own dice and the later elements stay worth funding.
 
-SO REC IS WHAT PAYS FOR IT, and the two land in pairs:
+SO THE CONSEQUENCE GOES INTO THE FINALE, WHERE THE DICE ARE IDLE.  This
+is the asymmetry the whole file turns on.  Construction is where dice are
+scarce - REC 3 against a pool a bad Program drains - so an immediate cost
+compounds.  The finale is where they are ABUNDANT: a stage is entered
+with ~16 available against a Target+1 cap that admits ~9, so ~7 sit idle
+and raising a Target is the only move that lets them be spent.  The same
+consequence therefore BITES in one place and SPIRALS in the other.
 
-    burn HALF + REC 4, deck 14    48.0%   HP0 43.0%
-    burn ALL  + REC 5, deck 14    47.0%   HP0 44.1%
+    own, +1 per two Overheated parts   47.2%   finale 92.0%
+    own, +1 per Overheated part        46.2%   finale 88.2%
+    own_spread, +1 each                46.0%   finale 89.8%
+    spread / first, per 2              ~42.8%  finale ~84.6%
+    spread, the whole count            28.8%   finale 58.8%
+    first, the whole count             31.9%   finale 66.7%
 
-both against a peg of 46.6% and a shipped HP0 of 37.0%.  Mixing them
-does not work - half + REC 5 reads 68.4%, which is Easy - so the burn's
-size and the REC that funds it are ONE decision with two settings, not
-two dials.  BURNING THE WHOLE ALLOCATION IS AFFORDABLE: it costs two
-points of base REC, 3 -> 5, which is one number on the Technician card.
+against 48.9% and a finale win rate of 94.1% with no consequence at all.
+"own" at +1 per part costs 2.7 points, leaves the construction economy
+untouched (installs 5.06 -> 5.12, HP0 34.7 -> 35.7), and is the first
+arm measured anywhere that moves the finale off being a formality.
+THE FULL-COUNT ARMS ARE A DIFFERENT GAME, not a harder setting: a finale
+win rate of 58.8% means a third of all games now end there, which is a
+re-peg of the whole ladder and not a dial change.
+
+AND JON'S INSTALL REWRITE STARVES THIS DIAL, which is the finding neither
+half of the design could show on its own.  Overheated parts among the six
+installed run 3.24 shipped, 1.99 under the ladder at deck 10, 1.41 at 14
+and 0.62 at 20 - because requiring a clean Regulated run SELECTS FOR
+games whose cards ran clean, and a bigger deck gives more cards to pick
+those from.  The same "own" dial that costs 2.7 points with full fuel
+costs 0.5 under the ladder: not cheap, barely firing.  The two halves of
+the proposal pull against each other, and the second lever you would
+reach for to fix the first - more cards - widens the gap.
 
 WHAT IS NOT MEASURED HERE.  One seed across every arm, so this RANKS and
 does not place; Standard only, so nothing is known about the ladder's
 shape or its ends; and the six Technicians are averaged, so the band
-floor that AoS has already lost an Engineer to is not checked.  The
-finale is untouched throughout - these arms change construction only.
-A placement needs the four rungs at the published game counts, its own
-seed, and the per-Technician spread.
+floor AoS has already lost an Engineer to is not checked.  Nothing here
+changes a printed rule, a card or a ladder.  A placement needs the four
+rungs at the published game counts, its own seed, and the per-Technician
+spread.
+
+AND ONE RUN OF THIS FILE WAS WRONG BEFORE IT WAS EVER COMMITTED.  SHIPPED
+left the three FINALE_ESCALATION dials out, so each arm inherited the
+previous arm's setting: PER = 2 leaked into the row measuring PER = 1 and
+"first" leaked two sections on into the REC table.  THE TELL WAS IN THE
+OUTPUT - "own", "own" at PER 2 and "own_spread" printed byte-identical
+rows, and three modes cannot agree to a tenth of a point on a three-
+element stage.  The comment above SHIPPED had said nothing leaks, which
+was a promise and not a test; setcfg() now asserts that every dial an arm
+passes is in TOUCHED, and TOUCHED reads its values off the module instead
+of restating them.
