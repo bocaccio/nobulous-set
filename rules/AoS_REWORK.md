@@ -260,7 +260,7 @@ started from: progress, or hold the line.
   erases the record of the damage is the same fiction and survives the
   rework.
 
-### A consequence that needs deciding
+### The element count, and what the concealment does not fix
 
 **The element count's meaning inverts.** Three-element backs carry MORE
 capacity (7-8 against 6) and bring MORE missions. Today they are the cruel
@@ -269,10 +269,54 @@ is which, with the front's `Advanced colors` line worth +1.76 to a player
 who learns to read it AWAY from them. Under the rework the read points the
 other way.
 
-Partly self-correcting: a three-element back demands three colour
-commitments against two, and four of them demand a DOUBLE (Load Frame two
-green, Power Regulator two purple, Articulated Arm two blue, Covert two
-green), so they eat more of the scarce colour supply. Whether that is
-enough to keep them balanced is a measurement, not a guess. But the
-question to settle first is a design one: **should the fronts still
-conceal a benefit?** The concealment was built to hide a penalty.
+**SETTLED 2026-12-17: the flat fronts keep concealing.** The read still
+pays whichever way it points, and a reward for expertise reads better than
+a tax on ignorance. No art changes.
+
+**AND THAT IS NOT THE PROBLEM.** The problem is not which way the read
+points, it is whether a read is still a DECISION. Three mechanisms all
+favour three-element backs at once:
+
+- **Capacity.** 7-8 against 6.
+- **Granularity.** More missions against a fixed points total means each
+  mission is worth less, so a single failure costs less.
+- **Overheat stacking.** Four Overheat cards spread across nine missions
+  stack less often than across six, and under a +2 cap stacking is the
+  dangerous part. More missions is SAFER.
+
+Against that, one cost: a three-element back commits three colour dots
+rather than two, and four of them demand a DOUBLE (Load Frame two green,
+Power Regulator two purple, Articulated Arm two blue, Covert two green).
+A trio of Load Frame, Covert and Articulated Arm locks all four green dice
+into dots. But a dot-committed die is still IN a slot doing work, so the
+cost is flexibility, not throughput - and that does not outweigh three
+advantages.
+
+So the trio choice would collapse from a trade into a right answer, which
+is worse than the inverted read and cannot be fixed by concealing it.
+
+**THE FIX: scale the requirement with the mission count.** Set the
+difficulty rung's number as a FAILURE ALLOWANCE rather than a points
+total - complete all but N missions, N by rung. Then:
+
+- more elements means more missions means more to complete, so
+  three-element backs are the hard pick again, exactly as today;
+- the `Advanced colors` read keeps its current direction, so the
+  concealment goes on hiding a penalty and nothing about the fronts needs
+  rethinking;
+- binary scoring is native to it - each mission is already pass or fail;
+- the grammar matches the construction phase's "at most N failed
+  elements", so it is one rule shape across the whole game;
+- and it still occupies the slot the rounds column would have had, one
+  number per rung, which is what "mission points tied to difficulty" asked
+  for.
+
+This REINTERPRETS settled decision 9 rather than contradicting it: the
+rung's number becomes an allowance instead of an accumulating score. The
+cost is that an allowance is not a climb - the reverse-tower-defense
+sketch wanted a progress track to advance along, and "do not fail too
+much" is a thinner feeling than "nine of ten". If the progress track
+matters more than the trio trade, the alternative is to print a capacity
+on each back independent of its element count - but that re-prices nine
+cards and throws away the property that made the capacity reading free,
+namely that the printed numbers already sit where they need to.
