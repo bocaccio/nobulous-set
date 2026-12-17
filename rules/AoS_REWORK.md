@@ -144,12 +144,9 @@ it does it.
 
 ### Design work not started
 
-- **What each Assembly's successes DO.** One line per back, nine cards.
-  The names already carry it: `Rapid Approach` pushes progress,
-  `Unobserved Entry` suppresses threats, `Sustain Peak Output` recovers
-  dice, `Place a Fragile Load` protects the payload. This is what makes
-  "which three Assemblies" a loadout decision taken three rounds early,
-  and it is the direct answer to "what does this thing DO".
+- ~~What each Assembly's successes DO~~ — drafted 2026-12-17, see
+  "The nine Assembly effects" below. Still needs costs in successes, which
+  wait on the mission numbers.
 - **Whether the six installed Programs become one-shot abilities** via
   their printed Program Rewards, gated by face: a Regulated part's Reward
   available, an Overheated part's not. Six parts, six abilities, chosen
@@ -193,3 +190,89 @@ it does it.
 - **The 47% community band.** AoS has already lost one Technician to its
   floor; a re-peg on two axes should check the per-Technician spread, not
   just the mean.
+
+---
+
+## The nine Assembly effects
+
+Drafted 2026-12-17. Each effect is read off that back's own name and
+flavour line; none is invented from scratch, and none needs new art. Costs
+in successes are deliberately absent — they wait on a mission's base
+Target, which is still open.
+
+### The rule that makes the set work
+
+**Every Assembly's successes may always go to the mission. Each Assembly
+also has ONE named alternative use.** The decision each turn is, per
+Assembly, mission or effect.
+
+This is not decoration. If an Assembly's effect were its only output, a
+5-card offer could show five Assemblies that score no progress and the
+game would be unwinnable off the deal - the AoS dead-deal problem in a new
+place. Making progress the floor and the effect the alternative removes it
+outright, and it restores the dual sink the reverse-tower-defense sketch
+started from: progress, or hold the line.
+
+### The nine
+
+| Back (Assembly) | Slots | Cap | Named alternative use |
+|---|---|---|---|
+| **Rapid Approach** (Drive Train) | B3 G3 | 6 | **Spends before threats advance.** Reaches the target before the warning becomes an alarm. |
+| **Correct a Heading** (Control Array) | P2 Y4 | 6 | **Move successes between Assemblies after the roll.** The heading corrects itself and nobody admits it was wrong. |
+| **Recover from a Stumble** (Balance Gyro) | B3 Y3 | 6 | **Absorb one threat activation.** The stumble is absorbed on the second step. |
+| **Unobserved Entry** (Sensor Array) | P4 G2 | 6 | **Stop a threat arriving, or remove one before it advances.** Cameras loop and the corridor never learns it was occupied. |
+| **Carry a Moving Load** (Load Frame) | G3 G2 Y3 | 8 | **Carries the payload; the reserved die comes off this Assembly, not the pool.** The crate arrives upright, having objected throughout. |
+| **Sustain Peak Output** (Power Regulator) | P3 P2 B2 | 7 | **Recover exhausted dice.** Output holds flat for the full duration. |
+| **Place a Fragile Load** (Articulated Arm) | P2 B3 B2 | 7 | **Bank successes between turns.** It waits to be told it may let go. |
+| **Cross Broken Ground** (Traction Module) | G3 Y3 | 6 | **Ignore an Overheat rise on a mission it funds, and take the cost.** The ground is crossed. Some of it is carried along. |
+| **Erase the Audit Trail** (Covert Sensor Array) | P2 G3 G2 | 7 | **Remove an Overheat card from the finale deck.** The ledger agrees with itself again. |
+
+### Why these nine, and not nine others
+
+- **The jobs are covered without duplication**: progress is the floor on
+  all nine; threats get a preventer (`Unobserved Entry`) and an absorber
+  (`Recover from a Stumble`); the economy gets `Sustain Peak Output`;
+  flexibility gets a mover (`Correct a Heading`) and a bank (`Place a
+  Fragile Load`); the payload gets its hauler; and the Overheat cards get
+  a permanent answer and a local one.
+- **The two Overheat answers are not redundant.** `Erase the Audit Trail`
+  removes a card from the deck - prevention, permanent, helps missions you
+  have not seen. `Cross Broken Ground` ignores the rise on the mission in
+  front of you - reaction, local, costs something. Different timing,
+  different price.
+- **`Place a Fragile Load` is the counter to binary scoring.** Banking
+  successes between turns is the only way to assemble a total larger than
+  one turn's output, which is what a mission at +2 demands. The mechanic
+  already exists in AoS's vocabulary - the `link` Technician banks a
+  success from an element that cleared with room - so it needs no new
+  concept.
+- **`Correct a Heading` is the insurance.** Binary scoring's danger is
+  landing one short and losing the whole mission; this is the card that
+  makes a mis-allocation recoverable. Note its Y4 slot, the second largest
+  in the set, which makes it cheap to over-fund with yellow.
+- **`Sustain Peak Output` is the answer to "don't demoralize me"** (Jon,
+  2026-12-17): the player must "feel like they still have enough resources
+  (dice) to proceed with the game with the hope of gaining back some dice
+  via card effects". This is that hope, printed on a card.
+- **`Erase the Audit Trail` gives the Covert Sensor Array its reason to
+  exist** in the new structure. The open dependency above is that its NRJ
+  retention condition names a stage that may stop existing; an effect that
+  erases the record of the damage is the same fiction and survives the
+  rework.
+
+### A consequence that needs deciding
+
+**The element count's meaning inverts.** Three-element backs carry MORE
+capacity (7-8 against 6) and bring MORE missions. Today they are the cruel
+ones - more elements to pass - and the flat fronts exist to conceal which
+is which, with the front's `Advanced colors` line worth +1.76 to a player
+who learns to read it AWAY from them. Under the rework the read points the
+other way.
+
+Partly self-correcting: a three-element back demands three colour
+commitments against two, and four of them demand a DOUBLE (Load Frame two
+green, Power Regulator two purple, Articulated Arm two blue, Covert two
+green), so they eat more of the scarce colour supply. Whether that is
+enough to keep them balanced is a measurement, not a guess. But the
+question to settle first is a design one: **should the fronts still
+conceal a benefit?** The concealment was built to hide a penalty.
