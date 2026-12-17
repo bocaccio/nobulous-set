@@ -1917,6 +1917,28 @@ FILL_ORDERS = ("greedy", "spread")
 ABANDON_MODE = "none"
 ABANDON_COST = 1               # Health per abandon
 ABANDON_DECKS = ("Unstable",)
+
+# AND THE DEAD BUTTON WAS MEASURED UNDER RULES THAT NO LONGER HOLD.
+# 2026-11-03 priced it when ONE FAILURE STILL INSTALLED, so attempting was
+# cheap. Under the rework's clean/clean bar a failure flips the card into
+# the retry loop, and that loop is the main killer - `ran` 18.2 against a
+# 14-card deck, Health deaths 57.5%. The saving throw that beat abandoning
+# protects against the CATASTROPHIC; the flip has none.
+#
+# AND JON'S ABANDON IS NOT THE MODELLED ONE, 2026-12-17: "a skilled player
+# will determine when it is more advantageous to abandon a program (perhaps
+# it doesn't have the right colors or the cost is too high) and allow it to
+# be removed OR GO BACK INTO THE DECK." The model only ever retires it.
+#
+# ABANDON_RETURNS: the declined card goes back into the deck instead of
+# being retired, so declining buys TEMPO - see it again when the pool is
+# better - rather than spending the card. That is the whole difference
+# between a release valve and a slower way of losing.
+#
+# ABANDON_MODE "colors": decline a Program whose required colour dots the
+# pool cannot cover. Jon names this case first, and it is the one where
+# attempting is provably bad rather than merely unlucky.
+ABANDON_RETURNS = False
 # A failed Program is played again immediately, on its new Overheated face,
 # with dumping and abandoning both forbidden on that retry. Failing the
 # retry sets the card aside exactly as now, so the card still costs two
@@ -2428,7 +2450,7 @@ class Game(object):
         # Deprecated Function is a scoring corruption, not an allocation one;
         # element_values applies it.
 
-    def want_abandon(self, deck, targets):
+    def want_abandon(self, deck, targets, pid=None):
         """Would this player declare the Program abandoned?
 
         Never on an Advanced Program: those must be faced. Never at 1 Health
@@ -2443,6 +2465,16 @@ class Game(object):
             return True
         if ABANDON_MODE == "hard":
             return deck in ABANDON_DECKS
+        if ABANDON_MODE == "colors":
+            # The required dots cannot be covered, so an element is short a
+            # colour before a die is rolled. See ABANDON_MODE "colors".
+            # PROGRAM_REQS stores one colour name per element, "" for none.
+            if pid is None:
+                return False
+            need = collections.Counter(
+                c for c in PROGRAM_REQS[deck][pid] if c)
+            have = collections.Counter(self.available)
+            return any(have[c] < n for c, n in need.items())
         if ABANDON_MODE == "broke":
             # Fewer dice than the Program needs successes: most elements are
             # going to fail however they are arranged, so the Program is
@@ -2703,7 +2735,7 @@ class Game(object):
             targets = [t + b for t, b
                        in zip(targets, self.escalation(pid, len(targets)))]
 
-        if allow_dump and self.want_abandon(deck, targets):
+        if allow_dump and self.want_abandon(deck, targets, pid):
             # Declared before the roll: pay in Health, and the card is gone.
             # -1 tells play() to retire it rather than flip it Overheated.
             self.hp -= ABANDON_COST
@@ -3562,6 +3594,10 @@ class Game(object):
                 if RETRY_IMMEDIATE:
                     prog["status"] = "overheated"
                     retry = True
+                elif ABANDON_RETURNS and DECK_CLOCK:
+                    # See ABANDON_RETURNS: declining buys tempo, so the card
+                    # stays in the game and comes round again.
+                    self.queue.append(pid)
                 else:
                     prog["status"] = "aside"
             elif failed > 0:

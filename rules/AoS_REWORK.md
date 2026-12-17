@@ -622,3 +622,63 @@ third Assembly, so two hot and one cold is a choice, and the allowance
 makes writing a mission off a choice. A finale won 90% of the time while
 making those choices is a different object from one won 95% of the time by
 filling slots.
+
+---
+
+## The policy question, settled 2026-12-17
+
+Jon's thesis: 20 Strong does not reward conservative play; the higher the
+difficulty the more you must play on the edge; difficulty comes from the
+Program composition, and the skill is knowing when to decline a Program.
+Four hypotheses were measured against it. **Three are no.**
+
+| at deck 14, Jon's ruleset | REACH | ran | OHcard | EXHfin |
+|---|---|---|---|---|
+| baseline | 19.1% | 18.16 | 3.39 | 0.39 |
+| spread, not greedy | 19.3% | 18.35 | 3.43 | 0.38 |
+| push Regulated, careful Overheated (-1,0) | 1.0% | 18.09 | 3.14 | - |
+| a Catastrophic needs three failures | 25.7% | 25.99 | 11.18 | - |
+| decline on colours, returns to the deck, free | 20.1% | 41.66 | 3.47 | 0.34 |
+| decline when the pool cannot fund it, free | 21.6% | 86.71 | 3.25 | 0.30 |
+| decline every Unstable, free | 3.7% | 140.05 | 3.72 | 0.34 |
+
+**THE POLICY SPACE IS FLAT.** Greedy and spread differ by 0.2 points, and
+the margin extremes are artefacts - the +1 die is load-bearing, not slack,
+so at exactly Target an element needs every die to succeed. `players.py`
+said this first: "AoS has the least room of the three by construction -
+Target + 1 is a RULES cap", and its `strategic` profile, "what Jon calls
+the aggressive player", is ALREADY the policy these models run. **So the
+19% is not an artefact of timid play.** The gap is structural.
+
+**DECLINING IS WORTH +1 TO +2.5, AND ONLY BY BREAKING THE CLOCK.** `ran`
+goes 18 to 42 and then 87; declining every Unstable runs 140 Programs and
+reaches 3.7%; declining everything hits the 200-Program guard with no-trio
+at 100%. The 2026-11-03 dead-button verdict was priced under rules where
+one failure still installed, and both halves of it have moved - but the
+answer comes out the same for a new reason.
+
+**AND THAT IS THE THIRD TIME ONE LAW HAS BITTEN.** `CF_THRESHOLD` 3,
+"nothing retires a card", and a free return all fail the same way: **in a
+game with no rounds, anything that lets a card come back at no cost
+removes the clock.** The deck clock only works while every appearance can
+resolve the card for good. Write it on the wall before proposing a fourth.
+
+### The dice handoff, measured at last
+
+**EXHfin is 0.30 to 0.44 dice.** The finale inherits a FULL POOL whatever
+the policy. The pool is never refreshed - `fresh_dice()` is called in
+`__init__` and nowhere else - but the between-Program REC refill tops it
+up over ~18 Programs, and the recovery after the LAST construction run is
+untouched by every dial here.
+
+So the trade Jon describes from playing the other games - "I want to play
+conservatively, but in order to do well you need to be willing to push
+your luck", a conservative build arriving dice-poor - **does not exist in
+AoS as modelled**. There is no carried cost between the phases at all,
+which may be part of why the AoS finale reads flat: nothing you did in
+construction is still true when you get there.
+
+**It is a lever if the trade should exist.** Withholding the recovery
+after the final construction run would hand the finale a real deficit and
+make a clean, cheap build worth something it currently is not. That is a
+design change and not a dial, and it is untested.
