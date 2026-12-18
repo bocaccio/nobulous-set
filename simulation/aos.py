@@ -708,6 +708,22 @@ FINALE_BONUS = 0               # flat successes a turn - the exchange rate
 # that is affordable. None is off and reproduces every earlier figure.
 FINALE_DECK_LEFTOVERS = False
 
+# AND IF THE DECK IS NEW, THE CARDS SHOULD DIFFER - Jon, 2026-12-18, on the
+# grounds that eight cards all reading Target 6 are a counter and not a
+# deck. FINALE_MISSION_TARGETS is the per-card Target, dealt in place of the
+# flat FINALE_MISSION_TARGET. HOLD THE MEAN AND VARY THE SPREAD: the mean is
+# what the ladder was placed on, so a spread that moves it is measuring two
+# things at once - bat-experiment-spread learned this the same way, where
+# 2/8/8/2 keeps the mean at 3.5 and only the tails are tunable.
+#   A VARYING TARGET IS ALSO THE FIRST THING THE COMMIT DECISION COULD READ.
+# The card is revealed before dice are committed, so "how many Assemblies is
+# this mission worth" finally has an input, where at a flat Target the margin
+# sweep was monotone at every arm that stayed in band (aostrack.txt).
+#   None is off and reproduces every earlier figure. Note that the "ground"
+# effect still writes FINALE_MISSION_TARGET and would need rewriting against
+# a varying Target; it is not in any arm measured here.
+FINALE_MISSION_TARGETS = None
+
 FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
 FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
 FINALE_REPAIR_STEPS = 1         # Carry a Moving Load: payload steps undone
@@ -4072,6 +4088,14 @@ class Game(object):
             oh = 0                 # Erase the Audit Trail, reworked
         deck = [True] * missions + [False] * oh
         self.rng.shuffle(deck)
+        # See FINALE_MISSION_TARGETS. Built AFTER the deck shuffle and only
+        # when the dial is on, so the default path draws exactly the random
+        # numbers it drew before.
+        tgts = None
+        if FINALE_MISSION_TARGETS:
+            tgts = list(FINALE_MISSION_TARGETS)
+            self.rng.shuffle(tgts)
+            tgts = tgts[:missions]
         pool = list(self.available)
         spent = []
         threats = []
@@ -4091,7 +4115,7 @@ class Game(object):
                           "lost_track": 0, "eff_used": 0, "eff_turn": 0,
                           "bumped": 0, "starved": 0, "poolmin": 99,
                           "slots": 0, "oh": oh,
-                          "missions": missions,
+                          "missions": missions, "target_sum": 0,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0}
         for card in deck:
@@ -4099,7 +4123,9 @@ class Game(object):
                 raises += 1
                 continue
             bump = min(raises, FINALE_MISSION_RAISE_CAP)
-            need = FINALE_MISSION_TARGET + bump
+            base = tgts.pop() if tgts else FINALE_MISSION_TARGET
+            need = base + bump
+            self._fin_stat["target_sum"] += base
             # Cross Broken Ground: a raise has to BE there for this to do
             # anything, so "first" and "smart" coincide - which is itself
             # worth reading, since it means the card has no timing to get

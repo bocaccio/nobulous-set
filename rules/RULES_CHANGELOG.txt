@@ -1,3 +1,42 @@
+2026-12-18  NO RULE CHANGED, AND A VARYING TARGET REPLACES A DECISION WITH
+            AN INSTRUCTION
+  Still nothing printed.  Jon's call: the new deck's eight mission cards
+  differ.  The cheapest axis is the Target, so FINALE_MISSION_TARGETS deals a
+  per-card Target in place of the flat 6, with THE MEAN HELD AT 6 so the arms
+  differ in the spread and nothing else - the realised mean lands on 6.000 to
+  6.004 in every arm.
+  HOLDING THE MEAN DOES NOT HOLD THE DIFFICULTY.  Spread is worth +4 points
+  at a range of 2 (5-7) and +8 to +10 at a range of 4 (4-8), monotone,
+  because the player ADAPTS: funding is "all" and the Target is revealed
+  before dice are committed, so a low Target is cleared by one Assembly while
+  two hold the line and a high Target gets everything.  Variance is pure
+  upside to a player who can size the response to it, and missions failed
+  falls from 1.18 a finale to 0.72, slackening an allowance calibrated
+  against 1.17.  AND IT SATURATES PAST A RANGE OF FOUR: 4-8 and 3-9 are the
+  same arm to within noise.  So a varying Target cannot be printed at mean 6
+  - narrow wants about +0.4 on the mean and wide about +1.
+  AND THE REASON TO WANT IT DOES NOT HOLD.  The case was never that the cards
+  should differ; it was that a revealed Target would give "how many
+  Assemblies is this mission worth" an input, where at a flat Target the
+  margin sweep was a plateau and then a cliff.  Both spreads peak at +0.5 -
+  THE OPTIMUM DOES NOT MOVE - and what changes is the price of being wrong:
+  over-committing by one step costs 13.2 points at a flat Target and 2.6 at a
+  wide one, with payload loss rising 5.9% to 34.1% flat against 4.0% to 8.8%
+  wide.  A VARYING TARGET DOES NOT GIVE THE FINALE A DECISION, IT REPLACES A
+  DECISION WITH AN INSTRUCTION: the Target tells the player what to commit,
+  the policy adapts whatever the margin is, and the margin matters less.
+  Third time this design has been handed a fix that removed tension instead
+  of adding it - the threats, the setback rewrite, and now the spread.
+  WHAT IS GENUINELY GOOD ABOUT IT: the finale becomes forgiving of a
+  misjudgement, a player who over-commits losing 2.6 points where they now
+  lose the game a third of the time.  A cliff is tension and a slope is
+  accessibility; which is wanted is a design question.
+  Also recorded: shape_error amplifies small per-rung noise - the same
+  configuration read 3.14 and 4.39 on diverged streams while no rung moved
+  more than 0.5 - so a shape difference under about 1.5 is not a measurement
+  at these sample sizes, and the per-rung offsets are what the comparisons
+  rest on.  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND THE FINALE'S DECK CANNOT BE THE FREE ONE
   Still nothing printed.  Jon's call: the finale's missions come FROM A DECK
   and not off the three Assembly backs.  That leaves which deck, and the

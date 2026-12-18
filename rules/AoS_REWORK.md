@@ -2143,3 +2143,72 @@ should earn it by making the missions **differ** — and nothing in the design
 says how, nor has anything priced it. A uniform stack is a legitimate answer
 too, and the cheap one: it makes the deck a randomiser for where the Overheat
 cards fall, which is a real job but a small one.
+
+---
+
+## Making the missions differ, by Target — 2026-12-18
+
+**The eight mission cards differ.** The cheapest axis is the Target itself,
+so the deck deals a per-card Target in place of the flat 6. **Hold the mean
+at 6 and vary the spread**, because the mean is what the ladder was placed
+on.
+
+| spread | realised mean | Easy | Standard | Hard | Nobulous | failed |
+|---|---|---|---|---|---|---|
+| uniform `6 6 6 6 6 6 6 6` | 6.000 | 69.8 | 48.8 | 38.1 | 18.4 | 1.18 |
+| narrow `5 5 6 6 6 6 7 7` | 6.001 | 75.0 | 52.5 | 40.2 | 19.6 | 1.06 |
+| wide `4 4 5 6 6 7 8 8` | 6.000 | 81.1 | 56.8 | 43.4 | 21.2 | **0.72** |
+| verywide `3 4 5 6 6 7 8 9` | 6.002 | 80.7 | 56.5 | 43.2 | 21.1 | 0.76 |
+| house peg | — | 71.0 | 48.1 | 36.2 | 17.7 | — |
+
+**Holding the mean does not hold the difficulty.** Spread is worth **+4
+points at a range of 2 and +8 to +10 at a range of 4**, monotone, because
+the player *adapts*: funding is "all" and the Target is revealed before dice
+are committed, so a low Target is cleared by one Assembly while two hold the
+line, and a high Target gets everything. Variance is pure upside to a player
+who can size the response to it. **And it saturates past a range of four** —
+wide and verywide are the same arm to within noise.
+
+So a varying Target cannot be printed at mean 6: the narrow spread wants
+about +0.4 on the mean and the wide spread about +1.
+
+### And the reason to want it does not hold
+
+The case was never that the cards should differ. It was that a revealed
+Target would finally give "how many Assemblies is this mission worth" an
+input, where at a flat Target the margin sweep was a plateau and then a
+cliff.
+
+| margin | flat win | flat payload | **wide win** | **wide payload** |
+|---|---|---|---|---|
+| −1.0 | 42.9% | 0.8% | 49.4% | 1.5% |
+| 0.0 | 48.6% | 4.7% | 56.7% | 2.8% |
+| **+0.5** | **48.9%** | 5.9% | **56.8%** | 4.0% |
+| +1.0 | 35.7% | **34.1%** | 54.2% | 8.8% |
+| +1.5 | 21.9% | **63.2%** | 50.3% | 15.7% |
+
+**The optimum does not move and the cliff goes away.** Both peak at +0.5.
+What changes is the price of being wrong: over-committing by one step costs
+**13.2 points at a flat Target and 2.6 at a wide one**, a fourfold reduction
+in the penalty.
+
+**So a varying Target does not give the finale a decision. It replaces a
+decision with an instruction.** The Target tells the player how many
+Assemblies to commit, the policy adapts whatever the margin is, and the
+margin therefore matters *less*. That is the third time this design has been
+handed a fix that removed tension instead of adding it — the threats, the
+setback rewrite, and now the spread.
+
+**What is genuinely good about it, and it is not nothing:** the finale
+becomes forgiving of a misjudgement. A player who over-commits an Assembly
+currently loses the game a third of the time; with a spread of four they
+lose 2.6 points of win rate. A cliff is tension and a slope is
+accessibility, and which is wanted is a design question — but that is the
+real effect of the change, and not the effect it was asked for.
+
+**A caveat on shape error at this sample size.** The uniform arm reads shape
+4.39 where the identical configuration measured 3.14 in the deck section —
+the same game on a diverged random stream. Per-rung offsets moved by at most
+0.5 while the shape error moved 1.25, so **shape amplifies small per-rung
+noise** and a difference under about 1.5 is not a measurement here. The
+comparisons above rest on the per-rung offsets, which are robust.

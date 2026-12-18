@@ -287,3 +287,103 @@ one.
 
 HARNESSES: aosdeck2.py, and FINALE_DECK_LEFTOVERS in aos.py (default False,
 reproduces every earlier figure).
+
+
+MAKING THE MISSIONS DIFFER, BY TARGET - 2026-12-18
+==================================================
+Jon's call: the eight mission cards differ. The cheapest axis is the Target
+itself, so FINALE_MISSION_TARGETS deals a per-card Target in place of the
+flat 6. HOLD THE MEAN AT 6 AND VARY THE SPREAD, because the mean is what the
+ladder was placed on - bat-experiment-spread learned this the same way, where
+2/8/8/2 keeps the mean at 3.5 and only the tails are tunable.
+
+aosspread.py, 900 games a Technician a seed, two seed families. The REALISED
+mean is reported because only 6 to 8 of the eight cards are dealt in a game
+and a slice could bias it:
+
+  spread                 realised  Easy  Standard  Hard  Nobulous   failed
+  uniform  6 6 6 6 6 6 6 6   6.000  69.8      48.8  38.1      18.4     1.18
+  narrow   5 5 6 6 6 6 7 7   6.001  75.0      52.5  40.2      19.6     1.06
+  wide     4 4 5 6 6 7 8 8   6.000  81.1      56.8  43.4      21.2     0.72
+  verywide 3 4 5 6 6 7 8 9   6.002  80.7      56.5  43.2      21.1     0.76
+  house peg                         71.0      48.1  36.2      17.7
+
+  off peg: uniform  -1.2 / +0.7 / +1.9 / +0.7
+           narrow   +4.0 / +4.4 / +4.0 / +1.9
+           wide    +10.1 / +8.7 / +7.2 / +3.5
+           verywide +9.7 / +8.4 / +7.0 / +3.4
+
+The realised mean lands on 6.000 to 6.004 in every arm, so these arms differ
+in the spread and in nothing else.
+
+HOLDING THE MEAN DOES NOT HOLD THE DIFFICULTY. Spread is worth +4 points at
+a range of 2 and +8 to +10 at a range of 4, monotone, and the reason is that
+the player ADAPTS: FINALE_MISSION_FUND is "all", the Target is revealed
+before dice are committed, so a low Target is cleared by one Assembly and
+two hold the line while a high Target gets everything. Variance is pure
+upside to a player who can size the response to it. Missions failed falls
+from 1.18 a finale to 0.72, which also slackens an allowance that was
+calibrated against 1.17.
+
+AND IT SATURATES PAST A RANGE OF FOUR. wide and verywide are the same arm to
+within noise - +10.1 against +9.7 at Easy, 0.72 failures against 0.76 - so
+widening from 4-8 to 3-9 buys nothing. The adaptation is already maxed.
+
+SO A VARYING TARGET IS NOT FREE AND CANNOT BE PRINTED AT MEAN 6. The narrow
+spread wants about +0.4 on the mean to pay for itself and the wide spread
+about +1. That is a retune, but of a component that has never been printed,
+so it is the cheap kind.
+
+AND NOW THE REASON TO WANT IT AT ALL - WHICH DOES NOT HOLD
+----------------------------------------------------------
+The case for a varying Target was never "the cards should differ". It was
+that the Target is revealed BEFORE dice are committed, so "how many
+Assemblies is this mission worth" would finally have an input - where at a
+flat Target the margin sweep was a plateau and then a cliff, which is what
+sent the whole design to the payload track. aosspread2.py, 700 games a
+Technician a seed:
+
+  STANDARD        FLAT 6                      WIDE 4-8
+  margin      win  committed  payload      win  committed  payload
+  -1.0      42.9%       1.02     0.8%    49.4%       1.19     1.5%
+  +0.0      48.6%       1.19     4.7%    56.7%       1.38     2.8%
+  +0.5      48.9%       1.21     5.9%    56.8%       1.43     4.0%
+  +1.0      35.7%       1.54    34.1%    54.2%       1.56     8.8%
+  +1.5      21.9%       1.81    63.2%    50.3%       1.65    15.7%
+
+  NOBULOUS  18.8% peak at +0.5, then 13.7 and 8.3
+            21.6% peak at +0.0, then 20.3 and 18.8
+
+THE OPTIMUM DOES NOT MOVE AND THE CLIFF GOES AWAY. Both spreads peak at
++0.5. What changes is the PRICE OF BEING WRONG: over-committing by one step
+costs 13.2 points at a flat Target and 2.6 at a wide one, and the payload
+loss that does the punishing rises 5.9% to 34.1% flat against 4.0% to 8.8%
+wide - a fourfold reduction in the penalty.
+
+SO A VARYING TARGET DOES NOT GIVE THE FINALE A DECISION. IT REPLACES A
+DECISION WITH AN INSTRUCTION. The Target tells the player how many
+Assemblies to commit, the policy adapts whatever the margin is set to, and
+the margin therefore matters LESS than it did. That is the third time this
+design has been handed a fix that removed tension instead of adding it - the
+threats, the setback rewrite, and now the spread.
+
+WHAT IS GENUINELY GOOD ABOUT IT, AND IT IS NOT NOTHING: the finale becomes
+forgiving of a misjudgement. A player who over-commits an Assembly currently
+loses the game a third of the time; with a spread of four they lose 2.6
+points of win rate. Whether that is wanted is a design question and not a
+measurement - a cliff is tension and a slope is accessibility - but it is
+the real effect of the change, and it is not the effect it was asked for.
+
+A CAVEAT ON shape_error AT THIS SAMPLE SIZE. The uniform arm here reads
+69.8 / 48.8 / 38.1 / 18.4 for shape 4.39, where the identical configuration
+measured 70.0 / 48.6 / 37.4 / 17.9 for shape 3.14 in aosdeck2.py - the same
+game on a diverged random stream, because the dial shuffles. The per-rung
+offsets moved by at most 0.5 and the shape error moved by 1.25, so SHAPE
+AMPLIFIES SMALL PER-RUNG NOISE and a shape difference under about 1.5 is not
+a measurement at 7,200 games a arm. The per-rung offsets above are robust;
+the shape figures are not, and the comparisons here rest on the offsets.
+
+HARNESSES: aosspread.py, aosspread2.py, and FINALE_MISSION_TARGETS in aos.py
+(None is off and reproduces every earlier figure). NOTE that the "ground"
+effect still writes FINALE_MISSION_TARGET and would need rewriting against a
+varying Target; it is in no arm measured here.
