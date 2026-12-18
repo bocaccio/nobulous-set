@@ -82,15 +82,45 @@ boldness's 7.6. An archetype table that varies commitment therefore has
 little to show in BAT whatever scale it is written on, and that is a
 finding about the game and not about the table.
 
-AND ONE COUNTER NEVER FIRES
----------------------------
+AND TWO OF THE THREE FORCED-PASS REASONS ARE UNREACHABLE
+-------------------------------------------------------
 forced_why["colour"] reads 0.00 IN ALL SIX CELLS, at three thresholds and
-two rungs, while forced_why["pool"] carries every forced pass. Either
-colour never makes a wall unbreakable in this model or the branch is
-unreachable. Not diagnosed here - recorded, because a counter that is
-always zero is the same shape as the four identical 68.3% cells in
-aostrack.txt and as Sustain Peak Output's 0.00, and no check in this
-package looks at whether a counter ever increments.
+two rungs, and so does ["cap"]: ["pool"] carries every forced pass, exactly
+(3.87 of 3.87 at Easy, 2.75 of 2.75 at Nobulous). DIAGNOSED, and it is a
+defect in the diagnosis rather than a fact about the game:
+
+    viable = self.ceiling(pick, graft) >= need          # line 4958
+             where pick = self.best_commit(cap, graft, need, rat)
+
+    if not viable:                                      # line 4982
+        if self.ceiling(avail[:cls_cap], graft) >= need:
+            why = "colour"
+        elif self.ceiling(avail, graft) >= need:
+            why = "cap"
+        else:
+            why = "pool"
+
+VIABILITY IS DECIDED ON `pick` AND THE REASON IS ASKED OF `avail`. Since
+best_commit takes the strongest dice up to the cap, pick is essentially
+avail[:cap], so once ceiling(pick) < need the first test cannot pass
+either, and nor can the second - ceiling() prices the colour either/or
+INSIDE _score rather than by dropping dice, so a wider slice is the only
+thing that could lift it and `cap` is the slice. Both branches fall
+through to "pool" by construction.
+
+So the forced-pass TOTAL is right and the BREAKDOWN is a constant. That
+matters because the total is load-bearing - this file's whole argument that
+BAT's bold end is capped by the rules rests on it - while the breakdown
+would have said WHICH cap, and it can only ever say one thing. A counter
+that looks like a diagnosis and can return one answer is the same family as
+the coverage claims AGENTS.md warns about: "write a coverage claim as a
+predicate that a NAME cannot satisfy". Nothing in this package checks
+whether a counter ever increments, and these three were not caught by any
+of the checks that pass.
+
+Raised, not fixed: making it answer would mean asking the reason about the
+same dice that decided viability, which changes what batrev REPORTS and
+touches a module whose figures are quoted in five files.
 
 WHAT THIS DOES NOT DO
 ---------------------
