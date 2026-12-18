@@ -1,3 +1,40 @@
+2026-12-17  NO RULE CHANGED, AND THE PAYLOAD TRACK GIVES THE FINALE ITS
+            DECISION
+  Still nothing printed.  The previous entry concluded that holding the line
+  could never pay while the finale had ONE loss condition, and that threats
+  needed a payload of their own.  Built as aos.FINALE_TRACK: each activation
+  advances the payload one step and the payload reaching the end loses the
+  game outright, so there are two budgets - failures against the allowance,
+  steps against the track - and the player trades between them.  The length
+  is deliberately NOT scaled by mission count, since a nine-mission trio
+  takes half again as many arrivals against a payload that does not grow.
+  THE TRACK ALONE WAS NOT ENOUGH.  At Target 5 it made the payload the
+  dominant loss cause - 8.5-18.6% of finales against 2.9-6.2% - and the
+  commit margin stayed FLAT at 0.97-1.03 committed, because at Target 5 one
+  Assembly already clears a mission so a second is waste whatever sits on
+  the other side.  The margin bends only where one Assembly is NOT enough
+  AND committing a second costs something first-order: Target 6 plus a
+  track.
+  AND THEN THE FORK IS REAL.  At Target 6, track 4, rate 1, clear 3, bite 1,
+  recovery 2, fuse 2, chip damage and allowance 2, the margin peaks at 0.0
+  to +0.5 and falls 5 points to the left and 13 to the right - and the two
+  ends are the two ways to lose.  At -1.0 the policy defends everything and
+  loses 25.5% of finales to failed missions; at +1.5 it pays every mission
+  and loses 64.1% to the payload.  It is the first arm measured where the
+  margin bends WHILE THE FINALE SITS IN THE 75-85% BAND.
+  The ladder at those dials places at 70.6 / 49.7 / 38.0 / 18.6 for |off|
+  1.18 and shape 3.10, with the finale 80.0-82.5% at every rung, both loss
+  conditions live at every rung, and the track grading 3.5% -> 6.3% up the
+  ladder on its own.  Nobulous is still the mix the deck already prints.
+  AND IT LARGELY UN-INVERTS THE ELEMENT COUNT: read in real games, eight
+  missions wins 77.0% against six missions' 82.1%, where under the allowance
+  alone nine missions had measured NINE POINTS EASIER than six.  Not fully -
+  six against seven is +1.8 the wrong way - so the hard end is graded and
+  the bottom is flat.
+  THE TRACK IS A NEW COMPONENT: a payload marker and a four-step track that
+  no existing card carries, and Target 6 changes every mission.  See
+  simulation/aostrack.txt.
+
 2026-12-17  NO RULE CHANGED, AND DROPPING THE PROGRESS TRACK IS WHAT
             KILLED THE FINALE'S DECISION
   Still nothing printed.  The previous entry found that the threats make no

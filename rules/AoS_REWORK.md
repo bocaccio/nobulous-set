@@ -1461,3 +1461,106 @@ or hold the line" to describe this game, **threats need a loss condition of
 their own** — a payload they advance on that ends the game by itself. That
 is a design decision, not a dial, and it is what this whole chain of
 measurements points at.
+
+**Built and measured the same day — see the section below. It works.**
+
+---
+
+## The payload track, and the fork at last — 2026-12-17
+
+The threats' own loss condition, built on Jon's call. **Each activation
+advances the payload one step; the payload reaching `FINALE_TRACK` loses the
+game outright.** Two budgets — failures against the allowance, steps against
+the track — and the player trades between them. Full argument in
+`simulation/aostrack.txt`.
+
+**Its length is deliberately not scaled by mission count.** A nine-mission
+trio runs nine turns and takes half again as many arrivals against a payload
+that does not grow, so a fixed track presses harder on three-element backs.
+Scaling it would reintroduce exactly the bug item 9 describes in the points
+total the allowance replaced.
+
+### What the track alone fixed, and what it did not
+
+At Target 5 it made the payload the **dominant loss cause** — 8.5–18.6% of
+finales against 2.9–6.2% lost to missions — so the second loss condition is
+real. **And the commit margin was still flat**, 0.97–1.03 committed across
+every plateau. The track flipped *which* extreme dominates and it was still
+an extreme, because at Target 5 one Assembly already clears a mission.
+
+**The margin can only bend where both are true:** one Assembly is *not*
+enough — Target 6, the value this file rejected for needing two — and
+committing that second one costs something **first-order**, which is the
+track.
+
+### And then the fork is real
+
+Target 6, track 4, rate 1, clear 3, bite 1, recovery 2, fuse 2, chip,
+allowance 2. Standard, 1,800 a cell:
+
+| margin | −1.0 | **0.0** | **+0.5** | +1.0 | +1.5 |
+|---|---|---|---|---|---|
+| win | 44.8 | **49.4** | **50.0** | 36.8 | 21.4 |
+| finale | 73.7 | **82.5** | **81.3** | 61.7 | 35.4 |
+| committed | 1.02 | 1.16 | 1.20 | 1.54 | 1.81 |
+| cleared | 93.0% | 86.4% | 84.8% | 56.0% | 23.4% |
+| lost to payload | 0.8% | 4.9% | 5.0% | 32.4% | 64.1% |
+| lost to missions | 25.5% | 12.6% | 13.7% | 6.0% | 0.5% |
+
+**An interior optimum, falling 5 points left and 13 right** — and the two
+ends are the two failure modes, each reachable: at −1.0 the policy defends
+everything and loses a quarter of its finales to failed missions; at +1.5 it
+pays every mission and loses two thirds to the payload. **The first arm in
+this whole chain where the margin bends while the finale sits in the 75–85%
+band.**
+
+### The ladder at those dials
+
+Seeds 53 and 877, 4,800 a rung:
+
+| rung | (R,S,U,V) | win | target | off | finale | payload | missions |
+|---|---|---|---|---|---|---|---|
+| Easy | (8,4,2,0) | 70.6% | 71.0 | −0.4 | 82.5% | 3.5% | 14.0% |
+| Standard | (0,6,7,1) | 49.7% | 48.1 | +1.6 | 81.2% | 4.8% | 14.1% |
+| Hard | (1,4,6,3) | 38.0% | 36.2 | +1.8 | 80.7% | 5.3% | 14.1% |
+| Nobulous | (0,3,4,7) | 18.6% | 17.7 | +0.9 | 80.0% | 6.3% | 13.7% |
+
+| ladder | \|off\| | shape | floor |
+|---|---|---|---|
+| **track, both phases live** | **1.18** | **3.10** | 1.30 |
+| threats, no track | 3.52 | 5.50 | 0.00 |
+| threatless finale | 0.75 | 1.70 | 0.70 |
+| shipped AoS | 3.75 | 11.30 | 11.30 |
+
+The threatless ladder still scores better on paper — and scores it on a
+formality. **This one is in the band at every rung**, with both loss
+conditions live at every rung and the track grading 3.5% → 6.3% up the
+ladder by itself. Nobulous is still the mix the deck already prints.
+
+### And it largely un-inverts the element count
+
+Finale win by the number of missions the built trio produced — its element
+count — in real games:
+
+| missions | finale win | finales |
+|---|---|---|
+| 6 | 82.1% | 3,818 |
+| 7 | 83.9% | 11,032 |
+| **8** | **77.0%** | 5,611 |
+
+Against the allowance alone, nine missions measured **nine points easier**
+than six. Here eight is **5.1 points harder** than six and 6.9 harder than
+seven: the penalty is restored at the hard end, which is the end the flat
+fronts conceal. **Not fully** — six against seven is +1.8 the wrong way,
+inside 2σ but not a penalty either, so the bottom of the range is flat
+rather than graded, and no nine-mission cell cleared 200 finales.
+
+### Still open
+
+Nothing is printed, and **the track is a new component** — a payload marker
+and a four-step track that no existing card carries. Target 6 changes every
+mission. But the nine Assembly effects can finally be priced: *Unobserved
+Entry* stopping an arrival and *Recover from a Stumble* absorbing an
+activation are each worth a track step, which is a real currency at last.
+And the payload ratchet's lost trigger has an obvious home again — **once
+the payload has moved at all.**

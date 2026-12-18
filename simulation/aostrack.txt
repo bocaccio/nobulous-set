@@ -1,0 +1,124 @@
+THE PAYLOAD TRACK - THE THREATS' OWN LOSS CONDITION, 2026-12-17
+===============================================================
+
+Designed on Jon's call after sixty-odd arms established that holding the
+line could never pay while the finale had ONE loss condition.  Each threat
+activation advances the payload one step; the payload reaching
+FINALE_TRACK loses the game outright.  Two budgets - failures against the
+allowance, steps against the track - and the player trades between them.
+
+THE LENGTH IS DELIBERATELY NOT SCALED BY MISSION COUNT.  A 9-mission trio
+runs nine turns and takes half again as many arrivals as a 6-mission one
+against a payload that does not grow, so a FIXED track presses harder on
+three-element backs.  Scaling it would reintroduce exactly the bug item 9
+describes in the points total the allowance replaced.
+
+WHAT THE TRACK ALONE FIXED, AND WHAT IT DID NOT
+-----------------------------------------------
+At Target 5 the track made the payload the DOMINANT loss cause - 8.5% to
+18.6% of finales against 2.9% to 6.2% lost to missions, by track length -
+so the second loss condition is real.  AND THE COMMIT MARGIN WAS STILL
+FLAT, 0.97 to 1.03 committed across every plateau.  The track flipped
+WHICH extreme dominates (commit the minimum and defend, rather than commit
+more and ignore) and it was still an extreme.
+
+Because at Target 5 one Assembly already clears a mission, so committing a
+second is pure waste whatever sits on the other side.  THE MARGIN CAN ONLY
+BEND WHERE BOTH ARE TRUE: one Assembly is NOT enough, which is Target 6 -
+the value AoS_REWORK.md rejected for needing two - and committing that
+second one costs something FIRST-ORDER, which is the track.
+
+*** AND THEN THE FORK IS REAL ***
+---------------------------------
+Target 6, track 4, rate 1, clear 3, bite 1, recovery 2, fuse 2, chip
+damage, allowance 2.  Standard (0,6,7,1), 1,800 games a cell:
+
+  margin   -1.0    0.0    0.5    1.0    1.5    2.0    3.0
+  WIN     44.8   49.4   50.0   36.8   21.4   22.2   21.1
+  finale  73.7   82.5   81.3   61.7   35.4   35.1   35.0
+  commit   1.02   1.16   1.20   1.54   1.81   1.81   1.83
+  clear%  93.0   86.4   84.8   56.0   23.4   23.0   22.1
+  lostTrk  0.8%   4.9%   5.0%  32.4%  64.1%  64.6%  64.7%
+  lostMis 25.5%  12.6%  13.7%   6.0%   0.5%   0.3%   0.3%
+
+AN INTERIOR OPTIMUM AT 0.0 TO +0.5, falling 5 points to the left and 13 to
+the right - and the two ends are the two failure modes, each reachable:
+
+  * at -1.0 the policy defends everything, clears 93% of threats, loses
+    0.8% of finales to the payload AND 25.5% to failed missions;
+  * at +1.5 it pays every mission, clears 23%, loses 0.5% to missions AND
+    64.1% to the payload.
+
+That is "progress, or hold the line" with both ways to die on the table and
+the answer in between.  It is the first arm measured in this whole chain
+where the margin bends WHILE THE FINALE SITS IN THE 75-85% BAND.
+
+THE LADDER AT THOSE DIALS
+-------------------------
+Placed on seeds 53 and 877, 4,800 games a rung:
+
+  rung      (R,S,U,V)   WIN   target  off   REACH  finale  lostTrk lostMis
+  Easy      (8,4,2,0)  70.6%   71.0  -0.4  85.5%   82.5%    3.5%   14.0%
+  Standard  (0,6,7,1)  49.7%   48.1  +1.6  61.2%   81.2%    4.8%   14.1%
+  Hard      (1,4,6,3)  38.0%   36.2  +1.8  47.1%   80.7%    5.3%   14.1%
+  Nobulous  (0,3,4,7)  18.6%   17.7  +0.9  23.3%   80.0%    6.3%   13.7%
+
+                            |off|  shape  floor
+  track, both phases live    1.18   3.10   1.30
+  threats, no track          3.52   5.50   0.00
+  threatless finale          0.75   1.70   0.70
+  shipped AoS                3.75  11.30  11.30
+
+The threatless ladder still scores better on paper - 0.75 against 1.18 -
+and it scores it on a finale that is a formality.  THIS ONE IS IN THE BAND
+AT EVERY RUNG, 80.0% to 82.5%, with both loss conditions live at every
+rung and the track grading 3.5% -> 6.3% up the ladder on its own.  Nobulous
+is still the mix the deck already prints.
+
+AND IT LARGELY UN-INVERTS THE ELEMENT COUNT
+-------------------------------------------
+Finale win split by the number of missions the built trio actually
+produced - which IS its element count - in real games at these dials:
+
+      6 missions   82.1%   (3,818 finales)
+      7 missions   83.9%   (11,032 finales)
+      8 missions   77.0%   (5,611 finales)
+
+Against the allowance ALONE, nine missions measured NINE POINTS EASIER
+than six (97.7% against 88.5%), which reversed item 10 and with it the
+flat-fronts argument.  Here eight missions is 5.1 points HARDER than six
+and 6.9 harder than seven.  The penalty is restored at the hard end, which
+is the end the flat fronts conceal.
+
+NOT FULLY: six against seven is +1.8 the wrong way, inside 2 sigma but not
+a penalty either, so the bottom of the range is flat rather than graded.
+Three-element backs are the hard pick again; two-element backs are not yet
+distinguishable from the middle.  (No 9-mission cell cleared 200 finales -
+three three-element backs is a rare deal - so that end is unmeasured here.)
+
+A HARNESS NOTE WORTH KEEPING
+----------------------------
+The element-count question was first asked of a stub finale with a fixed
+Overheat pile and no construction, and it answered 68.3% for nine missions
+at track 0, 3, 4 AND 5 - four identical figures, because the track never
+bound for a high-capacity trio and the cell was decided entirely by
+mission failures.  Four identical cells across a dial that should matter
+is the same tell as a column of identical zeroes.  The question was
+re-asked in real games, where the answer differs.
+
+WHAT IS STILL OPEN
+------------------
+Nothing here is printed, and the track is a NEW COMPONENT - a payload
+marker and a four-step track on the mat, which no existing card carries.
+Target 6 is a change to every mission.  The nine Assembly effects are
+still costless, and three of them are threat effects whose prices this
+system can now finally carry - Unobserved Entry stopping an arrival and
+Recover from a Stumble absorbing an activation are both worth a track step
+here, which is a real currency at last.  The payload ratchet's trigger,
+which item "payload ratchet" says was lost with the progress track, has an
+obvious home again: once the payload has moved at all.
+
+HARNESS: aostrack.py (track against margin at Target 5), aostrack2.py
+(Target 6 and the fork), aoselem.py (the stub that answered wrong),
+aostrackladx.py (the placement and the in-situ element count).  The
+shipped model is untouched throughout - 0.5273333333333333.

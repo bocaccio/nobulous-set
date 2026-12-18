@@ -619,6 +619,35 @@ FINALE_THREAT_CHIP = False
 # monotone curve means one extreme dominates and there is still no choice.
 FINALE_COMMIT_MARGIN = 1.0
 
+# ---------------------------------------------------------------------
+# THE PAYLOAD TRACK - the threats' OWN loss condition, designed 2026-12-17.
+#
+# WHY: measured across ~60 arms, holding the line never paid, because the
+# finale had ONE loss condition - too many failed missions - which threats
+# reached only indirectly through dice. Every threat dial was an adjustment
+# to a second-order term. A failed mission costs 1 of 3 permitted failures;
+# an activation cost about 1 net die. For the line to compete, letting a
+# threat through has to cost something of a mission's own order.
+#
+# AoS_REWORK.md's own note on the allowance says what went missing: "an
+# allowance is not a climb... thinner than the reverse-tower-defense
+# sketch's 'ten mission progress'". The sketch's payload and progress track
+# WERE a second loss condition, and threats fed it directly. The allowance
+# replaced the track, and the line lost the thing it was protecting.
+#
+# SO: each activation advances the payload one step, and the payload
+# reaching FINALE_TRACK loses the game outright. Two budgets - failures
+# against the allowance, steps against the track - and the player trades
+# between them. That is the decision.
+#
+# AND THE LENGTH IS DELIBERATELY NOT SCALED BY MISSION COUNT. A 9-mission
+# trio runs 9 turns and takes half again as many threat arrivals as a
+# 6-mission one, so a FIXED track presses harder on three-element backs -
+# which is the axis that might undo the element-count inversion the
+# allowance caused. Scaling the track by missions would reintroduce exactly
+# the bug item 9 describes in the points total it replaced.
+FINALE_TRACK = 0               # 0 is off, and reproduces every earlier arm
+
 # HOW A MONSTER'S TARGETS COME OFF THE PRINTED BACKS. "printed" sums to
 # 18-22 against a pool worth 13.17 expected successes, so it is scored for
 # reference and not as a candidate.
@@ -3921,6 +3950,7 @@ class Game(object):
         threats = []
         failed = 0
         raises = 0
+        track = 0
         # "short" is the one that says whether the threats BIND: turns that
         # ended with a threat still standing which more successes would have
         # cleared. An earlier metric counted turns where clearing was
@@ -3928,7 +3958,8 @@ class Game(object):
         # 89% on an arm where 0.23 threats a game got through.
         self._fin_stat = {"turns": 0, "acts": 0, "short": 0, "cleared": 0,
                           "dice_end": 0, "threats_end": 0, "arrived": 0,
-                          "triaged": 0, "committed": 0}
+                          "triaged": 0, "committed": 0, "track": 0,
+                          "lost_track": 0}
         for card in deck:
             if not card:
                 raises += 1
@@ -3949,6 +3980,12 @@ class Game(object):
                 if FINALE_THREAT_HP:
                     self.hp -= FINALE_THREAT_HP
                     if self.hp <= 0:
+                        return False
+                if FINALE_TRACK:
+                    track += 1
+                    self._fin_stat["track"] = track
+                    if track >= FINALE_TRACK:
+                        self._fin_stat["lost_track"] = 1
                         return False
             # 2. A threat arrives.
             threats += [[0, 0] for _ in range(FINALE_THREAT_RATE)]
