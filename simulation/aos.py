@@ -2179,6 +2179,22 @@ OVERHEAT_BURN_MODES = ("off", "all", "half")
 # counts as one Program for Limitation, Strategy and Recovery. Reveal 1
 # Limitation per stage" - so that is where they would land without a new
 # structure.
+#   JON CHOSE RETRY ON 2026-12-18, and THE DEFAULT BELOW STAYS False ON
+# PURPOSE. aos.run() reads these module defaults and models the SHIPPED
+# game, whose reference figure is 0.5273333333333333 at Standard; the
+# rework is reached only by a harness that sets some twenty dials, and
+# EVERY REWORK HARNESS MUST SET THIS ONE True. The two values describe
+# different games and the disagreement is deliberate - it is recorded here
+# because leaving it silent is what let the whole rework be measured on the
+# unchosen branch for two days (simulation/aosprereq.txt).
+#   AND THE REGISTER'S CASE FOR THE OTHER BRANCH DOES NOT HOLD. It
+# recommended "install it damaged" on the grounds that Overheat cards are
+# "generated on the flip and no longer depend on this branch for fuel" -
+# but OVERHEAT_ON_FLIP is False in every configuration measured, so the
+# retry loop is the ONLY source, and the damaged branch generates 0.00
+# Overheat cards at every rung. Choosing retry is what keeps the mechanic,
+# and with it the finale deck's Overheat component and the two Assembly
+# effects keyed to the pile.
 OVERHEAT_RETRY = False
 OVERHEAT_RETRY_LIMIT = -1
 

@@ -142,7 +142,12 @@ it does it.
 
 ### Needs a decision before anything can be measured
 
-- **The Overheated side's one-failure outcome.** Two candidates:
+- ~~The Overheated side's one-failure outcome~~ — **SETTLED as *retry* on
+  2026-12-18.** The published ladder was measured on it and stands; the
+  length objection below does not survive measurement, and the recommendation
+  for the other branch rested on `OVERHEAT_ON_FLIP` being true, which it has
+  never been in any measured configuration. See "The branch, settled" at the
+  end of this file. The two candidates as they were argued:
   - *retry* — return it to the deck again, as originally proposed. Keeps
     "it must be completed and installed", but measured 6.7–25.2% because
     the loop multiplies exposure to the only thing that retires a card:
@@ -2033,3 +2038,53 @@ average 1.15–1.19 a finale, so a clean *finale* is probably harder than the
 clean *stage* it replaces, and by how much nobody has run. Whatever replaces
 it must not name an Assembly effect, since the effects are drafts and one
 has already moved.
+
+---
+
+## The branch, settled: retry — 2026-12-18
+
+**Settled as *retry*.** The published ladder was measured on it, so
+**70.0 / 48.6 / 37.6 / 18.3** stands at −1.0 / +0.5 / +1.4 / +0.6, and no
+re-cut of the mixes is needed — which removes the retune the other branch
+would have required. The register argued against retry on two grounds the
+win rate does not show, and neither survives measurement.
+
+| | win | Programs | worst 5% | dead | **Overheat** |
+|---|---|---|---|---|---|
+| retry, Easy | 69.8% | 12.42 | 21 | 1.41 | 0.35 |
+| retry, Standard | 48.7% | 13.13 | 24 | 1.83 | 0.81 |
+| retry, Hard | 37.4% | 14.23 | 27 | 2.40 | 1.25 |
+| retry, Nobulous | 18.3% | 14.38 | 30 | 3.12 | 1.73 |
+| damaged, Easy | 67.2% | 12.24 | 20 | 1.65 | **0.00** |
+| damaged, Standard | 45.2% | 12.75 | 22 | 2.37 | **0.00** |
+| damaged, Hard | 33.7% | 13.52 | 22 | 3.09 | **0.00** |
+| damaged, Nobulous | 15.6% | 13.26 | 23 | 3.87 | **0.00** |
+
+**The length objection does not survive.** The register said retry "runs
+15–21 Programs against the shipped 10". It runs **12.4–14.4**, and damaged
+runs 12.2–13.5 — a gap of 0.2 to 0.9 Programs. Both branches cost about the
+same two or three extra Programs, and almost none of it is the loop.
+
+**And retry is less deadly, not more.** It loses 1.41–3.12 cards a game
+against damaged's 1.65–3.87, at every rung. Damaged is the harder game, so
+it runs longer in the losing direction and buries more cards doing it.
+
+**What retry does cost is the tail.** The 95th percentile runs 21 / 24 / 27 /
+**30** Programs against 20 / 22 / 22 / 23. At Nobulous one game in twenty is
+a thirty-Program sitting. That is the real price, and no mean contains it.
+
+**The recommendation for the other branch rested on a false premise.** It
+read "now that the Overheat cards are generated on the flip and no longer
+depend on this branch for fuel" — but `OVERHEAT_ON_FLIP` is **False in every
+configuration anything was ever measured in**, so the retry loop is the only
+source and **damaged generates 0.00 Overheat cards at every rung.** Choosing
+damaged would have silently deleted the Overheat mechanic, the finale deck's
+Overheat component, and the two Assembly effects keyed to the pile. Read
+backwards, that is also why those two effects measured so badly: the pile
+they answer is thin even on the branch that makes it.
+
+**The module default stays `False` on purpose.** `aos.run()` reads the
+defaults and models the *shipped* game. The dial now carries the decision in
+a comment, and the rule is explicit: **every rework harness must set
+`OVERHEAT_RETRY` true.** Leaving that silent is what let the rework be
+measured on the unchosen branch for two days.

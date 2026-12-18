@@ -149,3 +149,67 @@ answered - because the ladder that would be printed depends on 1, the
 components list depends on 2, and 4 breaks another game.
 
 HARNESSES: aosbranch.py, aosdeck.py, aosallow.py.
+
+
+PREREQUISITE 1, SETTLED: RETRY - 2026-12-18
+===========================================
+Jon chose RETRY. The published ladder was measured on it, so 70.0 / 48.6 /
+37.6 / 18.3 stands, |off| -1.0/+0.5/+1.4/+0.6, and NO RE-CUT OF THE MIXES IS
+NEEDED. That removes the retune the damaged branch would have required.
+
+Two things were then worth checking, because the register argued against
+retry on grounds the win rate does not show. aoslength.py, 800 games a
+Technician a seed, two seed families:
+
+  RETRY            win  programs  worst 5%     dead  overheat   finale
+  Easy           69.8%     12.42        21     1.41      0.35    85.0%
+  Standard       48.7%     13.13        24     1.83      0.81    60.1%
+  Hard           37.4%     14.23        27     2.40      1.25    46.1%
+  Nobulous       18.3%     14.38        30     3.12      1.73    22.9%
+
+  DAMAGED          win  programs  worst 5%     dead  overheat   finale
+  Easy           67.2%     12.24        20     1.65      0.00    81.8%
+  Standard       45.2%     12.75        22     2.37      0.00    56.0%
+  Hard           33.7%     13.52        22     3.09      0.00    41.1%
+  Nobulous       15.6%     13.26        23     3.87      0.00    19.6%
+
+THE LENGTH OBJECTION DOES NOT SURVIVE. The register said retry "runs 15-21
+Programs against the shipped 10". It runs 12.4 to 14.4, and the damaged
+branch runs 12.2 to 13.5 - a gap of 0.2 to 0.9 Programs. Both branches cost
+about the same two or three extra Programs over the shipped ten, and almost
+none of that is the retry loop.
+
+AND RETRY IS LESS DEADLY, NOT MORE. The argument was that every turn of the
+loop is another Catastrophic roll. True, and measured the other way: retry
+loses 1.41 to 3.12 cards a game against damaged's 1.65 to 3.87, at every
+rung. The damaged branch is the harder game, so it runs longer in the losing
+direction and buries more cards doing it.
+
+WHAT RETRY DOES COST IS THE TAIL. The 95th percentile runs 21 / 24 / 27 / 30
+Programs against damaged's 20 / 22 / 22 / 23. At Nobulous one game in twenty
+is a THIRTY-PROGRAM sitting against twenty-three. That is the real price of
+the choice and it is not in any mean: the typical game is barely longer and
+the long game is seven Programs longer.
+
+AND THE RECOMMENDATION FOR THE OTHER BRANCH RESTED ON A FALSE PREMISE.
+The register recommended damaged "now that the Overheat cards are generated
+on the flip and no longer depend on this branch for fuel" - but
+OVERHEAT_ON_FLIP is False in every configuration anything was ever measured
+in. So the retry loop is the ONLY source of Overheat cards, and the damaged
+branch generates 0.00 OF THEM AT EVERY RUNG. Choosing damaged would have
+silently deleted the Overheat mechanic, the finale deck's Overheat
+component, and the two Assembly effects keyed to the pile - which is also,
+read backwards, why those two effects measured so badly: the pile they
+answer is thin even on the branch that produces it (0.35 to 1.73 a game).
+
+SO THE DEFAULT STAYS False, DELIBERATELY. aos.run() reads the module
+defaults and models the SHIPPED game, reference 0.5273333333333333 at
+Standard. Flipping the default would move that reference and with it every
+"nothing changed" check this work has leaned on. The dial now carries the
+decision in a comment instead, and the rule is explicit: EVERY REWORK
+HARNESS MUST SET OVERHEAT_RETRY True. Leaving that disagreement silent is
+exactly what let the rework be measured on the unchosen branch for two days.
+
+STILL OPEN AFTER THIS: prerequisite 2, whether missions are cards at all,
+and prerequisite 4, the Covert Sensor Array's retention condition and the
+run nobody has made on its achievability.

@@ -1,3 +1,39 @@
+2026-12-18  NO RULE CHANGED, AND THE BRANCH IS SETTLED AS RETRY - WHICH IS
+            WHAT KEEPS THE OVERHEAT MECHANIC AT ALL
+  Still nothing printed.  Jon chose RETRY for the Overheated one-failure
+  outcome.  The published ladder was measured on it, so 70.0 / 48.6 / 37.6 /
+  18.3 stands at -1.0 / +0.5 / +1.4 / +0.6 and NO RE-CUT OF THE MIXES IS
+  NEEDED - which removes the retune the other branch would have required.
+  THE REGISTER ARGUED AGAINST RETRY ON TWO GROUNDS AND NEITHER SURVIVES.
+  It said the loop "runs 15-21 Programs against the shipped 10": it runs 12.4
+  to 14.4, and the damaged branch runs 12.2 to 13.5, a gap of 0.2 to 0.9
+  Programs.  It said every turn of the loop is another Catastrophic roll:
+  true, and measured the other way round - retry loses 1.41 to 3.12 cards a
+  game against damaged's 1.65 to 3.87, at every rung, because damaged is the
+  harder game and runs longer in the losing direction.
+  WHAT RETRY DOES COST IS THE TAIL, which no mean contains: the 95th
+  percentile runs 21 / 24 / 27 / 30 Programs against 20 / 22 / 22 / 23, so at
+  Nobulous one game in twenty is a thirty-Program sitting.
+  AND THE RECOMMENDATION FOR THE OTHER BRANCH RESTED ON A FALSE PREMISE.  It
+  read "now that the Overheat cards are generated on the flip and no longer
+  depend on this branch for fuel", but OVERHEAT_ON_FLIP is False in every
+  configuration anything was ever measured in - so the retry loop is the ONLY
+  source and the damaged branch generates 0.00 OVERHEAT CARDS AT EVERY RUNG.
+  Choosing damaged would have silently deleted the Overheat mechanic, the
+  finale deck's Overheat component and the two Assembly effects keyed to the
+  pile.  Read backwards, that is also why those two effects measured so
+  badly: the pile they answer is thin even on the branch that makes it, 0.35
+  to 1.73 a game.
+  THE MODULE DEFAULT STAYS False ON PURPOSE.  aos.run() reads the defaults
+  and models the SHIPPED game, reference 0.5273333333333333 at Standard, so
+  flipping it would move every "nothing changed" check this work leans on.
+  The dial carries the decision in a comment instead and the rule is now
+  explicit: EVERY REWORK HARNESS MUST SET OVERHEAT_RETRY True.  Leaving that
+  silent is what let the rework be measured on the unchosen branch for two
+  days.
+  Still open: whether missions are cards at all, and the Covert Sensor
+  Array's retention condition.  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND THE REWORK'S PUBLISHED LADDER IS THE WRONG
             BRANCH
   Asked to implement the AoS rework in the cards, the rules and the mod.  It
