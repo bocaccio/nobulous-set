@@ -1,0 +1,103 @@
+PLAYERS.PY'S BAT COLUMN DESCRIBES A GAME THAT IS NOT PRINTED - 2026-12-17
+=========================================================================
+
+players.py asks what kind of player is at the table: five archetypes on one
+axis, HOW MUCH THE PLAYER OVER- OR UNDER-COMMITS DICE, and it is the record
+of the 2026-10-27 retune. Its BAT column calls bat.run().
+
+bat.py IS THE RETIRED MODULE. Its own docstring: "NO FIGURE IN THIS FILE
+DESCRIBES THE GAME ANY MORE", since rules/bat.html adopted the scavenged-
+Tyrant design on 2026-11-20 and BAT's model of record became batrev.py. So
+every BAT figure in that table is a month out of date, and so is the
+docstring's claim that the retune made "BAT clear a wall by 1.20x".
+
+AND IT CANNOT BE PORTED BY SWAPPING A DIAL
+------------------------------------------
+  * bat.THRESHOLD_MARGIN SIZES A COMMITMENT. `total >= need * margin` picks
+    how many dice to throw, so a higher value throws MORE.
+  * batrev.COMMIT_MARGIN is, in its own words, "THE PASS THRESHOLD, and NOT
+    a commitment size", and a higher value is BOLDER.
+
+Different kind, opposite direction. That exact misreading "inverted BAT's
+whole risk axis in playertypes.py until 2026-12-17" - batrev.py says so at
+the dial - so this is the second file to meet it.
+
+*** AND BAT NO LONGER HAS A COMMITMENT-SIZE AXIS AT ALL ***
+batrev commits avail[:cap] where cap is THE GRAFT'S VALUE - a rules cap.
+The player's only choice is whether to pass. So the one axis players.py
+varies does not exist in the current game.
+
+That is the same shape as players.py's own note about AoS: "Target + 1 is a
+RULES cap, so an AoS player can fill less but never more, and three of
+these profiles leave its column untouched." BAT HAS JOINED AoS IN THAT
+CATEGORY and nothing said so.
+
+THE ARCHETYPES ON THE AXIS BAT ACTUALLY HAS
+-------------------------------------------
+Each archetype mapped from its DESCRIBED BEHAVIOUR onto the pass threshold,
+not from its old number, which is on a scale that no longer exists.
+1,200 games a cell:
+
+  profile                      Easy  Standard   Hard  Nobulous  passes/g
+  strategic  (0.5, shipped)   45.2%    23.5%   14.2%     7.2%      4.10
+  cautious   (6.0, never pass)37.6%    20.2%   11.1%     6.0%      3.72
+  novice     (wobble -1..2)   33.5%    17.2%    9.4%     5.0%      4.25
+  pre-retune (0.0)            41.6%    22.3%   13.0%     6.1%      4.25
+  timid      (-1.5)           16.9%     6.1%    2.2%     0.5%      4.93
+
+VALIDATED against batrev.py's published ladder, which is the habit
+price-net-not-gross asks for: strategic reads 45.2/23.5/14.2/7.2 against a
+published 43.5/22.8/16.4/6.5 at the same dial, and pre-retune
+41.6/22.3/13.0/6.1 against a published 42.4/21.9/14.7/5.2. Both agree.
+
+A HARNESS NOTE: this first looked broken, reading 44.5% at Easy against
+"70.4%" in the sweep beside COMMIT_MARGIN. That sweep row is the GREAT
+THIRD and the ladder is the OVERALL column. batrev.py warns that batii.py's
+normal-wake column and batpeg.py's two columns "must not be mixed in one
+sentence"; this is a fourth way to mix them, and the only thing that
+caught it was that the discrepancy was too large to be a policy.
+
+*** THE AXIS IS ONE-SIDED, BECAUSE FOUR FIFTHS OF BAT'S PASSES ARE FORCED
+-------------------------------------------------------------------------
+Read off batrev's own forced_why counters, 600 games a cell:
+
+  profile / rung              passes/g  forced/g  forced%  colour  pool
+  strategic 0.5   / Easy          4.99      3.87    77.6%    0.00  3.87
+  strategic 0.5   / Nobulous      3.35      2.75    82.2%    0.00  2.75
+  never-passes    / Easy          4.49      4.66   103.8%    0.00  4.66
+  never-passes    / Nobulous      2.95      2.96   100.3%    0.00  2.96
+  timid -1.5      / Easy          6.53      1.33    20.4%    0.00  1.33
+  timid -1.5      / Nobulous      3.76      1.99    53.0%    0.00  1.99
+
+At the shipped threshold only about ONE pass a game is the player's choice;
+the rest are rounds the pool cannot reach whatever the policy wants. At 6.0
+the forced count EXCEEDS the pass count - the model records the forced
+situation on rounds it swings anyway - so the player chooses to pass
+essentially never, and the profile is still 7.6 points WORSE at Easy,
+because what it buys is hopeless swings and not extra attempts.
+
+SO BAT'S BOLD END IS CAPPED BY THE RULES, like AoS's fill, AND THE ONLY
+LIVE END OF THE AXIS IS TIMIDITY - which costs 28.3 points at Easy against
+boldness's 7.6. An archetype table that varies commitment therefore has
+little to show in BAT whatever scale it is written on, and that is a
+finding about the game and not about the table.
+
+AND ONE COUNTER NEVER FIRES
+---------------------------
+forced_why["colour"] reads 0.00 IN ALL SIX CELLS, at three thresholds and
+two rungs, while forced_why["pool"] carries every forced pass. Either
+colour never makes a wall unbreakable in this model or the branch is
+unreachable. Not diagnosed here - recorded, because a counter that is
+always zero is the same shape as the four identical 68.3% cells in
+aostrack.txt and as Sustain Peak Output's 0.00, and no check in this
+package looks at whether a counter ever increments.
+
+WHAT THIS DOES NOT DO
+---------------------
+players.py IS NOT CHANGED. Its table is the record of the 2026-10-27
+retune and rewriting it would destroy that record; the haphazard profile's
+bat_dump_then_starve has no expression on a pass threshold at all. The file
+is annotated to say its BAT column is historical, and this file is where
+the current answer lives.
+
+HARNESS: batplayers.py (the archetypes), batforced.py (forced vs chosen).

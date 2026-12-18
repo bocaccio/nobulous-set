@@ -33,6 +33,23 @@ cautious player "runs out of dice", which is a claim about the pool and not
 about winning, so the pool is measured with the same instrument
 dicetension.py uses on the shipping policy.
 
+*** AND ITS BAT COLUMN IS HISTORICAL AS OF 2026-12-17. ***
+It calls bat.run, and bat.py is RETIRED - "NO FIGURE IN THIS FILE DESCRIBES
+THE GAME ANY MORE" since rules/bat.html adopted the scavenged-Tyrant design
+on 2026-11-20 and batrev.py became BAT's model of record. So the BAT column
+below, and the claim above that the retune made BAT "clear a wall by
+1.20x", describe the pre-rework game.
+  IT IS NOT PORTED, FOR A REASON WORTH KNOWING: bat.THRESHOLD_MARGIN SIZES
+A COMMITMENT (`total >= need * margin`, higher throws more), while
+batrev.COMMIT_MARGIN is "THE PASS THRESHOLD, and NOT a commitment size" and
+higher is BOLDER - different kind, opposite direction, the same misreading
+that "inverted BAT's whole risk axis in playertypes.py until 2026-12-17".
+AND batrev COMMITS avail[:cap] WHERE cap IS THE GRAFT'S VALUE, a rules cap,
+so BAT no longer HAS a commitment-size axis. It has joined AoS in the note
+below. The archetypes re-measured on the axis BAT does have, and the
+finding that four fifths of its passes are forced, are in
+simulation/batplayers.txt. This table stays as the record of the retune.
+
 WHAT THIS STILL CANNOT MODEL: misreading a card, forgetting a trigger, or a
 novice sensibly picking Easy. AoS also has the least room of the three by
 construction - Target + 1 is a RULES cap, so an AoS player can fill less
@@ -86,7 +103,7 @@ PROFILES = [
         "nap": {"COMMIT_MARGIN": 3, "DICE_ORDER": "strongest"},
         "nrj": {"COMMIT_MARGIN": 5, "DICE_ORDER": "strongest",
                 "COMMIT_HOPELESS": True},
-        "bat": {"THRESHOLD_MARGIN": 1.6},
+        "bat": {"THRESHOLD_MARGIN": 1.6},       # retired scale; batplayers.txt
         # No AoS entry: the Target + 1 cap means there is no heavier commit
         # available, which is its own finding about that game.
     }),
@@ -97,6 +114,7 @@ PROFILES = [
         "nap": {"COMMIT_MARGIN": wobble(-1, 1), "DICE_ORDER": "strongest"},
         "nrj": {"COMMIT_MARGIN": wobble(1, 3), "DICE_ORDER": "strongest"},
         "bat": {"THRESHOLD_MARGIN": wobble(1, 1)},     # 1.0: no spread left
+        #       ^ retired scale throughout; see simulation/batplayers.txt
         "aos": {"FILL_MARGIN": wobble(-1, 0)},
     }),
 
@@ -112,7 +130,7 @@ PROFILES = [
     ("pre-retune", {
         "nap": {"COMMIT_MARGIN": 1, "DICE_ORDER": "strongest"},
         "nrj": {"COMMIT_MARGIN": 0, "DICE_ORDER": "strongest"},
-        "bat": {"THRESHOLD_MARGIN": 1.15},
+        "bat": {"THRESHOLD_MARGIN": 1.15},      # retired scale; batplayers.txt
     }),
 ]
 
