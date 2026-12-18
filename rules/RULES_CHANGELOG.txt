@@ -1,3 +1,38 @@
+2026-12-18  NO RULE CHANGED, AND THE FINALE'S DECK CANNOT BE THE FREE ONE
+  Still nothing printed.  Jon's call: the finale's missions come FROM A DECK
+  and not off the three Assembly backs.  That leaves which deck, and the
+  cheapest candidate - the Programs construction did not install - was tested
+  rather than argued about.  FINALE_DECK_LEFTOVERS caps the finale at that
+  pile, which is the honest reading of "deal from the Programs you did not
+  install".
+  THE PILE BINDS MORE THAN HALF THE TIME: 56.2 to 64.3% of finales are
+  shortened, from 7.11 missions to 6.17-6.52.  On its own that is survivable.
+  WHAT IS NOT SURVIVABLE IS WHICH WAY THE BIAS POINTS.  A shorter finale is
+  an easier finale, and the pile is smallest exactly where construction went
+  worst - the cap binds 58.3% of the time at Easy and 64.3% at Nobulous, and
+  the finale loses 0.59 missions at Easy against 0.95 at Nobulous.  SO THE
+  RULE REFUNDS DIFFICULTY IN PROPORTION TO HOW BADLY THE PLAYER DID.  Every
+  rung comes in high, +1.8 / +2.8 / +3.9 / +1.6, the middle worst, and the
+  shape error goes from 3.14 to 4.41.  That is a negative feedback loop and
+  not a tuning error: it cannot be dialled out by re-cutting the mixes,
+  because the mixes set how hard construction is and the loop pays back a
+  fraction of exactly that.
+  SO IT IS A NEW DECK, AND THE SIZE IS 8 - the trio asks 6, 7 or 8 missions
+  by capacity and averages 7.11, with the Overheat cards shuffling in on top
+  at 0.35 to 1.73 a game.  The pipeline cost is known: art, a CARD_MANIFEST
+  entry, a tts/decks.py entry, a build_catalog entry, and a pack.py GAMES
+  entry IN THE SAME CHANGE THAT RENDERS IT - the Wake-Up card lesson - with
+  audit_pnp.py afterwards.
+  BUT EIGHT IDENTICAL CARDS ARE A COUNTER AND NOT A DECK.  In the model a
+  mission carries nothing but a Target, identical for every one, so a new
+  deck as specified is a stack of eight cards that all say 6.  If the set is
+  paying for art, a manifest entry, a TTS deck and a PnP page, the deck
+  should earn it by making the missions DIFFER - and nothing in the design
+  says how, nor has anything priced it.  A uniform stack is a legitimate
+  answer too, and the cheap one: it randomises where the Overheat cards
+  fall, which is a real job but a small one.
+  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND THE BRANCH IS SETTLED AS RETRY - WHICH IS
             WHAT KEEPS THE OVERHEAT MECHANIC AT ALL
   Still nothing printed.  Jon chose RETRY for the Overheated one-failure

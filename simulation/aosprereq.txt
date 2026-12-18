@@ -213,3 +213,77 @@ exactly what let the rework be measured on the unchosen branch for two days.
 STILL OPEN AFTER THIS: prerequisite 2, whether missions are cards at all,
 and prerequisite 4, the Covert Sensor Array's retention condition and the
 run nobody has made on its achievability.
+
+
+PREREQUISITE 2, PART TWO: FROM A DECK - BUT NOT THE FREE ONE - 2026-12-18
+=========================================================================
+Jon's call: the missions come FROM A DECK, not off the three Assembly backs.
+That leaves which deck, and the cheapest candidate - the Programs
+construction did not install - can now be tested rather than argued about.
+FINALE_DECK_LEFTOVERS caps the finale at that pile, which is the honest
+reading of "deal from the Programs you did not install". aosdeck2.py, 1,000
+games a Technician a seed, two seed families:
+
+  FROM THE LEFTOVERS      win  missions  capped   spare     off
+  Easy                  72.8%      6.52   58.3%    6.88    +1.8
+  Standard              50.9%      6.48   56.2%    6.87    +2.8
+  Hard                  40.1%      6.28   63.4%    6.61    +3.9
+  Nobulous              19.3%      6.17   64.3%    6.49    +1.6
+                                                    shape 4.41
+
+  FROM THE BACKS          win  missions  capped   spare     off
+  Easy                  70.0%      7.11       -    6.88    -1.0
+  Standard              48.6%      7.11       -    6.87    +0.5
+  Hard                  37.4%      7.11       -    6.61    +1.2
+  Nobulous              17.9%      7.12       -    6.48    +0.2
+                                                    shape 3.14
+
+(The "capped" column is blank for the uncapped arm because the metric there
+counts a coincidence - missions happening to equal the pile - and not a cap.
+It read 18.8-22.4% and means nothing.)
+
+THE PILE BINDS MORE THAN HALF THE TIME. 56.2 to 64.3% of finales are
+shortened by it, from 7.11 missions to 6.17-6.52. That alone is survivable.
+
+WHAT IS NOT SURVIVABLE IS WHICH WAY THE BIAS POINTS. A shorter finale is an
+EASIER finale, and the pile is smallest exactly where construction went
+worst: the cap binds 58.3% of the time at Easy and 64.3% at Nobulous, and
+the finale loses 0.59 missions at Easy against 0.95 at Nobulous. So the rule
+REFUNDS DIFFICULTY IN PROPORTION TO HOW BADLY THE PLAYER DID. Every rung
+comes in high - +1.8 / +2.8 / +3.9 / +1.6 - the middle worst, and the shape
+error goes from 3.14 to 4.41.
+
+THAT IS A NEGATIVE FEEDBACK LOOP, NOT A TUNING ERROR. It cannot be dialled
+out by re-cutting the mixes, because the mixes set how hard construction is
+and the loop pays back a fraction of exactly that. Lose more Programs, get a
+shorter finale. The uninstalled Programs are the wrong deck for a reason
+better than their size.
+
+SO IT IS A NEW DECK, and the pipeline cost is known: art, a CARD_MANIFEST
+entry, a tts/decks.py entry, a build_catalog entry, and - the Wake-Up card
+lesson, which cost BAT a 58th card for weeks - a pack.py GAMES entry IN THE
+SAME CHANGE THAT RENDERS IT, plus audit_pnp.py afterwards because the
+registry checks compare one source against another and cannot see a card
+that never reached the page.
+
+AND THE SIZE IS 8. The trio asks 6, 7 or 8 missions by capacity and averages
+7.11, so a deck that never runs short needs eight mission cards; the Overheat
+cards shuffle in on top at 0.35 to 1.73 a game.
+
+BUT EIGHT IDENTICAL CARDS ARE A COUNTER, NOT A DECK. In the model a mission
+carries nothing but a Target - FINALE_MISSION_TARGET plus the raise bump -
+identical for every one of them, so a new deck as currently specified is a
+stack of eight cards that all say 6. If the set is paying for art, a
+manifest entry, a TTS deck and a PnP page, the deck should earn it by making
+the missions DIFFER from one another. Nothing in the design says how, and
+nothing has priced it.
+
+THE NEXT DECISION IS THEREFORE NOT MINE: do the mission cards differ, and
+along what axis - a Target that varies card to card, or a twist per card?
+Either is measurable once stated. A uniform stack is also a legitimate
+answer, and it is the cheap one: it makes the deck a randomiser for the
+Overheat cards' positions and nothing else, which is a real job but a small
+one.
+
+HARNESSES: aosdeck2.py, and FINALE_DECK_LEFTOVERS in aos.py (default False,
+reproduces every earlier figure).

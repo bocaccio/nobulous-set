@@ -2088,3 +2088,58 @@ defaults and models the *shipped* game. The dial now carries the decision in
 a comment, and the rule is explicit: **every rework harness must set
 `OVERHEAT_RETRY` true.** Leaving that silent is what let the rework be
 measured on the unchosen branch for two days.
+
+---
+
+## The deck: from a deck, but not the free one — 2026-12-18
+
+**Settled: the missions come from a deck**, not off the three Assembly
+backs. Which leaves which deck — and the cheapest candidate, the Programs
+construction did not install, can be tested rather than argued about.
+`FINALE_DECK_LEFTOVERS` caps the finale at that pile, which is the honest
+reading of "deal from the Programs you did not install".
+
+| | win | missions | pile binds | off peg |
+|---|---|---|---|---|
+| **from the leftovers** | | | | shape **4.41** |
+| Easy | 72.8% | 6.52 | 58.3% | +1.8 |
+| Standard | 50.9% | 6.48 | 56.2% | +2.8 |
+| Hard | 40.1% | 6.28 | 63.4% | +3.9 |
+| Nobulous | 19.3% | 6.17 | 64.3% | +1.6 |
+| **from the backs** | | | | shape **3.14** |
+| Easy | 70.0% | 7.11 | — | −1.0 |
+| Standard | 48.6% | 7.11 | — | +0.5 |
+| Hard | 37.4% | 7.11 | — | +1.2 |
+| Nobulous | 17.9% | 7.12 | — | +0.2 |
+
+The pile binds **more than half the time** — 56.2% to 64.3% of finales are
+shortened, from 7.11 missions to 6.17–6.52. On its own that is survivable.
+
+**What is not survivable is which way the bias points.** A shorter finale is
+an easier finale, and the pile is smallest exactly where construction went
+worst: the cap binds 58.3% of the time at Easy and 64.3% at Nobulous, and
+the finale loses 0.59 missions at Easy against 0.95 at Nobulous. **The rule
+refunds difficulty in proportion to how badly the player did.** Every rung
+comes in high, the middle worst, and the shape error rises from 3.14 to 4.41.
+
+**That is a negative feedback loop, not a tuning error.** It cannot be
+dialled out by re-cutting the mixes, because the mixes set how hard
+construction is and the loop pays back a fraction of exactly that. Lose more
+Programs, get a shorter finale. The uninstalled Programs are the wrong deck
+for a better reason than their size.
+
+**So it is a new deck, and the size is 8** — the trio asks 6, 7 or 8 by
+capacity and averages 7.11, with the Overheat cards shuffling in on top at
+0.35–1.73 a game. The pipeline cost is known: art, a `CARD_MANIFEST` entry,
+a `tts/decks.py` entry, a `build_catalog` entry, and — the Wake-Up card
+lesson — a `pack.py` `GAMES` entry **in the same change that renders it**,
+with `audit_pnp.py` afterwards.
+
+**But eight identical cards are a counter, not a deck.** In the model a
+mission carries nothing but a Target, identical for every one of them, so a
+new deck as specified is a stack of eight cards that all say 6. If the set
+is paying for art, a manifest entry, a TTS deck and a PnP page, the deck
+should earn it by making the missions **differ** — and nothing in the design
+says how, nor has anything priced it. A uniform stack is a legitimate answer
+too, and the cheap one: it makes the deck a randomiser for where the Overheat
+cards fall, which is a real job but a small one.

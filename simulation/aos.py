@@ -696,6 +696,18 @@ FINALE_BONUS = 0               # flat successes a turn - the exchange rate
 # narrowness measured the same at every grain, and magnitude is the only
 # grain left to test. None means "no limit" and reproduces every earlier
 # figure.
+# WHERE THE FINALE'S MISSIONS COME FROM. Jon's call of 2026-12-18 is that
+# they come FROM A DECK and not off the three Assembly backs, which leaves
+# which deck. The cheapest candidate is the Programs construction did not
+# install - already in hand, already carrying values and colours - and it is
+# MARGINALLY TOO SMALL: 6.34 to 6.84 survivors against a need of 6.87 to
+# 6.89, covering it in 56.5 to 68.0% of finales (simulation/aosprereq.txt).
+#   So the question is what happens when it runs short. FINALE_DECK_LEFTOVERS
+# caps the mission count at the survivors, which is the honest reading of
+# "deal from the Programs you did not install", and the ladder says whether
+# that is affordable. None is off and reproduces every earlier figure.
+FINALE_DECK_LEFTOVERS = False
+
 FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
 FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
 FINALE_REPAIR_STEPS = 1         # Carry a Moving Load: payload steps undone
@@ -4046,6 +4058,13 @@ class Game(object):
         the arm that tests whether the finale holds a decision.
         """
         missions = sum(len(PROGRAM_TARGETS["Advanced"]["back"][p]) for p in adv)
+        if FINALE_DECK_LEFTOVERS:
+            # See FINALE_DECK_LEFTOVERS: the deck is what construction did
+            # not install, so the finale cannot be longer than that pile.
+            spare = sum(1 for pr in self.programs
+                        if pr["status"] not in ("installed", "removed",
+                                                "aside"))
+            missions = min(missions, spare)
         oh = self.overheat_cards
         if FINALE_EFFECT == "erase":
             oh = max(0, oh - 1)
@@ -4072,6 +4091,7 @@ class Game(object):
                           "lost_track": 0, "eff_used": 0, "eff_turn": 0,
                           "bumped": 0, "starved": 0, "poolmin": 99,
                           "slots": 0, "oh": oh,
+                          "missions": missions,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0}
         for card in deck:
