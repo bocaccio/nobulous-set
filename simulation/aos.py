@@ -724,6 +724,33 @@ FINALE_DECK_LEFTOVERS = False
 # a varying Target; it is not in any arm measured here.
 FINALE_MISSION_TARGETS = None
 
+# A TWIST PER CARD - Jon, 2026-12-18, after the Target axis was measured and
+# found to REPLACE a decision with an instruction: any number the player
+# reads before responding gets adapted to. A twist has to survive being
+# read, so each of these denies the adaptation a different way.
+#
+#   blind   the Target is revealed AFTER dice are committed, so the
+#           commitment is sized against the deck's mean and not the card.
+#           Only meaningful with FINALE_MISSION_TARGETS: against a flat
+#           Target there is nothing to hide.
+#   nohold  the line cannot be held this turn - spare successes buy
+#           nothing. The mission-or-defense trade becomes forced rather
+#           than priced, which is the one trade the finale was built around
+#           and has never actually made (aostrack.txt).
+#   surge   standing threats advance an EXTRA step this turn, so the
+#           binary counter moves whatever the player does.
+#
+# FINALE_TWIST_SHARE is how many of the eight cards carry it; the twists are
+# dealt with the deck exactly as the Targets are.
+#   AND FINALE_TWIST_AWARE IS THE WHOLE POINT. It shifts the commit margin on
+# a twisted mission only. IF A TWIST-AWARE POLICY BEATS THE BEST FIXED ONE,
+# THE DECISION IS REAL - that is the test the Target spread failed, where
+# both spreads peaked at the same margin and only the penalty changed.
+FINALE_TWIST = None
+FINALE_TWISTS = (None, "blind", "nohold", "surge")
+FINALE_TWIST_SHARE = 3
+FINALE_TWIST_AWARE = 0.0
+
 FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
 FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
 FINALE_REPAIR_STEPS = 1         # Carry a Moving Load: payload steps undone
@@ -4091,6 +4118,13 @@ class Game(object):
         # See FINALE_MISSION_TARGETS. Built AFTER the deck shuffle and only
         # when the dial is on, so the default path draws exactly the random
         # numbers it drew before.
+        # See FINALE_TWIST: which of the dealt missions carry one.
+        twist = None
+        if FINALE_TWIST:
+            twist = ([True] * FINALE_TWIST_SHARE
+                     + [False] * (8 - FINALE_TWIST_SHARE))
+            self.rng.shuffle(twist)
+            twist = twist[:missions]
         tgts = None
         if FINALE_MISSION_TARGETS:
             tgts = list(FINALE_MISSION_TARGETS)
@@ -4116,6 +4150,7 @@ class Game(object):
                           "bumped": 0, "starved": 0, "poolmin": 99,
                           "slots": 0, "oh": oh,
                           "missions": missions, "target_sum": 0,
+                          "twisted": 0,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0}
         for card in deck:
@@ -4135,6 +4170,9 @@ class Game(object):
             if bump:
                 self._fin_stat["bumped"] += 1
             raises = 0
+            tw = bool(twist.pop()) if twist else False
+            if tw:
+                self._fin_stat["twisted"] += 1
             self._fin_stat["turns"] += 1
             # Carry a Moving Load, reworked: REPAIR the payload track.
             # Every other card PREVENTS; this one undoes progress already
@@ -4148,6 +4186,9 @@ class Game(object):
             # 1. STANDING threats advance; the arrival below does not.
             for t in threats:
                 t[0] += 1
+            if tw and FINALE_TWIST == "surge":
+                for t in threats:
+                    t[0] += 1
             # Rapid Approach spends BEFORE threats advance, which against
             # this turn order is worth exactly one more turn on the fuse:
             # the output lands while the warning is still a warning.
@@ -4201,8 +4242,18 @@ class Game(object):
                 self._fin_stat["starved"] += 1
             if len(pool) < self._fin_stat["poolmin"]:
                 self._fin_stat["poolmin"] = len(pool)
-            funders, holders = self._finale_commit(adv, pool, need, threats,
+            # blind: the commitment is sized against what the player can
+            # know, which on a face-down Target is the deck's mean.
+            seen = need
+            if tw and FINALE_TWIST == "blind" and FINALE_MISSION_TARGETS:
+                seen = (float(sum(FINALE_MISSION_TARGETS))
+                        / len(FINALE_MISSION_TARGETS)) + bump
+            mark = FINALE_COMMIT_MARGIN
+            if tw and FINALE_TWIST_AWARE:
+                globals()["FINALE_COMMIT_MARGIN"] = mark + FINALE_TWIST_AWARE
+            funders, holders = self._finale_commit(adv, pool, seen, threats,
                                                    failed)
+            globals()["FINALE_COMMIT_MARGIN"] = mark
             dice = self._finale_allocate(funders, pool)
             rest = list(pool)
             for c in dice:
@@ -4265,8 +4316,9 @@ class Game(object):
                 if FINALE_BANK_CAP is not None:
                     bank = min(bank, FINALE_BANK_CAP)
             # 5-6. Hold the line, then recover.
-            threats, spent, pool = self._finale_hold(threats, spare,
-                                                     spent, pool)
+            threats, spent, pool = self._finale_hold(
+                threats, 0 if (tw and FINALE_TWIST == "nohold") else spare,
+                spent, pool)
             if FINALE_EFFECT == "sustain":
                 for _r in range(2):
                     if spent:
