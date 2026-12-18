@@ -122,6 +122,12 @@ it does it.
     worth +1.76 to an experienced player — which is what retiring the
     look-alike pairs on 2026-12-15 bought. A rework where element count
     stopped mattering would throw that away.*
+    **MEASURED 2026-12-17, IT DOES NOT PRESERVE IT — IT REVERSES IT.** A
+    three-element back brings 7–8 capacity where a two-element back brings
+    6, and the extra capacity more than pays for the extra mission. The
+    element count still matters and now rewards the cruel-looking card, so
+    the +1.76 an experienced player gets from reading the fronts points the
+    other way under this finale.*
 
 ---
 
@@ -440,6 +446,16 @@ At base 5, one Assembly a mission and Overheat cards raising some:
 every raise count, nine missions is harder than six. 68.4% against 87.5%
 at N=2 clean. Three-element backs are the hard pick again, so the flat
 fronts go on concealing a penalty exactly as they were built to.
+
+> **THIS IS WRONG, AND IT IS THE TABLE ABOVE THAT IS WRONG.** That table
+> varied the mission count while HOLDING CAPACITY FIXED, which the real
+> cards cannot do: nine missions means three THREE-element backs, and
+> those carry caps 8/7/7 where two-element backs carry 6/6/6. Measured on
+> the real backs, nine missions reads **97.7%** against six missions'
+> **88.5%** at N=2 — three-element backs are the **EASY** pick, by nine
+> points. The allowance inverts the element count exactly as the points
+> total it replaced did, by a different route. See
+> `simulation/aosfinale.txt`.
 
 **AND HERE IS THE CONSTRAINT THAT GOVERNS EVERYTHING ELSE.** To land on
 the 46.6% Standard peg, construction must REACH the finale this often:
@@ -1204,3 +1220,84 @@ one card class fixed and, optionally, one card moved.
   on six. The eight cards stay distinct on front-plus-dots, which is what
   this class has always been told apart by, but it is a weaker kind of
   distinctness than Unstable and Volatile got.
+
+---
+
+## The finale, modelled at last — 2026-12-17
+
+Built on Jon's call as `aos.FINALE_MODE = "missions"`, implementing items
+6–10 above: the three built Assembly **backs** as the board, each element a
+slot whose number is how many dice **fit** and whose dot still demands one
+die of that colour in that slot; one mission per element, 6–9 of them;
+binary scoring; the rung sets a failure allowance; Overheat cards raise the
+next mission's Target +1 each to a cap of +2. Every capacity is read off the
+printed backs — caps 6/6/6/6/6/7/7/7/8, trio span 18–22 against 17 dice,
+which matches the capacity table above exactly. Full argument and provenance
+in `simulation/aosfinale.txt`.
+
+**It has no threats.** The turn loop and the threats are still on the Open
+list, so this is the allocation half of a reverse tower defense with nothing
+to defend against. **Every finale figure here is an upper bound.**
+
+### Validated against the table above, which is how the error was found
+
+40,000 trials a cell. Six missions with none raised reproduces to within a
+point (88.5% against 87.5%), so the core mechanic is the same game. The rows
+that diverged named two real differences: that table's "raised" column is
+**+1 a card**, not the +2 cap (at +1 it matches to 0.4), and — the important
+one — **it held capacity fixed while varying the mission count**, which the
+cards cannot do. That is the correction flagged inline above.
+
+### The allowance is a real second axis, and a coarse one
+
+Finale win rate in real games, 3,600 a rung:
+
+| allowance | Easy | Standard | Hard | Nobulous |
+|---|---|---|---|---|
+| 0 | 50.5% | 47.7% | 45.5% | 44.8% |
+| **1** | **83.3%** | **78.9%** | **80.1%** | **75.5%** |
+| 2 | 95.7% | 93.6% | 94.0% | 90.3% |
+| 3 | 98.7% | 98.1% | 98.0% | 97.6% |
+
+The affordable band above is 75–85% and expected **N=2** to land there. N=2
+measures **~93%** — still a formality, because the real backs are easier
+than the cap-6 assumption behind that estimate. **N=1 is the design point.**
+The axis is coarse: 47 / 79 / 93 / 98, no setting between 0 and 1, and equal
+phases at Standard want 69.4% — which no integer allowance can give.
+
+### The two-axis ladder, placed on seeds it was not chosen on
+
+Allowance 1 at every rung, HP 2 as printed, 13 / 307 / 613, 6,000 a rung:
+
+| rung | (R,S,U,V) | win | target | off | reach | finale |
+|---|---|---|---|---|---|---|
+| Easy | (8,4,2,0) | 71.0% | 71.0 | **+0.0** | 85.0% | 83.5% |
+| Standard | (0,6,7,1) | 49.2% | 48.1 | **+1.1** | 59.6% | 82.5% |
+| Hard | (1,4,6,3) | 37.4% | 36.2 | **+1.2** | 47.0% | 79.6% |
+| Nobulous | **(0,3,4,7)** | 18.4% | 17.7 | **+0.7** | 23.6% | 78.2% |
+
+| ladder | \|off\| | shape | floor |
+|---|---|---|---|
+| **two-axis, finale live** | **0.75** | **1.70** | 0.70 |
+| one-axis, 96% formality | 1.10 | 6.90 | 0.00 |
+| shipped AoS | 3.75 | 11.30 | 11.30 |
+
+**The best ladder measured in this project** on level and shape; the hero's
+own is 3.3 / 5.3 / 0.9. Two properties worth having: **Nobulous is the
+printed mix**, landing at +0.7 with no change at all; and **the finale
+grades by itself** — 83.5 / 82.5 / 79.6 / 78.2 — with the allowance held at
+1 everywhere, because the Overheat pile construction accrues runs 0.40 /
+0.76 / 1.09 / 1.96 cards up the ladder. Both phases grade on one dial each.
+
+### What is still wrong with it
+
+- **The phases are not equal.** Standard runs construction 59.2% against
+  finale 82.5%, where a 48.1% rung wants 69.4% each. Far closer than the
+  46% / 96% it replaces, but the stated principle is not met and the
+  allowance cannot be set to meet it.
+- **The 47% band floor is touched again.** At Standard the weakest
+  Technician reads 44.2 / 46.5 / 47.8 across the three seeds, so on one seed
+  in three a Technician sits below 47%, with a 7.5–8.5 point spread. The
+  mean is comfortable and one Technician is not — which is exactly the check
+  this file asked for.
+- **And all of it is an upper bound until the threats exist.**

@@ -1,0 +1,166 @@
+THE REWORKED AoS FINALE, MODELLED - 2026-12-17
+==============================================
+
+Built on Jon's call after the Specialized fix, as aos.FINALE_MODE
+"missions".  rules/AoS_REWORK.md specifies the finale from item 6 to item
+10 and this implements exactly that: the three built Assembly BACKS become
+the board, each back element a SLOT whose number is how many dice FIT and
+whose colour dot still demands one die of that colour in that slot; one
+mission per element across the three backs, 6 to 9 of them; binary
+scoring; the rung sets a FAILURE ALLOWANCE; Overheat cards raise the next
+mission's Target by +1 each to a cap of +2.
+
+Every capacity is read off the printed backs and nothing is invented.  The
+nine backs give caps 6/6/6/6/6/7/7/7/8 and element counts 2x5 and 3x4,
+so a trio spans 18-22 capacity against a 17-die pool - which is the whole
+mechanism the rework rests on, and it checks out exactly against the
+capacity table in AoS_REWORK.md.
+
+WHAT IS NOT MODELLED, AND IT IS NOT A DETAIL
+--------------------------------------------
+AoS_REWORK.md's own "Open" list leaves the TURN LOOP and the THREATS
+undecided, along with whether dice return at end of turn, the payload
+ratchet's trigger, and every Assembly effect's cost in successes.  There
+are NO THREATS HERE.  A reverse tower defense with nothing to defend
+against is only the allocation half of the design, so EVERY FINALE FIGURE
+BELOW IS AN UPPER BOUND.  Dice return each turn, which is the optimistic
+end of the one open question that could be parameterised; nothing is
+spent, so the pool never erodes.  Do not read these numbers as the
+finale's difficulty.  Read them as the difficulty of its allocation.
+
+VALIDATED AGAINST THE PUBLISHED TABLE, AND IT FOUND TWO THINGS
+--------------------------------------------------------------
+The prototype behind AoS_REWORK.md's finale table is not in the tree, so
+the only way to know this models the same game was to reproduce it.  At
+40,000 trials a cell, base 5, one Assembly a mission:
+
+    missions raised   mine N=2   published   diff
+       6       0        88.5%      87.5%     +1.0
+       6       4        21.4%      58.6%    -37.2
+       9       0        97.8%      68.4%    +29.4
+
+Row one reproduces to within a point, so the core mechanic is the same
+thing.  The other two rows split two ways and each named a real
+difference:
+
+  1. THE RAISE IS +1 A CARD IN THAT TABLE, not the +2 cap.  Re-run at +1,
+     the 6-missions-4-raised row reads 85.3 / 58.3 / 25.3 against the
+     published 85.5 / 58.6 / 25.7 - a match to within 0.4.  The code is
+     right either way: the spec says "+1 per Overheat card, to a maximum
+     of +2" and that is what it implements.  The table simply happened to
+     be a one-card raise.
+
+  2. *** THE TABLE HELD CAPACITY FIXED WHILE VARYING THE MISSION COUNT,
+     WHICH THE REAL CARDS CANNOT DO. ***  Measured three ways:
+
+         6 missions on the cap-6 backs that give them    88.5%
+         9 missions, capacity held at those cap-6 backs  70.0%   <- the table
+         9 missions on the cap-8/7/7 backs that give them 97.7%  <- the game
+
+     The middle row reproduces the published 68.4%.  The bottom row is
+     what the cards actually do.  In the real game nine missions means
+     three THREE-element backs, and three-element backs carry caps 8/7/7
+     where two-element backs carry 6/6/6.  The extra capacity more than
+     pays for the extra missions.
+
+SO THE ALLOWANCE'S CENTRAL JUSTIFICATION FAILS
+----------------------------------------------
+AoS_REWORK.md says, of the allowance replacing an accumulating points
+total: "The allowance fix is confirmed numerically: at every allowance and
+every raise count, nine missions is harder than six.  68.4% against 87.5%
+at N=2 clean.  Three-element backs are the hard pick again, so the flat
+fronts go on concealing a penalty exactly as they were built to."
+
+MEASURED ON THE REAL BACKS IT IS THE OTHER WAY ROUND: nine missions reads
+97.7% against six missions' 88.5% at N=2.  Three-element backs are the
+EASY pick, by nine points.
+
+The allowance inverts the element count exactly as the points total it
+replaced did, by a different route.  The points total failed because more
+missions against a fixed total made each mission worth less; the allowance
+fails because more missions arrive carrying more capacity.  Item 10's
+reasoning - that this "preserves what the element count already means" -
+does not hold, and with it goes the argument that the flat fronts still
+conceal a penalty.  Retiring the look-alike pairs on 2026-12-15 was worth
++1.76 to a player who reads the fronts; under this finale that edge points
+the other way.
+
+This is the one finding here that does not depend on the missing threats.
+It is a statement about capacity against mission count, and threats would
+have to be systematically crueller to three-element trios to reverse it.
+
+THE ALLOWANCE IS A REAL SECOND AXIS, AND A COARSE ONE
+-----------------------------------------------------
+Finale win rate in real games, by allowance, at the re-cut construction
+ladder - 3,600 games a rung:
+
+    allowance    Easy  Standard   Hard  Nobulous    mean
+        0       50.5%    47.7%   45.5%   44.8%     ~47%
+        1       83.3%    78.9%   80.1%   75.5%     ~79%
+        2       95.7%    93.6%   94.0%   90.3%     ~93%
+        3       98.7%    98.1%   98.0%   97.6%     ~98%
+
+AoS_REWORK.md's affordable band is 75-85% and it expected N=2 to land
+there.  N=2 measures ~93%: still a formality, because the real backs are
+easier than the cap-6 assumption behind that estimate.  *** N=1 IS THE
+DESIGN POINT ***, at 75-85% exactly.
+
+And the axis is COARSE: its steps are 47 / 79 / 93 / 98, so the gap
+between N=0 and N=1 is 32 points and there is no setting between them.
+Equal phases at Standard want sqrt(0.481) = 69.4% a phase; no integer
+allowance can be set to 69%.  That is a property of the dial, not of this
+measurement.
+
+THE TWO-AXIS LADDER, PLACED
+---------------------------
+Ranked on one shared seed, then PLACED on three seeds it had never seen -
+13 / 307 / 613, 6,000 games a rung, allowance 1 at every rung, HP 2 as
+printed, three_element_hard() + three_element_spec(dots=None):
+
+    rung      (R,S,U,V)   WIN   target   off   REACH  finale  perTech
+    Easy      (8,4,2,0)  71.0%   71.0   +0.0  85.0%   83.5%   3.0-5.3
+    Standard  (0,6,7,1)  49.2%   48.1   +1.1  59.6%   82.5%   7.5-8.5
+    Hard      (1,4,6,3)  37.4%   36.2   +1.2  47.0%   79.6%   7.7-9.4
+    Nobulous  (0,3,4,7)  18.4%   17.7   +0.7  23.6%   78.2%   6.4-7.7
+
+                              |off|  shape  floor   span
+    two-axis, finale live      0.75   1.70   0.70   52.6
+    one-axis, 96% formality    1.10   6.90   0.00   55.2
+    shipped AoS                3.75  11.30  11.30   42.0
+
+*** THE BEST LADDER MEASURED IN THIS PROJECT *** on level and shape - the
+hero's own, for comparison, is |off| 3.3 / shape 5.3 / floor 0.9.
+
+TWO PROPERTIES WORTH HAVING
+---------------------------
+  * NOBULOUS IS THE PRINTED MIX.  (0,3,4,7) is what the deck already deals
+    at that rung; it lands at +0.7 with no change at all.
+  * THE FINALE GRADES BY ITSELF - 83.5 / 82.5 / 79.6 / 78.2 - with the
+    allowance held at 1 on every rung.  Nothing in the finale is tuned per
+    rung; the Overheat pile construction accrues does it, running 0.40 /
+    0.76 / 1.09 / 1.96 cards from Easy to Nobulous.  Both phases now grade
+    on one dial each.
+
+WHAT IS STILL WRONG WITH IT
+---------------------------
+  * THE PHASES ARE NOT EQUAL.  At Standard, construction 59.2% and finale
+    82.5% against the 69.4% each that a 48.1% rung wants.  Construction is
+    still the harder phase and the finale still the kinder one.  This is
+    much closer than the 46% / 96% it replaces, but "two phases equally
+    hard" is not achieved, and the allowance cannot be set to achieve it.
+  * THE 47% BAND FLOOR IS TOUCHED AGAIN.  AoS_REWORK.md asks for the
+    per-Technician spread and not just the mean, because AoS has already
+    lost one Technician to that floor.  At Standard the weakest Technician
+    reads 44.2 / 46.5 / 47.8 across the three seeds - so on one seed in
+    three a Technician sits BELOW 47%, and the spread is 7.5-8.5 points.
+    The mean is comfortable and one Technician is not.
+  * AND THE WHOLE FINALE IS AN UPPER BOUND until the threats exist.
+
+HARNESS NOTES
+-------------
+Scripts: aosfinval.py (the validation), aosfindiag.py (the two
+divergences), aosfingame.py (the allowance curve in game), aostwoaxis.py
+(the rank), aostwoplace.py (the placement).  The shipped model is
+untouched by all of it - FINALE_MODE is still "stages" at import and
+aos.run("Standard", 3000, seed=20, tech="architect") still returns
+0.5273333333333333, as it did before the finale was written.

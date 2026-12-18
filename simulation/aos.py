@@ -35,7 +35,7 @@ import collections
 import itertools
 import random
 
-from dice import COLORS, EV, FACES, policy_value, roll
+from dice import COLORS, EV, FACES, best_first, policy_value, roll
 
 # ASSEMBLIES (2026-11-24), replacing the eight standalone Advanced
 # Programs. One card, two faces, two different jobs: the front is the
@@ -490,7 +490,52 @@ FINALE_REQ_FAILS_STAGE = True
 # covers nine elements instead of three covering two or three, which is
 # the reverse. Weigh the measured figure knowing both moved.
 FINALE_MODE = "stages"
-FINALE_MODES = ("stages", "monster")
+FINALE_MODES = ("stages", "monster", "missions")
+
+# ---------------------------------------------------------------------
+# THE REWORKED FINALE - reverse tower defense, FINALE_MODE "missions".
+#
+# Modelled 2026-12-17 on Jon's call. rules/AoS_REWORK.md specifies it from
+# item 6 to item 10; what follows implements exactly that, and every
+# number here is READ OFF THE PRINTED BACKS rather than invented:
+#
+#   * The three built Assembly BACKS are the board. Each back element is a
+#     SLOT: its number is how many dice FIT, not a total to beat, and its
+#     colour dot still demands one die of that colour IN THAT SLOT. Red
+#     satisfies no dot. Trio capacity is 18-22 against a 17-die pool, so
+#     the allocation binds - which is the whole point of the rework.
+#   * MISSIONS equal the element count across the three backs, 6 to 9.
+#     Five backs carry two elements and four carry three.
+#   * Scoring is binary and the rung sets a FAILURE ALLOWANCE.
+#   * Overheat cards raise the NEXT mission's Target, +1 each to a cap of
+#     +2. The pile is whatever construction accrued, which is the link the
+#     standalone prototype behind AoS_REWORK.md's table could not have.
+#
+# WHAT IS NOT SPECIFIED, and is therefore a dial here rather than a guess
+# written into the code: the turn loop and the threats. AoS_REWORK.md's
+# own "Open" list says the turn loop, whether dice return, the payload
+# ratchet and the Assembly effect costs all still need deciding. THERE
+# ARE NO THREATS IN THIS MODEL, so every figure it produces is an UPPER
+# BOUND on the finale - a tower defense with no towers to manage.
+FINALE_MISSION_TARGET = 5      # "At base 5", AoS_REWORK.md
+FINALE_MISSION_RAISE_CAP = 2   # "+1 per Overheat card, to a maximum of +2"
+FINALE_ALLOWANCE = 2           # missions the rung forgives; the second axis
+# WHO FUNDS A MISSION, the one open question the table above turns on:
+#   "one"  a single Assembly funds each mission - 7 missions, 7 turns, and
+#          the binding constraint is that Assembly's own 6-8 capacity.
+#   "all"  all three Assemblies may pour into the mission in front of them,
+#          so the constraint is the 18-22 trio capacity against 17 dice.
+# AoS_REWORK.md's table says "one Assembly a mission" and its scale note
+# says "a seven-turn finale", which agree only under "one". Both are
+# measured; see the validation against that table in aosfin.txt.
+FINALE_MISSION_FUND = "one"
+FINALE_MISSION_FUNDS = ("one", "all")
+# "Whether dice return at end of turn" is open. True is the tower-defense
+# shape AoS already prints ("allocating dice is not spending them"), where
+# the pool erodes from threats rather than from use - and with no threats
+# modelled that makes the pool effectively infinite, which is the
+# optimistic end of the open question.
+FINALE_DICE_RETURN = True
 
 # HOW A MONSTER'S TARGETS COME OFF THE PRINTED BACKS. "printed" sums to
 # 18-22 against a pool worth 13.17 expected successes, so it is scored for
@@ -3731,6 +3776,88 @@ class Game(object):
             self.oh_exhausted = True
             self.hp = 0
 
+    def _finale_slots(self, pid):
+        """One Assembly back as (capacity, required colour) slots."""
+        caps = PROGRAM_TARGETS["Advanced"]["back"][pid]
+        dots = PROGRAM_REQS["Advanced"][pid][:len(caps)]
+        return list(zip(caps, dots))
+
+    def _finale_allocate(self, pids, pool):
+        """Place dice from `pool` into those Assemblies' slots, best first.
+
+        Returns the colours placed. A dotted slot needs one die of its own
+        colour before anything else may go in it; a colour the pool cannot
+        cover leaves that slot UNFILLABLE, which AoS_REWORK.md asks for
+        explicitly - "a disadvantage, not a dead game" - and which is what
+        retires the required-colour shortfall that fails a whole stage in
+        the shipped finale.
+        """
+        free = list(pool)
+        placed = []
+        slots = [sl for pid in pids for sl in self._finale_slots(pid)]
+        room = []
+        for cap, dot in slots:
+            if dot:
+                if dot in free:
+                    free.remove(dot)
+                    placed.append(dot)
+                    room.append(cap - 1)
+                else:
+                    room.append(0)       # cannot cover the dot, cannot fill
+            else:
+                room.append(cap)
+        # Capacity binds, dice are not spent, so fill every remaining space
+        # with the strongest dice left. Red counts here: it satisfies no dot
+        # but it is the best die in the bag.
+        spaces = sum(room)
+        if spaces > 0 and free:
+            placed += best_first(free)[:spaces]
+        return placed
+
+    def _finale_missions(self, adv):
+        """THE REWORKED FINALE. See FINALE_MODE "missions" above.
+
+        Returns True if the trio completed all but FINALE_ALLOWANCE of its
+        missions with Health left.
+        """
+        assert FINALE_MISSION_FUND in FINALE_MISSION_FUNDS, FINALE_MISSION_FUND
+        # The mission deck: one mission per ELEMENT across the three backs,
+        # and the Overheat cards construction accrued shuffled through it.
+        missions = sum(len(PROGRAM_TARGETS["Advanced"]["back"][p]) for p in adv)
+        deck = [True] * missions + [False] * self.overheat_cards
+        self.rng.shuffle(deck)
+        pool = list(self.available)
+        failed = 0
+        raises = 0
+        for card in deck:
+            if not card:
+                # "keep revealing until a mission appears"; the rise waits
+                # on that mission and is capped when it arrives.
+                raises += 1
+                continue
+            need = FINALE_MISSION_TARGET + min(raises, FINALE_MISSION_RAISE_CAP)
+            raises = 0
+            if FINALE_MISSION_FUND == "all":
+                fund = list(adv)
+            else:
+                # One Assembly a mission, and the player picks the one that
+                # can actually pay: capacity it can fill, dots included.
+                fund = [max(adv, key=lambda p: len(
+                    self._finale_allocate([p], pool)))]
+            dice = self._finale_allocate(fund, pool)
+            got = sum(roll(c, self.rng) for c in dice)
+            if got < need:
+                failed += 1
+                if failed > FINALE_ALLOWANCE:
+                    return False
+            if not FINALE_DICE_RETURN:
+                for c in dice:
+                    if c in pool:
+                        pool.remove(c)
+        self.finale_failed = failed
+        self.advanced_done = len(adv)
+        return self.hp > 0 and failed <= FINALE_ALLOWANCE
+
     def play(self):
         guard = 0
         while self.hp > 0 and guard < 200:
@@ -3903,6 +4030,8 @@ class Game(object):
             # Every exhausted die comes back before the Assemblies turn.
             self.available += self.exhausted
             self.exhausted = []
+        if FINALE_MODE == "missions":
+            return self._finale_missions(adv)
         if FINALE_MODE == "monster":
             assert FINALE_MODE in FINALE_MODES, FINALE_MODE
             assert FINALE_TARGETS in FINALE_TARGET_MODES, FINALE_TARGETS

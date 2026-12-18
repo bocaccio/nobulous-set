@@ -1,3 +1,34 @@
+2026-12-17  NO RULE CHANGED, AND THE REWORKED FINALE IS NOW MODELLED
+  Still nothing printed.  aos.FINALE_MODE "missions" implements the
+  reverse-tower-defense finale that rules/AoS_REWORK.md specifies in items
+  6 to 10 - the three built Assembly BACKS as the board, each element a
+  slot whose number is how many dice FIT, one mission per element, binary
+  scoring, and the rung setting a failure allowance.  THERE ARE NO THREATS
+  IN IT, because the turn loop and the threats are still on that file's own
+  Open list, so every finale figure is an UPPER BOUND.
+  Validating it against that file's published finale table found an error
+  in the table: it varied the mission count while HOLDING CAPACITY FIXED,
+  which the real cards cannot do.  Nine missions means three THREE-element
+  backs, which carry caps 8/7/7 where two-element backs carry 6/6/6.
+  Measured on the real backs, nine missions reads 97.7% against six
+  missions' 88.5% - so THREE-ELEMENT BACKS ARE THE EASY PICK, by nine
+  points, and the allowance inverts the element count exactly as the points
+  total it replaced did.  Item 10's claim that the allowance "preserves
+  what the element count already means" is marked wrong in place, and with
+  it the argument that the flat fronts still conceal a penalty.
+  The allowance is otherwise a real second axis: the finale measures
+  ~47 / ~79 / ~93 / ~98% at allowance 0 / 1 / 2 / 3.  The file expected
+  N=2 to sit in its 75-85% affordable band; N=2 measures ~93% and N=1 is
+  the design point.  At allowance 1 the two-axis ladder (8,4,2,0) /
+  (0,6,7,1) / (1,4,6,3) / (0,3,4,7) places at 71.0 / 49.2 / 37.4 / 18.4 for
+  |off| 0.75 and shape 1.70 - the best ladder measured in this project -
+  with Nobulous on the mix it already prints and the finale grading 83.5 /
+  82.5 / 79.6 / 78.2 off the Overheat pile alone.
+  Not achieved: the phases are still unequal (59.2% against 82.5% at
+  Standard, where 69.4% each is wanted) and the allowance is too coarse to
+  fix it, and at Standard the weakest Technician reads 44.2-47.8%, so the
+  47% band floor is touched again.  See simulation/aosfinale.txt.
+
 2026-12-17  NO RULE CHANGED, AND THE AoS REWORK'S CLASS ORDER WAS WRONG
   Still nothing printed.  The AoS rework - which is NOT the shipped game
   and lives in rules/AoS_REWORK.md - had its Hard rung 17.5 points under
