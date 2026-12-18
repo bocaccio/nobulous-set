@@ -2566,24 +2566,24 @@ BAG_DRAW = "random"
 # harder Tyrant, because the colour the Rats run short of is rarely the
 # strongest one. "printed" is the book; "best_colour" restores every
 # figure published before that date.
-# AND THE POOL IT CARVES FROM MOVED ON 2026-12-16. rules/bat.html step 3 now
-# sweeps the Rats' dice "into two piles (available dice and exhausted dice),
-# excluding banished dice" and takes the Tyrant's six out of the AVAILABLE
-# one, falling back to the exhausted pile and then, through BAG_SHORTAGE
-# below, to the banished set. batrev took any unbanished die until that day,
-# so the BOOK was the owner that changed and this followed it.
-#   MEASURED FIRST: -2.3 / -1.4 / +1.3 / -1.8 on the great third at 9,000
-# games a rung, the sign flipping at Hard, which made it the weaker of the
-# two R55 readings even before the control. DO NOT QUOTE 1.1 POINTS AS ITS
-# COST - the 20,000-game control the same day puts this dial and
-# BORROW_TIERS TOGETHER at 1.05, so this row was high too, and nothing has
-# measured the halves apart at a sample that could tell them apart. See
-# simulation/batpeg_r55.txt. "any" restores the combined-pool carve every
-# BAT figure before 2026-12-16 was measured through.
-BAG_SOURCE = "available"              # "available" | "any"
-
-
-BAG_SHORTAGE = "printed"
+# AND THE POOL IT CARVES FROM MOVED ON 2026-12-16. rules/bat.html step 3 now
+# sweeps the Rats' dice "into two piles (available dice and exhausted dice),
+# excluding banished dice" and takes the Tyrant's six out of the AVAILABLE
+# one, falling back to the exhausted pile and then, through BAG_SHORTAGE
+# below, to the banished set. batrev took any unbanished die until that day,
+# so the BOOK was the owner that changed and this followed it.
+#   MEASURED FIRST: -2.3 / -1.4 / +1.3 / -1.8 on the great third at 9,000
+# games a rung, the sign flipping at Hard, which made it the weaker of the
+# two R55 readings even before the control. DO NOT QUOTE 1.1 POINTS AS ITS
+# COST - the 20,000-game control the same day puts this dial and
+# BORROW_TIERS TOGETHER at 1.05, so this row was high too, and nothing has
+# measured the halves apart at a sample that could tell them apart. See
+# simulation/batpeg_r55.txt. "any" restores the combined-pool carve every
+# BAT figure before 2026-12-16 was measured through.
+BAG_SOURCE = "available"              # "available" | "any"
+
+
+BAG_SHORTAGE = "printed"
 
 ROUND_GUARD = 300          # genuine stalls are reported, not won or lost
 # THE PASS THRESHOLD, and NOT a commitment size: the battle asks
@@ -2888,7 +2888,7 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 # that beats it on BOTH measures on BOTH streams - Wake-Up 3 plus all eight
 # Specimens at every rung, |off| 1.5 and shape 4.3 against 2.1 and 5.1. It
 # was REFUSED on 2026-12-02, and not for want of evidence:
-#     shipped NAP                   |off| 4.2   shape 12.7  floor 9.9
+#     shipped NAP                   |off| 4.2   shape 12.7  floor 9.9
 
 #       (NAP re-measured 2026-12-10, the colour rule's gate lifting
 #        on stored progress: |off| 2.1 -> 2.6 and shape 8.4 -> 10.0,
@@ -2896,7 +2896,7 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        both measures, so the refusal rests on an easier comparison
 #        than it did and not a harder one. AoS is still the tighter
 #        of the two and the sentence below is written against it.)
-#     shipped AoS                   |off| 3.8   shape 11.3  floor 11.3
+#     shipped AoS                   |off| 3.8   shape 11.3  floor 11.3
 
 #       (AoS re-measured 2026-12-09, flat fronts and a finale that
 #        forgives two: |off| 2.1 -> 1.9, and it left its floor, which
@@ -2933,7 +2933,7 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 #        colours do feed the model, so that grid could have moved and
 #        did not: every rung landed within 0.1. The hero's shape margin
 #        is 3.0 points now and the refusal is unchanged.)
-#     hero, as it ships             |off| 3.3   shape 5.3   floor 0.9
+#     hero, as it ships             |off| 3.3   shape 5.3   floor 0.9
 #   ALL NINE FIGURES ABOVE HAVE BEEN RE-READ TWICE, ON 2026-12-16 AND
 # 2026-12-17, EACH TIME BECAUSE JON RE-PLACED THE TARGET. NOTHING WAS
 # RE-MEASURED EITHER TIME and all three ladders are where they were; see
@@ -2964,22 +2964,22 @@ PROTO_HERO_SPECIMENS_IN_POOL = {"Easy": 7, "Standard": 7, "Hard": 7,
 # 0.5, and all three ladders sit mostly ABOVE the target, so raising it
 # closes the gap. A flat lift preserves the span - 53.2 -> 53.3 - and the
 # steps sum to the span, so the floors moved a tenth. That is what
-# distinguishes it from the 2026-12-16 move, which changed both at once.
-#   AND THE REFUSAL'S OWN PREMISE INVERTED ON LEVEL. The sentence this
-# table was built to support is "the hero beats BOTH shipped families on
-# BOTH measures", and on level it now beats only one: 4.7 against NAP's 5.0
-# but BEHIND AoS's 4.5. THE REFUSAL STILL STANDS, because it was recorded as
-# resting on SHAPE - see the AoS block above, where the margin was
-# deliberately moved onto shape when the level margin fell to 0.15 on
-# 2026-12-15 - and on shape the hero's 3.1 still beats 7.3 and 11.1 by a
-# wide margin. But the level half of the argument is gone, so do not quote
-# it, and if the refusal is ever re-opened it has to be re-argued on shape
-# alone or re-measured outright.
-#   THESE THREE FIGURES SAY NOTHING ABOUT WHETHER THE RE-PEG WAS RIGHT.
-# They all got worse because the peg moved, which is what re-placing a
-# target does to everything measured against it; whether NAP and AoS come
-# down to BAT or BAT goes back up to them is the open call, and peg.py's
-# BAT block carries it.
+# distinguishes it from the 2026-12-16 move, which changed both at once.
+#   AND THE REFUSAL'S OWN PREMISE INVERTED ON LEVEL. The sentence this
+# table was built to support is "the hero beats BOTH shipped families on
+# BOTH measures", and on level it now beats only one: 4.7 against NAP's 5.0
+# but BEHIND AoS's 4.5. THE REFUSAL STILL STANDS, because it was recorded as
+# resting on SHAPE - see the AoS block above, where the margin was
+# deliberately moved onto shape when the level margin fell to 0.15 on
+# 2026-12-15 - and on shape the hero's 3.1 still beats 7.3 and 11.1 by a
+# wide margin. But the level half of the argument is gone, so do not quote
+# it, and if the refusal is ever re-opened it has to be re-argued on shape
+# alone or re-measured outright.
+#   THESE THREE FIGURES SAY NOTHING ABOUT WHETHER THE RE-PEG WAS RIGHT.
+# They all got worse because the peg moved, which is what re-placing a
+# target does to everything measured against it; whether NAP and AoS come
+# down to BAT or BAT goes back up to them is the open call, and peg.py's
+# BAT block carries it.
 
 # The hero was ALREADY at family standard when the arm was refused - 2.1 at
 # shape 5.1, the row this table carried until 2026-12-03, and better shaped
@@ -3317,43 +3317,43 @@ PRE_FLAT_TARGETS = [2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4,
 # is the printed table, 0-3 grafts any colour and 4 or more no Purple;
 # "four" is one colour lost per band. bat.BORROWABLE holds the printed
 # one, so the dial carries the old rows here rather than there.
-BORROW_STEPS = "two"                  # "two" | "four"
-# ----------------------------------------------------------------- R55
-# THE BOOK'S THIRD BORROW TIER, 2026-12-16. rules/bat.html printed a
-# two-row table - 0-3 any colour, 4 or more no Purple - and Jon's
-# revision made it three: 0-3 any colour, 4 or 5 no Purple, 6 OR MORE
-# GREEN OR YELLOW ONLY. borrow_row() already bands 6+ into row 3, so the
-# new row needs no new band, only new colours in the one the model
-# already looks up there.
-#   "two" IS EVERY BAT FIGURE IN THIS REPOSITORY. The third tier is a
-# nerf and BAT is the peg NAP and AoS are measured against, so this ships
-# at the table the ladder was placed through until a measured number says
-# otherwise.
-#   AND READ rules/bat.html's OWN COMMENT BEFORE TURNING IT ON. The
-# four-band table was cut to two on 2026-12-14 (R53) for exactly this
-# shape: "the late rows allowed Green or Yellow alone, and those are the
-# colours a Rat does not have available, since recovery takes the strong
-# ones back first. Borrowing was therefore unavailable through the whole
-# back half of a lab, which is exactly where the Rats want it." The
-# Prototyrant finishes the lab holding six to eight grafts, so row 3 is
-# where most of every game's borrowing happens, and Green-or-Yellow-only
-# is the row that was measured dead. This dial exists to price that
-# again rather than to argue it.
-#   ADOPTED 2026-12-16, after measuring: -1.8 / -1.8 / -0.6 / -0.9 on the
-# great third at 9,000 games a rung, with borrowing down from 1.67 to 1.47 a
-# game, which is how the dial was shown to reach the mechanism at all. The
-# sign held on all four rungs, and bat.BORROWABLE now carries the printed
-# three-tier table. "two" restores the two-tier reading every BAT figure
-# before this date was measured through, by putting Blue back in row 3.
-#   DO NOT QUOTE 1.3 POINTS AS ITS COST. That was the mean of the row above
-# and the row was inside its own noise: the 20,000-game control run the same
-# day puts THIS DIAL AND BAG_SOURCE TOGETHER at 1.05 points, less than
-# either looked worth alone, and nothing has measured the halves at a sample
-# that could tell them apart. See simulation/batpeg_r55.txt.
-
-BORROW_TIERS = "three"                # "three" | "two"
-PRE_THIRD_TIER_ROW = ["blue", "green", "yellow"]
-
+BORROW_STEPS = "two"                  # "two" | "four"
+# ----------------------------------------------------------------- R55
+# THE BOOK'S THIRD BORROW TIER, 2026-12-16. rules/bat.html printed a
+# two-row table - 0-3 any colour, 4 or more no Purple - and Jon's
+# revision made it three: 0-3 any colour, 4 or 5 no Purple, 6 OR MORE
+# GREEN OR YELLOW ONLY. borrow_row() already bands 6+ into row 3, so the
+# new row needs no new band, only new colours in the one the model
+# already looks up there.
+#   "two" IS EVERY BAT FIGURE IN THIS REPOSITORY. The third tier is a
+# nerf and BAT is the peg NAP and AoS are measured against, so this ships
+# at the table the ladder was placed through until a measured number says
+# otherwise.
+#   AND READ rules/bat.html's OWN COMMENT BEFORE TURNING IT ON. The
+# four-band table was cut to two on 2026-12-14 (R53) for exactly this
+# shape: "the late rows allowed Green or Yellow alone, and those are the
+# colours a Rat does not have available, since recovery takes the strong
+# ones back first. Borrowing was therefore unavailable through the whole
+# back half of a lab, which is exactly where the Rats want it." The
+# Prototyrant finishes the lab holding six to eight grafts, so row 3 is
+# where most of every game's borrowing happens, and Green-or-Yellow-only
+# is the row that was measured dead. This dial exists to price that
+# again rather than to argue it.
+#   ADOPTED 2026-12-16, after measuring: -1.8 / -1.8 / -0.6 / -0.9 on the
+# great third at 9,000 games a rung, with borrowing down from 1.67 to 1.47 a
+# game, which is how the dial was shown to reach the mechanism at all. The
+# sign held on all four rungs, and bat.BORROWABLE now carries the printed
+# three-tier table. "two" restores the two-tier reading every BAT figure
+# before this date was measured through, by putting Blue back in row 3.
+#   DO NOT QUOTE 1.3 POINTS AS ITS COST. That was the mean of the row above
+# and the row was inside its own noise: the 20,000-game control run the same
+# day puts THIS DIAL AND BAG_SOURCE TOGETHER at 1.05 points, less than
+# either looked worth alone, and nothing has measured the halves at a sample
+# that could tell them apart. See simulation/batpeg_r55.txt.
+
+BORROW_TIERS = "three"                # "three" | "two"
+PRE_THIRD_TIER_ROW = ["blue", "green", "yellow"]
+
 
 PRE_TWO_STEP = {0: ["purple", "blue", "green", "yellow"],
                 1: ["blue", "green", "yellow"],

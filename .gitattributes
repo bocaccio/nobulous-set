@@ -10,7 +10,19 @@
 #
 # Do not rely on sniffing for a binary type. Name it.
 
+# AND THE SAME TRAP BIT A SOURCE FILE FROM THE OTHER SIDE, 2026-12-18.
+# simulation/batrev.py went into the repository with CRLF on all 6,142 lines
+# where it had been pure LF, because an edit left 74 DOUBLED carriage returns
+# (\r\r\n) in a comment block - and a lone CR makes Git call a file binary, so
+# it stopped normalising on commit and stopped producing readable diffs. One
+# commit showed 12,197 changed lines against 182 insertions of real content.
+# Naming the text types fixes the cause: checkout now writes LF, so an edit
+# that assumes LF is right instead of being half right.
+
+*.py   text eol=lf
 *.pdf  binary
 *.png  binary
 *.ttf  binary
 *.docx binary
+*.jpg  binary
+*.xcf  binary
