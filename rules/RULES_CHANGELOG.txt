@@ -1,3 +1,40 @@
+2026-12-17  NO RULE CHANGED, AND DROPPING THE PROGRESS TRACK IS WHAT
+            KILLED THE FINALE'S DECISION
+  Still nothing printed.  The previous entry found that the threats make no
+  decision because the mission is funded by ONE Assembly and the line by the
+  OTHER TWO - different dice, one legal answer.  So the fix it named was
+  tested: FINALE_MISSION_FUND "all" plus FINALE_COMMIT_MARGIN, which commits
+  the fewest Assemblies that clear the Target by a margin and leaves the
+  rest to hold the line, so the SAME dice serve either purpose.
+  AT TARGET 5 THE MARGIN IS A PLATEAU AND A CLIFF - flat from -3.0 to +0.5
+  inside the noise, then a collapse - and the committed count never leaves
+  1.05-1.19.  "All" collapses back into "one", because at base 5 one
+  Assembly already clears a mission at 70-93%.  THE FUNDING RULE WAS NOT THE
+  BLOCKER.  AoS_REWORK.md's rejection of Target 6 and 7 - "the mission needs
+  two Assemblies, which leaves one for everything else" - was reasoned from
+  a finale with no threats, and is marked in place: with threats the
+  leftover Assembly has the line, so that is the trade and not the defect.
+  At Target 6 and 7 the curve finally bends.  Target 7 at rate 2 / clear 3
+  peaks at margin -1.0, 21.0% against 15.6% both sides, committing 1.37.
+  BUT THE PEAK AND THE BAND NEVER MEET.  Across nine more arms: wherever the
+  finale sits in the 75-85% band the margin curve is MONOTONE and the
+  winning policy is to let every threat through; wherever holding the line
+  is worth doing the finale has already collapsed to 21-34%.  A failed
+  mission costs one of three permitted failures and an activation costs
+  three dice of which two return, so for the line to compete an activation
+  must be worth a MISSION - and that makes the 1-6 of them a game lethal,
+  as the Health arms showed at 70-97% deaths.  Both quantities are small
+  integers, so there is nothing in between.
+  THE REAL BLOCKER IS THAT THE FINALE HAS ONE LOSS CONDITION: too many
+  failed missions, which threats reach only indirectly through dice.  Every
+  threat dial is an adjustment to a second-order term.  AoS_REWORK.md's own
+  note called dropping the progress track "thinner"; measured, the cost is
+  that THE THREATS CANNOT MATTER, because the track was a second loss
+  condition that threats fed directly.  For "progress, or hold the line" to
+  describe this game, threats need a loss condition of their own - a payload
+  they advance on that ends the game by itself.  That is a design decision
+  and not a dial.  See simulation/aosthreat.txt.
+
 2026-12-17  NO RULE CHANGED, AND THE FINALE'S THREATS DO NOT MAKE A CHOICE
   Still nothing printed.  The threat system rules/AoS_REWORK.md left on its
   Open list is designed, implemented as aos.FINALE_THREATS and five dials,

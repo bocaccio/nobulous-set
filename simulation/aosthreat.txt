@@ -129,3 +129,98 @@ aos.run("Standard", 3000, seed=20, tech="architect") still returns
 0.5273333333333333.  FINALE_THREAT_RECOVERY is deliberately NOT named
 FINALE_RECOVERY: that dial exists already, means recovery between the
 staged finale's stages, and shadowing it tripped its own assert.
+
+
+==========================================================================
+FUNDING A MISSION FROM MORE THAN ONE ASSEMBLY - TESTED 2026-12-17
+==========================================================================
+
+The structural finding above said the trade becomes real only when THE
+SAME DICE could serve either purpose.  FINALE_MISSION_FUND "all" plus
+FINALE_COMMIT_MARGIN does exactly that: the player commits the FEWEST
+Assemblies whose expected successes clear the Target by the margin, and
+whatever is left holds the line, so a second Assembly on the mission is
+paid for out of the defense.  Shaped after batrev.COMMIT_MARGIN and read
+the same way round.
+
+THE TEST was whether the margin has an INTERIOR OPTIMUM.  A best value in
+the middle means the trade is real and mis-setting it costs something; a
+monotone curve means one extreme dominates and there is still no choice.
+
+AT TARGET 5 IT IS A PLATEAU AND A CLIFF
+---------------------------------------
+Standard (0,6,7,1), rate 2 / clear 3 / bite 3 / rec 2 / fuse 2 / chip,
+2,400 games a cell:
+
+    margin   -3.0  -2.5  -2.0  -1.5  -1.0  -0.5   0.0   0.5   1.0   2.0
+    WIN     50.8  51.8  51.4  52.0  52.5  52.2  52.4  52.9  50.9  34.0
+    commit   1.05  1.05  1.06  1.06  1.07  1.09  1.12  1.19  1.37  1.98
+
+Flat from -3.0 to +0.5 inside the +-1.0 the sample carries, then a cliff.
+AND THE COMMITTED COUNT IS STUCK AT 1.05-1.19 ACROSS THE WHOLE PLATEAU:
+"all" collapses back into "one", because at base 5 ONE Assembly already
+clears a mission at 70-93% on AoS_REWORK.md's own table, so a second is
+never worth buying.  The funding rule was not the blocker.  The TARGET is.
+
+AND THE TARGET'S REJECTION WAS REASONED FROM A FINALE WITH NO THREATS
+--------------------------------------------------------------------
+AoS_REWORK.md rejects 6 and 7 thus: "At 6 the worst back is 43.7% and the
+mission NEEDS TWO ASSEMBLIES, which leaves one for everything else."  That
+is only a defect while the leftover Assembly has nothing to do.  With
+threats it has the line - so "needs two and leaves one for everything
+else" is the trade, not the defect, and the rejection does not carry.
+
+At Target 7, rate 2 / clear 3, the margin curve finally bends: 15.1 /
+15.6 / 21.0 / 15.6 / 8.1 across -3.0 / -2.0 / -1.0 / 0.0 / +0.5, a 5.4
+point peak over both neighbours with committed 1.37 - both answers in use.
+Target 6 peaks too, at +0.5, by about 3 points.
+
+*** AND THAT IS WHERE IT STOPS, BECAUSE THE PEAK AND THE BAND NEVER MEET ***
+---------------------------------------------------------------------------
+Nine more arms, Target 6 and 7 against rate 1-2 and clear 2-5, margin
+re-swept inside each.  Every one behaves the same way:
+
+  * WHENEVER THE FINALE IS IN THE 75-85% BAND, the margin curve is
+    MONOTONE - funding the mission harder is always better and the line is
+    worth abandoning.  Target 6 / rate 1 / clear 3 runs 43.6 / 43.9 / 46.8
+    / 51.0 / 52.6 / 54.9 from margin -2.0 to +1.0, and its best cell
+    commits 1.76 Assemblies while clearing 41% of threats and taking 2.65
+    activations.  The winning policy IS to let them through.
+  * WHENEVER HOLDING THE LINE IS WORTH DOING, the finale has already
+    collapsed.  Target 6 / rate 2 / clear 5 peaks at margin 0.0 - 21.2
+    against 17.7 and 12.2 either side - at a finale of 34.2%.
+    Target 7 / rate 2 / clear 3 peaks at 21.0% win, finale 34.6%.
+
+WHY, AND IT IS NOT A NUMBER
+---------------------------
+A failed mission costs one of three permitted failures.  An activation
+costs three dice of which two come back.  For the line to compete, an
+activation has to be worth about a MISSION - and an activation worth a
+mission makes the 1-6 of them a game lethal, which is exactly what the
+Health arms showed at 70-97% deaths.  There is no setting between,
+because the allowance (3) and the activation count (1-6) are both small
+integers.
+
+THE REAL BLOCKER IS THAT THE FINALE HAS ONE LOSS CONDITION: too many
+failed missions.  Threats reach it only indirectly, through dice, so they
+are permanently second-order.  No rate, fuse, cost or bite changes that -
+they are all adjustments to a second-order term.
+
+*** SO THE THING THAT KILLED THE DECISION WAS DROPPING THE PROGRESS TRACK.
+*** AoS_REWORK.md's own note on the allowance says it: "an allowance is not
+a climb.  The mission deck becomes a gauntlet to survive rather than a
+track to advance along, which is thinner than the reverse-tower-defense
+sketch's 'ten mission progress'."  It called the cost THINNER.  Measured,
+the cost is that the threats cannot matter: the sketch's payload and
+progress track were a SECOND LOSS CONDITION of comparable weight, and
+threats fed it directly.  The allowance replaced the track, and with the
+track went the only thing holding the line was ever protecting.
+
+For "progress, or hold the line" to be a phrase about this game, threats
+need a loss condition of their own - a payload the threats advance on, and
+that ends the game by itself.  That is a design decision and not a dial,
+and it is the one this chain of measurements points at.
+
+HARNESS: aoscommit.py (the margin sweep at Target 5), aostarget.py (6 and
+7), aosboth.py (the nine band-and-peak arms).  The shipped model is still
+untouched - 0.5273333333333333.

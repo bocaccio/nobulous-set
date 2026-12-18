@@ -107,6 +107,13 @@ it does it.
    *What it costs: an allowance is not a climb. The mission deck becomes a
    gauntlet to survive rather than a track to advance along, which is
    thinner than the reverse-tower-defense sketch's "ten mission progress".*
+   **AND MEASURED 2026-12-17, THAT COST IS NOT THINNESS — IT IS THAT THE
+   THREATS CANNOT MATTER.** The track was a SECOND LOSS CONDITION that
+   threats fed directly. Without it the finale has one loss condition, too
+   many failed missions, which threats reach only indirectly through dice -
+   so they are permanently second-order and no rate, fuse, cost or bite
+   makes holding the line worth doing. Dropping the track removed the thing
+   the line was ever protecting.*
    *This gives the ladder a SECOND AXIS. Today AoS's entire difficulty is
    the deck mix, which only shapes construction; the Imposter finale has
    been cut on two axes since 2026-11-16. The upside is that the mix stops
@@ -404,6 +411,15 @@ free dice - each back clears 5:
 thinly fed one does not, so funding IS the decision. At 6 the worst back
 is 43.7% and the mission needs two Assemblies, which leaves one for
 everything else. At 7 only the big backs can do it alone.
+
+> **THIS WAS REASONED FROM A FINALE WITH NO THREATS, and at base 5 funding
+> is NOT the decision** — measured 2026-12-17, one Assembly suffices so
+> reliably that a commit policy allowed to use two or three still commits
+> **1.05–1.19**. "Needs two Assemblies, which leaves one for everything
+> else" is only a defect while the leftover Assembly has nothing to do;
+> with threats it has the line, so that is the trade rather than the flaw.
+> Target 6 and 7 are what give the commit margin an interior optimum at
+> all. See `simulation/aosthreat.txt`.
 
 **And the Overheat rise bites at 5 without being lethal.** +1 takes a
 typical back from 78% to 54% and +2 to 31%, so a +1 mission is a hard ask
@@ -1388,3 +1404,60 @@ The nine Assembly effects (three of which are *threat* effects, so the
 threat system is exactly what lets them be priced at last), the payload
 ratchet whose trigger was lost, and Program Rewards as one-shot abilities.
 None of them changes the structural finding; all of them move the numbers.
+
+---
+
+## Funding a mission from more than one Assembly — tested, 2026-12-17
+
+The previous section said the trade becomes real only when **the same dice
+could serve either purpose**. `FINALE_MISSION_FUND "all"` plus
+`FINALE_COMMIT_MARGIN` does that: commit the fewest Assemblies whose
+expected successes clear the Target by the margin, and whatever is left
+holds the line. Shaped after `batrev.COMMIT_MARGIN`. The test was whether
+the margin has an **interior optimum**.
+
+**At Target 5 it is a plateau and a cliff.** Standard, 2,400 a cell:
+
+| margin | −3.0 | −2.0 | −1.0 | 0.0 | +0.5 | +1.0 | +2.0 |
+|---|---|---|---|---|---|---|---|
+| win | 50.8 | 51.4 | 52.5 | 52.4 | 52.9 | 50.9 | 34.0 |
+| committed | 1.05 | 1.06 | 1.07 | 1.12 | 1.19 | 1.37 | 1.98 |
+
+Flat inside noise, then a collapse — and **the committed count never leaves
+1.05–1.19**. "All" collapses back into "one", because at base 5 one
+Assembly already clears a mission at 70–93%. **The funding rule was not the
+blocker; the Target is**, which is the correction flagged inline above.
+
+**At Target 6 and 7 the curve finally bends.** Target 7 at rate 2 / clear 3
+peaks at margin −1.0 — 21.0% against 15.6% on both sides, committing 1.37,
+so both answers get used. Target 6 peaks at +0.5 by about three points.
+
+### And that is where it stops: the peak and the band never meet
+
+Nine further arms, Target 6–7 against rate 1–2 and clear 2–5, margin
+re-swept inside each. Every one behaves the same way:
+
+- **Whenever the finale is in the 75–85% band, the margin curve is
+  monotone** — funding the mission harder is always better. Target 6 / rate
+  1 / clear 3 runs 43.6 → 54.9 from margin −2.0 to +1.0, and its best cell
+  commits 1.76 Assemblies while clearing 41% of threats and taking 2.65
+  activations. **The winning policy is to let them through.**
+- **Whenever holding the line is worth doing, the finale has collapsed.**
+  Target 6 / rate 2 / clear 5 peaks at a 34.2% finale; Target 7 / rate 2 /
+  clear 3 peaks at 21.0% win.
+
+**Why, and it is not a number.** A failed mission costs one of three
+permitted failures; an activation costs three dice of which two come back.
+For the line to compete, an activation must be worth about a mission — and
+an activation worth a mission makes the one to six of them a game lethal,
+which is what the Health arms showed at 70–97% deaths. There is nothing in
+between, because the allowance (3) and the activation count (1–6) are both
+small integers.
+
+**The real blocker is that the finale has one loss condition.** Threats
+reach it only through dice, so they are second-order by construction, and
+every threat dial is an adjustment to a second-order term. For "progress,
+or hold the line" to describe this game, **threats need a loss condition of
+their own** — a payload they advance on that ends the game by itself. That
+is a design decision, not a dial, and it is what this whole chain of
+measurements points at.

@@ -596,6 +596,28 @@ FINALE_TRIAGE_FLOOR = 13
 # LESS than mission-first (54.8% down to 47.8%), which is why it lost in
 # every arm. Chip damage makes any amount of diverted output count.
 FINALE_THREAT_CHIP = False
+# HOW MANY ASSEMBLIES THIS MISSION IS WORTH - the dial that tests whether
+# the finale holds a decision at all.
+#
+# Under FINALE_MISSION_FUND "one" the mission takes one Assembly and the
+# line takes the other two, so they draw on DIFFERENT DICE and the
+# allocation has one legal answer. Measured across ~40 arms, holding the
+# line then never beat funding the mission by more than noise. Under "all"
+# the player commits 1, 2 or 3 Assemblies to the mission and the rest hold
+# the line, so the SAME dice serve either purpose and committing a second
+# Assembly is a real sacrifice.
+#
+# FINALE_COMMIT_MARGIN is the expected successes ABOVE the mission's Target
+# that the player wants before stopping. LOW commits fewer Assemblies and
+# keeps the line strong - bolder on the mission; HIGH over-commits to the
+# mission and lets threats through. Shaped after batrev.COMMIT_MARGIN, and
+# read the same way round: the sign says what the policy LACKS, not what it
+# spends.
+#
+# THE TEST IS WHETHER THIS DIAL HAS AN INTERIOR OPTIMUM. A best value in
+# the middle means the trade is real and mis-setting it costs something. A
+# monotone curve means one extreme dominates and there is still no choice.
+FINALE_COMMIT_MARGIN = 1.0
 
 # HOW A MONSTER'S TARGETS COME OFF THE PRINTED BACKS. "printed" sums to
 # 18-22 against a pool worth 13.17 expected successes, so it is scored for
@@ -3884,9 +3906,12 @@ class Game(object):
         "spends before threats advance" is written against this order and
         is why spending comes after the advance and not before it.
 
-        ONE ASSEMBLY FUNDS THE MISSION and the other two hold the line.
-        That is the dual sink; without it the other two roll for nothing,
-        which is what made the threatless model slack.
+        WHO GETS THE DICE is FINALE_MISSION_FUND. Under "one" the mission
+        takes one Assembly and the line takes the other two - different
+        dice, so the allocation has one legal answer. Under "all" the
+        player commits as many Assemblies as the mission is worth and the
+        rest hold the line, so the same dice serve either purpose; that is
+        the arm that tests whether the finale holds a decision.
         """
         missions = sum(len(PROGRAM_TARGETS["Advanced"]["back"][p]) for p in adv)
         deck = [True] * missions + [False] * self.overheat_cards
@@ -3903,7 +3928,7 @@ class Game(object):
         # 89% on an arm where 0.23 threats a game got through.
         self._fin_stat = {"turns": 0, "acts": 0, "short": 0, "cleared": 0,
                           "dice_end": 0, "threats_end": 0, "arrived": 0,
-                          "triaged": 0}
+                          "triaged": 0, "committed": 0}
         for card in deck:
             if not card:
                 raises += 1
@@ -3928,30 +3953,9 @@ class Game(object):
             # 2. A threat arrives.
             threats += [[0, 0] for _ in range(FINALE_THREAT_RATE)]
             self._fin_stat["arrived"] += FINALE_THREAT_RATE
-            # 3. Allocate: the funder is filled first and the rest get the
-            #    dregs, which is the "two hot and one cold" decision.
-            best = max(adv, key=lambda p: len(self._finale_allocate([p], pool)))
-            # TRIAGE: a threat at fuse-1 activates next turn whatever this
-            # mission does, and an eroded pool makes every LATER mission
-            # worse. So give the strong Assembly to the line and let this
-            # mission take the dregs - a write-off spent on purpose, which
-            # is what the allowance is a budget for.
-            urgent = any(t[0] >= FINALE_THREAT_FUSE - 1 for t in threats)
-            # The trigger has to name every currency an activation spends,
-            # or the policy cannot fire where it matters: keyed on the pool
-            # alone it fired 0.1 times a game on the arms where the bite is
-            # HEALTH, because nothing erodes there and the test measured
-            # nothing.
-            lethal = FINALE_THREAT_HP and self.hp <= FINALE_THREAT_HP
-            if (FINALE_THREAT_POLICY == "triage" and urgent
-                    and (lethal or len(pool) <= FINALE_TRIAGE_FLOOR)
-                    and failed < FINALE_ALLOWANCE):
-                self._fin_stat["triaged"] += 1
-                holders = [best]
-                funders = [p for p in adv if p != best]
-            else:
-                holders = [p for p in adv if p != best]
-                funders = [best]
+            # 3. Allocate.
+            funders, holders = self._finale_commit(adv, pool, need, threats,
+                                                   failed)
             dice = self._finale_allocate(funders, pool)
             rest = list(pool)
             for c in dice:
@@ -3965,40 +3969,81 @@ class Game(object):
                 failed += 1
                 if failed > FINALE_ALLOWANCE:
                     return False
-            # 5. Hold the line with what the cold Assemblies made, most
-            #    advanced threat first - it is the one about to activate.
-            if FINALE_THREAT_CHIP:
-                # Spend on the most advanced threat first and LEAVE THE
-                # DAMAGE ON IT. Nothing is wasted, so any diverted output
-                # is worth something.
-                while threats and spare > 0:
-                    k = threats.index(max(threats, key=lambda t: (t[0], t[1])))
-                    pay = min(spare, FINALE_THREAT_CLEAR - threats[k][1])
-                    threats[k][1] += pay
-                    spare -= pay
-                    if threats[k][1] >= FINALE_THREAT_CLEAR:
-                        threats.pop(k)
-                        self._fin_stat["cleared"] += 1
-            else:
-                while threats and spare >= FINALE_THREAT_CLEAR:
-                    spare -= FINALE_THREAT_CLEAR
-                    threats.remove(max(threats, key=lambda t: t[0]))
-                    self._fin_stat["cleared"] += 1
-            if threats:
-                self._fin_stat["short"] += 1
-            # 6. Recover.
-            if FINALE_THREAT_RECOVERY < 0:
-                pool += spent
-                spent = []
-            else:
-                for _r in range(FINALE_THREAT_RECOVERY):
-                    if spent:
-                        pool.append(spent.pop())
+            # 5-6. Hold the line, then recover.
+            threats, spent, pool = self._finale_hold(threats, spare,
+                                                     spent, pool)
         self._fin_stat["dice_end"] = len(pool)
         self._fin_stat["threats_end"] = len(threats)
         self.finale_failed = failed
         self.advanced_done = len(adv)
         return self.hp > 0 and failed <= FINALE_ALLOWANCE
+
+    def _finale_commit(self, adv, pool, need, threats, failed):
+        """Split the three Assemblies into mission funders and line holders."""
+        order = sorted(adv, key=lambda p: -len(self._finale_allocate([p], pool)))
+        best = order[0]
+        if FINALE_MISSION_FUND == "all":
+            # THE SAME DICE SERVE EITHER PURPOSE. Commit the FEWEST
+            # Assemblies whose expected successes clear the Target by
+            # FINALE_COMMIT_MARGIN; whatever is left holds the line, so a
+            # second Assembly on the mission is paid for out of the defense
+            # and not out of nothing.
+            want = need + policy_value(FINALE_COMMIT_MARGIN, self)
+            funders = list(order)
+            for k in range(1, len(order) + 1):
+                cand = order[:k]
+                if sum(EV[c] for c in self._finale_allocate(cand, pool)) >= want:
+                    funders = cand
+                    break
+            self._fin_stat["committed"] += len(funders)
+            return funders, [p for p in adv if p not in funders]
+        # TRIAGE: a threat at fuse-1 activates next turn whatever this
+        # mission does, and an eroded pool makes every LATER mission worse.
+        # So give the strong Assembly to the line and let this mission take
+        # the dregs - a write-off spent on purpose, which is what the
+        # allowance is a budget for. The trigger has to name every currency
+        # an activation spends, or the policy cannot fire where it matters:
+        # keyed on the pool alone it fired 0.1 times a game on the arms
+        # where the bite is HEALTH, because nothing erodes there.
+        urgent = any(t[0] >= FINALE_THREAT_FUSE - 1 for t in threats)
+        lethal = FINALE_THREAT_HP and self.hp <= FINALE_THREAT_HP
+        if (FINALE_THREAT_POLICY == "triage" and urgent
+                and (lethal or len(pool) <= FINALE_TRIAGE_FLOOR)
+                and failed < FINALE_ALLOWANCE):
+            self._fin_stat["triaged"] += 1
+            return [p for p in adv if p != best], [best]
+        return [best], [p for p in adv if p != best]
+
+    def _finale_hold(self, threats, spare, spent, pool):
+        """Spend the line's successes on threats, then recover dice."""
+        if FINALE_THREAT_CHIP:
+            # Spend on the most advanced threat first and LEAVE THE DAMAGE
+            # ON IT. Nothing is wasted, so any diverted output is worth
+            # something - without this, a cold Assembly making 4 against a
+            # threat costing 3 threw the fourth success away.
+            while threats and spare > 0:
+                k = threats.index(max(threats, key=lambda t: (t[0], t[1])))
+                pay = min(spare, FINALE_THREAT_CLEAR - threats[k][1])
+                threats[k][1] += pay
+                spare -= pay
+                if threats[k][1] >= FINALE_THREAT_CLEAR:
+                    threats.pop(k)
+                    self._fin_stat["cleared"] += 1
+        else:
+            while threats and spare >= FINALE_THREAT_CLEAR:
+                spare -= FINALE_THREAT_CLEAR
+                threats.remove(max(threats, key=lambda t: t[0]))
+                self._fin_stat["cleared"] += 1
+        if threats:
+            self._fin_stat["short"] += 1
+        if FINALE_THREAT_RECOVERY < 0:
+            pool = pool + spent
+            spent = []
+        else:
+            for _r in range(FINALE_THREAT_RECOVERY):
+                if spent:
+                    pool.append(spent.pop())
+        return threats, spent, pool
 
     def _finale_missions(self, adv):
         """THE REWORKED FINALE. See FINALE_MODE "missions" above.
