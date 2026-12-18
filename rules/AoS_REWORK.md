@@ -234,6 +234,16 @@ flavour line; none is invented from scratch, and none needs new art. Costs
 in successes are deliberately absent — they wait on a mission's base
 Target, which is still open.
 
+> **PRICED 2026-12-17, once the track settled the Target at 6 — and only
+> two of them can be priced in successes.** One success a turn is worth
+> +7.7 points and the second +0.8, so **the band is one success wide**;
+> against that, *Correct a Heading* costs 1.06 and *Place a Fragile Load*
+> 0.90, while five effects are worth a fraction of the only unit there is.
+> **Three are worth nothing at all** and **two are the same card at the
+> shipped threat rate.** Full table and argument in
+> `simulation/aosprice.txt`; the claims below are marked where measurement
+> contradicts them.
+
 ### The rule that makes the set work
 
 **Every Assembly's successes may always go to the mission. Each Assembly
@@ -266,6 +276,15 @@ started from: progress, or hold the line.
 - **The jobs are covered without duplication**: progress is the floor on
   all nine; threats get a preventer (`Unobserved Entry`) and an absorber
   (`Recover from a Stumble`); the economy gets `Sustain Peak Output`;
+  **— MEASURED 2026-12-17, THE PREVENTER AND THE ABSORBER ARE THE SAME
+  CARD.** At the shipped rate of 1, with a fuse of 2, the threat that
+  activates *is* the one that arrived two turns ago, so stopping an arrival
+  and absorbing an activation remove the same event: +2.8 and +2.8 at bite
+  1, +4.5 and +4.5 at bite 3, +5.4 and +5.4 at bite 5, identical to a
+  decimal. They separate only at rate 2, and then by half a point. **And
+  `Sustain Peak Output` is worth nothing at every dial tested** — +0.0 to
+  +0.5 across five arms — because activations are rare and recovery 2 a
+  turn already outpaces them.
   flexibility gets a mover (`Correct a Heading`) and a bank (`Place a
   Fragile Load`); the payload gets its hauler; and the Overheat cards get
   a permanent answer and a local one.
@@ -274,6 +293,11 @@ started from: progress, or hold the line.
   have not seen. `Cross Broken Ground` ignores the rise on the mission in
   front of you - reaction, local, costs something. Different timing,
   different price.
+  **They are not redundant with each other; they are both redundant with
+  the game.** Both price at 0.00–0.05 successes. An Overheat card is a turn
+  on which no mission is attempted, the raise it causes is capped at +2 and
+  resets each mission, and the pile runs 0.4–1.9 cards a game. There is
+  almost nothing there to answer.
 - **`Place a Fragile Load` is the counter to binary scoring.** Banking
   successes between turns is the only way to assemble a total larger than
   one turn's output, which is what a mission at +2 demands. The mechanic
@@ -1564,3 +1588,82 @@ Entry* stopping an arrival and *Recover from a Stumble* absorbing an
 activation are each worth a track step, which is a real currency at last.
 And the payload ratchet's lost trigger has an obvious home again — **once
 the payload has moved at all.**
+
+---
+
+## The nine effects, priced — 2026-12-17
+
+Each effect measured **free, once a turn**, its gain divided by what one
+success a turn is worth on the same arm. Pricing each through its own
+spend-or-fund policy would have measured the policy as much as the effect.
+Dials are the cell `aostrack.txt` placed; 4,500 games an arm, three seed
+families, each game seeded from its own index. Full argument in
+`simulation/aosprice.txt`.
+
+**A harness fault, caught by an impossible sign.** The first pass gave
+*Cross Broken Ground* −1.9 and *Erase the Audit Trail* −0.5. Both are
+strictly beneficial by construction, so a negative figure is a broken
+measurement, not a weak effect: one RNG stream served every arm, and any
+effect that changes how many dice are rolled shifts every later draw.
+Re-seeding each game from its own index put every figure above zero.
+**Checking a sign against the mechanic is the cheapest harness test there
+is, and it was the only thing that caught this.**
+
+### The exchange rate saturates after one success
+
+| successes a turn | +1 | +2 | +3 |
+|---|---|---|---|
+| Standard win | 56.2% (**+7.7**) | 57.0% (+0.8) | 57.0% (+0.0) |
+| Standard finale | 93.6% | 94.9% | 94.9% |
+
+One success a turn takes the finale from 80.7% to 93.6% and the second is
+worth a tenth of the first. **The band is one success wide**, and that one
+fact governs every price below.
+
+### The prices, in successes a turn
+
+| effect | Standard | Nobulous | verdict |
+|---|---|---|---|
+| **Correct a Heading** | 1.06 | 0.94 | **one success** |
+| **Place a Fragile Load** | 0.90 | 0.86 | **one success** |
+| Recover from a Stumble | 0.36 | 0.68 | under one |
+| Unobserved Entry | 0.36 | 0.68 | under one, *and the same card* |
+| Rapid Approach | 0.31 | 0.55 | under one |
+| Cross Broken Ground | 0.05 | −0.02 | nothing |
+| Erase the Audit Trail | 0.00 | −0.02 | nothing |
+| Sustain Peak Output | 0.00 | 0.00 | **nothing, at every dial** |
+| Carry a Moving Load | — | — | unmeasurable (no ratchet) |
+
+### And five of the eight cannot be priced in successes at all
+
+The cost must be an integer number of successes, the rate saturates after
+one, and five effects are worth a *fraction* of that unit. Price them at 1
+and they are never taken; at 0 and they are free. **This is the wall the
+threats hit, reached from the other side** — there the allowance was 3
+against 1–6 activations, here it is one success against five effects worth
+a third to two thirds of one. Same answer: the unit is too coarse, so the
+price belongs in a different currency. A die, a track step, an Overheat
+card, or a frequency cap are all finer than a success.
+
+**The two that do price at a full success are both movers** — one moves
+successes between Assemblies after the roll, the other between turns. On a
+band one success wide, putting a success exactly where it was needed is
+worth about a whole extra one. That is why these two and nothing else.
+
+### And the threat trio's price is a dial, not a card
+
+The same arms put the threat effects at **+2.8 at rate 1 and +15.2 at rate
+2**, against a success a turn's +7.7 — a swing from a third of a success to
+over two, on one dial nobody would think of as theirs. Any number printed
+on those three cards is really a number about `FINALE_THREAT_RATE`, which
+is `cross-family-thresholds` in another coat.
+
+### What this leaves
+
+1. **The two movers are the set's real content**, at one success each, and
+   that pair is ready to print.
+2. **Five effects need a finer currency or a frequency cap**; which is a
+   design decision.
+3. **Three have no job, and two of the rest are the same job twice.** Nine
+   names over about four distinct jobs is not a pricing problem and no
+   number will fix it.

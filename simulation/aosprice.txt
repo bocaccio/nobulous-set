@@ -1,52 +1,146 @@
-AoS BACKDOOR ROUTINES, PRICED NET - measured 2026-11-30 on the
-STANDARD MIX (aos.LEVELS['Standard'], 2/3/5/0). An earlier run of
-this file passed aos.run('Specialized'), which runs the whole
-Specialized deck rather than a mix, and every figure in it was
-wrong; the conclusion survived and the numbers did not.
+PRICING THE NINE ASSEMBLY EFFECTS - 2026-12-17
+==============================================
 
-AoS Tier III at Standard, 3000 games a Technician, 6 of them.
+AoS_REWORK.md drafted the nine with "costs in successes deliberately
+absent - they wait on a mission's base Target, which is still open". The
+payload track settled that Target at 6, so they can be priced.
 
-decline everything                      34.0%   the floor
-claim everything, claiming FREE         40.0%   +6.0
-claim everything, claiming PAID         35.9%   +1.9
+METHOD, and it is price-net-not-gross in two steps rather than one. Each
+effect is measured FREE, once a turn, and its gain in win rate is divided
+by what one success a turn is worth on the same arm. Pricing each through
+its own spend-or-fund policy would have measured the POLICY as much as the
+effect, and nine such policies would not compare with one another.
 
-SO TWO PROGRAM REWARDS COST 4.1 POINTS, and one costs 2.0.
-That is the bar every Routine is sold against.
+Dials: Target 6, track 4, rate 1, clear 3, bite 1, recovery 2, fuse 2,
+chip, allowance 2, margin 0.0 - the cell aostrack.txt placed. 4,500 games
+an arm, three seed families, EACH GAME SEEDED FROM ITS OWN INDEX.
 
-claim only what beats a Reward          38.3%   +4.3   (ships)
+A HARNESS FAULT, FOUND BY AN IMPOSSIBLE SIGN
+--------------------------------------------
+The first pass gave Cross Broken Ground -1.9 and Erase the Audit Trail
+-0.5. Both are strictly beneficial by construction - one LOWERS a Target,
+the other REMOVES a card that raises one - so a negative figure is not a
+weak effect, it is a broken measurement. One RNG stream served every arm,
+and any effect that changes how many dice are rolled shifts every later
+draw: shared-seed-correlates-sweeps from the inside. Re-seeding each game
+from its own index put every figure back above zero. KEEP THE HABIT OF
+CHECKING THE SIGN AGAINST THE MECHANIC: it is the cheapest harness test
+there is, and it was the only thing that caught this.
 
-EACH CARD ON ITS OWN, claimed whenever its condition is met and
-paid for, against the same floor:
+THE EXCHANGE RATE SATURATES AFTER ONE SUCCESS
+---------------------------------------------
+Flat successes a turn added to the mission, Standard:
 
-  card                   reward                                 net   gross
-  Resource Fork          recover 2 exhausted dice             -0.5    +6.2
-  Garbage Collection     recover 1 die of each of 2           +0.7    +5.8
-  Root Access            1 failed element succeeds, finale    +1.9    +1.6
-  Diagnostic Port        reroll one Strategy roll             -0.7    +1.4
-  Privilege Escalation   ignore one Limitation                -0.3    +1.0
-  Packet Sniffer         look at the next Limitation          -2.2    +0.0
+    +1/turn   WIN 56.2%   (+7.7)   finale 93.6%
+    +2/turn   WIN 57.0%   (+0.8)   finale 94.9%
+    +3/turn   WIN 57.0%   (+0.0)   finale 94.9%
 
-Gross figures are aos.py's own, measured 2026-11-06 at 6000 games
-a cell with claiming free. Net is measured here with it charged.
-exit=0
+Nobulous: +2.3, then +0.1, then +0.0.
 
-AoS Tier III at Standard, 2500 games a Technician, 6 of them.
-floor, claiming nothing: 34.2%
+ONE SUCCESS A TURN NEARLY SOLVES THE FINALE - 80.7% to 93.6% - and the
+second is worth a tenth of the first. THE BAND IS ONE SUCCESS WIDE. That
+one fact governs everything below.
 
-  pair claimed           Tier III vs floor
-  garbage + root           38.6%     +4.5
-  fork + root              37.3%     +3.1
-  root + escalate          37.0%     +2.9
-  root + diag              37.0%     +2.8
-  root + sniff             36.1%     +1.9
-  fork + garbage           36.1%     +1.9   <- ships
-  garbage + diag           35.8%     +1.6
-  garbage + escalate       35.6%     +1.4
-  garbage + sniff          34.9%     +0.7
-  fork + escalate          34.1%     -0.1
-  fork + diag              34.0%     -0.2
-  diag + escalate          34.0%     -0.2
-  fork + sniff             33.6%     -0.6
-  escalate + sniff         33.6%     -0.6
-  diag + sniff             33.3%     -0.9
-exit=0
+THE PRICES
+----------
+In successes a turn, gain / rate, at two rungs:
+
+  effect (card)                      Standard  Nobulous   verdict
+  Correct a Heading                      1.06      0.94   ONE SUCCESS
+  Place a Fragile Load                   0.90      0.86   ONE SUCCESS
+  Recover from a Stumble                 0.36      0.68   under one
+  Unobserved Entry                       0.36      0.68   under one
+  Rapid Approach                         0.31      0.55   under one
+  Cross Broken Ground                    0.05     -0.02   nothing
+  Erase the Audit Trail                  0.00     -0.02   nothing
+  Sustain Peak Output                    0.00      0.00   NOTHING, ANYWHERE
+  Carry a Moving Load                       -         -   unmeasurable
+
+Carry a Moving Load hauls the payload for the ratchet, and the ratchet has
+no trigger implemented, so there is nothing for it to be worth. Priced as
+unmeasurable rather than as zero.
+
+*** AND FIVE OF THE EIGHT CANNOT BE PRICED IN SUCCESSES AT ALL ***
+------------------------------------------------------------------
+The cost has to be an integer number of successes; the exchange rate
+saturates after one; and five effects are worth a FRACTION of that one
+unit. There is no integer to charge them. Price them at 1 and they are
+never taken; price them at 0 and they are free. This is the same wall the
+threats hit - "the allowance is 3 and the activation count is 1-6, both
+small integers, so there is nothing in between" - reached from the other
+side, and it is the same answer: the unit is too coarse, so the price has
+to be in a different currency. A die, a track step, an Overheat card, or a
+frequency cap (once a game) are all finer than a success.
+
+Only Correct a Heading and Place a Fragile Load price at a full success,
+and both are MOVERS - one moves successes between Assemblies after the
+roll, the other moves them between turns. On a band one success wide, an
+effect that puts a success exactly where it was needed is worth about a
+whole extra success, which is why these two and nothing else.
+
+THREE OF THE NINE ANSWER A PROBLEM THE GAME DOES NOT HAVE
+----------------------------------------------------------
+Sustain Peak Output, Cross Broken Ground and Erase the Audit Trail all
+price at zero, and a third of the set is a lot of nothing.
+
+  * The two OVERHEAT answers have nothing to answer. An Overheat card is a
+    turn on which no mission is attempted, the raise it causes is capped
+    at +2 and resets each mission, and the pile runs 0.4 to 1.9 cards a
+    game. AoS_REWORK.md argues the two are "not redundant... different
+    timing, different price" - and they are not redundant with each other,
+    they are both redundant with the game.
+  * SUSTAIN PEAK OUTPUT IS WORTH NOTHING AT EVERY DIAL TESTED, which is
+    the stronger claim and the one worth keeping. Chased it: +0.0 at bite
+    1, +0.3 at bite 3, +0.3 at bite 5, +0.0 at rate 2 bite 1, +0.5 at rate
+    2 bite 3. The pool is never short, because activations are RARE (0.4
+    to 0.9 a game at rate 1) and recovery 2 a turn already outpaces them.
+    Not a small effect - a dead one, and the zero is the same shape as the
+    four identical 68.3% cells in aostrack.txt.
+
+AND TWO OF THE NINE ARE THE SAME CARD
+--------------------------------------
+Recover from a Stumble and Unobserved Entry read IDENTICALLY, to a decimal,
+at both rungs. Chased that too:
+
+    arm                     stumble   unobserved   difference
+    rate 1, bite 1 (ship)      +2.8         +2.8         +0.0
+    rate 1, bite 3             +4.5         +4.5         +0.0
+    rate 1, bite 5             +5.4         +5.4         +0.0
+    rate 2, bite 1            +15.2        +15.4         -0.2
+    rate 2, bite 3            +16.8        +17.3         -0.5
+
+AT THE SHIPPED RATE OF 1 THEY ARE MECHANICALLY THE SAME CARD. With one
+threat arriving a turn and a fuse of 2, the threat that activates IS the
+one that arrived two turns ago, so stopping an arrival and absorbing an
+activation remove the same event. They separate only at rate 2, and then
+by half a point. AoS_REWORK.md offers them as the set's non-duplication -
+"threats get a preventer and an absorber" - and at rate 1 that distinction
+does not exist. This is perception-over-precision with the sign reversed:
+not two cards that feel the same and play differently, but two that READ
+differently and play identically.
+
+AND THE THREAT TRIO'S PRICE IS A DIAL, NOT A CARD
+--------------------------------------------------
+Those same rows: the threat effects are worth +2.8 at rate 1 and +15.2 at
+rate 2, against a success a turn's +7.7. So their price swings from about
+a third of a success to over two successes on ONE dial nobody would think
+of as theirs. Any number printed on those three cards is a number about
+FINALE_THREAT_RATE. Cross-family-thresholds is the same failure in another
+coat: a card keyed to a figure that lives somewhere else.
+
+WHAT THIS SAYS TO DO
+--------------------
+Nothing printed, and nothing here is a recommendation to retune. Three
+things for Jon to decide:
+
+  1. The two MOVERS are the set's real content and cost one success each.
+     That pair is ready to print.
+  2. Five effects need a currency finer than a success, or a frequency cap
+     instead of a cost. Choosing which is a design decision.
+  3. Three effects have no job, and two of the remaining six are the same
+     job twice. The set is nine names over about four distinct jobs, which
+     is a different problem from pricing and will not be fixed by a number.
+
+HARNESS: aosprice.py (the first pass, with the stream fault), aosprice2.py
+(per-game seeding, the figures above), aosprice3.py (the two zeroes and the
+coincidence). The shipped model is untouched - 0.5273333333333333.

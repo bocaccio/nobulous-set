@@ -648,6 +648,30 @@ FINALE_COMMIT_MARGIN = 1.0
 # the bug item 9 describes in the points total it replaced.
 FINALE_TRACK = 0               # 0 is off, and reproduces every earlier arm
 
+# ---------------------------------------------------------------------
+# THE NINE ASSEMBLY EFFECTS, priced 2026-12-17. AoS_REWORK.md drafted them
+# with "costs in successes deliberately absent - they wait on a mission's
+# base Target, which is still open". The track settled that Target at 6, so
+# they can be priced now.
+#
+# HOW, and it is price-net-not-gross in two steps rather than one: each
+# effect is measured FREE, once a turn, and its gain in win rate is then
+# divided by what a success a turn is worth on the same arm
+# (FINALE_BONUS). Pricing each effect through a bespoke spend-or-fund
+# policy would measure the POLICY as much as the effect, and nine such
+# policies would not be comparable with one another.
+#
+# FINALE_EFFECT names the one under test; None is off and reproduces every
+# earlier figure. Each is modelled once a turn, except "erase", which takes
+# a card out of the deck and so happens once.
+FINALE_EFFECT = None
+FINALE_EFFECTS = (None, "rapid", "heading", "stumble", "unobserved",
+                  "sustain", "fragile", "ground", "erase")
+# Carry a Moving Load is NOT in that tuple: it hauls the payload for the
+# ratchet, and the ratchet has no trigger implemented, so there is nothing
+# for it to be worth. Priced as unmeasurable rather than as zero.
+FINALE_BONUS = 0               # flat successes a turn - the exchange rate
+
 # HOW A MONSTER'S TARGETS COME OFF THE PRINTED BACKS. "printed" sums to
 # 18-22 against a pool worth 13.17 expected successes, so it is scored for
 # reference and not as a candidate.
@@ -3943,7 +3967,10 @@ class Game(object):
         the arm that tests whether the finale holds a decision.
         """
         missions = sum(len(PROGRAM_TARGETS["Advanced"]["back"][p]) for p in adv)
-        deck = [True] * missions + [False] * self.overheat_cards
+        oh = self.overheat_cards
+        if FINALE_EFFECT == "erase":
+            oh = max(0, oh - 1)
+        deck = [True] * missions + [False] * oh
         self.rng.shuffle(deck)
         pool = list(self.available)
         spent = []
@@ -3951,6 +3978,7 @@ class Game(object):
         failed = 0
         raises = 0
         track = 0
+        bank = 0
         # "short" is the one that says whether the threats BIND: turns that
         # ended with a threat still standing which more successes would have
         # cleared. An earlier metric counted turns where clearing was
@@ -3965,13 +3993,21 @@ class Game(object):
                 raises += 1
                 continue
             need = FINALE_MISSION_TARGET + min(raises, FINALE_MISSION_RAISE_CAP)
+            if FINALE_EFFECT == "ground":
+                need = FINALE_MISSION_TARGET
             raises = 0
             self._fin_stat["turns"] += 1
             # 1. STANDING threats advance; the arrival below does not.
             for t in threats:
                 t[0] += 1
-            acts = [t for t in threats if t[0] >= FINALE_THREAT_FUSE]
-            threats = [t for t in threats if t[0] < FINALE_THREAT_FUSE]
+            # Rapid Approach spends BEFORE threats advance, which against
+            # this turn order is worth exactly one more turn on the fuse:
+            # the output lands while the warning is still a warning.
+            fuse = FINALE_THREAT_FUSE + (1 if FINALE_EFFECT == "rapid" else 0)
+            acts = [t for t in threats if t[0] >= fuse]
+            threats = [t for t in threats if t[0] < fuse]
+            if FINALE_EFFECT == "stumble" and acts:
+                acts = acts[1:]          # absorbed on the second step
             for _ in acts:
                 self._fin_stat["acts"] += 1
                 for _d in range(FINALE_THREAT_BITE):
@@ -3988,8 +4024,11 @@ class Game(object):
                         self._fin_stat["lost_track"] = 1
                         return False
             # 2. A threat arrives.
-            threats += [[0, 0] for _ in range(FINALE_THREAT_RATE)]
-            self._fin_stat["arrived"] += FINALE_THREAT_RATE
+            rate = FINALE_THREAT_RATE
+            if FINALE_EFFECT == "unobserved":
+                rate = max(0, rate - 1)
+            threats += [[0, 0] for _ in range(rate)]
+            self._fin_stat["arrived"] += rate
             # 3. Allocate.
             funders, holders = self._finale_commit(adv, pool, need, threats,
                                                    failed)
@@ -4000,15 +4039,32 @@ class Game(object):
                     rest.remove(c)
             spare_dice = self._finale_allocate(holders, rest)
             # 4. Roll, and pay the mission.
-            got = sum(roll(c, self.rng) for c in dice)
+            got = sum(roll(c, self.rng) for c in dice) + FINALE_BONUS
             spare = sum(roll(c, self.rng) for c in spare_dice)
+            if FINALE_EFFECT == "fragile":
+                got += bank               # banked between turns
+                bank = 0
+            if FINALE_EFFECT == "heading" and got < need:
+                # Move successes between Assemblies AFTER the roll, and only
+                # as many as the shortfall: the rest are worth more on the
+                # line. Moving the whole surplus would measure a greedy
+                # policy rather than the effect.
+                move = min(spare, need - got)
+                got += move
+                spare -= move
             if got < need:
                 failed += 1
                 if failed > FINALE_ALLOWANCE:
                     return False
+            elif FINALE_EFFECT == "fragile":
+                bank = got - need
             # 5-6. Hold the line, then recover.
             threats, spent, pool = self._finale_hold(threats, spare,
                                                      spent, pool)
+            if FINALE_EFFECT == "sustain":
+                for _r in range(2):
+                    if spent:
+                        pool.append(spent.pop())
         self._fin_stat["dice_end"] = len(pool)
         self._fin_stat["threats_end"] = len(threats)
         self.finale_failed = failed
