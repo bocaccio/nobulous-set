@@ -1079,9 +1079,10 @@ wants REACH **37.7%** (36.2 target over a 0.96 finale):
 | (1,6,6,1) | 14 | 36.4% |
 | (0,7,7,0) | 14 | 40.1% |
 
-**Do not adopt one of these yet.** Every row is measured through the
-inverted class order, so the cell that lands today is the cell that
-exploits the defect.
+**Do not adopt one of these.** Every row is measured through the inverted
+class order, so the cell that lands here is the cell that exploits the
+defect - and once the order is fixed the rung needs almost no help at all.
+The section below supersedes this table.
 
 ### What is still short after all of it
 
@@ -1098,3 +1099,108 @@ after `run_program` and read **0.0% for every class at every rung**.
 `run_program`. The clean rate comes off its RETURN value, which is the
 count of failed elements. A column of identical zeroes is the same tell as
 two byte-identical blocks.
+
+---
+
+## Specialized fixed, and the ladder re-cut, 2026-12-17
+
+Modelled on Jon's call, as `aos.three_element_spec()` - Specialized to
+**three elements**, the multiset `{2,3,3}` permuted, sum 8, which seats it
+between Routine's 7.38 and Unstable's 9.00. Not printed, exactly as
+`three_element_hard()` is not printed.
+
+### The order comes back, at the cells actually proposed
+
+Share of runs coming out clean, in real games, HP 2, 3,000 a rung:
+
+| rung | arm | Routine | Specialized | Unstable | Volatile |
+|---|---|---|---|---|---|
+| Easy | before | 63.7% | **24.6%** | 50.4% | - |
+| Easy | **fixed** | 64.8% | **58.6%** | 53.8% | - |
+| Standard | before | 58.7% | **21.7%** | 44.6% | 22.9% |
+| Standard | **fixed** | 58.5% | **50.5%** | 45.8% | 26.7% |
+| Hard | before | - | **21.2%** | 41.9% | 22.2% |
+| Hard | **fixed** | - | **47.3%** | 43.0% | 25.2% |
+| Nobulous | before | - | **19.9%** | 38.2% | 20.1% |
+| Nobulous | **fixed** | - | **42.7%** | 38.8% | 20.8% |
+
+**Monotone at every rung**, where before Specialized sat below Volatile at
+three of the four.
+
+### AND THE DOTS TURN OUT TO BE FREE - a correction
+
+The earlier reading was that the dots are about two fifths of the
+inversion, from cutting Specialized to one dot while leaving four
+elements, which lifted every Hard mix 6-7 points. **That does not survive
+the element fix.** At three elements, cutting the dots as well is worth
+**0.4 points** of clean rate - 61.0% keeping the printed 2.12 dots against
+61.4% at one:
+
+| arm | Easy | Standard | Hard | Nobulous |
+|---|---|---|---|---|
+| three elements, printed dots | 78.4% | 69.1% | 40.3% | 22.1% |
+| three elements, one dot | 77.4% | 65.4% | 34.5% | 18.7% |
+
+The two fixes are **not additive**: element count subsumes the dots,
+because a dot only bites when there are enough elements for the colours to
+compete over. **So Specialized keeps its dots** - the class's whole
+identity is that it asks for colours, and at three elements that costs
+almost nothing. The proposal is the element count alone, which is also the
+smaller change to the cards: five fronts, no dot edits.
+
+### Then every rung overshot, so the ladder was re-cut
+
+Fixing Specialized moved the rungs **+13 / +26 / +21 / +9** on reach. Hard
+gained twenty-one points from a card fix, which is what a 17.5-point hole
+with a defect under it looks like. The mix ladder had to be re-cut, ranked
+on one shared seed and then placed on seeds it had never seen:
+
+| rung | (R,S,U,V) | WIN | target | off |
+|---|---|---|---|---|
+| Easy | **(5,4,5,0)** | 71.9% | 71.0 | **+0.9** |
+| Standard | **(1,5,5,3)** | 46.6% | 48.1 | **-1.5** |
+| Hard | **(0,4,6,4)** | 37.2% | 36.2 | **+1.0** |
+| Nobulous | **(0,2,4,8)** | 16.7% | 17.7 | **-1.0** |
+
+Three seeds (7 / 211 / 509), 6,000 games a cell, spread under 1.1 on every
+cell. Against the target of 2026-12-17:
+
+| ladder | \|off\| | shape | floor |
+|---|---|---|---|
+| the rework before this | 8.78 | 23.70 | 0.50 |
+| shipped AoS | 3.75 | 11.30 | 11.30 |
+| **re-cut, Hard (0,4,6,4)** | **1.10** | **6.90** | **0.00** |
+| re-cut, Hard left printed | 1.55 | 10.50 | 0.00 |
+
+**Better on level and span than anything that ships**, and the span floor
+is zero for the first time: 55.2 points end to end against the target's
+53.3, where shipped AoS gives up 11.3 to a span of 42.0.
+
+### Two things worth saying plainly
+
+**HP 2 IS ENOUGH.** Every figure above is at the **printed** `START_HP 2`
+with the printed Charged Failure cost. The HP 3 arm measured earlier was
+buying back a card defect, and with the defect gone it is not needed - so
+this proposal is cards only, and asks for **no component change**.
+
+**AND HARD NEEDED ALMOST NO RE-LADDERING.** Left exactly as printed,
+`(0,5,5,4)`, Hard reads 39.0% against the 36.2% target, **+2.8** - inside
+the band on its own. `(0,4,6,4)` is one Specialized traded for one
+Unstable and takes it to +1.0. The rung that read 17.5 points under needed
+one card class fixed and, optionally, one card moved.
+
+### What is still open
+
+- **Nothing here is printed.** `generator/aos.py` still prints four
+  elements on five Specialized fronts, and `check_app_sync.py` holds the
+  two apart on purpose. Adopting this means editing the generator, the
+  rules and the mod together, then `audit_pnp.py`.
+- **The finale is still not the reworked one.** It wins 95-97% flat at
+  every rung here too, so construction still carries the whole ladder and
+  "two phases equally hard" remains untested.
+- Routine still prints two four-element cards. It is the healthiest class
+  at 58-65% clean, so they were left alone.
+- `{2,3,3}` has **three** permutations where `three_element_hard` insisted
+  on six. The eight cards stay distinct on front-plus-dots, which is what
+  this class has always been told apart by, but it is a weaker kind of
+  distinctness than Unstable and Volatile got.

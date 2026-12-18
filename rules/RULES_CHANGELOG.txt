@@ -1,3 +1,29 @@
+2026-12-17  NO RULE CHANGED, AND THE AoS REWORK'S CLASS ORDER WAS WRONG
+  Still nothing printed.  The AoS rework - which is NOT the shipped game
+  and lives in rules/AoS_REWORK.md - had its Hard rung 17.5 points under
+  the target.  The cause was not the rung.  After three_element_hard()
+  took Unstable and Volatile to three elements, SPECIALIZED became the
+  hardest class in the set: measured in real games its clean-install rate
+  sat BELOW Volatile's at three of the four rungs.  It was left the only
+  class still mostly printing four elements (5 of 8) and the only one
+  carrying more than one colour dot, and Unstable's Target sum had dropped
+  below its own.
+  The P(clean) table the ladder's class order was built on did not show
+  this: it models ONE card a class, dice only, out of a full pool, and for
+  Specialized it picked a three-element card from a class that is
+  five-eighths four-element.  Routine matched in situ; Specialized was out
+  by 27 points.  Both tables in AoS_REWORK.md now carry a warning.
+  aos.three_element_spec() models the fix - Specialized to three elements,
+  {2,3,3} permuted.  The order comes back monotone at every rung, the
+  rungs gain +13 / +26 / +21 / +9 on reach, and the re-cut ladder
+  (5,4,5,0) / (1,5,5,3) / (0,4,6,4) / (0,2,4,8) reads 71.9 / 46.6 / 37.2 /
+  16.7 for |off| 1.10 - better on level and on span than anything that
+  ships, at the PRINTED HP 2, so the earlier HP 3 arm is not needed.
+  The dots turned out to be free once the elements were cut (0.4 points,
+  against the 6-7 measured at four elements), so Specialized KEEPS them.
+  Nothing is printed: generator/aos.py still prints four elements and
+  check_app_sync.py still holds the two apart.
+
 2026-12-17  NO RULE CHANGED, AND THE DIFFICULTY TARGET MOVED AGAIN
   This entry exists so the 2026-12-16 entry below cannot be read as
   current.  Where it says simulation/peg.py "now reads 69.6 / 46.6 /

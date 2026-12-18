@@ -148,6 +148,16 @@ def three_element_hard(unstable=(2, 3, 4), volatile=(2, 4, 5)):
     ONE permutation each; (3,3,4) grades more smoothly at 35.0% but has
     three.
 
+    AND THAT ROW PUT SPECIALIZED IN THE WRONG PLACE. Every P(clean) figure
+    quoted above is one card a class, dice only, out of a FULL pool. In
+    situ the four classes read ~61-66 / ~19-27 / ~36-54 / ~19-20: Routine
+    matches, and SPECIALIZED IS OUT BY 27 POINTS AND BELOW UNSTABLE - this
+    call leaves it the only class still mostly printing four elements and
+    the only one carrying more than one dot, and takes Unstable's Target
+    sum to 9.00, BELOW Specialized's 9.12. Calling this WITHOUT
+    three_element_spec() therefore inverts the class order; see that
+    function and rules/AoS_REWORK.md.
+
     NOT PRINTED. This mutates the model's tables only - generator/aos.py
     still prints four elements, and check_app_sync.py holds the two
     against each other, so calling this does NOT make the model agree with
@@ -177,6 +187,77 @@ def three_element_hard(unstable=(2, 3, 4), volatile=(2, 4, 5)):
             row[min(k, 2)] = col
             reqs.append(row)
         PROGRAM_REQS[deck] = reqs
+
+
+def three_element_spec(spec=(2, 3, 3), dots=1):
+    """Take SPECIALIZED from four elements to three, and cap its dots.
+
+    THE CLASS ORDER IS INVERTED WITHOUT THIS, measured 2026-12-17 and
+    written up in rules/AoS_REWORK.md. After three_element_hard() the
+    in-situ clean rate by class reads, at Hard, Specialized 18.9% against
+    VOLATILE's 20.2%, and at Nobulous 18.3% against 18.7%: the class meant
+    to be second EASIEST is the hardest in the set. Two causes, both left
+    standing by three_element_hard():
+
+      * Specialized is the ONLY class still mostly printing four elements
+        (5 of 8), and the clean-install bar multiplies over elements.
+      * It is the ONLY class carrying more than one colour dot - 2.25 a
+        card, with Carry a Moving Load carrying all four.
+
+    And its Target sum, 9.12, ended up ABOVE Unstable's 9.00 when that
+    class went to {2,3,4}. So it is above Unstable on every axis.
+
+    THE DEFAULT PUTS IT BACK BETWEEN ROUTINE AND UNSTABLE. Routine sums
+    7.38 and Unstable 9.00, so Specialized wants 8: {2,3,3}, three
+    permutations. Six-permutation multisets need three distinct values and
+    {2,3,4} is Unstable's own, so the distinctness that three_element_hard
+    bought with perms is bought here with the dots instead - which differ
+    card by card and are what the fronts of this class have always been
+    told apart by.
+
+    `dots` caps the required colours a card carries: 1 matches the other
+    three classes, None keeps the printed dots truncated into three slots.
+    The dots are about two fifths of the inversion on their own - cutting
+    Specialized to one dot lifts every Hard mix 6-7 points but closes only
+    1.9 of the 4.9 - so BOTH halves are needed and `dots=None` is for
+    measuring the split, not for proposing.
+
+    NOT PRINTED, exactly as three_element_hard() is not: generator/aos.py
+    still prints four elements and the printed dots, and
+    check_app_sync.py holds the two against each other. This is here to
+    measure the proposal.
+    """
+    deck = "Specialized"
+    perms = sorted(set(itertools.permutations(spec)))
+    n = len(PROGRAM_TARGETS[deck]["front"])
+    fronts = [list(perms[i % len(perms)]) for i in range(n)]
+    PROGRAM_TARGETS[deck]["front"] = fronts
+    # Cap the dots FIRST: the back raises the ringed element, and the ring
+    # is the first dotted slot, so the backs have to be read off the capped
+    # dots or a card can ring a slot it no longer requires.
+    reqs = []
+    for printed in PROGRAM_REQS[deck]:
+        # KEEP THE PRINTED POSITION, clamped into three slots, and do not
+        # repack the dots to the front: slot 0 of {2,3,3} is the Target-2
+        # element, so packing every dot there would quietly make every
+        # required colour the CHEAPEST element on its card.
+        kept = [(min(j, 2), c) for j, c in enumerate(printed) if c]
+        if dots is not None:
+            kept = kept[:dots]
+        slots = [None, None, None]
+        for j, col in kept:
+            while slots[j] is not None and j < 2:
+                j += 1
+            slots[j] = col
+        reqs.append(slots)
+    PROGRAM_REQS[deck] = reqs
+    backs = []
+    for i, f in enumerate(fronts):
+        k = next((j for j, c in enumerate(PROGRAM_REQS[deck][i][:3]) if c), 0)
+        b = list(f)
+        b[k] += 1
+        backs.append(b)
+    PROGRAM_TARGETS[deck]["back"] = backs
 
 
 _LONGC = {"P": "purple", "B": "blue", "G": "green", "Y": "yellow"}
