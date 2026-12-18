@@ -1,3 +1,47 @@
+2026-12-18  NO RULE CHANGED, AND THE REWORK'S PUBLISHED LADDER IS THE WRONG
+            BRANCH
+  Asked to implement the AoS rework in the cards, the rules and the mod.  It
+  cannot be yet - AoS_REWORK.md's own Open register blocks it in four places
+  - so the four were taken in turn instead.  Nothing printed has changed.
+  1. THE OVERHEATED BRANCH, AND THIS ONE INVALIDATES THE PUBLISHED FIGURES.
+  simulation/aos.py ships OVERHEAT_RETRY = False and the register recommends
+  "install it damaged", but every harness run on the 17th and 18th set it
+  True, so 70.6 / 49.7 / 38.0 / 18.6 describes the RETRY game.  Re-measured:
+  retry 70.0 / 48.6 / 37.6 / 18.3, damaged 67.4 / 45.1 / 33.8 / 15.8.  AND
+  THE RECOMMENDED BRANCH IS THE BETTER-FORMED ONE - damaged sits 1.9 to 3.6
+  points low at every rung but its SHAPE error is 1.70 against retry's 3.20,
+  so the spacing is nearly twice as good and it is the LEVEL that is wrong.
+  A level shift is what composition recovers.  Choosing damaged therefore
+  means re-cutting the four mixes, which is a retune, so it waits on Jon.
+  Per-Technician spread 4.1-9.4 points, architect weakest and debugger
+  strongest at every rung on both branches; at Standard the architect reads
+  40.1% on damaged, SEVEN POINTS UNDER THE 47% BAND.
+  2. THE SECURITY DECK IS THE WRONG QUESTION.  Construction leaves 6.34 to
+  6.84 uninstalled survivors against a finale deck of 6.87 to 6.89 cards, so
+  the cheapest candidate covers the need in only 56.5 to 68.0% of finales -
+  BUT that counts a physical card per mission, and the model reads the
+  mission count off the three Assembly backs.  If the backs carry the
+  missions the deck holds Overheat cards alone, 0.25 to 1.52 of them, and
+  the leftovers are six times what is needed.  So the question is whether
+  missions are cards at all, and there are three candidates and not two: the
+  backs, the uninstalled Programs, or the Limitations deck that aos.py's own
+  comment already calls the one deck the finale draws from.
+  3. THE ALLOWANCE IS SETTLED AT 2 FLAT, by measurement, and the register's
+  own 3 / 2 / 1 / 0 proposal loses badly: shape error 1.70 to 16.54, Easy up
+  8.2 points and Nobulous down to 5.8% against a 17.7% peg.  The allowance is
+  too powerful a dial to vary by rung; composition carries the rungs.  The
+  register's instinct to check it against the spread was right.
+  4. THE COVERT SENSOR ARRAY'S RETENTION CONDITION breaks in two sentences,
+  one in rules/nrj.html and one in rules/aos.html, both naming "its stage";
+  the aos.html one also names Erase the Audit Trail, which the second-copy
+  decision reassigned.  That sentence loses its noun and its verb.  A
+  replacement is drafted and not implemented, and its achievability is not
+  measured - failures average 1.15 to 1.19 a finale, so a clean FINALE is
+  probably harder than the clean STAGE it replaces.
+  Also corrected: DECK_CLOCK's comment claimed an empty queue means every
+  card has installed or gone.  It means the queue emptied after one pass.
+  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND A SECOND COPY ONLY WORKS WHERE THE
             RESOURCE IS DENSE
   Still nothing printed.  Jon's call on the two Assemblies left with no

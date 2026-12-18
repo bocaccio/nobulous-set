@@ -155,10 +155,11 @@ it does it.
     branch for fuel.
 - ~~A mission's base Target~~ — priced at **5** on 2026-12-17, see "Pricing
   the Target" below. Costs for threats and Assembly effects can now follow.
-- **The allowance per rung.** The obvious ladder is 3 / 2 / 1 / 0, which
-  puts Nobulous at "complete every mission" — check that against the
-  per-Technician spread before trusting the mean, since AoS has already
-  lost a Technician to the band floor.
+- ~~The allowance per rung~~ — **SETTLED at 2 flat on 2026-12-18**, and the
+  3 / 2 / 1 / 0 proposal loses badly: it takes the shape error from 1.70 to
+  **16.54**, lifting Easy by 8.2 points and dropping Nobulous to **5.8%**
+  against a 17.7% peg. The allowance is too powerful a dial to vary by
+  rung; composition carries the rungs. See `simulation/aosprereq.txt`.
 - ~~Mission points per mission and the total per rung~~ — dissolved by the
   allowance. Missions need no printed point value, which makes the mission
   card a Target and little else.
@@ -1947,3 +1948,88 @@ Three of the nine now move 5 points or more and six move 2.4 or less, and
 nothing in the model says that spread is wrong. Whether a third mover makes
 the Power Regulator an auto-pick beside the Load Frame is a question about
 the feel of a draft, and the model does not answer it.
+
+---
+
+## The four prerequisites, before anything is printed — 2026-12-18
+
+Asked to implement the rework in the cards, the rules and the mod. It
+cannot be yet, and one of the four blockers **invalidates every figure
+published for the rework**. Workings in `simulation/aosprereq.txt`.
+
+### 1. The Overheated branch — and every published figure is the wrong one
+
+`simulation/aos.py` ships `OVERHEAT_RETRY = False` and the register
+recommends *install it damaged*, but **every harness run on the 17th and
+18th set it `True`.** So 70.6 / 49.7 / 38.0 / 18.6 describes the *retry*
+game.
+
+| branch | Easy | Standard | Hard | Nobulous | shape | floor |
+|---|---|---|---|---|---|---|
+| retry | 70.0 | 48.6 | 37.6 | 18.3 | 3.20 | 1.60 |
+| **damaged** | 67.4 | 45.1 | 33.8 | 15.8 | **1.70** | 1.70 |
+| house peg | 71.0 | 48.1 | 36.2 | 17.7 | — | — |
+
+**And the recommended branch is the better-formed one.** Damaged sits 1.9
+to 3.6 points low at every rung, but its shape error is **1.70 against
+retry's 3.20** — the rung-to-rung spacing is nearly twice as good and it is
+the *level* that is wrong. A level shift is what composition recovers; a
+shape error is not. So the evidence favours damaged plus a re-cut of the
+four mixes — which is a retune, and `HANDOFF.md` still says not to clear a
+check by tuning.
+
+**Per-Technician spread**, which "what the rework must not quietly break"
+asks for by name: 4.1–9.4 points, the **architect** weakest and the
+**debugger** strongest at every rung on both branches. At Standard the
+architect reads **40.1%** on the damaged branch — seven points under the
+47% band — and 44.5% on retry. The mean hides this at both.
+
+### 2. The security deck — which is the wrong question
+
+| rung | installed | dead | **left** | cards the finale needs | left ≥ need |
+|---|---|---|---|---|---|
+| Easy | 6.00 | 1.16 | 6.84 | 6.87 | 66.7% |
+| Standard | 6.00 | 1.21 | 6.79 | 6.88 | 68.0% |
+| Hard | 6.00 | 1.53 | 6.47 | 6.89 | 59.0% |
+| Nobulous | 6.00 | 1.66 | 6.34 | 6.89 | 56.5% |
+
+The leftovers exist and are marginally too few. **But that count assumes
+every mission is a physical card**, and the model does not derive them that
+way — it reads the mission count off the three Assembly backs. If the backs
+carry the missions, the deck holds Overheat cards alone (0.25–1.52) and
+6.3 leftovers are six times what is needed.
+
+**So the question is not "which deck" but "are missions cards at all".**
+Three candidates now: the backs carry them and only Overheat is dealt; the
+uninstalled Programs; or the **Limitations** deck, which `aos.py`'s own
+comment already names as "the one deck the finale does draw from".
+
+### 3. The allowance per rung — settled, and the proposal loses
+
+| arm | Easy | Standard | Hard | Nobulous | shape |
+|---|---|---|---|---|---|
+| flat 2, damaged | 67.4 | 45.1 | 33.8 | 15.8 | **1.70** |
+| 3/2/1/0, damaged | 75.6 | 45.1 | 24.5 | **5.8** | **16.54** |
+| flat 2, retry | 70.0 | 48.6 | 37.6 | 18.3 | 3.20 |
+| 3/2/1/0, retry | 78.6 | 48.6 | 27.4 | 6.7 | 18.58 |
+
+**The allowance is too powerful a dial to vary by rung.** 3/2/1/0 lifts Easy
+by 8.2 points and drops Nobulous by 10.0, a tenfold shape degradation, and
+puts "complete every mission" at 5.8% against a 17.7% peg. **Settled: 2 at
+every rung**, with composition carrying the rungs.
+
+### 4. The Covert Sensor Array's retention condition
+
+Two sentences, both naming a structure the rework removes — `rules/nrj.html`
+("build it and run **its stage** clean") and `rules/aos.html` ("run **its
+stage** — *Erase the Audit Trail* — with no failed element"). Stages cease
+to exist, and the second sentence also names the **effect**, which the
+second-copy decision reassigned to a copy of Unobserved Entry. That sentence
+loses both its noun and its verb.
+
+The nearest analogue is "build it into your trio and complete the finale
+with no failed mission", but **its achievability is not measured**: failures
+average 1.15–1.19 a finale, so a clean *finale* is probably harder than the
+clean *stage* it replaces, and by how much nobody has run. Whatever replaces
+it must not name an Assembly effect, since the effects are drafts and one
+has already moved.

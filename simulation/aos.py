@@ -4376,8 +4376,14 @@ class Game(object):
                 if DECK_CLOCK:
                     # THE DECK IS THE CLOCK. Nothing is rebuilt - a flipped
                     # Program was appended where it failed - so an empty
-                    # queue means every card has installed or gone, and
-                    # that is the deadline.
+                    # queue is the deadline.
+                    #   IT DOES NOT MEAN EVERY CARD HAS INSTALLED OR GONE,
+                    # whatever this comment said until 2026-12-18. The queue
+                    # empties after ONE PASS, and 6.3 to 6.8 Programs of the
+                    # fourteen are still sitting there unresolved - measured
+                    # in simulation/aosprereq.txt. That leftover pile is the
+                    # whole reason "the Programs you did not install" is a
+                    # candidate for the finale's deck.
                     if not self.queue:
                         break  # into Advanced Programming
                 else:
