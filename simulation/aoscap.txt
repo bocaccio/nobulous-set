@@ -95,3 +95,27 @@ WHERE THAT LEAVES THE FIVE
 HARNESS: aoscap.py. aos.py gained FINALE_EFFECT_USES, FINALE_EFFECT_TIMING
 and the "setback" test effect; None and "smart" reproduce every price in
 aosprice.txt, and the shipped model is untouched - 0.5273333333333333.
+
+DECIDED 2026-12-18: KEEP BOTH
+-----------------------------
+Recover from a Stumble and Unobserved Entry both stay, capped, as free
+once-a-game bonuses at about +2.4 each. The decision is on feel, as the
+note above says it has to be, and the number does not argue against it:
+neither is a decision, but neither is overpriced either, and the cap is
+what makes "free" safe to print.
+
+WHAT THE SET NOW CARRIES, HONESTLY: two cards that read differently and
+measure the same. Stumble drops a threat that is activating; Unobserved
+Entry stops one arriving. At FINALE_THREAT_RATE 1 those are one threat
+either way, which is why both price at +2.38 and +2.42 smart and why the
+setback rewrite made a third copy of Rapid Approach. aos-nine-distinct
+asked that all nine READ differently, and these two do; it did not ask
+that all nine MEASURE differently, and these two never will while the
+rate is 1. Keeping both is a flavour decision taken with that known, not
+a pricing claim - do not re-derive it from the figures later and conclude
+one of them is redundant. It is redundant, deliberately.
+
+The thing that would actually separate them is FINALE_THREAT_RATE 2, and
+that costs the finale its band (aosthreat.txt). If the rate ever moves,
+re-measure this pair FIRST: they are the two cards whose prices are most
+nearly an artifact of the rate.

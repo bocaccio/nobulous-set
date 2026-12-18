@@ -1737,3 +1737,23 @@ The smart Rapid Approach is spent in **5.0% of finales** and is still worth
 hand nineteen games in twenty is right for the model and will feel dead at
 the table, and **the figure that recommends it is the figure a player never
 sees.** Full argument in `simulation/aoscap.txt`.
+
+### Decided: both stay
+
+**Recover from a Stumble and Unobserved Entry both keep their slots**,
+capped, as free once-a-game bonuses at about +2.4 each. Taken on feel, as
+the note above says such a call has to be; the figures do not argue against
+it, since neither is a decision but neither is overpriced, and the cap is
+what makes "free" safe to print.
+
+What the set carries after that, said plainly: **two cards that read
+differently and measure the same.** Stumble drops a threat that is
+activating, Unobserved Entry stops one arriving, and at
+`FINALE_THREAT_RATE 1` those are the same threat either way — hence +2.38
+against +2.42 smart. The nine Assemblies were required to *read*
+differently and these two do; they were never required to *measure*
+differently, and they will not while the rate is 1. **The duplication is
+deliberate and recorded here so it is not re-discovered as a defect.** The
+dial that would separate them is the arrival rate, and raising it costs the
+finale its band — so if `FINALE_THREAT_RATE` ever moves, this pair is the
+first thing to re-measure.

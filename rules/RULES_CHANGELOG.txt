@@ -1,3 +1,27 @@
+2026-12-18  NO RULE CHANGED, AND BOTH ABSORBERS STAY - THE DUPLICATION IS
+            DELIBERATE
+  Still nothing printed.  Jon's call on the question the previous entry
+  left open: RECOVER FROM A STUMBLE AND UNOBSERVED ENTRY BOTH KEEP THEIR
+  SLOTS, capped, as free once-a-game bonuses at about +2.4 each.  Taken on
+  feel, which is where that call belongs - neither is a decision, but
+  neither is overpriced either, and the cap is what makes "free" safe to
+  print.
+  SO THE SET CARRIES TWO CARDS THAT READ DIFFERENTLY AND MEASURE THE SAME.
+  Stumble drops a threat that is activating, Unobserved Entry stops one
+  arriving, and at one arrival a turn those are the same threat either way,
+  which is why they price at +2.38 and +2.42 held well and why rewriting
+  one of them as a delay produced a third copy of Rapid Approach.  The nine
+  Assemblies were required to READ differently and these two do; they were
+  never required to MEASURE differently, and they will not while the
+  arrival rate is 1.  THIS IS WRITTEN DOWN SO IT IS NOT RE-DISCOVERED AS A
+  DEFECT: a later pass that re-derives the pair from the figures alone will
+  conclude one is redundant, and it is - on purpose.
+  THE DIAL THAT WOULD SEPARATE THEM IS THE ARRIVAL RATE, and raising it
+  costs the finale its band, so if FINALE_THREAT_RATE ever moves this pair
+  is the first thing to re-measure: their prices are more nearly an
+  artifact of that dial than any other card's.
+  Decision and reasoning in simulation/aoscap.txt and rules/AoS_REWORK.md.
+
 2026-12-18  NO RULE CHANGED, AND THE ONCE-A-GAME CAP PRICES FIVE EFFECTS
             AND DECIDES ONE
   Still nothing printed.  The previous entry found five Assembly effects
