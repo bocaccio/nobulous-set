@@ -1,3 +1,39 @@
+2026-12-17  NO RULE CHANGED, AND FIVE OF THE NINE ASSEMBLY EFFECTS CANNOT
+            BE PRICED IN SUCCESSES
+  Still nothing printed.  AoS_REWORK.md drafted the nine effects with "costs
+  in successes deliberately absent - they wait on a mission's base Target,
+  which is still open", and the payload track settled that Target at 6.  Each
+  effect was measured FREE, once a turn, and its gain divided by what one
+  success a turn is worth on the same arm - net, not gross, and comparable
+  across nine effects in a way nine bespoke policies would not be.
+  A HARNESS FAULT WAS CAUGHT BY AN IMPOSSIBLE SIGN: the first pass gave
+  Cross Broken Ground -1.9 and Erase the Audit Trail -0.5, and both are
+  strictly beneficial by construction, so a negative figure is a broken
+  measurement.  One RNG stream served every arm and any effect that changes
+  how many dice are rolled shifts every later draw.  Re-seeding each game
+  from its own index put every figure above zero.
+  THE EXCHANGE RATE SATURATES AFTER ONE SUCCESS: +7.7 points for the first,
+  +0.8 for the second, +0.0 for the third, taking the finale from 80.7 to
+  93.6 per cent.  THE BAND IS ONE SUCCESS WIDE, and that governs every
+  price.  Against it, only two effects reach a full success - Correct a
+  Heading at 1.06 and Place a Fragile Load at 0.90, both of them MOVERS.
+  Five are worth a fraction of the only unit there is (Recover from a
+  Stumble and Unobserved Entry 0.36, Rapid Approach 0.31, Cross Broken
+  Ground 0.05, Erase the Audit Trail 0.00), SO THEY CANNOT BE PRICED IN
+  SUCCESSES AT ALL: at 1 they are never taken, at 0 they are free.  Same
+  wall the threats hit, from the other side, and the same answer - the price
+  belongs in a finer currency, or in a frequency cap.
+  AND THE SET IS NINE NAMES OVER ABOUT FOUR JOBS.  Sustain Peak Output is
+  worth NOTHING AT EVERY DIAL TESTED (+0.0 to +0.5 across five arms), the
+  two Overheat answers are not redundant with each other but with the game,
+  and Recover from a Stumble and Unobserved Entry ARE THE SAME CARD at the
+  shipped rate of 1 - identical to a decimal at three bites, separating by
+  half a point only at rate 2.  The doc offers that pair as the set's
+  non-duplication; all three claims are marked in place.
+  Also recorded: the threat trio's value runs +2.8 at rate 1 and +15.2 at
+  rate 2, so any number printed on those three cards is really a number
+  about FINALE_THREAT_RATE.  See simulation/aosprice.txt.
+
 2026-12-17  NO RULE CHANGED, AND THE PAYLOAD TRACK GIVES THE FINALE ITS
             DECISION
   Still nothing printed.  The previous entry concluded that holding the line
