@@ -151,6 +151,21 @@ the figures published before it were measured through - `REDUNDANT_SAVES`,
 `BACKDOOR_CLAIM`, `BACKDOOR_COSTS_REWARD`, `BACKDOOR_WHEN`, `HERO`. Use
 them to reproduce an old number rather than assuming a grid drifted.
 
+SET A TIER FIRST, or ten of the eleven do nothing. Backdoor, corruption,
+Imposter Tasks and Devious Opportunities are NRJ overlay content, and
+`tier="none"` is the DEFAULT in both `aos.run` and `nap.run`, so at the
+default eight of these dials read +0.00 and look broken. Measured
+2026-12-18 in `simulation/dialive.txt`: all nine testable dials are alive
+at Tier III, where `CORRUPT_MODE` is worth -13.80 and `BACKDOOR_CLAIM`
++9.52 - more than the whole width of the difficulty band - and only
+`EXAM_RESTRICTIONS` moves at no tier. A zero means "did not act here",
+never "cannot act".
+
+AND `REDUNDANT_SAVES` IS NOT ON THE LIST ANY MORE, whatever this paragraph
+used to promise: it exists in `bat.py` alone, which has been retired since
+2026-11-20, and `batrev.py` - BAT's model of record - has no such dial. It
+restores a behaviour of a game that is not the game.
+
 A DECK CAN BE RIGHT IN EVERY SOURCE AND STILL NOT BE PRINTED. The Wake-Up
 card was in `build_bat.py`, `CARD_MANIFEST.txt`, `tts/decks.py`, the lab's
 catalog and `rules/bat.html`'s component list, and it was in no

@@ -1,0 +1,70 @@
+ARE THE RESTORE-DIALS STILL ALIVE? - 2026-12-18
+===============================================
+
+AGENTS.md: "Every model change of 2026-11-06 carries a dial that restores
+the behaviour the figures published before it were measured through -
+REDUNDANT_SAVES, EXAM_RESTRICTIONS, COLOR_RULE_ON_SUCCESS,
+FOLLOWING_EFFECTS, IMPOSTER_EFFECTS, DEVIOUS_IGNORE_SETBACK, CORRUPT_MODE,
+BACKDOOR_CLAIM, BACKDOOR_COSTS_REWARD, BACKDOOR_WHEN, HERO. Use them to
+reproduce an old number rather than assuming a grid drifted."
+
+coverage.py asserts every printed effect is IMPLEMENTED. NOTHING ASSERTS
+THAT A DIAL STILL CHANGES ANYTHING. Three things were found dead on
+2026-12-17 by exactly that tell - Sustain Peak Output at 0.00, four
+identical 68.3% cells, and two forced-pass reasons that can only report
+one answer - so the list was checked.
+
+THE ANSWER: ALL NINE TESTABLE DIALS ARE ALIVE. No stale claim.
+
+    dial                      tier none    tier III
+    EXAM_RESTRICTIONS            +2.52       +0.88
+    COLOR_RULE_ON_SUCCESS        -0.40       +1.24
+    FOLLOWING_EFFECTS            +0.00       +1.40
+    IMPOSTER_EFFECTS             +0.00       +0.40
+    DEVIOUS_IGNORE_SETBACK       +0.00       +0.32
+    CORRUPT_MODE                 +0.00      -13.80
+    BACKDOOR_CLAIM               +0.00       +9.52
+    BACKDOOR_COSTS_REWARD        +0.00       +3.00
+    BACKDOOR_WHEN                +0.00       -2.56
+
+NAP at its default apprentice, AoS at Standard, 2,500 games an arm.
+
+*** BUT TEN OF THE ELEVEN DO NOTHING AT TIER "none" - WHICH IS THE DEFAULT
+*** IN BOTH aos.run AND nap.run.
+--------------------------------------------------------------------------
+Backdoor, corruption, Imposter Tasks and Devious Opportunities are all NRJ
+OVERLAY content: with no tier there is no Backdoor to claim, nothing
+corrupted and no Imposter Task, so the dial cannot act. Only
+EXAM_RESTRICTIONS moves at no tier.
+
+AGENTS.md says to use these dials to reproduce an old number and does not
+say a tier must be set. FOLLOWED LITERALLY AT THE DEFAULT, EIGHT OF THEM
+READ +0.00 AND LOOK BROKEN. The first pass of this very check read exactly
+that and was about to publish nine false "dead dial" findings - the same
+fault as pricing an effect in a configuration where it has no job, which
+this session had already committed once that day against Cross Broken
+Ground. A zero means "did not act here", never "cannot act".
+
+AND ONE ENTRY ON THE LIST IS GENUINELY BROKEN
+---------------------------------------------
+REDUNDANT_SAVES EXISTS IN bat.py ONLY. grep finds it in no other module,
+and bat.py has been RETIRED since 2026-11-20 - "NO FIGURE IN THIS FILE
+DESCRIBES THE GAME ANY MORE" - with batrev.py the model of record. batrev
+has no REDUNDANT_SAVES at all. So that dial cannot reproduce an old number
+for printed BAT, whatever it is set to: it restores a behaviour of a game
+that is not the game. It is the second thing found this week pointing at
+the retired module from a live document, after players.py's archetype
+column.
+
+HERO is in finale.py, the Imposter finale, and not in a family model, so it
+answers a different question from the other ten and is not measured here.
+
+WHY THE MAGNITUDES MATTER
+-------------------------
+CORRUPT_MODE is worth -13.80 and BACKDOOR_CLAIM +9.52 at Tier III. A Tier
+III figure quoted without saying what those two were set to can be out by
+ten points, which is more than the whole width of the difficulty band the
+peg is placed against. These are not fine adjustments.
+
+HARNESS: dialive.py. The shipped models are untouched - AoS still reads
+0.5273333333333333 at tier none.
