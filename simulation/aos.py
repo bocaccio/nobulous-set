@@ -688,6 +688,18 @@ FINALE_EFFECTS = (None, "rapid", "heading", "stumble", "unobserved",
 # for it to be worth. Priced as unmeasurable rather than as zero.
 FINALE_BONUS = 0               # flat successes a turn - the exchange rate
 
+# HOW MUCH, not whether. Jon's call of 2026-12-18 is that the two Assemblies
+# with no priceable job get a SECOND COPY of a job already done, at a
+# different number - so the question becomes whether a different number
+# buys a different price, and the continuous/binary finding predicts where.
+# On a CONTINUOUS resource it should; on a BINARY counter the trigger's
+# narrowness measured the same at every grain, and magnitude is the only
+# grain left to test. None means "no limit" and reproduces every earlier
+# figure.
+FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
+FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
+FINALE_REPAIR_STEPS = 1         # Carry a Moving Load: payload steps undone
+
 # THE CURRENCY JON CHOSE, 2026-12-18. Five of the eight measurable effects
 # are worth a FRACTION of a success a turn, and the cost has to be an
 # integer, so they cannot be priced in successes at all: at 1 they are never
@@ -3964,7 +3976,7 @@ class Game(object):
         """
         free = list(pool)
         placed = []
-        _footed = False
+        _footed = 0
         slots = [sl for pid in pids for sl in self._finale_slots(pid)]
         room = []
         for cap, dot in slots:
@@ -3975,12 +3987,13 @@ class Game(object):
                     free.remove(dot)
                     placed.append(dot)
                     room.append(cap - 1)
-                elif FINALE_EFFECT == "footing" and not _footed:
+                elif (FINALE_EFFECT == "footing"
+                      and _footed < FINALE_FOOT_SLOTS):
                     # Cross Broken Ground, reworked: ignore ONE required
                     # colour the pool cannot cover. 7% of dotted slots go
                     # unfillable and no card in the set answers that, which
                     # _finale_allocate's own docstring all but asks for.
-                    _footed = True
+                    _footed += 1
                     room.append(cap)
                     if getattr(self, "_fin_stat", None) is not None:
                         self._fin_stat["eff_used"] = 1
@@ -4068,7 +4081,7 @@ class Game(object):
             # lost to the payload.
             if track > 0 and self._eff_use("repair", any=True,
                                            worth=track >= FINALE_TRACK - 1):
-                track -= 1
+                track = max(0, track - FINALE_REPAIR_STEPS)
                 self._fin_stat["track"] = track
             # 1. STANDING threats advance; the arrival below does not.
             for t in threats:
@@ -4187,6 +4200,8 @@ class Game(object):
                     return False
             elif FINALE_EFFECT == "fragile":
                 bank = got - need
+                if FINALE_BANK_CAP is not None:
+                    bank = min(bank, FINALE_BANK_CAP)
             # 5-6. Hold the line, then recover.
             threats, spent, pool = self._finale_hold(threats, spare,
                                                      spent, pool)

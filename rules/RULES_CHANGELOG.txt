@@ -1,3 +1,42 @@
+2026-12-18  NO RULE CHANGED, AND A SECOND COPY ONLY WORKS WHERE THE
+            RESOURCE IS DENSE
+  Still nothing printed.  Jon's call on the two Assemblies left with no
+  priceable job - the Covert Sensor Array and the Power Regulator - is a
+  SECOND COPY of a job already done at a different number, over a flavour
+  line with no effect: a card doing nothing reads worse at the table than a
+  card doing something twice.  That makes the number the whole design, so
+  the first question was whether a different number buys a different price.
+  THE PREVIOUS ENTRY'S PREDICTION IS HALF WRONG.  It said continuous
+  resources are priceable at any grain and binary counters are worth the
+  counter.  Four seed families, 3,600 games each: banking successes is a
+  real ladder - cap 1 +5.12, cap 2 +6.58, uncapped +6.97 at Standard, four
+  of four families positive on every step - while IGNORING TWO COLOURS IS
+  WORTH EXACTLY WHAT IGNORING ONE IS, +1.90 against +1.90 at Standard and
+  +0.34 against +0.35 at Nobulous, signs mixed.  And repairing two payload
+  steps instead of one does buy a little, +2.38 to +2.79.
+  SO IT IS NOT CONTINUOUS VERSUS BINARY, IT IS DENSITY: a second unit of a
+  card is worth something only if the resource supplies a second unit in the
+  same window.  A surplus exists on most successful turns, so banking has a
+  second slice to take.  7% of dotted slots go uncoverable and two almost
+  never go uncoverable in one allocation, so one waiver already catches
+  nearly every occurrence there is.  One step of payload repair already
+  takes payload loss from 5.1% to 1.0%, leaving the second step 1.0% to
+  reach.  Continuity says a card CAN take a slice; density says whether
+  there is a second slice.  The binary half of the finding stands, because
+  it was about the trigger's narrowness and not its magnitude.
+  THE ASSIGNMENT.  Power Regulator takes a second copy of Place a Fragile
+  Load, capped at one success - "output holds flat for the full duration" IS
+  banking, and banking is the one job where a second number measures apart.
+  +5.12 and +1.81 against the printed card's +6.97 and +2.42, both inside
+  the one-success band; cap 1 is banking's floor, so a cheaper banking card
+  does not exist.  Covert Sensor Array takes a second copy of Unobserved
+  Entry's job, because it is the forgery of the Sensor Array and a card
+  indistinguishable from the one it imitates is the theme.  THAT ONE IS
+  PREDICTED AND NOT MEASURED, from three collapses at arrival rate 1.
+  Three of the nine now move 5 points or more and six move 2.4 or less.
+  Whether a third mover makes the Power Regulator an auto-pick is a
+  question about the feel of a draft.  Workings in simulation/aossecond.txt.
+
 2026-12-18  NO RULE CHANGED, AND TWO OF THE FOUR DEAD EFFECTS CANNOT BE
             REWORKED AT ALL
   Still nothing printed; the nine Assembly NAMES are printed but the

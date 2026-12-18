@@ -1869,3 +1869,81 @@ can carry a flavour line and no effect, a second copy of a job already
 done, or an effect that is honestly a difficulty dial and is printed
 knowing it. The model has shown which fixes are affordable; it does not
 pick one.
+
+---
+
+## A second copy at a different number — 2026-12-18
+
+Two Assemblies were left with no priceable job. **Settled: a second copy of
+a job already done, at a different number** — over a flavour line with no
+effect, on the grounds that a card doing nothing reads worse at the table
+than a card doing something twice. That makes the number the whole design,
+so the first question is whether a different number buys a different price.
+**The section above predicted where it would, and that prediction is half
+wrong.** Workings in `simulation/aossecond.txt`.
+
+| grain | Standard | Nobulous | does the number buy a price? |
+|---|---|---|---|
+| bank 1 success | +5.12 | +1.81 | — |
+| bank 2 successes | +6.58 | +2.27 | **yes**, 4 of 4 families |
+| bank any (printed) | +6.97 | +2.42 | **yes**, 4 of 4 families |
+| ignore 1 colour | +1.90 | +0.34 | — |
+| ignore 2 colours | **+1.90** | **+0.35** | **no** — signs mixed |
+| repair 1 step, capped | +2.38 | +1.02 | — |
+| repair 2 steps, capped | +2.79 | +1.30 | a little, 4 of 4 |
+
+The units reconcile: one success a turn is +8.22 at Standard, so banking
+any is 0.85 successes against the 0.90 in the pricing table above, measured
+through a different harness. **The whole banking ladder sits inside the
+one-success band.**
+
+### It is not continuous versus binary. It is density.
+
+A second unit of a card is worth something only if the resource supplies a
+second unit **in the same window**.
+
+- **Banking is dense.** A surplus exists on most successful turns, so a
+  second success of headroom finds a second success to carry — a real
+  ladder with real diminishing returns.
+- **Colour shortfall is sparse.** 7% of dotted slots go uncoverable and two
+  almost never go uncoverable in one allocation, so **one waiver already
+  catches nearly every occurrence there is.**
+- **The payload is sparse at the margin.** One step of repair already takes
+  payload loss from 5.1% to 1.0%, so the second step can only reach the 1.0%
+  left.
+
+**This corrects the section above.** "Continuous — priceable at any grain"
+is too strong: continuity says a card *can* take a slice, density says
+whether there is a second slice to take, and colour coverage is continuous
+and single-grained. The binary half stands, because it was about the
+*trigger's narrowness* — a near miss forgiven in 52.7% of finales against a
+failure struck in 14.8%, for the same +6 — and not about magnitude, which
+the repair ladder shows does buy a little.
+
+### The assignment
+
+**Power Regulator → a second copy of Place a Fragile Load, capped.**
+"Output holds flat for the full duration" *is* banking — a regulator
+smooths output across turns — and banking is the one job where a second
+number measures apart. At cap 1: **+5.12 / +1.81** against the printed
+card's +6.97 / +2.42. Same job, distinctly lower price, both inside the
+band. **Note what this does to the set:** Correct a Heading and Place a
+Fragile Load were *the two movers*; this makes three, with the other six at
++2.4 or below. Banking's floor is cap 1, so a cheaper banking card does not
+exist.
+
+**Covert Sensor Array → a second copy of Unobserved Entry's job.** It is
+the forgery of the Sensor Array, whose effect is Unobserved Entry, so a
+card indistinguishable from the one it imitates is the theme and not a
+defect. **Predicted, not measured:** at `FINALE_THREAT_RATE 1` every threat
+grain has collapsed onto one operation three times — Stumble against
+Unobserved at +2.38 / +2.42, and the setback rewrite reproducing Rapid
+Approach to two decimals — so a fourth threat card should read +2.3 to +2.4
+capped. That follows from three measurements and is not itself one.
+
+### What a number cannot settle
+
+Three of the nine now move 5 points or more and six move 2.4 or less, and
+nothing in the model says that spread is wrong. Whether a third mover makes
+the Power Regulator an auto-pick beside the Load Frame is a question about
+the feel of a draft, and the model does not answer it.

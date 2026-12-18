@@ -1,0 +1,119 @@
+A SECOND COPY AT A DIFFERENT NUMBER - 2026-12-18
+================================================
+aosrework.txt left two of the nine Assemblies with no priceable job: the
+Covert Sensor Array and the Power Regulator. Jon's call was a SECOND COPY
+of a job already done, at a different number, over a flavour line with no
+effect - consistent with keeping Stumble and Unobserved the day before, and
+on the grounds that a card doing nothing reads worse at the table than a
+card doing something twice.
+
+That makes the NUMBER the whole design, so the first question is whether a
+different number buys a different price at all. aosrework.txt predicted
+where: continuous resources priceable at any grain, binary counters worth
+the counter whatever the card claims. THE PREDICTION IS HALF WRONG, AND THE
+HALF THAT IS WRONG IS THE USEFUL PART.
+
+DOES THE NUMBER BUY A PRICE?
+----------------------------
+aossecond.py, four seed families, 3,600 games each, deltas on the overall
+win rate against the same family's base.
+
+  STANDARD (base 48.81)              s20   s331   s757  s1009    mean  spread
+  CONTINUOUS: bank 1 success       +4.75  +5.22  +5.42  +5.08   +5.12    0.67
+  CONTINUOUS: bank 2 successes     +6.17  +7.06  +7.03  +6.06   +6.58    1.00
+  CONTINUOUS: bank any (printed)   +6.64  +7.56  +7.36  +6.33   +6.97    1.22
+  CONTINUOUS: ignore 1 colour      +2.03  +1.83  +1.33  +2.42   +1.90    1.08
+  CONTINUOUS: ignore 2 colours     +1.83  +1.94  +1.53  +2.31   +1.90    0.78
+  BINARY: repair 1 step, capped    +2.78  +2.22  +2.03  +2.50   +2.38    0.75
+  BINARY: repair 2 steps, capped   +3.19  +2.42  +2.61  +2.94   +2.79    0.78
+
+  NOBULOUS (base 18.49)              s20   s331   s757  s1009    mean  spread
+  CONTINUOUS: bank 1 success       +1.64  +1.89  +1.75  +1.97   +1.81    0.33
+  CONTINUOUS: bank 2 successes     +2.25  +2.33  +2.22  +2.28   +2.27    0.11
+  CONTINUOUS: bank any (printed)   +2.33  +2.42  +2.50  +2.44   +2.42    0.17
+  CONTINUOUS: ignore 1 colour      +0.39  +0.58  +0.06  +0.33   +0.34    0.53
+  CONTINUOUS: ignore 2 colours     +0.47  +0.61  -0.06  +0.36   +0.35    0.67
+  BINARY: repair 1 step, capped    +1.17  +0.89  +0.97  +1.06   +1.02    0.28
+  BINARY: repair 2 steps, capped   +1.44  +1.19  +1.25  +1.31   +1.30    0.25
+
+The gaps are read family by family, because the spreads are wider than
+some of them. Banking 1 -> 2: +1.42, +1.84, +1.61, +0.98 at Standard and
++0.61, +0.44, +0.47, +0.31 at Nobulous - four of four positive at both.
+Banking 2 -> any: +0.47, +0.50, +0.33, +0.27 and +0.08, +0.09, +0.28,
++0.16 - four of four at both. Repair 1 -> 2 step: +0.41, +0.20, +0.58,
++0.44 and +0.27, +0.30, +0.28, +0.25 - four of four at both.
+Colour 1 -> 2 slots: -0.20, +0.11, +0.20, -0.11 and +0.08, +0.03, -0.12,
++0.03. SIGNS MIXED AT BOTH RUNGS, means equal to two decimals.
+
+AND THE UNITS RECONCILE WITH THE PUBLISHED PRICE
+------------------------------------------------
+One success a turn is +8.22 at Standard, so banking any is +6.97 = 0.85
+successes against the 0.90 in aosprice.txt's table, measured through a
+different harness with a different exchange calculation. Banking 1 is 0.66
+and banking 2 is 0.80. The ladder sits inside the one-success band from
+end to end.
+
+SO IT IS NOT CONTINUOUS VERSUS BINARY. IT IS DENSITY.
+-----------------------------------------------------
+A second unit of a card is worth something only if the resource supplies a
+second unit to act on IN THE SAME WINDOW.
+
+  BANKING IS DENSE. A surplus exists on most successful turns, so a second
+  success of headroom finds a second success to carry, and a third finds
+  less - +5.12, +6.58, +6.97 is a real ladder with real diminishing
+  returns.
+
+  COLOUR SHORTFALL IS SPARSE. 7% of dotted slots go uncoverable and two
+  almost never go uncoverable in the same allocation, so ONE waiver already
+  catches nearly every occurrence there is. The resource is continuous and
+  the second grain is worth nothing: +1.90 against +1.90.
+
+  THE PAYLOAD IS SPARSE AT THE MARGIN. Repairing one step already takes
+  payload loss from 5.1% to 1.0%, so the second step can only reach the
+  1.0% that is left: +2.38 to +2.79, a real gap and a small one.
+
+THIS CORRECTS aosrework.txt AND THE COMMIT THAT CARRIED IT. "Continuous -
+priceable at any grain, because a card can take a slice" is too strong.
+Continuity says a card CAN take a slice; density says whether there is a
+second slice to take. Colour coverage is continuous and single-grained.
+The binary half of the finding stands as written, because it was about the
+TRIGGER'S NARROWNESS - a near miss forgiven in 52.7% of finales and a
+failure struck in 14.8% for the same +6 - and not about magnitude, which
+the repair ladder shows does buy a little.
+
+THE ASSIGNMENT
+--------------
+  POWER REGULATOR -> a second copy of PLACE A FRAGILE LOAD, capped.
+      "Output holds flat for the full duration" IS banking - a regulator
+      smooths output across turns - and banking is the one job where a
+      second number measures apart. At cap 1 it is +5.12 Standard and
+      +1.81 Nobulous, against the printed card's +6.97 and +2.42: the same
+      job, a distinctly lower price, and both inside the one-success band.
+      NOTE WHAT THIS DOES TO THE SET. Correct a Heading and Place a
+      Fragile Load were "the two movers"; this makes three, and the other
+      six sit at +2.4 or below. Banking's floor is cap 1, so there is no
+      smaller grain available - a cheaper banking card does not exist.
+
+  COVERT SENSOR ARRAY -> a second copy of UNOBSERVED ENTRY's job.
+      It is the forgery of the Sensor Array, whose effect is Unobserved
+      Entry, so a card indistinguishable from the one it imitates is the
+      theme rather than a defect. PREDICTED, NOT MEASURED: at
+      FINALE_THREAT_RATE 1 every threat grain collapsed onto one operation
+      three times over - Stumble against Unobserved at +2.38 against
+      +2.42, and the setback rewrite reproducing Rapid Approach to two
+      decimals - so a fourth threat card will read +2.3 to +2.4 capped and
+      measure as Unobserved Entry. That follows from three measurements
+      and is not itself one; if the arrival rate ever moves, measure it.
+
+WHAT IS STILL NOT SETTLED BY A NUMBER
+--------------------------------------
+Three of the nine now move 5 points or more and six move 2.4 or less, and
+nothing in the model says that spread is wrong. read-differently-measure-
+same already stands over the Covert copy by Jon's own decision. What a
+third mover does to the FEEL of a draft - whether the Power Regulator
+becomes an auto-pick beside the Load Frame - is the open question, and it
+is the kind perception-over-precision says the model cannot answer.
+
+HARNESS: aossecond.py. aos.py gained FINALE_BANK_CAP, FINALE_FOOT_SLOTS and
+FINALE_REPAIR_STEPS; None/1/1 reproduce every earlier figure and the
+shipped model is untouched at 0.5273333333333333.
