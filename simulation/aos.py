@@ -666,11 +666,38 @@ FINALE_TRACK = 0               # 0 is off, and reproduces every earlier arm
 # a card out of the deck and so happens once.
 FINALE_EFFECT = None
 FINALE_EFFECTS = (None, "rapid", "heading", "stumble", "unobserved",
-                  "sustain", "fragile", "ground", "erase")
+                  "sustain", "fragile", "ground", "erase", "setback")
+# "setback" IS NOT A PRINTED EFFECT. It is Recover from a Stumble rewritten
+# from REMOVAL to DELAY - "a threat you choose loses a turn of progress"
+# instead of "absorb one threat activation" - and it exists to test a
+# generalization rather than to propose card text. Measured 2026-12-18: of
+# the four capped effects only Rapid Approach gained from being timed, and
+# it is the only one that delays rather than removes. If delay is what makes
+# a frequency cap into a decision, this reword should show a timing gap
+# where the removal version shows none. See simulation/aoscap.txt.
 # Carry a Moving Load is NOT in that tuple: it hauls the payload for the
 # ratchet, and the ratchet has no trigger implemented, so there is nothing
 # for it to be worth. Priced as unmeasurable rather than as zero.
 FINALE_BONUS = 0               # flat successes a turn - the exchange rate
+
+# THE CURRENCY JON CHOSE, 2026-12-18. Five of the eight measurable effects
+# are worth a FRACTION of a success a turn, and the cost has to be an
+# integer, so they cannot be priced in successes at all: at 1 they are never
+# taken, at 0 they are free. The answer picked over a track step is a
+# FREQUENCY CAP - free, but once a game.
+#
+# AND A CAP IS ONLY WORTH PRINTING IF TIMING IT WELL BEATS TIMING IT BADLY.
+# A once-a-game use that any player spends at the first opportunity is a
+# small free bonus with a decision painted on it. So the use is modelled
+# twice: "first" spends it the first turn it would do anything at all,
+# "smart" holds it for the turn where it saves the game. THE GAP BETWEEN
+# THE TWO IS THE DECISION THE CAP BUYS.
+#
+# None keeps the once-a-TURN behaviour every price in aosprice.txt was
+# measured through, so those figures still reproduce.
+FINALE_EFFECT_USES = None
+FINALE_EFFECT_TIMING = "smart"
+FINALE_EFFECT_TIMINGS = ("first", "smart")
 
 # HOW A MONSTER'S TARGETS COME OFF THE PRINTED BACKS. "printed" sums to
 # 18-22 against a pool worth 13.17 expected successes, so it is scored for
@@ -3979,6 +4006,7 @@ class Game(object):
         raises = 0
         track = 0
         bank = 0
+        self._eff_left = FINALE_EFFECT_USES or 0
         # "short" is the one that says whether the threats BIND: turns that
         # ended with a threat still standing which more successes would have
         # cleared. An earlier metric counted turns where clearing was
@@ -3987,13 +4015,18 @@ class Game(object):
         self._fin_stat = {"turns": 0, "acts": 0, "short": 0, "cleared": 0,
                           "dice_end": 0, "threats_end": 0, "arrived": 0,
                           "triaged": 0, "committed": 0, "track": 0,
-                          "lost_track": 0}
+                          "lost_track": 0, "eff_used": 0, "eff_turn": 0}
         for card in deck:
             if not card:
                 raises += 1
                 continue
-            need = FINALE_MISSION_TARGET + min(raises, FINALE_MISSION_RAISE_CAP)
-            if FINALE_EFFECT == "ground":
+            bump = min(raises, FINALE_MISSION_RAISE_CAP)
+            need = FINALE_MISSION_TARGET + bump
+            # Cross Broken Ground: a raise has to BE there for this to do
+            # anything, so "first" and "smart" coincide - which is itself
+            # worth reading, since it means the card has no timing to get
+            # right even when it is capped.
+            if self._eff_use("ground", any=bump > 0, worth=bump > 0):
                 need = FINALE_MISSION_TARGET
             raises = 0
             self._fin_stat["turns"] += 1
@@ -4003,10 +4036,21 @@ class Game(object):
             # Rapid Approach spends BEFORE threats advance, which against
             # this turn order is worth exactly one more turn on the fuse:
             # the output lands while the warning is still a warning.
-            fuse = FINALE_THREAT_FUSE + (1 if FINALE_EFFECT == "rapid" else 0)
+            would = [t for t in threats if t[0] >= FINALE_THREAT_FUSE]
+            lastlife = (not FINALE_TRACK) or track >= FINALE_TRACK - 1
+            fuse = FINALE_THREAT_FUSE + (
+                1 if self._eff_use("rapid", any=bool(would),
+                                   worth=bool(would) and lastlife) else 0)
+            # The DELAY rewrite of the absorber: knock the most advanced
+            # threat back a turn instead of eating its activation.
+            if threats and self._eff_use("setback", any=bool(would),
+                                         worth=bool(would) and lastlife):
+                k = threats.index(max(threats, key=lambda t: t[0]))
+                threats[k][0] = max(0, threats[k][0] - 1)
+                would = [t for t in threats if t[0] >= FINALE_THREAT_FUSE]
             acts = [t for t in threats if t[0] >= fuse]
             threats = [t for t in threats if t[0] < fuse]
-            if FINALE_EFFECT == "stumble" and acts:
+            if acts and self._eff_use("stumble", any=True, worth=lastlife):
                 acts = acts[1:]          # absorbed on the second step
             for _ in acts:
                 self._fin_stat["acts"] += 1
@@ -4025,7 +4069,10 @@ class Game(object):
                         return False
             # 2. A threat arrives.
             rate = FINALE_THREAT_RATE
-            if FINALE_EFFECT == "unobserved":
+            if self._eff_use("unobserved", any=rate > 0,
+                             worth=(len(threats) >= 2
+                                    or (FINALE_TRACK
+                                        and track >= FINALE_TRACK - 2))):
                 rate = max(0, rate - 1)
             threats += [[0, 0] for _ in range(rate)]
             self._fin_stat["arrived"] += rate
@@ -4070,6 +4117,27 @@ class Game(object):
         self.finale_failed = failed
         self.advanced_done = len(adv)
         return self.hp > 0 and failed <= FINALE_ALLOWANCE
+
+    def _eff_use(self, kind, any=False, worth=False):
+        """Should FINALE_EFFECT fire now? See FINALE_EFFECT_USES above.
+
+        `any` is whether the effect would do anything at all this turn;
+        `worth` is whether this is the turn it saves the game. Under the
+        once-a-turn basis both are ignored and it simply fires, which is
+        what the prices in aosprice.txt were measured through.
+        """
+        if FINALE_EFFECT != kind:
+            return False
+        if FINALE_EFFECT_USES is None:
+            return True
+        if self._eff_left <= 0 or not any:
+            return False
+        if FINALE_EFFECT_TIMING == "smart" and not worth:
+            return False
+        self._eff_left -= 1
+        self._fin_stat["eff_used"] = 1
+        self._fin_stat["eff_turn"] = self._fin_stat["turns"]
+        return True
 
     def _finale_commit(self, adv, pool, need, threats, failed):
         """Split the three Assemblies into mission funders and line holders."""

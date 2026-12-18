@@ -1,3 +1,41 @@
+2026-12-18  NO RULE CHANGED, AND THE ONCE-A-GAME CAP PRICES FIVE EFFECTS
+            AND DECIDES ONE
+  Still nothing printed.  The previous entry found five Assembly effects
+  worth a fraction of the only unit a cost can be written in, and Jon chose
+  a FREQUENCY CAP over a track step: free, but once a game.  A cap's claim
+  on a card slot is that WHEN you spend it matters, so each was run three
+  ways against the same deals - "first" spends it at the earliest chance,
+  "smart" holds it for the turn it saves the game, "turn" is the once-a-turn
+  basis the prices came from.  SMART MINUS FIRST IS THE DECISION.
+  THE CAP WORKS AS A PRICE: once-a-turn to once-a-game costs about 0.4
+  points on the absorber and the preventer, so it bounds them without
+  gutting them, needs no new component and asks for no integer nobody can
+  pay.
+  AND IT MAKES A DECISION FOR EXACTLY ONE.  Rapid Approach gains +1.51 at
+  Standard and +0.44 at Nobulous from being timed; Recover from a Stumble
+  +0.02 and -0.07, Unobserved Entry +0.13 and -0.02, Cross Broken Ground
+  exactly +0.00 by construction, since a raise must be present for it to act
+  so first and smart are the same turn.  RAPID APPROACH DELAYS AND THE
+  OTHERS REMOVE: a removed threat is worth the same whenever it is removed,
+  because threats are homogeneous and arrive at a constant rate, while a
+  one-turn delay is worth nothing most turns and a whole game on the turn
+  the payload would complete.  Delay is a timing card; removal is not.
+  AND THE OBVIOUS REWORD DUPLICATES A CARD RATHER THAN ADDING ONE.  The
+  absorber rewritten as delay (modelled as "setback", NOT proposed text)
+  does gain the timing - and reads IDENTICALLY to Rapid Approach, to two
+  decimals, at both rungs, on every column.  At rate 1 with fuse 2 there is
+  at most one threat about to activate, so extending the fuse and setting a
+  threat back are the same operation on the same threat.  THE CONSTRAINT IS
+  THE RATE: at one arrival a turn the finale has one threat worth thinking
+  about, so every effect acting on it collapses onto the same action - which
+  is why Stumble and Unobserved were already the same card and why setback
+  is a third copy.  The set cannot hold two threat-timing cards at this
+  rate.
+  RECORDED AS THE LARGER WORRY: the smart Rapid Approach is spent in 5.0%
+  of finales and is still the most valuable of the four, so a card that sits
+  in hand nineteen games in twenty is right for the model and will feel dead
+  at the table.  See simulation/aoscap.txt.
+
 2026-12-17  NO RULE CHANGED, AND FIVE OF THE NINE ASSEMBLY EFFECTS CANNOT
             BE PRICED IN SUCCESSES
   Still nothing printed.  AoS_REWORK.md drafted the nine effects with "costs

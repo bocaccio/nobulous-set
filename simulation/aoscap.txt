@@ -1,0 +1,97 @@
+THE ONCE-A-GAME CAP - 2026-12-18
+================================
+
+Jon's call, over a track step, for the five effects that cannot be priced
+in successes: FREE, BUT ONCE A GAME.
+
+A cap's whole claim on a card slot is that WHEN you spend it matters, so
+each effect was run three ways against the same deals - "first" spends the
+one use the first turn it would do anything at all, "smart" holds it for the
+turn it saves the game, "turn" is the once-a-turn basis the prices were
+measured through. SMART MINUS FIRST IS THE DECISION. Per-game seeding,
+three seed families, 4,500 games an arm; the gaps here are tenths and one
+shared stream would drown them.
+
+                       Standard                     Nobulous
+  effect        first  smart   turn  S-1st    first  smart   turn  S-1st
+  rapid         +0.82  +2.33  +2.38  +1.51    +0.67  +1.11  +1.27  +0.44
+  stumble       +2.36  +2.38  +2.80  +0.02    +1.22  +1.16  +1.56  -0.07
+  setback       +0.82  +2.33  +2.49  +1.51    +0.67  +1.11  +1.27  +0.44
+  unobserved    +2.29  +2.42  +2.80  +0.13    +1.20  +1.18  +1.56  -0.02
+  ground        +0.42  +0.42  +0.42  +0.00    -0.04  -0.04  -0.04  +0.00
+
+THE CAP WORKS AS A PRICE
+------------------------
+Going from once-a-turn to once-a-game costs only about 0.4 points on the
+absorber and the preventer - 2.80 down to 2.38 and 2.42 - so the cap bounds
+them without gutting them, and it needs no new component and no integer
+nobody can pay. As a PRICE it is the right answer and the five effects can
+carry it.
+
+*** AND IT MAKES A DECISION FOR EXACTLY ONE OF THEM ***
+-------------------------------------------------------
+Rapid Approach gains +1.51 at Standard and +0.44 at Nobulous from being
+timed. Recover from a Stumble gains +0.02 and -0.07. Unobserved Entry +0.13
+and -0.02. Cross Broken Ground exactly +0.00, by construction - a raise has
+to BE there for it to do anything, so "first" and "smart" are the same
+turn, which means the card has no timing to get right even capped.
+
+THE MECHANISM IS GENERAL: RAPID APPROACH DELAYS, THE OTHERS REMOVE. A
+removed threat is worth the same whenever it is removed, because threats are
+homogeneous and arrive at a constant rate, so there is nothing to time. A
+one-turn delay is worth nothing on most turns and a whole game on the turn
+the payload would complete. DELAY IS A TIMING CARD; REMOVAL IS NOT.
+
+AND THE OBVIOUS FIX DOES NOT ADD A CARD - IT DUPLICATES ONE
+-----------------------------------------------------------
+That principle suggests rewriting the absorber from removal to delay: "a
+threat you choose loses a turn of progress" instead of "absorb one threat
+activation". Modelled as "setback" - NOT printed text, a test of the
+generalization rather than a proposal - and it does gain the timing: +1.51
+at Standard, +0.44 at Nobulous.
+
+*** IT ALSO READS IDENTICALLY TO RAPID APPROACH, to two decimals, at both
+rungs, on first, smart, the gap, used% AND the turn it lands on. ***
+Which is this session's own tell for the third time. At rate 1 with fuse 2
+THERE IS AT MOST ONE THREAT ABOUT TO ACTIVATE, so "extend the fuse a turn"
+and "knock the most advanced threat back a turn" are the same operation on
+the same threat. The rewrite does not create a second timing card; it
+recreates the first.
+
+SO THE REAL CONSTRAINT IS THE RATE, NOT THE DRAFTING. At one arrival a turn
+the finale has ONE threat worth thinking about at a time, and every effect
+that acts on "the threat that matters" collapses onto the same action -
+which is why stumble and unobserved were already the same card, and why
+setback is a third copy. The set cannot hold two threat-timing cards at
+this rate. Raising the rate separates them (stumble and unobserved part by
+half a point at rate 2) and costs the finale its band; that trade is in
+aosthreat.txt and it did not survive.
+
+A PERCEPTION PROBLEM WORTH MORE THAN THE NUMBER
+-----------------------------------------------
+The smart Rapid Approach is spent in 5.0% OF FINALES and is still worth
++1.51 - more than the effects the player uses every game. A card that sits
+in hand nineteen games in twenty is right for the model and will feel dead
+at the table. perception-over-precision says the model shows a fix is
+affordable and does not pick it; this is the same shape, and the figure
+that recommends the card is the figure a player will never see.
+
+WHERE THAT LEAVES THE FIVE
+--------------------------
+  * Rapid Approach    keeps the cap and earns its slot - the one real
+                      timing decision in the set, at the cost above.
+  * Recover from a Stumble, Unobserved Entry
+                      the cap prices them correctly at about +2.4 and they
+                      are not decisions, and they cannot be MADE decisions
+                      by rewording, because delay is already taken. Small
+                      free bonuses, honestly priced. Keep or cut on
+                      feel, not on the number.
+  * Cross Broken Ground, Erase the Audit Trail
+                      +0.42 and 0.00, against an Overheat pile that is
+                      empty in 90% of Easy finales. The cap does not
+                      rescue them because there is nothing to time and
+                      nearly nothing to answer.
+
+HARNESS: aoscap.py. aos.py gained FINALE_EFFECT_USES, FINALE_EFFECT_TIMING
+and the "setback" test effect; None and "smart" reproduce every price in
+aosprice.txt, and the shipped model is untouched - 0.5273333333333333.

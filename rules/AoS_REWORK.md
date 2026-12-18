@@ -1669,7 +1669,71 @@ is `cross-family-thresholds` in another coat.
 1. **The two movers are the set's real content**, at one success each, and
    that pair is ready to print.
 2. **Five effects need a finer currency or a frequency cap**; which is a
-   design decision.
+   design decision. **Settled 2026-12-18: a once-a-game cap** — see the
+   section below. It prices all five correctly and makes a decision for
+   exactly one of them.
 3. **Three have no job, and two of the rest are the same job twice.** Nine
    names over about four distinct jobs is not a pricing problem and no
    number will fix it.
+
+---
+
+## The once-a-game cap — 2026-12-18
+
+The currency chosen for the five effects that cannot be priced in
+successes: **free, but once a game.** A cap's claim on a card slot is that
+*when* you spend it matters, so each was run three ways against the same
+deals — **first** spends the use at the earliest opportunity, **smart**
+holds it for the turn it saves the game, **turn** is the once-a-turn basis
+the prices were measured through. **Smart minus first is the decision.**
+4,500 games an arm, three seed families, per-game seeding.
+
+| effect | first | smart | turn | **smart − first** |
+|---|---|---|---|---|
+| **Rapid Approach** | +0.82 | +2.33 | +2.38 | **+1.51** |
+| Recover from a Stumble | +2.36 | +2.38 | +2.80 | +0.02 |
+| *setback* (test, not printed) | +0.82 | +2.33 | +2.49 | **+1.51** |
+| Unobserved Entry | +2.29 | +2.42 | +2.80 | +0.13 |
+| Cross Broken Ground | +0.42 | +0.42 | +0.42 | +0.00 |
+
+Standard; Nobulous agrees in sign everywhere (+0.44 / −0.07 / +0.44 / −0.02
+/ +0.00).
+
+**The cap works as a price.** Once-a-turn to once-a-game costs about 0.4
+points on the absorber and the preventer, so it bounds them without gutting
+them, needs no new component, and asks for no integer nobody can pay.
+
+**And it makes a decision for exactly one of them.** Rapid Approach
+*delays*; the others *remove*. A removed threat is worth the same whenever
+it is removed — threats are homogeneous and arrive at a constant rate — so
+there is nothing to time. A one-turn delay is worth nothing on most turns
+and a whole game on the turn the payload would complete. **Delay is a timing
+card; removal is not.** *Cross Broken Ground* reads exactly +0.00 by
+construction: a raise must be present for it to act, so first and smart are
+the same turn.
+
+### And the obvious fix duplicates a card rather than adding one
+
+That principle says to rewrite the absorber from removal to delay. Modelled
+as `setback` — a test of the generalization, **not proposed card text** —
+and it does gain the timing, +1.51 and +0.44. **It also reads identically
+to Rapid Approach, to two decimals, at both rungs, on every column
+including the turn it lands on.** At rate 1 with fuse 2 there is at most one
+threat about to activate, so "extend the fuse a turn" and "knock the most
+advanced threat back a turn" are the same operation on the same threat.
+
+**So the constraint is the rate, not the drafting.** At one arrival a turn
+the finale has one threat worth thinking about at a time, and every effect
+acting on "the threat that matters" collapses onto the same action — which
+is why Stumble and Unobserved were already the same card and why `setback`
+is a third copy. **The set cannot hold two threat-timing cards at this
+rate.** Raising it separates them and costs the finale its band; that trade
+is in `aosthreat.txt` and it did not survive.
+
+### A perception problem worth more than the number
+
+The smart Rapid Approach is spent in **5.0% of finales** and is still worth
++1.51 — more than the effects a player uses every game. A card that sits in
+hand nineteen games in twenty is right for the model and will feel dead at
+the table, and **the figure that recommends it is the figure a player never
+sees.** Full argument in `simulation/aoscap.txt`.
