@@ -85,10 +85,30 @@ price at zero, and a third of the set is a lot of nothing.
 
   * The two OVERHEAT answers have nothing to answer. An Overheat card is a
     turn on which no mission is attempted, the raise it causes is capped
-    at +2 and resets each mission, and the pile runs 0.4 to 1.9 cards a
-    game. AoS_REWORK.md argues the two are "not redundant... different
-    timing, different price" - and they are not redundant with each other,
-    they are both redundant with the game.
+    at +2 and resets each mission, and the pile is small. AoS_REWORK.md
+    argues the two are "not redundant... different timing, different
+    price" - and they are not redundant with each other, they are both
+    redundant with the game.
+      AND "0.4 TO 1.9 CARDS A GAME", WHICH THIS FILE FIRST SAID, IS THE
+    WRONG STATISTIC - mine, and it understates the finding. Measured as a
+    distribution at the settled dials, 600 games a rung a Technician:
+
+        rung        mean   zero%   one%   two%    3+%
+        Easy        0.23   90.2%   4.2%   2.6%   3.0%
+        Standard    0.65   79.3%   7.0%   4.7%   9.0%
+        Hard        0.92   73.0%   7.5%   6.8%  12.6%
+        Nobulous    1.47   67.1%   7.9%   5.4%  19.6%
+
+    THE PILE IS ZERO-INFLATED WITH A LONG TAIL, so the mean describes no
+    game anyone plays. Two thirds to NINE TENTHS of finales carry no
+    Overheat card at all. Those two effects are therefore not cheap cards,
+    they are BLANK ONES - on 90% of Easy finales there is nothing for
+    either to do - and the +2 raise cap binds only on the 3-or-more tail,
+    3.0% of Easy finales against 19.6% of Nobulous ones.
+      As difficulty TEXTURE the pile grades correctly, 0.23 to 1.47 up the
+    ladder. It is as CARD CONTENT that it fails, and the distinction
+    matters: nothing is wrong with the pile, and two of the nine cards are
+    written against a thing most games do not contain.
   * SUSTAIN PEAK OUTPUT IS WORTH NOTHING AT EVERY DIAL TESTED, which is
     the stronger claim and the one worth keeping. Chased it: +0.0 at bite
     1, +0.3 at bite 3, +0.3 at bite 5, +0.0 at rate 2 bite 1, +0.5 at rate

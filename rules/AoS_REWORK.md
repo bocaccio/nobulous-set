@@ -296,8 +296,14 @@ started from: progress, or hold the line.
   **They are not redundant with each other; they are both redundant with
   the game.** Both price at 0.00–0.05 successes. An Overheat card is a turn
   on which no mission is attempted, the raise it causes is capped at +2 and
-  resets each mission, and the pile runs 0.4–1.9 cards a game. There is
-  almost nothing there to answer.
+  resets each mission, and the pile is small. There is almost nothing there
+  to answer. **Measured as a distribution, it is worse than cheap:** 90.2%
+  of Easy finales carry **no Overheat card at all**, and 79.3% / 73.0% /
+  67.1% of Standard, Hard and Nobulous ones. The mean (0.23 / 0.65 / 0.92 /
+  1.47) describes no game anyone plays. Those two effects are not cheap
+  cards but **blank ones**, and the +2 cap binds only on the 3-or-more
+  tail — 3.0% of Easy finales against 19.6% of Nobulous. As difficulty
+  texture the pile grades correctly; it is as card content that it fails.
 - **`Place a Fragile Load` is the counter to binary scoring.** Banking
   successes between turns is the only way to assemble a total larger than
   one turn's output, which is what a mission at +2 demands. The mechanic
