@@ -1,3 +1,46 @@
+2026-12-18  NO RULE CHANGED, AND TWO OF THE FOUR DEAD EFFECTS CANNOT BE
+            REWORKED AT ALL
+  Still nothing printed; the nine Assembly NAMES are printed but the
+  Assembly table has no effect field, so all nine effects are drafts.  Jon
+  said rework the four the cap could not rescue.  Each was first checked
+  against the prior question - is the thing it names there to act on? - and
+  all four failed the same way, none of them for its wording.
+  CROSS BROKEN GROUND was keyed to a raise, which 2.4% of Easy turns and
+  11.3% of Nobulous turns carry.  ERASE THE AUDIT TRAIL to an Overheat pile
+  absent in 66-90% of finales.  SUSTAIN PEAK OUTPUT to exhausted dice that
+  do not exist - the pool never drops below 16 of 17 - so it measured +0.00
+  because it IS a no-op, recovering two dice from an empty list.  CARRY A
+  MOVING LOAD to a reserved payload die; its draft was written against a
+  payload that cost a die, and the finale has a payload TRACK instead.
+  TWO WORKED.  Cross Broken Ground re-keyed to "ignore one required colour
+  the pool cannot cover" goes +0.16 to +1.68 at Standard, five of five seed
+  families positive at both rungs, acting in 84% of finales instead of 5% of
+  turns - and _finale_allocate's own docstring had been asking for it.
+  Carry a Moving Load re-keyed to "repair the payload track" is +2.40 capped
+  and +1.08 at Nobulous, where the capped threat effects already sit;
+  UNCAPPED it is a rules change and not a card, taking payload loss from
+  5.1% to 0.0%.
+  TWO COULD NOT BE, FOR OPPOSITE REASONS.  Removing the ENTIRE Overheat pile
+  is worth -0.02 and -0.01, mixed signs inside a spread of 0.58 - not rare,
+  nothing: the pile is a Technician-phase resource the finale inherits and
+  does not use.  And every grain of the failure lever prices the same -
+  throw the mission again +8.74, forgive a shortfall of exactly one +8.04,
+  strike the failure +8.76, capped +5.85/+6.15/+6.51 - so the finest grain
+  conceivable is worth 75% of a success every turn.  The lever is the
+  allowance and the allowance is a difficulty dial.
+  THE FINDING UNDERNEATH: a finale resource is CONTINUOUS (successes,
+  colour coverage - priceable at any grain) or BINARY (a loss condition
+  with a counter - worth the counter, whatever the card claims) or INERT,
+  and this finale has nothing in between.  Forgiving a near miss is used in
+  52.7% of finales and striking a failure in 14.8% FOR THE SAME +6.
+  AND REPAIR IS REMOVAL: smart minus first is +0.00 for the payload repair,
+  the near miss and the strike.  A counter that only goes up is reduced by
+  one whenever you reduce it.  Only an effect that changes WHEN a counter
+  advances can reward holding.
+  Two of the nine now have no priceable job, both continuous resources
+  being taken.  That is a perception call, not a number.  Workings in
+  simulation/aosrework.txt and rules/AoS_REWORK.md.
+
 2026-12-18  NO RULE CHANGED, AND BOTH ABSORBERS STAY - THE DUPLICATION IS
             DELIBERATE
   Still nothing printed.  Jon's call on the question the previous entry

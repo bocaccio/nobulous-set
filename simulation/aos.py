@@ -666,7 +666,15 @@ FINALE_TRACK = 0               # 0 is off, and reproduces every earlier arm
 # a card out of the deck and so happens once.
 FINALE_EFFECT = None
 FINALE_EFFECTS = (None, "rapid", "heading", "stumble", "unobserved",
-                  "sustain", "fragile", "ground", "erase", "setback")
+                  "ground", "erase", "sustain", "fragile", "setback",
+                  # THE REWORKS, 2026-12-18. Four effects measured
+                  # nothing because each was keyed to a resource the
+                  # finale does not have in quantity - see
+                  # simulation/aosrework.txt for the census. Each of
+                  # these re-keys one of them onto something the
+                  # finale demonstrably HAS.
+                  "resustain", "reroll", "repair", "footing",
+                  "purge", "nearmiss", "strike")
 # "setback" IS NOT A PRINTED EFFECT. It is Recover from a Stumble rewritten
 # from REMOVAL to DELAY - "a threat you choose loses a turn of progress"
 # instead of "absorb one threat activation" - and it exists to test a
@@ -3956,16 +3964,31 @@ class Game(object):
         """
         free = list(pool)
         placed = []
+        _footed = False
         slots = [sl for pid in pids for sl in self._finale_slots(pid)]
         room = []
         for cap, dot in slots:
             if dot:
+                if getattr(self, "_fin_stat", None) is not None:
+                    self._fin_stat["dots_asked"] += 1
                 if dot in free:
                     free.remove(dot)
                     placed.append(dot)
                     room.append(cap - 1)
+                elif FINALE_EFFECT == "footing" and not _footed:
+                    # Cross Broken Ground, reworked: ignore ONE required
+                    # colour the pool cannot cover. 7% of dotted slots go
+                    # unfillable and no card in the set answers that, which
+                    # _finale_allocate's own docstring all but asks for.
+                    _footed = True
+                    room.append(cap)
+                    if getattr(self, "_fin_stat", None) is not None:
+                        self._fin_stat["eff_used"] = 1
+                        self._fin_stat["fired"] += 1
                 else:
                     room.append(0)       # cannot cover the dot, cannot fill
+                    if getattr(self, "_fin_stat", None) is not None:
+                        self._fin_stat["dots_dead"] += 1
             else:
                 room.append(cap)
         # Capacity binds, dice are not spent, so fill every remaining space
@@ -3997,6 +4020,8 @@ class Game(object):
         oh = self.overheat_cards
         if FINALE_EFFECT == "erase":
             oh = max(0, oh - 1)
+        if FINALE_EFFECT == "purge":
+            oh = 0                 # Erase the Audit Trail, reworked
         deck = [True] * missions + [False] * oh
         self.rng.shuffle(deck)
         pool = list(self.available)
@@ -4015,7 +4040,11 @@ class Game(object):
         self._fin_stat = {"turns": 0, "acts": 0, "short": 0, "cleared": 0,
                           "dice_end": 0, "threats_end": 0, "arrived": 0,
                           "triaged": 0, "committed": 0, "track": 0,
-                          "lost_track": 0, "eff_used": 0, "eff_turn": 0}
+                          "lost_track": 0, "eff_used": 0, "eff_turn": 0,
+                          "bumped": 0, "starved": 0, "poolmin": 99,
+                          "slots": 0, "oh": oh,
+                          "fails": 0, "dots_dead": 0,
+                          "dots_asked": 0, "fired": 0}
         for card in deck:
             if not card:
                 raises += 1
@@ -4028,8 +4057,19 @@ class Game(object):
             # right even when it is capped.
             if self._eff_use("ground", any=bump > 0, worth=bump > 0):
                 need = FINALE_MISSION_TARGET
+            if bump:
+                self._fin_stat["bumped"] += 1
             raises = 0
             self._fin_stat["turns"] += 1
+            # Carry a Moving Load, reworked: REPAIR the payload track.
+            # Every other card PREVENTS; this one undoes progress already
+            # made, so it can act on a turn when no threat is activating
+            # and its value concentrates in the games that are actually
+            # lost to the payload.
+            if track > 0 and self._eff_use("repair", any=True,
+                                           worth=track >= FINALE_TRACK - 1):
+                track -= 1
+                self._fin_stat["track"] = track
             # 1. STANDING threats advance; the arrival below does not.
             for t in threats:
                 t[0] += 1
@@ -4077,6 +4117,15 @@ class Game(object):
             threats += [[0, 0] for _ in range(rate)]
             self._fin_stat["arrived"] += rate
             # 3. Allocate.
+            # Does the POOL bind, or does CAPACITY? Sustain Peak Output
+            # recovers dice, so it can only be worth something on a turn
+            # where the trio has more room than there are dice to fill it.
+            cap_all = sum(c for p in adv for c, _d in self._finale_slots(p))
+            self._fin_stat["slots"] += cap_all
+            if len(pool) < cap_all:
+                self._fin_stat["starved"] += 1
+            if len(pool) < self._fin_stat["poolmin"]:
+                self._fin_stat["poolmin"] = len(pool)
             funders, holders = self._finale_commit(adv, pool, need, threats,
                                                    failed)
             dice = self._finale_allocate(funders, pool)
@@ -4086,7 +4135,8 @@ class Game(object):
                     rest.remove(c)
             spare_dice = self._finale_allocate(holders, rest)
             # 4. Roll, and pay the mission.
-            got = sum(roll(c, self.rng) for c in dice) + FINALE_BONUS
+            res = [roll(c, self.rng) for c in dice]
+            got = sum(res) + FINALE_BONUS
             spare = sum(roll(c, self.rng) for c in spare_dice)
             if FINALE_EFFECT == "fragile":
                 got += bank               # banked between turns
@@ -4099,8 +4149,40 @@ class Game(object):
                 move = min(spare, need - got)
                 got += move
                 spare -= move
+            # Sustain Peak Output, reworked. There is nothing to recover
+            # - the pool never loses more than one die of seventeen - so
+            # it re-keys onto the one thing a finale turn reliably has:
+            # a mission that just failed. "resustain" throws the whole
+            # mission again and takes the new total; "reroll" keeps the
+            # successes and throws only the dice that showed none, which
+            # is what a card saying "re-roll any number" really grants.
+            # The WEAKEST version of the failure lever: a mission short
+            # by exactly one succeeds. Re-throwing the mission measured
+            # +8.5, past the one-success yardstick, so the lever itself is
+            # a difficulty dial; this asks whether its finest grain is a
+            # card.
+            if got == need - 1 and self._eff_use("nearmiss", any=True,
+                                                 worth=True):
+                got = need
+            if got < need and self._eff_use("resustain", any=True,
+                                            worth=True):
+                res = [roll(c, self.rng) for c in dice]
+                got = sum(res) + FINALE_BONUS
+            elif got < need and self._eff_use("reroll", any=True,
+                                              worth=True):
+                res = [roll(c, self.rng) if v == 0 else v
+                       for c, v in zip(dice, res)]
+                got = sum(res) + FINALE_BONUS
+            # And the STRONGEST: strike the failure from the record,
+            # which is what "the ledger agrees with itself again" literally
+            # describes. Smart holds it for the failure that would end the
+            # game.
+            if got < need and self._eff_use("strike", any=True,
+                                            worth=failed >= FINALE_ALLOWANCE):
+                got = need
             if got < need:
                 failed += 1
+                self._fin_stat["fails"] += 1
                 if failed > FINALE_ALLOWANCE:
                     return False
             elif FINALE_EFFECT == "fragile":
@@ -4129,12 +4211,14 @@ class Game(object):
         if FINALE_EFFECT != kind:
             return False
         if FINALE_EFFECT_USES is None:
+            self._fin_stat["fired"] += 1
             return True
         if self._eff_left <= 0 or not any:
             return False
         if FINALE_EFFECT_TIMING == "smart" and not worth:
             return False
         self._eff_left -= 1
+        self._fin_stat["fired"] += 1
         self._fin_stat["eff_used"] = 1
         self._fin_stat["eff_turn"] = self._fin_stat["turns"]
         return True

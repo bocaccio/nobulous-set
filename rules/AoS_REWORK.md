@@ -1757,3 +1757,115 @@ deliberate and recorded here so it is not re-discovered as a defect.** The
 dial that would separate them is the arrival rate, and raising it costs the
 finale its band — so if `FINALE_THREAT_RATE` ever moves, this pair is the
 first thing to re-measure.
+
+---
+
+## Reworking the four the cap could not rescue — 2026-12-18
+
+The cap left four effects with nothing. Each was reworked onto a resource
+the finale demonstrably has, and **two of the four could not be rescued at
+all — for opposite reasons.** Full workings in `simulation/aosrework.txt`.
+
+### First, the prior question: what does the finale have?
+
+| rung | Overheat in deck | finales with none | turns carrying a raise | missions failed | dots uncoverable |
+|---|---|---|---|---|---|
+| Easy | 0.25 | 89.5% | 2.4% | 1.19 | 6.8% |
+| Standard | 0.61 | 80.5% | 5.2% | 1.18 | 7.0% |
+| Hard | 1.02 | 71.2% | 8.3% | 1.16 | 7.0% |
+| Nobulous | 1.52 | 66.2% | 11.3% | 1.15 | 7.1% |
+
+And the dice pool never empties: **16.2 to 16.5 of seventeen dice at its
+lowest**, because the bite is one die, recovery is two a turn, and
+activations average 0.43–0.64 a *finale*.
+
+**So all four failed the same way, and it was never the wording.** Cross
+Broken Ground was keyed to a raise, Erase the Audit Trail to a pile that is
+absent in two finales of three, *Sustain Peak Output to exhausted dice that
+do not exist* — it measured +0.00 because it genuinely is a no-op,
+recovering two dice from an empty list — and *Carry a Moving Load to a
+reserved payload die the finale does not have*, its draft having been
+written against a payload that cost a die rather than one that advances on
+a track.
+
+### Two worked
+
+**Cross Broken Ground → ignore one required colour the pool cannot cover.**
+From **+0.16 to +1.68** at Standard, with five of five seed families
+positive at both rungs, and from a trigger that fires on 5% of turns to one
+that acts in **84% of finales**. Still under one success, which is where
+the cap is the right price. It also drops payload loss from 5.1% to 2.6%,
+because filled slots make successes and successes clear threats.
+`_finale_allocate`'s own docstring had been asking for this card — "a
+colour the pool cannot cover leaves that slot UNFILLABLE … a disadvantage,
+not a dead game" — and nothing in the set answered it.
+
+**Carry a Moving Load → repair the payload track.** **+2.40 capped** at
+Standard and +1.08 at Nobulous, which is exactly where the capped threat
+effects landed. Uncapped it is a rules change and not a card: payload loss
+goes 5.1% → **0.0%**, one of the finale's two loss conditions simply gone.
+Capped it is spent in 5.9% of finales and saves 4.1 points of the 5.1 — an
+80% hit rate, the most precisely targeted card in the set.
+
+### Two could not be, and neither is a wording problem
+
+**Erase the Audit Trail — the resource is inert, and strengthening cannot
+reach it.** Removing the **entire** Overheat pile is worth −0.02 at Standard
+and −0.01 at Nobulous, mixed signs, inside a spread of 0.58. Not rare —
+*nothing*. The pile averages 0.25–1.52 cards and each adds at most one to
+one mission's Target. **The Overheat pile is a Technician-phase resource
+that the finale inherits and does not use.**
+
+**Sustain Peak Output — the resource is load-bearing, and weakening cannot
+reach it either.** With nothing to recover it had to re-key, and the only
+thing a finale turn reliably has is a mission that just failed (1.17 a
+finale at every rung). **Every grain of that lever prices the same**: throw
+the mission again +8.74, forgive a shortfall of exactly one +8.04, strike
+the failure from the record +8.76; capped, +5.85, +6.15, +6.51. The finest
+grain conceivable is worth **75% of a success every turn**. The lever is the
+allowance, and the allowance is a difficulty dial.
+
+### The finding underneath all four
+
+**A finale resource is either continuous or binary, and this finale has
+nothing in between.**
+
+- **Continuous** — degrades a turn without ending the game: successes, and
+  colour coverage. Priceable at any grain, because a card can take a slice.
+- **Binary** — a loss condition with a counter: failed missions (allowance
+  2), the payload track (4), and threats, which reach the player through
+  the track. A card acting on one is worth *the value of the loss
+  condition*, divided by nothing. **Grain does not matter**: forgiving a
+  near miss is used in 52.7% of finales and striking a failure in 14.8%,
+  for the same +6, because both convert the same games.
+- **Inert** — the Overheat pile, exhausted dice. Zero at any strength.
+
+That one axis reads off the whole pricing history. The two movers act on
+successes and price in successes. The three threat cards collapsed onto
+each other because they share one binary counter. The failure lever
+saturates. Overheat is inert. And "ignore a required colour" landed in the
+band because **colour coverage is the only other continuous resource the
+finale has.**
+
+### And repair is removal: no timing, proved three times
+
+Smart minus first is **+0.00** for the payload repair, for the near miss and
+for the strike — and for the repair that is not a construction artifact,
+since smart genuinely waits until the track is at 3 of 4 and spends in 5.9%
+of finales where first spends early and often. Same value. **A counter that
+only goes up is reduced by one whenever you reduce it**, and a use spent on
+a game that never reaches the limit costs nothing, because that game was
+won. The cap found that delay is a timing card and removal is not; this
+extends it — *repair is removal*, and only an effect that changes **when** a
+counter advances can reward holding.
+
+### What is open, and it is not a number
+
+Two of the nine now have no job that can be priced. Both continuous
+resources are taken — successes by Correct a Heading and Place a Fragile
+Load, colour by the reworked Cross Broken Ground — and every binary counter
+prices at the counter. So the Covert Sensor Array and the Power Regulator
+can carry a flavour line and no effect, a second copy of a job already
+done, or an effect that is honestly a difficulty dial and is printed
+knowing it. The model has shown which fixes are affordable; it does not
+pick one.

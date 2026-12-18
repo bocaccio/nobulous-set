@@ -1,0 +1,217 @@
+REWORKING THE FOUR EFFECTS THE CAP COULD NOT RESCUE - 2026-12-18
+================================================================
+aoscap.txt priced nine Assembly effects and left four with nothing: Cross
+Broken Ground at +0.42, Erase the Audit Trail and Sustain Peak Output at
+0.00 anywhere they were pushed, and Carry a Moving Load with no number at
+all. Jon said rework them.
+
+NOTHING PRINTED IS AT RISK HERE. The nine NAMES are printed - they are
+Assembly names on the Advanced Program backs, with build colours, back
+slots and flavour text in generator/aos.py - but the Assembly table has no
+effect field. The effects exist only as drafts in rules/AoS_REWORK.md.
+
+FIRST, THE PRIOR QUESTION: WHAT DOES THE FINALE HAVE?
+----------------------------------------------------
+Before rewriting a card, ask whether the thing it names is there to act on.
+aoscensus.py, 400 games a Technician a seed, three seed families:
+
+  rung      finales   turns      oh     oh=0   bumped    fails    dots!
+  Easy         6113    6.88    0.25    89.5%     2.4%     1.19     6.8%
+  Standard     4337    6.90    0.61    80.5%     5.2%     1.18     7.0%
+  Hard         3342    6.91    1.02    71.2%     8.3%     1.16     7.0%
+  Nobulous     1686    6.88    1.52    66.2%    11.3%     1.15     7.1%
+
+  oh      Overheat cards in the finale deck, and the share of finales with
+          NONE - what Erase the Audit Trail removes
+  bumped  share of finale TURNS whose mission carried a raise - Cross
+          Broken Ground's trigger
+  fails   missions failed per finale, against an allowance of 2
+  dots!   share of DOTTED slots whose colour the pool could not cover
+
+And the pool: poolmin averages 16.2-16.5 dice of seventeen. THE DICE POOL
+NEVER EMPTIES. The bite is one die, recovery is two a turn, and activations
+average 0.43-0.64 a FINALE, so at worst one die of seventeen is out.
+
+SO ALL FOUR FAILED THE SAME WAY, AND IT WAS NOT THE WORDING
+-----------------------------------------------------------
+  Cross Broken Ground    keyed to a raise           2.4-11.3% of turns
+  Erase the Audit Trail  keyed to the Overheat pile  absent in 66-90%
+  Sustain Peak Output    keyed to exhausted dice     THERE ARE NONE
+  Carry a Moving Load    keyed to a reserved die     IT DOES NOT EXIST
+
+Sustain Peak Output measured exactly +0.00 because it IS a no-op: it
+recovers two dice from a list that is empty. Carry a Moving Load's draft -
+"the reserved die comes off this Assembly, not the pool" - was written
+against a finale that had a reserved payload die; the finale that exists
+has a payload TRACK instead, which advances on activations.
+
+THE FOUR REWORKS, EACH RE-KEYED ONTO SOMETHING MEASURED
+-------------------------------------------------------
+  footing    ignore ONE required colour the pool cannot cover   (7% of dots)
+  purge      remove EVERY Overheat card, not one       (scales with the rung)
+  resustain  throw a failed mission again, take the new total  (1.17/finale)
+  reroll     keep the successes, throw only the misses         (same trigger)
+  repair     take a step back OFF the payload track    (the 2nd loss cond.)
+
+Uncapped, once a turn, per-game seeding, three seed families, 9,000 games
+an arm. "heading" is the one-success-a-turn yardstick.
+
+  effect                    Standard   Nobulous   fires/g   payload loss
+  yardstick: one success      +8.22      +2.67         -    5.6% / 7.8%
+  OLD Cross Broken Ground     +0.28      +0.10      6.90    4.6% / 5.5%
+  NEW ignore a colour         +1.78      +0.34      5.90    2.4% / 3.3%
+  OLD Erase the Audit Trail   -0.12      +0.03         -    5.0% / 6.1%
+  NEW erase the whole pile    -0.08      +0.09         -    4.7% / 5.1%
+  OLD Sustain Peak Output     +0.00      +0.00         -    5.0% / 6.6%
+  NEW throw it again          +8.52      +2.87      1.21    5.0% / 7.1%
+  NEW keep the successes      +8.58      +2.91      1.22    5.1% / 7.3%
+  NEW Carry a Moving Load     +2.86      +1.33      0.37    0.0% / 0.0%
+
+READ fires/g WITH CARE. It counts calls through _eff_use, and on the
+uncapped basis that call returns True without testing whether the effect
+would do anything - so "OLD Cross Broken Ground 6.90" is once a turn, not
+once a turn USEFULLY, and the census's 5.2% is the real rate. heading,
+erase, purge and sustain do not route through _eff_use at all, so their
+blank is "not instrumented" and never "did not act". zero-means-did-not-act
+applies to the instrument as well as to the figure.
+
+AND THESE ARMS ARE NOT PAIRED
+-----------------------------
+Every one of them changes how many dice are rolled or how long the shuffled
+deck is, so the stream diverges and the shared seed buys nothing. The proof
+is in the table: "sustain", a TRUE no-op, reads +0.00 with a spread of 0.00
+across five seed families, which is what a paired arm looks like. Nothing
+else does. So the small figures needed a noise floor, aosrework2.py, five
+families, 3,600 games each:
+
+  STANDARD                  s20   s331   s757  s1009  s4441    mean  spread
+  sustain (a true no-op)  +0.00  +0.00  +0.00  +0.00  +0.00   +0.00    0.00
+  OLD Cross Broken Ground +0.08  +0.19  +0.28  +0.17  +0.06   +0.16    0.22
+  NEW ignore a colour     +2.03  +1.83  +1.33  +2.42  +0.81   +1.68    1.61
+  OLD Erase one card      -0.17  -0.14  -0.19  +0.11  -0.39   -0.16    0.50
+  NEW Erase the whole pile -0.31 +0.19  -0.33  +0.25  +0.11   -0.02    0.58
+
+  NOBULOUS                  s20   s331   s757  s1009  s4441    mean  spread
+  OLD Cross Broken Ground +0.36  +0.14  -0.25  +0.17  -0.14   +0.06    0.61
+  NEW ignore a colour     +0.39  +0.58  +0.06  +0.33  +0.53   +0.38    0.53
+  OLD Erase one card      +0.25  +0.00  -0.17  -0.06  -0.08   -0.01    0.42
+  NEW Erase the whole pile +0.17 +0.03  -0.06  -0.19  +0.03   -0.01    0.36
+
+Five of five families positive for "ignore a colour" at BOTH rungs, which
+is 1 in 32 by chance at each. Mixed signs for everything Overheat, at both.
+
+WHAT THE CAP DOES TO THE THREE THAT MOVED
+------------------------------------------
+7,200 games an arm, three seeds. first spends the one use at the earliest
+chance, smart holds it for the turn it saves the game.
+
+  STANDARD        first    smart     turn      s-f    used%   payload
+  repair          +2.40    +2.40    +2.94    +0.00     5.9%      1.0%
+  resustain       +5.85    +5.85    +8.74    +0.00    67.0%      4.9%
+  nearmiss        +6.15    +6.15    +8.04    +0.00    52.7%      5.3%
+  strike          +6.51    +6.51    +8.76    +0.00    14.8%      5.3%
+
+  NOBULOUS        first    smart     turn      s-f    used%   payload
+  repair          +1.08    +1.08    +1.38    +0.00     7.9%      1.8%
+  resustain       +1.68    +1.68    +2.83    +0.00    66.3%      7.1%
+  nearmiss        +2.01    +2.01    +2.60    +0.00    52.1%      7.4%
+  strike          +2.06    +2.06    +2.76    +0.00    12.9%      7.4%
+
+nearmiss is the FINEST grain of the failure lever - a mission short by
+exactly one succeeds. strike is the coarsest - the failure is struck from
+the record. "footing" is not in this table because it does not route
+through _eff_use and so is uncapped in all three columns; its +2.06 there
+is the once-a-turn figure again.
+
+TWO WORKED, TWO COULD NOT, FOR OPPOSITE REASONS
+------------------------------------------------
+  CROSS BROKEN GROUND -> IGNORE A REQUIRED COLOUR.  WORKS.
+      +0.16 to +1.68 at Standard, ten times over, and from a trigger that
+      fires in 5% of turns to one that acts in 84% of finales. Still under
+      a success, which is where the cap is the right price. It also drops
+      payload loss 5.1% to 2.6%, because filled slots make successes, which
+      clear threats. _finale_allocate's own docstring asks for this card -
+      "a colour the pool cannot cover leaves that slot UNFILLABLE ... a
+      disadvantage, not a dead game" - and nothing in the set answered it.
+
+  CARRY A MOVING LOAD -> REPAIR THE PAYLOAD TRACK.  WORKS, CAPPED.
+      +2.40 capped at Standard, +1.08 at Nobulous, which is exactly where
+      the capped threat effects landed (+2.33 to +2.42). Uncapped it is a
+      rules change, not a card: payload loss 5.1% to 0.0%, one of the
+      finale's two loss conditions simply gone. Capped it is spent in 5.9%
+      of finales and saves 4.1 points of the 5.1 - an 80% hit rate, the
+      most precisely targeted card in the set.
+
+  ERASE THE AUDIT TRAIL.  THE RESOURCE IS INERT, AND STRENGTHENING CANNOT
+      REACH IT. Removing the ENTIRE Overheat pile is worth -0.02 at
+      Standard and -0.01 at Nobulous, mixed signs, inside a spread of 0.58.
+      Not "rare" - nothing. The pile averages 0.25 to 1.52 cards and each
+      adds at most one to one mission's Target, so the whole pile is worth
+      a fraction of a success across seven turns. THE OVERHEAT PILE IS A
+      TECHNICIAN-PHASE RESOURCE THAT THE FINALE INHERITS AND DOES NOT USE.
+      No wording of this card can be priced while that is true.
+
+  SUSTAIN PEAK OUTPUT.  THE RESOURCE IS LOAD-BEARING, AND WEAKENING CANNOT
+      REACH IT EITHER. There is nothing to recover, so it had to re-key,
+      and the only frequent thing a finale turn has is a mission that just
+      failed - 1.17 a finale at every rung. Every grain of that lever
+      prices the same: throw it again +8.74, forgive a shortfall of one
+      +8.04, strike the failure +8.76, and CAPPED they are +5.85, +6.15,
+      +6.51. The finest grain is worth 75% of the yardstick. The lever is
+      the allowance, and the allowance is a difficulty dial.
+
+THE FINDING UNDERNEATH ALL FOUR
+-------------------------------
+A finale resource is either CONTINUOUS or BINARY, and this finale has
+nothing in between.
+
+  CONTINUOUS - degrades a turn, does not end the game. Successes (+8.22 a
+  turn), and colour coverage. Priceable at any grain, because a card can
+  take a slice.
+
+  BINARY - a loss condition with a counter. Failed missions (allowance 2),
+  the payload track (4), and threats, which reach the player through the
+  track. A card acting on one of these is worth THE VALUE OF THE LOSS
+  CONDITION, divided by nothing. Grain does not matter: nearmiss is used in
+  52.7% of finales and strike in 14.8% for the same +6, because both
+  convert the same games.
+
+  INERT - the Overheat pile, exhausted dice. Worth zero at any strength.
+
+So the nine effects' whole pricing history reads off one axis. The two
+movers act on successes and price in successes. The three threat cards
+collapsed onto each other because they all act on one binary counter. The
+failure lever saturates. Overheat is inert. And "ignore a required colour"
+is the one rework that landed in the band because colour coverage is the
+only OTHER continuous resource the finale has.
+
+AND REMOVAL ON A MONOTONE COUNTER HAS NO TIMING - PROVED THREE TIMES
+--------------------------------------------------------------------
+smart minus first is +0.00 for repair, for nearmiss and for strike, and
+in repair's case that is not a construction artifact: smart genuinely
+holds until the track is at 3 of 4 and spends in 5.9% of finales, where
+first spends early and often. Same value. A counter that only goes up is
+reduced by one whenever you reduce it, and a use spent on a game that was
+never going to reach the limit costs nothing, because that game was won.
+aoscap.txt said delay is a timing card and removal is not; this extends it:
+REPAIR IS REMOVAL. Only an effect that changes WHEN a counter advances can
+reward holding.
+
+WHAT IS STILL OPEN, AND IT IS NOT A NUMBER
+-------------------------------------------
+Two of the nine now have no job that can be priced. The finale has two
+continuous resources and both are taken - successes by Correct a Heading
+and Place a Fragile Load, colour by the reworked Cross Broken Ground - and
+every binary counter prices at the counter. So the Covert Sensor Array and
+the Power Regulator can have a flavour line and no effect, a second copy of
+a job already done, or an effect that is honestly a difficulty dial and is
+printed knowing it. perception-over-precision: the model has shown which
+fixes are affordable and it does not pick one.
+
+HARNESSES: aoscensus.py (what the finale has), aosrework.py (the reworks
+uncapped), aosrework2.py (the noise floor, five seed families),
+aosrework3.py (the cap). aos.py gained FINALE_EFFECTS entries "footing",
+"purge", "resustain", "reroll", "repair", "nearmiss" and "strike", plus the
+census stats bumped/starved/poolmin/slots/oh/fails/dots_dead/dots_asked/
+fired. The shipped model is untouched - 0.5273333333333333 after every
+edit.
