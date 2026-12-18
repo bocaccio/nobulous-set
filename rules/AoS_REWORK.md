@@ -177,8 +177,12 @@ it does it.
   dice is not spending them"; carrying that into the finale means the pool
   erodes from threats that get through rather than from use, which is the
   tower-defense shape and stops the player facing an empty pool.
-- **The turn loop itself**: threat arrives, standing threats advance,
+- ~~**The turn loop itself**~~: threat arrives, standing threats advance,
   allocate, roll, spend successes on progress or on threats, recover.
+  **Designed and priced 2026-12-17** — `FINALE_THREATS` and five dials, in
+  `simulation/aosthreat.txt`. It works as pacing and **it does not produce
+  a decision**: see the section at the end of this file, which finds that
+  "one Assembly a mission" is what forecloses the trade.
 - **The payload ratchet** — reserving a die each turn once the payload is
   secured, so the back half is harder than the front. **It lost its
   trigger**: the sketch keyed it to "five progress" and there is no
@@ -1301,3 +1305,86 @@ grades by itself** — 83.5 / 82.5 / 79.6 / 78.2 — with the allowance held at
   mean is comfortable and one Technician is not — which is exactly the check
   this file asked for.
 - **And all of it is an upper bound until the threats exist.**
+
+---
+
+## The threats, designed — and what they showed, 2026-12-17
+
+Built on Jon's call after the threatless finale came out slack at the
+allowance this file asks for. Turn order is the one above, exactly.
+`FINALE_THREATS` plus five dials; full argument in
+`simulation/aosthreat.txt`.
+
+**Why the threats were the missing half.** With none, one Assembly funds
+the mission and **the other two roll for nothing** — two thirds of the
+output with nowhere to go. That, not a low Target, is why the finale read
+93%.
+
+### The setting that works, and it gives the allowance back
+
+Rate **2** a turn, clearing cost **3** successes, bite **3** dice,
+recovery **2**, fuse **2**, damage **chips**, activations do **not** touch
+Health, allowance **2**. Placed on seeds 29 and 419, 4,800 a rung:
+
+| rung | (R,S,U,V) | win | target | off | finale | acts | dice left |
+|---|---|---|---|---|---|---|---|
+| Easy | (8,4,2,0) | 76.1% | 71.0 | +5.1 | 88.1% | 1.47 | 13.6 |
+| Standard | (0,6,7,1) | 51.9% | 48.1 | +3.8 | 86.4% | 1.47 | 13.3 |
+| Hard | (1,4,6,3) | 40.6% | 36.2 | +4.4 | 86.7% | 1.41 | 13.5 |
+| Nobulous | (0,3,4,7) | 18.5% | 17.7 | +0.8 | 82.6% | 1.47 | 12.8 |
+
+The pool erodes 17 → 13, about 1.45 threats a game get through and three
+quarters are cleared. **And allowance 2 — this file's own figure — now
+lands in the band**, where the threatless model needed 1. The figure was
+right; the pressure it was priced against was missing. The mixes above
+were cut against a 96% formality and want re-cutting about four points
+harder.
+
+**A third coarse dial.** Clearing at 3 gives 83–88% and at 4 gives 67–75%,
+with nothing between — the same shape as the allowance's 47/79/93/98. Three
+integer dials with 10–30 point steps cannot hit a ten-point band; only the
+mix can.
+
+### The finding that matters more than the numbers
+
+**"Progress, or hold the line" is not a decision that pays.**
+`FINALE_THREAT_POLICY` runs the obvious alternative — give the strong
+Assembly to the line when a threat is about to activate, writing that
+mission off against the allowance on purpose — against the obvious default,
+over ~40 arms:
+
+- With a **flat** clearing threshold, triage **lost everywhere** (0.1–4.1
+  points) *and cleared less* (54.8% → 47.8%): diverted successes were being
+  wasted on partial clears that round down.
+- **Chip damage fixes the waste, not the dominance.** Triage stops losing
+  (−3.0 → +0.6 on the same dials, and clears 0.2 *more*) but every arm's
+  margin runs −0.6 to +0.9, inside the ±1.0 the sample carries. Level, not
+  better.
+- A **Health** bite is not a trade at all: 2.2–2.7 activations a game
+  against `START_HP 2` gives 70–97% Health deaths, the finale collapses to
+  1–16%, and triage is worse everywhere.
+
+**Why, structurally:** the mission is funded by one Assembly and the line
+by the other two, and **those are different dice**. The funder takes the
+best dice that fit and the remainder physically cannot go anywhere else. An
+allocation with one legal answer is not a decision, however many threats
+are on the table.
+
+**So the fix is not a threat number.** The trade becomes real only when the
+same dice could serve either purpose — when a mission can be funded by
+**more than one** Assembly, so committing a second is a real sacrifice of
+the line. `FINALE_MISSION_FUND "all"` exists for this and is **untested
+with threats**; it needs a commit policy of its own, which is the same
+shape as BAT's `COMMIT_MARGIN` and sweeps the same way.
+
+> **"One Assembly a mission" — item 6's own reading, and the basis of the
+> Target-of-5 pricing — is what forecloses the decision this rework exists
+> to create.** That is a conflict inside the spec, not a tuning gap, and it
+> is the next thing to settle.
+
+### Still not modelled
+
+The nine Assembly effects (three of which are *threat* effects, so the
+threat system is exactly what lets them be priced at last), the payload
+ratchet whose trigger was lost, and Program Rewards as one-shot abilities.
+None of them changes the structural finding; all of them move the numbers.

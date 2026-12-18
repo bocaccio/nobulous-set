@@ -1,3 +1,33 @@
+2026-12-17  NO RULE CHANGED, AND THE FINALE'S THREATS DO NOT MAKE A CHOICE
+  Still nothing printed.  The threat system rules/AoS_REWORK.md left on its
+  Open list is designed, implemented as aos.FINALE_THREATS and five dials,
+  and priced across about forty arms.  Turn order is that file's own:
+  standing threats advance and any at the fuse ACTIVATE, a threat arrives,
+  dice are allocated, rolled, and spent on the mission or on holding the
+  line, then dice recover.
+  THE THREATS WERE THE MISSING HALF: with none, one Assembly funds the
+  mission and THE OTHER TWO ROLL FOR NOTHING, which is why the finale read
+  93% rather than because any Target was low.  At rate 2, clearing cost 3,
+  bite 3 dice, recovery 2, fuse 2 and damage chipping, the finale reads
+  83-88%, the pool erodes 17 -> 13, 1.45 threats a game get through and
+  three quarters are cleared.  AND IT GIVES THE ALLOWANCE BACK: 2, the
+  design's own figure, now lands in the band where the threatless model
+  needed 1.
+  BUT "PROGRESS, OR HOLD THE LINE" IS NOT A DECISION THAT PAYS.  Running
+  the obvious alternative policy against the obvious default, triage LOST
+  everywhere under a flat clearing threshold - and lost while CLEARING LESS
+  (54.8% to 47.8%), because diverted successes were wasted on partial
+  clears that round down.  Chip damage fixes that waste and not the
+  dominance: the margin then runs -0.6 to +0.9, inside the noise.  A Health
+  bite is not a trade at all - 70-97% Health deaths against START_HP 2.
+  The reason is structural: the mission is funded by ONE Assembly and the
+  line by the OTHER TWO, so they are DIFFERENT DICE and the allocation has
+  one legal answer.  "One Assembly a mission" - item 6's own reading, and
+  the basis of the Target-of-5 pricing - IS WHAT FORECLOSES THE DECISION
+  THE REWORK EXISTS TO CREATE.  That is a conflict inside the spec.
+  FINALE_MISSION_FUND "all" is the untested alternative and needs a commit
+  policy of its own.  See simulation/aosthreat.txt.
+
 2026-12-17  NO RULE CHANGED, AND THE REWORKED FINALE IS NOW MODELLED
   Still nothing printed.  aos.FINALE_MODE "missions" implements the
   reverse-tower-defense finale that rules/AoS_REWORK.md specifies in items

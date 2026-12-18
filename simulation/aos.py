@@ -537,6 +537,66 @@ FINALE_MISSION_FUNDS = ("one", "all")
 # optimistic end of the open question.
 FINALE_DICE_RETURN = True
 
+# ---------------------------------------------------------------------
+# THE THREATS, designed 2026-12-17 on Jon's call.
+#
+# WHY THEY ARE THE MISSING HALF, and not decoration: with no threats, ONE
+# Assembly funds the mission and the other two produce successes with
+# NOWHERE TO GO. That is the whole reason the modelled finale came out
+# slack - not a Target that is too low, but two thirds of the output being
+# free. AoS_REWORK.md's own loop is "threat arrives, standing threats
+# advance, allocate, roll, spend successes on progress OR ON THREATS,
+# recover", and its "progress, or hold the line" is exactly that dual
+# sink. Threats are what the cold Assemblies pay for.
+#
+# EVERYTHING HERE IS BUILT FROM PIECES THE DESIGN ALREADY NAMES:
+#   * The pool erodes from "threats that get through rather than from
+#     use" - so an activation EXHAUSTS DICE, which is the tower-defense
+#     shape AoS_REWORK.md asks for, and recovery is what stops the player
+#     facing an empty pool.
+#   * Three of the nine Assembly effects already reference threats -
+#     Unobserved Entry stops one arriving, Recover from a Stumble absorbs
+#     an activation, Rapid Approach spends before they advance - so the
+#     effects were written against a threat system that had never been
+#     specified. These numbers are what they were waiting for.
+#   * Dice exhaustion "cannot carry in AoS" from CONSTRUCTION, measured at
+#     length. This is not that: it is erosion inside the phase where dice
+#     ARE the decision, which that same note calls "the finale's own dial".
+#
+# WHAT IS INVENTED HERE, and is therefore a dial: the rate, the fuse, the
+# clearing cost and the bite. Nothing printed sets them, so they are swept
+# rather than asserted - see simulation/aosthreat.txt.
+FINALE_THREATS = False         # False reproduces every pre-threat figure
+FINALE_THREAT_RATE = 1         # threats arriving a turn
+FINALE_THREAT_FUSE = 2         # turns standing before one activates
+FINALE_THREAT_CLEAR = 3        # successes to remove one
+FINALE_THREAT_BITE = 2         # dice exhausted when one activates
+FINALE_THREAT_HP = 0           # Health an activation also costs
+# Dice recovered at end of turn. -1 returns the whole pool, which is the
+# no-erosion arm; otherwise the Technician's REC, 3, is the natural figure.
+# NOT named FINALE_RECOVERY: that dial already exists and means something
+# else - recovery between the staged finale's stages - and shadowing it
+# tripped its own assert the moment the shipped game was re-run.
+FINALE_THREAT_RECOVERY = -1
+# WHOSE TURN IT IS TO BE FUNDED, and the one dial that says whether this
+# design added a DECISION or only arithmetic. "mission" always feeds the
+# mission from the best dice and leaves the cold Assemblies to hold the
+# line; "triage" hands the best Assembly to the THREATS instead on a turn
+# where one is about to activate and the pool has already eroded, writing
+# the mission off against the allowance on purpose. If the two policies
+# score the same, "progress, or hold the line" is not a choice.
+FINALE_THREAT_POLICY = "mission"
+FINALE_THREAT_POLICIES = ("mission", "triage")
+# Pool size at or below which "triage" starts protecting the dice.
+FINALE_TRIAGE_FLOOR = 13
+# DOES DAMAGE TO A THREAT PERSIST? Measured 2026-12-17, this is the dial
+# that decides whether holding the line is a real option. With a flat
+# threshold, successes diverted to the line are LUMPY - you remove a whole
+# threat or you waste them - so triage both starved its mission AND cleared
+# LESS than mission-first (54.8% down to 47.8%), which is why it lost in
+# every arm. Chip damage makes any amount of diverted output count.
+FINALE_THREAT_CHIP = False
+
 # HOW A MONSTER'S TARGETS COME OFF THE PRINTED BACKS. "printed" sums to
 # 18-22 against a pool worth 13.17 expected successes, so it is scored for
 # reference and not as a candidate.
@@ -3814,6 +3874,132 @@ class Game(object):
             placed += best_first(free)[:spaces]
         return placed
 
+    def _finale_threatened(self, adv):
+        """The reworked finale WITH threats. See FINALE_THREATS above.
+
+        The turn order is AoS_REWORK.md's own, exactly: standing threats
+        advance (and any that reach the fuse activate), a threat arrives,
+        dice are allocated, rolled, and the successes are spent on the
+        mission or on holding the line, then dice recover. Rapid Approach's
+        "spends before threats advance" is written against this order and
+        is why spending comes after the advance and not before it.
+
+        ONE ASSEMBLY FUNDS THE MISSION and the other two hold the line.
+        That is the dual sink; without it the other two roll for nothing,
+        which is what made the threatless model slack.
+        """
+        missions = sum(len(PROGRAM_TARGETS["Advanced"]["back"][p]) for p in adv)
+        deck = [True] * missions + [False] * self.overheat_cards
+        self.rng.shuffle(deck)
+        pool = list(self.available)
+        spent = []
+        threats = []
+        failed = 0
+        raises = 0
+        # "short" is the one that says whether the threats BIND: turns that
+        # ended with a threat still standing which more successes would have
+        # cleared. An earlier metric counted turns where clearing was
+        # POSSIBLE, which measures opportunity and not constraint, and read
+        # 89% on an arm where 0.23 threats a game got through.
+        self._fin_stat = {"turns": 0, "acts": 0, "short": 0, "cleared": 0,
+                          "dice_end": 0, "threats_end": 0, "arrived": 0,
+                          "triaged": 0}
+        for card in deck:
+            if not card:
+                raises += 1
+                continue
+            need = FINALE_MISSION_TARGET + min(raises, FINALE_MISSION_RAISE_CAP)
+            raises = 0
+            self._fin_stat["turns"] += 1
+            # 1. STANDING threats advance; the arrival below does not.
+            for t in threats:
+                t[0] += 1
+            acts = [t for t in threats if t[0] >= FINALE_THREAT_FUSE]
+            threats = [t for t in threats if t[0] < FINALE_THREAT_FUSE]
+            for _ in acts:
+                self._fin_stat["acts"] += 1
+                for _d in range(FINALE_THREAT_BITE):
+                    if pool:
+                        spent.append(pool.pop())
+                if FINALE_THREAT_HP:
+                    self.hp -= FINALE_THREAT_HP
+                    if self.hp <= 0:
+                        return False
+            # 2. A threat arrives.
+            threats += [[0, 0] for _ in range(FINALE_THREAT_RATE)]
+            self._fin_stat["arrived"] += FINALE_THREAT_RATE
+            # 3. Allocate: the funder is filled first and the rest get the
+            #    dregs, which is the "two hot and one cold" decision.
+            best = max(adv, key=lambda p: len(self._finale_allocate([p], pool)))
+            # TRIAGE: a threat at fuse-1 activates next turn whatever this
+            # mission does, and an eroded pool makes every LATER mission
+            # worse. So give the strong Assembly to the line and let this
+            # mission take the dregs - a write-off spent on purpose, which
+            # is what the allowance is a budget for.
+            urgent = any(t[0] >= FINALE_THREAT_FUSE - 1 for t in threats)
+            # The trigger has to name every currency an activation spends,
+            # or the policy cannot fire where it matters: keyed on the pool
+            # alone it fired 0.1 times a game on the arms where the bite is
+            # HEALTH, because nothing erodes there and the test measured
+            # nothing.
+            lethal = FINALE_THREAT_HP and self.hp <= FINALE_THREAT_HP
+            if (FINALE_THREAT_POLICY == "triage" and urgent
+                    and (lethal or len(pool) <= FINALE_TRIAGE_FLOOR)
+                    and failed < FINALE_ALLOWANCE):
+                self._fin_stat["triaged"] += 1
+                holders = [best]
+                funders = [p for p in adv if p != best]
+            else:
+                holders = [p for p in adv if p != best]
+                funders = [best]
+            dice = self._finale_allocate(funders, pool)
+            rest = list(pool)
+            for c in dice:
+                if c in rest:
+                    rest.remove(c)
+            spare_dice = self._finale_allocate(holders, rest)
+            # 4. Roll, and pay the mission.
+            got = sum(roll(c, self.rng) for c in dice)
+            spare = sum(roll(c, self.rng) for c in spare_dice)
+            if got < need:
+                failed += 1
+                if failed > FINALE_ALLOWANCE:
+                    return False
+            # 5. Hold the line with what the cold Assemblies made, most
+            #    advanced threat first - it is the one about to activate.
+            if FINALE_THREAT_CHIP:
+                # Spend on the most advanced threat first and LEAVE THE
+                # DAMAGE ON IT. Nothing is wasted, so any diverted output
+                # is worth something.
+                while threats and spare > 0:
+                    k = threats.index(max(threats, key=lambda t: (t[0], t[1])))
+                    pay = min(spare, FINALE_THREAT_CLEAR - threats[k][1])
+                    threats[k][1] += pay
+                    spare -= pay
+                    if threats[k][1] >= FINALE_THREAT_CLEAR:
+                        threats.pop(k)
+                        self._fin_stat["cleared"] += 1
+            else:
+                while threats and spare >= FINALE_THREAT_CLEAR:
+                    spare -= FINALE_THREAT_CLEAR
+                    threats.remove(max(threats, key=lambda t: t[0]))
+                    self._fin_stat["cleared"] += 1
+            if threats:
+                self._fin_stat["short"] += 1
+            # 6. Recover.
+            if FINALE_THREAT_RECOVERY < 0:
+                pool += spent
+                spent = []
+            else:
+                for _r in range(FINALE_THREAT_RECOVERY):
+                    if spent:
+                        pool.append(spent.pop())
+        self._fin_stat["dice_end"] = len(pool)
+        self._fin_stat["threats_end"] = len(threats)
+        self.finale_failed = failed
+        self.advanced_done = len(adv)
+        return self.hp > 0 and failed <= FINALE_ALLOWANCE
+
     def _finale_missions(self, adv):
         """THE REWORKED FINALE. See FINALE_MODE "missions" above.
 
@@ -3821,6 +4007,8 @@ class Game(object):
         missions with Health left.
         """
         assert FINALE_MISSION_FUND in FINALE_MISSION_FUNDS, FINALE_MISSION_FUND
+        if FINALE_THREATS:
+            return self._finale_threatened(adv)
         # The mission deck: one mission per ELEMENT across the three backs,
         # and the Overheat cards construction accrued shuffled through it.
         missions = sum(len(PROGRAM_TARGETS["Advanced"]["back"][p]) for p in adv)
