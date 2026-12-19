@@ -103,10 +103,14 @@ touching it can be priced at all.
 
 Three rules fall out of that table, and they have each cost me a day:
 
-- **A card on a binary loss counter is worth the counter, however narrow its
-  trigger.** "A mission failed by exactly 1 succeeds" and "one failed
-  mission is struck from the record" both measure +6, even though the first
-  fires in 52.7% of finales and the second in 14.8%. Grain does not matter.
+- **A ONCE-A-GAME card on a binary loss counter is worth the counter,
+  however narrow its trigger.** "A mission failed by exactly 1 succeeds" and
+  "one failed mission is struck from the record" both measure +6, even though
+  the first fires in 52.7% of finales and the second in 14.8%. Grain does not
+  matter — *for a once-a-game effect*. **A repeatable effect on the same
+  counter prices by its rate**, which is continuous: forgiving a failure
+  every 2 / 3 / 5 threats cleared measures +9.3 / +7.8 / +4.3. Corrected
+  2026-12-18; the original rule was stated too broadly.
 - **A bigger number only helps where the resource is dense.** Two colour
   waivers are worth exactly one, because two uncoverable slots almost never
   occur together.

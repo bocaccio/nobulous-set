@@ -1,3 +1,36 @@
+2026-12-18  NO RULE CHANGED, AND THE LINE CAN BE MADE WORTH HOLDING - BY
+            SELLING IT INFORMATION
+  Still nothing printed.  Both coupled-production candidates punished a thin
+  line and were out-earned by abandoning it, so these three let the line BUY
+  instead, each in a different currency.
+  FORESEE WORKS: clearing a threat reveals the next mission's Target, and
+  against a blind player on a varied deck THE LINE BOUGHT +13.10 OF A +16.89
+  GAP AT STANDARD, 78%, and 80% at Nobulous.  It earns a look on 0.58 of
+  turns and captures 0.78 of the value; missions failed falls 1.65 to 0.92;
+  AND THE PAYLOAD LOSS BARELY MOVES, 5.6 to 6.1%, so the information is not
+  being paid for out of the defence - which is what separates it from every
+  coupled arm.  It is the only mechanism tested that makes defensive output
+  productive without being out-earned by abandoning the line.  What it does
+  NOT add is a margin decision: holding back on top of foresee is slightly
+  worse.  The decision it adds is whether to clear a threat at all, which has
+  never before had an answer other than "insurance".
+  RELAY INVERTS THE GAME: leftover line output carrying to the next mission
+  is +6 at cap 1 and saturates by cap 3, and THE BEST ARM UNDER-COMMITS TO
+  THE MISSION - committed falls 1.18 to 1.04 and payload loss 4.4 to 1.6%.
+  That is a defence-first game, not a fixed version of this one.
+  AND FORGIVE - THE CONTROL - REFUTES A RULE OF MINE.  Forgiving a failed
+  mission every N threats cleared measures +9.3 / +7.8 / +4.3 at Easy for N
+  of 2 / 3 / 5, where the resource table predicted it would price flat
+  whatever N was.  THE RULE HAS A SCOPE LIMIT: "a card on a binary loss
+  counter is worth the counter however narrow its trigger" was derived from
+  ONCE-A-GAME effects, and a REPEATABLE effect prices by its RATE, which is
+  continuous even where the counter is binary.  Corrected in
+  MISSION_DECK_BRIEF.md.
+  WHERE IT LEAVES THE QUESTION: sight at one cleared threat is worth +13 and
+  relay at cap 1 is worth +6, so the next question is not whether the line
+  can buy something but HOW LITTLE IT CAN BE ALLOWED TO BUY.  Workings in
+  simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND THIS MORNING'S CLAIM ABOUT THE TARGET
             SPREAD WAS TOO STRONG
   Still nothing printed.  An outside reader was given MISSION_DECK_BRIEF.md

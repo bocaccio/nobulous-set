@@ -779,6 +779,30 @@ FINALE_SIGNAL_BITE = 2
 # ignores need entirely.
 FINALE_COMMIT_ABSOLUTE = None
 
+# MAKING THE LINE WORTH HOLDING ON ITS OWN TERMS - 2026-12-18. Both proposed
+# coupled-production cards tried to make defence matter by PUNISHING a thin
+# one, and both were out-earned by caring about it less: the mission is worth
+# more than the line, so a penalty on the line is answered by abandoning it.
+# These three instead let defensive output BUY something, each in a different
+# currency, which is the question the measurements leave open.
+#   relay    surplus line output - what is left after the threats are paid -
+#            carries to the NEXT mission, capped. Defence becomes
+#            production. Note this is the REVERSE of the proposed 2:1
+#            surplus rule: mission-to-line makes over-commitment cheap,
+#            line-to-mission gives the line a reason to exist.
+#   foresee  clearing a threat reveals the NEXT mission's Target. Defence
+#            buys INFORMATION, which the mission cannot buy, and whose value
+#            is measured rather than assumed: reading the Target is worth
+#            +17.11 at Standard on a varied deck. Only meaningful against a
+#            blind baseline (FINALE_COMMIT_ABSOLUTE) and a varied deck.
+#   forgive  every FINALE_FORGIVE_N threats cleared forgives one failed
+#            mission. THE CONTROL: the allowance is binary, so the resource
+#            table predicts this prices as the whole counter whatever N is.
+FINALE_LINE_MODE = None
+FINALE_LINE_MODES = (None, "relay", "foresee", "forgive")
+FINALE_RELAY_CAP = 2
+FINALE_FORGIVE_N = 3
+
 FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
 FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
 FINALE_REPAIR_STEPS = 1         # Carry a Moving Load: payload steps undone
@@ -4153,6 +4177,10 @@ class Game(object):
                      + [False] * (8 - FINALE_TWIST_SHARE))
             self.rng.shuffle(twist)
             twist = twist[:missions]
+        # See FINALE_LINE_MODE.
+        sight = False
+        relay = 0
+        forgiven = 0
         tgts = None
         if FINALE_MISSION_TARGETS:
             tgts = list(FINALE_MISSION_TARGETS)
@@ -4179,6 +4207,8 @@ class Game(object):
                           "slots": 0, "oh": oh,
                           "missions": missions, "target_sum": 0,
                           "twisted": 0, "coupled": 0,
+                          "sighted": 0, "relayed": 0,
+                          "forgave": 0,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0}
         for card in deck:
@@ -4276,12 +4306,20 @@ class Game(object):
             if tw and FINALE_TWIST == "blind" and FINALE_MISSION_TARGETS:
                 seen = (float(sum(FINALE_MISSION_TARGETS))
                         / len(FINALE_MISSION_TARGETS)) + bump
+            blindmark = FINALE_COMMIT_ABSOLUTE
+            if sight and FINALE_LINE_MODE == "foresee":
+                # The line bought a look at this card, so the commitment
+                # may be sized against the real Target.
+                globals()["FINALE_COMMIT_ABSOLUTE"] = None
+                self._fin_stat["sighted"] += 1
             mark = FINALE_COMMIT_MARGIN
             if tw and FINALE_TWIST_AWARE:
                 globals()["FINALE_COMMIT_MARGIN"] = mark + FINALE_TWIST_AWARE
             funders, holders = self._finale_commit(adv, pool, seen, threats,
                                                    failed)
             globals()["FINALE_COMMIT_MARGIN"] = mark
+            globals()["FINALE_COMMIT_ABSOLUTE"] = blindmark
+            sight = False
             dice = self._finale_allocate(funders, pool)
             rest = list(pool)
             for c in dice:
@@ -4298,6 +4336,11 @@ class Game(object):
                 # mission loses output it would otherwise have had.
                 got -= FINALE_SIGNAL_BITE
                 self._fin_stat["coupled"] += 1
+            if relay:
+                # See FINALE_LINE_MODE "relay": the line's leftover output.
+                got += relay
+                self._fin_stat["relayed"] += relay
+                relay = 0
             if FINALE_EFFECT == "fragile":
                 got += bank               # banked between turns
                 bank = 0
@@ -4340,6 +4383,12 @@ class Game(object):
             if got < need and self._eff_use("strike", any=True,
                                             worth=failed >= FINALE_ALLOWANCE):
                 got = need
+            if got < need and FINALE_LINE_MODE == "forgive" and forgiven:
+                # See FINALE_LINE_MODE "forgive": the line already paid for
+                # this one.
+                forgiven -= 1
+                self._fin_stat["forgave"] += 1
+                got = need
             if got < need:
                 failed += 1
                 self._fin_stat["fails"] += 1
@@ -4354,9 +4403,20 @@ class Game(object):
                 if FINALE_BANK_CAP is not None:
                     bank = min(bank, FINALE_BANK_CAP)
             # 5-6. Hold the line, then recover.
+            cleared_was = self._fin_stat["cleared"]
             threats, spent, pool = self._finale_hold(
                 threats, 0 if (tw and FINALE_TWIST == "nohold") else spare,
                 spent, pool)
+            got_clear = self._fin_stat["cleared"] - cleared_was
+            if FINALE_LINE_MODE == "relay":
+                relay = min(self._fin_spare_left, FINALE_RELAY_CAP)
+            elif FINALE_LINE_MODE == "foresee" and got_clear:
+                sight = True
+            elif FINALE_LINE_MODE == "forgive" and got_clear:
+                self._fin_clears = getattr(self, "_fin_clears", 0) + got_clear
+                while self._fin_clears >= FINALE_FORGIVE_N:
+                    self._fin_clears -= FINALE_FORGIVE_N
+                    forgiven += 1
             if FINALE_EFFECT == "sustain":
                 for _r in range(2):
                     if spent:
@@ -4449,6 +4509,8 @@ class Game(object):
                 spare -= FINALE_THREAT_CLEAR
                 threats.remove(max(threats, key=lambda t: t[0]))
                 self._fin_stat["cleared"] += 1
+        # See FINALE_LINE_MODE: what the line rolled and could not spend.
+        self._fin_spare_left = spare
         if threats:
             self._fin_stat["short"] += 1
         if FINALE_THREAT_RECOVERY < 0:

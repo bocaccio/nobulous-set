@@ -2294,3 +2294,78 @@ instructions" failure the review warned about, arriving with two cards and
 one instruction. And for Signal Interception the right response is to ignore
 the coupling the card exists to create — committing more makes it fire twice
 as often (0.78 → 1.89) and still wins.
+
+---
+
+## Making the line worth holding — 2026-12-18
+
+Both coupled-production candidates punished a thin line and were out-earned
+by abandoning it. These three let the line **buy** instead.
+
+### Foresee: defence buys information, and it works
+
+Clearing a threat reveals the next mission's Target. Baseline is the *blind*
+policy on the wide deck — the only place sight is worth anything — and the
+ceiling is the reading policy.
+
+| Standard | win | committed | failed | payload | sights/turn |
+|---|---|---|---|---|---|
+| A blind, no help | 40.0% | 1.17 | 1.65 | 5.6% | — |
+| **A blind + foresee** | **53.0%** | 1.36 | 0.92 | 6.1% | 0.58 |
+| A blind + foresee, hold back | 52.2% | 1.33 | 0.98 | 6.0% | 0.60 |
+| B reads everything | 56.8% | 1.43 | 0.58 | 4.0% | — |
+
+**The line bought +13.10 of a +16.89 gap — 78%**, and 80% at Nobulous. It
+earns a look on 0.58 of turns and captures 0.78 of the value. Failures fall
+1.65 → 0.92, and **the payload loss barely moves** (5.6% → 6.1%): the
+information is not being paid for out of the defence, which is what separates
+this from every coupled-production arm.
+
+It is **the only mechanism tested that makes defensive output productive
+without being out-earned by abandoning the line** — and far too strong to
+print as it stands. Note what it does *not* add: holding back on top of
+foresee is slightly worse, so the decision is not about the commitment
+margin. It is about whether to clear a threat at all, which is the first time
+that question has had an answer other than "insurance".
+
+### Relay: defence becomes production, and it inverts the game
+
+| arm | Easy | Standard | Hard | Nobulous | carried |
+|---|---|---|---|---|---|
+| baseline | 69.3 | 48.5 | 38.0 | 18.8 | — |
+| relay cap 1 | 77.8 | 54.1 | 41.8 | 20.7 | 3.92 |
+| relay cap 2 | 79.1 | 55.1 | 42.5 | 21.0 | 7.11 |
+| relay cap 3 | 79.4 | 55.1 | 42.6 | 21.0 | 9.47 |
+| **relay 2, hold back −0.5** | **80.3** | **56.4** | **43.4** | **21.8** | 8.44 |
+
+Cap 1 is already +6 and cap 3 saturates. **The best arm under-commits to the
+mission** — `committed` falls 1.18 → 1.04 and payload loss 4.4% → 1.6%. So
+relay creates a policy shift, opposite to the coupled cards, but what it
+creates is a **defence-first game** rather than a fixed version of this one.
+
+### Forgive: the control, and it refutes a rule of mine
+
+| arm | Easy | Standard | Hard | Nobulous | fires |
+|---|---|---|---|---|---|
+| forgive every 2 | 80.3 | 56.0 | 43.2 | 21.1 | 0.68–0.77 |
+| forgive every 3 | 78.8 | 54.9 | 42.4 | 20.8 | 0.47–0.56 |
+| forgive every 5 | 75.3 | 52.9 | 40.8 | 20.1 | 0.22–0.28 |
+
+**+9.3 / +7.8 / +4.3 at Easy as N goes 2 / 3 / 5 — the value scales with the
+rate**, where the resource table predicted it would price flat.
+
+**The rule has a scope limit I had not noticed.** "A card on a binary loss
+counter is worth the counter however narrow its trigger" was derived from
+*once-a-game* effects, comparing a trigger firing in 52.7% of finales against
+one in 14.8%, both measuring +6. A **repeatable** effect is different: N sets
+how often it fires, and a rate is continuous even where the counter is
+binary. Corrected in the brief.
+
+### Where this leaves the question
+
+Defence can be made worth holding, and **information is the currency that
+does it** without being out-earned — 78–80% of the largest measured quantity
+in the finale, with the payload loss unmoved. But sight at one cleared threat
+is worth +13 and relay at cap 1 is worth +6. **The next question is not
+whether the line can buy something. It is how little it can be allowed to
+buy.**

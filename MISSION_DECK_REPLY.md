@@ -92,14 +92,44 @@ matter more gets answered by caring about it less. Lockdown and Signal both
 try to make the line matter by *punishing* its shortfall, and both get
 out-earned by abandoning the line.
 
-So the question I would put back to you is narrower than the brief's:
+So I tested the narrower question before sending this: **what makes holding
+the line worth something on its own terms, rather than as insurance against a
+penalty?** Three currencies, each letting the line *buy* rather than
+punishing its absence.
 
-**What makes holding the line worth something on its own terms, rather than
-as insurance against a penalty?** Not a card that punishes a thin defence —
-measured twice now, both times out-earned — but one that makes defensive
-successes *buy* something the mission cannot.
+**Information wins, and it is the only one that isn't out-earned.** Let a
+cleared threat reveal the next mission's Target, and against a blind player
+on the varied deck the line buys **+13.10 of the +16.89 gap — 78%** (80% at
+Nobulous). It earns a look on 0.58 of turns and captures 0.78 of the value,
+failures fall 1.65 → 0.92, and crucially **the payload loss barely moves**
+(5.6% → 6.1%) — the information is not being paid for out of the defence.
+That is what separates it from both your coupled cards.
 
-Constraints unchanged: eight cards, no new components, mean Target near 6,
-and threats/payload are binary so a card acting on them prices the same
-whatever its trigger. Surplus mission output is discarded — now correctly
-stated.
+Note what it does *not* add: holding back on top of it is slightly worse, so
+the decision isn't about the margin. It's about **whether to clear a threat
+at all**, which has never before had an answer other than "insurance". Your
+diagnosis was right; the fix was to give the line a buyer, not a penalty.
+
+Two caveats, both mine:
+
+- **Carrying leftover line output into the next mission** (your §5 idea
+  pointed the other way round) works too, but inverts the game: +6 at a cap
+  of 1, and the best policy then *under*-commits to the mission, dropping
+  payload loss from 4.4% to 1.6%. That is a defence-first game, not a fixed
+  version of this one.
+- **A control arm refuted a rule in my own brief.** Forgiving a failed
+  mission every N threats cleared measures +9.3 / +7.8 / +4.3 for N = 2 / 3 /
+  5 — it scales with the *rate*. My "a card on a binary counter is worth the
+  counter however narrow its trigger" was derived from once-a-game effects
+  only. A repeatable effect on a binary counter prices by its rate, which is
+  continuous. The brief is corrected.
+
+So the live question is now a quantitative one: **sight at one cleared threat
+is worth +13 and carry at a cap of 1 is worth +6, against a difficulty band
+about 3 points wide.** How little can the line be allowed to buy and still be
+worth holding? A bar of two cleared threats, sight on the Target's *colour*
+rather than its number, or a look at the deck's order rather than its next
+card are all cheaper than what I tested, and none is priced.
+
+Constraints unchanged: eight cards, no new components, mean Target near 6.
+Surplus mission output is discarded — now correctly stated.
