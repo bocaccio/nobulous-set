@@ -829,3 +829,96 @@ opponent.
 
 HARNESS: simulation/aosbench.py (test | bench, games, rollouts, rung), plus
 the _bench_hook capture in aos.py, which nothing in the project sets.
+
+
+THE EIGHT MISSION CARDS, DESIGNED AND MEASURED - 2026-12-19
+===========================================================
+Eight cards designed against the brief's resource table, then measured in
+three nested arms so each adds one thing. Harness simulation/aosdeck.py,
+400 games a Technician a seed, 2 seeds (61, 907), 1,065-4,087 finales a cell.
+
+THE CARDS. Target, then the clause, then which budget it touches:
+  Precision Extraction  6  cap1      only one Assembly may fund it
+  Forced Entry          8  floor2    at least two must fund it
+  Blind Drop            6  blind     commit before the Target is revealed
+  Sealed Corridor       5  nopurple  no purple die on a funding Assembly
+  Dead Weight           4  payload   advance the payload one step on reveal
+  Open Ground           7  nothreat  no threat arrives this turn
+  Emergency Reroute     7  reroute   on failure, the payload takes the hit
+  The Long Haul         5  delay     set aside; resolved after the last
+
+  arm              Easy  Standard   Hard  Nobulous  fails  track  commit
+  A uniform (6)   70.23    49.35   37.62     17.94   1.14   0.51    8.30
+  B targets only  80.85    56.62   43.17     20.35   0.59   0.89   10.19
+  C the deck      80.40    55.88   43.02     20.08   0.70   1.54   10.49
+
+  B - A  +10.62  +7.27  +5.55  +2.41     the Target spread
+  C - B   -0.45  -0.74  -0.15  -0.27     everything the text says
+
+THE SPREAD IS THE WHOLE DECK AND THE CLAUSES ARE WORTH NOTHING. Eight
+bespoke clauses, every one of them firing, move the win rate by less than a
+point in total and in the WRONG direction. Leave-one-out confirms there is
+nothing hiding inside the net: dropping cap1 costs +0.40/+0.38/+0.40/+0.50,
+and dropping floor2 reproduces the full deck TO EVERY DIGIT on all four
+rungs.
+
+FLOOR2 IS A RESTATEMENT OF ITS OWN TARGET, which is why it is exactly inert.
+It fires 0.886 times a finale and changes nothing, because at Target 8 the
+policy already wants two Assemblies - want = need + 0.5 = 8.5 against about 5
+from one. A commit FLOOR only binds on a LOW Target, where one Assembly would
+have sufficed, and there it is a pure tax; a commit CAP only binds on a HIGH
+one, where it is close to lethal. The clamp is inert or a tax depending which
+way it is paired, and there is no third pairing.
+
+AND CAP1 HELPS THE PLAYER, which is the tell for everything else. It raises
+failures (0.70 against 0.62) and LOWERS the payload (1.54 against 1.62), and
+nets +0.4: trading a mission failure for two Assemblies on the line is a good
+trade at these dials, because the payload is the pressed budget (1.5 of 4)
+and the allowance is not (0.6 of 3).
+
+WHICH IS WHY EMERGENCY REROUTE FIRES 0.001 TIMES A FINALE. It offers the
+trade in the losing direction - a failure converted INTO a payload step - so
+a sensible policy never takes it. Inverted as "absorb" (record a failure in
+place of a payload step) it fires 0.044, FORTY-FOUR TIMES more often, and is
+still worth only +0.33/+0.10/+0.06/+0.13. Both are dead.
+
+**A DEALT CARD HAS NO TIMING, SO A CONDITIONAL CLAUSE FIRES AT THE PRODUCT OF
+TWO RATES.** This corrects MISSION_DECK_BRIEF.md's own rule, which says a
+once-a-game card on a binary counter is worth the counter however narrow its
+trigger. That rule was derived from the ASSEMBLY effects, which the player
+HOLDS and spends on the turn that suits - their trigger is a choice. A
+mission card's moment is chosen by the shuffle, so a clause that needs an
+event to coincide with its own reveal fires at (its share of the deck) x (the
+event's rate): absorb needs an activation on the one turn it is up, and
+activations run 1.45 a finale over seven turns. 0.044 is 0.125 x 0.35, which
+is exactly that product. CONDITIONAL CLAUSES CANNOT GO ON MISSION CARDS. The
+seven unconditional ones all fire 0.75-0.89, i.e. essentially whenever drawn.
+
+AND THE MEAN MUST RISE WITH THE SPREAD. Arm B is +7 to +10 high because a
+policy that reads the Target banks the cheap missions; mean 6 spread is not
+the difficulty of flat 6. Raising every Target by one:
+
+  arm              Easy  Standard   Hard  Nobulous   finale   |off|
+  targets7        71.52    48.19   37.19     17.48  78.8-84.0  0.46
+  deck7           68.46    47.31   36.54     16.77  75.6-80.4  1.15
+  house peg       71.00    48.10   36.20     17.70
+
+  off, targets7   +0.52    +0.09   +0.99     -0.22
+
+TARGETS 5,6,6,7,7,8,8,9 LAND ON THE PEG, |off| 0.46 against the 2.1 bar and
+better than the printed AoS's own 1.10, with the finale inside the 75-85%
+band on every rung. That is the printable deck. With the clauses on top it
+reads 1.15, about 1.3 points of extra difficulty spread unevenly - so the
+clauses are not free at this mean, but they are within a re-cut of the mixes.
+
+WHAT THAT MEANS FOR THE ART. The eight Targets carry the design; the text is
+nearly free. So write the clauses for how the cards READ - eight jobs that
+feel different - and tune the ladder with the Targets alone. That is the
+perception-over-precision rule arriving exactly where it predicted, and it is
+a BETTER outcome than clauses that mattered, because flavour and balance stop
+competing for the same knob.
+
+HARNESS: simulation/aosdeck.py (arms uniform | targets | targets7 | deck |
+deck7 | absorb, plus a drop argument for leave-one-out), aos.MISSION_DECK_V1
+(the rejected first cut) and MISSION_DECK_V2 (the measured one), and the
+clause machinery behind FINALE_MISSION_DECK, which is None by default.

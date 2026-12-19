@@ -722,6 +722,40 @@ FINALE_DECK_LEFTOVERS = False
 #   None is off and reproduces every earlier figure. Note that the "ground"
 # effect still writes FINALE_MISSION_TARGET and would need rewriting against
 # a varying Target; it is not in any arm measured here.
+FINALE_MISSION_DECK = None
+# THE EIGHT MISSION CARDS, as (Target, clause) pairs - the printed deck as
+# data, in one place, because that is also how it would go to the printer.
+# Dealt alongside FINALE_MISSION_TARGETS and popped in lockstep with it.
+# A clause fires AT MOST ONCE A FINALE, which is what lets each one price
+# flat against a binary counter; see MISSION_DECK_BRIEF.md's resource table.
+#   cap1      only one Assembly may fund this mission
+#   floor2    at least two Assemblies must fund it
+#   blind     commit before the Target is revealed
+#   nopurple  no purple die may be placed on a funding Assembly
+#   payload   advance the payload one step on reveal
+#   nothreat  no threat arrives this turn
+#   reroute   on failure, the payload may take the hit instead
+#   absorb    reroute INVERTED: a failure may be recorded in place of a
+#             payload step. Written after reroute measured 0.001 firings a
+#             finale: the exchange only pays toward the LESS pressed budget,
+#             and at these dials that is the allowance, not the track.
+#   delay     set aside on reveal; resolved after the last mission
+FINALE_MISSION_CLAUSES = (None, "cap1", "floor2", "blind", "nopurple",
+                          "payload", "nothreat", "reroute", "absorb",
+                          "delay")
+# THE FIRST CUT, mean 6, MEASURED AND REJECTED: it reads +9.4/+7.8/+6.8/+2.4
+# against the peg. A spread around mean 6 is NOT the difficulty of a flat 6 -
+# a policy that reads the Target banks the cheap missions - so the mean has
+# to rise with the spread. Kept for provenance.
+MISSION_DECK_V1 = ((6, "cap1"), (8, "floor2"), (6, "blind"),
+                   (5, "nopurple"), (4, "payload"), (7, "nothreat"),
+                   (7, "reroute"), (5, "delay"))
+# THE SAME EIGHT, EVERY TARGET RAISED BY ONE. Targets 5,6,6,7,7,8,8,9 land
+# at |off| 0.46 with the finale at 78.8-84.0%, inside the band - measured
+# 2026-12-19, workings in simulation/aosprereq.txt. The CLAUSES are worth
+# about -1.3 net on top of that and no single one is worth 0.5, so they are
+# chosen for how the cards READ, not to tune the ladder.
+MISSION_DECK_V2 = tuple((t + 1, c) for t, c in MISSION_DECK_V1)
 FINALE_MISSION_TARGETS = None
 
 # A TWIST PER CARD - Jon, 2026-12-18, after the Target axis was measured and
@@ -4234,7 +4268,18 @@ class Game(object):
         relay = 0
         forgiven = 0
         tgts = None
-        if FINALE_MISSION_TARGETS:
+        claus = None
+        if FINALE_MISSION_DECK:
+            # The deck proper: Target and clause travel together, so the
+            # shuffle that decides the order decides both.
+            pairs = list(FINALE_MISSION_DECK)
+            for _t, _c in pairs:
+                assert _c in FINALE_MISSION_CLAUSES, _c
+            self.rng.shuffle(pairs)
+            pairs = pairs[:missions]
+            tgts = [t for t, _c in pairs]
+            claus = [c for _t, c in pairs]
+        elif FINALE_MISSION_TARGETS:
             tgts = list(FINALE_MISSION_TARGETS)
             self.rng.shuffle(tgts)
             tgts = tgts[:missions]
@@ -4265,7 +4310,10 @@ class Game(object):
                           "fail_want": 0, "fail_luck": 0,
                           "spare_allow": 0,
                           "fails": 0, "dots_dead": 0,
-                          "dots_asked": 0, "fired": 0}
+                          "dots_asked": 0, "fired": 0,
+                          "c_cap1": 0, "c_floor2": 0, "c_blind": 0,
+                          "c_nopurple": 0, "c_payload": 0, "c_nothreat": 0,
+                          "c_reroute": 0, "c_absorb": 0, "c_delay": 0}
         left_n = sum(1 for c in deck if c)
         for card in deck:
             if not card:
@@ -4273,7 +4321,31 @@ class Game(object):
                 continue
             bump = min(raises, FINALE_MISSION_RAISE_CAP)
             base = tgts.pop() if tgts else FINALE_MISSION_TARGET
+            clause = claus.pop() if claus else None
+            if clause == "delay":
+                # "Set aside on reveal; resolved after the last mission."
+                # It goes to the FRONT of the list, which is the far end of
+                # pop(), and this turn faces whatever was next instead - so
+                # the mission count is unchanged and the card really is the
+                # last one standing. Its clause does not come back with it.
+                if tgts:
+                    tgts.insert(0, base)
+                    claus.insert(0, None)
+                    base = tgts.pop()
+                    clause = claus.pop()
+                    self._fin_stat["c_delay"] += 1
+                else:
+                    clause = None      # nothing left to swap with
             need = base + bump
+            if clause == "payload" and FINALE_TRACK:
+                # Pays in the OTHER budget on the way in: the step lands
+                # whatever the mission then does.
+                track += 1
+                self._fin_stat["c_payload"] += 1
+                self._fin_stat["track"] = track
+                if track >= FINALE_TRACK:
+                    self._fin_stat["lost_track"] = 1
+                    return False
             self._fin_stat["target_sum"] += base
             # Cross Broken Ground: a raise has to BE there for this to do
             # anything, so "first" and "smart" coincide - which is itself
@@ -4337,6 +4409,13 @@ class Game(object):
                     if self.hp <= 0:
                         return False
                 if FINALE_TRACK:
+                    if (clause == "absorb"
+                            and failed < FINALE_ALLOWANCE):
+                        # "Record a failure in place of a payload step."
+                        failed += 1
+                        self._fin_stat["fails"] += 1
+                        self._fin_stat["c_absorb"] += 1
+                        continue
                     track += 1
                     self._fin_stat["track"] = track
                     if track >= FINALE_TRACK:
@@ -4344,6 +4423,9 @@ class Game(object):
                         return False
             # 2. A threat arrives.
             rate = FINALE_THREAT_RATE
+            if clause == "nothreat":
+                rate = 0
+                self._fin_stat["c_nothreat"] += 1
             if self._eff_use("unobserved", any=rate > 0,
                              worth=(len(threats) >= 2
                                     or (FINALE_TRACK
@@ -4364,6 +4446,18 @@ class Game(object):
             # blind: the commitment is sized against what the player can
             # know, which on a face-down Target is the deck's mean.
             seen = need
+            if clause == "blind" and tgts is not None:
+                # Commit before the Target is revealed: the commitment can
+                # only be sized against the deck's own mean.
+                seen = (float(sum(t for t, _c in FINALE_MISSION_DECK))
+                        / len(FINALE_MISSION_DECK)) + bump
+                self._fin_stat["c_blind"] += 1
+            fpool = pool
+            if clause == "nopurple":
+                # The strongest die in the pool, and the one four of the
+                # nine backs want for a dot.
+                fpool = [c for c in pool if c != "purple"]
+                self._fin_stat["c_nopurple"] += 1
             if tw and FINALE_TWIST == "blind" and FINALE_MISSION_TARGETS:
                 seen = (float(sum(FINALE_MISSION_TARGETS))
                         / len(FINALE_MISSION_TARGETS)) + bump
@@ -4386,12 +4480,14 @@ class Game(object):
             mark = FINALE_COMMIT_MARGIN
             if tw and FINALE_TWIST_AWARE:
                 globals()["FINALE_COMMIT_MARGIN"] = mark + FINALE_TWIST_AWARE
-            funders, holders = self._finale_commit(adv, pool, seen, threats,
-                                                   failed)
+            funders, holders = self._finale_commit(adv, fpool, seen, threats,
+                                                   failed, clause)
+            if clause in ("cap1", "floor2"):
+                self._fin_stat["c_" + clause] += 1
             globals()["FINALE_COMMIT_MARGIN"] = mark
             globals()["FINALE_COMMIT_ABSOLUTE"] = blindmark
             sight = False
-            dice = self._finale_allocate(funders, pool)
+            dice = self._finale_allocate(funders, fpool)
             rest = list(pool)
             for c in dice:
                 if c in rest:
@@ -4459,6 +4555,17 @@ class Game(object):
                 # this one.
                 forgiven -= 1
                 self._fin_stat["forgave"] += 1
+                got = need
+            if (got < need and clause == "reroute" and FINALE_TRACK
+                    and track + 1 < FINALE_TRACK
+                    and failed >= FINALE_ALLOWANCE):
+                # "On failure, the payload may take the hit instead." The
+                # finale's own fork, printed on a card: take the step only
+                # when the failure would END the game and the step will not,
+                # which is the whole point of holding two budgets.
+                track += 1
+                self._fin_stat["track"] = track
+                self._fin_stat["c_reroute"] += 1
                 got = need
             if got < need:
                 failed += 1
@@ -4531,7 +4638,7 @@ class Game(object):
         self._fin_stat["eff_turn"] = self._fin_stat["turns"]
         return True
 
-    def _finale_commit(self, adv, pool, need, threats, failed):
+    def _finale_commit(self, adv, pool, need, threats, failed, clause=None):
         """Split the three Assemblies into mission funders and line holders."""
         order = sorted(adv, key=lambda p: -len(self._finale_allocate([p], pool)))
         best = order[0]
@@ -4554,8 +4661,20 @@ class Game(object):
                 self._fin_stat["aband_t"] += self._fin_stat["turns"]
                 self._fin_stat["aband_need"] += need
                 return [], list(adv)
-            funders = list(order)
-            for k in range(1, len(order) + 1):
+            # A MISSION CARD MAY CLAMP THE COMMITMENT. This is the one
+            # mechanic in the deck the resource table cannot price, because
+            # it does not touch a resource - it forces a deviation from the
+            # policy's own interior optimum, which at Target 6 commits
+            # about 1.2 Assemblies. "cap1" pushes below it and hands two
+            # Assemblies to the line; "floor2" pushes above it and strips
+            # the line bare.
+            lo, hi = 1, len(order)
+            if clause == "cap1":
+                hi = 1
+            elif clause == "floor2":
+                lo = min(2, len(order))
+            funders = list(order[:hi])
+            for k in range(lo, hi + 1):
                 cand = order[:k]
                 if sum(EV[c] for c in self._finale_allocate(cand, pool)) >= want:
                     funders = cand

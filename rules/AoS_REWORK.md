@@ -2585,3 +2585,83 @@ a weak opponent, and the direction of that error is known. It does *not*
 establish what optimal play looks like: 24 rollouts is coarse, the base policy
 inside each rollout is still the dial, and a deeper improvement would need
 more samples or a second iteration.
+
+---
+
+## The eight mission cards, designed and measured — 2026-12-19
+
+Designed against the brief's resource table, then measured in three nested
+arms. Harness `simulation/aosdeck.py`; workings in `simulation/aosprereq.txt`.
+
+| card | T | clause | budget |
+|---|---|---|---|
+| **Precision Extraction** | 6 | only one Assembly may fund it | the commitment |
+| **Forced Entry** | 8 | at least two must fund it | the commitment |
+| **Blind Drop** | 6 | commit before the Target is revealed | information |
+| **Sealed Corridor** | 5 | no purple die on a funding Assembly | colour, sparse |
+| **Dead Weight** | 4 | advance the payload one step on reveal | the track |
+| **Open Ground** | 7 | no threat arrives this turn | threats |
+| **Emergency Reroute** | 7 | on failure, the payload takes the hit | both counters |
+| **The Long Haul** | 5 | set aside; resolved after the last mission | timing |
+
+Names follow the outside proposal where its concept survived; Signal
+Interception and Security Lockdown are not here because they measured as a
+tax and a null on 2026-12-18.
+
+| arm | Easy | Standard | Hard | Nobulous | fails | track |
+|---|---|---|---|---|---|---|
+| A uniform, flat 6 | 70.23 | 49.35 | 37.62 | 17.94 | 1.14 | 0.51 |
+| B the Targets only | 80.85 | 56.62 | 43.17 | 20.35 | 0.59 | 0.89 |
+| C the whole deck | 80.40 | 55.88 | 43.02 | 20.08 | 0.70 | 1.54 |
+
+**B − A = +10.62 / +7.27 / +5.55 / +2.41. C − B = −0.45 / −0.74 / −0.15 /
+−0.27.** The spread is the entire deck and **the text is worth nothing** —
+eight clauses, every one firing, moving less than a point in total and in the
+wrong direction. Leave-one-out finds nothing hiding in the net: dropping
+`cap1` costs +0.40/+0.38/+0.40/+0.50, and **dropping `floor2` reproduces the
+full deck to every digit on all four rungs.**
+
+### Three findings, each sharper than the number
+
+**A commit floor is a restatement of its own Target.** `floor2` fires 0.886
+times a finale and is exactly inert, because at Target 8 the policy already
+wants two Assemblies — `want = need + 0.5 = 8.5` against about 5 from one. A
+floor binds only on a *low* Target, where one Assembly would have sufficed,
+and there it is a pure tax; a cap binds only on a *high* one, where it is
+near-lethal. There is no third pairing.
+
+**`cap1` helps the player, and that tells you which budget is pressed.** It
+raises failures (0.70 against 0.62), lowers the payload (1.54 against 1.62)
+and nets +0.4. Trading a failure for two Assemblies on the line is a *good*
+trade here, because the payload runs 1.5 of 4 and the allowance 0.6 of 3.
+
+**A DEALT CARD HAS NO TIMING, so a conditional clause fires at the product of
+two rates.** This corrects the brief's own rule. "A once-a-game card on a
+binary counter is worth the counter however narrow its trigger" was derived
+from the *Assembly* effects, which the player **holds** and spends when it
+suits — their trigger is a choice. A mission card's moment is chosen by the
+shuffle. Emergency Reroute fires **0.001** times a finale; inverted as
+`absorb` it fires 0.044 — forty-four times more — and is still worth
++0.33/+0.10/+0.06/+0.13. 0.044 is 0.125 × 0.35, its deck share times the
+activation rate, exactly. **Conditional clauses cannot go on mission cards.**
+The seven unconditional ones all fire 0.75–0.89, essentially whenever drawn.
+
+### And the mean must rise with the spread
+
+| arm | Easy | Standard | Hard | Nobulous | finale | &#124;off&#124; |
+|---|---|---|---|---|---|---|
+| every Target +1, no clauses | 71.52 | 48.19 | 37.19 | 17.48 | 78.8–84.0 | **0.46** |
+| every Target +1, with clauses | 68.46 | 47.31 | 36.54 | 16.77 | 75.6–80.4 | 1.15 |
+| house peg | 71.00 | 48.10 | 36.20 | 17.70 | | |
+
+**Targets 5, 6, 6, 7, 7, 8, 8, 9 land on the peg** — |off| 0.46 against the
+2.1 bar, better than the printed game's own 1.10, with the finale inside the
+75–85% band on every rung. A spread around mean 6 is *not* the difficulty of
+a flat 6, because a policy that reads the Target banks the cheap missions.
+
+**What that means for the art.** The eight Targets carry the design and the
+text is nearly free, so write the clauses for how the cards **read** — eight
+jobs that feel different — and tune the ladder with the Targets alone. That
+is `perception-over-precision` arriving where it predicted, and it is a
+better outcome than clauses that mattered, because flavour and balance stop
+competing for the same knob.

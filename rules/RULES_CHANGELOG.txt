@@ -1,3 +1,39 @@
+2026-12-19  THE EIGHT MISSION CARDS, DESIGNED AND MEASURED - AND THE TARGET
+            IS THE CARD
+  Still nothing printed; rules/aos.html untouched.  Eight cards designed
+  against MISSION_DECK_BRIEF.md's resource table, implemented behind
+  FINALE_MISSION_DECK (None by default, shipped model inert), and measured in
+  three nested arms by simulation/aosdeck.py.
+  THE SPREAD IS THE WHOLE DECK.  Giving the eight cards different Targets is
+  worth +10.62/+7.27/+5.55/+2.41; adding all eight clauses on top is worth
+  -0.45/-0.74/-0.15/-0.27 - less than a point in total, in the wrong
+  direction, with every clause firing.  Leave-one-out finds nothing in the
+  net: dropping cap1 costs about +0.4 a rung, and DROPPING FLOOR2 REPRODUCES
+  THE FULL DECK TO EVERY DIGIT ON ALL FOUR RUNGS.
+  A COMMIT FLOOR IS A RESTATEMENT OF ITS OWN TARGET, which is why it is
+  exactly inert: at Target 8 the policy already wants two Assemblies.  A floor
+  binds only on a LOW Target, where it is a pure tax; a cap binds only on a
+  HIGH one, where it is near-lethal.  There is no third pairing.
+  AND A DEALT CARD HAS NO TIMING.  Emergency Reroute fired 0.001 times a
+  finale; inverted it fired 0.044, forty-four times more, and was still worth
+  nothing.  0.044 is 0.125 x 0.35 exactly - one card in eight times the
+  activation rate.  This CORRECTS the brief's own rule, which came from the
+  Assembly effects: those the player HOLDS and spends when it suits, so their
+  grain does not matter, while a mission card's moment is chosen by the
+  shuffle.  Conditional clauses cannot go on mission cards, and the card was
+  cut for it; the seven unconditional ones all fire 0.75-0.89.
+  AND THE MEAN MUST RISE WITH THE SPREAD.  Mean 6 spread reads +7 to +10 high
+  because a policy that reads the Target banks the cheap missions.  TARGETS
+  5,6,6,7,7,8,8,9 LAND ON THE PEG at |off| 0.46 against the 2.1 bar - better
+  than the printed game's own 1.10 - with the finale inside the 75-85% band on
+  every rung.  That is the printable deck, recorded as aos.MISSION_DECK_V2
+  with the rejected first cut kept beside it as V1.
+  SO THE TEXT IS NEARLY FREE, which is the useful result: write the
+  complications for how the cards READ and tune the ladder with the Targets
+  alone.  Flavour and balance stop competing for one knob.
+  The draft rulebook now prints the eight.  No card, rule, target or ladder
+  changed in any of the four games.
+
 2026-12-19  A DRAFT RULEBOOK FOR THE MISSION FINALE - STILL NOTHING PRINTED
   rules/aos_mission_draft.html, rendered to AoS_Rulebook_MISSION_DRAFT.pdf,
   writes the reworked finale out as rules prose so it can be read as a player

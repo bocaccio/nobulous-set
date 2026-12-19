@@ -1,145 +1,105 @@
-"""HOW BIG SHOULD THE AoS PROGRAM DECK BE?
+"""Do the eight mission cards' CLAUSES earn their art, on top of the Target
+spread the deck already carries?
 
-Eight cards was the right size for the old AoS, where a Program was run and
-set aside and the deck only had to outlast you. The Assembly rules ask it to
-do something else: supply six CLEAN runs in three rounds - six to nine
-until the fronts went flat on 2026-12-09 - in four specific colours, out of a pool that shrinks every time one lands. Eight
-cards cannot, and the two symptoms are the same shortage seen from
-different ends.
-
-  * FEASIBILITY. Eight Programs leave some colour on fewer than two cards
-    a third of the time, and a colour nothing prints kills every Assembly
-    that asks for it. That is the 15.2% of Standard deals with no buildable
-    trio - see aosbuild.py, and the worked example in it.
-  * THE DEADLINE. Three rounds of eight cards yield about three installs
-    where six are wanted - see aosdeadline.py. It was six to nine when
-    that was measured, and the shortage is the same shortage.
-
-Six Assemblies offered rather than five was a workaround for the first:
-picking three of six gives twenty candidate trios against ten, so twice the
-chance that one of them matches the colours the deck happens to print. It
-treats the symptom. A deck that covers the colours treats the cause, and
-then five offered is fine again.
-
-DIFFICULTY STAYS IN THE COMPOSITION, which is the constraint this sweep is
-written to respect: the deck size is one number for every difficulty, and
-the four rungs are the Routine/Specialized/Unstable mix exactly as they
-have always been. mix() below reproduces the shipped 3/3/2, 2/3/3, 1/3/4,
-0/3/5 exactly at eight cards, so the ladder is being rescaled rather than
-redesigned.
+Three arms, nested so each adds one thing:
+  A  uniform   flat Target 6, no clauses      - the stack of eight 6s
+  B  targets   the deck's eight Targets       - spread only
+  C  deck      Targets AND clauses            - the designed deck
+C - B is what the printed text buys. B - A is already known to be large.
 """
-import collections
-import random
-import sys
-
-sys.path.insert(0, ".")
+import os, random, sys
+sys.path.insert(0, r"C:\Users\weeks\Documents\BoardGame\20 Strong\NobulousSet_repo\simulation")
 import aos
-import aosbuild as AB
 
-LEVELS = ("Easy", "Standard", "Hard", "Nobulous")
-
-
-def mix(n):
-    """The four difficulty rungs for a deck of `n` cards.
-
-    The shipped ladder holds Specialized at three of eight and trades one
-    Routine for one Unstable per rung. Both parts are kept as proportions:
-    Specialized at three eighths, and Routine running from 60% of what is
-    left down to none across the four rungs. At n = 8 this returns the
-    printed table unchanged, which is the test that it is the same ladder.
-
-    Each deck holds only eight cards, so Unstable is capped there and the
-    remainder goes back to Routine - which is why the top rung stops being
-    all-Unstable somewhere above twelve.
-    """
-    spec = max(1, int(round(3 * n / 8.0)))
-    rest = n - spec
-    out = []
-    for k in range(4):
-        routine = int(round(rest * (0.6 - 0.2 * k)))
-        unstable = min(rest - routine, 8)
-        routine = min(rest - unstable, 8)
-        out.append((routine, spec, unstable))
-    return out
+MIX = {"Easy": (8, 4, 2, 0), "Standard": (0, 6, 7, 1),
+       "Hard": (1, 4, 6, 3), "Nobulous": (0, 3, 4, 7)}
+DECK = aos.MISSION_DECK_V1
+TARGETS = tuple(t for t, _c in DECK)
 
 
-def dead_rate(n, offer, floor, games=6000, seed=4):
-    """Setups with no buildable trio, at this deck size."""
-    worst = 0.0
-    for level, comp in zip(LEVELS, mix(n)):
-        rng = random.Random(seed)
-        dead = 0
-        for _ in range(games):
-            progs, _ = AB.draw_deck(comp, rng, floor)
-            pool = AB.RECIPES
-            got = rng.sample(pool, offer)
-            if not AB.buildable(got, progs, n):
-                dead += 1
-        worst = max(worst, 100.0 * dead / games)
-    return worst
-
-
-def ladder(n, games=1200, seed=9, **dials):
-    old = {k: getattr(aos, k) for k in dials}
-    for k, v in dials.items():
+def configure():
+    aos.three_element_hard()
+    aos.three_element_spec(dots=None)
+    for k, v in dict(
+            DECK_CLOCK=True, INSTALL_BARS=("clean", "clean"),
+            CF_SETS_ASIDE=True, OVERHEAT_RETRY=True, OVERHEAT_ON_FLIP=False,
+            OVERHEAT_SUPPLY=-1, START_HP=2, FINALE_MODE="missions",
+            FINALE_ALLOWANCE=2, FINALE_THREATS=True,
+            FINALE_MISSION_FUND="all", FINALE_THREAT_RATE=1,
+            FINALE_THREAT_CLEAR=3, FINALE_THREAT_BITE=1,
+            FINALE_THREAT_RECOVERY=2, FINALE_THREAT_FUSE=2,
+            FINALE_THREAT_CHIP=True, FINALE_THREAT_HP=0,
+            FINALE_MISSION_TARGET=6, FINALE_TRACK=4,
+            FINALE_COMMIT_MARGIN=0.5).items():
         setattr(aos, k, v)
-    try:
-        out, installs = [], []
-        for comp in mix(n):
-            rng = random.Random(seed)
-            won = inst = 0
-            for _ in range(games):
-                g = aos.Game("Specialized", rng, "none", composition=comp)
-                if g.play():
-                    won += 1
-                inst += g.installed
-            out.append(100.0 * won / games)
-            installs.append(inst / float(games))
-        return out, installs
-    finally:
-        for k, v in old.items():
-            setattr(aos, k, v)
 
 
-def main():
-    sizes = (8, 9, 10, 11, 12, 13, 14)
-    print("AoS Program deck size - difficulty stays in the composition")
-    print()
-    print("the four rungs at each size (Routine / Specialized / Unstable):")
-    print("%-6s %-12s %-12s %-12s %-12s" % ("deck", *LEVELS))
-    for n in sizes:
-        print("%-6d %s" % (n, " ".join("%-12s" % ("%d/%d/%d" % c) for c in mix(n))))
+def arm(name, drop=None):
+    """Set the deck dials for one arm. drop=<clause> blanks that one card."""
+    aos.FINALE_MISSION_DECK = None
+    aos.FINALE_MISSION_TARGETS = None
+    if name == "targets":
+        aos.FINALE_MISSION_TARGETS = TARGETS
+    elif name == "targets7":
+        aos.FINALE_MISSION_TARGETS = tuple(t + 1 for t in TARGETS)
+    elif name == "deck7":
+        aos.FINALE_MISSION_DECK = tuple((t + 1, c) for t, c in DECK)
+    elif name in ("deck", "absorb"):
+        d = DECK
+        if name == "absorb":
+            d = tuple((t, ("absorb" if c == "reroute" else c))
+                      for t, c in d)
+        if drop is not None:
+            d = tuple((t, (None if c == drop else c)) for t, c in d)
+        aos.FINALE_MISSION_DECK = d
 
-    print()
-    print("setups with NO buildable trio, worst difficulty of the four.")
-    print("FIVE OFFERED SINCE 2026-12-15, which is the answer this file")
-    print("argued for below: the sixth Assembly treated the symptom and the")
-    print("colour floor treats the cause. Six is kept here only to show what")
-    print("it was ever worth. aosbuild.py has the re-measurement.")
-    print("%-6s %10s %10s %10s %10s"
-          % ("deck", "5, no chk", "5 + floor", "6, no chk", "6 + floor"))
-    for n in sizes:
-        print("%-6d %9.2f%% %9.2f%% %9.2f%% %9.2f%%"
-              % (n, dead_rate(n, 5, 0), dead_rate(n, 5, 2),
-                 dead_rate(n, 6, 0), dead_rate(n, 6, 2)))
 
-    for req in ("clean", "nocat"):
-        print()
-        what = ("installing needs a CLEAN run (no failed element)"
-                if req == "clean"
-                else "installing needs NO CATASTROPHIC FAILURE (<=1 failed)")
-        print("win rate - %s" % what)
-        print("%-6s %8s %8s %8s %8s   %s"
-              % ("deck", *LEVELS, "installs/game at Standard"))
-        for n in sizes:
-            row, inst = ladder(n, **{"INSTALL_REQUIRES": req})
-            print("%-6d %s   %.2f"
-                  % (n, " ".join("%7.1f%%" % x for x in row), inst[1]))
-
-    print()
-    print("For reference, the AoS this replaces measured 60.6 / 52.0 / 43.6 /")
-    print("35.6, and the rest of the set sits near 50% at Standard.")
+def run(name, games, seeds, drop=None):
+    configure()
+    arm(name, drop)
+    out, fired = {}, {}
+    for rung, mix in MIX.items():
+        wins = n = 0
+        fin_n = fin_w = 0
+        fails = track = comm = 0.0
+        for sd in seeds:
+            for ti, t in enumerate(aos.TECHS):
+                for i in range(games):
+                    rng = random.Random((sd * 97 + ti) * 100003 + i)
+                    g = aos.Game("Specialized", rng, "none",
+                                 composition=mix, tech=t)
+                    w = g.play()
+                    n += 1
+                    wins += bool(w)
+                    st = getattr(g, "_fin_stat", None)
+                    if st:
+                        fin_n += 1
+                        fin_w += bool(w)
+                        fails += st["fails"]
+                        track += st["track"]
+                        comm += st["committed"]
+                        for k, v in st.items():
+                            if k.startswith("c_"):
+                                fired[k] = fired.get(k, 0) + v
+        out[rung] = (100.0 * wins / n, 100.0 * fin_w / max(1, fin_n),
+                     fails / max(1, fin_n), track / max(1, fin_n),
+                     comm / max(1, fin_n), fin_n)
+    return out, fired
 
 
 if __name__ == "__main__":
-    main()
+    what = sys.argv[1]
+    games = int(sys.argv[2]) if len(sys.argv) > 2 else 500
+    drop = sys.argv[3] if len(sys.argv) > 3 else None
+    res, fired = run(what, games, (61, 907), drop)
+    print("ARM %s  games=%d a Technician a seed%s"
+          % (what, games, "  drop=%s" % drop if drop else ""))
+    print("  rung        win   finale  fails  track  commit    n")
+    for rung, (w, f, fl, tr, cm, n) in res.items():
+        print("  %-10s %6.2f  %6.2f  %5.2f  %5.2f  %6.2f  %5d"
+              % (rung, w, f, fl, tr, cm, n))
+    if fired:
+        print("  clause firings a finale:")
+        tot = sum(res[r][5] for r in res)
+        for k in sorted(fired):
+            print("    %-12s %6.3f" % (k[2:], fired[k] / max(1, tot)))

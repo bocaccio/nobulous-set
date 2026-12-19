@@ -111,6 +111,13 @@ Three rules fall out of that table, and they have each cost me a day:
   counter prices by its rate**, which is continuous: forgiving a failure
   every 2 / 3 / 5 threats cleared measures +9.3 / +7.8 / +4.3. Corrected
   2026-12-18; the original rule was stated too broadly.
+  **AND CORRECTED AGAIN 2026-12-19: this holds for an effect the player
+  HOLDS, not for one that is DEALT.** The Assembly effects are spent on
+  the turn that suits, so their trigger is a choice. A mission card's
+  moment is chosen by the shuffle, so a clause needing an event to
+  coincide with its own reveal fires at *the product of two rates* —
+  measured at 0.001 and 0.044 firings a finale for the two directions
+  of one such clause. **Do not propose a conditional mission card.**
 - **A bigger number only helps where the resource is dense.** Two colour
   waivers are worth exactly one, because two uncoverable slots almost never
   occur together.
