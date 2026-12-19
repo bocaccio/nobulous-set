@@ -52,19 +52,34 @@ def arm(name, drop=None):
         aos.FINALE_MISSION_TARGETS = TARGETS
     elif name == "targets7":
         aos.FINALE_MISSION_TARGETS = tuple(t + 1 for t in TARGETS)
-    elif name in ("deck", "deck7", "absorb") or name.startswith("deck8"):
+    elif (name in ("deck", "deck7", "deck9", "deck10", "absorb")
+            or name.startswith("deck8")):
         d = DECK
-        if name.startswith("deck7") or name.startswith("deck8"):
+        if (name.startswith("deck7") or name.startswith("deck8")
+                or name in ("deck9", "deck10")):
             d = tuple((t + 1, c) for t, c in d)
-        if name.startswith("deck8"):
+        if name.startswith("deck8") or name in ("deck9", "deck10"):
             # the printed deck: Hard Shoulder in Emergency Reroute's slot
             d = tuple((t, ("noadvance" if c == "reroute" else c))
                       for t, c in d)
             if name == "deck8":
                 assert d == aos.MISSION_DECK_V3, d
+            if name == "deck9":
+                d = aos.MISSION_DECK_V4
+            if name == "deck10":
+                d = aos.MISSION_DECK_V5
         if name == "absorb":
             d = tuple((t, ("absorb" if c == "reroute" else c))
                       for t, c in d)
+        if "~" in name:
+            # deck8~<old>=<new> - swap ONE card's clause and leave its
+            # Target and every other card alone. The baseline for such a
+            # swap is deck8 with <old> dropped, which for the two dead
+            # cards IS the base deck to every digit, so no extra arm is
+            # needed to read the difference.
+            _o, _n = name.split("~")[1].split("=")
+            assert any(c == _o for _t, c in d), "no %s in this deck" % _o
+            d = tuple((t, (_n if c == _o else c)) for t, c in d)
         if name.startswith("deck8@"):
             # retarget:<clause>:<Target> - move ONE card's Target and leave
             # the rest alone. This is how a no-op clause is told apart from
@@ -123,7 +138,18 @@ if __name__ == "__main__":
     what = sys.argv[1]
     games = int(sys.argv[2]) if len(sys.argv) > 2 else 500
     drop = sys.argv[3] if len(sys.argv) > 3 else None
-    res, fired = run(what, games, (61, 907), drop)
+    if drop in ("none", "-", ""):
+        drop = None            # a placeholder, so seeds can be argv[4]
+    if drop and drop.startswith("keep="):
+        # the "either" clause's own dial, so the choice can be swept
+        aos.FINALE_EITHER_KEEP = int(drop.split("=")[1])
+        print("  FINALE_EITHER_KEEP = %d" % aos.FINALE_EITHER_KEEP)
+        drop = None
+    seeds = (61, 907)
+    if len(sys.argv) > 4:
+        seeds = tuple(int(x) for x in sys.argv[4].split(","))
+    res, fired = run(what, games, seeds, drop)
+    print("  seeds %s" % (seeds,))
     print("ARM %s  games=%d a Technician a seed%s"
           % (what, games, "  drop=%s" % drop if drop else ""))
     print("  rung        win   finale  fails  track  lost%  stand%     n")

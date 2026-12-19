@@ -1,3 +1,21 @@
+2026-12-19  AoS mission finale: the two dead cards redesigned. Blind Drop
+            and Forced Entry, both worth exactly zero, are replaced by
+            Service Tunnel (move the payload back one step, Target 7) and
+            Point of No Return (a failure here counts as two, Target 9).
+            The eight Targets are unchanged. The deck lands at |off| 0.79
+            and 1.13 on two independent seed pairs against V3's 0.77 and
+            1.24, finale 78.0-81.9%, and the payload's share of losses
+            falls from 12.4 to 7.5 while the failure allowance starts to
+            carry weight - same difficulty, two loss conditions instead of
+            one and a half. THE FIRST FILLING FAILED: two costly clauses
+            put the ladder 3.51 off, because the eight Targets had been
+            calibrated with those two slots free, so the replacements had
+            to be a pair that cancels. A third card, Split Decision
+            ("advance the payload or exhaust two dice"), was designed and
+            cut - the sweep is monotone, paying with the payload is 11.73
+            points worse, so the choice has one right answer. Nothing
+            printed changed in any family; every dial added defaults off.
+
 2026-12-19  AoS mission finale: Hard Shoulder measured, and the clause set
             re-measured with it. Hard Shoulder (noadvance - standing threats
             do not advance this turn) is worth +1.71/+1.43/+0.92/+0.60 and

@@ -1103,3 +1103,115 @@ Target, mix or ladder was touched in any family. The dials added
 (noadvance, MISSION_DECK_V3, the standing counter) all default off or
 inert; aos.run('Standard', 3000, seed=20, tech='architect') returns
 0.5273333333333333 unchanged.
+
+================================================================
+REDESIGNING THE TWO DEAD MISSION CARDS - 2026-12-19
+================================================================
+
+Blind Drop (blind, Target 7) and Forced Entry (floor2, Target 9) measured
+exactly zero. Both are replaced. The eight TARGETS are unchanged: only the
+two clauses moved. Nothing printed and nothing on the table had to change -
+grep says the eight mission cards exist only in rules/aos_mission_draft.html
+and the model's own write-ups; no generator, no manifest, no deck in the mod,
+no pack.py entry.
+
+FOUR CANDIDATE CLAUSES WERE IMPLEMENTED AND MEASURED, each as a single-card
+swap into deck8 so one thing changes at a time. The baseline for every swap
+is deck8 with the old clause dropped, which for these two cards IS the base
+deck to every digit - that is what "worth exactly zero" means - so
+70.02/48.60/37.42/17.31 is the comparison throughout. 400 games a Technician
+a seed, seeds (61, 907).
+
+  clause      slot       Easy    Std    Hard    Nob    fires/finale
+  nochip      T7 blind   -1.33  -1.43  -0.94  -0.52      0.471
+  nochip      T9 floor2  -1.48  -1.33  -1.00  -0.43      0.463
+  costs2      T9 floor2  -4.27  -3.16  -2.42  -0.89      0.129
+  costs2      T7 blind   -0.58  -0.75  -0.36  -0.33      0.028
+  repair      T7 blind   +3.48  +2.63  +1.89  +0.94      0.417
+  repair      T9 floor2  +3.75  +2.55  +1.79  +0.88      0.408
+  either      T7 blind   -1.67  -0.85  -1.04  +0.12      0.883
+  either      T9 floor2  -2.21  -1.29  -1.32  +0.58      0.883
+
+Negative = the clause costs the player.
+
+PLACEMENT: ONE OF THE THREE IS TARGET-SENSITIVE AND TWO ARE NOT.
+costs2 fires 0.129 a finale at Target 9 and 0.028 at Target 7 - 4.6 times -
+and its value scales with the rate, because it acts only on a failure and the
+deck's hardest mission is the one that fails. That is the card placed on
+evidence. nochip and repair measure the same at both Targets within noise,
+which KILLED MY OWN HYPOTHESIS: I put nochip at Target 7 expecting it to be
+vacuous at Target 9, on the reasoning that the player empties the trio for
+the hardest mission and so has no spare successes to lose. Wrong - the spare
+comes from the Assemblies left on the line, and how many those are barely
+moves with the Target. Measured, not assumed, and the assumption was wrong.
+
+THE FIRST FILLING, V4 = nochip@7 + costs2@9, IS OUT OF BAND.
+  seeds (61, 907)    64.48  44.19  34.31  16.00   |off| 3.505  finale 72-76
+  seeds (211, 3301)  65.29  46.62  34.67  16.46   |off| 2.490  finale 73-77
+Against a 2.1 bar and a 75-85% finale band, on both pairs. The two clauses
+ADD (-1.33 and -4.27 at Easy, -5.54 together) rather than cancelling, and
+deck8's Easy rung was only 0.98 light to begin with.
+
+*** A FREE CARD IS LOAD-BEARING. *** This is the finding. The eight Targets
+were calibrated with two slots that happened to be free, so the dead cards
+were not two EMPTY cards - they were part of the sum, and replacing them with
+two real ones is a five and a half point change at Easy. A dead card is not
+a free slot to fill; it is a zero that the rest of the deck was fitted
+around.
+
+THE SECOND FILLING, V5 = repair@7 + costs2@9, HOLDS THE LADDER.
+  deck                    (61,907)                (211,3301)
+                       figures        |off|     figures        |off|
+  V3 two dead cards   70.02 48.60 37.42 17.31  0.773   70.60 50.56 37.92 18.08  1.240
+  V4 both costly      64.48 44.19 34.31 16.00  3.505   65.29 46.62 34.67 16.46  2.490
+  V5 one gives, one   69.04 47.81 36.73 17.31  0.792   69.65 50.06 37.33 17.79  1.132
+      takes
+V5 matches V3 on both seed pairs - 0.79 against 0.77, and 1.13 against 1.24,
+so on the pair neither deck was chosen against V5 is the better of the two.
+Finale 78.0-81.1% and 78.7-81.9%, in band on every rung.
+
+Leave-one-out inside V5, from arms deck10 drop=repair / drop=costs2:
+  repair  (Service Tunnel, T7)       +3.29  +2.37  +1.73  +0.89   fires 0.402
+  costs2  (Point of No Return, T9)   -4.46  -3.42  -2.58  -0.94   fires 0.130
+Sum -1.17 at Easy against a net of -0.98: they cancel CLEANLY, interaction
+0.19, where the eight-clause set disagreed with its own sum by ten points.
+Two clauses that press different budgets do not fight over one.
+
+AND THE SHAPE IMPROVED AT THE SAME DIFFICULTY. Across both seed pairs the
+payload track mean falls 1.96 -> 1.51 and the share of finales lost to the
+payload falls 12.4 -> 7.5 (and 11.8 -> 7.1 on the fresh pair), while the
+allowance consumed rises from 1.00 to 1.13 of 2. The finale used to be a
+race against the payload almost alone; it is now two loss conditions. Note
+that the "fails" column does not show this - it counts failures, not
+allowance spent, so costs2's extra bite is in c_costs2 and not in fails.
+
+SPLIT DECISION (either) WAS CUT: A CHOICE WITH ONE RIGHT ANSWER.
+"Advance the payload one step, or exhaust two dice" - the only candidate that
+asked which budget pays. FINALE_EITHER_KEEP is the pool depth at or below
+which the player pays with the payload instead; swept on deck8~blind=either:
+  KEEP   Easy    Std    Hard    Nob    paid-with-track a finale
+     0  68.35  47.75  36.38  17.19      0.000
+     8  68.35  47.75  36.38  17.19      0.000
+    16  66.31  46.25  35.27  16.52      0.124
+    99  56.62  38.31  29.98  13.81      0.865
+MONOTONE. Every time the player pays with the payload instead of the dice
+they lose ground, and always paying with the payload is 11.73 points worse at
+Easy than always paying with dice. The dice branch dominates in every state
+the game reaches, so the card is a flat tax in a dilemma's clothing and the
+second play-through would teach anyone the answer. Note also that KEEP=0 and
+KEEP=8 are IDENTICAL: the pool is never 8 or shallower at reveal, so the
+threshold does nothing below 16 - another instance of a dial that cannot act
+in the range it was given.
+
+THE costs2 CAVEAT, STATED IN THE DRAFT: it fires 0.130 a finale, rare and
+sharp where the rest of the deck is frequent and mild, and _finale_commit is
+never told the clause - the policy sizes its commitment against the Target
+and cannot press harder because a failure here is dearer. A real player
+would. So -4.46 is the MOST the card can cost and the true figure is lower.
+This is the mirror of the cap1 caveat: there the policy's error inflated a
+restriction's value; here the policy's blindness inflates a penalty's.
+
+NOTHING PRINTED CHANGED IN ANY FAMILY. Every dial added (nochip, costs2,
+either, repair, MISSION_DECK_V4, MISSION_DECK_V5, FINALE_EITHER_KEEP)
+defaults off or inert; aos.run('Standard', 3000, seed=20, tech='architect')
+returns 0.5273333333333333 unchanged.

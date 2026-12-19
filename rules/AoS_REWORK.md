@@ -2784,3 +2784,81 @@ over-funding a mission are dice not chipping a threat. `nothreat` and
 
 Nothing changed. `deck8` is at |off| 0.77 against the 2.1 bar with the finale
 in band on every rung. Workings in `simulation/aosprereq.txt`.
+
+## The two dead mission cards, redesigned — 2026-12-19
+
+*Blind Drop* and *Forced Entry* measured exactly zero and are replaced. **The
+eight Targets are unchanged; only the two clauses moved.** Nothing printed or
+on the table had to change — the eight mission cards exist only in
+`rules/aos_mission_draft.html` and the model's write-ups.
+
+| | | Target | |
+|---|---|---|---|
+| **Service Tunnel** | `repair` | 7 | Move the payload **back** one step as this card is revealed. |
+| **Point of No Return** | `costs2` | 9 | If this mission fails, it counts as **two** failed missions. |
+
+Four candidates were implemented and measured as single-card swaps into
+`deck8`. The baseline for every swap is `deck8` with the old clause dropped,
+which for these two *is* the base deck to every digit — that is what "worth
+exactly zero" means. Negative costs the player.
+
+| clause | slot | Easy | Standard | Hard | Nobulous | fires |
+|---|---|---|---|---|---|---|
+| `nochip` | T7 | −1.33 | −1.43 | −0.94 | −0.52 | 0.471 |
+| `nochip` | T9 | −1.48 | −1.33 | −1.00 | −0.43 | 0.463 |
+| `costs2` | **T9** | **−4.27** | −3.16 | −2.42 | −0.89 | **0.129** |
+| `costs2` | T7 | −0.58 | −0.75 | −0.36 | −0.33 | **0.028** |
+| `repair` | T7 | +3.48 | +2.63 | +1.89 | +0.94 | 0.417 |
+| `repair` | T9 | +3.75 | +2.55 | +1.79 | +0.88 | 0.408 |
+| `either` | T7 | −1.67 | −0.85 | −1.04 | +0.12 | 0.883 |
+
+**One clause is Target-sensitive and two are not.** `costs2` fires 4.6× as
+often at Target 9 as at Target 7, because it acts only on a failure and the
+hardest mission is the one that fails — that card is placed on evidence. My
+hypothesis that `nochip` would be vacuous at Target 9 (the player empties the
+trio, so there is no spare to lose) was **wrong**: the spare comes from the
+Assemblies left on the line, and how many those are barely moves with the
+Target.
+
+**A free card is load-bearing.** The obvious filling — a real complication in
+each dead slot — takes the ladder out of band.
+
+| deck | (61, 907) | \|off\| | (211, 3301) | \|off\| |
+|---|---|---|---|---|
+| V3, two dead cards | 70.02 48.60 37.42 17.31 | 0.77 | 70.60 50.56 37.92 18.08 | 1.24 |
+| V4, `nochip`+`costs2` | 64.48 44.19 34.31 16.00 | **3.51** | 65.29 46.62 34.67 16.46 | **2.49** |
+| **V5, `repair`+`costs2`** | 69.04 47.81 36.73 17.31 | **0.79** | 69.65 50.06 37.33 17.79 | **1.13** |
+
+The two costly clauses *add* (−5.54 together at Easy) and the Easy rung had
+0.98 of room. **The dead cards were not two empty cards** — the eight Targets
+were calibrated with those slots free, so they were part of the sum. The
+replacements therefore had to be a pair, one giving and one taking. V5
+matches V3 on both seed pairs, finale 78.0–81.9% throughout.
+
+Leave-one-out inside V5: `repair` +3.29/+2.37/+1.73/+0.89 (fires 0.402),
+`costs2` −4.46/−3.42/−2.58/−0.94 (fires 0.130). Sum −1.17 against a net of
+−0.98 — they cancel *cleanly*, interaction 0.19, where the eight-clause set
+disagreed with its own sum by ten points. Two clauses pressing different
+budgets do not fight over one.
+
+**And the shape improved at the same difficulty.** The payload mean falls
+1.96 → 1.51 and finales lost to the payload fall 12.4 → 7.5, while allowance
+consumed rises 1.00 → 1.13 of 2. The finale was a race against the payload
+almost alone; it is now two loss conditions.
+
+***Split Decision* was cut: a choice with one right answer.** "Advance the
+payload one step, or exhaust two dice" — the only candidate asking *which*
+budget pays. Sweeping `FINALE_EITHER_KEEP` (the pool depth at which the
+player pays with the payload instead) gives 68.35 / 68.35 / 66.31 / 56.62 at
+Easy for 0 / 8 / 16 / 99. Monotone: always paying with the payload is 11.73
+points worse than always paying with dice. A tax wearing a dilemma's clothes.
+(0 and 8 are identical — the pool is never that shallow at reveal, so the
+dial cannot act below 16.)
+
+**The `costs2` caveat**, stated in the draft: `_finale_commit` is never told
+the clause, so the policy cannot press harder on a card where failure is
+dearer, and a real player would. −4.46 is the *most* it can cost. This is the
+mirror of the `cap1` caveat — there the policy's error inflated a
+restriction's value, here its blindness inflates a penalty's.
+
+Workings in `simulation/aosprereq.txt`.

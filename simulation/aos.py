@@ -745,9 +745,36 @@ FINALE_MISSION_DECK = None
 #             finale: the exchange only pays toward the LESS pressed budget,
 #             and at these dials that is the allowance, not the track.
 #   delay     set aside on reveal; resolved after the last mission
+#   repair    move the payload BACK one step. The direct inverse of
+#             payload, and the deck's only generous clause: the two dead
+#             cards were free, so filling both slots with costly ones
+#             moves the whole ladder, and a pair that nets near zero is
+#             how the deck keeps the Targets it was calibrated on. Needs
+#             track > 0, so it is board-conditional like noadvance.
+#   nochip    spare successes do not clear threats this turn. The same
+#             mechanic FINALE_TWIST "nohold" already models, printed on a
+#             card instead. It needs SPARE to bite, so it belongs on a
+#             middling Target, not on the one the player empties the trio
+#             for - which is the trap that made Forced Entry free.
+#   costs2    a failed mission here costs TWO of the allowance. The only
+#             clause in the deck that prices the allowance, which the
+#             figures show is the slack budget (fails ~1.0 of 2 while the
+#             payload runs 2.0 of 4). Acts only on a failure, so it wants
+#             the HIGHEST Target, where failing is likeliest.
+#   either    the player chooses: advance the payload one step, or exhaust
+#             two dice. The only clause that asks WHICH budget pays rather
+#             than taking from one. FINALE_EITHER_KEEP is the pool depth
+#             at or below which the player pays with the payload instead;
+#             sweeping it says whether the choice is live or whether one
+#             branch always wins, in which case the card is a flat tax in
+#             a dilemma's clothing.
 FINALE_MISSION_CLAUSES = (None, "cap1", "floor2", "blind", "nopurple",
                           "payload", "nothreat", "noadvance", "reroute",
-                          "absorb", "delay")
+                          "absorb", "delay", "nochip", "costs2", "either",
+                          "repair")
+# See the "either" clause. 99 means "always pay with the payload unless the
+# step would lose"; 0 means "always pay with the dice".
+FINALE_EITHER_KEEP = 0
 # THE FIRST CUT, mean 6, MEASURED AND REJECTED: it reads +9.4/+7.8/+6.8/+2.4
 # against the peg. A spread around mean 6 is NOT the difficulty of a flat 6 -
 # a policy that reads the Target banks the cheap missions - so the mean has
@@ -769,6 +796,28 @@ MISSION_DECK_V2 = tuple((t + 1, c) for t, c in MISSION_DECK_V1)
 # V2 stands.
 MISSION_DECK_V3 = tuple((t, ("noadvance" if c == "reroute" else c))
                         for t, c in MISSION_DECK_V2)
+# V3's two DEAD cards replaced. blind and floor2 both measured exactly zero
+# on every rung and every counter, and the probes showed why: Blind Drop's
+# Target is 7 and the deck's mean Target is exactly 7.0, so the blind and
+# the informed commitment are the same number, and a floor of two at Target
+# 9 restates a Target one Assembly cannot pay. Both were free where they
+# sat, and both would have woken up if any other Target moved - a coupling,
+# not a cheap card. The Targets are unchanged: only the two clauses are.
+# V4 FILLED BOTH SLOTS WITH COSTLY CARDS AND IS OUT OF BAND: 64.48/44.19/
+# 34.31/16.00, |off| 3.50 against a 2.1 bar, finale 72.1-75.7%. The two
+# dead cards were FREE, so the deck was calibrated with two free slots in
+# it; nochip (-1.33 at Easy) and costs2 (-4.27) add rather than cancel and
+# the Easy rung was only 0.98 light to begin with. Kept for provenance.
+_V4_SUB = {"blind": "nochip", "floor2": "costs2"}
+MISSION_DECK_V4 = tuple((t, _V4_SUB.get(c, c)) for t, c in MISSION_DECK_V3)
+# V5: ONE CARD GIVES AND ONE TAKES, so the pair nets near zero and the
+# eight calibrated Targets survive. costs2 must sit on the deck's hardest
+# Target - it acts only on a failure, and at Target 9 it fires 0.129 a
+# finale against 0.028 at Target 7 - and repair is Target-insensitive, so
+# it takes the other slot. nochip measured the same at both Targets and is
+# a live card; it lost the slot to arithmetic, not to quality.
+_V5_SUB = {"blind": "repair", "floor2": "costs2"}
+MISSION_DECK_V5 = tuple((t, _V5_SUB.get(c, c)) for t, c in MISSION_DECK_V3)
 FINALE_MISSION_TARGETS = None
 
 # A TWIST PER CARD - Jon, 2026-12-18, after the Target axis was measured and
@@ -4327,7 +4376,9 @@ class Game(object):
                           "c_cap1": 0, "c_floor2": 0, "c_blind": 0,
                           "c_nopurple": 0, "c_payload": 0, "c_nothreat": 0,
                           "standing": 0,
-                          "c_noadvance": 0,
+                          "c_noadvance": 0, "c_nochip": 0,
+                          "c_costs2": 0, "c_either": 0, "c_either_t": 0,
+                          "c_repair": 0,
                           "c_reroute": 0, "c_absorb": 0, "c_delay": 0}
         left_n = sum(1 for c in deck if c)
         for card in deck:
@@ -4352,6 +4403,29 @@ class Game(object):
                 else:
                     clause = None      # nothing left to swap with
             need = base + bump
+            if clause == "repair" and FINALE_TRACK and track > 0:
+                # "Move the payload back one step." Counted only when
+                # there was a step to take back.
+                track -= 1
+                self._fin_stat["track"] = track
+                self._fin_stat["c_repair"] += 1
+            if clause == "either":
+                # "Advance the payload one step, or exhaust two dice."
+                # Pay with the dice unless the pool is thin; pay with the
+                # track only when that will not end the game outright.
+                self._fin_stat["c_either"] += 1
+                step_fatal = FINALE_TRACK and track + 1 >= FINALE_TRACK
+                if step_fatal or len(pool) > FINALE_EITHER_KEEP:
+                    for _d in range(2):
+                        if pool:
+                            spent.append(pool.pop())
+                elif FINALE_TRACK:
+                    self._fin_stat["c_either_t"] += 1
+                    track += 1
+                    self._fin_stat["track"] = track
+                    if track >= FINALE_TRACK:
+                        self._fin_stat["lost_track"] = 1
+                        return False
             if clause == "payload" and FINALE_TRACK:
                 # Pays in the OTHER budget on the way in: the step lands
                 # whatever the mission then does.
@@ -4600,6 +4674,12 @@ class Game(object):
             if got < need:
                 failed += 1
                 self._fin_stat["fails"] += 1
+                if clause == "costs2":
+                    # "A failure here costs two of your allowance." Only
+                    # acts on a failure, which is why it sits on the
+                    # deck's hardest Target: see the clause note above.
+                    failed += 1
+                    self._fin_stat["c_costs2"] += 1
                 if not funders:
                     self._fin_stat["fail_want"] += 1
                 else:
@@ -4616,8 +4696,16 @@ class Game(object):
                     bank = min(bank, FINALE_BANK_CAP)
             # 5-6. Hold the line, then recover.
             cleared_was = self._fin_stat["cleared"]
+            if clause == "nochip" and spare > 0:
+                # Counted only when there WAS spare to lose, so the rate
+                # reads as did-something: a clause that eats the surplus
+                # is worth nothing on a turn that had none, which is the
+                # whole reason it is not on the Target-9 card.
+                self._fin_stat["c_nochip"] += 1
             threats, spent, pool = self._finale_hold(
-                threats, 0 if (tw and FINALE_TWIST == "nohold") else spare,
+                threats,
+                0 if ((tw and FINALE_TWIST == "nohold")
+                      or clause == "nochip") else spare,
                 spent, pool)
             got_clear = self._fin_stat["cleared"] - cleared_was
             if FINALE_LINE_MODE == "relay":
