@@ -177,3 +177,72 @@ correctly stated.
 be "how many Assemblies to commit" at all. It may be **"is this mission worth
 attempting"** — a question the rules already price at two free failures, and
 that my player has never once been allowed to ask.
+
+---
+
+## 6. You were right to stop the cards — and the complementarity hope fails
+
+I suspended card work and measured triage. Factorial over Targets ×
+information × triage, where **cost** abandons any mission over the bar (your
+"another instruction" version, included because it is the thing to beat) and
+**state** abandons only when the failure is affordable and the defence is
+worth having this turn.
+
+| Standard | win | on purpose | accidental | aband | turn | payload | allowance left by winners |
+|---|---|---|---|---|---|---|---|
+| wide, blind, none | 39.7% | 0.00 | 1.66 | — | — | 5.5% | 0.83 |
+| wide, blind, **state** | 41.8% | 0.25 | 1.59 | 0.25 | 4.19 | 1.5% | 0.62 |
+| wide, full, none | 57.0% | 0.00 | 0.57 | — | — | 4.0% | **1.46** |
+| wide, full, **cost** | 50.8% | 1.56 | 0.46 | 1.56 | 3.69 | 0.5% | 0.15 |
+| wide, full, **state** | 57.5% | 0.52 | 0.53 | 0.52 | 4.66 | 1.3% | 1.01 |
+| wide, earned, none | 53.1% | 0.00 | 0.93 | — | — | 6.1% | 1.18 |
+| wide, earned, **state** | 54.9% | 0.44 | 0.78 | 0.44 | 4.78 | 1.9% | 0.91 |
+
+**Your premise is half right.** Winners leave **0.83–1.46 of the two failures
+unspent** — they consume half to one of them *accidentally*. Nothing was ever
+spent on purpose, which is your point, but the allowance is not idle. And the
+slack is largest (1.46) exactly where triage helps least.
+
+**The contextual rule is the only one that works, and your prediction about
+the threshold version was exact.** "Abandon any Target 8" costs **6.2 points**
+against attempting everything. The state-conditioned rule gains +0.55. **The
+gap between them is +6.72 at Standard and +2.85 at Nobulous — larger than any
+card effect in this entire exercise.** Timing confirms it: state abandons at
+turn 4.66 against cost's 3.69, so it waits to see how the finale is going.
+The mechanism is the defence — payload loss collapses 4.0% → 1.3% and threats
+cleared rise 5.46 → 6.14. Three Assemblies on the line for one turn is worth
+more than the mission they were going to lose anyway.
+
+**But G versus H answered negatively: information and triage are substitutes,
+not complements.**
+
+| triage is worth | |
+|---|---|
+| with no sight at all | **+2.07** |
+| with earned sight | +1.72 |
+| with full sight | +0.55 |
+
+Worth most where the player knows least, nothing where it knows everything.
+**Both fix the same deficiency** — committing to missions that should not be
+attempted. Sight stops it by sizing the commitment correctly; triage stops it
+by declining. So your §8 finale, where defence both prevents losses *and*
+buys intelligence *and* failures become tactical sacrifices, is two solutions
+to one problem. I think the design has to pick one, and triage is the cheaper
+pick: it needs no card at all.
+
+**Your §4 diagnostic did not clear, and I accept the formal point entirely.**
+V*(X) ≥ V*(g(X)) is right, so the reversal was always misspecification rather
+than a property of the game.
+
+| | Standard | Nobulous |
+|---|---|---|
+| coarse − full, no triage | +0.61 | +0.19 |
+| coarse − full, with triage | +0.92 | +0.13 |
+
+It does not shrink. So triage repaired a *different* hole: "never declines a
+mission" is not the same defect as "over-reacts to an extreme Target within an
+attempt". Your §5 is the right next step and I have not done it — the state
+policy here is hand-written (a bar, a reserve, an urgency test), so +0.55 is
+a heuristic's number and not a ceiling. Until the eight-assignment
+continuation-value benchmark exists, every "the player adapts it away" claim
+I make carries the caveat that one of them already had to be struck.
