@@ -84,7 +84,7 @@ instruction. And for Signal Interception the correct play is to **ignore the
 coupling the card exists to create**: committing more makes it fire twice as
 often and still wins, because the mission is worth more than the line.
 
-## 4. The sharpened question
+## 4. So I tested the question rather than asking it back
 
 Your diagnosis survives the correction: the finale's problem is that
 **defensive allocation has no second use**, so every card that makes defence
@@ -169,10 +169,11 @@ precisely a budget for doing so. So full sight makes it play *worse* on the
 extremes, and the coarse band accidentally supplies the restraint triage
 would have supplied deliberately.
 
-Which reframes your §4 point one more time. The missing decision may not be
-"how many Assemblies to commit" at all — it may be **"is this mission worth
-attempting"**, a question the rules already price at two free failures and
-my player has never been allowed to ask.
+Constraints unchanged, for anything you want to propose next: eight cards, no
+new components, mean Target near 6. Surplus mission output is discarded — now
+correctly stated.
 
-Constraints unchanged: eight cards, no new components, mean Target near 6.
-Surplus mission output is discarded — now correctly stated.
+**Which reframes your §4 point one more time.** The missing decision may not
+be "how many Assemblies to commit" at all. It may be **"is this mission worth
+attempting"** — a question the rules already price at two free failures, and
+that my player has never once been allowed to ask.
