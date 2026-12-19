@@ -922,3 +922,58 @@ HARNESS: simulation/aosdeck.py (arms uniform | targets | targets7 | deck |
 deck7 | absorb, plus a drop argument for leave-one-out), aos.MISSION_DECK_V1
 (the rejected first cut) and MISSION_DECK_V2 (the measured one), and the
 clause machinery behind FINALE_MISSION_DECK, which is None by default.
+
+
+RE-CUTTING THE MIXES AGAINST THE DESIGNED DECK - 2026-12-19
+==========================================================
+THE ANSWER IS THAT THE EXISTING MIXES STAY. Harness simulation/aosmix.py, in
+two stages because one shared stream across cells correlates them: a cheap
+sweep of all 456 legal 14-card mixes to RANK, then placement of the picks on
+seeds the pick was not made on.
+
+The sweep: 456 mixes, 40 games a Technician, one seed (1301), win rates from
+12.1% to 75.4%. 345 survive the class floor decided earlier - every rung must
+deal at least one Specialized and one Unstable. Two monotone ladders were
+built from the cells nearest each peg, Routine draining and Volatile rising
+across the rungs, and placed against the incumbent on 400 games a Technician a
+seed, two seeds:
+
+  ladder          Easy  Standard   Hard  Nobulous  |off|  on seeds
+  A (sweep pick) 70.40    48.85  34.77     14.88   1.40   457, 1699
+  B (sweep pick) 70.40    44.94  33.15     14.88   2.41   457, 1699
+  INCUMBENT      68.88    47.85  37.25     18.12   0.96   457, 1699
+  A (sweep pick) 70.06    50.00  33.38     15.02   2.09   211, 3301
+  INCUMBENT      69.15    49.58  37.00     17.65   1.05   211, 3301
+
+  incumbent mixes: (8,4,2,0) (0,6,7,1) (1,4,6,3) (0,3,4,7)
+
+THE INCUMBENT WINS ON BOTH INDEPENDENT SEED PAIRS, 0.96 and 1.05 against the
+2.1 bar, with the finale at 76.9-81.3% on every rung - inside the 75-85% band
+everywhere. The earlier deck7 reading of 1.15 was these same mixes on another
+seed pair; they were never out of band. Nothing is re-cut.
+
+AND THE SWEEP'S PICKS FAILED THE SAME WAY TWICE, WHICH IS THE LESSON. The
+sweep said (0,3,3,8) was 17.50; it placed at 14.88 and 15.02. It said
+(1,5,4,4) was 35.83; it placed at 34.77 and 33.38. The misses are 2.6-2.8
+points and they point the SAME WAY on independent seeds, so this is not
+placement noise - the sweep was wrong about those cells.
+
+WINNER'S CURSE, AND THE ARITHMETIC IS PLAIN. 240 games a mix puts the
+standard error near 2.4 points at the Nobulous end. Taking the argmin of
+|sweep - peg| over 345 candidates does not sample the cells nearest the peg;
+it samples the cells whose sweep ERROR points at the peg. With that many
+near-tied candidates the expected selection bias is about one standard error,
+and the observed bias is 2.6-2.8. The cells did not drift. They were chosen
+BECAUSE they were flattered.
+
+SO THE PROJECT RULE NEEDS ITS SECOND HALF SAID OUT LOUD. "Rank with a cheap
+sweep, never place" is in this file already. It is not enough: A RANK CHOSEN
+FROM HUNDREDS OF CELLS IS ITSELF A PLACEMENT, and the cheap sweep cannot be
+trusted even for the rank when the selection is that wide. Either place every
+serious candidate, or narrow the field on something other than the number
+being optimised.
+
+Shape is not used for any of this. The incumbent read 3.80 and 4.88 on the two
+pairs while no rung moved more than 1.7, which is the per-rung-noise
+amplification already recorded against shape - these comparisons rest on the
+per-rung offsets.

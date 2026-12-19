@@ -1,3 +1,33 @@
+2026-12-19  THE MIXES WERE RE-CUT AND THE ANSWER IS THAT THEY STAY
+  simulation/aosmix.py swept all 456 legal 14-card mixes to RANK, then placed
+  the picks on seeds the pick was not made on.  345 survive the class floor -
+  every rung deals at least one Specialized and one Unstable.  Two monotone
+  ladders were built from the cells nearest each peg and placed against the
+  incumbent.
+  THE INCUMBENT WINS ON BOTH INDEPENDENT SEED PAIRS: |off| 0.96 and 1.05
+  against the 2.1 bar, with the finale at 76.9-81.3% on every rung, inside the
+  75-85% band everywhere.  The sweep's best ladders read 1.40 and 2.41, and
+  the better of them read 2.09 on the second pair.  The earlier deck7 figure of
+  1.15 was these same mixes on another seed pair; they were never out of band.
+  (8,4,2,0) (0,6,7,1) (1,4,6,3) (0,3,4,7) STAY.
+  AND THE SWEEP'S PICKS FAILED THE SAME WAY TWICE.  It said (0,3,3,8) was
+  17.50 and it placed at 14.88 and 15.02; it said (1,5,4,4) was 35.83 and it
+  placed at 34.77 and 33.38.  Misses of 2.6 to 2.8 points pointing the SAME
+  way on independent seeds are not placement noise - the sweep was wrong about
+  those cells.
+  WINNER'S CURSE, AND THE ARITHMETIC IS PLAIN.  240 games a mix puts the
+  standard error near 2.4 points at the Nobulous end.  The argmin of
+  |sweep - peg| over 345 candidates does not sample the cells nearest the peg;
+  it samples the cells whose sweep ERROR points at the peg, and with that many
+  near-tied candidates the expected bias is about one standard error.  Observed
+  2.6 to 2.8.  The cells did not drift - they were chosen BECAUSE they were
+  flattered.
+  SO THE PROJECT RULE NEEDS ITS SECOND HALF SAID OUT LOUD: "rank with a cheap
+  sweep, never place" is not enough, because A RANK CHOSEN FROM HUNDREDS OF
+  CELLS IS ITSELF A PLACEMENT.  Either place every serious candidate, or
+  narrow the field on something other than the number being optimised.
+  No card, rule, target, mix or ladder changed in any of the four games.
+
 2026-12-19  THE EIGHT MISSION CARDS, DESIGNED AND MEASURED - AND THE TARGET
             IS THE CARD
   Still nothing printed; rules/aos.html untouched.  Eight cards designed

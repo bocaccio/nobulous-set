@@ -1,85 +1,80 @@
-"""What win rate does each AoS deck mix produce?
+"""Re-cut the four AoS mixes against the DESIGNED mission deck.
 
-    python aosmix.py            # 900 games per Technician per mix
-
-Difficulty in AoS is the mix of the FOUR Program decks - (Routine,
-Specialized, Unstable, Volatile) - summing to the 10 Programs you cycle.
-Each deck holds 8 cards, so any split of 10 with no part above 8 is legal.
-
-BOTH NUMBERS WERE WRONG HERE UNTIL 2026-11-25. This still enumerated splits
-of 8 across three decks a fortnight after the deck grew to ten and a fourth
-class was printed, so every mix it offered was one the model cannot deal and
-CURRENT below matched nothing - the one script whose whole job is comparing
-mixes had stopped being able to name the shipped ladder at all. It is fixed
-rather than retired because its question is still a good one, but the sweep
-that chose the current rungs is simulation/aosvol.py, which groups the space
-by Volatile count and scores each cell against both the published ladder and
-BAT's peg. Prefer that one for a retune; this is the flat table.
-
-Every mix is reported as the mean of the six Technicians, the way table.py
-reports the ladder, so the numbers are directly comparable to RESULTS.txt.
+Two stages, because one shared random stream across cells correlates them:
+  sweep  - cheap, one seed, ranks all 456 legal 14-card mixes
+  place  - the four picked, on seeds the pick was NOT made on
+Never place from the sweep's own numbers.
 """
-import statistics
-import sys
+import os, random, sys
+sys.path.insert(0, r"C:\Users\weeks\Documents\BoardGame\20 Strong\NobulousSet_repo\simulation")
+import aos, peg
 
-import aos
-
-# ONE OWNER: the ladder is aos.LEVELS, never a copy. This dict was written by
-# hand and still read Easy 5/3/0, Standard 4/3/1 after the 2026-11-03 retune
-# moved every rung - so the one script whose entire job is comparing mixes was
-# labelling them a rung wrong, and the 2026-11-05 re-pitch would have left it
-# two rungs wrong. Derived, it cannot drift.
-CURRENT = {mix: name for name, mix in aos.LEVELS.items()}
+MIXES = [(r, s, u, v) for r in range(9) for s in range(9)
+         for u in range(9) for v in range(9) if r + s + u + v == 14]
 
 
-def mixes():
-    """Every legal split of 10 across the four decks, hardest-last.
-
-    No part above 8, because 8 is what each class prints - a split that
-    asks for 9 Unstable is a deal nobody can make.
-    """
-    out = []
-    for v in range(0, 9):
-        for u in range(0, 9):
-            for s in range(0, 9):
-                r = 10 - v - u - s
-                if 0 <= r <= 8:
-                    out.append((r, s, u, v))
-    # Volatile is the hardest class and Unstable the next, so order by
-    # those two, then Specialized. NOT A DIFFICULTY ORDER, only a reading
-    # order: Specialized carries two required-colour dots where the other
-    # three carry one, so it is the harder card on colour supply and the
-    # easier one on Targets, and the two cross over. See the note on
-    # aos.LEVELS, and aosvol.txt for where it turns round.
-    return sorted(out, key=lambda m: (m[3], m[2], m[1]))
+def configure():
+    aos.three_element_hard()
+    aos.three_element_spec(dots=None)
+    for k, v in dict(
+            DECK_CLOCK=True, INSTALL_BARS=("clean", "clean"),
+            CF_SETS_ASIDE=True, OVERHEAT_RETRY=True, OVERHEAT_ON_FLIP=False,
+            OVERHEAT_SUPPLY=-1, START_HP=2, FINALE_MODE="missions",
+            FINALE_ALLOWANCE=2, FINALE_THREATS=True,
+            FINALE_MISSION_FUND="all", FINALE_THREAT_RATE=1,
+            FINALE_THREAT_CLEAR=3, FINALE_THREAT_BITE=1,
+            FINALE_THREAT_RECOVERY=2, FINALE_THREAT_FUSE=2,
+            FINALE_THREAT_CHIP=True, FINALE_THREAT_HP=0,
+            FINALE_MISSION_TARGET=6, FINALE_TRACK=4,
+            FINALE_COMMIT_MARGIN=0.5,
+            FINALE_MISSION_TARGETS=None,
+            FINALE_MISSION_DECK=aos.MISSION_DECK_V2).items():
+        setattr(aos, k, v)
 
 
-def winrate(mix, games):
-    aos.LEVELS["_probe"] = mix
-    try:
-        return 100 * statistics.mean(
-            aos.run("_probe", games, tech=t) for t in aos.TECHS)
-    finally:
-        del aos.LEVELS["_probe"]
-
-
-def main(games=900):
-    print("AoS deck mixes, mean of the six Technicians, %d games each." % games)
-    print("(Routine, Specialized, Unstable, Volatile); each deck holds 8.")
-    print()
-    print("%-18s %8s   %s" % ("mix", "win", "currently"))
-    print("-" * 46)
-    for m in mixes():
-        # THE SKIP IS ON THE TWO HARD CLASSES TOGETHER, not on Unstable
-        # alone. It used to read "if m[2] > 6", which with Volatile in the
-        # tuple would have printed every one of the hardest cells and cut
-        # mild ones instead.
-        if m[2] + m[3] > 8:
-            continue                     # beyond anything playable
-        w = winrate(m, games)
-        print("%-18s %7.1f%%   %s"
-              % ("%d / %d / %d / %d" % m, w, CURRENT.get(m, "")), flush=True)
+def measure(mix, games, seeds):
+    wins = n = 0
+    fin_n = fin_w = 0
+    for sd in seeds:
+        for ti, t in enumerate(aos.TECHS):
+            for i in range(games):
+                rng = random.Random((sd * 97 + ti) * 100003 + i)
+                g = aos.Game("Specialized", rng, "none",
+                             composition=mix, tech=t)
+                w = g.play()
+                n += 1
+                wins += bool(w)
+                if getattr(g, "_fin_stat", None):
+                    fin_n += 1
+                    fin_w += bool(w)
+    return (100.0 * wins / n, 100.0 * fin_w / max(1, fin_n), fin_n)
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 900)
+    configure()
+    mode = sys.argv[1]
+    if mode == "sweep":
+        shard, nshard = int(sys.argv[2]), int(sys.argv[3])
+        games = int(sys.argv[4]) if len(sys.argv) > 4 else 40
+        for k, mix in enumerate(MIXES):
+            if k % nshard != shard:
+                continue
+            w, f, _n = measure(mix, games, (1301,))
+            print("%d %d %d %d  %.2f  %.2f" % (mix + (w, f)), flush=True)
+    else:
+        games = int(sys.argv[2]) if len(sys.argv) > 2 else 400
+        sds = tuple(int(x) for x in sys.argv[3].split(","))
+        picks = [tuple(int(x) for x in a.split(",")) for a in sys.argv[4:]]
+        names = ["Easy", "Standard", "Hard", "Nobulous"]
+        figs = []
+        print("PLACEMENT - %d games a Technician a seed, seeds %s"
+              % (games, sds))
+        print("  rung        mix            win   finale     peg    off")
+        for nm, mix, pg in zip(names, picks, peg.house_tuple()):
+            w, f, n = measure(mix, games, sds)
+            figs.append(w)
+            print("  %-10s %-12s %6.2f  %6.2f  %6.2f  %+5.2f"
+                  % (nm, str(mix), w, f, pg, w - pg))
+        off = peg.off(tuple(figs))
+        print("  |off| mean  %.2f   shape %.2f"
+              % (sum(abs(x) for x in off) / 4.0, peg.shape_error(tuple(figs))))

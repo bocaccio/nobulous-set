@@ -2665,3 +2665,45 @@ jobs that feel different — and tune the ladder with the Targets alone. That
 is `perception-over-precision` arriving where it predicted, and it is a
 better outcome than clauses that mattered, because flavour and balance stop
 competing for the same knob.
+
+---
+
+## Re-cutting the mixes — 2026-12-19, and they do not need re-cutting
+
+Two stages, per the project's own rule: a cheap sweep of all **456** legal
+14-card mixes to rank, then placement on seeds the pick was not made on.
+345 survive the class floor — every rung deals at least one Specialized and
+one Unstable. Harness `simulation/aosmix.py`.
+
+| ladder | Easy | Standard | Hard | Nobulous | &#124;off&#124; | seeds |
+|---|---|---|---|---|---|---|
+| A, from the sweep | 70.40 | 48.85 | 34.77 | 14.88 | 1.40 | 457, 1699 |
+| B, from the sweep | 70.40 | 44.94 | 33.15 | 14.88 | 2.41 | 457, 1699 |
+| **the incumbent** | 68.88 | 47.85 | 37.25 | 18.12 | **0.96** | 457, 1699 |
+| A, from the sweep | 70.06 | 50.00 | 33.38 | 15.02 | 2.09 | 211, 3301 |
+| **the incumbent** | 69.15 | 49.58 | 37.00 | 17.65 | **1.05** | 211, 3301 |
+
+**The incumbent wins on both independent seed pairs** — 0.96 and 1.05 against
+the 2.1 bar, finale 76.9–81.3% on every rung, inside the band everywhere. The
+earlier `deck7` reading of 1.15 was these same mixes on another seed pair.
+**Nothing is re-cut.**
+
+### The sweep's picks failed the same way twice, and that is the finding
+
+It said `(0,3,3,8)` was 17.50; it placed at 14.88 and 15.02. It said
+`(1,5,4,4)` was 35.83; it placed at 34.77 and 33.38. The misses are 2.6–2.8
+points and they point the **same way** on independent seeds, so this is not
+placement noise — the sweep was wrong about those cells.
+
+**Winner's curse, and the arithmetic is plain.** 240 games a mix puts the
+standard error near 2.4 points at the Nobulous end. Taking the argmin of
+|sweep − peg| over 345 candidates does not sample the cells nearest the peg;
+it samples the cells whose sweep *error* points at the peg. With that many
+near-tied candidates the expected selection bias is about one standard error,
+and the observed bias is 2.6–2.8. **The cells did not drift. They were chosen
+because they were flattered.**
+
+So the rule in this project needs its second half said out loud. "Rank with a
+cheap sweep, never place" is not enough: **a rank chosen from hundreds of
+cells is itself a placement.** Either place every serious candidate, or narrow
+the field on something other than the number being optimised.
