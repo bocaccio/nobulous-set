@@ -734,6 +734,11 @@ FINALE_MISSION_DECK = None
 #   nopurple  no purple die may be placed on a funding Assembly
 #   payload   advance the payload one step on reveal
 #   nothreat  no threat arrives this turn
+#   noadvance standing threats do not advance this turn. The MIRROR of
+#             nothreat, and NOT its twin: nothreat removes one activation
+#             two turns out, while this one guarantees none THIS turn and
+#             pushes every standing fuse back - so it can prevent several
+#             at once, or push one past the end of the finale.
 #   reroute   on failure, the payload may take the hit instead
 #   absorb    reroute INVERTED: a failure may be recorded in place of a
 #             payload step. Written after reroute measured 0.001 firings a
@@ -741,8 +746,8 @@ FINALE_MISSION_DECK = None
 #             and at these dials that is the allowance, not the track.
 #   delay     set aside on reveal; resolved after the last mission
 FINALE_MISSION_CLAUSES = (None, "cap1", "floor2", "blind", "nopurple",
-                          "payload", "nothreat", "reroute", "absorb",
-                          "delay")
+                          "payload", "nothreat", "noadvance", "reroute",
+                          "absorb", "delay")
 # THE FIRST CUT, mean 6, MEASURED AND REJECTED: it reads +9.4/+7.8/+6.8/+2.4
 # against the peg. A spread around mean 6 is NOT the difficulty of a flat 6 -
 # a policy that reads the Target banks the cheap missions - so the mean has
@@ -756,6 +761,14 @@ MISSION_DECK_V1 = ((6, "cap1"), (8, "floor2"), (6, "blind"),
 # about -1.3 net on top of that and no single one is worth 0.5, so they are
 # chosen for how the cards READ, not to tune the ladder.
 MISSION_DECK_V2 = tuple((t + 1, c) for t, c in MISSION_DECK_V1)
+# THE PRINTED DECK: V2 with Emergency Reroute (reroute, Target 8) replaced
+# by Hard Shoulder (noadvance) at the same Target. Reroute was cut because
+# it fired 0.001 times a finale - a conditional clause on a DEALT card has
+# no moment to wait for - and this is the unconditional card that took its
+# slot. Only the clause changed, so every Target figure measured through
+# V2 stands.
+MISSION_DECK_V3 = tuple((t, ("noadvance" if c == "reroute" else c))
+                        for t, c in MISSION_DECK_V2)
 FINALE_MISSION_TARGETS = None
 
 # A TWIST PER CARD - Jon, 2026-12-18, after the Target axis was measured and
@@ -4313,6 +4326,8 @@ class Game(object):
                           "dots_asked": 0, "fired": 0,
                           "c_cap1": 0, "c_floor2": 0, "c_blind": 0,
                           "c_nopurple": 0, "c_payload": 0, "c_nothreat": 0,
+                          "standing": 0,
+                          "c_noadvance": 0,
                           "c_reroute": 0, "c_absorb": 0, "c_delay": 0}
         left_n = sum(1 for c in deck if c)
         for card in deck:
@@ -4375,11 +4390,26 @@ class Game(object):
                 track = max(0, track - FINALE_REPAIR_STEPS)
                 self._fin_stat["track"] = track
             # 1. STANDING threats advance; the arrival below does not.
-            for t in threats:
-                t[0] += 1
-            if tw and FINALE_TWIST == "surge":
+            # "standing" is the denominator Hard Shoulder is really drawn
+            # against: a clause that holds standing threats can only act on
+            # a turn that HAS one, and at these dials chipping clears them
+            # often enough that many turns do not.
+            if threats:
+                self._fin_stat["standing"] += 1
+            if clause == "noadvance" and threats:
+                # "Hard Shoulder": standing threats do not advance this
+                # turn. Counted only when a threat was standing to hold,
+                # so the firing rate reads as "did something" and not as
+                # "was drawn" - the two differ here, which is the whole
+                # reason reroute was cut. A surge is advancement too, so
+                # it is held with the rest.
+                self._fin_stat["c_noadvance"] += 1
+            else:
                 for t in threats:
                     t[0] += 1
+                if tw and FINALE_TWIST == "surge":
+                    for t in threats:
+                        t[0] += 1
             # Rapid Approach spends BEFORE threats advance, which against
             # this turn order is worth exactly one more turn on the fuse:
             # the output lands while the warning is still a warning.

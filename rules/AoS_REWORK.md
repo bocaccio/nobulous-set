@@ -2707,3 +2707,80 @@ So the rule in this project needs its second half said out loud. "Rank with a
 cheap sweep, never place" is not enough: **a rank chosen from hundreds of
 cells is itself a placement.** Either place every serious candidate, or narrow
 the field on something other than the number being optimised.
+
+## Hard Shoulder, measured — and the clause set with it — 2026-12-19
+
+*Hard Shoulder* was the one mission clause chosen rather than measured, and
+the reason given for keeping it that way was wrong. It is implemented as
+`noadvance`: standing threats do not advance on the turn it is revealed.
+`MISSION_DECK_V3` is the printed deck.
+
+| arm | Easy | Standard | Hard | Nobulous | \|off\| | finale |
+|---|---|---|---|---|---|---|
+| targets7, no clauses | 71.52 | 48.19 | 37.19 | 17.48 | 0.46 | 78.8–84.0 |
+| deck7, dead reroute in the slot | 68.46 | 47.31 | 36.54 | 16.77 | 1.15 | 75.6–80.4 |
+| **deck8, Hard Shoulder** | **70.02** | **48.60** | **37.42** | **17.31** | **0.77** | 78.0–82.2 |
+
+**The card is what puts the printed deck on the peg.** With the dead
+Emergency Reroute in the slot Easy sat 2.54 light; with *Hard Shoulder* it
+sits 0.98.
+
+Leave-one-out over all eight clauses, off `deck8`. Positive means the clause
+**helps** the player.
+
+| clause | card | Easy | Standard | Hard | Nobulous |
+|---|---|---|---|---|---|
+| `cap1` | Precision Extraction | +11.14 | +8.29 | +6.27 | +2.79 |
+| `nothreat` | Open Ground | +8.08 | +5.41 | +4.73 | +1.96 |
+| `noadvance` | **Hard Shoulder** | **+1.71** | **+1.43** | **+0.92** | **+0.60** |
+| `blind` | Blind Drop | 0.00 | 0.00 | 0.00 | 0.00 |
+| `floor2` | Forced Entry | 0.00 | 0.00 | 0.00 | 0.00 |
+| `nopurple` | Sealed Corridor | −2.21 | −0.86 | −1.33 | −0.36 |
+| `delay` | The Long Haul | −3.06 | −1.73 | −1.20 | −0.19 |
+| `payload` | Dead Weight | −7.13 | −4.92 | −3.77 | −1.79 |
+| | **sum** | +8.53 | +7.62 | +5.62 | +3.01 |
+| | **net, deck8 − targets7** | −1.50 | +0.41 | +0.23 | −0.17 |
+
+**The clauses are not "close to free" — they cancel.** The net is small; no
+single clause is. The leave-one-out sum (+8.53 at Easy) does not reconcile
+with the net (−1.50), a ten-point interaction, because every clause touching
+the payload track or the die pool competes with the rest for one budget. The
+earlier claim that "no single one is worth 0.5" came from a partial
+leave-one-out in which only `cap1`, `floor2` and `absorb` had been dropped —
+and two of those three are the free ones. Corrected in the draft rulebook.
+
+**It is not *Open Ground*'s twin.** Three to five times apart, and the split
+is in the loss condition: drop *Open Ground* and the share of finales lost to
+the payload goes 12.4 → 22.3; drop *Hard Shoulder* and it goes 12.4 → 14.6.
+Removing an activation and deferring one are different purchases.
+
+**Unconditional in text, conditional on the board.** It fires 0.372 times a
+finale against ~0.877 for every other clause — it acts on 42% of the turns it
+is drawn, because only 51% of finale turns have a standing threat to hold
+(the new `stand%` column; spare successes clear threats faster than `RATE=1`
+supplies them). The softer form of what killed Emergency Reroute. Counted as
+"a threat was standing", not "the card was drawn", per
+*zero-means-did-not-act*; confirmed from inside the table, since on the
+`drop=nothreat` arm, where more threats stand, it fires 0.470.
+
+**Two cards are worth exactly nothing, for two explained reasons.** `blind`
+and `floor2` reproduced the base to every digit on all four rungs and on
+`fails`, `track`, `lost%` and `stand%` too — the signature of a no-op, not of
+a cheap card. Probed by moving each card to Target 4 (`deck8@<clause>:<n>`):
+`blind` then costs −6.20/−4.13/−3.28/−1.58 and `floor2` −3.75/−2.87/−1.79/−1.02.
+Both are live. They are free *where they sit*: **Blind Drop's Target is 7 and
+the deck's mean Target is exactly 7.0**, so the blind and the informed
+commitment are the same number — a cross-card coupling that breaks the moment
+any other Target changes — and Forced Entry asks for two Assemblies at a
+Target one Assembly cannot pay, so the policy already sends two.
+
+**Read `cap1`'s +11.14 as a policy artifact.** The commit heuristic
+over-funds — today's eight-assignment benchmark put a rollout policy +3.30
+ahead of it at Standard — and *Precision Extraction* forbids exactly that.
+Drop it and failed missions fall (1.00 → 0.57) while lost-to-payload rises
+(12.4 → 29.1) and standing threats rise (51.0 → 61.6): the dice spent
+over-funding a mission are dice not chipping a threat. `nothreat` and
+`noadvance` are board-state, not policy, and are safe to read.
+
+Nothing changed. `deck8` is at |off| 0.77 against the 2.1 bar with the finale
+in band on every rung. Workings in `simulation/aosprereq.txt`.

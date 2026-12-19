@@ -1,3 +1,20 @@
+2026-12-19  AoS mission finale: Hard Shoulder measured, and the clause set
+            re-measured with it. Hard Shoulder (noadvance - standing threats
+            do not advance this turn) is worth +1.71/+1.43/+0.92/+0.60 and
+            is what puts the printed deck on the peg: |off| 0.77 against
+            1.15 with the dead Emergency Reroute in its slot. It is NOT Open
+            Ground's twin, which is what had been assumed - Open Ground is
+            worth +8.08/+5.41/+4.73/+1.96, three to five times as much,
+            because removing an arrival kills an activation while holding
+            the fuses only defers one. Corrected two claims in the draft
+            rulebook: the complications are not individually close to free
+            (they run -7.13 to +11.14 at Easy and merely cancel), and Blind
+            Drop and Forced Entry are worth exactly zero - probed and shown
+            to be live mechanics that are free only at their printed
+            Targets, Blind Drop because its Target equals the deck's mean
+            exactly. No card text, Target, mix or ladder changed in any
+            family; every dial added defaults off.
+
 2026-12-19  THE MIXES WERE RE-CUT AND THE ANSWER IS THAT THEY STAY
   simulation/aosmix.py swept all 456 legal 14-card mixes to RANK, then placed
   the picks on seeds the pick was not made on.  345 survive the class floor -

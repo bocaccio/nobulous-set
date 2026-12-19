@@ -6,6 +6,11 @@ Three arms, nested so each adds one thing:
   B  targets   the deck's eight Targets       - spread only
   C  deck      Targets AND clauses            - the designed deck
 C - B is what the printed text buys. B - A is already known to be large.
+
+deck7/targets7 are the same arms with every Target raised by one, which is
+the cut that landed; deck8 is deck7 with Hard Shoulder in Emergency
+Reroute's slot, i.e. the deck the draft rulebook prints. Pass a clause as
+argv[3] for a leave-one-out against whichever arm you named.
 """
 import os, random, sys
 sys.path.insert(0, r"C:\Users\weeks\Documents\BoardGame\20 Strong\NobulousSet_repo\simulation")
@@ -35,21 +40,43 @@ def configure():
 
 
 def arm(name, drop=None):
-    """Set the deck dials for one arm. drop=<clause> blanks that one card."""
+    """Set the deck dials for one arm. drop=<clause> blanks that one card.
+
+    drop reaches EVERY deck arm, not just the mean-6 one: the leave-one-out
+    for Hard Shoulder has to come off deck8, because that is the deck the
+    card is actually printed in.
+    """
     aos.FINALE_MISSION_DECK = None
     aos.FINALE_MISSION_TARGETS = None
     if name == "targets":
         aos.FINALE_MISSION_TARGETS = TARGETS
     elif name == "targets7":
         aos.FINALE_MISSION_TARGETS = tuple(t + 1 for t in TARGETS)
-    elif name == "deck7":
-        aos.FINALE_MISSION_DECK = tuple((t + 1, c) for t, c in DECK)
-    elif name in ("deck", "absorb"):
+    elif name in ("deck", "deck7", "absorb") or name.startswith("deck8"):
         d = DECK
+        if name.startswith("deck7") or name.startswith("deck8"):
+            d = tuple((t + 1, c) for t, c in d)
+        if name.startswith("deck8"):
+            # the printed deck: Hard Shoulder in Emergency Reroute's slot
+            d = tuple((t, ("noadvance" if c == "reroute" else c))
+                      for t, c in d)
+            if name == "deck8":
+                assert d == aos.MISSION_DECK_V3, d
         if name == "absorb":
             d = tuple((t, ("absorb" if c == "reroute" else c))
                       for t, c in d)
+        if name.startswith("deck8@"):
+            # retarget:<clause>:<Target> - move ONE card's Target and leave
+            # the rest alone. This is how a no-op clause is told apart from
+            # an unimplemented one: blind and floor2 both reproduce the base
+            # deck to every digit, and a predicate that cannot distinguish
+            # "did nothing here" from "does nothing ever" is the predicate
+            # this project keeps being burned by. Move the card off the
+            # coincidence and the clause has to either bite or be dead.
+            _c, _t = name.split("@")[1].split(":")
+            d = tuple(((int(_t) if c == _c else t), c) for t, c in d)
         if drop is not None:
+            assert any(c == drop for _t, c in d), "no %s in this deck" % drop
             d = tuple((t, (None if c == drop else c)) for t, c in d)
         aos.FINALE_MISSION_DECK = d
 
@@ -62,6 +89,7 @@ def run(name, games, seeds, drop=None):
         wins = n = 0
         fin_n = fin_w = 0
         fails = track = comm = 0.0
+        lost = stand = turns = 0.0
         for sd in seeds:
             for ti, t in enumerate(aos.TECHS):
                 for i in range(games):
@@ -78,12 +106,16 @@ def run(name, games, seeds, drop=None):
                         fails += st["fails"]
                         track += st["track"]
                         comm += st["committed"]
+                        lost += st["lost_track"]
+                        stand += st["standing"]
+                        turns += st["turns"]
                         for k, v in st.items():
                             if k.startswith("c_"):
                                 fired[k] = fired.get(k, 0) + v
         out[rung] = (100.0 * wins / n, 100.0 * fin_w / max(1, fin_n),
                      fails / max(1, fin_n), track / max(1, fin_n),
-                     comm / max(1, fin_n), fin_n)
+                     100.0 * lost / max(1, fin_n),
+                     100.0 * stand / max(1.0, turns), fin_n)
     return out, fired
 
 
@@ -94,12 +126,12 @@ if __name__ == "__main__":
     res, fired = run(what, games, (61, 907), drop)
     print("ARM %s  games=%d a Technician a seed%s"
           % (what, games, "  drop=%s" % drop if drop else ""))
-    print("  rung        win   finale  fails  track  commit    n")
-    for rung, (w, f, fl, tr, cm, n) in res.items():
-        print("  %-10s %6.2f  %6.2f  %5.2f  %5.2f  %6.2f  %5d"
-              % (rung, w, f, fl, tr, cm, n))
+    print("  rung        win   finale  fails  track  lost%  stand%     n")
+    for rung, (w, f, fl, tr, lo, sd, n) in res.items():
+        print("  %-10s %6.2f  %6.2f  %5.2f  %5.2f  %5.1f  %5.1f  %5d"
+              % (rung, w, f, fl, tr, lo, sd, n))
     if fired:
         print("  clause firings a finale:")
-        tot = sum(res[r][5] for r in res)
+        tot = sum(res[r][6] for r in res)
         for k in sorted(fired):
             print("    %-12s %6.3f" % (k[2:], fired[k] / max(1, tot)))

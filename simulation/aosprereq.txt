@@ -977,3 +977,129 @@ Shape is not used for any of this. The incumbent read 3.80 and 4.88 on the two
 pairs while no rung moved more than 1.7, which is the per-rung-noise
 amplification already recorded against shape - these comparisons rest on the
 per-rung offsets.
+
+================================================================
+HARD SHOULDER, MEASURED - AND THE WHOLE CLAUSE SET WITH IT
+2026-12-19
+================================================================
+
+Hard Shoulder was the one mission clause chosen rather than measured. It
+took Emergency Reroute's slot (Target 8) after reroute measured 0.001
+firings a finale, and the draft rulebook justified keeping it unmeasured
+on the grounds that it is "a second threat card; the set already treats
+two threat cards that measure identically as a deliberate pair."
+
+THAT JUSTIFICATION WAS WRONG. The two are priced an order apart.
+
+Implemented as clause "noadvance" in aos.py: standing threats do not
+advance on the turn the card is revealed. It is the MIRROR of nothreat,
+not its twin - nothreat stops an arrival, which removes an activation two
+turns out for good; noadvance holds every standing fuse, which guarantees
+no activation THIS turn and defers the rest. MISSION_DECK_V3 is the
+printed deck: V2 with noadvance in reroute's slot, Target unchanged.
+
+Harness: simulation/aosdeck.py, arm "deck8"; 400 games a Technician a
+seed, seeds (61, 907), 6 Technicians, so 4087/2888/2227/1065 finales a
+rung. Peg 71.0/48.1/36.2/17.7.
+
+ARM                      Easy    Std    Hard    Nob   |off|  finale
+  targets7 (no clauses) 71.52  48.19  37.19  17.48   0.455  78.8-84.0
+  deck7 (reroute, dead) 68.46  47.31  36.54  16.77   1.150  75.6-80.4
+  deck8 (Hard Shoulder) 70.02  48.60  37.42  17.31   0.773  78.0-82.2
+
+So the card is what brings the printed deck onto the peg. With the dead
+reroute in the slot Easy sat 2.54 light; with Hard Shoulder it sits 0.98.
+
+LEAVE-ONE-OUT, all eight clauses, off arm deck8. The figure is
+base MINUS dropped, so POSITIVE = the clause helps the player.
+
+  clause     card                 Easy     Std    Hard     Nob
+  cap1       Precision Extr.    +11.14   +8.29   +6.27   +2.79
+  nothreat   Open Ground         +8.08   +5.41   +4.73   +1.96
+  noadvance  HARD SHOULDER       +1.71   +1.43   +0.92   +0.60
+  blind      Blind Drop           0.00    0.00    0.00    0.00
+  floor2     Forced Entry         0.00    0.00    0.00    0.00
+  nopurple   Sealed Corridor     -2.21   -0.86   -1.33   -0.36
+  delay      The Long Haul       -3.06   -1.73   -1.20   -0.19
+  payload    Dead Weight         -7.13   -4.92   -3.77   -1.79
+  ---------------------------------------------------------------
+  sum                            +8.53   +7.62   +5.62   +3.01
+  net, deck8 - targets7          -1.50   +0.41   +0.23   -0.17
+
+FIRST FINDING: THE CLAUSES ARE NOT "CLOSE TO FREE". THEY CANCEL.
+The net is small - that part of the earlier write-up stands - but no
+single clause is. They run from -7.13 to +11.14 at Easy. And the
+leave-one-out SUM (+8.53) does not reconcile with the net (-1.50): a ten
+point interaction, because every clause that touches the payload track or
+the die pool is competing with the others for one budget. The earlier
+claim that "no single one is worth 0.5" came from a partial leave-one-out
+- only cap1, floor2 and absorb had ever been dropped, and two of those
+three happen to be the free ones. Corrected in the draft rulebook.
+
+SECOND FINDING: HARD SHOULDER IS NOT OPEN GROUND'S TWIN.
++1.71/+1.43/+0.92/+0.60 against +8.08/+5.41/+4.73/+1.96 - three to five
+times. The split is visible in the loss condition, which is why the new
+lost%/stand% columns were added to the harness:
+
+  arm                      lost-to-payload %       standing-threat %
+  deck8                 12.4 12.5 13.6 13.3     51.0 51.4 52.1 51.3
+  deck8 drop=noadvance  14.6 14.9 15.3 16.3     50.5 50.6 51.3 50.7
+  deck8 drop=nothreat   22.3 22.1 24.1 22.7     60.2 60.3 61.0 60.0
+
+Take Open Ground out and the share of finales lost to the payload nearly
+doubles. Take Hard Shoulder out and it moves two points. Removing an
+activation and deferring one are not the same purchase.
+
+THIRD FINDING: HARD SHOULDER IS UNCONDITIONAL IN TEXT, CONDITIONAL ON THE
+BOARD. It fires 0.372 times a finale against ~0.877 for every other
+clause - it acts on 42% of the turns it is drawn. A clause that holds
+STANDING threats needs one standing, and the new "stand%" column says
+only 51% of finale turns have one: at CLEAR=3 with CHIP on, spare
+successes clear threats faster than RATE=1 supplies them. This is the
+softer form of what killed Emergency Reroute. It was counted deliberately
+as "a threat was standing to hold", not as "the card was drawn", so the
+rate reads as did-something; see zero-means-did-not-act.
+Confirmation from inside the same table: on the drop=nothreat arm, where
+more threats stand, noadvance fires 0.470 rather than 0.372.
+
+FOURTH FINDING: TWO CARDS ARE WORTH EXACTLY ZERO, FOR TWO DIFFERENT AND
+FULLY EXPLAINED REASONS. blind and floor2 reproduced the base deck to
+every digit on all four rungs, and on fails, track, lost% and stand% too.
+Byte-identical output is the signature of a no-op, not of a cheap card, so
+both were probed by MOVING the card to Target 4 and leaving the deck
+otherwise alone (arm "deck8@<clause>:<target>"):
+
+  probe                   on      off     clause is worth
+  blind at Target 4    70.40   76.60     -6.20/-4.13/-3.28/-1.58
+  floor2 at Target 4   73.42   77.17     -3.75/-2.87/-1.79/-1.02
+
+Both are live mechanics. They are free WHERE THEY SIT:
+
+ - Blind Drop's Target is 7 and the deck's mean Target is exactly 7.0
+   (56/8). The blind commitment is sized against the deck mean, so for
+   this one card the blind and the informed commitment are the same
+   number. THIS IS A CROSS-CARD COUPLING: change any other card's Target
+   and the mean moves off 7, and Blind Drop stops being free.
+ - Forced Entry asks for two Assemblies at Target 9, where want is about
+   9.5 and one Assembly cannot pay it, so the policy already sends two.
+   A commit floor is a restatement of its own Target - already on record,
+   now with the probe that proves the floor is implemented at all.
+
+THE cap1 CAVEAT - READ +11.14 AS A POLICY ARTIFACT, NOT AS THE CARD.
+Precision Extraction forbids over-funding one mission, and the commit
+heuristic over-funds: the eight-assignment benchmark run earlier today
+put a rollout policy 3.30 points ahead of the dial at Standard. The
+mechanism is in the table. Drop cap1 and failed missions go DOWN, 1.00 to
+0.57 - the player succeeds at more missions - while lost-to-payload goes
+UP, 12.4 to 29.1, and standing threats rise 51.0 to 61.6. The dice spent
+over-funding a mission are dice not chipping a threat. So cap1 is worth
+eleven points to a player who over-commits and much less to one who does
+not, and its figure should not be read as the card's worth to a human.
+nothreat and noadvance are board-state, not policy, and are safe to read.
+
+NOTHING CHANGED. deck8 is at |off| 0.773 against the 2.1 bar with the
+finale at 78.0-82.2% on every rung, inside the 75-85% band. No card text,
+Target, mix or ladder was touched in any family. The dials added
+(noadvance, MISSION_DECK_V3, the standing counter) all default off or
+inert; aos.run('Standard', 3000, seed=20, tech='architect') returns
+0.5273333333333333 unchanged.
