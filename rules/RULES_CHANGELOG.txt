@@ -1,3 +1,34 @@
+2026-12-19  A DRAFT RULEBOOK FOR THE MISSION FINALE - STILL NOTHING PRINTED
+  rules/aos_mission_draft.html, rendered to AoS_Rulebook_MISSION_DRAFT.pdf,
+  writes the reworked finale out as rules prose so it can be read as a player
+  would read it rather than as a design argument.  rules/aos.html is UNTOUCHED
+  and remains the rules of the game.
+  IT IS INVISIBLE TO EVERY BUILD AND CHECK, by name.  rules/build.py keys off
+  a BOOKS dict and check_app_sync.py names rules/aos.html, nap.html, bat.html
+  and nrj.html literally, so neither globs the directory and neither sees a
+  fifth file.  That is deliberate: a draft that described a game the cards do
+  not print would fail the sync check the moment it was checked, and the check
+  is right to refuse it.  The PDF is therefore built ad hoc with WeasyPrint
+  and NOT added to BOOKS.
+  WHAT IT WRITES DOWN, from the settled half of AoS_REWORK.md: the deck clock
+  and the five Overheat cards as the construction terminator; the Assembly
+  backs as capacity rather than demand, which is what makes the allocation
+  bind; the mission deck of eight with a base Target of 6; the turn order
+  reveal / advance / activate / arrive / commit / roll / resolve / line /
+  recover; the failure allowance of 2 at every rung and the four-step payload
+  track as two separate loss conditions; and the nine Assembly alternative
+  uses.
+  AND IT MARKS SIX OPEN POINTS rather than papering over them, one of which
+  the write-up itself turned up: THE DECK HOLDS EIGHT CARDS AND A TRIO CAN ASK
+  FOR NINE.  Three two-element backs ask six and three three-element backs ask
+  nine, so the ninth mission has no card.  The model never showed this because
+  aos.py falls back to the flat Target when the list runs out.  Also open: the
+  eight mission cards are not designed, the threats have no component that
+  shows a fuse and damage at once, three-element Unstable and Volatile are not
+  printed, the Covert Sensor Array's retention condition names a stage that no
+  longer exists, and none of it is placed against the peg.
+  No card, no rule, no target and no ladder changed in any of the four games.
+
 2026-12-19  NO RULE CHANGED, AND THE AGGRESSION DIAL IS ABOUT THREE POINTS
             SHORT OF A ONE-STEP IMPROVEMENT
   Still nothing printed.  Outside review: the dial cannot represent

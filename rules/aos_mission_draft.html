@@ -1,0 +1,244 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>:root { --accent: #7b2235; }</style>
+</head><body>
+
+<div class="cover">
+  <div class="eyebrow">The Nobulous Set &middot; Game Three &middot; <b>REWORK DRAFT</b></div>
+  <p class="byline">Designed by Jonathan Weeks</p>
+  <h1>Automaton of Shale (AoS)</h1>
+  <p class="tagline">Build it from what you can make work, then find out what it was built to carry.</p>
+  <p class="blurb">You are the Technician assembling Nobulous&rsquo; automaton from whatever you can get
+  working. Each Program is a row of elements funded in full before a single die is rolled &mdash; and
+  Nobulous names the dice you may <em>not</em> use first. Survive a run and it becomes a part. Three
+  finished Assemblies become the machine &mdash; and then the machine has to go somewhere, under fire,
+  carrying something that must not be dropped.</p>
+</div>
+
+<div class="body">
+
+<div class="box warn">
+  <span class="lbl">This is a draft, not a rulebook</span>
+  Nothing in this document is printed on a card, built into the Tabletop Simulator mod, or reflected in
+  <b>AoS_Rulebook.pdf</b>, which remains the rules of the game as it is played. This is the reworked
+  finale written out as rules prose so it can be read and argued with. Several numbers here are the
+  settings the model was last measured at rather than settled design, the mission deck&rsquo;s eight cards
+  are not designed, and the Assembly alternative uses are drafts &mdash; one has already moved. Every
+  place this draft knows it is incomplete is marked <b>OPEN</b>, and the last section lists them together.
+</div>
+
+<h2>What changed, in one paragraph</h2>
+<p>The old finale turned the three Assemblies over and asked you to beat three hidden Targets, one after
+another. It was a test of the machine. The new finale asks the machine to <b>do a job</b>: the backs
+stop being demands and become the board, the demands come from a <b>mission deck</b>, and something is
+shooting at you while you work. The construction phase loses its rounds &mdash; the Program deck is now
+the clock &mdash; and every Program you overheat along the way follows you into the finale as a card in
+that deck.</p>
+
+<h2>Components</h2>
+<ul>
+  <li>3 double&#8209;sided Experimental Technician cards</li>
+  <li>32 Program cards (double&#8209;sided Regulated / Overheated) in four decks of 8: Routine, Specialized,
+      Unstable, Volatile</li>
+  <li>8 Assembly cards &mdash; double&#8209;sided, the <b>design</b> on the front and the
+      <b>Advanced Program</b> it becomes on the back</li>
+  <li><b>8 Mission cards</b> &mdash; new to this rework, and not yet designed beyond their Target</li>
+  <li><b>5 Overheat cards</b> &mdash; new to this rework</li>
+  <li>6 Limitation cards</li>
+  <li>4 Element allocation mats</li>
+  <li><b>1 payload track</b> &mdash; four steps, needing a marker</li>
+  <li><b>From 20 Strong:</b> the 17 unit dice &mdash;
+      <span class="dice"><span class="sw P"></span>4 Purple, <span class="sw B"></span>4 Blue,
+      <span class="sw G"></span>4 Green, <span class="sw Y"></span>4 Yellow,
+      <span class="sw R"></span>1 Red</span> &mdash; and a Character to track Health</li>
+</ul>
+<p><b>OPEN:</b> the threats need a physical representation and have none. Each standing threat has to show
+two things at once &mdash; how close it is to going off, and how much damage it has taken &mdash; and
+nothing in the set currently does that.</p>
+
+<h2>Object of the game</h2>
+<p>Build three Assemblies out of Programs you get working, then carry the payload through the mission
+deck. You win by coming out of the finale with <b>no more than two failed missions</b>, the payload
+<b>short of the end of its track</b>, and <b>at least 1 Health</b>.</p>
+<p>You lose if your Health reaches 0, if you are ever required to add an Overheat card and none are left,
+if a <b>third</b> mission fails, or if the <b>payload reaches the fourth step</b> of its track.</p>
+
+<div class="box">
+  <span class="lbl">Two budgets, and the whole finale is the trade between them</span>
+  The failure allowance and the payload track are <b>separate loss conditions</b>, and each turn spends
+  one to protect the other. Dice sent to the mission are dice not holding the line, and a threat that
+  goes off moves the payload whether or not the mission succeeded. The old finale had one loss condition,
+  which is why holding anything back was never worth doing.
+</div>
+
+<h3>The deck is the clock</h3>
+<p>There are <b>no rounds</b>. One continuous Program deck: a card that flips goes back into it, and play
+continues until you have three Assemblies or you run out of Overheat cards. Losing the round boundary
+loses its reshuffle, so what the deck clock really costs you is <b>information</b>, not survivability.</p>
+
+<h2>Setup</h2>
+<ol class="seq">
+  <li>Choose a difficulty rung and build the Program deck to its mix of Routine, Specialized, Unstable
+      and Volatile. The mix is the <b>only</b> thing the rung changes.</li>
+  <li>Deal <b>5 Assembly cards</b> face up as your offer, design side showing. The other 3 are out of
+      the game.</li>
+  <li>Take an Experimental Technician: <b>2 Health, 2 Strength, 3 Recovery</b>.</li>
+  <li>Shuffle the <b>8 Mission cards</b> into a face&#8209;down deck and set it aside with the payload
+      track. Put the <b>5 Overheat cards</b> beside it, unused.</li>
+  <li>Shuffle the Limitation deck. All 17 dice start in your pool.</li>
+</ol>
+
+<h2>Running a Program</h2>
+<p>Unchanged from the printed rules, and the whole phase still turns on funding a row in full before
+rolling it.</p>
+<ol class="seq">
+  <li>Reveal 1 Limitation. It names dice you may not use this run.</li>
+  <li><b>Pre&#8209;allocate</b>: place dice from your pool onto the Program&rsquo;s elements, in full, before
+      rolling anything. Every element must receive at least one die; an element left bare is not a legal
+      allocation.</li>
+  <li>Roll the allocated dice. Each element succeeds if its allocated dice meet its Target.</li>
+  <li>Recover, then continue.</li>
+</ol>
+<p>Allocating dice is <b>not</b> spending them. A die comes back unless it is exhausted.</p>
+
+<h3>What failure costs now</h3>
+<ul>
+  <li><b>No failed elements</b> &mdash; install the Program into an Assembly slot.</li>
+  <li><b>One failed element</b> &mdash; flip the Program to <b>Overheated</b>, return it to the Program
+      deck, and <b>add one Overheat card to the Mission deck</b>. It may be attempted again when it
+      next appears, from its Overheated side, where the ringed element&rsquo;s Target is higher.</li>
+  <li><b>Two failed elements</b>, either face &mdash; the Program is <b>retired from the game</b> and you
+      <b>lose 1 Health</b>. The slot it was meant for needs another card.</li>
+</ul>
+<div class="box warn">
+  <span class="lbl">Running out of Overheat cards loses the game</span>
+  There are <b>5</b>. If you are required to add one and none remain, you lose immediately. This is what
+  ends the construction phase now that a flipped card goes back into the deck, and it was chosen over the
+  alternatives because it is <b>visible and countable on the table</b>: you can see the phase ending.
+  In practice it mostly shortens games you were already losing &mdash; the runs that generate Overheat
+  cards fastest are the runs that were not going to produce a trio.
+</div>
+<p>An Overheat card costs you <b>nothing</b> during construction. No dice, no Health, no card. The entire
+cost arrives in the finale, which makes it pure anticipatory pressure: you watch the pile grow knowing
+exactly what it will do to you later, and you cannot pay it down.</p>
+
+<h3>Installing, and the three&#8209;element classes</h3>
+<p>A Program with no failed elements installs into a matching slot on an Assembly in your offer. Fill
+every slot and the Assembly is <b>built</b>. Build three and you go to the finale at once.</p>
+<p><b>OPEN, and it disagrees with the printed cards.</b> This draft assumes <b>Unstable and Volatile
+Programs carry three elements, not four</b>, with their difficulty in the Targets instead
+&mdash; Unstable (2,&nbsp;3,&nbsp;4) and Volatile (2,&nbsp;4,&nbsp;5), one multiset permuted six ways so
+that no card in a class is harder than another. The generator still prints four elements. Until it does
+not, this page and the cards are describing different games, and the sync check says so.</p>
+
+<h2>The finale: carrying the payload</h2>
+<p>The moment the third Assembly is built, <b>turn all three over</b>. Recover, and set the payload marker
+at the start of its track.</p>
+
+<h3>The backs are the board, not the demand</h3>
+<p>This is the change everything else rests on. Each element on an Assembly back becomes a <b>slot</b>:</p>
+<ul>
+  <li>Its <b>colour dot still requires one die of that colour</b>, exactly as in construction. Red can
+      never satisfy a colour dot.</li>
+  <li>Its <b>number is how many dice fit</b> &mdash; a capacity, not a Target to beat.</li>
+</ul>
+<p>A trio holds between 18 and 22 dice against a pool of 17, so <b>the allocation binds every turn</b>.
+That is the entire reason the finale has decisions in it: you cannot place everything, so you must choose
+where the dice go. No printed number changes to achieve this.</p>
+<div class="box">
+  <span class="lbl">It also dissolves the colour trap</span>
+  Under the old finale a handful of trios demanded more dice of one colour than the pool contains and
+  could not be allocated at all, and a colour you could not supply failed a whole stage. As a
+  <b>capacity</b>, a colour you cannot cover is just a slot you cannot fill &mdash; a disadvantage
+  instead of a dead game.
+</div>
+
+<h3>How many missions</h3>
+<p>You face <b>one mission per element across your three Assembly backs</b> &mdash; six to nine of them,
+since a back carries either two elements or three. A three&#8209;element back brings more capacity than a
+two&#8209;element back brings, and the extra capacity more than pays for the extra mission, so under this
+finale the cruel&#8209;looking card is the better pick. <b>That is the reverse of what the element count
+means today</b>, and it inverts the value of reading an Assembly&rsquo;s front to dodge the
+three&#8209;element backs.</p>
+<p><b>OPEN:</b> the mission deck holds 8 cards and a trio can ask for 9. Nothing in the design says what
+happens on the ninth.</p>
+
+<h3>The turn</h3>
+<p>Resolve one mission card at a time, in this order.</p>
+<ol class="seq">
+  <li><b>Reveal from the Mission deck.</b> If an Overheat card comes up, keep revealing until a mission
+      appears. That mission&rsquo;s Target rises by <b>+1 for each Overheat card revealed</b>, to a
+      maximum of <b>+2</b>. Overheat cards are then discarded. The base Target is <b>6</b>, which is
+      deliberately more than one Assembly can reliably supply.</li>
+  <li><b>Standing threats advance.</b> Each moves one step along its fuse.</li>
+  <li><b>Threats at the end of their fuse activate.</b> An activation <b>takes one die out of your pool</b>
+      and <b>advances the payload one step</b>. Activations do <b>not</b> cost Health. A payload reaching
+      the <b>fourth step loses the game outright</b>.</li>
+  <li><b>One new threat arrives</b>, at the start of a two&#8209;step fuse.</li>
+  <li><b>Commit.</b> Decide, for <b>each</b> Assembly independently, whether it funds the mission or
+      <b>holds the line</b>. This is the decision the finale is built around.</li>
+  <li><b>Allocate and roll.</b> Dice go onto the committed Assemblies&rsquo; slots up to capacity, colour
+      dots first; the remainder go onto the holding Assemblies. Roll both groups.</li>
+  <li><b>Resolve the mission.</b> Successes from the committed Assemblies are compared to the Target.
+      Meet it and the mission is <b>completed</b>; fall short and it is <b>failed</b>. Scoring is binary
+      &mdash; there is no partial credit, and <b>surplus successes are discarded</b>.</li>
+  <li><b>Resolve the line.</b> Successes from the holding Assemblies are spent as damage on the most
+      advanced threat, <b>3 damage clears it</b>. Damage carries between turns on a threat that survives.</li>
+  <li><b>Recover 2 dice</b> from the exhausted pile.</li>
+</ol>
+<div class="box warn">
+  <span class="lbl">Winning</span>
+  Work through every mission the trio asks for. You have won AoS if you finish with <b>at most two
+  failed missions</b>, the payload <b>not at the fourth step</b>, and <b>at least 1 Health</b>. The
+  <b>third</b> failed mission loses the game, as does the payload arriving. The allowance is
+  <b>2 at every rung</b> &mdash; it is far too powerful a dial to vary, and the difficulty rungs do their
+  work entirely through the Program deck mix.
+</div>
+<p><b>Why an allowance and not a score.</b> An accumulating points total made more missions worth less
+each, so a three&#8209;element trio was <em>safer</em> &mdash; the trio choice collapsed from a trade into
+a right answer. An allowance scales with the mission count instead: forgiving two of six is a different
+bar from forgiving two of nine. It also matches the construction phase&rsquo;s &ldquo;at most N failed
+elements&rdquo;, so one rule shape covers the whole game.</p>
+
+<h3>What each Assembly can do instead</h3>
+<p>Every Assembly&rsquo;s successes may <b>always</b> go to the mission. Each also has <b>one named
+alternative use</b>, and the decision each turn is, per Assembly, mission or effect. Progress is the
+floor and the effect is the alternative &mdash; never the other way round, or a bad deal could show you
+five Assemblies that cannot advance a mission and the game would be unwinnable off the deal.</p>
+<table>
+  <tr><th>Assembly back</th><th>Slots</th><th>Holds</th><th>Named alternative use</th></tr>
+  <tr><td>Rapid Approach</td><td>B3 G3</td><td>6</td><td>Spends <b>before</b> threats advance.</td></tr>
+  <tr><td>Correct a Heading</td><td>P2 Y4</td><td>6</td><td>Move successes between Assemblies <b>after</b> the roll.</td></tr>
+  <tr><td>Recover from a Stumble</td><td>B3 Y3</td><td>6</td><td>Absorb one threat activation.</td></tr>
+  <tr><td>Unobserved Entry</td><td>P4 G2</td><td>6</td><td>Stop a threat arriving, or remove one before it advances.</td></tr>
+  <tr><td>Carry a Moving Load</td><td>G3 G2 Y3</td><td>8</td><td>Carries the payload; the reserved die comes off this Assembly, not the pool.</td></tr>
+  <tr><td>Sustain Peak Output</td><td>P3 P2 B2</td><td>7</td><td>Recover exhausted dice.</td></tr>
+  <tr><td>Place a Fragile Load</td><td>P2 B3 B2</td><td>7</td><td>Bank successes between turns.</td></tr>
+  <tr><td>Cross Broken Ground</td><td>G3 Y3</td><td>6</td><td>Ignore an Overheat rise on a mission it funds, and take the cost.</td></tr>
+  <tr><td>Erase the Audit Trail</td><td>P2 G3 G2</td><td>7</td><td>Remove an Overheat card from the Mission deck.</td></tr>
+</table>
+<p><b>OPEN:</b> these nine are drafts. Two of them could not be made to price at all, and the fix in both
+cases turned out to be removal rather than rewording. Do not treat the list as final, and do not write any
+other rule so that it names one of these effects.</p>
+
+<h2>What is still open</h2>
+<ul>
+  <li><b>The eight mission cards are not designed.</b> As specified, the deck is eight cards that all say
+      the same number &mdash; a counter, not a deck. Making them differ by Target was measured and it
+      <em>does</em> create a real decision, but only because a varying Target rewards reading the card;
+      the cards themselves still need to say something.</li>
+  <li><b>The ninth mission.</b> Eight cards, and a trio can ask nine.</li>
+  <li><b>Threat components.</b> Nothing in the set shows a fuse and damage at once.</li>
+  <li><b>Three&#8209;element Unstable and Volatile are not printed.</b></li>
+  <li><b>The Covert Sensor Array&rsquo;s retention condition</b> names a stage, and stages no longer exist.
+      Its nearest replacement &mdash; complete the finale with no failed mission &mdash; has never been
+      measured and is probably harder than what it replaces.</li>
+  <li><b>None of this is placed against the difficulty peg</b>, and the model it was tuned through has
+      since been shown to fall short of a one&#8209;step improvement on its own policy. Every figure
+      behind this draft was measured against a player weaker than a good one.</li>
+</ul>
+
+<div class="foot">AoS &middot; The Nobulous Set &middot; fan expansion for 20 Strong &middot; REWORK DRAFT,
+not the rules of the game &middot; not affiliated with Chip Theory Games</div>
+</div>
+</body></html>
