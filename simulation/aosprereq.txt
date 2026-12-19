@@ -740,3 +740,92 @@ morning.
 HARNESSES: aostriage.py, aosdiag.py; FINALE_TRIAGE_MODE "cost" and "state",
 FINALE_TRIAGE_BAR, FINALE_TRIAGE_RESERVE, FINALE_TRIAGE_LATE in aos.py, all
 default off. New stats: fail_want, fail_luck, abandoned, aband_t, aband_need.
+
+
+THE EIGHT-ASSIGNMENT BENCHMARK - 2026-12-19
+===========================================
+Outside review: the aggression dial cannot represent deliberate sacrifice,
+asymmetric Assembly selection or the changing marginal value of a failure, so
+it should not be the benchmark for optimal play - and with three Assemblies
+there are only eight assignments to mission-or-defence, small enough to
+evaluate directly. Built as simulation/aosbench.py, which is kept rather than
+left in a scratch directory because it is a STANDING benchmark and not a
+sweep.
+
+HOW IT IS KEPT HONEST. Construction is not re-implemented: aos.py runs it and
+an inert hook captures what reaches the finale - the three Assemblies' slot
+specs, the pool and the Overheat count - so the benchmark differs from the
+model of record ONLY in the finale turn loop. Two tests guard the
+transcription:
+
+  test_alloc  alloc() against aos.Game._finale_allocate on 4,000 random
+              (slots, pool) pairs - the dotted slots, the dead slots and the
+              best-first fill are the subtle part.
+              RESULT: 4000/4000 identical.
+  test_loop   the real model and the benchmark on the same captured
+              finales, same policy.
+              RESULT: 95.23% against 95.23% conditional finale win, with
+              failures 0.57 a finale and 7.11 missions - which are arm F's
+              own figures to the digit.
+
+One faithful detail nearly missed: a trio can ask MORE missions than the deck
+has cards, and aos.py prints the flat 6 for the rest (`base = tgts.pop() if
+tgts else FINALE_MISSION_TARGET`). Without that the benchmark raised
+IndexError, which is how it was found.
+
+THE RESULT, 24 rollouts an action, 1,090 finales at Standard and 416 at
+Nobulous:
+
+  policy                        Standard             Nobulous
+                             win  failed aband   win  failed aband
+  heuristic (the dial)     95.23%   0.57  0.00  92.07%  0.62  0.00
+  rollout, independent     97.80%   0.55  0.12  95.91%  0.57  0.12
+  rollout, paired          97.71%   0.60  0.13  95.19%  0.67  0.14
+  rollout, paired+incumbent 98.53%  0.74  0.17  95.43%  0.80  0.17
+
+  gaps: +2.57 / +2.48 / +3.30 at Standard, +3.85 / +3.12 / +3.37 at Nobulous.
+
+THE DIAL LEAVES ABOUT THREE POINTS OF FINALE WIN RATE ON THE TABLE. A
+one-step rollout improvement over it is worth +3.30 at Standard and +3.37 at
+Nobulous on the best variant, and since one-step improvement is a LOWER bound
+on optimal play, optimal play is at least that far above the dial.
+
+AND THE GAIN IS NOT TRIAGE. The rollout abandons only 0.12 to 0.17 missions a
+finale, against the heuristic triage policy's 0.52, and its failure count
+barely moves. So the three points come from ASYMMETRIC ASSIGNMENT - which
+Assemblies, not how many - exactly the capability the review named and the
+dial does not have. The dial sorts the three by how many dice they can place
+and takes a prefix; it can never send the second-best Assembly to the mission
+and the best one to the line.
+
+A HARNESS BUG WORTH RECORDING, BECAUSE THE FIRST RUN SAID THE OPPOSITE. At 24
+independent rollouts the first version scored -0.18 at Standard and +0.24 at
+Nobulous while abandoning 1.25 missions a finale and spending 2.05 of its two
+failures. A one-step rollout cannot be worse than its base policy when the
+estimates are exact, so a negative gap had to be the estimator - and it was
+not max-bias. THE TIE-BREAK WAS THE POLICY: actions were enumerated by
+bitmask and mask 0 is the EMPTY SET, so with `v > bestv` starting from -1.0
+every tie went to the action examined first, which is abandoning the mission.
+At 24 rollouts a great many states have all-equal estimates, so the finale
+was being thrown away by an iteration order. Making the heuristic's own
+action the incumbent that keeps ties took abandonment from 1.25 to 0.17 and
+the gap from -0.18 to +3.30.
+  COMMON RANDOM NUMBERS ARE RIGHT HERE AND WRONG FOR A LADDER. Rolling every
+action out on the SAME streams pairs the comparison and collapses the
+variance of the difference, which is what an argmax needs. That is the exact
+opposite of the rule for difficulty sweeps, where one shared stream across
+cells correlates them and hides real gaps: there the LEVELS are wanted, here
+only the contrast between actions in one state.
+
+WHAT THIS SETTLES AND WHAT IT DOES NOT. It settles that the dial is not a
+ceiling and that every "the player adapts it away" figure in this file is
+measured through a policy about three points short of a one-step improvement.
+It does NOT establish what optimal play looks like: 24 rollouts an action is
+a coarse estimator, the base policy inside each rollout is still the dial,
+and a deeper improvement would need more samples or a second iteration. The
+direction of the error is known, though - the dial UNDERSTATES what a good
+player achieves - so any card priced against it is priced against a weak
+opponent.
+
+HARNESS: simulation/aosbench.py (test | bench, games, rollouts, rung), plus
+the _bench_hook capture in aos.py, which nothing in the project sets.

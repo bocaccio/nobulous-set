@@ -4190,6 +4190,15 @@ class Game(object):
         the arm that tests whether the finale holds a decision.
         """
         missions = sum(len(PROGRAM_TARGETS["Advanced"]["back"][p]) for p in adv)
+        if getattr(self, "_bench_hook", False):
+            # Capture what reaches the finale, for the external
+            # continuation-value benchmark. Inert: nothing sets
+            # _bench_hook in this module or in any check.
+            self._bench_entry = {
+                "slots": [list(self._finale_slots(p)) for p in adv],
+                "pool": list(self.available),
+                "oh": self.overheat_cards,
+                "missions": missions}
         if FINALE_DECK_LEFTOVERS:
             # See FINALE_DECK_LEFTOVERS: the deck is what construction did
             # not install, so the finale cannot be longer than that pile.

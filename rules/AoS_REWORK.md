@@ -2515,3 +2515,73 @@ ceiling. Enumerating the eight Assembly assignments and evaluating
 continuation values would give a real upper benchmark, and until that exists
 every "the player adapts it away" claim here carries the caveat that one such
 claim already had to be struck.
+
+---
+
+## The eight-assignment benchmark — 2026-12-19
+
+Outside review: the aggression dial cannot represent deliberate sacrifice,
+asymmetric Assembly selection or the changing marginal value of a failure, so
+it should not be the benchmark for optimal play. Built as
+`simulation/aosbench.py` — kept rather than left in scratch, because it is a
+standing benchmark and not a sweep.
+
+**How it is kept honest.** Construction is not re-implemented: `aos.py` runs
+it and an inert hook captures what reaches the finale, so the benchmark
+differs from the model of record *only* in the finale turn loop.
+
+| test | result |
+|---|---|
+| `alloc()` vs `_finale_allocate` on 4,000 random inputs | **4000/4000 identical** |
+| same captured finales, same policy | **95.23% vs 95.23%**, failures 0.57, missions 7.11 |
+
+Those are arm F's own figures to the digit.
+
+| policy | Standard win | failed | aband | Nobulous win | gap |
+|---|---|---|---|---|---|
+| heuristic (the dial) | 95.23% | 0.57 | 0.00 | 92.07% | — |
+| rollout, independent | 97.80% | 0.55 | 0.12 | 95.91% | +2.57 / +3.85 |
+| rollout, paired | 97.71% | 0.60 | 0.13 | 95.19% | +2.48 / +3.12 |
+| **rollout, paired + incumbent** | **98.53%** | 0.74 | 0.17 | **95.43%** | **+3.30 / +3.37** |
+
+**The dial leaves about three points of finale win rate on the table**, and
+since one-step rollout improvement is a *lower* bound on optimal play, optimal
+play is at least that far above it.
+
+**And the gain is not triage.** The rollout abandons only 0.12–0.17 missions a
+finale against the heuristic triage policy's 0.52. The three points come from
+**asymmetric assignment** — *which* Assemblies, not how many — exactly the
+capability the review named. The dial sorts the three by how many dice they
+can place and takes a prefix, so it can never send the second-best Assembly
+to the mission and the best one to the line.
+
+### A harness bug worth recording, because the first run said the opposite
+
+At 24 independent rollouts the first version scored **−0.18** at Standard
+while abandoning 1.25 missions a finale and spending 2.05 of its two
+failures. One-step rollout cannot be worse than its base policy when the
+estimates are exact, so a negative gap had to be the estimator — and it was
+not max-bias. **The tie-break was the policy.** Actions were enumerated by
+bitmask and **mask 0 is the empty set**, so with `v > bestv` from −1.0 every
+tie went to the action examined first, which is *abandoning the mission*. At
+24 rollouts many states have all-equal estimates, so the finale was being
+thrown away by an iteration order. Making the heuristic's own action the
+incumbent that keeps ties took abandonment from 1.25 to 0.17 and the gap from
+−0.18 to +3.30.
+
+**Common random numbers are right here and wrong for a ladder.** Rolling every
+action out on the same streams pairs the comparison and collapses the variance
+of the *difference*, which is what an argmax needs — the exact opposite of the
+rule for difficulty sweeps, where one shared stream across cells correlates
+them and hides real gaps. There the levels are wanted; here only the contrast
+between actions in one state.
+
+### What this settles
+
+That the dial is not a ceiling, and that **every "the player adapts it away"
+figure in this project is measured through a policy about three points short
+of a one-step improvement** — so any card priced against it is priced against
+a weak opponent, and the direction of that error is known. It does *not*
+establish what optimal play looks like: 24 rollouts is coarse, the base policy
+inside each rollout is still the dial, and a deeper improvement would need
+more samples or a second iteration.

@@ -1,3 +1,40 @@
+2026-12-19  NO RULE CHANGED, AND THE AGGRESSION DIAL IS ABOUT THREE POINTS
+            SHORT OF A ONE-STEP IMPROVEMENT
+  Still nothing printed.  Outside review: the dial cannot represent
+  deliberate sacrifice, asymmetric Assembly selection or the changing marginal
+  value of a failure, and with three Assemblies there are only eight
+  assignments to mission-or-defence, small enough to evaluate directly.  Built
+  as simulation/aosbench.py and KEPT, because it is a standing benchmark and
+  not a sweep.
+  IT IS GUARDED BY TWO TESTS.  Construction is not re-implemented - aos.py
+  runs it and an inert hook captures what reaches the finale - so the
+  benchmark differs from the model of record only in the finale turn loop.
+  alloc() against _finale_allocate on 4,000 random inputs: 4000/4000
+  identical.  The same captured finales under the same policy: 95.23% against
+  95.23%, failures 0.57 a finale, missions 7.11, which are arm F's own figures
+  to the digit.
+  THE DIAL LEAVES ABOUT THREE POINTS OF FINALE WIN RATE ON THE TABLE: +3.30 at
+  Standard and +3.37 at Nobulous for a one-step rollout improvement, and
+  one-step improvement is a LOWER bound on optimal play.  AND THE GAIN IS NOT
+  TRIAGE - the rollout abandons 0.12 to 0.17 missions a finale against the
+  triage policy's 0.52.  The three points come from ASYMMETRIC ASSIGNMENT,
+  which Assemblies rather than how many: the dial sorts the three by how many
+  dice they can place and takes a prefix, so it can never send the second-best
+  Assembly to the mission and the best one to the line.
+  A HARNESS BUG WORTH RECORDING, BECAUSE THE FIRST RUN SAID THE OPPOSITE.  At
+  24 independent rollouts it scored -0.18 at Standard while abandoning 1.25
+  missions a finale.  A one-step rollout cannot be worse than its base policy
+  when the estimates are exact, so the negative gap had to be the estimator -
+  and it was not max-bias.  THE TIE-BREAK WAS THE POLICY: actions were
+  enumerated by bitmask, MASK 0 IS THE EMPTY SET, and `v > bestv` from -1.0
+  gave every tie to the action examined first, which is abandoning the
+  mission.  Making the heuristic's own action the incumbent that keeps ties
+  took abandonment from 1.25 to 0.17 and the gap from -0.18 to +3.30.
+  Also recorded: common random numbers are RIGHT for choosing between actions
+  in one state, because pairing collapses the variance of the difference an
+  argmax reads, and WRONG for a difficulty ladder, where one shared stream
+  across cells hides real gaps.  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND TRIAGE IS WORTH MORE THAN ANY CARD - BUT IT
             SUBSTITUTES FOR INFORMATION RATHER THAN COMPOUNDING IT
   Still nothing printed.  Outside review put the triage gap above every card
