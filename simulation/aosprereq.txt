@@ -387,3 +387,97 @@ HARNESSES: aosspread.py, aosspread2.py, and FINALE_MISSION_TARGETS in aos.py
 (None is off and reproduces every earlier figure). NOTE that the "ground"
 effect still writes FINALE_MISSION_TARGET and would need rewriting against a
 varying Target; it is in no arm measured here.
+
+
+OUTSIDE REVIEW, AND A CORRECTION TO THIS MORNING - 2026-12-18
+=============================================================
+An outside reader was given MISSION_DECK_BRIEF.md and proposed eight cards,
+a stronger test criterion, and a global rule change. Two of its load-bearing
+claims are about THIS MODEL rather than about the design, so both were
+checked in the source before anything was built on them.
+
+CLAIM 1 IS FALSE, AND THE BRIEF CAUSED IT. The proposal's headline global
+rule - "surplus mission successes convert to defensive successes at 2:1",
+offered as a TIGHTENING of an existing 1:1 - rests on surplus mission output
+reaching the defence. IT DOES NOT. `spare` is the holding Assemblies' own
+roll and nothing else; surplus beyond the Target is discarded, unless an
+Assembly prints the bank effect, which carries it to the NEXT TURN and not
+to the line. The only mission-line channel in the model is `heading`, which
+moves line output INTO a short mission, one direction, and only on a card
+that prints it. So the proposed 2:1 rule would be a NEW channel making
+over-commitment CHEAPER - the opposite of its intent.
+  The brief said "Mission successes pay the mission's Target. The rest clear
+threats at 3 successes each", where "the rest" reads as the rest of the
+SUCCESSES. That is my error, and any future brief should say that surplus is
+discarded.
+  THE DIAGNOSIS UNDERNEATH IT IS HALF RIGHT ANYWAY, by another route: a
+wrong split is cheap because FINALE_THREAT_CHIP leaves partial damage on a
+threat between turns, so diverted line output is never wasted. The
+reversibility is on the DEFENCE side, not the mission side.
+
+CLAIM 2 IS TRUE AND LANDS HARDER THAN IT KNEW. Its criticism - that a
+card-conditioned policy beating a fixed one proves only that the player
+learned eight instructions - sent me to check what the policy actually reads.
+  want = need + margin. THE COMMITMENT SCALES WITH THE REVEALED TARGET, so
+the modelled player is card-conditioned BY CONSTRUCTION: policy B in its
+taxonomy and never policy A. Every published arm read the Target for free
+and optimally, which means "the player adapts the spread away" was not a
+finding at all - it was in the harness. FINALE_COMMIT_ABSOLUTE makes the
+commitment ignore the Target, set to the mean plus the same margin so the
+policies agree exactly on a flat deck.
+
+  rung      deck      A blind   B reads   delta_card
+  Standard  flat 6      46.9%     48.9%       +2.01
+  Standard  wide 4-8    39.9%     57.0%      +17.11
+  Nobulous  flat 6      17.1%     18.6%       +1.43
+  Nobulous  wide 4-8    14.3%     21.2%       +6.89
+                        interaction +15.10 / +5.46
+
+READING THE TARGET IS WORTH 17 POINTS ON A VARIED DECK AND 2 ON A FLAT ONE.
+A blind player is HURT by the spread, 46.9 to 39.9; a reading player is
+helped, 48.9 to 57.0. So this morning's published claim - that a varying
+Target "replaces a decision with an instruction" - is too strong and has
+been struck in AoS_REWORK.md. THE SPREAD IS AN EASY DECISION WITH A HUGE
+PAYOFF, NOT AN ABSENT ONE. It rewards competence rather than judgement,
+which for a solo campaign game may be fine, but it is a different design
+object from tension and the two should not share a word.
+  The margin conclusion still stands: both spreads peaked at the same margin,
+so the MARGIN dial is not where the decision lives. The decision lives in
+reading the Target at all, which the margin sweep could not see because the
+margin is measured relative to the Target. Two axes, and I conflated them.
+  AND THE FLAT +2.0 IS NOT NOISE. On a flat deck the policies differ only in
+that the blind one also ignores the OVERHEAT RAISE, so +2.0 is the value of
+noticing the Target went up by one. The cheapest decision in the finale is
+already worth two points.
+
+COUPLED PRODUCTION: A TAX AND A NULL. Its two picks, four of eight cards
+carrying the twist, printed Target held at 6:
+
+  arm                     Easy  Standard  Hard  Nobulous  fires
+  baseline                69.0      48.4  38.0      18.7      -
+  signal                  67.1      47.0  36.9      17.9   0.69-0.93
+  signal, commit less     67.1      47.0  36.7      17.9   0.66-0.83
+  signal, commit more     71.1      49.0  38.3      18.3   1.80-1.91
+  lockdown                69.4      48.6  38.2      18.6   0.54-0.57
+  lockdown, commit more   72.6      50.1  39.2      18.9   0.27-0.29
+  lockdown, commit less   69.3      48.6  38.0      18.5   0.58-0.60
+
+Signal Interception is a -1.4 point tax; Security Lockdown does nothing,
+-0.4 to +0.2. Lockdown fails exactly as the resource table predicts: it
+routes a continuous penalty into a binary counter whose first step already
+catches nearly everything, and it fires only on a turn the mission is
+already lost, when the line's output is small.
+  BOTH DO MOVE THE PER-CARD OPTIMUM - UPWARD. Committing more on a twisted
+card beats the standing policy by 2 to 4 points, where committing more
+globally was catastrophic at 35.7%. So these cards do reward deviating from
+a standing policy, which is more than the Target spread's margin sweep
+showed.
+  BUT THE DEVIATION IS THE SAME FOR BOTH CARDS: commit harder. One rule
+covers both, which is the "eight instructions" failure the review warned
+about, arriving with two cards and one instruction. And for Signal
+Interception the right response is to IGNORE the coupling the card exists to
+create: committing more makes it fire twice as often, 0.78 to 1.89, and
+still wins.
+
+HARNESSES: aospolicy.py, aoscouple.py; FINALE_COMMIT_ABSOLUTE, FINALE_TWIST
+"signal" and "lockdown" in aos.py, all default off.

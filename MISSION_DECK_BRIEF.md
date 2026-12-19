@@ -50,9 +50,11 @@ The finale deals a deck of **mission cards** plus a few **Overheat cards**
 3. You **allocate** dice: some Assemblies fund the mission, the rest hold
    the line. The same dice serve either purpose, so funding the mission is
    paid for out of the defence.
-4. Roll. Mission successes pay the mission's **Target** (currently 6 for
-   every card). The rest clear threats at 3 successes each; damage
-   persists on a threat between turns.
+4. Roll. The mission Assemblies' successes pay the mission's **Target**
+   (currently 6 for every card), and **any surplus beyond the Target is
+   discarded** — it does not reach the defence. Separately, the holding
+   Assemblies' own successes clear threats at 3 each; damage persists on a
+   threat between turns, so diverted defensive output is never wasted.
 5. Exhausted dice recover, 2 a turn.
 
 **Two loss conditions.** Fail more than **2** missions and you lose. Let
@@ -78,6 +80,10 @@ finales are lost to the payload track and 14% to failed missions.
   that costs.
 - **One card is revealed at a time**, at the start of its mission, before
   dice are allocated — unless a card says otherwise.
+- **There is no mission-to-defence channel.** Surplus mission successes are
+  lost. One Assembly effect carries surplus to the *next turn*, and one moves
+  defensive output *into* a short mission; neither sends mission output to
+  the line.
 
 ## 4. What a card can act on — and how much each is worth
 

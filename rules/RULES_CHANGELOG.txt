@@ -1,3 +1,45 @@
+2026-12-18  NO RULE CHANGED, AND THIS MORNING'S CLAIM ABOUT THE TARGET
+            SPREAD WAS TOO STRONG
+  Still nothing printed.  An outside reader was given MISSION_DECK_BRIEF.md
+  and proposed eight cards, a stronger test criterion and a global rule
+  change.  Two of its load-bearing claims were about the MODEL rather than
+  the design, so both were checked in the source first.
+  ITS GLOBAL RULE RESTS ON A RULE THAT DOES NOT EXIST, AND THE BRIEF CAUSED
+  THAT.  "Surplus mission successes convert to defence at 2:1", offered as a
+  tightening of an existing 1:1, needs surplus mission output to reach the
+  defence.  It does not: `spare` is the holding Assemblies' own roll, surplus
+  beyond the Target is discarded, and the only mission-line channel is the
+  bank effect, which carries to the next turn and not to the line.  The rule
+  as proposed would be a NEW channel making over-commitment cheaper.  The
+  brief's step 4 said "the rest clear threats", where "the rest" reads as the
+  rest of the successes; a future brief should say surplus is discarded.
+  ITS CRITICISM OF MY TEST IS RIGHT AND LANDS HARDER THAN IT KNEW.  want =
+  need + margin, so THE MODELLED PLAYER'S COMMITMENT SCALES WITH THE REVEALED
+  TARGET and is card-conditioned by construction.  Every published arm read
+  the Target for free and optimally, so "the player adapts the spread away"
+  was in the harness and not in the finding.  Measured against a Target-blind
+  policy at the same margin: READING THE TARGET IS WORTH +17.11 POINTS ON A
+  VARIED DECK AND +2.01 ON A FLAT ONE at Standard, +6.89 and +1.43 at
+  Nobulous.  A blind player is HURT by the spread, 46.9 to 39.9; a reading
+  player is helped, 48.9 to 57.0.
+  SO THE CLAIM THAT A VARYING TARGET "REPLACES A DECISION WITH AN
+  INSTRUCTION" IS STRUCK in AoS_REWORK.md.  The spread is an EASY decision
+  with a huge payoff, not an absent one - it rewards competence rather than
+  judgement, which is a different design object from tension.  The margin
+  conclusion stands: the margin dial is not where the decision lives, because
+  the margin is measured relative to the Target and so could never see it.
+  The flat +2.0 is not noise either - it is the value of noticing the
+  Overheat raise, the cheapest decision in the finale.
+  AND ITS TWO COUPLED-PRODUCTION CARDS ARE A TAX AND A NULL.  Signal
+  Interception costs -1.4 points; Security Lockdown does nothing, -0.4 to
+  +0.2, failing as the resource table predicts by routing a continuous
+  penalty into a binary counter whose first step already catches nearly
+  everything.  Both DO move the per-card optimum upward - committing more on
+  a twisted card beats the standing policy by 2 to 4 points where committing
+  more globally was catastrophic - but the deviation is the SAME for both
+  cards, which is the "eight instructions" failure with two cards and one
+  instruction.  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND A VARYING TARGET REPLACES A DECISION WITH
             AN INSTRUCTION
   Still nothing printed.  Jon's call: the new deck's eight mission cards

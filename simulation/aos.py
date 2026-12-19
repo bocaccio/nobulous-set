@@ -747,9 +747,37 @@ FINALE_MISSION_TARGETS = None
 # THE DECISION IS REAL - that is the test the Target spread failed, where
 # both spreads peaked at the same margin and only the penalty changed.
 FINALE_TWIST = None
-FINALE_TWISTS = (None, "blind", "nohold", "surge")
+FINALE_TWISTS = (None, "blind", "nohold", "surge",
+                 "signal", "lockdown")
 FINALE_TWIST_SHARE = 3
 FINALE_TWIST_AWARE = 0.0
+
+# COUPLED PRODUCTION - proposed from outside, 2026-12-18, on the argument
+# that a mission card should change the PRODUCTION FUNCTION of allocated
+# dice rather than the amount of output demanded, which is all the Target
+# spread did. Both of these couple the two loss conditions through the one
+# resource that is genuinely granular:
+#   signal    Signal Interception. If the LINE rolls fewer than
+#             FINALE_SIGNAL_BAR successes, the mission loses
+#             FINALE_SIGNAL_BITE. Defensive allocation now feeds BOTH loss
+#             conditions, so defence stops being purely the mission's
+#             opportunity cost.
+#   lockdown  Security Lockdown. A FAILED mission halves the line's output.
+#             The mirror image: mission reliability now feeds both.
+# The proposal's own risk note is the one to watch - a threshold the player
+# clears as a matter of routine stops being a decision, which is what every
+# binary gate in this finale has done so far.
+FINALE_SIGNAL_BAR = 3
+FINALE_SIGNAL_BITE = 2
+
+# AND POLICY A, WHICH HAS NEVER BEEN MEASURED. want = need + margin, so the
+# modelled player's commitment SCALES WITH THE REVEALED TARGET and is
+# card-conditioned by construction - policy B in the outside taxonomy, never
+# policy A. That is the mechanical reason the Target spread was neutralised,
+# and it means the spread's real question was never asked: does a player who
+# CANNOT read the Target do worse? Set this to a number and the commitment
+# ignores need entirely.
+FINALE_COMMIT_ABSOLUTE = None
 
 FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
 FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
@@ -4150,7 +4178,7 @@ class Game(object):
                           "bumped": 0, "starved": 0, "poolmin": 99,
                           "slots": 0, "oh": oh,
                           "missions": missions, "target_sum": 0,
-                          "twisted": 0,
+                          "twisted": 0, "coupled": 0,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0}
         for card in deck:
@@ -4264,6 +4292,12 @@ class Game(object):
             res = [roll(c, self.rng) for c in dice]
             got = sum(res) + FINALE_BONUS
             spare = sum(roll(c, self.rng) for c in spare_dice)
+            if (tw and FINALE_TWIST == "signal"
+                    and spare < FINALE_SIGNAL_BAR):
+                # See FINALE_SIGNAL_BAR: the line underperformed, so the
+                # mission loses output it would otherwise have had.
+                got -= FINALE_SIGNAL_BITE
+                self._fin_stat["coupled"] += 1
             if FINALE_EFFECT == "fragile":
                 got += bank               # banked between turns
                 bank = 0
@@ -4309,6 +4343,10 @@ class Game(object):
             if got < need:
                 failed += 1
                 self._fin_stat["fails"] += 1
+                if tw and FINALE_TWIST == "lockdown":
+                    # See FINALE_TWIST: the failure costs the line too.
+                    spare = spare // 2
+                    self._fin_stat["coupled"] += 1
                 if failed > FINALE_ALLOWANCE:
                     return False
             elif FINALE_EFFECT == "fragile":
@@ -4362,7 +4400,10 @@ class Game(object):
             # FINALE_COMMIT_MARGIN; whatever is left holds the line, so a
             # second Assembly on the mission is paid for out of the defense
             # and not out of nothing.
-            want = need + policy_value(FINALE_COMMIT_MARGIN, self)
+            # See FINALE_COMMIT_ABSOLUTE: policy A ignores the Target.
+            want = (FINALE_COMMIT_ABSOLUTE if FINALE_COMMIT_ABSOLUTE
+                    is not None else
+                    need + policy_value(FINALE_COMMIT_MARGIN, self))
             funders = list(order)
             for k in range(1, len(order) + 1):
                 cand = order[:k]

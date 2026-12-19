@@ -2192,12 +2192,14 @@ What changes is the price of being wrong: over-committing by one step costs
 **13.2 points at a flat Target and 2.6 at a wide one**, a fourfold reduction
 in the penalty.
 
-**So a varying Target does not give the finale a decision. It replaces a
-decision with an instruction.** The Target tells the player how many
-Assemblies to commit, the policy adapts whatever the margin is, and the
-margin therefore matters *less*. That is the third time this design has been
-handed a fix that removed tension instead of adding it — the threats, the
-setback rewrite, and now the spread.
+~~**So a varying Target does not give the finale a decision. It replaces a
+decision with an instruction.**~~ **Corrected the same day — see "Does
+reading the Target pay" below.** The margin conclusion stands: the margin
+dial is not where the decision lives. But the claim that there is no
+decision was an artefact of the harness, which reads the Target for free and
+optimally, and a Target-blind player turns out to be **17 points worse** on
+a varied deck. The spread is not a non-decision; it is an *easy* decision
+with a very large payoff.
 
 **What is genuinely good about it, and it is not nothing:** the finale
 becomes forgiving of a misjudgement. A player who over-commits an Assembly
@@ -2212,3 +2214,83 @@ the same game on a diverged random stream. Per-rung offsets moved by at most
 0.5 while the shape error moved 1.25, so **shape amplifies small per-rung
 noise** and a difference under about 1.5 is not a measurement here. The
 comparisons above rest on the per-rung offsets, which are robust.
+
+---
+
+## Does reading the Target pay? — 2026-12-18, correcting the section above
+
+Outside review pointed out that my test — does a card-conditioned policy
+beat a fixed one — would pass for a deck that merely taught the player eight
+instructions, and proposed a four-policy decomposition instead. Checking the
+model against that taxonomy found something worse than a weak criterion.
+
+**The commitment rule is `want = need + margin`.** It scales with the
+revealed Target, so **the modelled player is card-conditioned by
+construction** — policy B in that taxonomy, and never policy A. Every
+published arm read the Target for free and optimally. So "the player adapts
+the spread away" was not a finding; it was in the harness. `FINALE_COMMIT_ABSOLUTE`
+makes the commitment ignore the Target, set to the mean plus the same
+margin, so the two policies agree exactly on a flat deck.
+
+| rung | deck | A blind | B reads | Δ card |
+|---|---|---|---|---|
+| Standard | flat 6 | 46.9% | 48.9% | +2.01 |
+| Standard | **wide 4–8** | **39.9%** | **57.0%** | **+17.11** |
+| Nobulous | flat 6 | 17.1% | 18.6% | +1.43 |
+| Nobulous | **wide 4–8** | **14.3%** | **21.2%** | **+6.89** |
+
+**Reading the Target is worth 17 points on a varied deck and 2 on a flat
+one.** A blind player is *hurt* by the spread (46.9 → 39.9); a reading
+player is helped (48.9 → 57.0). The interaction is **+15.1** at Standard and
++5.5 at Nobulous.
+
+So the correct statement is narrower than the one I published this morning:
+**the spread is an easy decision with a huge payoff, not an absent one.** It
+rewards competence rather than judgement — which for a solo campaign game may
+be perfectly acceptable, but it is a different design object from tension,
+and the distinction is worth keeping.
+
+**And the flat Δ of +2.0 is not noise.** On a flat deck the two policies
+differ only in that the blind one also ignores the **Overheat raise**, so
++2.0 is the value of noticing that the Target went up by 1. That is the
+cheapest decision in the finale and it is already worth two points.
+
+## Coupled production: both candidates are a tax, not a trade
+
+The same review proposed missions that change the *production function* of
+allocated dice rather than the amount demanded, coupling the two loss
+conditions through successes — the one resource measured as genuinely
+granular. Its two picks, four of the eight cards carrying the twist:
+
+- **Signal Interception** — if the line rolls under 3, the mission loses 2.
+- **Security Lockdown** — a failed mission halves the line's output.
+
+| arm | Easy | Standard | Hard | Nobulous | fires |
+|---|---|---|---|---|---|
+| baseline | 69.0 | 48.4 | 38.0 | 18.7 | — |
+| signal | 67.1 | 47.0 | 36.9 | 17.9 | 0.69–0.93 |
+| signal, commit less | 67.1 | 47.0 | 36.7 | 17.9 | 0.66–0.83 |
+| **signal, commit more** | **71.1** | **49.0** | **38.3** | 18.3 | 1.80–1.91 |
+| lockdown | 69.4 | 48.6 | 38.2 | 18.6 | 0.54–0.57 |
+| **lockdown, commit more** | **72.6** | **50.1** | **39.2** | 18.9 | 0.27–0.29 |
+| lockdown, commit less | 69.3 | 48.6 | 38.0 | 18.5 | 0.58–0.60 |
+
+**Signal Interception is a −1.4 point tax and Security Lockdown does
+nothing** (−0.4 to +0.2, inside noise). Lockdown fails for a reason the
+resource table predicts: it routes a continuous penalty into a binary
+counter whose first step already catches nearly everything, and it only
+fires on a turn the player has already lost the mission, when the line's
+output is small anyway.
+
+**Both do move the per-card optimum — upward.** Committing *more* on a
+twisted card beats the standing policy for both, by 2 to 4 points, where
+committing more *globally* was catastrophic (35.7% at margin 1.0). So the
+cards genuinely reward deviating from a standing policy, which is more than
+the Target spread's margin sweep showed.
+
+**But the deviation is the same for both cards: commit harder.** A player
+learns one rule and applies it to both, which is precisely the "eight
+instructions" failure the review warned about, arriving with two cards and
+one instruction. And for Signal Interception the right response is to ignore
+the coupling the card exists to create — committing more makes it fire twice
+as often (0.78 → 1.89) and still wins.
