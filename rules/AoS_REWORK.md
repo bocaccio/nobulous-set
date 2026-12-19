@@ -2439,3 +2439,79 @@ One exception worth keeping: at **Nobulous every sight arm drops payload loss
 from 6.8% to 5.7%**, the cheapest included, and threats cleared rise 5.32 →
 5.39. Where threats bite hardest the card changes behaviour even at one in
 eight.
+
+---
+
+## Is this mission worth attempting? — 2026-12-18
+
+Outside review put the triage gap above every card result and asked that
+mission-card work stop until it was measured. It was right to.
+
+| Standard | win | want | luck | aband | turn | cleared | payload | wspare |
+|---|---|---|---|---|---|---|---|---|
+| A flat blind none | 46.6% | 0.00 | 1.24 | — | — | 5.72 | 5.6% | 1.07 |
+| B flat full none | 48.7% | 0.00 | 1.12 | — | — | 5.69 | 5.9% | 1.12 |
+| D wide blind none | 39.7% | 0.00 | 1.66 | — | — | 5.46 | 5.5% | 0.83 |
+| E wide blind **state** | 41.8% | 0.25 | 1.59 | 0.25 | 4.19 | 5.78 | 1.5% | 0.62 |
+| F wide full none | 57.0% | 0.00 | 0.57 | — | — | 5.46 | 4.0% | 1.46 |
+| G wide full **cost** | 50.8% | 1.56 | 0.46 | 1.56 | 3.69 | 6.17 | 0.5% | 0.15 |
+| H wide full **state** | 57.5% | 0.52 | 0.53 | 0.52 | 4.66 | 6.14 | 1.3% | 1.01 |
+| I wide earned none | 53.1% | 0.00 | 0.93 | — | — | 5.66 | 6.1% | 1.18 |
+| J wide earned **state** | 54.9% | 0.44 | 0.78 | 0.44 | 4.78 | 6.09 | 1.9% | 0.91 |
+
+**The premise is half right.** Winners leave **0.83–1.46 of the two failures
+unspent**, so they consume half to one of them — accidentally. Nothing was
+ever spent on purpose, which is the part the review has right, but the
+allowance is not idle. And the slack is largest (1.46) exactly where triage
+helps least.
+
+**The contextual rule is the only one that works, and by a wide margin.** The
+bare Target threshold is *actively harmful*: abandoning every Target-8 mission
+costs **6.2 points** against attempting everything. The state-conditioned rule
+gains +0.55. **The gap between the naive rule and the contextual one is +6.72
+at Standard and +2.85 at Nobulous — larger than any card effect measured in
+this whole exercise**, and exactly the "another instruction" failure the
+review predicted. The timing confirms it: state abandons at turn 4.66 against
+cost's 3.69, so the contextual policy waits to see how the finale is going.
+
+The mechanism is the defence. Payload loss collapses 4.0% → 1.3% and threats
+cleared rise 5.46 → 6.14: three Assemblies on the line for one turn is worth
+more than the mission they were going to lose anyway.
+
+### But information and triage are substitutes, not complements
+
+| triage is worth | |
+|---|---|
+| with no sight at all | **+2.07** |
+| with earned sight | +1.72 |
+| with full sight | +0.55 |
+
+Triage is worth most where the player knows least and nothing where it knows
+everything. **Both fix the same deficiency** — committing to missions that
+should not be attempted. Sight stops it by sizing the commitment correctly;
+triage stops it by declining. So a finale where defence both prevents losses
+*and* buys intelligence, *and* failures are tactical sacrifices, is two
+solutions to one problem. The design should pick one.
+
+### And the diagnostic did not clear
+
+The review is formally right that full information weakly dominates coarse
+under an optimal policy — a player given the exact Target can always discard
+the precision — so the measured reversal is **policy misspecification, not a
+property of the game**. Kept as a benchmark:
+
+| | Standard | Nobulous |
+|---|---|---|
+| coarse − full, no triage | +0.61 | +0.19 |
+| coarse − full, with triage | +0.92 | +0.13 |
+
+**It does not shrink.** Triage repaired a different hole from the one the
+reversal diagnoses: "never declines a mission" is not the same defect as
+"over-reacts to an extreme Target within an attempt".
+
+**What this does not settle:** the state policy is hand-written — a bar, a
+reserve, an urgency test — so +0.55 is a heuristic's figure and not a
+ceiling. Enumerating the eight Assembly assignments and evaluating
+continuation values would give a real upper benchmark, and until that exists
+every "the player adapts it away" claim here carries the caveat that one such
+claim already had to be struck.

@@ -651,3 +651,92 @@ one in eight.
 
 HARNESSES: aoscheap.py, aoscheap2.py; FINALE_SIGHT_COST, FINALE_SIGHT_GRAIN,
 FINALE_SIGHT_SHARE in aos.py.
+
+
+IS THIS MISSION WORTH ATTEMPTING - 2026-12-18
+=============================================
+Outside review: the allowance of two failed missions is an existing, scarce,
+strategically meaningful resource the model treats purely as a buffer against
+bad luck rather than as something to spend, and that matters more than any
+card. Agreed, and measured. aostriage.py, 500 games a Technician a seed, two
+seed families. "cost" abandons any mission over the bar - the INSTRUCTION
+version, included because it is the thing to beat. "state" abandons only when
+the failure is affordable (a reserve kept while missions remain) and the
+defence is worth having this turn (a threat about to activate or an advanced
+track).
+
+  Standard                win   want   luck  aband  turn  cleared payload wspare
+  A flat  blind  none   46.6%   0.00   1.24   0.00     -     5.72    5.6%   1.07
+  B flat  full   none   48.7%   0.00   1.12   0.00     -     5.69    5.9%   1.12
+  C flat  full   state  48.8%   0.03   1.12   0.03  4.41     5.74    5.6%   1.10
+  D wide  blind  none   39.7%   0.00   1.66   0.00     -     5.46    5.5%   0.83
+  E wide  blind  state  41.8%   0.25   1.59   0.25  4.19     5.78    1.5%   0.62
+  F wide  full   none   57.0%   0.00   0.57   0.00     -     5.46    4.0%   1.46
+  G wide  full   cost   50.8%   1.56   0.46   1.56  3.69     6.17    0.5%   0.15
+  H wide  full   state  57.5%   0.52   0.53   0.52  4.66     6.14    1.3%   1.01
+  I wide  earned none   53.1%   0.00   0.93   0.00     -     5.66    6.1%   1.18
+  J wide  earned state  54.9%   0.44   0.78   0.44  4.78     6.09    1.9%   0.91
+
+  Nobulous agrees in sign throughout; the contrasts are roughly halved.
+
+THE PREMISE IS HALF RIGHT. Winners leave 0.83 to 1.46 of the two failures
+UNSPENT, so they consume half to one of them - accidentally. Nothing was ever
+spent on purpose, which is the part the review has right, but the allowance
+is not lying idle. AND THE SLACK IS LARGEST EXACTLY WHERE TRIAGE HELPS LEAST:
+1.46 unspent on wide-with-full-sight, the arm where triage adds +0.55.
+
+THE CONTEXTUAL RULE IS THE ONLY ONE THAT WORKS, AND BY A WIDE MARGIN. The
+bare Target threshold is ACTIVELY HARMFUL - G abandons 1.56 missions a finale
+and wins 50.8% against 57.0% for attempting everything, so "abandon any
+Target 8" costs 6.2 points. The state-conditioned rule abandons 0.52 and wins
+57.5%. THE GAP BETWEEN THE NAIVE RULE AND THE CONTEXTUAL ONE IS +6.72 AT
+STANDARD AND +2.85 AT NOBULOUS - larger than any card effect measured in this
+whole exercise, and exactly the "another instruction" failure the review
+predicted. The timing shows it too: state abandons at turn 4.66 against
+cost's 3.69, so the contextual policy WAITS to see how the finale is going.
+  The mechanism is the defence. Payload loss collapses 4.0% to 1.3% and
+threats cleared rise 5.46 to 6.14: three Assemblies on the line for one turn
+is worth more than the mission they were going to lose anyway.
+
+BUT INFORMATION AND TRIAGE ARE SUBSTITUTES, NOT COMPLEMENTS - which is the
+contrast the review asked for, answered negatively:
+
+  triage with NO sight at all      +2.07   (D -> E)
+  triage with EARNED sight         +1.72   (I -> J)
+  triage with FULL sight           +0.55   (F -> H)
+
+Triage is worth most where the player knows least and almost nothing where it
+knows everything, and +0.55 is at the noise floor. BOTH ARE FIXING THE SAME
+DEFICIENCY: the player commits to missions it should not attempt. Sight stops
+it by letting it size the commitment correctly; triage stops it by letting it
+decline. Doing both adds little. So the proposed finale - defence that both
+prevents losses AND buys intelligence, plus failures as tactical sacrifices -
+is two solutions to one problem, and the design should pick one.
+
+AND THE DIAGNOSTIC DID NOT CLEAR. The review is formally right that full
+information weakly dominates coarse under an optimal policy, since a player
+given the exact Target can always discard the precision - V*(X) >= V*(g(X)) -
+so the measured reversal is policy misspecification and not a property of the
+game. Keeping it as a benchmark for the repaired policy, aosdiag.py at 700
+games a Technician a seed:
+
+  coarse minus full, NO triage      +0.61 Standard   +0.19 Nobulous
+  coarse minus full, WITH triage    +0.92 Standard   +0.13 Nobulous
+
+IT DOES NOT SHRINK. Around the 0.5-point noise floor throughout and
+consistently positive in sign, so triage repaired a DIFFERENT hole from the
+one the reversal diagnoses: "never declines a mission" is not the same defect
+as "over-reacts to an extreme Target within an attempt". The allocation rule
+is still leaving value on the table.
+
+WHAT THIS DOES NOT SETTLE. The state policy here is hand-written - a bar, a
+reserve and an urgency test - so +0.55 over full sight is a heuristic's
+figure and not a ceiling. The review's proposal to enumerate the eight
+Assembly assignments and evaluate continuation values would give a real upper
+benchmark, and until that exists every "the player adapts it away" statement
+in this file carries the same caveat as the one that had to be struck this
+morning.
+
+HARNESSES: aostriage.py, aosdiag.py; FINALE_TRIAGE_MODE "cost" and "state",
+FINALE_TRIAGE_BAR, FINALE_TRIAGE_RESERVE, FINALE_TRIAGE_LATE in aos.py, all
+default off. New stats: fail_want, fail_luck, abandoned, aband_t, aband_need.

@@ -1,3 +1,37 @@
+2026-12-18  NO RULE CHANGED, AND TRIAGE IS WORTH MORE THAN ANY CARD - BUT IT
+            SUBSTITUTES FOR INFORMATION RATHER THAN COMPOUNDING IT
+  Still nothing printed.  Outside review put the triage gap above every card
+  result and asked that mission-card work stop until it was measured.  It was
+  right to.
+  THE PREMISE IS HALF RIGHT: winners leave 0.83 to 1.46 of the two failures
+  unspent, so they consume half to one of them ACCIDENTALLY.  Nothing was
+  ever spent on purpose, which is the part the review has right, but the
+  allowance is not idle - and the slack is largest, 1.46, exactly where
+  triage helps least.
+  THE CONTEXTUAL RULE IS THE ONLY ONE THAT WORKS.  A bare Target threshold -
+  abandon any Target 8 - is ACTIVELY HARMFUL at 50.8% against 57.0% for
+  attempting everything, costing 6.2 points, while the state-conditioned rule
+  gains +0.55.  THE GAP BETWEEN THE NAIVE RULE AND THE CONTEXTUAL ONE IS
+  +6.72 AT STANDARD AND +2.85 AT NOBULOUS, larger than any card effect
+  measured in this whole exercise and exactly the "another instruction"
+  failure the review predicted.  State abandons at turn 4.66 against cost's
+  3.69, so the contextual policy waits to see how the finale is going.  The
+  mechanism is the defence: payload loss collapses 4.0 to 1.3% and threats
+  cleared rise 5.46 to 6.14.
+  BUT INFORMATION AND TRIAGE ARE SUBSTITUTES, NOT COMPLEMENTS - the contrast
+  the review asked for, answered negatively.  Triage is worth +2.07 with no
+  sight, +1.72 with earned sight and +0.55 with full sight.  Both fix the
+  same deficiency, committing to missions that should not be attempted:
+  sight stops it by sizing the commitment correctly, triage by declining.  So
+  a finale where defence both prevents losses AND buys intelligence AND
+  failures are tactical sacrifices is two solutions to one problem.
+  AND THE DIAGNOSTIC DID NOT CLEAR.  Full information weakly dominates coarse
+  under an optimal policy, so the earlier reversal is policy misspecification
+  and not a property of the game; kept as a benchmark it reads +0.61 without
+  triage and +0.92 with it at Standard.  Triage repaired a DIFFERENT hole:
+  "never declines a mission" is not "over-reacts to an extreme Target within
+  an attempt".  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND SHRINKING THE SIGHT CARD TO FIT REMOVES WHAT
             MADE IT INTERESTING
   Still nothing printed.  Sight at one cleared threat, full grain, on every

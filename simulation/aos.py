@@ -821,6 +821,25 @@ FINALE_SIGHT_GRAIN = "full"
 FINALE_SIGHT_GRAINS = ("full", "half")
 FINALE_SIGHT_SHARE = 8
 
+# INTENTIONAL TRIAGE - the allowance as an EXPENDABLE RESOURCE and not a
+# buffer. Outside review, 2026-12-18, and it is right that this matters more
+# than any card: the rules permit two failed missions, the model has never
+# spent one on purpose, and those are different games. See also the triage
+# branch further down, which has never run because it sits behind the
+# FINALE_MISSION_FUND == "all" return.
+#   cost    abandon any mission needing more than FINALE_TRIAGE_BAR expected
+#           successes. A pure Target threshold - the INSTRUCTION version,
+#           included precisely because it is the thing to beat.
+#   state   the same bar, but only when the failure is affordable (a reserve
+#           is kept while missions remain) AND the defence is worth having
+#           this turn (a threat about to activate, or an advanced track).
+#           If this beats "cost", the decision is contextual.
+FINALE_TRIAGE_MODE = None
+FINALE_TRIAGE_MODES = (None, "cost", "state")
+FINALE_TRIAGE_BAR = 8.0
+FINALE_TRIAGE_RESERVE = 1
+FINALE_TRIAGE_LATE = 2
+
 FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
 FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
 FINALE_REPAIR_STEPS = 1         # Carry a Moving Load: payload steps undone
@@ -4232,9 +4251,13 @@ class Game(object):
                           "missions": missions, "target_sum": 0,
                           "twisted": 0, "coupled": 0,
                           "sighted": 0, "relayed": 0,
-                          "forgave": 0,
+                          "forgave": 0, "abandoned": 0,
+                          "aband_t": 0, "aband_need": 0,
+                          "fail_want": 0, "fail_luck": 0,
+                          "spare_allow": 0,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0}
+        left_n = sum(1 for c in deck if c)
         for card in deck:
             if not card:
                 raises += 1
@@ -4252,9 +4275,14 @@ class Game(object):
             if bump:
                 self._fin_stat["bumped"] += 1
             raises = 0
+            # See _triage: the policy reads how much finale is left and how
+            # far the payload has gone.
+            self._fin_left = left_n
+            self._fin_track = track
             tw = bool(twist.pop()) if twist else False
             if tw:
                 self._fin_stat["twisted"] += 1
+            left_n -= 1
             self._fin_stat["turns"] += 1
             # Carry a Moving Load, reworked: REPAIR the payload track.
             # Every other card PREVENTS; this one undoes progress already
@@ -4426,6 +4454,10 @@ class Game(object):
             if got < need:
                 failed += 1
                 self._fin_stat["fails"] += 1
+                if not funders:
+                    self._fin_stat["fail_want"] += 1
+                else:
+                    self._fin_stat["fail_luck"] += 1
                 if tw and FINALE_TWIST == "lockdown":
                     # See FINALE_TWIST: the failure costs the line too.
                     spare = spare // 2
@@ -4504,6 +4536,15 @@ class Game(object):
             want = (FINALE_COMMIT_ABSOLUTE if FINALE_COMMIT_ABSOLUTE
                     is not None else
                     need + policy_value(FINALE_COMMIT_MARGIN, self))
+            if FINALE_TRIAGE_MODE and self._triage(need, threats, failed):
+                # See FINALE_TRIAGE_MODE: write this one off and put every
+                # Assembly on the line. The mission fails by arithmetic -
+                # nothing funds it - which is what spending the allowance
+                # on purpose looks like.
+                self._fin_stat["abandoned"] += 1
+                self._fin_stat["aband_t"] += self._fin_stat["turns"]
+                self._fin_stat["aband_need"] += need
+                return [], list(adv)
             funders = list(order)
             for k in range(1, len(order) + 1):
                 cand = order[:k]
@@ -4528,6 +4569,24 @@ class Game(object):
             self._fin_stat["triaged"] += 1
             return [p for p in adv if p != best], [best]
         return [best], [p for p in adv if p != best]
+
+    def _triage(self, need, threats, failed):
+        """Is this mission worth attempting at all? See FINALE_TRIAGE_MODE."""
+        if need <= FINALE_TRIAGE_BAR:
+            return False
+        if failed >= FINALE_ALLOWANCE:
+            return False          # the next failure ends the game
+        if FINALE_TRIAGE_MODE == "cost":
+            return True
+        # "state": the failure has to be affordable AND the defence has to
+        # be worth having THIS turn, or the write-off buys nothing.
+        left = getattr(self, "_fin_left", 0)
+        reserve = FINALE_TRIAGE_RESERVE if left > FINALE_TRIAGE_LATE else 0
+        if FINALE_ALLOWANCE - (failed + 1) < reserve:
+            return False
+        urgent = any(t[0] >= FINALE_THREAT_FUSE - 1 for t in threats)
+        pressed = getattr(self, "_fin_track", 0) >= FINALE_TRACK - 2
+        return bool(urgent or pressed)
 
     def _finale_hold(self, threats, spare, spent, pool):
         """Spend the line's successes on threats, then recover dice."""
