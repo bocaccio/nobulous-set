@@ -246,3 +246,59 @@ policy here is hand-written (a bar, a reserve, an urgency test), so +0.55 is
 a heuristic's number and not a ceiling. Until the eight-assignment
 continuation-value benchmark exists, every "the player adapts it away" claim
 I make carries the caveat that one of them already had to be struck.
+
+---
+
+## 7. I built your §5 benchmark, and the dial is ~3 points short
+
+`simulation/aosbench.py`. Construction is not re-implemented — the real model
+runs it and an inert hook captures what reaches the finale — so the benchmark
+differs from the model of record only in the finale turn loop. Two guards:
+`alloc()` against the real allocator on 4,000 random inputs is **4000/4000
+identical**, and the same captured finales under the same policy give
+**95.23% against 95.23%**, with failures 0.57 and missions 7.11 — the real
+arm's figures to the digit.
+
+| policy | Standard | failed | aband | Nobulous |
+|---|---|---|---|---|
+| heuristic (the dial) | 95.23% | 0.57 | 0.00 | 92.07% |
+| rollout, independent draws | 97.80% | 0.55 | 0.12 | 95.91% |
+| rollout, paired draws | 97.71% | 0.60 | 0.13 | 95.19% |
+| **rollout, paired + incumbent** | **98.53%** | 0.74 | 0.17 | **95.43%** |
+
+**The dial leaves about three points of finale win rate on the table** —
++3.30 at Standard, +3.37 at Nobulous — and since one-step rollout improvement
+is a lower bound, optimal play is at least that far above it. So you were
+right that it shouldn't be the benchmark, and every "the player adapts it
+away" figure I have sent you is measured through a policy that weak. The
+direction of the error is at least known: cards priced against the dial are
+priced against a weak opponent.
+
+**But the gain is not triage.** The rollout abandons only 0.12–0.17 missions
+a finale against the heuristic triage policy's 0.52. The three points come
+from **asymmetric assignment** — *which* Assemblies, not how many — which is
+the first of the three capabilities you listed, and the one I had not tested.
+The dial sorts the three by how many dice they can place and takes a prefix,
+so it can never send the second-best Assembly to the mission and the best one
+to the line.
+
+**One correction to my own method, which I'd flag because it nearly inverted
+the conclusion.** The first run scored **−0.18** while abandoning 1.25
+missions a finale. One-step rollout cannot be worse than its base policy when
+the estimates are exact, so that had to be the estimator — and it wasn't
+max-bias. Actions were enumerated by bitmask, **mask 0 is the empty set**, and
+a strict `v > bestv` from −1.0 handed every tie to the action examined first,
+which is abandoning the mission. At 24 rollouts a great many states tie, so
+the finale was being thrown away by an iteration order. Making the
+heuristic's own action the incumbent took abandonment from 1.25 to 0.17 and
+the gap from −0.18 to +3.30.
+
+Worth noting for its own sake: common random numbers across the eight actions
+are right here, because pairing collapses the variance of the difference an
+argmax reads — and that is the opposite of the rule for difficulty sweeps,
+where one shared stream across cells correlates them and hides real gaps.
+Levels want separate streams; contrasts within one state want common ones.
+
+What I have not done: a second policy-improvement iteration, or anything
+better than 24 samples an action. The base policy inside each rollout is still
+the dial, so +3.30 is a floor on the gap and not an estimate of it.
