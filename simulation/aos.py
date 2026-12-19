@@ -803,6 +803,24 @@ FINALE_LINE_MODES = (None, "relay", "foresee", "forgive")
 FINALE_RELAY_CAP = 2
 FINALE_FORGIVE_N = 3
 
+# AND SIGHT AT ONE CLEARED THREAT IS WORTH +13 AGAINST A BAND ABOUT 3 POINTS
+# WIDE, so the question stopped being whether the line can buy something and
+# became HOW LITTLE IT CAN BE ALLOWED TO BUY. Three axes, each cheapening a
+# different part of the transaction:
+#   FINALE_SIGHT_COST   cleared threats per look. The bar.
+#   FINALE_SIGHT_GRAIN  "full" is the Target; "half" is only which side of
+#                       the deck's median it falls on, reported as that
+#                       side's mean - the card says hot or cold and not how
+#                       hot. Partial information, which is the cheapest
+#                       thing a card can sell that is not nothing.
+#   FINALE_SIGHT_SHARE  how many of the eight mission cards offer the look
+#                       at all. This is the axis that matters for a DECK:
+#                       sight is a property of a card, not a global rule.
+FINALE_SIGHT_COST = 1
+FINALE_SIGHT_GRAIN = "full"
+FINALE_SIGHT_GRAINS = ("full", "half")
+FINALE_SIGHT_SHARE = 8
+
 FINALE_BANK_CAP = None          # Place a Fragile Load: successes carried
 FINALE_FOOT_SLOTS = 1           # Cross Broken Ground: colours ignored
 FINALE_REPAIR_STEPS = 1         # Carry a Moving Load: payload steps undone
@@ -4177,7 +4195,13 @@ class Game(object):
                      + [False] * (8 - FINALE_TWIST_SHARE))
             self.rng.shuffle(twist)
             twist = twist[:missions]
-        # See FINALE_LINE_MODE.
+        # See FINALE_LINE_MODE and FINALE_SIGHT_SHARE.
+        offers = None
+        if FINALE_LINE_MODE == "foresee" and FINALE_SIGHT_SHARE < 8:
+            offers = ([True] * FINALE_SIGHT_SHARE
+                      + [False] * (8 - FINALE_SIGHT_SHARE))
+            self.rng.shuffle(offers)
+            offers = offers[:missions]
         sight = False
         relay = 0
         forgiven = 0
@@ -4308,10 +4332,20 @@ class Game(object):
                         / len(FINALE_MISSION_TARGETS)) + bump
             blindmark = FINALE_COMMIT_ABSOLUTE
             if sight and FINALE_LINE_MODE == "foresee":
-                # The line bought a look at this card, so the commitment
-                # may be sized against the real Target.
-                globals()["FINALE_COMMIT_ABSOLUTE"] = None
+                # The line bought a look at this card. See
+                # FINALE_SIGHT_GRAIN for how much of it the card sells.
                 self._fin_stat["sighted"] += 1
+                if FINALE_SIGHT_GRAIN == "full" or not FINALE_MISSION_TARGETS:
+                    globals()["FINALE_COMMIT_ABSOLUTE"] = None
+                else:
+                    # "Hot or cold": the side of the deck's median, priced
+                    # at that side's own mean.
+                    _d = sorted(FINALE_MISSION_TARGETS)
+                    _med = _d[len(_d) // 2]
+                    _side = [x for x in _d if (x >= _med) == (base >= _med)]
+                    globals()["FINALE_COMMIT_ABSOLUTE"] = (
+                        float(sum(_side)) / len(_side) + bump
+                        + policy_value(FINALE_COMMIT_MARGIN, self))
             mark = FINALE_COMMIT_MARGIN
             if tw and FINALE_TWIST_AWARE:
                 globals()["FINALE_COMMIT_MARGIN"] = mark + FINALE_TWIST_AWARE
@@ -4411,7 +4445,13 @@ class Game(object):
             if FINALE_LINE_MODE == "relay":
                 relay = min(self._fin_spare_left, FINALE_RELAY_CAP)
             elif FINALE_LINE_MODE == "foresee" and got_clear:
-                sight = True
+                # See FINALE_SIGHT_COST: clears bank toward the next look,
+                # and only a card that offers one pays out.
+                self._fin_sight = getattr(self, "_fin_sight", 0) + got_clear
+                if (self._fin_sight >= FINALE_SIGHT_COST
+                        and (offers is None or (offers and offers.pop()))):
+                    self._fin_sight -= FINALE_SIGHT_COST
+                    sight = True
             elif FINALE_LINE_MODE == "forgive" and got_clear:
                 self._fin_clears = getattr(self, "_fin_clears", 0) + got_clear
                 while self._fin_clears >= FINALE_FORGIVE_N:

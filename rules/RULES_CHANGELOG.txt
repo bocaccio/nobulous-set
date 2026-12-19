@@ -1,3 +1,39 @@
+2026-12-18  NO RULE CHANGED, AND SHRINKING THE SIGHT CARD TO FIT REMOVES WHAT
+            MADE IT INTERESTING
+  Still nothing printed.  Sight at one cleared threat, full grain, on every
+  card is +13.18 at Standard against a band about 3 points wide, so three
+  axes were swept: the BAR (clears a look), the GRAIN (the Target, or only
+  which side of the deck's median), and the SHARE (how many of the eight
+  cards offer a look - the axis that matters for a deck, since sight is a
+  card's property and not a global rule).
+  THE PRINTABLE POINT IS ONE CARD IN EIGHT AT ONE CLEARED THREAT: +2.51 at
+  Standard and +1.60 at Nobulous.  As a card it is one line - "if you cleared
+  a threat this turn, look at the next mission" - and it is ONE card, not
+  eight.  Share is the cleanest lever and near linear in the count: 8 / 4 / 2
+  / 1 cards gives +13.18 / +8.07 / +4.54 / +2.51.
+  AND COARSE INFORMATION IS MORE EXPENSIVE THAN FULL, WHICH IS BACKWARDS.
+  "Hot or cold" beats the exact Target at every dose, +13.89 against +13.18
+  on all eight and +3.21 against +2.51 at one card in eight, because the
+  coarse signal is a SHRUNK estimate and shrinkage beats the point estimate
+  when the response is lumpy - a real Target of 8 pulls a third Assembly onto
+  the mission and strips the line, where the high half's mean of 7.0 commits
+  two and keeps one back.
+  PART OF THAT IS THE POLICY AND THE GAP IS NOW NAMED: the triage branch in
+  _finale_commit sits after the FINALE_MISSION_FUND == "all" return, so IT
+  HAS NEVER RUN IN ANY MEASURED ARM OF THE REWORKED FINALE.  The modelled
+  player cannot choose to write a mission off, so full sight makes it play
+  worse on the extremes while the coarse band accidentally supplies the
+  restraint triage would have supplied on purpose.
+  AND WHAT THE PRINTABLE DOSE BUYS, HONESTLY: at one card in eight the
+  threats cleared a finale move 5.46 to 5.52, which is nothing.  The card is
+  a +2.5 bonus and not a behavioural change; the version that made the line
+  worth holding costs four times the whole band.  So the choice is not "how
+  little" after all - print it cheap for a bonus that changes no decisions,
+  or print it strong and pay with a higher mean Target.  One exception: at
+  NOBULOUS every sight arm drops payload loss from 6.8% to 5.7%, the cheapest
+  included, so where threats bite hardest it does change behaviour even at
+  one in eight.  Workings in simulation/aosprereq.txt.
+
 2026-12-18  NO RULE CHANGED, AND THE LINE CAN BE MADE WORTH HOLDING - BY
             SELLING IT INFORMATION
   Still nothing printed.  Both coupled-production candidates punished a thin

@@ -2369,3 +2369,73 @@ in the finale, with the payload loss unmoved. But sight at one cleared threat
 is worth +13 and relay at cap 1 is worth +6. **The next question is not
 whether the line can buy something. It is how little it can be allowed to
 buy.**
+
+---
+
+## How little can the line be allowed to buy? — 2026-12-18
+
+Three axes cheapen the transaction: the **bar** (cleared threats a look), the
+**grain** (the Target, or only which side of the deck's median it falls on),
+and the **share** (how many of the eight cards offer a look at all — the axis
+that matters for a deck, because sight is a card's property and not a global
+rule). All against the blind policy on the wide deck.
+
+| arm | Standard | Nobulous | failed | payload | looks |
+|---|---|---|---|---|---|
+| blind baseline | — | — | 1.66 | 5.5% | — |
+| cost 1, full, all 8 | +13.18 | +5.56 | 0.93 | 6.0% | 4.07 |
+| cost 2, full, all 8 | +8.85 | +3.86 | 1.25 | 5.7% | 2.30 |
+| cost 3, full, all 8 | +6.36 | +2.74 | 1.39 | 5.5% | 1.44 |
+| cost 1, **half**, all 8 | **+13.89** | +5.76 | 0.89 | 6.2% | 3.70 |
+| cost 1, full, 4 of 8 | +8.07 | +3.96 | 1.28 | 5.7% | 2.20 |
+| cost 1, full, 2 of 8 | +4.54 | +2.53 | 1.46 | 5.7% | 1.14 |
+| **1 of 8, cost 1** | **+2.51** | **+1.60** | 1.54 | 5.7% | 0.58 |
+| 2 of 8, cost 2 | +4.06 | +2.06 | 1.48 | 5.7% | 0.91 |
+| reads everything | +16.90 | +7.03 | 0.58 | 4.0% | — |
+
+**The printable point is one card in eight at one cleared threat** — +2.51 at
+Standard, +1.60 at Nobulous, inside a band about 3 points wide. As a card it
+is one line: *"If you cleared a threat this turn, look at the next mission."*
+And it is **one** card, not eight.
+
+**Share is the cleanest lever** and close to linear in the count: 8 / 4 / 2 /
+1 cards gives +13.18 / +8.07 / +4.54 / +2.51. The bar is coarser and costs a
+line of rules text where the share costs nothing.
+
+### Coarse information is more expensive than full, which is backwards
+
+"Hot or cold" beats the exact Target at every dose: **+13.89 against +13.18**
+on all eight, +10.58 against +8.85 at cost 2, +3.21 against +2.51 at one card
+in eight. The coarse signal is a *shrunk* estimate, and shrinkage beats the
+point estimate when the response is lumpy — the real Target of 8 pulls a
+third Assembly onto the mission and strips the line, where the high half's
+mean of 7.0 commits two and keeps one back. With an allowance of 2 a
+written-off mission is affordable and a stripped line is not.
+
+**But part of that is the policy, and the gap deserves naming.** The triage
+branch in `_finale_commit` — *"a write-off spent on purpose, which is what
+the allowance is a budget for"* — sits after the `FINALE_MISSION_FUND ==
+"all"` return, so **it has never run in any measured arm of the reworked
+finale.** The modelled player cannot choose to write a mission off; it always
+tries to clear. Full sight therefore makes it play *worse* on the extremes,
+and the coarse band accidentally supplies the restraint triage would have
+supplied deliberately. A human reading Target 8 would simply write it off. So
+full sight is understated here, and the inversion is evidence about the
+harness as much as about the card.
+
+### What the printable dose actually buys
+
+At one card in eight, threats cleared a finale move **5.46 → 5.52**, which is
+nothing. The card is a +2.5 bonus, not a behavioural change. The version that
+made the line worth holding — clearing on 0.58 of turns, failures 1.66 → 0.93
+— costs four times the whole band.
+
+**So the choice is not "how little" after all.** Print it cheap and get a
+small bonus that changes no decisions, or print it strong and pay for it with
+a higher mean Target. **Shrinking it until it fits removes the thing that
+made it interesting.**
+
+One exception worth keeping: at **Nobulous every sight arm drops payload loss
+from 6.8% to 5.7%**, the cheapest included, and threats cleared rise 5.32 →
+5.39. Where threats bite hardest the card changes behaviour even at one in
+eight.

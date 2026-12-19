@@ -124,12 +124,55 @@ Two caveats, both mine:
   only. A repeatable effect on a binary counter prices by its rate, which is
   continuous. The brief is corrected.
 
-So the live question is now a quantitative one: **sight at one cleared threat
-is worth +13 and carry at a cap of 1 is worth +6, against a difficulty band
-about 3 points wide.** How little can the line be allowed to buy and still be
-worth holding? A bar of two cleared threats, sight on the Target's *colour*
-rather than its number, or a look at the deck's order rather than its next
-card are all cheaper than what I tested, and none is priced.
+## 5. And then I priced it cheaper, which answered the question badly
+
+Sight at one cleared threat is +13 against a band about 3 points wide, so I
+swept three axes: the bar (clears per look), the grain (the Target, or only
+which side of the deck's median it falls on), and the share (how many of the
+eight cards offer a look at all).
+
+| arm | Standard | Nobulous | cleared/finale |
+|---|---|---|---|
+| blind baseline | — | — | 5.46 |
+| cost 1, full, all 8 | +13.18 | +5.56 | — |
+| cost 1, full, 4 of 8 | +8.07 | +3.96 | — |
+| cost 1, full, 2 of 8 | +4.54 | +2.53 | 5.56 |
+| **1 of 8, cost 1** | **+2.51** | **+1.60** | 5.52 |
+| reads everything | +16.90 | +7.03 | — |
+
+**The printable point is one card in eight at one cleared threat** — one
+line of text, and one card rather than eight. Share is near linear in the
+count: 8 / 4 / 2 / 1 gives +13.18 / +8.07 / +4.54 / +2.51.
+
+**But at that dose it buys nothing behavioural.** Threats cleared a finale
+move 5.46 → 5.52. The card is a +2.5 bonus; the version that actually made
+the line worth holding costs four times the whole band. So the honest answer
+to "how little" is that **shrinking it until it fits removes the thing that
+made it interesting** — print it cheap for a bonus that changes no decisions,
+or print it strong and pay for it with a higher mean Target.
+
+Two things you may find more interesting than that:
+
+**Coarse information is more expensive than full, which is backwards.** "Hot
+or cold" beats the exact Target at every dose — +13.89 vs +13.18 on all
+eight, +3.21 vs +2.51 at one in eight. The coarse signal is a *shrunk*
+estimate, and shrinkage beats the point estimate when the response is lumpy:
+a real Target of 8 pulls a third Assembly onto the mission and strips the
+line, where the high half's mean of 7.0 commits two and keeps one back.
+
+**And that exposed a hole in my harness, not just my cards.** The triage
+branch — *give the strong Assembly to the line and let this mission take the
+dregs, a write-off spent on purpose* — sits behind a funding-mode check and
+**has never run in any measured arm of the reworked finale.** The modelled
+player cannot choose to abandon a mission, even though an allowance of 2 is
+precisely a budget for doing so. So full sight makes it play *worse* on the
+extremes, and the coarse band accidentally supplies the restraint triage
+would have supplied deliberately.
+
+Which reframes your §4 point one more time. The missing decision may not be
+"how many Assemblies to commit" at all — it may be **"is this mission worth
+attempting"**, a question the rules already price at two free failures and
+my player has never been allowed to ask.
 
 Constraints unchanged: eight cards, no new components, mean Target near 6.
 Surplus mission output is discarded — now correctly stated.

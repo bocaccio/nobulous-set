@@ -567,3 +567,87 @@ something. It is how little it can be allowed to buy.
 
 HARNESSES: aosline.py, aosfore.py; FINALE_LINE_MODE "relay", "foresee",
 "forgive" in aos.py, all default off.
+
+
+HOW LITTLE CAN THE LINE BE ALLOWED TO BUY - 2026-12-18
+======================================================
+Sight at one cleared threat, full grain, on every card, is +13.18 at Standard
+against a band about 3 points wide. Three axes cheapen the transaction: the
+BAR (cleared threats a look), the GRAIN (the Target, or only which side of
+the deck's median it falls on), and the SHARE (how many of the eight cards
+offer a look at all - the axis that matters for a deck, because sight is a
+card's property and not a global rule). aoscheap.py and aoscheap2.py, 600 to
+700 games a Technician a seed, wide deck, against the blind policy:
+
+  arm                        Standard   Nobulous   failed   payload   looks
+  blind baseline               +0.00      +0.00     1.66      5.5%    0.00
+  cost 1, full, all 8         +13.18      +5.56     0.93      6.0%    4.07
+  cost 2, full, all 8          +8.85      +3.86     1.25      5.7%    2.30
+  cost 3, full, all 8          +6.36      +2.74     1.39      5.5%    1.44
+  cost 1, HALF, all 8         +13.89      +5.76     0.89      6.2%    3.70
+  cost 2, HALF, all 8         +10.58      +4.25     1.17      5.7%    2.26
+  cost 1, full, 4 of 8         +8.07      +3.96     1.28      5.7%    2.20
+  cost 1, full, 2 of 8         +4.54      +2.53     1.46      5.7%    1.14
+  cost 2, full, 4 of 8         +6.46      +3.24     1.37      5.6%    1.60
+  cost 1, HALF, 4 of 8         +9.38      +4.39     1.24      5.8%    2.10
+  cost 2, HALF, 4 of 8         +7.56      +3.63     1.33      5.6%    1.55
+  reads everything            +16.90      +7.03     0.58      4.0%    0.00
+
+  and below that first sweep, aoscheap2.py at 700 a Technician a seed:
+
+  arm                        Standard   Nobulous   failed   payload   cleared
+  blind baseline               +0.00      +0.00     1.65      5.6%     5.46
+  1 of 8, cost 1               +2.51      +1.60     1.54      5.7%     5.52
+  1 of 8, cost 1, HALF         +3.21      +1.77     1.52      5.7%     5.51
+  2 of 8, cost 2               +4.06      +2.06     1.48      5.7%     5.52
+  2 of 8, cost 1               +4.69      +2.43     1.45      5.7%     5.56
+  3 of 8, cost 2               +5.49      +2.71     1.41      5.7%     5.54
+
+THE PRINTABLE POINT IS ONE CARD IN EIGHT AT ONE CLEARED THREAT: +2.51 at
+Standard and +1.60 at Nobulous, inside a band about 3 points wide. As a card
+it is one line - "if you cleared a threat this turn, look at the next
+mission" - and it is ONE card, not eight.
+
+SHARE IS THE CLEANEST LEVER and close to linear in the count: 8 / 4 / 2 / 1
+cards gives +13.18 / +8.07 / +4.54 / +2.51. The bar is coarser, 1 / 2 / 3
+giving +13.18 / +8.85 / +6.36, and it costs a line of rules text where the
+share costs nothing.
+
+AND COARSE INFORMATION IS MORE EXPENSIVE THAN FULL, WHICH IS BACKWARDS.
+"Hot or cold" beats the exact Target at every dose: +13.89 against +13.18 on
+all eight, +10.58 against +8.85 at cost 2, +3.21 against +2.51 at one card in
+eight. The coarse signal is a SHRUNK estimate, and shrinkage beats the point
+estimate when the response is lumpy: the real Target of 8 pulls a third
+Assembly onto the mission and strips the line, where the high half's mean of
+7.0 commits two and keeps one back. With an allowance of 2 a written-off
+mission is affordable and a stripped line is not.
+  BUT PART OF THAT IS THE POLICY, NOT THE GAME, AND THE GAP IS WORTH NAMING:
+the triage branch in _finale_commit - "give the strong Assembly to the line
+and let this mission take the dregs, a write-off spent on purpose, which is
+what the allowance is a budget for" - sits AFTER the `if FINALE_MISSION_FUND
+== "all"` return, so IT HAS NEVER RUN IN ANY MEASURED ARM OF THE REWORKED
+FINALE. The modelled player cannot choose to write a mission off; it always
+tries to clear. Full sight therefore makes it play WORSE on the extremes, and
+the coarse band accidentally supplies the restraint the triage policy would
+have supplied on purpose. A human reading Target 8 would simply write it off.
+So the true value of full sight is understated here, and the inversion is
+evidence about the harness as much as about the card.
+
+WHAT THE PRINTABLE DOSE ACTUALLY BUYS, HONESTLY: at one card in eight the
+threats cleared a finale move 5.46 to 5.52, which is nothing. The card is a
++2.5 bonus, not a behavioural change. The version that made the line worth
+holding - clearing on 0.58 of turns, failures 1.66 to 0.93 - costs four times
+the whole band.
+  THAT IS THE ANSWER TO THE QUESTION AS ASKED. The band allows about a fifth
+of what the mechanism is worth, and at that dose the behaviour does not
+shift. So the choice is not "how little" after all: print it cheap and get a
+small bonus that changes no decisions, or print it strong and pay for it with
+a higher mean Target. SHRINKING IT UNTIL IT FITS REMOVES THE THING THAT MADE
+IT INTERESTING.
+  One exception worth keeping: at NOBULOUS every sight arm drops payload loss
+from 6.8% to 5.7%, the cheapest arm included, and threats cleared rise 5.32
+to 5.39. Where threats bite hardest the card does change behaviour, even at
+one in eight.
+
+HARNESSES: aoscheap.py, aoscheap2.py; FINALE_SIGHT_COST, FINALE_SIGHT_GRAIN,
+FINALE_SIGHT_SHARE in aos.py.
