@@ -142,7 +142,8 @@ def run(name, games, seeds, drop=None):
                      100.0 * lost / max(1, fin_n),
                      100.0 * stand / max(1.0, turns), fin_n,
                      braced / max(1, fin_n),
-                     brace_fund / max(1.0, dear_n))
+                     brace_fund / max(1.0, dear_n),
+                     comm / max(1.0, turns))
     return out, fired
 
 
@@ -185,10 +186,11 @@ if __name__ == "__main__":
     print("  seeds %s" % (seeds,))
     print("ARM %s  games=%d a Technician a seed%s"
           % (what, games, "  drop=%s" % drop if drop else ""))
-    print("  rung        win   finale  fails  track  lost%  stand%     n")
-    for rung, (w, f, fl, tr, lo, sd, n, br, bf) in res.items():
-        print("  %-10s %6.2f  %6.2f  %5.2f  %5.2f  %5.1f  %5.1f  %5d"
-              % (rung, w, f, fl, tr, lo, sd, n))
+    print("  rung        win   finale  fails  track  lost%  stand%"
+          "  fund      n")
+    for rung, (w, f, fl, tr, lo, sd, n, br, bf, fu) in res.items():
+        print("  %-10s %6.2f  %6.2f  %5.2f  %5.2f  %5.1f  %5.1f  %5.3f  %5d"
+              % (rung, w, f, fl, tr, lo, sd, fu, n))
     if any(res[r][8] for r in res):
         # What the brace BOUGHT: Assemblies funding a dear mission. The
         # denominator is the dear card's own REVEALS, not every finale, so
