@@ -1215,3 +1215,135 @@ NOTHING PRINTED CHANGED IN ANY FAMILY. Every dial added (nochip, costs2,
 either, repair, MISSION_DECK_V4, MISSION_DECK_V5, FINALE_EITHER_KEEP)
 defaults off or inert; aos.run('Standard', 3000, seed=20, tech='architect')
 returns 0.5273333333333333 unchanged.
+
+================================================================
+TEACHING THE COMMIT POLICY TO SEE POINT OF NO RETURN - 2026-12-19
+================================================================
+
+The mission-deck write-up above closed with a caveat rather than a figure:
+_finale_commit is never told which clause was revealed, so the modelled
+player funds Point of No Return - where a failure costs TWO of the two-card
+allowance - exactly as it funds any other mission at Target 9. Its measured
+-4.46 at Easy was therefore an upper bound and not a price.
+
+FINALE_COMMIT_BRACE adds expected successes to `want` when the revealed
+clause is in FINALE_DEAR_CLAUSES, which holds "costs2" alone. A clause
+belongs there when FAILING costs more than one of the allowance; a clause
+that merely raises the difficulty is already priced, because `need` carries
+it. The dial defaults to 0.0 and stays there - see THE DEFAULT below.
+
+deck10 (the printed V5 deck), 400 games a Technician a seed, seeds (61,907).
+
+  brace   Easy   Standard  Hard   Nobulous | funders on the dear card
+  0.0    69.04    47.81   36.73    17.31   |  2.02
+  0.5    69.08    47.83   36.75    17.40   |  2.03
+  1.0    70.27    48.81   37.52    17.65   |  2.18
+  1.5    70.44    48.98   37.62    17.65   |  2.22
+  2.0    71.27    49.69   37.75    17.94   |  2.54
+  3.0    72.06    50.00   37.77    17.88   |  3.00
+
+Monotone to saturation. At 3.0 the policy commits all three Assemblies every
+time the card appears and cannot commit more, and at Easy it is STILL the
+best cell. So the policy was not merely different from a human's - it was
+wrong, and the card was being over-charged for it.
+
+A MONOTONE DIAL IS A BUG REPORT, NOT A MODEL. The same shape killed Split
+Decision one day earlier, where it meant "this choice has one right answer".
+Here it means "the heuristic leaves money on the table", which is a claim
+about the HARNESS and has to survive two controls before it is a claim about
+the CARD.
+
+CONTROL 1 - IS THE GLOBAL MARGIN MIS-SET? If the player under-commits on
+every card, then a dial that raises the commitment on one card is just the
+global error leaking in, and attributing it to the clause is the "net is not
+the parts" mistake in a new costume. FINALE_COMMIT_MARGIN swept on the same
+arm, no brace:
+
+  margin   Easy   Standard  Hard   Nobulous
+  0.0     67.10    47.44   36.21    16.92
+  0.5     69.04    47.81   36.73    17.31   <- configured
+  1.0     70.00    48.29   36.88    17.56
+  1.5     70.71    48.71   37.12    17.48
+  2.0     64.71    43.96   33.85    15.96
+
+The dial's own comment demanded an interior optimum and it has one: 1.5 is
+best and 2.0 collapses, because over-funding every mission strips the line
+and the payload runs. So the margin is a real trade and not a free lunch.
+
+BUT THE CONFIGURED VALUE IS 0.5 AND THE BEST IS 1.5. The modelled player
+wants about one more expected success than it asks for, worth +1.67 at Easy
+across the whole deck. That is a BIGGER finding than the card and it is
+deliberately left alone: raising it reprices every AoS finale figure in this
+repository, and a sweep ranked on the model's own win rate is still a sweep.
+
+It also settles control 1 in the card's favour, the other way round from the
+obvious reading. Bracing ONE card in eight (+1.40 at Easy at brace 1.5) buys
+as much as raising the margin on all EIGHT (+1.67). If the under-commitment
+were spread evenly, an eighth of the fix would buy about an eighth of the
+gain. It buys nearly all of it, so the error is concentrated on this card.
+
+CONTROL 2 - IS IT THE TARGET OR THE CLAUSE? Point of No Return is both the
+dearest card and the highest Target, and the two arrive together. Pointing
+FINALE_DEAR_CLAUSES at a card whose failure costs ONE separates them. Same
+arm, same seeds, brace 2.0 throughout, against the 69.04 base:
+
+  braced card          Target | Easy   Standard  Hard   Nobulous | d Easy
+  nopurple  Sealed Corridor 6 | 66.25    45.81   35.00    16.44  | -2.79
+  repair    Service Tunnel  7 | 68.98    47.73   36.65    17.27  | -0.06
+  nothreat  Open Ground     8 | 69.25    48.15   36.85    17.12  | +0.21
+  costs2    Point of No Ret 9 | 71.27    49.69   37.75    17.94  | +2.23
+
+OVER-COMMITTING IS BAD EVERYWHERE ELSE IN THE DECK. It costs 2.79 points on
+the cheapest mission, is free on the middle one, and is worth a fifth of a
+point on the Target-8 card. Only the card whose failure costs two rewards
+it. The Target trend across 6-7-8 is +3.00 over two steps; extrapolated one
+more step it would predict about +0.5 at Target 9 from the Target alone,
+leaving roughly +1.7 of the +2.23 to the clause itself. That decomposition
+is an extrapolation across one step and should be read as such, but the
+order of magnitude is not in doubt: ten times the Target-8 figure.
+
+WHAT THE CARD ACTUALLY COSTS. Against the clean leave-one-out arm
+(deck10 drop=costs2), on both seed pairs:
+
+                    Easy   Standard  Hard   Nobulous
+  (61,907)   blind  -4.46   -3.42   -2.58   -0.94
+  (61,907) bracing  -2.23   -1.54   -1.56   -0.31
+  (211,3301) blind  -4.35   -3.02   -2.63   -1.33
+  (211,3301) brace  -2.12   -1.35   -1.11   -0.97
+
+The card costs a bracing player about HALF what it costs a blind one, and
+the gain from bracing is +2.23 at Easy on BOTH pairs - the same to two
+decimals on independent streams. The card's price is an interval, 2.1 to
+4.5 points at Easy, and the width of that interval is the card: it is what
+reading one line of text is worth.
+
+For scale, making all nine Assemblies read differently - the whole 2026-12-15
+rework - hands an experienced player +1.76. This single card is worth +2.23.
+
+THE DEFAULT IS 0.0, for three reasons and not for the ladder's sake.
+  1. Every AoS figure published before today was measured through the blind
+     policy. A dial that moves the baseline silently is worse than one
+     nobody sets, which is this repository's standing rule for restore
+     dials.
+  2. The brace is a SKILL, not a fact about the game. It belongs where
+     "nine distinct" went: reported as a gradient, not folded into the
+     baseline. The model's competent player is defined elsewhere.
+  3. It would not break the band, but it would spend it. With brace 2.0 the
+     deck sits at |off| 0.912 on (61,907) and 1.902 on (211,3301), against
+     0.792 and 1.132 unbraced - still inside 2.1, with Standard alone at
+     +3.63 on the fresh pair. In band at the top of it is not a place to
+     leave a ladder for a reason unrelated to difficulty.
+
+WHAT THIS DOES NOT VINDICATE. The optimum is at the CORNER - commit
+everything, every time, and the curve never turns back. Point of No Return
+does not create a graded decision; it creates a single exception to one, and
+a player learns the exception once. That is permitted of a penalty, which
+may have an obvious response, where it was not permitted of Split Decision,
+whose whole text was supposed to BE the choice. But it is the honest limit:
+this card is a tuition fee, not a dilemma. It earns its slot on the 2.23
+points it charges for not reading it, and on nothing else.
+
+HARNESS. aosdeck.py argv[3] now takes several tokens joined by "+", so a
+dial and a leave-one-out can be asked for together: brace=<x>, margin=<x>,
+dear=<clause>, keep=<n>, or a bare clause name to drop. Both controls above
+need two settings at once and neither was expressible before.

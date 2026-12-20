@@ -1,3 +1,32 @@
+2026-12-19  AoS - the commit policy learns to read Point of No Return
+  Measurement only. No card, Target, mix, ladder or rule text changed, and
+  the new dial defaults off.
+
+  FINALE_COMMIT_BRACE lets the finale's commitment see a clause whose
+  failure costs more than one of the allowance. Swept on the printed mission
+  deck it is monotone to saturation, so the previous -4.46 for Point of No
+  Return was an upper bound on a blind policy and not the card's price.
+
+  Two controls. The global commitment margin has a real interior optimum,
+  but its configured 0.5 is one expected success below the best 1.5 - worth
+  +1.67 at Easy across the whole deck, left alone because raising it would
+  reprice every AoS figure here. And pointing the brace at a card whose
+  failure costs ONE shows over-commitment is bad everywhere else in the
+  deck: -2.79 at Target 6, -0.06 at 7, +0.21 at 8, against +2.23 on the one
+  card whose failure counts twice.
+
+  The card therefore costs 4.46 points at Easy to a player who treats it as
+  an ordinary Target 9 and 2.23 to one who empties the board onto it, the
+  same to two decimals on two independent seed pairs. That 2.23 is the
+  largest single-card skill gradient in the set; all nine Assemblies reading
+  differently is worth 1.76. The limit, stated in the draft: the optimum is
+  at the corner, so the card teaches its lesson once. It is a tuition fee,
+  not a dilemma.
+
+  Draft rulebook and AoS_REWORK.md updated; the stale "one complication has
+  not been run at all" open item is replaced, and the model's known
+  shortfall against a good player now has a size attached.
+
 2026-12-19  AoS mission finale: the two dead cards redesigned. Blind Drop
             and Forced Entry, both worth exactly zero, are replaced by
             Service Tunnel (move the payload back one step, Target 7) and

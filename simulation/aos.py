@@ -619,6 +619,30 @@ FINALE_THREAT_CHIP = False
 # monotone curve means one extreme dominates and there is still no choice.
 FINALE_COMMIT_MARGIN = 1.0
 
+# FINALE_COMMIT_BRACE - DOES THE PLAYER SEE THE CARD THAT DOUBLES THE COST OF
+# FAILING? Added 2026-12-19. The commitment above reads the revealed Target
+# and nothing else, so it funds Point of No Return - where a failure costs
+# TWO of the allowance, not one - exactly as it funds any other mission at
+# that Target. A real player would press harder, which is why the card's
+# measured -4.46 at Easy is the MOST it can cost and not its price.
+#
+# This is the mirror of the cap1 caveat. There a RESTRICTION was inflated by
+# the policy's own error - forbidding a mistake is worth whatever the mistake
+# cost. Here a PENALTY is inflated by the policy's blindness: not seeing the
+# bill coming is itself the error being priced.
+#
+# Expected successes added to `want`, on FINALE_COMMIT_MARGIN's scale.
+# 0.0 is off, and off is the default: every figure published before this day
+# was measured through a policy that could not see the clause, and a dial
+# that changes the baseline silently is worse than one nobody sets.
+FINALE_COMMIT_BRACE = 0.0
+
+# Which clauses the brace answers. A clause belongs here when failing the
+# mission costs MORE THAN ONE of the allowance, because that is the quantity
+# the policy's margin cannot see; a clause that merely makes the mission
+# harder is already priced, since `need` carries it.
+FINALE_DEAR_CLAUSES = ("costs2",)
+
 # ---------------------------------------------------------------------
 # THE PAYLOAD TRACK - the threats' OWN loss condition, designed 2026-12-17.
 #
@@ -4371,6 +4395,7 @@ class Game(object):
                           "aband_t": 0, "aband_need": 0,
                           "fail_want": 0, "fail_luck": 0,
                           "spare_allow": 0,
+                          "braced": 0, "brace_fund": 0, "dear_n": 0,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0,
                           "c_cap1": 0, "c_floor2": 0, "c_blind": 0,
@@ -4770,6 +4795,13 @@ class Game(object):
             want = (FINALE_COMMIT_ABSOLUTE if FINALE_COMMIT_ABSOLUTE
                     is not None else
                     need + policy_value(FINALE_COMMIT_MARGIN, self))
+            if FINALE_COMMIT_BRACE and clause in FINALE_DEAR_CLAUSES:
+                # See FINALE_COMMIT_BRACE. Applied to `want` however it was
+                # reached, the blind policy A included: not reading the
+                # TARGET and not reading the TEXT are different blindnesses,
+                # and only the first is what FINALE_COMMIT_ABSOLUTE models.
+                want += FINALE_COMMIT_BRACE
+                self._fin_stat["braced"] += 1
             if FINALE_TRIAGE_MODE and self._triage(need, threats, failed):
                 # See FINALE_TRIAGE_MODE: write this one off and put every
                 # Assembly on the line. The mission fails by arithmetic -
@@ -4798,6 +4830,11 @@ class Game(object):
                     funders = cand
                     break
             self._fin_stat["committed"] += len(funders)
+            if clause in FINALE_DEAR_CLAUSES:
+                # Counted whether or not the brace is on, so the two
+                # commitments are comparable on the same arm.
+                self._fin_stat["brace_fund"] += len(funders)
+                self._fin_stat["dear_n"] += 1
             return funders, [p for p in adv if p not in funders]
         # TRIAGE: a threat at fuse-1 activates next turn whatever this
         # mission does, and an eroded pool makes every LATER mission worse.

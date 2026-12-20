@@ -2862,3 +2862,73 @@ mirror of the `cap1` caveat — there the policy's error inflated a
 restriction's value, here its blindness inflates a penalty's.
 
 Workings in `simulation/aosprereq.txt`.
+
+## Teaching the commit policy to see Point of No Return - 2026-12-19
+
+The mission-deck write-up closed with a caveat: `_finale_commit` is never
+told which clause was revealed, so the modelled player funds *Point of No
+Return* - where a failure costs **two** of the two-card allowance - exactly
+as it funds any other Target 9. Its measured -4.46 at Easy was an upper
+bound, not a price.
+
+`FINALE_COMMIT_BRACE` adds expected successes to the commitment when the
+revealed clause is in `FINALE_DEAR_CLAUSES`, which holds `costs2` alone. It
+defaults to **0.0** and stays there.
+
+Swept on the printed deck, it is **monotone to saturation**: 69.04 at Easy
+unbraced, 72.06 at brace 3.0, where the policy commits all three Assemblies
+every time the card appears and cannot commit more. The policy was not
+merely different from a human's; it was wrong, and the card was being
+over-charged for it.
+
+A monotone dial is a bug report about the harness, not a finding about the
+card, so it took two controls.
+
+**Control 1 - is the global appetite mis-set?** `FINALE_COMMIT_MARGIN` swept
+on the same arm has a genuine interior optimum - 67.10 / 69.04 / 70.00 /
+70.71 / 64.71 at Easy for 0.0 / 0.5 / 1.0 / 1.5 / 2.0 - so the trade is
+real. But the configured value is 0.5 and the best is 1.5: **the modelled
+player wants about one more expected success than it asks for**, worth
++1.67 at Easy across the whole deck. That is left alone, because raising it
+reprices every AoS figure here. It also settles the control the other way
+round from the obvious reading: bracing *one* card in eight buys +1.40,
+nearly as much as raising the margin on all *eight* buys (+1.67), so the
+under-commitment is concentrated on this card rather than spread.
+
+**Control 2 - the Target or the clause?** The dearest card is also the
+highest Target. Pointing the brace at a card whose failure costs one
+separates them, brace 2.0 throughout, against the 69.04 base:
+
+| braced card | Target | Easy | change |
+|---|---|---|---|
+| Sealed Corridor (`nopurple`) | 6 | 66.25 | **-2.79** |
+| Service Tunnel (`repair`) | 7 | 68.98 | -0.06 |
+| Open Ground (`nothreat`) | 8 | 69.25 | +0.21 |
+| Point of No Return (`costs2`) | 9 | 71.27 | **+2.23** |
+
+Over-committing is *bad* everywhere else in the deck. Only the card whose
+failure costs two rewards it, and it rewards it ten times what the Target-8
+card does.
+
+**What the card costs**, against the clean leave-one-out arm, on two seed
+pairs: blind -4.46 / -3.42 / -2.58 / -0.94 and -4.35 / -3.02 / -2.63 /
+-1.33; bracing -2.23 / -1.54 / -1.56 / -0.31 and -2.12 / -1.35 / -1.11 /
+-0.97. The card costs a bracing player about half what it costs a blind one,
+and the +2.23 gain at Easy reproduced to two decimals on independent
+streams. **The price is an interval, and the width of the interval is the
+card.** For scale, making all nine Assemblies read differently hands an
+experienced player +1.76; this one card is worth +2.23.
+
+**The default is 0.0** because every earlier figure was measured blind,
+because the brace is a skill rather than a fact about the game, and because
+turning it on would put the deck at |off| 0.912 and 1.902 on the two pairs
+against 0.792 and 1.132 - in band, at the top of it, for a reason unrelated
+to difficulty.
+
+**What this does not vindicate.** The optimum is at the corner: commit
+everything, every time, and the curve never turns back. The card creates a
+single exception to a decision, not a graded one, and a player learns the
+exception once. That is permitted of a penalty where it was not permitted of
+*Split Decision*, whose whole text was supposed to *be* the choice - but it
+is the honest limit. **This card is a tuition fee, not a dilemma.** It earns
+its slot on the 2.23 points it charges for not reading it.

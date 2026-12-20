@@ -96,15 +96,22 @@ def arm(name, drop=None):
         aos.FINALE_MISSION_DECK = d
 
 
+_MARGIN = [None]
+
+
 def run(name, games, seeds, drop=None):
     configure()
+    if _MARGIN[0] is not None:
+        aos.FINALE_COMMIT_MARGIN = _MARGIN[0]
     arm(name, drop)
     out, fired = {}, {}
     for rung, mix in MIX.items():
         wins = n = 0
         fin_n = fin_w = 0
+        dear_n = 0.0
         fails = track = comm = 0.0
         lost = stand = turns = 0.0
+        braced = brace_fund = 0.0
         for sd in seeds:
             for ti, t in enumerate(aos.TECHS):
                 for i in range(games):
@@ -124,27 +131,53 @@ def run(name, games, seeds, drop=None):
                         lost += st["lost_track"]
                         stand += st["standing"]
                         turns += st["turns"]
+                        dear_n += st["dear_n"]
+                        braced += st["braced"]
+                        brace_fund += st["brace_fund"]
                         for k, v in st.items():
                             if k.startswith("c_"):
                                 fired[k] = fired.get(k, 0) + v
         out[rung] = (100.0 * wins / n, 100.0 * fin_w / max(1, fin_n),
                      fails / max(1, fin_n), track / max(1, fin_n),
                      100.0 * lost / max(1, fin_n),
-                     100.0 * stand / max(1.0, turns), fin_n)
+                     100.0 * stand / max(1.0, turns), fin_n,
+                     braced / max(1, fin_n),
+                     brace_fund / max(1.0, dear_n))
     return out, fired
 
 
 if __name__ == "__main__":
     what = sys.argv[1]
     games = int(sys.argv[2]) if len(sys.argv) > 2 else 500
-    drop = sys.argv[3] if len(sys.argv) > 3 else None
-    if drop in ("none", "-", ""):
-        drop = None            # a placeholder, so seeds can be argv[4]
-    if drop and drop.startswith("keep="):
-        # the "either" clause's own dial, so the choice can be swept
-        aos.FINALE_EITHER_KEEP = int(drop.split("=")[1])
-        print("  FINALE_EITHER_KEEP = %d" % aos.FINALE_EITHER_KEEP)
-        drop = None
+    drop = None
+    for tok in (sys.argv[3].split("+") if len(sys.argv) > 3 else []):
+        if tok in ("none", "-", ""):
+            continue           # a placeholder, so seeds can be argv[4]
+        if tok.startswith("margin="):
+            # THE CONTROL FOR FINALE_COMMIT_BRACE. If the GLOBAL margin is
+            # also monotone then the brace is not about the dear card at
+            # all - it is the policy under-committing everywhere, leaking
+            # in through the one card the dial happens to touch.
+            # configure() sets this dial, so the override lands after it.
+            _MARGIN[0] = float(tok.split("=")[1])
+            print("  FINALE_COMMIT_MARGIN = %.2f" % _MARGIN[0])
+        elif tok.startswith("brace="):
+            # FINALE_COMMIT_BRACE: teach the commitment to read Point of No
+            # Return. configure() does not touch it, so this sticks.
+            aos.FINALE_COMMIT_BRACE = float(tok.split("=")[1])
+            print("  FINALE_COMMIT_BRACE = %.2f" % aos.FINALE_COMMIT_BRACE)
+        elif tok.startswith("dear="):
+            # THE SECOND CONTROL. Point the brace at a card whose failure
+            # costs ONE of the allowance. If bracing any card buys the same,
+            # the brace is about the Target and not about the double cost.
+            aos.FINALE_DEAR_CLAUSES = (tok.split("=")[1],)
+            print("  FINALE_DEAR_CLAUSES = %s" % (aos.FINALE_DEAR_CLAUSES,))
+        elif tok.startswith("keep="):
+            # the "either" clause's own dial, so the choice can be swept
+            aos.FINALE_EITHER_KEEP = int(tok.split("=")[1])
+            print("  FINALE_EITHER_KEEP = %d" % aos.FINALE_EITHER_KEEP)
+        else:
+            drop = tok
     seeds = (61, 907)
     if len(sys.argv) > 4:
         seeds = tuple(int(x) for x in sys.argv[4].split(","))
@@ -153,9 +186,17 @@ if __name__ == "__main__":
     print("ARM %s  games=%d a Technician a seed%s"
           % (what, games, "  drop=%s" % drop if drop else ""))
     print("  rung        win   finale  fails  track  lost%  stand%     n")
-    for rung, (w, f, fl, tr, lo, sd, n) in res.items():
+    for rung, (w, f, fl, tr, lo, sd, n, br, bf) in res.items():
         print("  %-10s %6.2f  %6.2f  %5.2f  %5.2f  %5.1f  %5.1f  %5d"
               % (rung, w, f, fl, tr, lo, sd, n))
+    if any(res[r][8] for r in res):
+        # What the brace BOUGHT: Assemblies funding a dear mission. The
+        # denominator is the dear card's own REVEALS, not every finale, so
+        # the figure is comparable against an unbraced arm.
+        print("  brace: fired a finale / Assemblies a dear mission")
+        for rung in res:
+            print("    %-10s %6.3f  %6.3f" % (rung, res[rung][7],
+                                              res[rung][8]))
     if fired:
         print("  clause firings a finale:")
         tot = sum(res[r][6] for r in res)
