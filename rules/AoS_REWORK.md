@@ -3018,3 +3018,31 @@ the payload track at 3.17 / 2.40 / 1.57 of 4 and lost-to-payload at 61.8 /
 12 on top of it; both are large. Each layer of the deck buys the player back
 a step of payload, which is the mechanism in one line. Flat 6 is 53.31 - 21
 points above flat 7 - which is why the control had to be re-cut at all.
+
+**Addendum 2 - the benchmark has a fourth copy of the cell, and its deck is
+obsolete.** `aosbench.py` was run at both margins to test "the modelled player
+is weaker than a good one" directly. It printed **the same figures to every
+digit** at 0.5 and at 1.0, which by this repository's own rule means the dial
+did not act - and it did not: `aosbench` transcribes the turn loop, so its
+heuristic reads a module constant `MARGIN`, not `aos.FINALE_COMMIT_MARGIN`.
+Both runs reporting 1461 finales was the visible tell.
+
+Wired properly, the heuristic's own win rate on that deck across 1461
+finales runs **94.05 / 94.66 / 90.55 / 84.12** at margin 0.0 / 0.5 / 1.0 /
+1.5. **It peaks at 0.5**, so `MARGIN` stays there while the other three
+owners go to 1.0 - because this harness does not test the printed deck. Its
+Targets are `WIDE = (4,4,5,6,6,7,8,8)`, mean **6.0**, against the printed
+deck's mean **8.0**.
+
+**That is a confirmation of the raise, not a contradiction.** A transcribed
+turn loop sharing no code with `aos.py`'s finale independently reproduces
+"0.5 is right for a mean-6 deck" - exactly the provenance that made 0.5 stale
+once the deck's mean became 8. Across the two arms the relationship is about
+half a point of margin per point of mean Target.
+
+**What is still open, and it is not small:** the +3.29 gap is quoted
+throughout this repository as evidence that the shipped player is weaker than
+a good one. It is a true statement about the heuristic on `WIDE` at `WIDE`'s
+own best margin, and **not** a statement about the printed deck - which is the
+question it keeps getting cited for. Aligning `WIDE` to the printed Targets
+and re-deriving the gap is the work that would answer it.

@@ -1532,3 +1532,43 @@ player back a step of payload.
 Flat 6 for comparison is 53.31, ABOVE flat 7 by 21 points, which is why the
 control had to be re-cut: a one-point rise in a flat Target is worth more
 than the whole clause set.
+
+ADDENDUM 2 - THE BENCHMARK HAS A FOURTH COPY OF THE CELL, AND ITS DECK IS
+OBSOLETE. aosbench.py was run at both margins to test "the modelled player is
+weaker than a good one" directly. It printed THE SAME FIGURES TO EVERY DIGIT
+at 0.5 and at 1.0 - heuristic 94.66, gaps +2.26 / +3.29 / +3.01 - which by
+this repository's own rule means the dial did not act.
+
+It did not. aosbench transcribes the turn loop, so the cell is copied into
+module constants, and its heuristic reads `MARGIN` on line 39 and not
+aos.FINALE_COMMIT_MARGIN. Setting the aos dial changed only the ENTRY STATE
+generation, and entry states are margin-independent anyway because the
+margin acts inside the finale and reaching one is decided before it. Both
+runs reported 1461 finales, which was the visible tell.
+
+Wired properly, the heuristic's own win rate on the benchmark's deck, 1461
+finales:
+
+  margin   0.0    0.5    1.0    1.5
+  win     94.05  94.66  90.55  84.12
+
+IT PEAKS AT 0.5. So `MARGIN` stays at 0.5 while the other three owners go to
+1.0, and the reason is that THIS HARNESS DOES NOT TEST THE PRINTED DECK: its
+Targets are WIDE = (4,4,5,6,6,7,8,8), mean 6.0, against the printed deck's
+mean 8.0.
+
+AND THAT IS A CONFIRMATION OF THE RAISE. A transcribed turn loop sharing no
+code with aos.py's finale independently reproduces "0.5 is right for a
+mean-6 deck" - which is precisely the provenance that made 0.5 stale once
+the deck's mean became 8. Across the two arms the relationship is about half
+a point of margin per point of mean Target: mean 6.0 wants 0.5, mean 8.0
+wants about 1.5.
+
+WHAT IS STILL OPEN, AND IT IS NOT SMALL. The +3.29 gap is quoted throughout
+this repository as evidence that the shipped player is weaker than a good
+one. It is a true statement about the heuristic on WIDE at WIDE's own best
+margin. It is NOT a statement about the printed deck, which is the question
+people cite it for. Aligning WIDE to the printed Targets - and re-deriving
+the gap - is the work that would answer it, and it has not been done. Until
+then the raise rests on the heuristic's own win rate on the printed deck,
+on the placement, and on the provenance, and NOT on the benchmark.

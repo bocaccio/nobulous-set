@@ -1,3 +1,27 @@
+2026-12-19  AoS - the rollout benchmark reads a fourth copy of the cell
+  Found while testing the margin raise above. aosbench.py printed the same
+  figures to every digit at margin 0.5 and 1.0, which means the dial did not
+  act: it transcribes the turn loop, so its heuristic reads a module
+  constant MARGIN and not aos.FINALE_COMMIT_MARGIN. Both runs reporting 1461
+  finales was the tell.
+
+  Wired properly, that heuristic's win rate on the benchmark's deck runs
+  94.05 / 94.66 / 90.55 / 84.12 at margin 0.0 / 0.5 / 1.0 / 1.5. It peaks at
+  0.5, so MARGIN stays there while the other three owners go to 1.0 - the
+  benchmark's Targets are WIDE, mean 6.0, against the printed deck's 8.0.
+
+  That CONFIRMS the raise rather than contradicting it: a turn loop sharing
+  no code with aos.py's finale independently reproduces "0.5 is right for a
+  mean-6 deck", which is the provenance that made 0.5 stale at mean 8. The
+  relationship across the two arms is about half a point of margin per point
+  of mean Target.
+
+  OPEN, and not small: the +3.29 rollout gap is quoted throughout this
+  repository as evidence that the shipped player is weaker than a good one.
+  It is true of the heuristic on WIDE at WIDE's own best margin and is NOT a
+  statement about the printed deck. Aligning WIDE to the printed Targets and
+  re-deriving the gap is the work that would answer it.
+
 2026-12-19  AoS - the finale's commit margin raised from 0.5 to 1.0
   A model change, not a rule change. No card, Target, mix or rule text
   moved. Pinned in all three harnesses that describe the reworked finale

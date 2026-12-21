@@ -36,6 +36,33 @@ RECOVERY = 2
 TRACK = 4
 RATE = 1
 RAISE_CAP = 1
+# THE DIAL THE HEURISTIC BELOW ACTUALLY READS. It is NOT
+# aos.FINALE_COMMIT_MARGIN: this file transcribes the turn loop, so the cell
+# is copied here. Setting only the aos one on 2026-12-19 changed the ENTRY
+# STATES and left the policy under test alone, and the benchmark printed the
+# same figures to every digit at both settings - "identical cells are the
+# same tell" catching a fourth copy of the cell the other three do not name.
+#
+# AND IT STAYS AT 0.5 WHILE THE OTHER THREE GO TO 1.0, because this harness
+# does not test the printed deck. Its Targets are WIDE below, mean 6.0,
+# against the printed deck's mean 8.0. Measured here on 1461 finales, the
+# heuristic's own win rate on WIDE runs 94.05 / 94.66 / 90.55 / 84.12 at
+# margin 0.0 / 0.5 / 1.0 / 1.5 - it peaks at 0.5 and falls hard above it,
+# where the printed deck peaks near 1.5.
+#
+# THAT IS A CONFIRMATION OF THE RAISE AND NOT A CONTRADICTION OF IT. A
+# transcribed turn loop, sharing no code with aos.py's finale, independently
+# reproduces "0.5 is right for a mean-6 deck" - which is exactly the
+# provenance that made 0.5 stale for a deck whose mean is now 8. The
+# relationship across the two arms is about half a point of margin per point
+# of mean Target.
+#
+# WHAT IS THEREFORE OPEN: this benchmark measures an obsolete deck. Its
+# +3.29 gap is a true statement about the heuristic on WIDE at WIDE's own
+# best margin, and NOT a statement about the printed deck. Aligning WIDE to
+# the printed Targets would make the gap answer the question people keep
+# citing it for - whether the shipped player is weaker than a good one on
+# the deck that is actually shipping - and it has not been done.
 MARGIN = 0.5
 WIDE = (4, 4, 5, 6, 6, 7, 8, 8)
 
@@ -351,7 +378,10 @@ if __name__ == "__main__":
     RUNG = sys.argv[4] if len(sys.argv) > 4 else "Standard"
     if len(sys.argv) > 5:
         _MARGIN[0] = float(sys.argv[5])
-    print("  FINALE_COMMIT_MARGIN = %.2f" % _MARGIN[0])
+    # Both copies, or the run measures one margin's entry states against
+    # another margin's policy.
+    globals()["MARGIN"] = _MARGIN[0]
+    print("  MARGIN = %.2f (heuristic and entry states)" % _MARGIN[0])
     if mode == "test":
         ok = test_alloc()
         ent, real = entry_states(GAMES, (20, 331), aos.TECHS, RUNG)
