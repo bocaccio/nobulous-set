@@ -1,3 +1,49 @@
+2026-12-19  AoS - the finale's commit margin raised from 0.5 to 1.0
+  A model change, not a rule change. No card, Target, mix or rule text
+  moved. Pinned in all three harnesses that describe the reworked finale
+  cell - aosdeck, aosmix and aosbench - which have to agree or they measure
+  different games.
+
+  It was stale rather than mis-set: fitted on 2026-12-17 against a Target-6
+  deck, before every Target went up by one and before the payload track
+  existed. The old write-up's own sentence - "whenever the finale is in the
+  75-85 band the margin curve is monotone, funding the mission harder is
+  always better" - no longer holds, because the payload track turned the
+  margin into a real trade. The cliff is that fix working.
+
+  1.0 and not the argmax at 1.5: only the first step replicates on a second
+  seed pair (+0.96 and +0.73, against +0.71 and +0.14 beyond it); 1.5 is a
+  ledge, with -1.96 a quarter-step past it and -6.00 a half-step, against
+  -0.71 for sitting low; and the cliff is the payload track crossing its
+  loss threshold rather than a policy discontinuity, so it moves whenever a
+  Target, the track length or the threat rate does.
+
+  Placement holds or improves - |off| 0.792 to 0.502 on one seed pair and
+  1.132 to 1.123 on the other, every rung's finale inside 75-85. The deck
+  was in band at 0.5 too, so nothing is being rescued.
+
+  EVERY AoS FIGURE MEASURED BEFORE THIS DAY WAS MEASURED THROUGH THE OLDER
+  PLAYER. The deck's shape is stable - the eight clause values barely moved
+  and the two new cards shifted by about a third of a point - but three
+  statements changed:
+
+  - Sealed Corridor changed sign, from -1.73 to +0.88 on the same deck. A
+    clause denying the policy its strongest die is costly to a player who
+    under-funds and valuable to one who over-funds.
+  - "The complications are close to free" is withdrawn. It was the gap
+    between this deck and the same Targets with no text, and the text-free
+    deck loses 13.40 points at Easy under the new margin while the designed
+    deck gains 0.96. Nothing in a text-free deck stops a keener player from
+    over-funding every mission and letting the payload run. The clause set
+    is worth about twelve points at Easy now, not one.
+  - The three-nested-decks control was re-cut against a flat Target 7
+    instead of a flat 6, since a one-point rise in a flat Target is worth
+    more than the whole clause set. The three arms run 32.21 / 58.12 /
+    70.00 at Easy.
+
+  The skill gradient on Point of No Return survives the change unchanged at
+  about 2.2 points, so the brace and the margin are not substitutes.
+
 2026-12-19  AoS - the commit policy learns to read Point of No Return
   Measurement only. No card, Target, mix, ladder or rule text changed, and
   the new dial defaults off.

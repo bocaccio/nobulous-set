@@ -2932,3 +2932,89 @@ exception once. That is permitted of a penalty where it was not permitted of
 *Split Decision*, whose whole text was supposed to *be* the choice - but it
 is the honest limit. **This card is a tuition fee, not a dilemma.** It earns
 its slot on the 2.23 points it charges for not reading it.
+
+## The commit margin raised from 0.5 to 1.0 - 2026-12-19
+
+Pinned in all three harnesses that describe the reworked finale cell -
+`aosdeck.configure`, `aosmix.configure` and `aosbench`'s bench config - which
+have to move together or they measure different games. `aos.py`'s own default
+was already 1.0 and is untouched.
+
+**It was not mis-set. It was stale.** The section above records where 0.5
+came from: a sweep on 2026-12-17 in which *"Target 6 peaks at +0.5 by about
+three points"*. Since that day every Target went up by one and the payload
+track was added. The dial was fitted to a Target-6 deck and never re-swept.
+
+That same section contains the sentence the new curve answers: *"Whenever the
+finale is in the 75-85% band, the margin curve is monotone — funding the
+mission harder is always better… The winning policy is to let them
+through."* It is not monotone now. **The payload track did the job it was
+built for** - it turned the margin into a real trade, and the cliff is the
+fix working rather than a flaw.
+
+**Why 1.0 and not the argmax at 1.5.** Three reasons, none of them the
+ladder. Only the first step replicates: 0.5 to 1.0 is +0.96 and +0.73 on two
+seed pairs, where past it one pair gives +0.71 and the other +0.14, so
+yesterday's "+1.67" was half seed pair. 1.5 is a ledge - a quarter-step past
+it costs -1.96 and a half-step -6.00, against -0.71 for sitting half a point
+low, and under asymmetric loss you sit below the argmax. And the cliff is the
+**payload track**, not the policy: across 1.5 / 1.75 / 2.0 the commitment
+moves smoothly (1.800 / 1.818 / 1.860 Assemblies a mission) while finales
+lost to the payload jump 9.8 / 12.1 / 17.7. A threshold in a loss condition
+moves when the track length, the threat rate or a Target does.
+
+**Placement holds or improves**: |off| 0.792 to **0.502** on one pair and
+1.132 to **1.123** on the other, with every rung's finale inside 75-85. The
+deck was in band at 0.5 too, so nothing is being rescued - this is a change
+to the player, not to the difficulty.
+
+**The deck's shape is stable.** The two new cards barely moved (*Service
+Tunnel* +3.29 to +3.65, *Point of No Return* -4.46 to -4.17), the
+pre-replacement deck re-run at the new margin still lands within half a point
+of the new one, and the payload's share of losses still falls by about two
+fifths.
+
+**The brace is not a substitute for the margin**, which was the obvious
+worry - two mechanics fixing one deficiency do not stack. Measured rather
+than assumed: at margin 1.0 the brace gains +2.44 and +1.89 on the two pairs
+against +2.23 and +2.23 at margin 0.5. Unchanged. The card's under-funding is
+a separate deficiency from the global one.
+
+**Sealed Corridor changed sign, and it is the margin.** It cost the player
+2.21 at margin 0.5 and now helps by 0.88. Measured directly on one deck:
+-1.73 at 0.5, +0.88 at 1.0. A clause denying the policy its strongest die is
+costly to a player who under-funds and valuable to one who over-funds - the
+`cap1` mechanism on a second card, and the clearest demonstration yet that a
+restriction's price is a statement about the policy.
+
+### And the finding nobody asked for
+
+`targets7` - the same eight Targets with **no clauses at all** - was the arm
+the whole deck study was built against. Re-run at margin 1.0 it gives
+58.12 / 39.10 / 29.90 / 14.19 against 71.52 / 48.19 / 37.19 / 17.48 at margin
+0.5. **It collapsed by 13.40 points at Easy while the designed deck gained
+0.96.** So what the clause set is worth went from -1.50 / +0.41 / +0.23 /
+-0.17 to **+11.88 / +9.19 / +6.98 / +3.37**, while the leave-one-out sum
+barely moved (+8.53 to +9.52).
+
+With no clauses nothing protects the player from its own appetite: `targets7`
+at margin 1.0 fails only 0.46 missions a finale and loses 30.9 per cent of
+finales to the payload, threats standing on 69.2 per cent of turns. `cap1`
+and `nothreat` are the brakes.
+
+**So the old headline - "the clauses are close to free, they cancel" - was an
+artifact of the policy's appetite and not a fact about the cards.** A figure
+of the form "what the printed text buys" is a difference between two arms,
+and here the arm with no text was the one more sensitive to the dial. The
+cards' own values were right; the sentence built on top of them was not.
+
+**Addendum - the three nested decks, re-measured.** The old "the spread is
+the whole deck" box compared a flat Target-**6** control against a spread
+that had since been raised by one, which charges the spread for the raise. A
+`uniform7` arm was added - flat Target 7, the printed deck's own base - and at
+margin 1.0 the three nested arms at Easy run **32.21 / 58.12 / 70.00**, with
+the payload track at 3.17 / 2.40 / 1.57 of 4 and lost-to-payload at 61.8 /
+30.9 / 8.1 per cent. The spread is worth about 26 points and the text about
+12 on top of it; both are large. Each layer of the deck buys the player back
+a step of payload, which is the mechanism in one line. Flat 6 is 53.31 - 21
+points above flat 7 - which is why the control had to be re-cut at all.

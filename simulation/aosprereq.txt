@@ -1347,3 +1347,188 @@ HARNESS. aosdeck.py argv[3] now takes several tokens joined by "+", so a
 dial and a leave-one-out can be asked for together: brace=<x>, margin=<x>,
 dear=<clause>, keep=<n>, or a bare clause name to drop. Both controls above
 need two settings at once and neither was expressible before.
+
+==================================================================
+THE COMMIT MARGIN RAISED FROM 0.5 TO 1.0 - 2026-12-19
+==================================================================
+
+Pinned in all three harnesses that describe the reworked finale cell:
+aosdeck.configure, aosmix.configure and aosbench's bench config. They have
+to move together or they measure different games. aos.py's module default
+was already 1.0 and is untouched, so the inert check is unaffected.
+
+IT WAS NOT MIS-SET. IT WAS STALE. AoS_REWORK.md records where 0.5 came
+from: a sweep on 2026-12-17 in which "Target 6 peaks at +0.5 by about three
+points". Since that day every Target in the deck went up by one and the
+payload track was added. The dial was fitted to a Target-6 deck and never
+re-swept when the deck became Targets 6-10. A margin that tracks the Target
+is exactly what drifts when every Target moves.
+
+The same old write-up contains the sentence the new curve answers:
+"Whenever the finale is in the 75-85% band, the margin curve is monotone -
+funding the mission harder is always better... The winning policy is to let
+them through." It is not monotone any more. THE PAYLOAD TRACK DID THE JOB IT
+WAS BUILT FOR: it turned the margin into a real trade. The cliff is the fix
+working, not a flaw.
+
+WHY 1.0 AND NOT THE ARGMAX AT 1.5. Fine sweep, deck10, 400 games a
+Technician a seed:
+
+  margin   0.5    1.0    1.25   1.5    1.75   2.0
+  (61,907) 69.04  70.00  70.29  70.71  68.75  64.71
+  (211,..) 69.65  70.38    -    70.52    -      -
+
+  Three reasons, and none of them is the ladder.
+  1. ONLY THE FIRST STEP REPLICATES. 0.5 to 1.0 is +0.96 and +0.73 on the
+     two pairs. Past it one pair gives +0.71 and the other +0.14. The
+     published "+1.67" from the first five-cell sweep was half seed pair.
+  2. 1.5 IS A LEDGE, NOT A SUMMIT. A quarter-step past it costs -1.96 and a
+     half-step -6.00, against -0.71 for sitting half a point low. Under
+     asymmetric loss you sit below the argmax.
+  3. THE CLIFF IS THE PAYLOAD TRACK, NOT THE POLICY, so its position moves
+     when the deck does. Across 1.5 / 1.75 / 2.0 the commitment moves
+     SMOOTHLY - 1.800, 1.818, 1.860 Assemblies a mission at Easy - while
+     finales lost to the payload jump 9.8, 12.1, 17.7 and the track mean
+     goes 1.69, 1.78, 2.03 of 4. That is a threshold in a LOSS CONDITION,
+     and the track length, the threat rate and the deck's Targets all set
+     where it sits. Every one of them has moved this week.
+
+PLACEMENT HOLDS OR IMPROVES. peg.house_tuple is (71.0, 48.1, 36.2, 17.7).
+
+  arm                        Easy   Std    Hard   Nob   |off|
+  deck10 (61,907)   m0.5    69.04  47.81  36.73  17.31  0.792
+  deck10 (61,907)   m1.0    70.00  48.29  36.88  17.56  0.502
+  deck10 (211,3301) m0.5    69.65  50.06  37.33  17.79  1.132
+  deck10 (211,3301) m1.0    70.38  50.31  37.54  18.02  1.123
+
+Finale win 82.21 / 80.26 / 79.48 / 79.15 and 82.73 / 81.15 / 79.17 / 80.02,
+every rung inside 75-85. Nothing was being rescued: the deck was in band at
+0.5 too. This is a change to the PLAYER, not to the difficulty, which is why
+it is not tuning.
+
+THE PRINTED DECK, RESTATED AT MARGIN 1.0. Leave-one-out off deck10,
+(61,907), base 70.00 / 48.29 / 36.88 / 17.56. Positive = the clause HELPS
+the player.
+
+  clause     card                  T | Easy   Std    Hard   Nob
+  cap1       Precision Extraction  7 | +6.83  +5.50  +3.40  +2.14
+  nothreat   Open Ground           8 | +5.75  +3.91  +3.76  +1.39
+  repair     Service Tunnel        7 | +3.65  +2.58  +1.90  +0.98
+  nopurple   Sealed Corridor       6 | +0.88  +0.58  +0.42  +0.14
+  noadvance  Hard Shoulder         8 | +0.54  +0.77  +0.76  +0.23
+  delay      The Long Haul         6 | +0.42  +0.25  +0.69  +0.48
+  costs2     Point of No Return    9 | -4.17  -3.25  -2.54  -0.90
+  payload    Dead Weight           5 | -4.38  -2.96  -2.58  -1.11
+             SUM                     | +9.52  +7.38  +5.81  +3.35
+
+The two new cards moved only slightly: Service Tunnel +3.29 to +3.65,
+Point of No Return -4.46 to -4.17. The deck's shape is stable under the
+change, which is the first thing to check after moving a policy dial.
+
+AND THE DECK STILL LANDS WHERE THE OLD ONE DID. deck8, the version with the
+two dead cards, re-run at margin 1.0: 70.33 / 48.77 / 37.35 / 17.44 and
+70.79 / 50.46 / 37.60 / 18.00, |off| 0.688 and 1.067 against deck10's 0.502
+and 1.123. Within half a point at Easy on both pairs, and the shape gain
+survives the margin change: finales lost to the payload 13.3 to 8.1 and
+13.1 to 8.0, a fall of about two fifths, the same as at margin 0.5.
+
+NOPURPLE CHANGED SIGN, AND IT IS THE MARGIN. Sealed Corridor cost the player
+2.21 at margin 0.5 on deck8 and now HELPS by 0.88. Two things had changed at
+once, so it was measured directly: deck10 drop=nopurple at margin 0.5 gives
+70.77 against a 69.04 base, so on the SAME deck the card is worth -1.73 at
+0.5 and +0.88 at 1.0. A clause that denies the policy its strongest die is
+costly to a player who under-funds and valuable to one who over-funds. This
+is the cap1 mechanism acting on a second card, and it is the clearest single
+demonstration that a restriction's price is a statement about the policy.
+
+THE BRACE IS NOT A SUBSTITUTE FOR THE MARGIN. The obvious worry: raising the
+global appetite should close the gap that FINALE_COMMIT_BRACE was measuring,
+because two mechanics fixing the same deficiency do not stack. Measured, not
+assumed. At margin 1.0 the brace at 2.0 gains +2.44 on (61,907) and +1.89 on
+(211,3301), against +2.23 and +2.23 at margin 0.5. UNCHANGED within the
+spread between seed pairs. The card's under-funding is a separate deficiency
+from the global one, which is the concentration finding confirmed from the
+other side.
+
+The card's price at the new margin, against its own leave-one-out arm:
+
+                      Easy   Std    Hard   Nob
+  (61,907)   blind   -4.17  -3.25  -2.54  -0.90
+  (61,907)   bracing -1.73  -1.62  -1.63  -0.27
+  (211,3301) blind   -4.14  -2.92  -2.42  -1.13
+  (211,3301) bracing -2.25  -1.33  -1.23  -0.84
+
+So the interval is 1.7 to 4.2 at Easy, and the gradient is about 2.2 -
+still the largest single-card skill expression in the set, against the 1.76
+that nine distinct Assemblies hand an experienced player.
+
+THE WHICH-CARD CONTROL IS CLEANER AT THE NEW MARGIN. Brace 2.0 pointed at
+one card at a time, against the 70.00 base:
+
+  braced card                T | Easy   change
+  nopurple  Sealed Corridor  6 | 66.00  -4.00
+  repair    Service Tunnel   7 | 69.90  -0.10
+  nothreat  Open Ground      8 | 69.98  -0.02
+  costs2    Point of No Ret  9 | 72.44  +2.44
+
+Over-committing is free or harmful on every other card in the deck and
+worth two and a half points on the one whose failure counts twice.
+
+-----------------------------------------------------------------
+AND THE FINDING NOBODY ASKED FOR: "WHAT THE PRINTED TEXT BUYS" WAS
+NEVER A PROPERTY OF THE TEXT
+-----------------------------------------------------------------
+
+targets7 - the same eight Targets with NO clauses at all - was the arm the
+whole deck study was built against. Re-run at margin 1.0 it gives
+58.12 / 39.10 / 29.90 / 14.19, against 71.52 / 48.19 / 37.19 / 17.48 at
+margin 0.5. IT COLLAPSED BY 13.40 POINTS AT EASY while the designed deck
+GAINED 0.96. So:
+
+  what the clause set is worth = deck - targets7
+    at margin 0.5   -1.50  +0.41  +0.23  -0.17   (deck8)
+    at margin 1.0  +11.88  +9.19  +6.98  +3.37   (deck10)
+
+The leave-one-out SUM barely moved across the same change, +8.53 to +9.52 at
+Easy. The members are stable; the comparison against a text-free deck is
+not, so the interaction term swung from about -10 to about +2.
+
+WHY: with no clauses, nothing protects the player from its own appetite.
+targets7 at margin 1.0 fails only 0.46 missions a finale - it funds them
+easily - and loses 30.9 per cent of finales to the payload, with the track
+at 2.40 of 4 and threats standing on 69.2 per cent of turns. cap1 and
+nothreat are precisely the brakes, and without them a one-step-better
+appetite is self-destructive.
+
+SO THE OLD HEADLINE - "the clauses are close to free, they cancel" - WAS AN
+ARTIFACT OF THE POLICY'S APPETITE, not a fact about the cards. It should
+never have been stated as one: a figure of the form "what the text buys" is
+a difference between two arms, and the arm with no text was the one more
+sensitive to the dial. The cards' own values were right all along; the
+sentence built on top of them was not.
+
+WHAT IS NOT YET DONE. aosbench.py's eight-assignment rollout benchmark was
+launched at both margins and had not finished when this was written. Its gap
+at margin 0.5 was +3.30 at Standard, and whether 1.0 narrows it is the
+direct test of "the modelled player is weaker than a good one". Until that
+lands, the raise is justified by the heuristic's own win rate and by the
+provenance above, which is weaker evidence than the benchmark would be.
+
+ADDENDUM - THE THREE NESTED DECKS, RE-MEASURED. The "spread is the whole
+deck" box rested on a flat Target-6 control against a spread that had since
+been raised by one, which charges the spread for the raise as well. A
+uniform7 arm was added - flat Target 7, the printed deck's own base - and at
+margin 1.0, (61,907), the three nested arms at Easy are:
+
+  uniform7  flat 7, no text              32.21   (track 3.17 of 4, lost 61.8)
+  targets7  the eight Targets, no text   58.12   (track 2.40,      lost 30.9)
+  deck10    Targets and every clause     70.00   (track 1.57,      lost  8.1)
+
+The spread is worth about 26 points and the text about 12 on top of it.
+Both are large; neither is "less than one point". And the gradient in the
+track column is the mechanism in one line: each layer of the deck buys the
+player back a step of payload.
+
+Flat 6 for comparison is 53.31, ABOVE flat 7 by 21 points, which is why the
+control had to be re-cut: a one-point rise in a flat Target is worth more
+than the whole clause set.

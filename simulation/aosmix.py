@@ -26,7 +26,18 @@ def configure():
             FINALE_THREAT_RECOVERY=2, FINALE_THREAT_FUSE=2,
             FINALE_THREAT_CHIP=True, FINALE_THREAT_HP=0,
             FINALE_MISSION_TARGET=6, FINALE_TRACK=4,
-            FINALE_COMMIT_MARGIN=0.5,
+            # 0.5 until 2026-12-19. IT WAS NOT MIS-SET, IT WAS STALE:
+            # fitted on 2026-12-17 against a Target-6 deck, before every
+            # Target went up by one and before the payload track existed.
+            # Re-swept on the printed deck the curve peaks at 1.5 and falls
+            # off a cliff at 1.75 (-1.96) and 2.0 (-6.00), and the cliff is
+            # the payload track crossing its loss threshold, not a policy
+            # discontinuity - the commitment moves smoothly across it. 1.0
+            # is the part of the gain that replicates on both seed pairs
+            # (+0.96 and +0.73 at Easy); past it one pair gives +0.71 and
+            # the other +0.14. Sitting below the argmax is deliberate: the
+            # loss is asymmetric and the cliff moves when a Target does.
+            FINALE_COMMIT_MARGIN=1.0,
             FINALE_MISSION_TARGETS=None,
             FINALE_MISSION_DECK=aos.MISSION_DECK_V2).items():
         setattr(aos, k, v)

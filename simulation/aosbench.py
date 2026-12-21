@@ -39,6 +39,10 @@ RAISE_CAP = 1
 MARGIN = 0.5
 WIDE = (4, 4, 5, 6, 6, 7, 8, 8)
 
+# The commitment margin this benchmark measures the heuristic at.
+# Overridable from argv so the 0.5-to-1.0 comparison can be re-run.
+_MARGIN = [1.0]
+
 
 def alloc(slots, pool):
     """Transcription of aos._finale_allocate with the effects off."""
@@ -224,7 +228,12 @@ def entry_states(games, seeds, techs, rung):
                      FINALE_THREAT_BITE=1, FINALE_THREAT_RECOVERY=2,
                      FINALE_THREAT_FUSE=2, FINALE_THREAT_CHIP=True,
                      FINALE_THREAT_HP=0, FINALE_MISSION_TARGET=6,
-                     FINALE_TRACK=4, FINALE_COMMIT_MARGIN=0.5,
+                     FINALE_TRACK=4,
+                     # See aosdeck.configure: 0.5 until 2026-12-19,
+                     # stale rather than mis-set. argv[5] overrides
+                     # it, because the gap below IS the evidence for
+                     # the change and has to stay reproducible.
+                     FINALE_COMMIT_MARGIN=_MARGIN[0],
                      FINALE_EFFECT=None, FINALE_EFFECT_USES=None,
                      FINALE_DECK_LEFTOVERS=False, FINALE_TWIST=None,
                      FINALE_LINE_MODE=None, FINALE_TRIAGE_MODE=None,
@@ -340,6 +349,9 @@ if __name__ == "__main__":
     GAMES = int(sys.argv[2]) if len(sys.argv) > 2 else 200
     NROLL = int(sys.argv[3]) if len(sys.argv) > 3 else 16
     RUNG = sys.argv[4] if len(sys.argv) > 4 else "Standard"
+    if len(sys.argv) > 5:
+        _MARGIN[0] = float(sys.argv[5])
+    print("  FINALE_COMMIT_MARGIN = %.2f" % _MARGIN[0])
     if mode == "test":
         ok = test_alloc()
         ent, real = entry_states(GAMES, (20, 331), aos.TECHS, RUNG)
