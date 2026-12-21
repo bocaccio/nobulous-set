@@ -1572,3 +1572,128 @@ people cite it for. Aligning WIDE to the printed Targets - and re-deriving
 the gap - is the work that would answer it, and it has not been done. Until
 then the raise rests on the heuristic's own win rate on the printed deck,
 on the placement, and on the provenance, and NOT on the benchmark.
+
+==================================================================
+THE ROLLOUT BENCHMARK ALIGNED TO THE PRINTED DECK - 2026-12-20
+==================================================================
+
+aosbench.py measured an obsolete deck: WIDE = (4,4,5,6,6,7,8,8), eight bare
+Targets of mean 6.0, from before every Target went up by one, and with NO
+CARD TEXT AT ALL. The second part matters more than the first. The clause
+set was measured on 2026-12-19 to be worth about twelve points of win rate
+at Easy, and what it mostly buys is PROTECTION FROM OVER-FUNDING - Precision
+Extraction and Open Ground are brakes. A benchmark on bare Targets therefore
+measured the heuristic where its worst habit runs unchecked.
+
+It now plays the printed deck, all eight clauses transcribed. WIDE is kept
+as a named legacy arm (argv[6] = "wide") so the old figure stays
+reproducible.
+
+THREE DEFECTS FOUND IN THE TRANSCRIPTION WHILE ALIGNING IT. None was a
+judgement call; all three were copies that had drifted.
+
+  1. RAISE_CAP = 1 against aos.FINALE_MISSION_RAISE_CAP = 2. Every Overheat
+     rise in this harness was half what the model charges, for as long as
+     the file has existed.
+  2. THE POLICY WAS ASKED AT THE WRONG POINT IN THE TURN. aos.py advances
+     the threats, resolves activations and lets the new threat arrive, and
+     only THEN calls _finale_commit - so the commitment is sized against a
+     pool that activations have already eaten. This file asked the policy
+     first and bit the pool afterwards, handing the heuristic up to BITE
+     dice per activation that the model never gives it. The heuristic reads
+     the pool, so this was material; it would have been invisible to a
+     policy that did not.
+  3. THE TEST'S OWN NOTE TOLD PEOPLE NOT TO MAKE THE ONE COMPARISON THAT
+     VALIDATES THE FILE. It said aos.py's win rate over the captured
+     finales and the bench's finale win rate "are not the same quantity",
+     because the first counts construction losses. It does not:
+     entry_states keeps a game only when aos.py reached the finale, and the
+     hook fires inside the finale, so for every game kept the whole-game
+     result IS the finale result. The two lines are the same quantity
+     measured by two separate loops, and the note was discouraging the
+     check.
+
+WITH ALL THREE FIXED, THE TRANSCRIPTION VALIDATES. On 1461 captured finales
+at Standard, the printed deck, margin 1.0: aos.py 81.66 and the bench 82.07,
+a gap of +0.41 points between two loops that share no finale code.
+
+NEW GUARDS, BOTH WRITTEN AS PREDICATES A NAME CANNOT SATISFY.
+  * test_constants compares all nine transcribed constants against the
+    dials they copy, AFTER entry_states has configured the module, because
+    the cell under test is the configured one. This is the guard that was
+    missing: nothing had ever compared RAISE_CAP with anything.
+  * test_clauses asserts each printed clause ACTS - cap1 narrows the action
+    space to four and clamps both policies, nopurple hides purple from the
+    commitment and not from the line, payload advances the track and repair
+    moves it back but not below zero, nothreat lets none arrive, noadvance
+    holds a standing threat where the same state without it advances, delay
+    faces the next card and sends its own to the far end, costs2 spends two
+    of the allowance where the same failure without it spends one, and the
+    Overheat rise caps at the model's value. Fourteen predicates, and a
+    clause that is dealt and then ignored fails them.
+  * deck_pairs asserts every clause in the arm is one this loop implements,
+    so a clause added to aos.py and not here FAILS instead of being
+    silently ignored. That is how WIDE went stale in the first place.
+
+AND AN INDEPENDENT CONFIRMATION OF THE MARGIN RAISE. The heuristic's own
+finale win on the PRINTED deck, 1461 finales at Standard, measured by the
+transcribed loop and by aos.py side by side:
+
+  margin          0.5     1.0     1.5     2.0
+  bench         81.52   82.07   81.52   72.76
+  aos.py        80.97   81.66   82.41   75.77
+
+BOTH LOOPS AGREE THAT 0.5 IS BELOW THE OPTIMUM AND THAT 2.0 FALLS OFF A
+CLIFF. They disagree only about where inside 1.0-1.5 the peak sits, which is
+exactly the flat region the raise was chosen inside - and the reason 1.0 was
+taken rather than the argmax. Note also that the two loops diverge most at
+margin 2.0 (3.01 points apart against 0.41 at the operating point): the
+transcription is validated near where the game is played and less so far
+from it.
+
+THE GAP, RE-DERIVED ON THE DECK THAT SHIPS. 200 games a Technician a seed,
+16 rollouts, seeds (20, 331). Read the "paired + incumbent" row: the other
+two are inflated by an argmax over noisy estimates, which is what the
+docstring's two corrections are about, and only the strict one cannot be
+moved by noise alone.
+
+  arm                            heuristic   strict gap   room   share
+  WIDE, Standard, margin 0.5        94.11       +3.35      5.89   56.9%
+  printed, Easy, margin 1.0         83.80       +4.82     16.20   29.8%
+  printed, Standard, margin 1.0     82.07       +4.72     17.93   26.3%
+  printed, Nobulous, margin 1.0     76.59       +7.26     23.41   31.0%
+
+ON THE DECK THAT SHIPS, ONE STEP OF POLICY IMPROVEMENT IS WORTH 4.7 TO 7.3
+POINTS OF FINALE WIN, against the +3.29 to +3.35 that has been quoted. The
+figure people cite understated the shortfall by about a third.
+
+TWO HONEST CAVEATS, AND THE SECOND KILLS AN INFERENCE I WAS ABOUT TO DRAW.
+
+  * ABSOLUTE GAPS ACROSS ARMS OF DIFFERENT DIFFICULTY ARE NOT COMPARABLE AS
+    "how much worse the player is". WIDE's heuristic already wins 94.11, so
+    only 5.89 points exist to be won; the printed deck leaves 17.93. As a
+    SHARE of the room available the rollout does BETTER on WIDE - 56.9 per
+    cent against 26.3. Both framings are true and they answer different
+    questions. For calibration the ABSOLUTE figure is the relevant one,
+    because an error in finale win rate propagates to the ladder whatever
+    the headroom was.
+  * THE GAP DOES NOT RISE WITH DIFFICULTY, though it looks as if it does.
+    Nobulous shows +7.26 against Easy's +4.82, which reads as "the modelled
+    player is relatively weakest where the game is hardest" - and that
+    would have been a real statement about the ladder's steepness. It is
+    not: Nobulous has 44 per cent more room and shows 51 per cent more gap,
+    so the rise is headroom and the shares are 31.0 against 29.8. Flat.
+
+WHAT THE REMAINING GAP IS MADE OF, AND IT IS NOT THE MARGIN. Raising the
+margin from 0.5 to 1.0 bought the heuristic about +0.55 of finale win on
+this deck. The gap to the one-step bound is +4.72. So the margin was a
+SMALL PART of the shortfall and the bulk sits in what a single scalar cannot
+express, which is what the benchmark was built to show: asymmetric Assembly
+selection, and deliberate abandonment.
+
+The abandonment is now a measured number rather than a known absence. The
+rollout funds NOTHING on 0.24 missions a finale and ends with 1.41 failures
+of its permitted 2, against the heuristic's 0.00 and 1.06 - it spends the
+allowance on purpose and wins 4.72 more for it. The dial cannot do that at
+any setting. THAT IS THE PRICE OF THE MISSING OPTION, and it is most of the
+remaining gap.

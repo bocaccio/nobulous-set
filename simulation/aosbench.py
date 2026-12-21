@@ -35,40 +35,50 @@ BITE = 1
 RECOVERY = 2
 TRACK = 4
 RATE = 1
-RAISE_CAP = 1
+# 1 until 2026-12-20, against aos.FINALE_MISSION_RAISE_CAP = 2. A
+# transcription error, not a choice: it made every Overheat rise in this
+# harness half what the model charges. Found while aligning the deck.
+RAISE_CAP = 2
 # THE DIAL THE HEURISTIC BELOW ACTUALLY READS. It is NOT
 # aos.FINALE_COMMIT_MARGIN: this file transcribes the turn loop, so the cell
 # is copied here. Setting only the aos one on 2026-12-19 changed the ENTRY
 # STATES and left the policy under test alone, and the benchmark printed the
 # same figures to every digit at both settings - "identical cells are the
 # same tell" catching a fourth copy of the cell the other three do not name.
-#
-# AND IT STAYS AT 0.5 WHILE THE OTHER THREE GO TO 1.0, because this harness
-# does not test the printed deck. Its Targets are WIDE below, mean 6.0,
-# against the printed deck's mean 8.0. Measured here on 1461 finales, the
-# heuristic's own win rate on WIDE runs 94.05 / 94.66 / 90.55 / 84.12 at
-# margin 0.0 / 0.5 / 1.0 / 1.5 - it peaks at 0.5 and falls hard above it,
-# where the printed deck peaks near 1.5.
-#
-# THAT IS A CONFIRMATION OF THE RAISE AND NOT A CONTRADICTION OF IT. A
-# transcribed turn loop, sharing no code with aos.py's finale, independently
-# reproduces "0.5 is right for a mean-6 deck" - which is exactly the
-# provenance that made 0.5 stale for a deck whose mean is now 8. The
-# relationship across the two arms is about half a point of margin per point
-# of mean Target.
-#
-# WHAT IS THEREFORE OPEN: this benchmark measures an obsolete deck. Its
-# +3.29 gap is a true statement about the heuristic on WIDE at WIDE's own
-# best margin, and NOT a statement about the printed deck. Aligning WIDE to
-# the printed Targets would make the gap answer the question people keep
-# citing it for - whether the shipped player is weaker than a good one on
-# the deck that is actually shipping - and it has not been done.
-MARGIN = 0.5
-WIDE = (4, 4, 5, 6, 6, 7, 8, 8)
+MARGIN = 1.0
+
+# THE DECK THIS BENCHMARK TESTS. Until 2026-12-20 it was WIDE below: eight
+# bare Targets of mean 6.0, from before every Target went up by one, and
+# with no card text at all. That mattered more than it looks. The clause set
+# was measured on 2026-12-19 to be worth about twelve points of win rate at
+# Easy, and what it mostly buys is PROTECTION FROM OVER-FUNDING - Precision
+# Extraction and Open Ground are brakes. So a benchmark on bare Targets
+# measures the heuristic where its worst habit is unchecked, and its gap to
+# a rollout is not the shipped game's gap.
+PRINTED = aos.MISSION_DECK_V5
+WIDE = (4, 4, 5, 6, 6, 7, 8, 8)      # the legacy arm, kept reproducible
+
+# Every clause the transcribed loop below implements. The deck is checked
+# against this, so a clause added to aos.py and not to this file FAILS here
+# instead of being silently ignored - which is how WIDE went stale.
+IMPLEMENTED = ("cap1", "nopurple", "payload", "nothreat", "noadvance",
+               "delay", "repair", "costs2", None)
+
+DECK = [PRINTED]                     # argv[6] "wide" selects the old arm
 
 # The commitment margin this benchmark measures the heuristic at.
 # Overridable from argv so the 0.5-to-1.0 comparison can be re-run.
 _MARGIN = [1.0]
+
+
+def deck_pairs():
+    """(Target, clause) pairs for the arm under test."""
+    d = DECK[0]
+    if d is WIDE:
+        return tuple((t, None) for t in WIDE)
+    for _t, c in d:
+        assert c in IMPLEMENTED, "clause %r is not transcribed here" % (c,)
+    return tuple(d)
 
 
 def alloc(slots, pool):
@@ -99,7 +109,7 @@ def ev(slots, pool):
 class St(object):
     """Everything the finale carries between turns, and nothing else."""
     __slots__ = ("pool", "spent", "threats", "failed", "track", "raises",
-                 "deck", "tgts", "slots")
+                 "deck", "tgts", "claus", "slots")
 
     def copy(self):
         s = St()
@@ -111,29 +121,88 @@ class St(object):
         s.raises = self.raises
         s.deck = list(self.deck)
         s.tgts = list(self.tgts)
+        s.claus = list(self.claus)
         s.slots = self.slots          # static, shared
         return s
 
 
-def heuristic(st, need, rng):
+def fund_pool(st, clause):
+    """The pool the COMMITMENT is sized against. aos.py passes fpool into
+    _finale_commit, so the ordering of Assemblies and the EV both see the
+    restricted pool, not the whole one."""
+    if clause == "nopurple":
+        return [c for c in st.pool if c != "purple"]
+    return st.pool
+
+
+def legal(clause, n=3):
+    """The assignments the CARD permits, as (mask, funders) pairs.
+
+    cap1 is a rule and not a preference, so it binds the rollout too. In
+    aos.py it is a clamp inside _finale_commit because the heuristic is the
+    only chooser there; here a second policy enumerates actions and would
+    otherwise be allowed to break the card.
+    """
+    out = []
+    for mask in range(1 << n):
+        funders = tuple(i for i in range(n) if mask & (1 << i))
+        if clause == "cap1" and len(funders) > 1:
+            continue
+        out.append((mask, funders))
+    return out
+
+
+def heuristic(st, need, rng, clause=None):
     """The shipped dial: fewest Assemblies whose EV clears need + MARGIN."""
-    order = sorted(range(3), key=lambda i: -len(alloc(st.slots[i], st.pool)))
+    pool = fund_pool(st, clause)
+    order = sorted(range(3), key=lambda i: -len(alloc(st.slots[i], pool)))
     want = need + MARGIN
-    for k in range(1, 4):
+    hi = 1 if clause == "cap1" else 3
+    for k in range(1, hi + 1):
         cand = order[:k]
         sl = [x for i in cand for x in st.slots[i]]
-        if ev(sl, st.pool) >= want:
+        if ev(sl, pool) >= want:
             return tuple(sorted(cand))
-    return tuple(sorted(order))
+    return tuple(sorted(order[:hi]))
 
 
-def step(st, funders, rng):
-    """One mission, given who funds it. Returns None, True (lost) or False."""
+def reveal(st):
+    """Everything aos.py does BEFORE it asks the policy.
+
+    THE ORDER MATTERS AND IT USED TO BE WRONG HERE. aos.py advances the
+    threats, resolves activations and lets the new threat arrive, and only
+    then calls _finale_commit - so the commitment is sized against a pool
+    that activations have already eaten. This file used to ask the policy
+    first and bite afterwards, which handed the heuristic up to BITE dice
+    per activation that the model never gives it.
+
+    Returns (need, clause, lost).
+    """
     bump = min(st.raises, RAISE_CAP)
-    need = (st.tgts.pop() if st.tgts else 6) + bump
+    base = st.tgts.pop() if st.tgts else 6
+    clause = st.claus.pop() if st.claus else None
     st.raises = 0
-    for t in st.threats:
-        t[0] += 1
+    if clause == "delay":
+        # "Set aside on reveal; resolved after the last mission." It goes to
+        # the far end of pop(), and this turn faces whatever was next. Its
+        # clause does not come back with it.
+        if st.tgts:
+            st.tgts.insert(0, base)
+            st.claus.insert(0, None)
+            base = st.tgts.pop()
+            clause = st.claus.pop()
+        else:
+            clause = None              # nothing left to swap with
+    if clause == "repair" and st.track > 0:
+        st.track -= 1
+    if clause == "payload":
+        st.track += 1
+        if st.track >= TRACK:
+            return None, clause, True
+    need = base + bump
+    if clause != "noadvance":
+        for t in st.threats:
+            t[0] += 1
     acts = [t for t in st.threats if t[0] >= FUSE]
     st.threats = [t for t in st.threats if t[0] < FUSE]
     for _ in acts:
@@ -142,12 +211,22 @@ def step(st, funders, rng):
                 st.spent.append(st.pool.pop())
         st.track += 1
         if st.track >= TRACK:
-            return True                      # lost: the payload landed
-    st.threats += [[0, 0] for _ in range(RATE)]
+            return None, clause, True
+    if clause != "nothreat":
+        st.threats += [[0, 0] for _ in range(RATE)]
+    return need, clause, False
+
+
+def resolve(st, funders, need, clause, rng):
+    """The rest of the mission, given who funds it. True if the finale is
+    lost."""
+    if clause == "cap1":
+        funders = tuple(funders[:1])
+    pool = fund_pool(st, clause)
     fsl = [x for i in funders for x in st.slots[i]]
     hsl = [x for i in range(3) if i not in funders for x in st.slots[i]]
-    dice = alloc(fsl, st.pool)
-    rest = list(st.pool)
+    dice = alloc(fsl, pool)
+    rest = list(st.pool)               # the LINE may still use purple
     for c in dice:
         if c in rest:
             rest.remove(c)
@@ -156,6 +235,8 @@ def step(st, funders, rng):
     spare = sum(roll(c, rng) for c in sdice)
     if got < need:
         st.failed += 1
+        if clause == "costs2":
+            st.failed += 1
         if st.failed > ALLOWANCE:
             return True                      # lost: too many missions failed
     while st.threats and spare > 0:
@@ -178,11 +259,11 @@ def play_out(st, rng, policy=heuristic):
         if not card:
             st.raises += 1
             continue
-        need = ((st.tgts[-1] if st.tgts else 6)
-                + min(st.raises, RAISE_CAP))
-        funders = policy(st, need, rng)
-        lost = step(st, funders, rng)
+        need, clause, lost = reveal(st)
         if lost:
+            return False
+        funders = policy(st, need, rng, clause)
+        if resolve(st, funders, need, clause, rng):
             return False
     return st.failed <= ALLOWANCE
 
@@ -207,20 +288,18 @@ def rollout_policy(nroll, rng, crn=True, strict=True):
       strict  the heuristic's own action is the incumbent and keeps every
               tie, so noise alone can never move the policy.
     """
-    def pick(st, need, rng_):
+    def pick(st, need, rng_, clause=None):
         seeds = ([rng_.getrandbits(32) for _ in range(nroll)] if crn
                  else None)
-        base = heuristic(st, need, rng_)
+        base = heuristic(st, need, rng_, clause)
         scores = {}
-        for mask in range(8):
-            funders = tuple(i for i in range(3) if mask & (1 << i))
+        for _mask, funders in legal(clause):
             wins = 0
             for j in range(nroll):
                 s2 = st.copy()
                 r2 = random.Random(seeds[j] if crn
                                    else rng_.getrandbits(32))
-                lost = step(s2, funders, r2)
-                if lost:
+                if resolve(s2, funders, need, clause, r2):
                     continue
                 if play_out(s2, r2):
                     wins += 1
@@ -231,6 +310,120 @@ def rollout_policy(nroll, rng, crn=True, strict=True):
                 best, bestv = f, v
         return best
     return pick
+
+
+def test_constants():
+    """Every transcribed constant against the dial it copies.
+
+    THIS IS THE GUARD THAT WAS MISSING. RAISE_CAP sat at 1 against
+    aos.FINALE_MISSION_RAISE_CAP = 2 for as long as this file has existed,
+    halving every Overheat rise here, and nothing compared them. Run it
+    AFTER entry_states has configured the module, because the cell under
+    test is the configured one and not aos.py's import-time defaults.
+    """
+    pairs = [("ALLOWANCE", ALLOWANCE, "FINALE_ALLOWANCE"),
+             ("FUSE", FUSE, "FINALE_THREAT_FUSE"),
+             ("CLEAR", CLEAR, "FINALE_THREAT_CLEAR"),
+             ("BITE", BITE, "FINALE_THREAT_BITE"),
+             ("RECOVERY", RECOVERY, "FINALE_THREAT_RECOVERY"),
+             ("TRACK", TRACK, "FINALE_TRACK"),
+             ("RATE", RATE, "FINALE_THREAT_RATE"),
+             ("RAISE_CAP", RAISE_CAP, "FINALE_MISSION_RAISE_CAP"),
+             ("MARGIN", MARGIN, "FINALE_COMMIT_MARGIN")]
+    bad = [(n, mine, d, getattr(aos, d)) for n, mine, d in pairs
+           if mine != getattr(aos, d)]
+    for n, mine, d, theirs in bad:
+        print("  CONSTANT MISMATCH %-10s here %s, aos.%s %s"
+              % (n, mine, d, theirs))
+    print("  test_constants: %d/%d agree with aos.py"
+          % (len(pairs) - len(bad), len(pairs)))
+    return not bad
+
+
+def test_clauses():
+    """Does each printed clause ACT in this loop?
+
+    Written as predicates on the functions themselves, not as a count of
+    entries in a table: a clause that is dealt and then ignored passes any
+    test that only asks whether the deck contains it.
+    """
+    def st_at(track=0, threats=(), pool=("purple", "green", "green"),
+              tgts=(8, 5), claus=(None, None)):
+        st = St()
+        st.slots = [((3, None),), ((3, None),), ((3, None),)]
+        st.pool = list(pool)
+        st.spent = []
+        st.threats = [list(t) for t in threats]
+        st.failed = 0
+        st.track = track
+        st.raises = 0
+        st.deck = []
+        st.tgts = list(tgts)
+        st.claus = list(claus)
+        return st
+
+    checks = []
+    # cap1 restricts the ACTION SPACE, for both policies.
+    checks.append(("cap1 narrows the actions",
+                   len(legal("cap1")) == 4 and len(legal(None)) == 8))
+    checks.append(("cap1 clamps the heuristic",
+                   len(heuristic(st_at(), 9, random.Random(1), "cap1")) == 1))
+    checks.append(("cap1 clamps a policy that ignores it",
+                   resolve(st_at(), (0, 1, 2), 99, "cap1",
+                           random.Random(1)) is None))
+    # nopurple takes the strongest die off the MISSION only.
+    checks.append(("nopurple hides purple from the commitment",
+                   "purple" not in fund_pool(st_at(), "nopurple")
+                   and "purple" in fund_pool(st_at(), None)))
+    # payload and repair move the track at reveal, in opposite directions.
+    st = st_at(claus=(None, "payload"))
+    reveal(st)
+    checks.append(("payload advances the track", st.track == 1))
+    st = st_at(track=2, claus=(None, "repair"))
+    reveal(st)
+    checks.append(("repair moves it back", st.track == 1))
+    st = st_at(track=0, claus=(None, "repair"))
+    reveal(st)
+    checks.append(("repair does nothing at zero", st.track == 0))
+    # nothreat and noadvance act on the threat list.
+    st = st_at(claus=(None, "nothreat"))
+    reveal(st)
+    checks.append(("nothreat lets none arrive", st.threats == []))
+    st = st_at(threats=([0, 0],), claus=(None, "noadvance"))
+    reveal(st)
+    checks.append(("noadvance holds a standing threat",
+                   st.threats[0][0] == 0))
+    st = st_at(threats=([0, 0],), claus=(None, None))
+    reveal(st)
+    checks.append(("and it advances without the clause",
+                   any(t[0] == 1 for t in st.threats)))
+    # delay faces a different Target and goes to the far end.
+    st = st_at(tgts=(8, 5), claus=(None, "delay"))
+    need, clause, _ = reveal(st)
+    checks.append(("delay faces the next card instead",
+                   need == 8 and clause is None and st.tgts == [5]))
+    # costs2 spends two of the allowance on a failure.
+    st = st_at(pool=(), claus=(None, "costs2"))
+    st.failed = 1
+    resolve(st, (), 99, "costs2", random.Random(1))
+    checks.append(("costs2 spends two", st.failed == 3))
+    st = st_at(pool=(), claus=(None, None))
+    st.failed = 1
+    resolve(st, (), 99, None, random.Random(1))
+    checks.append(("and one without it", st.failed == 2))
+    # RAISE_CAP is read, and it is the model's.
+    st = st_at(claus=(None, None))
+    st.raises = 5
+    need, _c, _l = reveal(st)
+    checks.append(("the Overheat rise caps at the model's value",
+                   need == 5 + RAISE_CAP))
+
+    for name, ok in checks:
+        if not ok:
+            print("  CLAUSE CHECK FAILED: %s" % name)
+    print("  test_clauses: %d/%d clause predicates hold"
+          % (sum(1 for _n, ok in checks if ok), len(checks)))
+    return all(ok for _n, ok in checks)
 
 
 MIX = {"Easy": (8, 4, 2, 0), "Standard": (0, 6, 7, 1),
@@ -265,7 +458,10 @@ def entry_states(games, seeds, techs, rung):
                      FINALE_DECK_LEFTOVERS=False, FINALE_TWIST=None,
                      FINALE_LINE_MODE=None, FINALE_TRIAGE_MODE=None,
                      FINALE_COMMIT_ABSOLUTE=None,
-                     FINALE_MISSION_TARGETS=WIDE).items():
+                     FINALE_MISSION_TARGETS=(WIDE if DECK[0] is WIDE
+                                             else None),
+                     FINALE_MISSION_DECK=(None if DECK[0] is WIDE
+                                          else DECK[0])).items():
         setattr(aos, k, v)
     out = []
     won = 0
@@ -297,9 +493,13 @@ def fresh(entry, rng):
     m = entry["missions"]
     st.deck = [True] * m + [False] * entry["oh"]
     rng.shuffle(st.deck)
-    t = list(WIDE)
-    rng.shuffle(t)
-    st.tgts = t[:m]
+    # Target and clause travel together, so the one shuffle that decides the
+    # order decides both - the same construction as aos.py's.
+    pairs = list(deck_pairs())
+    rng.shuffle(pairs)
+    pairs = pairs[:m]
+    st.tgts = [t for t, _c in pairs]
+    st.claus = [c for _t, c in pairs]
     return st
 
 
@@ -334,13 +534,14 @@ def play_out_counting(st, rng, policy, mark):
         if not card:
             st.raises += 1
             continue
-        need = ((st.tgts[-1] if st.tgts else 6)
-                + min(st.raises, RAISE_CAP))
-        funders = policy(st, need, rng)
+        need, clause, lost = reveal(st)
+        if lost:
+            mark.append(ab)
+            return False
+        funders = policy(st, need, rng, clause)
         if not funders:
             ab += 1
-        lost = step(st, funders, rng)
-        if lost:
+        if resolve(st, funders, need, clause, rng):
             mark.append(ab)
             return False
     mark.append(ab)
@@ -378,13 +579,21 @@ if __name__ == "__main__":
     RUNG = sys.argv[4] if len(sys.argv) > 4 else "Standard"
     if len(sys.argv) > 5:
         _MARGIN[0] = float(sys.argv[5])
+    if len(sys.argv) > 6 and sys.argv[6] == "wide":
+        DECK[0] = WIDE                 # the legacy arm, for comparison only
     # Both copies, or the run measures one margin's entry states against
     # another margin's policy.
     globals()["MARGIN"] = _MARGIN[0]
     print("  MARGIN = %.2f (heuristic and entry states)" % _MARGIN[0])
+    print("  DECK   = %s" % ("WIDE, bare Targets (legacy)"
+                             if DECK[0] is WIDE else "the printed deck"))
     if mode == "test":
         ok = test_alloc()
+        ok = test_clauses() and ok
         ent, real = entry_states(GAMES, (20, 331), aos.TECHS, RUNG)
+        # After entry_states, because the cell under test is the configured
+        # one and not aos.py's import-time defaults.
+        ok = test_constants() and ok
         mine = run_policy(ent, heuristic)
         print("")
         print("test_loop: %d finales captured from aos.py" % len(ent))
@@ -394,10 +603,18 @@ if __name__ == "__main__":
         print("  bench   failures a finale %.2f, missions %.2f"
               % (mine["fails"], mine["turns"]))
         print("")
-        print("  The two are not the same quantity - aos.py's figure counts")
-        print("  games LOST IN CONSTRUCTION as losses and the bench starts")
-        print("  at the finale - so they are compared below on the arm that")
-        print("  conditions on reaching it.")
+        print("  THESE TWO ARE DIRECTLY COMPARABLE, and this is the")
+        print("  transcription test. entry_states keeps a game only when")
+        print("  aos.py reached the finale, and for such a game the")
+        print("  whole-game result IS the finale result - so the two lines")
+        print("  are the same quantity measured by two separate loops.")
+        print("  gap %+.2f points" % (mine["win"] - real))
+        print("")
+        print("  (An earlier version of this note said they were NOT the")
+        print("  same quantity, because construction losses were in the")
+        print("  first. They are not: the hook fires inside the finale.")
+        print("  The note was discouraging the one comparison that")
+        print("  validates this file.)")
     elif mode == "bench":
         ent, real = entry_states(GAMES, (20, 331), aos.TECHS, RUNG)
         print("THE EIGHT-ASSIGNMENT BENCHMARK - %s, %d finales, %d rollouts"

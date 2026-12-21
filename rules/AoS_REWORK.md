@@ -3046,3 +3046,77 @@ a good one. It is a true statement about the heuristic on `WIDE` at `WIDE`'s
 own best margin, and **not** a statement about the printed deck - which is the
 question it keeps getting cited for. Aligning `WIDE` to the printed Targets
 and re-deriving the gap is the work that would answer it.
+
+## The rollout benchmark aligned to the printed deck - 2026-12-20
+
+`aosbench.py` measured an obsolete deck: `WIDE = (4,4,5,6,6,7,8,8)`, eight
+bare Targets of mean 6.0, from before every Target went up by one and with
+**no card text at all**. The second part matters more: the clause set is
+worth about twelve points at Easy and what it mostly buys is protection from
+over-funding, so a benchmark on bare Targets measured the heuristic where its
+worst habit runs unchecked. It now plays the printed deck with all eight
+clauses transcribed; `WIDE` is kept as a named legacy arm.
+
+**Three defects turned up in the transcription, none of them a judgement
+call.** `RAISE_CAP` was 1 against the model's 2, halving every Overheat rise
+here for as long as the file has existed. The policy was asked at the wrong
+point in the turn - the model advances threats, resolves activations and lets
+a threat arrive *before* calling the commitment, so it sizes against a pool
+activations have eaten, where this file asked first and bit afterwards. And
+the test's own note told people the one comparison that validates the file
+was invalid; it is not, because `entry_states` keeps a game only when the
+finale was reached.
+
+With all three fixed the transcription validates: on 1461 finales at
+Standard, **aos.py 81.66 against the bench's 82.07** - two loops sharing no
+finale code.
+
+**New guards, written as predicates a name cannot satisfy.**
+`test_constants` compares all nine transcribed constants against the dials
+they copy (nothing had ever compared `RAISE_CAP` with anything).
+`test_clauses` asserts each clause *acts* - fourteen predicates, so a clause
+that is dealt and then ignored fails. And `deck_pairs` refuses an arm
+containing a clause this loop does not implement, which is how `WIDE` went
+stale.
+
+**An independent confirmation of the margin raise.** The heuristic's own
+finale win on the printed deck, 1461 finales at Standard, by both loops:
+
+| margin | 0.5 | 1.0 | 1.5 | 2.0 |
+|---|---|---|---|---|
+| bench | 81.52 | **82.07** | 81.52 | 72.76 |
+| aos.py | 80.97 | 81.66 | **82.41** | 75.77 |
+
+Both say 0.5 is below the optimum and 2.0 falls off a cliff; they disagree
+only about where inside 1.0-1.5 the peak sits, which is the flat region the
+raise was chosen inside.
+
+### The gap, re-derived
+
+| arm | heuristic | strict gap | room | share |
+|---|---|---|---|---|
+| `WIDE`, Standard, margin 0.5 | 94.11 | +3.35 | 5.89 | 56.9 |
+| printed, Easy, margin 1.0 | 83.80 | +4.82 | 16.20 | 29.8 |
+| printed, Standard, margin 1.0 | 82.07 | +4.72 | 17.93 | 26.3 |
+| printed, Nobulous, margin 1.0 | 76.59 | +7.26 | 23.41 | 31.0 |
+
+**On the deck that ships, one step of policy improvement is worth 4.7 to 7.3
+points of finale win**, against the +3.29 that has been quoted - the cited
+figure understated the shortfall by about a third. Read the strict row only;
+the other two are inflated by an argmax over noisy estimates.
+
+Two caveats. Absolute gaps across arms of different difficulty are not
+comparable as "how much worse the player is" - `WIDE` leaves only 5.89 points
+to win and the printed deck 17.93, and as a *share* of the room the rollout
+does better on `WIDE`. And **the gap does not rise with difficulty**, though
+it looks as if it does: Nobulous has 44 per cent more room and shows 51 per
+cent more gap, so the shares are flat at 31.0 against 29.8. That kills a
+tempting inference about the ladder being steeper in the model than in life.
+
+**And the remaining gap is not the margin.** Raising it bought about +0.55 of
+finale win; the gap to the one-step bound is +4.72. The bulk sits where a
+single scalar cannot reach - asymmetric Assembly selection and **deliberate
+abandonment**. The rollout funds nothing on 0.24 missions a finale and ends
+with 1.41 failures of its permitted 2, against the heuristic's 0.00 and 1.06:
+it spends the allowance on purpose and wins 4.72 more for it. That is the
+measured price of the option the dial does not have.

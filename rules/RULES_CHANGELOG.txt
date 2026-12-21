@@ -1,3 +1,44 @@
+2026-12-20  AoS - the rollout benchmark aligned to the printed deck
+  aosbench.py measured WIDE: eight bare Targets of mean 6.0, from before
+  every Target went up by one and with no card text at all. The clause set
+  is worth about twelve points at Easy and what it mostly buys is
+  protection from over-funding, so a benchmark on bare Targets measured the
+  heuristic where its worst habit runs unchecked. It now plays the printed
+  deck with all eight clauses; WIDE is kept as a named legacy arm.
+
+  Three defects in the transcription, none a judgement call. RAISE_CAP was
+  1 against the model's 2, halving every Overheat rise here. The policy was
+  asked before the threats advanced and before activations ate the pool,
+  where the model asks after, handing the heuristic dice it never has. And
+  the test's own note said the one comparison that validates the file was
+  invalid - it is not, because entry_states keeps a game only when the
+  finale was reached.
+
+  Fixed, the transcription validates: 81.66 for aos.py against 82.07 for
+  the bench on 1461 finales, two loops sharing no finale code. New guards
+  compare all nine transcribed constants against the dials they copy, and
+  assert each clause ACTS in fourteen predicates rather than counting
+  entries in a table.
+
+  The heuristic's own margin curve on the printed deck independently
+  confirms the raise above: 81.52 / 82.07 / 81.52 / 72.76 at margin 0.5 /
+  1.0 / 1.5 / 2.0, with aos.py agreeing on both ends and differing only
+  inside the flat region between 1.0 and 1.5.
+
+  THE GAP, RE-DERIVED. Strict rollout against the heuristic: +3.35 on the
+  old arm, +4.82 Easy, +4.72 Standard, +7.26 Nobulous on the printed deck.
+  The quoted +3.29 understated it by about a third. It does NOT rise with
+  difficulty - Nobulous has 44 per cent more room and shows 51 per cent
+  more gap, so the shares are flat - and absolute gaps across arms of
+  different difficulty are not comparable as "how much worse the player
+  is".
+
+  Most of the remaining gap is not the margin, which bought about +0.55.
+  The rollout funds NOTHING on 0.24 missions a finale and ends with 1.41
+  failures of its permitted 2 against the heuristic's 0.00 and 1.06: it
+  spends the allowance on purpose. That is the measured price of an option
+  the dial does not have at any setting.
+
 2026-12-19  AoS - the rollout benchmark reads a fourth copy of the cell
   Found while testing the margin raise above. aosbench.py printed the same
   figures to every digit at margin 0.5 and 1.0, which means the dial did not
