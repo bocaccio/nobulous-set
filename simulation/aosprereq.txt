@@ -1843,3 +1843,58 @@ mix, architect, printed deck, aosdeck.configure:
 
 Run it after any change to the mission finale. The inert check guards the
 stages finale and says nothing whatever about this one.
+THE CLEAN FINALE, MEASURED - 2026-12-22
+=======================================
+
+Prerequisite 4 of "The four prerequisites, before anything is printed" said
+the Covert Sensor Array's retention condition names a stage, that stages are
+gone, and that the nearest replacement - "complete the finale with no failed
+mission" - had never been measured and was "probably harder" than the clean
+stage it replaces. Measured: aosclean.py, aosclean.txt, 96,000 games.
+
+IT IS NOT PROBABLY HARDER, IT IS A DIFFERENT KIND OF CONDITION. At Standard,
+on seeds 61 and 211:
+
+  one stage clean, per stage        80.72   79.84     <- what it replaces
+  clean finale, shipped policy      11.95   13.54
+  clean finale, no write-off        28.85   29.90
+  at most one failed mission        68.27   70.24
+
+THE QUANTIFIER IS THE FINDING. The old condition asks for ONE unit clean out
+of three stages; the new one asks for EVERY unit clean out of about 7.1
+missions. Both sentences say "clean", which is why the rewrite reads like a
+translation. The factor between them is the unit count, so no Target,
+allowance or mix move recovers it - those move the per-unit rate, and the
+per-unit rate is already 87.
+
+AND IT IS HARDER THAN THE PRODUCT. 0.87 ** 7.1 is 36-39; measured is 26-30.
+Mission failures are positively correlated, because an eroded pool makes
+every later mission worse, so "all of them" costs about 8 points more than
+multiplying suggests. Anyone estimating a future all-of-them condition from
+a per-unit rate will be optimistic by about that much.
+
+THE WRITE-OFF IS THE DECISION, NOT THE DICE. The shipped policy spends the
+allowance on purpose (worth about +1.0 of whole-game win) and every write-off
+is a failed mission, so chasing the Array costs it: 29 against 12 on
+retention for about 0.7 of a point of win rate. A real choice - but a choice
+about whether to PURSUE the condition, not how to meet it. Once pursuing it,
+the commit margin at 1.5 buys about +2 points on both seeds and at 2.0 gives
+that back and loses 4 points of win rate too. Decision, then dice.
+
+NEARLY FLAT ACROSS THE LADDER: 29.7 / 28.9 / 28.4 / 25.7 where win rate runs
+70 to 18. The old condition was flat too (82.7 / 80.7 / 80.2 / 79.8), so this
+is inherited rather than introduced - but it is worth inheriting on purpose.
+
+THE stages ARM IS ALSO THE HARNESS CHECK. It runs the SHIPPED game, whose
+ladder is published, and reads 68.0 / 50.7 / 39.9 / 25.8 and 66.8 / 48.5 /
+39.0 / 24.4 against peg.LADDERS["AoS"]'s 66.3 / 49.8 / 38.2 / 24.3 - within
+about a point at every rung. Validate a harness against the published grid
+before quoting anything it says.
+
+WHAT IT IS NOT: a controlled A/B. The rework is a different game with a
+different deck size, so these two arms compare what the condition asks of a
+player TODAY against what it would ask AFTER the rework. That is the right
+question for a retention condition and it is not one clause isolated.
+
+NOTHING HERE PICKS A CONDITION. Four candidates and their prices are in
+rules/AoS_REWORK.md under "Can a player be asked for a clean finale?".

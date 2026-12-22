@@ -1,3 +1,27 @@
+2026-12-22  AoS mission draft: the clean finale measured, and it is a
+            different kind of condition
+  The Covert Sensor Array is retained on "run its stage clean" and the
+  rework has no stages. The draft's replacement - "complete the finale
+  with no failed mission" - was recorded as unmeasured and "probably
+  harder". Measured over 96,000 games (simulation/aosclean.py, output in
+  aosclean.txt): the old condition is supplied by about 80 finales in a
+  hundred, the new one by 12 as the game is modelled and 29 if the player
+  gives up the deliberate write-off.
+  THE REWRITE CHANGES THE QUANTIFIER. One unit clean out of three stages
+  becomes every unit clean out of about 7.1 missions. Both sentences say
+  "clean", so it reads as a translation. No Target, allowance or mix move
+  recovers the factor, because the factor is the unit count.
+  It is also harder than the product: 0.87 ** 7.1 predicts 36-39 and the
+  measured rate is 26-30, because an eroded pool makes every later mission
+  worse and failures are positively correlated.
+  Softened to "at most one failed mission" it reads 69, the only candidate
+  near what it replaces. Four candidates and their prices are in
+  rules/AoS_REWORK.md; NO CONDITION HAS BEEN CHOSEN and no card, rule,
+  target or mix changed.
+  Only the draft's open list, the rework record and the new reproducer
+  changed. rules/aos.html, the generators, the mod and the frozen lab are
+  untouched.
+
 2026-12-21  AoS - the write-off is on by default, and the ladder held
   FINALE_TRIAGE_MODE = "card", bar 7.0, is now the default in aos.py,
   aosdeck, aosmix and aosbench. The re-place it was expected to force was

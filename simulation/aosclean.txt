@@ -1,0 +1,132 @@
+IS A CLEAN FINALE SOMETHING A PLAYER CAN BE ASKED FOR?  2026-12-22
+=================================================================
+Reproducer: aosclean.py <arm> 400 <seed>, arms stages/shipped/nowrite/m15/m20,
+seeds 61 and 211.  9,600 games an arm a seed - 400 a technician a rung, six
+technicians, four rungs.  96,000 games in all.
+
+THE QUESTION.  The Covert Sensor Array is retained on "run its stage clean",
+and the rework has no stages.  The draft's replacement is "complete the
+finale with no failed mission".  Prerequisite 4 recorded that nobody had
+measured whether that is achievable.  It is now measured, against the
+condition it replaces.
+
+THE ANSWER, at Standard, both seeds:
+
+  condition                                 seed 61   seed 211
+  the OLD one: one stage clean, per stage     80.72      79.84
+  the NEW one: clean finale, shipped policy   11.95      13.54
+  the NEW one: clean finale, no write-off     28.85      29.90
+  a softened new one: at most one failure     68.27      70.24
+
+So the replacement is between two and a half and six and a half times harder
+than what it replaces, and the softened form is the only one that lands near
+it - still about eleven points under.
+
+WHY, AND IT IS NOT A NUMBER.  The old condition asks for ONE unit clean out
+of three stages.  The new one asks for EVERY unit clean out of about 7.1
+missions.  Both say "clean", so the rewording reads like a translation and
+is a change of quantifier.  No Target, allowance or mix move recovers the
+factor, because the factor IS the unit count.
+
+  rung       missions     fails  per-mission%   0.87 ** n   MEASURED
+  Easy           7.10      0.95         86.60       35.99      29.67
+  Standard       7.08      0.89         87.39       38.52      28.85
+  Hard           7.12      0.95         86.61       35.94      28.38
+  Nobulous       7.13      0.90         87.45       38.41      25.71
+
+The measured rate sits about 8 points UNDER independence, so mission
+failures are positively correlated - an eroded pool makes every later
+mission worse - and the condition is harder than the naive product.
+
+ARM stages  games=400/tech/rung  seed=61  triage=card@7.0  margin=1.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        68.04    1797   90.87   60.66   66.75   85.25    0.00    0.00
+Standard    50.71    1395   87.24   57.13   65.49   81.86    0.00    0.00
+Hard        39.92    1105   86.70   56.65   65.34   80.81    0.00    0.00
+Nobulous    25.83     731   84.82   54.86   64.68   79.07    0.00    0.00
+
+rung        stage% stage<=1
+Easy         82.74    96.48
+Standard     80.72    95.07
+Hard         80.18    95.11
+Nobulous     79.81    94.36
+DONE stages
+
+ARM stages  games=400/tech/rung  seed=211  triage=card@7.0  margin=1.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        66.79    1788   89.65   60.29   67.25   84.12    0.00    0.00
+Standard    48.54    1350   86.30   55.78   64.64   80.15    0.00    0.00
+Hard        39.00    1089   85.95   55.56   64.64   80.62    0.00    0.00
+Nobulous    24.42     680   86.18   55.44   64.33   80.59    0.00    0.00
+
+rung        stage% stage<=1
+Easy         82.02    96.23
+Standard     79.84    94.88
+Hard         79.74    94.84
+Nobulous     79.65    95.55
+DONE stages
+
+ARM shipped  games=400/tech/rung  seed=61  triage=card@7.0  margin=1.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        70.33    2056   82.10   13.04   15.88   57.68    0.42    1.31
+Standard    48.96    1456   80.70   11.95   14.81   53.43    0.45    1.37
+Hard        37.50    1096   82.12   11.13   13.56   55.29    0.45    1.35
+Nobulous    18.83     560   80.71   10.71   13.27   53.57    0.49    1.40
+DONE shipped
+
+ARM shipped  games=400/tech/rung  seed=211  triage=card@7.0  margin=1.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        69.08    1996   83.07   13.33   16.04   58.12    0.44    1.31
+Standard    50.62    1485   81.82   13.54   16.54   56.30    0.43    1.33
+Hard        37.04    1105   80.45   12.67   15.75   52.49    0.45    1.37
+Nobulous    19.75     598   79.26   12.71   16.03   50.50    0.47    1.38
+DONE shipped
+
+ARM nowrite  games=400/tech/rung  seed=61  triage=None@7.0  margin=1.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        69.71    2056   81.37   29.67   36.46   69.94    0.00    0.93
+Standard    48.25    1456   79.53   28.85   36.27   68.27    0.00    0.94
+Hard        36.79    1096   80.57   28.38   35.22   68.52    0.00    0.95
+Nobulous    18.21     560   78.04   25.71   32.95   68.93    0.00    0.98
+DONE nowrite
+
+ARM nowrite  games=400/tech/rung  seed=211  triage=None@7.0  margin=1.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        68.67    1996   82.57   31.71   38.41   71.54    0.00    0.88
+Standard    50.75    1485   82.02   29.90   36.45   70.24    0.00    0.93
+Hard        36.29    1105   78.82   28.87   36.62   67.15    0.00    0.95
+Nobulous    19.29     598   77.42   31.10   40.17   64.88    0.00    0.94
+DONE nowrite
+
+ARM m15  games=400/tech/rung  seed=61  triage=None@7.0  margin=1.5
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        70.33    2056   82.10   32.20   39.22   72.23    0.00    0.85
+Standard    48.71    1456   80.29   30.84   38.41   71.36    0.00    0.85
+Hard        37.29    1096   81.66   30.93   37.88   71.90    0.00    0.86
+Nobulous    18.25     560   78.21   26.61   34.02   71.07    0.00    0.91
+DONE m15
+
+ARM m15  games=400/tech/rung  seed=211  triage=None@7.0  margin=1.5
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        69.62    1996   83.72   34.57   41.29   74.15    0.00    0.80
+Standard    50.88    1485   82.22   31.92   38.82   71.99    0.00    0.86
+Hard        35.92    1105   78.01   31.04   39.79   68.96    0.00    0.87
+Nobulous    19.50     598   78.26   33.61   42.95   67.56    0.00    0.86
+DONE m15
+
+ARM m20  games=400/tech/rung  seed=61  triage=None@7.0  margin=2.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        64.08    2056   74.81   30.84   41.22   67.27    0.00    0.78
+Standard    44.83    1456   73.90   29.40   39.78   66.62    0.00    0.79
+Hard        33.79    1096   74.00   30.47   41.18   67.15    0.00    0.79
+Nobulous    15.79     560   67.68   26.07   38.52   62.50    0.00    0.85
+DONE m20
+
+ARM m20  games=400/tech/rung  seed=211  triage=None@7.0  margin=2.0
+rung         win% finales finwin%  clean% cl|win%    one%   aband   fails
+Easy        63.25    1996   76.05   32.16   42.29   68.49    0.00    0.74
+Standard    46.75    1485   75.56   29.90   39.57   67.14    0.00    0.82
+Hard        33.21    1105   72.13   28.78   39.90   64.71    0.00    0.81
+Nobulous    17.92     598   71.91   31.77   44.19   63.55    0.00    0.81
+DONE m20
+

@@ -3235,3 +3235,104 @@ change can move it, and the write-off was invisible to it in both directions.
 The mission cell now has its own fixed value - 600 games, seed 40000+,
 Standard mix, architect, printed deck: **275/600 with the write-off off,
 279/600 with card@7**, the shipped default.
+
+## Can a player be asked for a clean finale? — 2026-12-22
+
+Prerequisite 4 said the Covert Sensor Array's retention condition names a
+structure the rework removes, that the nearest replacement — *complete the
+finale with no failed mission* — "has never been measured", and that it is
+"probably harder than the clean *stage* it replaces". It is measured now.
+`simulation/aosclean.py` is the reproducer and `aosclean.txt` the output:
+96,000 games, 400 a technician a rung, six technicians, four rungs, on two
+seeds.
+
+**It is not probably harder. It is between two and a half and six and a half
+times harder, and the reason is not a number.**
+
+| condition, at Standard | seed 61 | seed 211 |
+|---|---|---|
+| the OLD one: one stage clean, per stage | **80.72** | **79.84** |
+| the NEW one: clean finale, shipped policy | **11.95** | **13.54** |
+| the NEW one: clean finale, no write-off | **28.85** | **29.90** |
+| a softened new one: at most one failed mission | 68.27 | 70.24 |
+
+### The rewording changes the quantifier, which is why no dial recovers it
+
+The old condition asks for **one** unit clean out of three stages. The new
+one asks for **every** unit clean out of about 7.1 missions. Both sentences
+say "clean", so the rewrite reads like a translation of the same idea into
+the new vocabulary, and it is a different *kind* of condition. The factor
+between them is the unit count, so no Target, allowance or mix move brings
+it back — those change the per-unit rate, and the per-unit rate is already
+high.
+
+| rung | missions | fails | per-mission | 0.87 ** n | measured |
+|---|---|---|---|---|---|
+| Easy | 7.10 | 0.95 | 86.60 | 35.99 | **29.67** |
+| Standard | 7.08 | 0.89 | 87.39 | 38.52 | **28.85** |
+| Hard | 7.12 | 0.95 | 86.61 | 35.94 | **28.38** |
+| Nobulous | 7.13 | 0.90 | 87.45 | 38.41 | **25.71** |
+
+**And it is harder than the naive product.** Independent missions at 87%
+would give 36–39%; the measured rate is 8 points under, because an eroded
+pool makes every later mission worse. Mission failures are positively
+correlated, so "all of them" costs more than multiplying suggests.
+
+### The real decision the card creates is whether to pursue it at all
+
+The shipped policy **spends the failure allowance on purpose** — the
+write-off is worth about +1.0 point of whole-game win — and every write-off
+is a failed mission. So a player holding the Array has to give that up:
+
+| policy | retention | whole-game win, Standard |
+|---|---|---|
+| write-off on (shipped) | 11.95 / 13.54 | 48.96 / 50.62 |
+| write-off off | 28.85 / 29.90 | 48.25 / 50.75 |
+
+**Seventeen points of retention for about 0.7 of a point of win rate**, and
+that is a real choice. But note what kind: it is a choice about whether to
+*chase* the condition, not about how to *meet* it. Once chasing it, playing
+more carefully buys almost nothing — the commit margin at 1.5 is worth about
+**+2 points** of retention on both seeds, and at 2.0 it gives that back and
+costs 4 points of win rate as well. So the condition is a decision followed
+by a dice roll, not a decision the player keeps making.
+
+### It barely scales with the rung
+
+Retention runs 29.7 / 28.9 / 28.4 / 25.7 across a ladder whose win rate runs
+70 to 18 — a 4-point spread against a 52-point one. The old condition did not
+scale either (82.7 / 80.7 / 80.2 / 79.8), so this is not a regression. It is
+worth deciding on purpose rather than inheriting.
+
+### What this does not settle, and the harness check
+
+**The two arms are not a controlled A/B.** The rework is a different game
+with a different deck size, so this compares *what the condition asks of a
+player today* against *what it would ask after the rework*. That is the right
+question for a retention condition and it is not one clause isolated.
+
+**The `stages` arm doubles as the harness check**, because it runs the
+shipped game whose ladder is published: 68.0 / 50.7 / 39.9 / 25.8 and
+66.8 / 48.5 / 39.0 / 24.4 against `peg.LADDERS["AoS"]`'s 66.3 / 49.8 / 38.2 /
+24.3 — within about a point at every rung, which is what says the harness is
+measuring the game and not something near it.
+
+### The decision, which is Jon's
+
+Nothing here picks a condition. Four candidates, with what each would cost:
+
+1. **No failed mission**, as drafted — about 12 in 100 as the game is
+   modelled, 29 if the player gives up the write-off. A badge, not a
+   retention condition.
+2. **At most one failed mission** — about 69. The only candidate that lands
+   near the 80 it replaces, and still eleven points under.
+3. **Restore the quantifier**: name a single mission rather than the finale.
+   This keeps the old condition's shape — one unit clean — but the rework
+   gives no way to say *which* mission is the Array's, since missions are not
+   tied to Assemblies.
+4. **Key it to the rework's own structures** instead of translating the old
+   sentence: the threat line or the payload track. Unmeasured, and it would
+   stop the condition reading as a reworded version of something else.
+
+Whatever replaces it must still not name an Assembly effect — the effects are
+drafts and one has already moved.
