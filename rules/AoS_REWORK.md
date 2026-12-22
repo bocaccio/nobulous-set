@@ -3120,3 +3120,61 @@ abandonment**. The rollout funds nothing on 0.24 missions a finale and ends
 with 1.41 failures of its permitted 2, against the heuristic's 0.00 and 1.06:
 it spends the allowance on purpose and wins 4.72 more for it. That is the
 measured price of the option the dial does not have.
+
+## Teaching the model to abandon a mission - 2026-12-21
+
+The write-off machinery (`FINALE_TRIAGE_MODE`, `_triage`) already existed and
+had never been turned on, so the rules have always permitted two failed
+missions while the model had never spent one on purpose. Those are different
+games. The first thing out was not a tuning problem.
+
+**The Target bar abandons the worst card in the deck, by construction.** Both
+existing modes bar on `need`, and the dearest card carries the highest
+Target: Point of No Return is Target 9 *and* spends two of the allowance.
+Over 300 games, `"state"` at bar 8.0 spent **53 of its 58 write-offs on it** -
+91 per cent. The bar was meant to read "expensive to *attempt*" and on this
+deck it reads "expensive to *lose*", because the deck correlates the two and
+nothing in `_triage` ever looked at the clause.
+
+So no setting of the Target bar helps - every one either does nothing
+(bar 10+, firing 0.01 a finale) or loses, **up to thirty points at Easy**.
+
+A third mode, **`"card"`**, refuses the dear card and otherwise follows
+`"state"`. No longer spending its budget on Target 9, it fires on plainer
+missions, so its useful bar is lower:
+
+| bar | Easy | Std | Hard | Nob | write-offs a finale |
+|---|---|---|---|---|---|
+| off | 70.08 | 47.62 | 37.35 | 17.71 | 0.000 |
+| 5.0 | 69.19 | 47.90 | 37.73 | 17.69 | 1.141 |
+| 6.0 | 70.31 | 48.46 | 37.98 | 17.71 | 0.824 |
+| **7.0** | **71.02** | **49.29** | **38.58** | 17.62 | 0.460 |
+| 8.0 | 70.15 | 47.96 | 37.62 | 17.71 | 0.035 |
+
+An **interior optimum at bar 7**, not a monotone climb, so this is a finding
+and not a bug report. (Bars 6.0/6.5 and 7.0/7.5 pair up because `need` is an
+integer - the same threshold, so those identical cells are arithmetic rather
+than a dead dial.)
+
+**And it replicates:** card@7 against its own base gives +0.94 / +1.67 /
++1.23 / −0.09 on seeds (61, 907) and +1.77 / +0.78 / +1.16 / +0.62 on
+(211, 3301) - seven of eight cells positive, mean about **+1.0 point** of
+whole-game win, with the firing rate reproducing to three digits.
+
+**What the benchmark says, and why it is not the evidence.** With card@7 the
+strict rollout gap narrows from +4.82 / +4.72 / +7.26 to +4.13 / +4.65 /
++6.53. The cross-loop check splits - `aos.py` gains +1.30 of finale win where
+the transcription loses 0.48, against a baseline agreement of +0.41 - but
+**that is noise, not a defect**: 1461 finales at p ≈ 0.82 carry about ±1.0
+point each, so a 1.78-point split between two independent streams is ~1.3
+sigma, and the earlier 0.41 agreement was the same luck pointing the other
+way. A policy change is sized on the whole-game sweep (19,200 games a rung,
+replicated); the benchmark is for the *bound*. Its own disclaimer now says
+so, and no longer claims the dial can never fund nothing.
+
+**Left off by default.** The ability is in, guarded and measured, but every
+published AoS figure was measured through a player that could not abandon,
+and turning this on lifts all four rungs by about a point: |off| goes 0.639
+to 0.918 on one seed pair and 0.797 to 1.755 on the other - inside the 2.1
+band but spending it, and with every rung now *above* its peg target instead
+of scattered round it. That is a ladder re-place, not a dial flip.

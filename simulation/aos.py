@@ -954,8 +954,15 @@ FINALE_SIGHT_SHARE = 8
 #           is kept while missions remain) AND the defence is worth having
 #           this turn (a threat about to activate, or an advanced track).
 #           If this beats "cost", the decision is contextual.
+#   card    "state", plus THE CARD'S OWN COST OF FAILING. Added 2026-12-21,
+#           because the first two modes bar on the TARGET and the dearest
+#           card in the deck carries the HIGHEST one: Point of No Return is
+#           Target 9 and spends TWO of the allowance, so a Target bar
+#           abandons the single worst mission in the deck FIRST, by
+#           construction. The bar is a proxy for "this one is expensive to
+#           attempt" and it was reading as "this one is expensive to lose".
 FINALE_TRIAGE_MODE = None
-FINALE_TRIAGE_MODES = (None, "cost", "state")
+FINALE_TRIAGE_MODES = (None, "cost", "state", "card")
 FINALE_TRIAGE_BAR = 8.0
 FINALE_TRIAGE_RESERVE = 1
 FINALE_TRIAGE_LATE = 2
@@ -4802,6 +4809,7 @@ class Game(object):
                 # and only the first is what FINALE_COMMIT_ABSOLUTE models.
                 want += FINALE_COMMIT_BRACE
                 self._fin_stat["braced"] += 1
+            self._fin_clause = clause
             if FINALE_TRIAGE_MODE and self._triage(need, threats, failed):
                 # See FINALE_TRIAGE_MODE: write this one off and put every
                 # Assembly on the line. The mission fails by arithmetic -
@@ -4853,6 +4861,8 @@ class Game(object):
             return [p for p in adv if p != best], [best]
         return [best], [p for p in adv if p != best]
 
+    _fin_clause = None
+
     def _triage(self, need, threats, failed):
         """Is this mission worth attempting at all? See FINALE_TRIAGE_MODE."""
         if need <= FINALE_TRIAGE_BAR:
@@ -4861,6 +4871,12 @@ class Game(object):
             return False          # the next failure ends the game
         if FINALE_TRIAGE_MODE == "cost":
             return True
+        if FINALE_TRIAGE_MODE == "card" and self._fin_clause in FINALE_DEAR_CLAUSES:
+            # A write-off buys the line one mission's worth of dice and pays
+            # for it out of the allowance. On a dear card it pays twice, so
+            # the same purchase costs double - and the allowance is 2, so
+            # abandoning here is very nearly abandoning the game.
+            return False
         # "state": the failure has to be affordable AND the defence has to
         # be worth having THIS turn, or the write-off buys nothing.
         left = getattr(self, "_fin_left", 0)

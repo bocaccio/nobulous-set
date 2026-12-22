@@ -46,6 +46,16 @@ RAISE_CAP = 2
 # same figures to every digit at both settings - "identical cells are the
 # same tell" catching a fourth copy of the cell the other three do not name.
 MARGIN = 1.0
+# THE WRITE-OFF POLICY, transcribed from aos._triage. Off by default here as
+# it is there, so this file keeps measuring the shipped dial until the dial
+# changes. The rollout has ALWAYS been able to abandon - mask 0 funds
+# nothing - so with this off the two policies differ in their ACTION SETS
+# and not only in their choices, and the gap counts that difference.
+TRIAGE_MODE = None
+TRIAGE_BAR = 8.0
+TRIAGE_RESERVE = 1
+TRIAGE_LATE = 2
+DEAR = ("costs2",)
 
 # THE DECK THIS BENCHMARK TESTS. Until 2026-12-20 it was WIDE below: eight
 # bare Targets of mean 6.0, from before every Target went up by one, and
@@ -152,8 +162,39 @@ def legal(clause, n=3):
     return out
 
 
+def triage(st, need, clause=None):
+    """Is this mission worth attempting at all? See aos._triage."""
+    if TRIAGE_MODE is None:
+        return False
+    if need <= TRIAGE_BAR:
+        return False
+    if st.failed >= ALLOWANCE:
+        return False
+    if TRIAGE_MODE == "cost":
+        return True
+    if TRIAGE_MODE == "card" and clause in DEAR:
+        # The bar is a proxy for "expensive to ATTEMPT" and on this deck it
+        # reads as "expensive to LOSE": the dear card carries the highest
+        # Target. Measured 2026-12-21, "state" at bar 8 spent 53 of its 58
+        # write-offs on it.
+        return False
+    # aos.py sets _fin_left BEFORE decrementing, so it COUNTS THE MISSION
+    # being decided; reveal() has already popped this one, so the +1 is what
+    # makes the two agree. An off-by-one here would silently shift the
+    # reserve by a whole mission.
+    left = len(st.tgts) + 1
+    reserve = TRIAGE_RESERVE if left > TRIAGE_LATE else 0
+    if ALLOWANCE - (st.failed + 1) < reserve:
+        return False
+    urgent = any(t[0] >= FUSE - 1 for t in st.threats)
+    pressed = st.track >= TRACK - 2
+    return bool(urgent or pressed)
+
+
 def heuristic(st, need, rng, clause=None):
     """The shipped dial: fewest Assemblies whose EV clears need + MARGIN."""
+    if triage(st, need, clause):
+        return ()
     pool = fund_pool(st, clause)
     order = sorted(range(3), key=lambda i: -len(alloc(st.slots[i], pool)))
     want = need + MARGIN
@@ -329,7 +370,12 @@ def test_constants():
              ("TRACK", TRACK, "FINALE_TRACK"),
              ("RATE", RATE, "FINALE_THREAT_RATE"),
              ("RAISE_CAP", RAISE_CAP, "FINALE_MISSION_RAISE_CAP"),
-             ("MARGIN", MARGIN, "FINALE_COMMIT_MARGIN")]
+             ("MARGIN", MARGIN, "FINALE_COMMIT_MARGIN"),
+             ("TRIAGE_MODE", TRIAGE_MODE, "FINALE_TRIAGE_MODE"),
+             ("TRIAGE_BAR", TRIAGE_BAR, "FINALE_TRIAGE_BAR"),
+             ("TRIAGE_RESERVE", TRIAGE_RESERVE, "FINALE_TRIAGE_RESERVE"),
+             ("TRIAGE_LATE", TRIAGE_LATE, "FINALE_TRIAGE_LATE"),
+             ("DEAR", DEAR, "FINALE_DEAR_CLAUSES")]
     bad = [(n, mine, d, getattr(aos, d)) for n, mine, d in pairs
            if mine != getattr(aos, d)]
     for n, mine, d, theirs in bad:
@@ -418,6 +464,57 @@ def test_clauses():
     checks.append(("the Overheat rise caps at the model's value",
                    need == 5 + RAISE_CAP))
 
+    # THE WRITE-OFF POLICY. Predicates on triage() and on the heuristic that
+    # calls it, because a dial that is read and then ignored passes any test
+    # that only checks the dial's value.
+    g = globals()
+    keep = (TRIAGE_MODE, TRIAGE_BAR)
+    try:
+        g["TRIAGE_MODE"] = None
+        checks.append(("off, the heuristic funds something",
+                       heuristic(st_at(), 9, random.Random(1)) != ()))
+        g["TRIAGE_MODE"] = "cost"
+        g["TRIAGE_BAR"] = 8.0
+        checks.append(("cost abandons above the bar",
+                       heuristic(st_at(), 9, random.Random(1)) == ()))
+        checks.append(("cost funds at the bar",
+                       heuristic(st_at(), 8, random.Random(1)) != ()))
+        # The last permitted failure is never spent on purpose.
+        st = st_at(); st.failed = ALLOWANCE
+        checks.append(("neither mode spends the last failure",
+                       heuristic(st, 11, random.Random(1)) != ()))
+        g["TRIAGE_MODE"] = "card"
+        hotc = st_at(track=0, threats=((FUSE - 1, 0),))
+        checks.append(("card abandons a plain mission",
+                       heuristic(hotc, 9, random.Random(1), "nothreat") == ()))
+        checks.append(("card refuses to abandon the dear one",
+                       heuristic(hotc, 9, random.Random(1), "costs2") != ()))
+        g["TRIAGE_MODE"] = "state"
+        quiet = st_at(track=0, threats=())
+        checks.append(("state holds its fire when nothing presses",
+                       heuristic(quiet, 9, random.Random(1)) != ()))
+        hot = st_at(track=0, threats=((FUSE - 1, 0),))
+        checks.append(("state abandons to meet an urgent threat",
+                       heuristic(hot, 9, random.Random(1)) == ()))
+        pressed = st_at(track=TRACK - 2, threats=())
+        checks.append(("state abandons on an advanced payload",
+                       heuristic(pressed, 9, random.Random(1)) == ()))
+        # THE RESERVE, and the pair differs only in how many missions are
+        # left: both press, so a wrong answer here is the reserve and not
+        # the urgency gate. The first draft of this pair left the pressure
+        # out and failed on the gate while claiming to test the reserve.
+        late = st_at(tgts=(), claus=(), track=TRACK - 2)
+        late.failed = ALLOWANCE - 1
+        checks.append(("state spends the reserve on the last mission",
+                       triage(late, 9) is True))
+        early = st_at(tgts=(8, 5, 6), claus=(None, None, None),
+                      track=TRACK - 2)
+        early.failed = ALLOWANCE - 1
+        checks.append(("state keeps the reserve while missions remain",
+                       triage(early, 9) is False))
+    finally:
+        g["TRIAGE_MODE"], g["TRIAGE_BAR"] = keep
+
     for name, ok in checks:
         if not ok:
             print("  CLAUSE CHECK FAILED: %s" % name)
@@ -456,7 +553,16 @@ def entry_states(games, seeds, techs, rung):
                      FINALE_COMMIT_MARGIN=_MARGIN[0],
                      FINALE_EFFECT=None, FINALE_EFFECT_USES=None,
                      FINALE_DECK_LEFTOVERS=False, FINALE_TWIST=None,
-                     FINALE_LINE_MODE=None, FINALE_TRIAGE_MODE=None,
+                     FINALE_LINE_MODE=None,
+                     # FOLLOWS THIS MODULE. Pinned to None until
+                     # 2026-12-21, which would have made the write-off
+                     # policy measurable in the heuristic and not in the
+                     # captured finales - two different games compared
+                     # against each other.
+                     FINALE_TRIAGE_MODE=TRIAGE_MODE,
+                     FINALE_TRIAGE_BAR=TRIAGE_BAR,
+                     FINALE_TRIAGE_RESERVE=TRIAGE_RESERVE,
+                     FINALE_TRIAGE_LATE=TRIAGE_LATE,
                      FINALE_COMMIT_ABSOLUTE=None,
                      FINALE_MISSION_TARGETS=(WIDE if DECK[0] is WIDE
                                              else None),
@@ -581,10 +687,18 @@ if __name__ == "__main__":
         _MARGIN[0] = float(sys.argv[5])
     if len(sys.argv) > 6 and sys.argv[6] == "wide":
         DECK[0] = WIDE                 # the legacy arm, for comparison only
+    # argv[7] = <mode>@<bar>, e.g. card@7 - the write-off policy. It has to
+    # reach BOTH copies for the same reason the margin does.
+    if len(sys.argv) > 7 and sys.argv[7] != "none":
+        _m, _, _b = sys.argv[7].partition("@")
+        globals()["TRIAGE_MODE"] = _m
+        if _b:
+            globals()["TRIAGE_BAR"] = float(_b)
     # Both copies, or the run measures one margin's entry states against
     # another margin's policy.
     globals()["MARGIN"] = _MARGIN[0]
     print("  MARGIN = %.2f (heuristic and entry states)" % _MARGIN[0])
+    print("  TRIAGE = %s bar %.1f" % (TRIAGE_MODE, TRIAGE_BAR))
     print("  DECK   = %s" % ("WIDE, bare Targets (legacy)"
                              if DECK[0] is WIDE else "the printed deck"))
     if mode == "test":
@@ -638,4 +752,10 @@ if __name__ == "__main__":
         print("  The rollout is one step of policy improvement over the")
         print("  heuristic, so the gap is a LOWER bound on what optimal play")
         print("  leaves on the table - and abandoned is how often it funds")
-        print("  nothing, which the dial can never do.")
+        print("  nothing. The dial could not do that until 2026-12-21;")
+        print("  with TRIAGE_MODE set it can, and the two policies then")
+        print("  differ in their CHOICES and not in what they may do.")
+        print("  Finale win here carries about +/-1.0 point at 1461")
+        print("  finales, so a cross-loop split under about 2 points is")
+        print("  noise: size a policy change on the whole-game sweep,")
+        print("  which runs 19200 games a rung, and use this for the bound.")

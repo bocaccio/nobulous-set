@@ -1697,3 +1697,80 @@ of its permitted 2, against the heuristic's 0.00 and 1.06 - it spends the
 allowance on purpose and wins 4.72 more for it. The dial cannot do that at
 any setting. THAT IS THE PRICE OF THE MISSING OPTION, and it is most of the
 remaining gap.
+
+==================================================================
+TEACHING THE MODEL TO ABANDON A MISSION - 2026-12-21
+==================================================================
+
+AND THE SENTENCE ABOVE IS WITHDRAWN: "the dial cannot do that at any
+setting" was true of the dial as it stood and is no longer true of aos.py.
+The write-off machinery (FINALE_TRIAGE_MODE, _triage) already existed and
+had never been turned on, so the rules have always permitted two failed
+missions while the model had never spent one on purpose. Those are different
+games. Asked to make it abandon, the first thing out was not a tuning
+problem.
+
+THE TARGET BAR ABANDONS THE WORST CARD IN THE DECK, BY CONSTRUCTION. Both
+existing modes bar on `need`, and the dearest card carries the highest
+Target: Point of No Return is Target 9 AND spends TWO of the allowance.
+Measured over 300 games, "state" at bar 8.0 spent 53 of its 58 write-offs on
+it - 91 per cent. The bar was meant to read "expensive to ATTEMPT" and on
+this deck it reads "expensive to LOSE", because the deck correlates the two
+and nothing in _triage ever looked at the clause.
+
+SO NO SETTING OF THE TARGET BAR HELPS. 400 games a Technician a seed, seeds
+(61, 907), printed deck, margin 1.0, against a base of 70.08 / 47.62 /
+37.35 / 17.71:
+
+  mode   bar     Easy     Std    Hard     Nob   aband/finale
+  none     -    70.08   47.62   37.35   17.71      0.000
+  cost   8.0    40.25   26.71   20.35    9.75      0.888
+  cost   9.0    69.67   46.58   35.88   16.85      0.061
+  cost  10.0    69.96   47.40   36.98   17.40      0.012
+  state  8.0    63.62   43.23   33.94   16.02      0.308
+  state  9.0    70.04   47.52   36.98   17.56      0.023
+
+Every setting either does nothing or loses, up to THIRTY POINTS at Easy.
+
+A THIRD MODE, "card", REFUSES THE DEAR CARD and otherwise follows "state".
+No longer spending its budget on Target 9, it fires on plainer missions, so
+its useful bar is lower:
+
+  mode   bar     Easy     Std    Hard     Nob   aband/finale
+  card   5.0    69.19   47.90   37.73   17.69      1.141
+  card   6.0    70.31   48.46   37.98   17.71      0.824
+  card   7.0    71.02   49.29   38.58   17.62      0.460
+  card   8.0    70.15   47.96   37.62   17.71      0.035
+
+AN INTERIOR OPTIMUM AT BAR 7, not a monotone climb, so this one is a finding
+and not a bug report. Bars 6.0 and 6.5 are identical, as are 7.0 and 7.5,
+because `need` is an integer - those pairs are the same threshold, and the
+identical cells are arithmetic rather than a dead dial.
+
+AND IT REPLICATES. card@7 against its own base, both seed pairs:
+
+  seeds          Easy     Std    Hard     Nob
+  (61, 907)     +0.94   +1.67   +1.23   -0.09
+  (211, 3301)   +1.77   +0.78   +1.16   +0.62
+
+Seven of eight cells positive, mean about +1.0 point of whole-game win, and
+the firing rate reproduces to three digits (0.460 against 0.447).
+
+WHAT THE BENCHMARK SAYS, AND WHY IT IS NOT THE EVIDENCE. With card@7 the
+strict rollout gap narrows from +4.82 / +4.72 / +7.26 to +4.13 / +4.65 /
++6.53. The cross-loop check splits, though: aos.py gains +1.30 of finale win
+where the transcription loses 0.48, against a baseline agreement of +0.41.
+THAT IS NOISE AND NOT A DEFECT - 1461 finales at p about 0.82 carry about
++/-1.0 point each, so a 1.78-point split between two independent streams is
+about 1.3 sigma, and the earlier 0.41 agreement was the same luck pointing
+the other way. Size a policy change on the whole-game sweep, which runs
+19200 games a rung and was replicated; this file is for the BOUND. Its own
+disclaimer now says so.
+
+LEFT OFF BY DEFAULT, and that is the one thing here Jon has to decide. The
+ability is in, guarded and measured, but every published AoS figure was
+measured through a player that could not abandon, and turning this on lifts
+all four rungs by about a point: |off| goes 0.639 to 0.918 on one seed pair
+and 0.797 to 1.755 on the other - inside the 2.1 band but spending it, and
+with every rung now ABOVE its peg target instead of scattered round it. That
+is a ladder re-place, not a dial flip.
