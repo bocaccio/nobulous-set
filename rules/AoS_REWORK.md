@@ -3178,3 +3178,60 @@ and turning this on lifts all four rungs by about a point: |off| goes 0.639
 to 0.918 on one seed pair and 0.797 to 1.755 on the other - inside the 2.1
 band but spending it, and with every rung now *above* its peg target instead
 of scattered round it. That is a ladder re-place, not a dial flip.
+
+## The write-off turned on, and the ladder did not need re-placing - 2026-12-21
+
+`FINALE_TRIAGE_MODE = "card"`, bar 7.0, is now the default in `aos.py`,
+`aosdeck.configure`, `aosmix.configure` and `aosbench`. The re-place it was
+expected to force was measured and is not needed.
+
+**First, a stale deck in the mix harness.** `aosmix.configure` pinned
+`MISSION_DECK_V2` - the Target-6 deck from before every Target went up by
+one, before the payload track, and missing three of the printed clauses. Its
+docstring says "against the DESIGNED mission deck" and was right when it was
+written. Every mix this harness has ranked since V2 was superseded was ranked
+against a deck nobody plays. Now V5.
+
+**The ladder, placed both ways**, 400 games a Technician a seed:
+
+| seeds (61, 907) | Easy | Std | Hard | Nob | \|off\| | shape |
+|---|---|---|---|---|---|---|
+| write-off off | 70.00 | 48.29 | 36.88 | 17.56 | 0.50 | 2.49 |
+| write-off on | 71.44 | 48.92 | 37.65 | 17.81 | 0.70 | 2.34 |
+
+| seeds (211, 3301) | Easy | Std | Hard | Nob | \|off\| | shape |
+|---|---|---|---|---|---|---|
+| write-off off | 70.38 | 50.31 | 37.54 | 18.02 | 1.12 | 4.73 |
+| write-off on | 71.42 | 51.19 | 38.23 | 17.83 | 1.42 | 5.62 |
+
+Turning it on is worth +1.44 / +0.63 / +0.77 / +0.25 and +1.04 / +0.88 /
++0.69 / −0.19, and costs 0.20 and 0.30 of |off|. Mean |off| goes 0.81 to 1.06
+against a bar of 2.1, and every rung's finale win stays inside 75-85 (79.15
+to 83.96 across all eight cells). **The band absorbs it.** The mixes are
+unchanged: (8,4,2,0), (0,6,7,1), (1,4,6,3), (0,3,4,7).
+
+**And every re-place tried was worse.** Against the incumbent's 0.70 / 1.42:
+the slate taken from the sweep's own ranking placed at 2.12 / 1.45; Hard →
+(0,4,6,4) at 1.43 / 2.07; Hard → (2,3,5,4) at 1.36 / 1.28. Only the last beat
+the incumbent at all, on one seed pair of two, so none was adopted, and the
+shape error prefers the incumbent everywhere by a wide margin.
+
+**The sweep cannot place, and this is how badly.** Its cells are 40 games a
+Technician on one seed, and against 400-game placements they carry three to
+four points: (0,4,6,4) swept 35.00 and places at 31.7, while (1,4,6,3) swept
+36.67 and places at 37.9 - **the sweep ranked the incumbent as the easier of
+the two and it is the harder by six points.**
+
+**A sweep cell can also invent a shape problem.** The sweep put Nobulous's
+finale win at 94.34 per cent, which reads as a rung whose difficulty sits
+entirely in construction - a real fault if true, since each phase should sit
+near the square root of the rung. Placed properly it is 80.28 and 79.19; the
+sweep figure rested on about 53 finales. A shape finding needs a placement as
+much as a level finding does.
+
+**A second reference check**, because the inert check does not cover this
+code at all: `aos.run` uses `FINALE_MODE "stages"`, so no mission-finale
+change can move it, and the write-off was invisible to it in both directions.
+The mission cell now has its own fixed value - 600 games, seed 40000+,
+Standard mix, architect, printed deck: **275/600 with the write-off off,
+279/600 with card@7**, the shipped default.

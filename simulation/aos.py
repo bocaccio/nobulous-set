@@ -961,9 +961,9 @@ FINALE_SIGHT_SHARE = 8
 #           abandons the single worst mission in the deck FIRST, by
 #           construction. The bar is a proxy for "this one is expensive to
 #           attempt" and it was reading as "this one is expensive to lose".
-FINALE_TRIAGE_MODE = None
+FINALE_TRIAGE_MODE = "card"
 FINALE_TRIAGE_MODES = (None, "cost", "state", "card")
-FINALE_TRIAGE_BAR = 8.0
+FINALE_TRIAGE_BAR = 7.0
 FINALE_TRIAGE_RESERVE = 1
 FINALE_TRIAGE_LATE = 2
 

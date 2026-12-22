@@ -46,6 +46,14 @@ def configure():
             # (+0.96 and +0.73 at Easy); past it one pair gives +0.71 and
             # the other +0.14. Sitting below the argmax is deliberate: the
             # loss is asymmetric and the cliff moves when a Target does.
+            # THE WRITE-OFF, ON since 2026-12-21. "card" and not "state":
+            # both older modes bar on the Target and the dearest card in the
+            # deck carries the highest one, so a Target bar abandons Point
+            # of No Return first and spent 53 of 58 write-offs on it. Bar 7
+            # is an interior optimum, worth about +1.0 point of whole-game
+            # win, replicated on two seed pairs. The rungs below were
+            # re-placed against it.
+            FINALE_TRIAGE_MODE="card", FINALE_TRIAGE_BAR=7.0,
             FINALE_COMMIT_MARGIN=1.0).items():
         setattr(aos, k, v)
 

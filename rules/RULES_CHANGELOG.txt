@@ -1,3 +1,37 @@
+2026-12-21  AoS - the write-off is on by default, and the ladder held
+  FINALE_TRIAGE_MODE = "card", bar 7.0, is now the default in aos.py,
+  aosdeck, aosmix and aosbench. The re-place it was expected to force was
+  measured and is not needed.
+
+  A STALE DECK IN THE MIX HARNESS FIRST. aosmix.configure pinned
+  MISSION_DECK_V2 - the Target-6 deck from before every Target went up by
+  one, before the payload track, missing three printed clauses. Every mix
+  it has ranked since V2 was superseded was ranked against a deck nobody
+  plays. Now V5.
+
+  The ladder placed both ways, 400 games a Technician a seed. Seeds
+  (61, 907): 70.00 / 48.29 / 36.88 / 17.56 off, 71.44 / 48.92 / 37.65 /
+  17.81 on, |off| 0.50 to 0.70. Seeds (211, 3301): 70.38 / 50.31 / 37.54 /
+  18.02 off, 71.42 / 51.19 / 38.23 / 17.83 on, |off| 1.12 to 1.42. Mean
+  |off| 0.81 to 1.06 against a bar of 2.1, every rung's finale win inside
+  75-85. THE BAND ABSORBS IT; the mixes are unchanged.
+
+  AND EVERY RE-PLACE TRIED WAS WORSE than the incumbent's 0.70 / 1.42: the
+  sweep's own slate 2.12 / 1.45, Hard to (0,4,6,4) 1.43 / 2.07, Hard to
+  (2,3,5,4) 1.36 / 1.28. None adopted.
+
+  THE SWEEP CANNOT PLACE. At 40 games a Technician on one seed its cells
+  carry three to four points: (0,4,6,4) swept 35.00 and places at 31.7
+  while (1,4,6,3) swept 36.67 and places at 37.9 - it ranked the incumbent
+  the easier of the two and it is the harder by six. It also put Nobulous's
+  finale win at 94.34 per cent, which reads as a rung measuring one phase;
+  placed, it is 80.28 and 79.19 on about 53 finales' worth of sweep.
+
+  A SECOND REFERENCE CHECK, because aos.run uses FINALE_MODE "stages" and
+  no mission-finale change can move the inert check in either direction:
+  600 games, seed 40000+, Standard mix, architect, printed deck gives
+  275/600 with the write-off off and 279/600 with card@7.
+
 2026-12-21  AoS - the model can abandon a mission, and the Target bar was
             abandoning the worst card in the deck
   The write-off machinery existed and had never been turned on: the rules

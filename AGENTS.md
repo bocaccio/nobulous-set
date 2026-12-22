@@ -129,6 +129,11 @@ cd tts && python check_published.py
 # Check the MODELS still match the cards (exit code = stale claims)
 cd simulation && python coverage.py   # is every printed effect implemented?
 python audit.py                       # does every card reach the table and fire?
+
+# Check the AoS MISSION finale, which the inert check cannot see at all:
+# aos.run uses FINALE_MODE "stages", so no change to the mission code can
+# move it in either direction. Expect 279/600 (275 with the write-off off).
+cd simulation && python -c "import aos, aosdeck, random; print(sum(bool((aosdeck.configure(), setattr(aos,'FINALE_MISSION_DECK',aos.MISSION_DECK_V5), aos.Game('Specialized', random.Random(40000+i), 'none', composition=(0,6,7,1), tech='architect').play())[-1]) for i in range(600)))"
 ```
 
 Run `coverage.py` before trusting any statement in this repository about

@@ -51,8 +51,8 @@ MARGIN = 1.0
 # changes. The rollout has ALWAYS been able to abandon - mask 0 funds
 # nothing - so with this off the two policies differ in their ACTION SETS
 # and not only in their choices, and the gap counts that difference.
-TRIAGE_MODE = None
-TRIAGE_BAR = 8.0
+TRIAGE_MODE = "card"
+TRIAGE_BAR = 7.0
 TRIAGE_RESERVE = 1
 TRIAGE_LATE = 2
 DEAR = ("costs2",)
