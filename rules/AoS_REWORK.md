@@ -3375,3 +3375,107 @@ lost, not the card it named.
 `rules/aos_mission_draft.html`; `rules/aos.html` and `rules/nrj.html` still
 print "run its stage clean", because the stages game is what is printed and
 the rework is still blocked on four prerequisites.
+
+## The ninth mission, and the bug under it — 2026-12-22
+
+The draft's open list says: *"The ninth mission. Eight cards, and a trio can
+ask nine."* `simulation/aosninth.py` is the reproducer, `aosninth.txt` the
+output: 216,000 games, three arms, two seeds.
+
+### The code has always answered it, silently and generously
+
+`base = tgts.pop() if tgts else FINALE_MISSION_TARGET` falls back to the
+**bare base Target with no clause** — on the printed deck a tied-easiest card
+carrying no text at all. **Every rework figure published before today was
+measured through that rule**, and nobody chose it. `FINALE_NINTH` now names
+the three answers: `target` (the fallback as it stands), `reshuffle` (the
+discard comes back), `cap` (the deck is the demand).
+
+### It arises in 1.9% of finales, not the 4.8% the deck's shape suggests
+
+| missions asked, Standard | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|
+| share of finales | 20.1 | 51.6 | 26.2 | **2.1** |
+
+The player picks *away* from three-element backs — on seven of the nine the
+slot count forecasts the back length, the effect `HANDOFF.md` records under
+the flat-fronts work. A uniform trio would hit nine at 4.8%.
+
+### All three answers are worth about a tenth of a point
+
+| whole-game win | target 61 | cap 61 | target 211 | cap 211 |
+|---|---|---|---|---|
+| Easy | 71.49 | 71.61 | 70.59 | 70.72 |
+| Standard | 49.09 | 49.27 | 49.56 | 49.60 |
+| Hard | 37.83 | 37.92 | 38.08 | 38.23 |
+| Nobulous | 18.41 | 18.47 | 18.79 | 18.88 |
+
+`reshuffle` against `target` is +0.01 to +0.06 — indistinguishable. Given a
+ninth mission actually arises, the win rate reads 68.73 / 69.51 under
+`target` and 69.81 / 71.70 under `reshuffle`, on about 370 ninths an arm a
+seed: a standard error near 2.4 points, so **the two are the same within
+noise, and the sign is not even the expected one.** A real card has the
+higher mean Target (7.0 against 6) but carries text, and half the clauses are
+brakes.
+
+### So the choice is free on difficulty, and the structural argument decides it
+
+**Each rule changes the rate at which its own case arises, and the model
+cannot see that** — the modelled player's trio choice does not re-optimise
+against `FINALE_NINTH`, so 1.9% is the rate under *today's* policy, not under
+the rule.
+
+- **`cap`** — a nine-element trio faces *eight* missions, the same as an
+  eight-element one, while holding 7–8 dice a back instead of 6. It
+  **rewards** the long backs: more capacity, no more work. A real player
+  would take them more often, amplifying the very case being handled. It also
+  reads backwards at the table — you chose more work and got less.
+- **`target`** — mildly the same way round, since the ninth is the easiest
+  card in the deck. And in a deck whose whole point is that the text matters,
+  a mission with no text reads like a card someone forgot to print.
+- **`reshuffle`** — **neutral.** The ninth is drawn from the same
+  distribution as the first eight, so which backs you take does not change
+  what a mission is worth. It needs nothing printed.
+
+**Recommended: `reshuffle`. Not adopted — the choice is Jon's.**
+
+### The bug under it: `three_element_hard()` was not idempotent
+
+Pricing the arms in one process gave 272 / 279 / 279, and **the same arm run
+first and third gave 272 and 279.** The mode was irrelevant.
+
+`three_element_hard()` built each card's back by raising the ringed element,
+reading the ring off `PROGRAM_REQS` — and only *then* rewrote `PROGRAM_REQS`
+into three slots. Two cards print their dot in the **fourth** slot, which
+three slots do not have, so on the first call `next((j for j, c in
+enumerate(dots[:3]) if c), 0)` found no dot and the `, 0)` default silently
+ringed element 0:
+
+| | first call | thereafter |
+|---|---|---|
+| Unstable back 6 | `[5, 3, 2]` | `[4, 3, 3]` |
+| Volatile back 4 | `[5, 5, 2]` | `[4, 5, 3]` |
+
+So it contradicted its own docstring for exactly those two cards, and calling
+it twice accidentally repaired them. **The fix is the order
+`three_element_spec()` already uses two functions down**, whose comment names
+the hazard in as many words: *"Cap the dots FIRST ... or a card can ring a
+slot it no longer requires."* The answer was written beside it the whole time.
+
+**What moved, and what did not:**
+
+- **Not the shipped game.** `three_element_hard()` is called only by
+  `aosdeck.configure`, `aosmix.configure`, `aosbench` and `aosninth` — all
+  rework harnesses. The published AoS ladder is untouched and the inert check
+  is byte-identical.
+- **Not the reference checks.** Both read exactly what they read before — 279
+  with the write-off, 275 without — because they call `configure()` once *per
+  game* and had always been in the converged state.
+- **Yes every harness that configures once:** `aosdeck`, `aosmix`,
+  `aosbench`, `aosclean`. On the reference cell, 272 → 279.
+
+**The reference check disagreeing with the harness it checks is the only
+reason this was found.** A check written in a different idiom from the code
+it guards is not redundancy — here it was the whole signal. Nothing else
+compares the two, every local invariant held, and `check_app_sync.py` and
+`coverage.py` passed throughout.

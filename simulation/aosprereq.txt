@@ -1944,3 +1944,51 @@ rules/aos_mission_draft.html and rules/AoS_REWORK.md. rules/aos.html and
 rules/nrj.html still print the stage version, because the stages game is what
 is printed and the rework is still blocked on the other three prerequisites
 plus the four items in the draft's own open list.
+THE NINTH MISSION, AND THE BUG UNDER IT - 2026-12-22
+====================================================
+
+The draft's open list: "The ninth mission. Eight cards, and a trio can ask
+nine." Measured in aosninth.py / aosninth.txt, 216,000 games.
+
+THE CODE HAD ALWAYS ANSWERED IT, SILENTLY: `tgts.pop() if tgts else
+FINALE_MISSION_TARGET` falls back to the bare base Target with NO CLAUSE, a
+tied-easiest card carrying no text. Every rework figure published before
+today was measured through a rule nobody chose. FINALE_NINTH now names the
+three answers: target, reshuffle, cap.
+
+IT ARISES IN 1.9 PER CENT OF FINALES, against the 4.8 a uniform trio would
+give: the slot count forecasts the back length on seven of the nine backs and
+players pick away from the long ones.
+
+ALL THREE ARE WORTH ABOUT A TENTH OF A POINT of whole-game win, and the two
+that keep the mission are indistinguishable (68.73/69.51 against 69.81/71.70
+conditional on a ninth arising, on ~370 ninths an arm a seed, SE near 2.4).
+The sign is not even the expected one: a real card has the higher mean Target
+but carries text, and half the clauses are brakes.
+
+SO THE CHOICE IS FREE ON DIFFICULTY, AND THE STRUCTURAL ARGUMENT DECIDES IT -
+which the measurement cannot see, because the modelled player's trio choice
+does not re-optimise against the rule. EACH RULE CHANGES THE RATE AT WHICH
+ITS OWN CASE ARISES. "cap" lets a nine-element trio face eight missions while
+holding 7-8 dice a back instead of 6, so it REWARDS the long backs and a real
+player would take them more often; it also reads backwards (you chose more
+work and got less). "target" is mildly the same way round. "reshuffle" is
+neutral - the ninth comes from the same distribution as the first eight - and
+needs nothing printed. RECOMMENDED, NOT ADOPTED.
+
+AND UNDER IT, A BUG THAT WAS NOT THE NINTH MISSION. three_element_hard() was
+not idempotent: it built the backs by raising the ringed element read off
+PROGRAM_REQS, and only THEN rewrote PROGRAM_REQS into three slots, so the two
+cards printing their dot in the fourth slot had element 0 ringed by the
+`next(..., 0)` default on the first call and the right element thereafter
+(Unstable back 6 [5,3,2] -> [4,3,3]; Volatile back 4 [5,5,2] -> [4,5,3]).
+Fixed by capping the dots first - the order three_element_spec() already uses
+two functions down, whose comment names this exact hazard.
+  NOT the shipped game (nothing in the shipped path calls it; the published
+ladder and the inert check are untouched). NOT the AGENTS.md reference checks
+(279 and 275 both unchanged - they configure per game and were always
+converged). YES aosdeck, aosmix, aosbench and aosclean, 272 -> 279 on that
+cell. aosclean.txt was re-derived and every figure moved by at most 0.3 of a
+point.
+  THE CHECK DISAGREEING WITH THE HARNESS IT CHECKS IS THE WHOLE REASON THIS
+WAS FOUND. A check written in a different idiom is not redundancy.

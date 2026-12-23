@@ -136,6 +136,23 @@ python audit.py                       # does every card reach the table and fire
 cd simulation && python -c "import aos, aosdeck, random; print(sum(bool((aosdeck.configure(), setattr(aos,'FINALE_MISSION_DECK',aos.MISSION_DECK_V5), aos.Game('Specialized', random.Random(40000+i), 'none', composition=(0,6,7,1), tech='architect').play())[-1]) for i in range(600)))"
 ```
 
+THAT CHECK CALLS `configure()` ONCE PER GAME, which every harness does once,
+and on 2026-12-22 the difference between the two was the only thing in the
+repository that could see a real bug. `three_element_hard()` read
+`PROGRAM_REQS` to find each card's ringed element BEFORE rewriting
+`PROGRAM_REQS` into three slots, so it was NOT IDEMPOTENT: the first call
+ringed element 0 on the two cards whose printed dot sits in the fourth slot -
+through `next(..., 0)` finding no dot at all - and a second call ringed the
+right one. The check read 279 throughout because it had always been in the
+converged state; `aosdeck`, `aosmix`, `aosbench` and `aosclean` read 272 on
+that same cell. Every local invariant held, `check_app_sync.py` and
+`coverage.py` passed, and nothing else compared the two.
+
+So DO NOT "simplify" that one-liner to hoist the `configure()` out of the
+loop. A check written in a different idiom from the code it guards is not
+redundancy - here the idiom WAS the test. If you ever do move it, assert
+that `configure()` is idempotent instead, which it now is.
+
 Run `coverage.py` before trusting any statement in this repository about
 what is or is not modelled, including the ones in `simulation/README.md` and
 in the model docstrings. It asserts every claim against the live modules and

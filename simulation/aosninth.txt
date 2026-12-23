@@ -1,0 +1,172 @@
+WHAT HAPPENS ON THE NINTH MISSION?  2026-12-22
+==============================================
+Reproducer: aosninth.py <arm> 1500 <seed>, arms target/reshuffle/cap, seeds
+61 and 211.  36,000 games an arm a seed - 1500 a technician a rung, six
+technicians, four rungs.  216,000 games in all.
+
+THE QUESTION.  The printed deck holds EIGHT cards.  Missions equal the
+element count across the three Assembly backs - five carry two elements and
+four carry three - so a trio of three three-element backs asks NINE.  The
+draft's open list raises it and nothing in the design answers it.
+
+THE CODE HAS ALWAYS ANSWERED IT, SILENTLY.  `base = tgts.pop() if tgts else
+FINALE_MISSION_TARGET` falls back to the bare base Target with NO CLAUSE -
+on the printed deck a tied-easiest card carrying no text at all.  Every
+rework figure published before today was measured through that rule.
+
+HOW OFTEN: 1.59 to 2.36 per cent of finales, 735 of them across both seeds.
+That is well under the 4.8 per cent a uniform trio of three backs would give,
+because the player picks AWAY from three-element backs - on seven of the nine
+the slot count forecasts the back length.
+
+  missions asked, Standard:  6 at 20.1,  7 at 51.6,  8 at 26.2,  9 at 2.1
+
+THE THREE ANSWERS ARE WORTH ABOUT A TENTH OF A POINT, whole-game win:
+
+  rung       target 61   cap 61   diff      target 211   cap 211   diff
+  Easy           71.49    71.61  +0.12           70.59     70.72  +0.13
+  Standard       49.09    49.27  +0.18           49.56     49.60  +0.04
+  Hard           37.83    37.92  +0.09           38.08     38.23  +0.15
+  Nobulous       18.41    18.47  +0.06           18.79     18.88  +0.09
+
+reshuffle against target is +0.01 to +0.06 - indistinguishable.  Given a
+ninth mission actually arises, win rate reads 68.73 / 69.51 under target and
+69.81 / 71.70 under reshuffle, with about 370 ninths an arm a seed, so a
+standard error near 2.4 points: THE TWO ARE THE SAME WITHIN NOISE, and the
+sign is not even the expected one.  A real card has a higher mean Target
+(7.0 against 6) but carries TEXT, and half the clauses are brakes.
+
+SO THE CHOICE IS FREE ON DIFFICULTY and must be made on how it reads.
+
+AND THE STRUCTURAL ARGUMENT IS THE ONE THAT DECIDES IT, because the
+measurement cannot see it.  Each rule changes the rate at which its own case
+arises, and the modelled player's trio choice does NOT re-optimise against
+FINALE_NINTH - so 1.9 per cent is the rate under TODAY's policy, not under
+the rule:
+
+  cap        a 9-element trio faces EIGHT missions, same as an 8-element one,
+             while holding 7-8 dice a back instead of 6.  So it REWARDS the
+             long backs - more capacity, no more work - and a real player
+             would take them more often, amplifying the very case being
+             handled.  Backwards at the table too: you chose more work and
+             got less.
+  target     mildly the same way round - the ninth is the easiest card in the
+             deck and carries no text, so long backs are partly rewarded.  In
+             a deck whose whole point is that the text matters, a mission
+             with no text reads like a card someone forgot to print.
+  reshuffle  NEUTRAL: the ninth is drawn from the same distribution as the
+             first eight, so which backs you take does not change what a
+             mission is worth.  It also needs NOTHING PRINTED.
+
+RECOMMENDED: reshuffle.  NOT ADOPTED - this is a measurement, and the choice
+is Jon's.
+
+AND IT FOUND A BUG THAT WAS NOT THE NINTH MISSION AT ALL.  See the section
+below and aos.py's three_element_hard().
+
+ARM target  games=1500/tech/rung  seed=61  deck=8 cards  base=6
+rung         win% finales finwin%  ninths   ninth%  win|9th%  win|<=8%
+Easy        71.49    7683   83.74     144     1.87     73.61     83.94
+Standard    49.09    5456   80.98     112     2.05     65.18     81.31
+Hard        37.83    4148   82.09      66     1.59     68.18     82.31
+Nobulous    18.41    2076   79.82      49     2.36     63.27     80.22
+POOLED ninths 371  win|ninth 68.73
+DONE target
+
+ARM target  games=1500/tech/rung  seed=211  deck=8 cards  base=6
+rung         win% finales finwin%  ninths   ninth%  win|9th%  win|<=8%
+Easy        70.59    7598   83.61     144     1.90     76.39     83.75
+Standard    49.56    5452   81.80      93     1.71     72.04     81.97
+Hard        38.08    4218   81.25      89     2.11     64.04     81.62
+Nobulous    18.79    2127   79.50      38     1.79     50.00     80.04
+POOLED ninths 364  win|ninth 69.51
+DONE target
+
+ARM reshuffle  games=1500/tech/rung  seed=61  deck=8 cards  base=6
+rung         win% finales finwin%  ninths   ninth%  win|9th%  win|<=8%
+Easy        71.43    7683   83.68     144     1.87     70.14     83.94
+Standard    49.14    5456   81.07     112     2.05     69.64     81.31
+Hard        37.89    4148   82.21      66     1.59     75.76     82.31
+Nobulous    18.40    2076   79.77      49     2.36     61.22     80.22
+POOLED ninths 371  win|ninth 69.81
+DONE reshuffle
+
+ARM reshuffle  games=1500/tech/rung  seed=211  deck=8 cards  base=6
+rung         win% finales finwin%  ninths   ninth%  win|9th%  win|<=8%
+Easy        70.60    7598   83.63     144     1.90     77.08     83.75
+Standard    49.57    5452   81.82      93     1.71     73.12     81.97
+Hard        38.13    4218   81.37      89     2.11     69.66     81.62
+Nobulous    18.80    2127   79.55      38     1.79     52.63     80.04
+POOLED ninths 364  win|ninth 71.70
+DONE reshuffle
+
+ARM cap  games=1500/tech/rung  seed=61  deck=8 cards  base=6
+rung         win% finales finwin%  ninths   ninth%  win|9th%  win|<=8%
+Easy        71.61    7683   83.89       0     0.00      0.00     83.89
+Standard    49.27    5456   81.27       0     0.00      0.00     81.27
+Hard        37.92    4148   82.28       0     0.00      0.00     82.28
+Nobulous    18.47    2076   80.06       0     0.00      0.00     80.06
+POOLED ninths 0  win|ninth 0.00
+DONE cap
+
+ARM cap  games=1500/tech/rung  seed=211  deck=8 cards  base=6
+rung         win% finales finwin%  ninths   ninth%  win|9th%  win|<=8%
+Easy        70.72    7598   83.77       0     0.00      0.00     83.77
+Standard    49.60    5452   81.88       0     0.00      0.00     81.88
+Hard        38.23    4218   81.58       0     0.00      0.00     81.58
+Nobulous    18.88    2127   79.88       0     0.00      0.00     79.88
+POOLED ninths 0  win|ninth 0.00
+DONE cap
+THE BUG UNDER IT: three_element_hard() WAS NOT IDEMPOTENT - 2026-12-22
+=====================================================================
+
+HOW IT SURFACED.  Pricing the three arms in one process gave target 272,
+reshuffle 279, cap 279 on a 600-game cell.  Running the SAME arm first and
+third gave 272 and 279.  The mode was irrelevant; the process history was
+not.
+
+WHAT IT WAS.  three_element_hard() takes Unstable and Volatile from four
+elements to three.  It built each card's BACK by raising the ringed element,
+reading the ring off PROGRAM_REQS - and only THEN rewrote PROGRAM_REQS into
+three slots.  Two cards print their dot in the FOURTH slot, which three slots
+do not have, so on the first call `next((j for j, c in enumerate(dots[:3])
+if c), 0)` found no dot at all and the `, 0)` default silently ringed element
+0.  A second call read the three-slot dots the first had written and ringed
+the right element:
+
+  Unstable back 6:   first call [5, 3, 2]   thereafter [4, 3, 3]
+  Volatile back 4:   first call [5, 5, 2]   thereafter [4, 5, 3]
+
+So the function contradicted its own docstring - "backs raise the RINGED
+element" - for exactly those two cards, and calling it twice accidentally
+repaired them.
+
+THE FIX is the order three_element_spec() already uses, two functions down,
+whose comment names this hazard in as many words: "Cap the dots FIRST: the
+back raises the ringed element, and the ring is the first dotted slot, so the
+backs have to be read off the capped dots or a card can ring a slot it no
+longer requires."  The sibling function had the answer written beside it the
+whole time.
+
+WHAT MOVED, AND WHAT DID NOT.
+  * NOT the shipped game.  three_element_hard() is called ONLY by
+    aosdeck.configure, aosmix.configure, aosbench and aosninth - every one of
+    them a rework harness.  Nothing in the shipped path calls it, so the
+    published AoS ladder (66.3 / 49.8 / 38.2 / 24.3) is untouched and the
+    inert check is byte-identical.
+  * NOT the reference checks in AGENTS.md.  Both read exactly what they read
+    before - 279 with the write-off, 275 without.  They call configure() once
+    PER GAME, so they had always been in the converged, correct state.
+  * YES every harness that configures ONCE: aosdeck, aosmix, aosbench and
+    aosclean.  On the reference cell that is 272 -> 279.
+
+THE REFERENCE CHECK DISAGREEING WITH THE HARNESS IT CHECKS IS HOW THIS WAS
+FOUND, and it is the only reason it was found at all.  A check written in a
+different idiom from the code it guards is not redundancy - here it was the
+whole signal.  Nothing else in the repository compares the two, every local
+invariant held, and check_app_sync.py and coverage.py both passed throughout.
+
+A SETUP FUNCTION THAT IS NOT IDEMPOTENT IS A HARNESS BUG WAITING TO HAPPEN:
+whether a figure is right depends on how many times someone called configure,
+which is not a property anybody checks or even thinks to. The fix makes it
+idempotent and that property is now worth asserting.

@@ -168,17 +168,21 @@ def three_element_hard(unstable=(2, 3, 4), volatile=(2, 4, 5)):
         n = len(PROGRAM_TARGETS[deck]["front"])
         fronts = [list(perms[i % len(perms)]) for i in range(n)]
         PROGRAM_TARGETS[deck]["front"] = fronts
-        # Backs raise the RINGED element by 1, as every AoS deck does; the
-        # ring is the dotted element, so read it off PROGRAM_REQS.
-        backs = []
-        for i, f in enumerate(fronts):
-            dots = PROGRAM_REQS[deck][i]
-            k = next((j for j, c in enumerate(dots[:3]) if c), 0)
-            b = list(f)
-            b[k] += 1
-            backs.append(b)
-        PROGRAM_TARGETS[deck]["back"] = backs
-        # One dot per card in both classes: keep it, in three slots.
+        # CAP THE DOTS FIRST, for the reason three_element_spec() spells out
+        # two functions down: the back raises the RINGED element, the ring is
+        # the first dotted slot, and a four-element card can carry its dot in
+        # the fourth slot - which three slots do not have. Read the backs off
+        # the PRINTED dots and `next(..., 0)` finds no dot in the first three
+        # slots, silently rings element 0 instead, and the card raises an
+        # element it does not require.
+        #   IT WAS THE OTHER WAY ROUND UNTIL 2026-12-22, which made this
+        # function NOT IDEMPOTENT: the first call read the printed four-slot
+        # dots and ringed element 0 on the two cards whose dot sat in slot 4
+        # (Unstable 6 and Volatile 4), and a SECOND call read the three-slot
+        # dots this loop had just written and ringed the right one. So a
+        # harness that configured once measured one game and the reference
+        # check in AGENTS.md, which configures per game, measured another -
+        # 272 against 279 on the same 600-game cell. See aosninth.txt.
         reqs = []
         for dots in PROGRAM_REQS[deck]:
             col = next((c for c in dots if c), None)
@@ -187,6 +191,17 @@ def three_element_hard(unstable=(2, 3, 4), volatile=(2, 4, 5)):
             row[min(k, 2)] = col
             reqs.append(row)
         PROGRAM_REQS[deck] = reqs
+        # Backs raise the RINGED element by 1, as every AoS deck does; the
+        # ring is the dotted element, so read it off the CAPPED PROGRAM_REQS
+        # written just above, never off the printed four-slot row.
+        backs = []
+        for i, f in enumerate(fronts):
+            dots = PROGRAM_REQS[deck][i]
+            k = next((j for j, c in enumerate(dots[:3]) if c), 0)
+            b = list(f)
+            b[k] += 1
+            backs.append(b)
+        PROGRAM_TARGETS[deck]["back"] = backs
 
 
 def three_element_spec(spec=(2, 3, 3), dots=1):
@@ -519,6 +534,25 @@ FINALE_MODES = ("stages", "monster", "missions")
 # BOUND on the finale - a tower defense with no towers to manage.
 FINALE_MISSION_TARGET = 5      # "At base 5", AoS_REWORK.md
 FINALE_MISSION_RAISE_CAP = 2   # "+1 per Overheat card, to a maximum of +2"
+# WHAT HAPPENS ON THE NINTH MISSION. The printed deck holds EIGHT cards and
+# a trio of three three-element backs asks NINE, which the draft's own open
+# list raises and nothing in the design answers. This code has always
+# answered it, silently and in the most generous way available: when the
+# deck runs out `tgts.pop() if tgts else FINALE_MISSION_TARGET` falls back
+# to the BARE base Target with NO CLAUSE, which on the printed deck is a
+# tied-easiest card carrying no text at all. Every rework figure published
+# before 2026-12-22 was measured through that rule.
+#   "target"     the fallback as it stands - base Target, no clause
+#   "reshuffle"  the discard comes back and the ninth is a real card again,
+#                which is the ordinary board-game answer and needs no new
+#                component
+#   "cap"        the deck IS the demand: a trio that asks for more than the
+#                deck holds simply faces the deck
+# Measured 2026-12-22 in aosninth.txt: the case arises in about 1.9% of
+# finales - the player picks AWAY from three-element backs, so it is well
+# under the 4.8% a uniform trio would give.
+FINALE_NINTH = "target"
+FINALE_NINTHS = ("target", "reshuffle", "cap")
 FINALE_ALLOWANCE = 2           # missions the rung forgives; the second axis
 # WHO FUNDS A MISSION, the one open question the table above turns on:
 #   "one"  a single Assembly funds each mission - 7 missions, 7 turns, and
@@ -4333,6 +4367,14 @@ class Game(object):
                         if pr["status"] not in ("installed", "removed",
                                                 "aside"))
             missions = min(missions, spare)
+        assert FINALE_NINTH in FINALE_NINTHS, FINALE_NINTH
+        if (FINALE_NINTH == "cap" and FINALE_MISSION_DECK
+                and missions > len(FINALE_MISSION_DECK)):
+            # See FINALE_NINTH: the deck is the demand, so a trio that asks
+            # for more than it holds faces the deck and no more. Applied
+            # HERE and not at the pop, because the mission count decides the
+            # length of the deck list and therefore of the finale itself.
+            missions = min(missions, len(FINALE_MISSION_DECK))
         oh = self.overheat_cards
         if FINALE_EFFECT == "erase":
             oh = max(0, oh - 1)
@@ -4418,6 +4460,15 @@ class Game(object):
                 raises += 1
                 continue
             bump = min(raises, FINALE_MISSION_RAISE_CAP)
+            if not tgts and FINALE_NINTH == "reshuffle" and FINALE_MISSION_DECK:
+                # See FINALE_NINTH: the discard is shuffled back, so the
+                # ninth mission is a real card again - a REPEAT, which is
+                # what every deck that can run out does and the only answer
+                # that needs nothing printed.
+                more = list(FINALE_MISSION_DECK)
+                self.rng.shuffle(more)
+                tgts = [t for t, _c in more]
+                claus = [c for _t, c in more]
             base = tgts.pop() if tgts else FINALE_MISSION_TARGET
             clause = claus.pop() if claus else None
             if clause == "delay":

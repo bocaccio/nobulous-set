@@ -1,3 +1,40 @@
+2026-12-22  AoS: the ninth mission measured, and a non-idempotent setup
+            function found under it
+  THE NINTH MISSION. The printed deck holds eight cards and a trio of
+  three three-element Assembly backs asks nine; the draft raised this and
+  nothing answered it. The CODE always answered it, silently: when the
+  deck runs out it fell back to the bare base Target with NO CLAUSE - on
+  the printed deck a tied-easiest card with no text. Every rework figure
+  published before today was measured through a rule nobody chose.
+  Measured over 216,000 games (simulation/aosninth.py, aosninth.txt): it
+  arises in about 2 finales in a hundred, against the 5 a uniform trio
+  would give, because the slot count forecasts the back length on seven
+  of the nine backs. All three answers - the bare Target, shuffling the
+  discard back, or letting the deck be the demand - are worth about a
+  tenth of a point of win rate, and the two that keep the mission cannot
+  be told apart at all.
+  SO IT IS DECIDED BY HOW IT READS. Each rule changes how often its own
+  case arises, which the model cannot see: letting the deck be the demand
+  rewards the long backs (same eight missions, more dice) and reads
+  backwards at the table. Shuffling the discard back is neutral and needs
+  nothing printed. RECOMMENDED, NOT ADOPTED.
+  AND THE BUG UNDER IT. three_element_hard() was not idempotent: it read
+  PROGRAM_REQS to find each card's ringed element before rewriting
+  PROGRAM_REQS into three slots, so the two cards printing their dot in
+  the fourth slot had element 0 ringed by a `next(..., 0)` default on the
+  first call and the right element on every call after. Fixed by capping
+  the dots first - the order three_element_spec() already uses two
+  functions down, whose comment names this exact hazard.
+  WHAT MOVED: only the unprinted rework's harnesses. Nothing in the
+  shipped path calls that function, so the published AoS ladder and the
+  inert check are untouched, and both AGENTS.md reference figures (279
+  and 275) read exactly as before - they configure once per game and were
+  always in the converged state. The clean-finale figures from earlier
+  today were re-derived and moved by at most 0.3 of a point.
+  The reference check disagreeing with the harness it checks is the only
+  reason this was found. No card, rule, target or mix changed; the
+  generators, the mod and the frozen lab are untouched.
+
 2026-12-22  AoS mission draft: the Covert Sensor Array's retention
             condition settled - at most one failed mission
   ADOPTED, Jon's call off the measurement: "build it into your trio and
