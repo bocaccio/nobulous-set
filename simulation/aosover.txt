@@ -1,0 +1,186 @@
+THE OVERHEATED BRANCH, RE-MEASURED - AND THERE ARE THREE - 2026-12-22
+====================================================================
+Reproducer: aosover.py <retry|lost|damaged> 400 <seed>, seeds 61 and 211,
+under TODAY's cell - the mission finale, the reshuffle rule and the adopted
+permutation assignment. 9,600 games an arm a seed.
+
+FIRST, THE PREREQUISITE IS ALREADY SETTLED AND SECTION 1 DOES NOT SAY SO.
+aos.py line 2502 records "JON CHOSE RETRY ON 2026-12-18", aosprereq.txt has
+"PREREQUISITE 1, SETTLED: RETRY", and the register list at AoS_REWORK.md:145
+is struck through. Only the section itself still reads as an open question
+titled "every published figure is the wrong one", while sections 3 and 4
+carry settled markers. That is the same trap as batpeg.txt's frozen row: the
+code says settled, the prose still says open.
+
+SECOND, THE SECTION'S TABLE IS MISLABELLED, and that part is real. Its
+"damaged" row is OVERHEAT_RETRY=False, and that branch does not install
+anything - it falls through to prog["status"] = "aside", which LOSES the
+card. The one install site in aos.py sits behind the INSTALL_BARS gate, so
+under ("clean","clean") a Program that failed one element on the Overheated
+face cannot install at all. The row measures "the card is lost".
+
+THIRD, THE REGISTER'S RECOMMENDATION IS A THIRD BRANCH, and it is
+expressible after all: INSTALL_BARS = ("clean","nocat") is exactly "a
+one-failure Overheated run installs". It had never been measured as the
+Overheated question because it was filed as an install-bar question.
+
+  arm       Standard      mean|off|      shape    overheat cards a game
+  retry   50.21/48.96   1.46 / 1.18   2.08/1.67   0.90 / 0.92
+  lost    47.38/46.75   1.25 / 1.70   1.29/2.83   0.00 / 0.00
+  damaged 52.75/51.54   5.09 / 4.56   5.76/7.80   0.00 / 0.00
+
+THE SHAPE ARGUMENT FOR LEAVING RETRY HAS EVAPORATED. Section 1 rests its
+case on damaged's shape error of 1.70 against retry's 3.20 - "nearly twice as
+good" - and reasons that a level error is recoverable by composition while a
+shape error is not. UNDER TODAY'S CELL RETRY READS 2.08 AND 1.67. The gap is
+gone, and it was closed by the permutation rule adopted this morning rather
+than by changing branch. So the re-cut of the four mixes that section 1 says
+the evidence favours is NOT NEEDED, and the tension with HANDOFF.md's "still
+do not clear a check by tuning" dissolves: there is nothing left to tune for.
+
+AND THE REGISTER'S ACTUAL RECOMMENDATION IS THE WORST ARM. Properly
+implemented, "install it damaged" reads |off| 4.56-5.09 and shape 5.76-7.80,
+overshooting by +7.93 and +8.72 at Nobulous. aos.py refutes the register on
+FUEL; this refutes it on DIFFICULTY, which is the stronger ground.
+
+AND BOTH NON-RETRY BRANCHES GENERATE ZERO OVERHEAT CARDS, not just the
+mislabelled one. aos.py's comment says "the damaged branch generates 0.00
+Overheat cards at every rung" and was speaking of OVERHEAT_RETRY=False; the
+branch the register actually meant does the same. So under either, the finale
+deck's Overheat component and the two Assembly effects keyed to the pile have
+no fuel at all. RETRY IS THE ONLY BRANCH THAT KEEPS THE MECHANIC, and that
+argument now covers all three.
+
+ARM retry    retry=True  bars=('clean', 'clean')  games=400/tech/rung  seed=61
+rung         mean | archite debugge optimiz enginee operato compile | spread   oh/g
+Easy        72.75 |   69.50   76.75   72.00   72.25   74.25   71.75 |   7.25   0.36
+Standard    50.21 |   50.00   49.50   45.00   52.00   52.50   52.25 |   7.50   0.90
+Hard        37.79 |   33.00   41.50   35.25   36.50   41.75   38.75 |   8.75   1.39
+Nobulous    18.08 |   16.25   21.25   15.75   16.50   18.25   20.50 |   5.50   2.13
+off ('+1.75', '+2.11', '+1.59', '+0.38')  mean|off| 1.46  shape 2.08
+WEAKEST TECHNICIAN BY RUNG (the mean hides this):
+  Easy      architect   69.50
+  Standard  optimizer   45.00  <-- under the 47 floor
+  Hard      architect   33.00
+  Nobulous  optimizer   15.75
+DONE retry
+
+ARM retry    retry=True  bars=('clean', 'clean')  games=400/tech/rung  seed=211
+rung         mean | archite debugge optimiz enginee operato compile | spread   oh/g
+Easy        71.17 |   69.50   75.00   70.00   70.25   72.00   70.25 |   5.50   0.34
+Standard    48.96 |   44.25   53.25   50.75   49.25   46.00   50.25 |   9.00   0.92
+Hard        38.04 |   33.50   45.00   35.50   37.75   37.50   39.00 |  11.50   1.38
+Nobulous    19.54 |   18.50   22.50   15.75   17.25   23.00   20.25 |   7.25   2.11
+off ('+0.17', '+0.86', '+1.84', '+1.84')  mean|off| 1.18  shape 1.67
+WEAKEST TECHNICIAN BY RUNG (the mean hides this):
+  Easy      architect   69.50
+  Standard  architect   44.25  <-- under the 47 floor
+  Hard      architect   33.50
+  Nobulous  optimizer   15.75
+DONE retry
+
+ARM lost     retry=False bars=('clean', 'clean')  games=400/tech/rung  seed=61
+rung         mean | archite debugge optimiz enginee operato compile | spread   oh/g
+Easy        70.00 |   65.75   74.75   69.25   69.75   71.25   69.25 |   9.00   0.00
+Standard    47.38 |   46.50   49.75   41.00   48.25   48.75   50.00 |   9.00   0.00
+Hard        34.67 |   31.25   39.75   30.25   34.75   37.00   35.00 |   9.50   0.00
+Nobulous    15.96 |   13.00   20.25   13.75   13.50   16.00   19.25 |   7.25   0.00
+off ('-1.00', '-0.73', '-1.53', '-1.74')  mean|off| 1.25  shape 1.29
+WEAKEST TECHNICIAN BY RUNG (the mean hides this):
+  Easy      architect   65.75
+  Standard  optimizer   41.00  <-- under the 47 floor
+  Hard      optimizer   30.25
+  Nobulous  architect   13.00
+DONE lost
+
+ARM lost     retry=False bars=('clean', 'clean')  games=400/tech/rung  seed=211
+rung         mean | archite debugge optimiz enginee operato compile | spread   oh/g
+Easy        69.00 |   66.50   72.50   67.50   68.50   69.75   69.25 |   6.00   0.00
+Standard    46.75 |   43.25   51.00   46.50   48.25   43.75   47.75 |   7.75   0.00
+Hard        33.88 |   30.25   39.75   31.75   32.50   34.00   35.00 |   9.50   0.00
+Nobulous    16.58 |   14.75   18.75   15.00   14.75   18.25   18.00 |   4.00   0.00
+off ('-2.00', '-1.35', '-2.33', '-1.12')  mean|off| 1.70  shape 2.83
+WEAKEST TECHNICIAN BY RUNG (the mean hides this):
+  Easy      architect   66.50
+  Standard  architect   43.25  <-- under the 47 floor
+  Hard      architect   30.25
+  Nobulous  architect   14.75
+DONE lost
+
+ARM damaged  retry=False bars=('clean', 'nocat')  games=400/tech/rung  seed=61
+rung         mean | archite debugge optimiz enginee operato compile | spread   oh/g
+Easy        73.17 |   70.00   78.00   72.50   73.00   74.25   71.25 |   8.00   0.00
+Standard    52.75 |   50.25   53.25   48.75   54.25   54.50   55.50 |   6.75   0.00
+Hard        41.83 |   39.50   47.25   39.00   39.00   45.25   41.00 |   8.25   0.00
+Nobulous    25.62 |   23.00   30.25   23.75   23.75   27.50   25.50 |   7.25   0.00
+off ('+2.17', '+4.65', '+5.63', '+7.93')  mean|off| 5.09  shape 5.76
+WEAKEST TECHNICIAN BY RUNG (the mean hides this):
+  Easy      architect   70.00
+  Standard  optimizer   48.75
+  Hard      optimizer   39.00
+  Nobulous  architect   23.00
+DONE damaged
+
+ARM damaged  retry=False bars=('clean', 'nocat')  games=400/tech/rung  seed=211
+rung         mean | archite debugge optimiz enginee operato compile | spread   oh/g
+Easy        71.92 |   69.75   76.00   70.25   71.25   72.25   72.00 |   6.25   0.00
+Standard    51.54 |   48.50   55.25   52.25   51.75   50.25   51.25 |   6.75   0.00
+Hard        41.38 |   39.25   47.25   38.50   40.75   42.00   40.50 |   8.75   0.00
+Nobulous    26.42 |   26.25   28.50   23.25   22.25   29.75   28.50 |   7.50   0.00
+off ('+0.92', '+3.44', '+5.17', '+8.72')  mean|off| 4.56  shape 7.80
+WEAKEST TECHNICIAN BY RUNG (the mean hides this):
+  Easy      architect   69.75
+  Standard  architect   48.50
+  Hard      optimizer   38.50
+  Nobulous  engineer    22.25
+DONE damaged
+
+
+AND THE PER-TECHNICIAN SPREAD IS REAL - BUT NO LONGER A DEFECT - 2026-12-22
+==========================================================================
+Reproducer: aostech.py 4000 61 211 977. Standard, retry, adopted assignment,
+12,000 games a technician, 72,000 in all.
+
+AT 400 GAMES A TECHNICIAN THE SPREAD CANNOT BE TOLD FROM NOISE, which is what
+aosover.py's 5.5-to-11.5 ranges are: one technician near 50% has a standard
+error of 2.5 points there, and the expected RANGE of six such samples is about
+seven points with no real difference between them at all. Those runs also
+disagreed with the record's ordering - on one seed the OPTIMIZER was weakest
+at 45.00 with the architect at 50.00. That disagreement was the noise, not a
+finding.
+
+AT 12,000 EACH IT IS UNAMBIGUOUS:
+
+  technician   seed 61   seed 211   seed 977     pooled
+  debugger       56.02      56.23      56.77      56.34
+  operator       52.83      50.70      51.75      51.76
+  compiler       50.45      49.15      50.73      50.11
+  engineer       48.67      49.62      49.40      49.23
+  optimizer      48.65      48.33      48.10      48.36
+  architect      48.33      47.05      47.35      47.58
+
+  observed range 8.77 points; standard error 0.46 a technician; the range
+  six technicians would show from SAMPLING ALONE is about 1.32. The spread
+  exceeds that by more than six times, and the ordering holds on all three
+  seeds - debugger top and architect bottom in every one.
+
+SO THE RECORD'S ORDERING IS CONFIRMED and its severity is not. Section 1 says
+the architect reads 40.1% at Standard on one branch and 44.5% on the other,
+"seven points under the 47% band". UNDER TODAY'S CELL THE ARCHITECT READS
+47.58 AND NO TECHNICIAN IS UNDER THE FLOOR. The defect the prerequisite flags
+has gone, and nothing was done about it directly: the mission finale, the
+reshuffle rule and this morning's permutation assignment moved it.
+
+BUT THE SPREAD NOW CONSUMES THE BAND. The difficulty band is 47 to 57, ten
+points wide, and the technician spread is 8.77 of them - 47.58 to 56.34 fits
+inside it almost exactly. CHOOSING THE DEBUGGER OVER THE ARCHITECT IS WORTH
+VERY NEARLY A WHOLE DIFFICULTY RUNG. That is not a failure against any check
+in this repository, and it is the sort of thing a check would never catch,
+because every rung's MEAN is in band and the mean is what the ladder reads.
+It is recorded here as a design fact, not as a defect: whether a ten-point
+technician choice is wanted is Jon's call and not a number's.
+
+AND THE ARCHITECT HAS 0.58 OF A POINT OF HEADROOM. It is the weakest at every
+rung in aosover.py as well, so anything that costs the architect half a point
+puts a technician under the floor while the ladder goes on reading in band.
+aostech.py is cheap - run it after any change that touches allocation.

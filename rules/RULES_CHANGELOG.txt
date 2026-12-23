@@ -1,3 +1,49 @@
+2026-12-22  AoS: the Overheated branch re-measured - the case for changing
+            it has evaporated, and the technician spread is real
+  PREREQUISITE 1 WAS ALREADY SETTLED as retry on 2026-12-18, and the
+  rework record's own section on it was never marked while two others
+  were. Marked now. Three further findings, all in
+  simulation/aosover.txt.
+  THE SECTION'S TABLE IS MISLABELLED. Its "damaged" row does not install
+  the card - it sets it aside, which loses it. The only place a Program
+  installs sits behind the install bar, so a Program that failed one
+  element on the Overheated face cannot install at all while that bar
+  asks for a clean run. The row measures the card being lost.
+  AND THE REGISTER'S RECOMMENDATION IS A THIRD BRANCH, expressible after
+  all by loosening the install bar on the Overheated face alone. It had
+  never been measured as the Overheated question because it had been
+  filed as an install-bar question. Properly implemented it is the worst
+  of the three: it overshoots the hardest rung by nearly nine points.
+  THE SHAPE ARGUMENT FOR LEAVING RETRY HAS EVAPORATED. The section rests
+  on the other branch's rung spacing being nearly twice as good, and
+  reasons that a level error is recoverable by the mixes while a spacing
+  error is not. Under today's cell retry's spacing is as good - closed by
+  the numbers adopted this morning rather than by changing branch. So the
+  re-cut of the four mixes the section says the evidence favours is not
+  needed, and the standing instruction not to clear a check by tuning is
+  no longer in tension with anything.
+  AND BOTH NON-RETRY BRANCHES GENERATE NO OVERHEAT CARDS AT ALL, not just
+  the mislabelled one, so either would leave the finale's Overheat
+  component and the two Assembly effects keyed to that pile with no fuel.
+  Retry is the only branch that keeps the mechanic.
+  THE PER-TECHNICIAN SPREAD IS REAL: nearly nine points at Standard,
+  debugger strongest and architect weakest, stable across three seeds at
+  12,000 games each against a sampling range of about one. At 400 games a
+  technician it cannot be told from noise, and a run at that size
+  disagreed with the recorded ordering - that disagreement was the noise.
+  ITS SEVERITY IS NO LONGER TRUE, THOUGH. The section reports the
+  architect seven points under the floor; under today's cell it sits just
+  inside, and no technician is below. Nothing was done about it directly -
+  the finale work and this morning's numbers moved it.
+  BUT THE SPREAD NOW CONSUMES THE BAND, and that is a design fact rather
+  than a defect: choosing the strongest technician over the weakest is
+  worth very nearly a whole difficulty step. No check here can see it,
+  because every step's average is in band and the average is what the
+  ladder reads. Whether a choice that large is wanted is not a number's
+  call. The weakest technician has half a point of headroom.
+  No card, rule, target or mix changed. generator/, tts/, rules/aos.html,
+  rules/nrj.html and the frozen lab are untouched.
+
 2026-12-22  AoS: the reprint's numbers are placed, and "the assignment is
             free" was wrong twice
   ADOPTED: the colour dot keeps its printed slot and carries the class's

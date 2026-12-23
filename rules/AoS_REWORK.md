@@ -1964,6 +1964,15 @@ published for the rework**. Workings in `simulation/aosprereq.txt`.
 
 ### 1. The Overheated branch — and every published figure is the wrong one
 
+> **SETTLED as *retry* on 2026-12-18, and this section was never marked.**
+> `aos.py:2502` records the choice, `aosprereq.txt` has "PREREQUISITE 1,
+> SETTLED: RETRY", and the register list above is struck through — only this
+> section still reads as open, while sections 3 and 4 carry markers. **Its
+> table is also mislabelled and its central argument no longer holds**; both
+> re-measured 2026-12-22 in `aosover.txt`. The paragraphs below are kept as
+> written, with the corrections after them.
+
+
 `simulation/aos.py` ships `OVERHEAT_RETRY = False` and the register
 recommends *install it damaged*, but **every harness run on the 17th and
 18th set it `True`.** So 70.6 / 49.7 / 38.0 / 18.6 describes the *retry*
@@ -3695,3 +3704,90 @@ one back multiset per class, and it is worth paying: it is what makes "no card
 in a class is harder than another" true on **both** faces, which is the
 property the whole cut exists to deliver and which the index assignment
 silently broke.
+
+## The Overheated branch, re-measured under today's cell — 2026-12-22
+
+`simulation/aosover.py`, 9,600 games an arm a seed, with the mission finale,
+the reshuffle rule and the adopted permutation assignment in place.
+
+### There are three branches, not two, and the record's table is mislabelled
+
+Its **"damaged"** row is `OVERHEAT_RETRY=False` — and that branch does not
+install anything. It falls through to `prog["status"] = "aside"`, which
+**loses** the card. The only install site in `aos.py` sits behind the
+`INSTALL_BARS` gate, so under `("clean","clean")` a Program that failed one
+element on the Overheated face cannot install at all. The row measures *"the
+card is lost"*.
+
+**The register's recommendation is a third branch, and it is expressible after
+all**: `INSTALL_BARS = ("clean","nocat")` is exactly *"a one-failure Overheated
+run installs"*. It was never measured as the Overheated question because it had
+been filed as an install-bar question.
+
+| arm | Standard | mean \|off\| | shape | Overheat cards a game |
+|---|---|---|---|---|
+| **retry** | 50.21 / 48.96 | 1.46 / 1.18 | **2.08 / 1.67** | 0.90 / 0.92 |
+| lost | 47.38 / 46.75 | 1.25 / 1.70 | 1.29 / 2.83 | **0.00** |
+| damaged | 52.75 / 51.54 | 5.09 / 4.56 | 5.76 / 7.80 | **0.00** |
+
+### The shape argument for leaving retry has evaporated
+
+This section rests its case on damaged's shape error of **1.70 against retry's
+3.20** — "nearly twice as good" — and reasons that a level error is recoverable
+by composition while a shape error is not. **Under today's cell retry reads 2.08
+and 1.67.** The gap is gone, closed by the permutation rule adopted this morning
+rather than by changing branch. So **the re-cut of the four mixes this section
+says the evidence favours is not needed**, and the tension with `HANDOFF.md`'s
+*"still do not clear a check by tuning"* dissolves — there is nothing left to
+tune for.
+
+**And the register's actual recommendation is the worst arm**: \|off\| 4.56–5.09,
+shape 5.76–7.80, overshooting +7.93 and +8.72 at Nobulous. `aos.py` refutes the
+register on *fuel*; this refutes it on *difficulty*, which is the stronger
+ground. **Both non-retry branches generate zero Overheat cards**, not just the
+mislabelled one — so under either, the finale deck's Overheat component and the
+two Assembly effects keyed to the pile have no fuel. Retry is the only branch
+that keeps the mechanic.
+
+## The per-technician spread is real — and no longer a defect
+
+`simulation/aostech.py`, 12,000 games a technician across three seeds.
+
+**At 400 games a technician the spread cannot be told from noise** — one
+technician near 50% has a standard error of 2.5 points there, and the expected
+*range* of six such samples is about seven points with no real difference at
+all. `aosover.py`'s 5.5-to-11.5 ranges are that, and they disagreed with this
+section's ordering (on one seed the *optimizer* was weakest at 45.00 with the
+architect at 50.00). **That disagreement was the noise, not a finding.**
+
+| technician | pooled |
+|---|---|
+| debugger | **56.34** |
+| operator | 51.76 |
+| compiler | 50.11 |
+| engineer | 49.23 |
+| optimizer | 48.36 |
+| architect | **47.58** |
+
+Observed range **8.77** points; standard error 0.46 a technician; the range six
+technicians would show from sampling alone is about **1.32**. The spread exceeds
+that more than sixfold and the ordering holds on all three seeds.
+
+**So this section's ordering is confirmed and its severity is not.** It reports
+the architect at 40.1% and 44.5% at Standard, "seven points under the 47% band".
+**Under today's cell the architect reads 47.58 and no technician is under the
+floor.** The defect has gone, and nothing was done about it directly — the
+mission finale, the reshuffle rule and the permutation assignment moved it.
+
+**But the spread now consumes the band.** The band is 47–57, ten points wide,
+and the spread is 8.77 of them: 47.58 to 56.34 fits inside it almost exactly.
+**Choosing the debugger over the architect is worth very nearly a whole
+difficulty rung.** That breaks no check here and no check could catch it, because
+every rung's *mean* is in band and the mean is what the ladder reads. It is
+recorded as a design fact, not a defect: whether a ten-point technician choice is
+wanted is not a number's call.
+
+**And the architect has 0.58 of a point of headroom**, being weakest at every
+rung. Anything costing it half a point puts a technician under the floor while
+the ladder goes on reading in band. `aostech.py` is cheap — run it after any
+change that touches allocation.

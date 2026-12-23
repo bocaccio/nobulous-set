@@ -2114,3 +2114,45 @@ A CLASS - Specialized {3,3,3}, Unstable {3,3,4}, Volatile {3,4,5} - which is
 what makes "no card in a class is harder than another" true on BOTH faces,
 the property the cut exists to deliver and the one the index assignment
 silently broke.
+THE OVERHEATED BRANCH RE-MEASURED, AND THE TECHNICIAN SPREAD - 2026-12-22
+========================================================================
+
+PREREQUISITE 1 WAS ALREADY SETTLED (retry, 2026-12-18) and AoS_REWORK.md's
+section 1 was never marked, while sections 3 and 4 were. Marked now. Three
+further findings, in aosover.txt:
+
+  * THE SECTION'S "damaged" ROW IS MISLABELLED. OVERHEAT_RETRY=False does not
+    install - it sets the card ASIDE. The only install site sits behind the
+    INSTALL_BARS gate, so under ("clean","clean") a one-failure Overheated
+    Program cannot install at all.
+  * THE REGISTER'S RECOMMENDATION IS A THIRD BRANCH and IS expressible:
+    INSTALL_BARS=("clean","nocat"). Never measured as the Overheated question
+    because it was filed as an install-bar one. It is the WORST arm - |off|
+    4.56-5.09, shape 5.76-7.80, +8.72 at Nobulous.
+  * THE SHAPE ARGUMENT HAS EVAPORATED. The section favours damaged on shape
+    1.70 against retry's 3.20; retry now reads 2.08 and 1.67 under today's
+    cell, closed by the permutation rule rather than by changing branch. THE
+    RE-CUT OF THE MIXES IS NOT NEEDED, and the HANDOFF tension dissolves.
+  * AND BOTH NON-RETRY BRANCHES GENERATE 0.00 OVERHEAT CARDS, not just the
+    mislabelled one, so either kills the finale's Overheat component and the
+    two Assembly effects keyed to the pile.
+
+THE TECHNICIAN SPREAD IS REAL AND NO LONGER A DEFECT (aostech.py, 12,000
+games a technician, three seeds). Pooled at Standard: debugger 56.34,
+operator 51.76, compiler 50.11, engineer 49.23, optimizer 48.36, architect
+47.58. Range 8.77 against a noise baseline of 1.32, ordering stable on all
+three seeds.
+
+  AT 400 GAMES A TECHNICIAN IT IS UNMEASURABLE - standard error 2.5 points, so
+  six samples range about seven points on their own. aosover.py's 5.5-11.5
+  ranges are that, and their disagreement with the recorded ordering was the
+  noise and not a finding.
+
+  THE SEVERITY CLAIM IS WRONG UNDER TODAY'S CELL: the architect reads 47.58,
+  not 40.1 or 44.5, and NO TECHNICIAN IS UNDER THE 47 FLOOR.
+
+  BUT THE SPREAD CONSUMES THE BAND: 47.58 to 56.34 against a band of 47 to 57.
+  Choosing the debugger over the architect is worth nearly a whole rung. No
+  check can see it, because every rung's MEAN is in band. Recorded as a design
+  fact for Jon, not as a defect. The architect has 0.58 of a point of headroom,
+  so run aostech.py after anything that touches allocation.
