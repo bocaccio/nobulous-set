@@ -3791,3 +3791,31 @@ wanted is not a number's call.
 rung. Anything costing it half a point puts a technician under the floor while
 the ladder goes on reading in band. `aostech.py` is cheap — run it after any
 change that touches allocation.
+
+### ACCEPTED 2026-12-22: the technician spread stands
+
+Jon's call. A technician choice worth very nearly a whole difficulty rung is a
+property of the game, not a defect, and nothing is to be done about it.
+
+**It is accepted at the measured figures and not in general** — 8.77 points of
+spread with the weakest technician at 47.58 — because nothing else in the tree
+can see this axis. Every rung's *mean* is in band, the mean is what the ladder
+reads, and a later change that widened the spread or dropped a technician under
+the floor would pass every check here. So the accepted state is now a guard:
+
+```bash
+cd simulation && python aostech.py check      # about a minute
+```
+
+It runs 2,000 games a technician on one seed and fails if the spread widens
+past 11.97 or the weakest technician falls under 45.90 — the accepted figures
+plus the sampling width of a cheap run, which is 3.2 points of range and 1.1 of
+level. **Those tolerances are not precision**; a failure means something moved
+by more than a cheap run can explain away, and the full reading
+(`python aostech.py 4000 61 211 977`) should be taken before acting on one.
+
+**The guard was checked against a regression rather than only against the
+present**: run on the `lost` branch it reports the architect at 44.35, flags
+three technicians under the floor and exits 1. Only the floor arm fires there —
+the range arm is the looser of the two by design, because a cheap run's noise
+is wide, so the floor is the sharper instrument.

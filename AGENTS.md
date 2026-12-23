@@ -123,6 +123,13 @@ python check_cards.py
 # reached the page.
 cd generator && python audit_pnp.py
 
+# Check the AoS technician spread, which NO LADDER CHECK CAN SEE: every rung's
+# MEAN is in band and the mean is what the ladder reads, so a change that
+# drops one technician out of band passes everything else. Jon accepted the
+# spread at 8.77 points with the weakest at 47.58 on 2026-12-22, AT THOSE
+# FIGURES and not in general - this is what holds him to them. ~1 minute.
+cd simulation && python aostech.py check
+
 # Check the generator still prints what the reprint manifest calls "before"
 # (the three-element cut lives as a RUNTIME MUTATION, so check_app_sync.py
 #  cannot see it at all - see the paragraph below the commands)

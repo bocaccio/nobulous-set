@@ -18,14 +18,42 @@ So this measures Standard alone with enough games to separate a real gap from
 a sampling one, on INDEPENDENT seeds, and prints the noise baseline beside
 the observed range so the two can be compared rather than eyeballed.
 
+JON ACCEPTED THE SPREAD ON 2026-12-22, at 8.77 points with the weakest
+technician at 47.58 - so it is a design property of the game and not a defect.
+IT IS ACCEPTED AT THOSE FIGURES AND NOT IN GENERAL, which is what `check`
+below is for: nothing else in the repository can see this axis, because every
+rung's MEAN is in band and the mean is what the ladder reads. A later change
+that widens the spread or drops a technician under the floor would otherwise
+pass every check in the tree.
+
+  python aostech.py check         the guard, ~12,000 games, about a minute
+  python aostech.py <games> <seeds...>   the full reading
+
 argv[1] games a technician a seed, argv[2:] the seeds.
 """
 import math, random, sys
 sys.path.insert(0, r"C:/Users/weeks/Documents/BoardGame/20 Strong/NobulousSet_repo/simulation")
 import aos, aosdeck
 
-G = int(sys.argv[1])
-SEEDS = [int(x) for x in sys.argv[2:]] or [61]
+# THE ACCEPTED STATE, 2026-12-22. Measured at 4000 games a technician on
+# seeds 61, 211 and 977 - see aosover.txt for the table.
+ACCEPTED_RANGE = 8.77
+ACCEPTED_WEAKEST = 47.58
+FLOOR = 47.0
+# The guard runs 2000 a technician on one seed, where a technician's standard
+# error is 1.1 points and six of them range about 3.2 from sampling alone. So
+# the tolerances below are NOT precision: they are the accepted figures plus
+# that sampling width, and a failure means something moved by more than a
+# cheap run can explain away. Re-measure with the full reading before acting
+# on one.
+GUARD_GAMES = 2000
+GUARD_SEED = 61
+RANGE_TOL = 3.2
+FLOOR_TOL = 1.1
+
+CHECK = len(sys.argv) > 1 and sys.argv[1] == "check"
+G = GUARD_GAMES if CHECK else int(sys.argv[1])
+SEEDS = [GUARD_SEED] if CHECK else ([int(x) for x in sys.argv[2:]] or [61])
 CUT = ("Specialized", "Unstable", "Volatile")
 
 aosdeck.configure()
@@ -94,7 +122,26 @@ print("so the spread is %s"
 order = sorted(tot, key=tot.get)
 print("weakest %s %.2f   strongest %s %.2f"
       % (order[0], tot[order[0]], order[-1], tot[order[-1]]))
-print("under the 47.0 floor: %s"
-      % (", ".join("%s %.2f" % (t, tot[t]) for t in order if tot[t] < 47.0)
+print("under the %.1f floor: %s"
+      % (FLOOR, ", ".join("%s %.2f" % (t, tot[t]) for t in order if tot[t] < FLOOR)
          or "none"))
+
+if CHECK:
+    print()
+    print("GUARD against the state accepted 2026-12-22 "
+          "(range %.2f, weakest %.2f):" % (ACCEPTED_RANGE, ACCEPTED_WEAKEST))
+    bad = []
+    if rng_obs > ACCEPTED_RANGE + RANGE_TOL:
+        bad.append("the spread widened to %.2f, over %.2f"
+                   % (rng_obs, ACCEPTED_RANGE + RANGE_TOL))
+    if tot[order[0]] < FLOOR - FLOOR_TOL:
+        bad.append("%s fell to %.2f, under %.2f"
+                   % (order[0], tot[order[0]], FLOOR - FLOOR_TOL))
+    for line in bad:
+        print("  FAIL %s" % line)
+    if not bad:
+        print("  ok  spread %.2f, weakest %s %.2f"
+              % (rng_obs, order[0], tot[order[0]]))
+    print("%d failure(s)" % len(bad))
+    sys.exit(len(bad))
 print("DONE")

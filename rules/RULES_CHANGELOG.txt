@@ -1,3 +1,30 @@
+2026-12-22  AoS: the technician spread is accepted, and the accepted state
+            is now guarded
+  ACCEPTED. A technician choice worth very nearly a whole difficulty step
+  is a property of the game and not a defect, and nothing is to be done
+  about it.
+  IT IS ACCEPTED AT THE MEASURED FIGURES AND NOT IN GENERAL - a spread of
+  8.77 points with the weakest technician at 47.58 - because nothing else
+  in the tree can see this axis at all. Every step's average is in band,
+  the average is what the ladder reads, and a later change that widened
+  the spread or dropped a technician under the floor would pass every
+  check here while looking clean. So the accepted state has been written
+  down as a check of its own: simulation/aostech.py check, about a
+  minute, failing if the spread passes 11.97 or the weakest technician
+  falls under 45.90.
+  THOSE TOLERANCES ARE NOT PRECISION, and the file says so: they are the
+  accepted figures plus the sampling width of a cheap run, which is 3.2
+  points of spread and 1.1 of level. A failure means something moved by
+  more than a cheap run can explain away, and the full reading should be
+  taken before acting on one.
+  AND THE GUARD WAS CHECKED AGAINST A REGRESSION rather than only against
+  today: run on the branch where a failed Overheated Program is lost, it
+  reads the weakest technician at 44.35, flags three under the floor and
+  reports failure. Only the floor arm fires there - the spread arm is the
+  looser of the two by design, so the floor is the sharper instrument.
+  No card, rule, target or mix changed. generator/, tts/, rules/aos.html,
+  rules/nrj.html and the frozen lab are untouched.
+
 2026-12-22  AoS: the Overheated branch re-measured - the case for changing
             it has evaporated, and the technician spread is real
   PREREQUISITE 1 WAS ALREADY SETTLED as retry on 2026-12-18, and the

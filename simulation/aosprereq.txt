@@ -2156,3 +2156,27 @@ three seeds.
   check can see it, because every rung's MEAN is in band. Recorded as a design
   fact for Jon, not as a defect. The architect has 0.58 of a point of headroom,
   so run aostech.py after anything that touches allocation.
+ACCEPTED: THE TECHNICIAN SPREAD STANDS - 2026-12-22
+==================================================
+Jon's call: a technician choice worth nearly a whole difficulty rung is a
+property of the game and not a defect.
+
+ACCEPTED AT THE MEASURED FIGURES AND NOT IN GENERAL - 8.77 points of spread,
+weakest technician 47.58 - because NOTHING ELSE IN THE TREE CAN SEE THIS AXIS.
+Every rung's mean is in band and the mean is what the ladder reads, so a later
+change that widened the spread or dropped a technician under the floor would
+pass every check here. The accepted state is therefore a guard:
+
+    cd simulation && python aostech.py check      # about a minute
+
+2,000 games a technician on one seed; fails if the spread passes 11.97 or the
+weakest technician falls under 45.90 - the accepted figures plus the sampling
+width of a cheap run (3.2 of range, 1.1 of level). THOSE TOLERANCES ARE NOT
+PRECISION. A failure means something moved by more than a cheap run can
+explain away; take the full reading before acting on one.
+
+AND THE GUARD WAS CHECKED AGAINST A REGRESSION, not only against the present.
+Run on the lost branch it reads the architect at 44.35, flags three
+technicians under the floor and exits 1. Only the FLOOR arm fires there - the
+range arm is the looser of the two by design, so the floor is the sharper
+instrument of the pair.
