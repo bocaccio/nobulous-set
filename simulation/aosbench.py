@@ -51,6 +51,12 @@ MARGIN = 1.0
 # changes. The rollout has ALWAYS been able to abandon - mask 0 funds
 # nothing - so with this off the two policies differ in their ACTION SETS
 # and not only in their choices, and the gap counts that difference.
+# THE NINTH MISSION, transcribed from aos.FINALE_NINTH. BASE was a bare
+# literal 6 at the pop site in reveal() and nothing compared it against
+# aos.FINALE_MISSION_TARGET - the same shape of hole RAISE_CAP sat in for
+# this file's whole life. Both are in test_constants now.
+BASE = 6
+NINTH = "reshuffle"
 TRIAGE_MODE = "card"
 TRIAGE_BAR = 7.0
 TRIAGE_RESERVE = 1
@@ -207,7 +213,7 @@ def heuristic(st, need, rng, clause=None):
     return tuple(sorted(order[:hi]))
 
 
-def reveal(st):
+def reveal(st, rng=None):
     """Everything aos.py does BEFORE it asks the policy.
 
     THE ORDER MATTERS AND IT USED TO BE WRONG HERE. aos.py advances the
@@ -220,7 +226,18 @@ def reveal(st):
     Returns (need, clause, lost).
     """
     bump = min(st.raises, RAISE_CAP)
-    base = st.tgts.pop() if st.tgts else 6
+    if not st.tgts and NINTH == "reshuffle" and st.deck is not None:
+        # See aos.FINALE_NINTH: the discard comes back, so the ninth mission
+        # is a real card again. `rng` is optional ONLY because the unit tests
+        # below call reveal() on hand-built states that never exhaust the
+        # deck; both real call sites pass one, so the shuffle is faithful
+        # exactly where it is measured.
+        more = list(deck_pairs())
+        if rng is not None:
+            rng.shuffle(more)
+        st.tgts = [t for t, _c in more]
+        st.claus = [c for _t, c in more]
+    base = st.tgts.pop() if st.tgts else BASE
     clause = st.claus.pop() if st.claus else None
     st.raises = 0
     if clause == "delay":
@@ -300,7 +317,7 @@ def play_out(st, rng, policy=heuristic):
         if not card:
             st.raises += 1
             continue
-        need, clause, lost = reveal(st)
+        need, clause, lost = reveal(st, rng)
         if lost:
             return False
         funders = policy(st, need, rng, clause)
@@ -375,7 +392,9 @@ def test_constants():
              ("TRIAGE_BAR", TRIAGE_BAR, "FINALE_TRIAGE_BAR"),
              ("TRIAGE_RESERVE", TRIAGE_RESERVE, "FINALE_TRIAGE_RESERVE"),
              ("TRIAGE_LATE", TRIAGE_LATE, "FINALE_TRIAGE_LATE"),
-             ("DEAR", DEAR, "FINALE_DEAR_CLAUSES")]
+             ("DEAR", DEAR, "FINALE_DEAR_CLAUSES"),
+             ("BASE", BASE, "FINALE_MISSION_TARGET"),
+             ("NINTH", NINTH, "FINALE_NINTH")]
     bad = [(n, mine, d, getattr(aos, d)) for n, mine, d in pairs
            if mine != getattr(aos, d)]
     for n, mine, d, theirs in bad:
@@ -561,6 +580,9 @@ def entry_states(games, seeds, techs, rung):
                      # against each other.
                      FINALE_TRIAGE_MODE=TRIAGE_MODE,
                      FINALE_TRIAGE_BAR=TRIAGE_BAR,
+                     # FOLLOWS THIS MODULE too, so the captured finales and
+                     # the rollout face the same ninth mission.
+                     FINALE_NINTH=NINTH,
                      FINALE_TRIAGE_RESERVE=TRIAGE_RESERVE,
                      FINALE_TRIAGE_LATE=TRIAGE_LATE,
                      FINALE_COMMIT_ABSOLUTE=None,
@@ -640,7 +662,7 @@ def play_out_counting(st, rng, policy, mark):
         if not card:
             st.raises += 1
             continue
-        need, clause, lost = reveal(st)
+        need, clause, lost = reveal(st, rng)
         if lost:
             mark.append(ab)
             return False

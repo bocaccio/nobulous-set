@@ -148,6 +148,14 @@ converged state; `aosdeck`, `aosmix`, `aosbench` and `aosclean` read 272 on
 that same cell. Every local invariant held, `check_app_sync.py` and
 `coverage.py` passed, and nothing else compared the two.
 
+AND MIND WHAT IT CANNOT SEE EITHER. 600 games is about 360 finales, so a dial
+that acts on a rare branch is invisible to it: `FINALE_NINTH`, adopted
+2026-12-22, reads 279 and 275 under EVERY one of its three settings because
+the ninth mission arises in 1.9% of finales. A reference cell blind to a dial
+is not a check on it. `aosbench.py test` is where the mission dials are
+actually guarded, constant by constant, and it is cheap - run it after
+touching any of them.
+
 So DO NOT "simplify" that one-liner to hoist the `configure()` out of the
 loop. A check written in a different idiom from the code it guards is not
 redundancy - here the idiom WAS the test. If you ever do move it, assert

@@ -54,6 +54,14 @@ def configure():
             # win, replicated on two seed pairs. The rungs below were
             # re-placed against it.
             FINALE_TRIAGE_MODE="card", FINALE_TRIAGE_BAR=7.0,
+            # THE NINTH MISSION, settled 2026-12-22. The deck holds eight
+            # cards and a trio of three three-element backs asks nine; the
+            # code used to fall back to the bare base Target with no clause,
+            # which is a tied-easiest card carrying no text. All three
+            # answers are worth about a tenth of a point, so this was chosen
+            # on structure: "reshuffle" is the only one that does not change
+            # how often its own case arises. See aosninth.txt.
+            FINALE_NINTH="reshuffle",
             FINALE_COMMIT_MARGIN=1.0).items():
         setattr(aos, k, v)
 

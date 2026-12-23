@@ -551,7 +551,22 @@ FINALE_MISSION_RAISE_CAP = 2   # "+1 per Overheat card, to a maximum of +2"
 # Measured 2026-12-22 in aosninth.txt: the case arises in about 1.9% of
 # finales - the player picks AWAY from three-element backs, so it is well
 # under the 4.8% a uniform trio would give.
-FINALE_NINTH = "target"
+#   ADOPTED "reshuffle", 2026-12-22, and NOT on the numbers: all three are
+# worth about a tenth of a point of whole-game win and the two that keep the
+# mission cannot be told apart at all (68.73/69.51 against 69.81/71.70
+# conditional on a ninth arising, SE near 2.4). The argument is structural
+# and the model cannot see it, because the player's trio choice does not
+# re-optimise against this dial: EACH RULE CHANGES THE RATE AT WHICH ITS OWN
+# CASE ARISES. "cap" lets a nine-element trio face EIGHT missions while
+# holding 7-8 dice a back instead of 6, so it rewards the long backs and a
+# real player would take them more often; "target" tilts the same way, more
+# mildly, since the ninth is then the easiest card in the deck. "reshuffle"
+# is the only neutral one - the ninth comes from the same distribution as
+# the first eight - and it needs nothing printed.
+#   "target" is the dial that restores every figure published before this
+# date. Note that neither AGENTS.md reference cell can see this: both read
+# 279 and 275 under either mode.
+FINALE_NINTH = "reshuffle"
 FINALE_NINTHS = ("target", "reshuffle", "cap")
 FINALE_ALLOWANCE = 2           # missions the rung forgives; the second axis
 # WHO FUNDS A MISSION, the one open question the table above turns on:

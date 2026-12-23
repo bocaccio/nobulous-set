@@ -3437,7 +3437,22 @@ the rule.
   distribution as the first eight, so which backs you take does not change
   what a mission is worth. It needs nothing printed.
 
-**Recommended: `reshuffle`. Not adopted — the choice is Jon's.**
+### ADOPTED 2026-12-22: reshuffle
+
+**"If the Mission deck runs out, shuffle the discards and keep dealing."**
+Jon's call, off the structural argument and not off the numbers — the numbers
+said the choice was free. `FINALE_NINTH` defaults to `"reshuffle"` in `aos.py`
+and is pinned in `aosdeck`, `aosmix` and `aosbench`; `"target"` restores every
+figure published before this date.
+
+**Neither reference cell in `AGENTS.md` can see it** — both read 279 and 275
+under either mode, because 600 games hold about 360 finales and so about seven
+ninth missions. A reference cell blind to a dial is not a check on it, which
+is the same hole the inert check has for the whole mission finale. The guard
+that does hold is `aosbench.test_constants`, now 16/16: adding `NINTH` to it
+also caught **`BASE`**, a bare literal `6` at the bench's own pop site that
+nothing had ever compared against `aos.FINALE_MISSION_TARGET` — the same shape
+of hole `RAISE_CAP` sat in for that file's whole life.
 
 ### The bug under it: `three_element_hard()` was not idempotent
 

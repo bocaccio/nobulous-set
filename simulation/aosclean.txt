@@ -12,6 +12,14 @@ conclusion changed - at Standard, "no failed mission" went 11.95/13.54 ->
 is byte-identical, because the shipped game never calls configure at all.
 The numbers below are the post-fix ones.
 
+AND THEY ARE PRE-ADOPTION OF FINALE_NINTH = "reshuffle" (same day, see
+aosninth.txt), which was checked rather than assumed: re-running the two
+decisive arms on both seeds moved every figure by AT MOST 0.13 OF A POINT -
+"at most one failed mission" reads 54.05 / 56.53 and 68.61 / 70.46 against
+the 54.12 / 56.53 and 68.48 / 70.52 below.  The adopted condition stands
+unchanged on the shipped model.  The full grid was not re-run for a move that
+size.
+
 THE QUESTION.  The Covert Sensor Array is retained on "run its stage clean",
 and the rework has no stages.  The draft's replacement is "complete the
 finale with no failed mission".  Prerequisite 4 recorded that nobody had

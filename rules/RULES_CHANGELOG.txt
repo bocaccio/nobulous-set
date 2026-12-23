@@ -1,3 +1,33 @@
+2026-12-22  AoS mission draft: the ninth mission settled - shuffle the
+            discards and keep dealing
+  ADOPTED, Jon's call: "if the Mission deck runs out, shuffle the discards
+  and keep dealing". The ninth mission is a repeat of a card already
+  faced, Target and complication together. It is now a rule in the draft's
+  "How many missions" and out of the open list.
+  CHOSEN ON STRUCTURE, NOT ON DIFFICULTY. The case arises in about two
+  finales in a hundred and all three answers are worth roughly a tenth of
+  a point of win rate, with the two that keep the mission indistinguishable
+  from each other. What decided it is that each rule changes how often its
+  own case comes up, and only this one is neutral: the ninth mission is
+  drawn from the same spread as the first eight, so which backs you take
+  changes how much you can do and not what a mission is worth. Letting the
+  deck be the demand would reward the long backs twice over - the same
+  work for more capacity - and a bare base Target tilts the same way.
+  FINALE_NINTH defaults to "reshuffle" in aos.py and is pinned in
+  aosdeck, aosmix and aosbench; "target" restores every figure published
+  before today.
+  AND NEITHER REFERENCE CELL IN AGENTS.md CAN SEE THE CHANGE: both read
+  279 and 275 under all three settings, because 600 games hold about 360
+  finales and so about seven ninth missions. A reference cell blind to a
+  dial is not a check on it; AGENTS.md now says so. The guard that does
+  hold is aosbench's constant check, now 16/16 - and adding the ninth
+  mission to it also caught BASE, a bare literal 6 at the benchmark's own
+  pop site that nothing had ever compared against FINALE_MISSION_TARGET.
+  No card, rule, target or mix changed in the shipped game;
+  rules/aos.html, rules/nrj.html, the generators, the mod and the frozen
+  lab are untouched. Three blockers and four open items remain on the
+  rework.
+
 2026-12-22  AoS: the ninth mission measured, and a non-idempotent setup
             function found under it
   THE NINTH MISSION. The printed deck holds eight cards and a trio of

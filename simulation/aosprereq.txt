@@ -1974,7 +1974,15 @@ holding 7-8 dice a back instead of 6, so it REWARDS the long backs and a real
 player would take them more often; it also reads backwards (you chose more
 work and got less). "target" is mildly the same way round. "reshuffle" is
 neutral - the ninth comes from the same distribution as the first eight - and
-needs nothing printed. RECOMMENDED, NOT ADOPTED.
+needs nothing printed. ADOPTED 2026-12-22, off the structural argument and
+not off the numbers: "if the Mission deck runs out, shuffle the discards and
+keep dealing". FINALE_NINTH defaults to it and is pinned in all three
+configures; "target" restores every earlier figure.
+  AND NEITHER REFERENCE CELL CAN SEE IT - both read 279 and 275 under either
+mode, 600 games being about 360 finales and so about seven ninths. The guard
+that holds is aosbench.test_constants (now 16/16), and adding NINTH to it also
+caught BASE: a bare literal 6 at the bench's own pop site that nothing had
+compared against aos.FINALE_MISSION_TARGET.
 
 AND UNDER IT, A BUG THAT WAS NOT THE NINTH MISSION. three_element_hard() was
 not idempotent: it built the backs by raising the ringed element read off
