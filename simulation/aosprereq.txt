@@ -2077,3 +2077,40 @@ reordering Traverse Difficult Terrain for nothing. Nothing new has to be
 drawn - six of eight Routine Programs are already three-element - and the
 mod's five "four element" references are the element MATS, one per element
 type, not a Program's element count.
+ADOPTED: THE PERMUTATION RULE - AND "FREE" WAS WRONG TWICE - 2026-12-22
+======================================================================
+
+    THE COLOUR DOT KEEPS ITS PRINTED SLOT AND CARRIES THE CLASS'S LOWEST
+    TARGET. THE OTHER TWO TARGETS FILL THE REMAINING SLOTS ASCENDING.
+
+Earlier the same day the manifest said the assignment was free for flavour.
+Both halves of that were false, and both were measured:
+
+  * THE DOT IS WORTH ~9 POINTS of Standard win rate (aosdot.py). The back is
+    the front with +1 on the RINGED element, so the Target under the dot
+    decides what the Overheated face asks. index 49.5/50.8, low 50.2/49.0,
+    mid 53.5/54.6, high 45.8/44.7; |off| 1.11/1.90, 1.46/1.18, 3.86/4.45,
+    1.96/1.67.
+  * THE ORDER OF THE OTHER TWO IS WORTH ~1 (aosorder.py), caught first as
+    2675 wins against 2744 out of 6000 ON IDENTICAL SEEDS. Ascending
+    1.46/1.18, descending 2.22/1.61, printed-matching 2.36/1.64 - ascending
+    is the only arm under the 2.1 bar on BOTH seeds.
+
+A NUMBERED MAT IS NOT A FREE LABEL. Elements resolve IN ORDER and the model's
+per-element decisions key on which are unresolved - the Architect moves dice
+"between unresolved elements", the Engineer picks "up to 2 elements", and a
+clean-bar failure ends the run early. The channel was not isolated.
+
+LOW RATHER THAN HIGH on a non-numerical tie-break, the two being a point
+apart: dotting high puts a 6 on the Volatile Overheated face and NOTHING IN
+AoS PRINTS ABOVE 3 TODAY, front or back. Low also takes the best shape of any
+arm, so the printability argument buys nothing the numbers did not already
+favour.
+
+AND IT IS 24 CARDS, NOT 21. The three Specialized Programs that already print
+three elements do not dot their lowest Target, so pinning the dot moves them
+too; all three classes reprint entire. That is the price of ONE BACK MULTISET
+A CLASS - Specialized {3,3,3}, Unstable {3,3,4}, Volatile {3,4,5} - which is
+what makes "no card in a class is harder than another" true on BOTH faces,
+the property the cut exists to deliver and the one the index assignment
+silently broke.

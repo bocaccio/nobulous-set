@@ -3629,3 +3629,69 @@ the calibration of the game currently in the box.** So the reprint and the
 rework are **one change, not two**: the cut must not be written into
 `generator/aos.py` while `rules/aos.html` still describes stages. Nothing in
 `generator/`, `tts/` or `rules/aos.html` was touched for this decision.
+
+## ADOPTED 2026-12-22: the permutation rule — and "free" was wrong twice
+
+> **THE COLOUR DOT KEEPS ITS PRINTED SLOT AND CARRIES THE CLASS'S LOWEST
+> TARGET. THE OTHER TWO TARGETS FILL THE REMAINING SLOTS ASCENDING.**
+
+`simulation/aosreprint.txt` is that rule applied, card for card, verified
+against the arm that measured it.
+
+**I said the assignment was free for flavour. It is not, on either axis.**
+
+**Which Target carries the dot is worth about nine points of Standard win
+rate** (`aosdot.py`, 9,600 games an arm a seed). The Overheated back is the
+front with +1 on the **ringed** element, and the ring is the colour dot — so
+the Target under the dot decides what the back asks.
+
+| dot on | Standard | mean \|off\| | shape | back multisets |
+|---|---|---|---|---|
+| index (as committed this morning) | 49.5 / 50.8 | 1.11 / 1.90 | 2.6 / 6.4 | 2–3 a class, **ragged** |
+| **low** | 50.2 / 49.0 | **1.46 / 1.18** | **2.1 / 1.7** | one a class, max 5 |
+| mid | 53.5 / 54.6 | 3.86 / 4.45 | 6.6 / 8.8 | one a class, max 5 |
+| high | 45.8 / 44.7 | 1.96 / 1.67 | 4.3 / 5.4 | one a class, **max 6** |
+
+**And the order of the other two is worth about one point** (`aosorder.py`),
+first caught as **2675 wins against 2744 out of 6000 on identical seeds** —
+which a pure relabelling cannot produce.
+
+| order | mean \|off\| | shape |
+|---|---|---|
+| **ascending** | **1.46 / 1.18** | 2.1 / 1.7 |
+| descending | 2.22 / 1.61 | 1.4 / 3.4 |
+| printed-matching | 2.36 / 1.64 | 3.1 / 4.0 |
+
+Ascending is the only arm under the 2.1 bar on **both** seeds.
+
+### Why the relabelling argument looked safe and was not
+
+The mats are labelled "Element 1" to "Element 4" and carry no colour or
+character, so swapping two Targets between slots looks like renaming them. But
+**elements resolve in order** and the model's per-element decisions key on
+which are still unresolved — the Architect moves dice *"between unresolved
+elements"*, the Engineer picks *"up to 2 elements"*, and under a clean install
+bar a failure ends the run early. **I did not isolate which channel
+dominates.** The effect is measured; the mechanism is not.
+
+### Why low rather than high
+
+They are a point apart and both near the bar, so the sweep **ranks and cannot
+place** — the tie is broken on something that is not a number. Dotting the high
+Target puts a **6** on the Volatile Overheated face, and **nothing in AoS
+prints a Target above 3 today**, front or back; the cut already introduces 4s
+and 5s on the fronts. A 6 needs six successes from at most seven dice out of a
+pool of seventeen. Low also takes the best shape of any arm and is the only arm
+under the bar on both seeds, so the printability argument is not buying
+anything the numbers were not already pointing at.
+
+### And it costs three cards more than the floor: 24, not 21
+
+The three Specialized Programs that already print three elements — *Traverse
+Difficult Terrain*, *Track a Moving Subject*, *Clear an Obstacle* — do not
+carry their dot on their lowest Target, so pinning the dot moves their numbers
+too. **All three classes in the cut now reprint entire.** That is the price of
+one back multiset per class, and it is worth paying: it is what makes "no card
+in a class is harder than another" true on **both** faces, which is the
+property the whole cut exists to deliver and which the index assignment
+silently broke.

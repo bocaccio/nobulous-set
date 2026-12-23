@@ -1,3 +1,62 @@
+ADOPTED 2026-12-22: THE PERMUTATION RULE - AND "FREE" WAS WRONG TWICE
+====================================================================
+
+    THE COLOUR DOT KEEPS ITS PRINTED SLOT AND CARRIES THE CLASS'S LOWEST
+    TARGET. THE OTHER TWO TARGETS FILL THE REMAINING SLOTS ASCENDING.
+
+No free parameter is left in that. The manifest below IS that rule applied,
+and it was verified card for card against the arm that measured it.
+
+I SAID THE ASSIGNMENT WAS FREE FOR FLAVOUR. IT IS NOT, ON EITHER AXIS.
+
+  * WHICH TARGET CARRIES THE DOT is worth about NINE POINTS of Standard win
+    rate. The Overheated back is the front with +1 on the RINGED element, and
+    the ring is the colour dot, so the Target standing under the dot decides
+    what the back asks. aosdot.py, 9,600 games an arm a seed:
+
+      dot on      Standard      mean|off|      shape    back multisets
+      index     49.5 / 50.8   1.11 / 1.90   2.6 / 6.4   2-3 a class, ragged
+      LOW       50.2 / 49.0   1.46 / 1.18   2.1 / 1.7   one a class, max 5
+      mid       53.5 / 54.6   3.86 / 4.45   6.6 / 8.8   one a class, max 5
+      high      45.8 / 44.7   1.96 / 1.67   4.3 / 5.4   one a class, MAX 6
+
+  * AND THE ORDER OF THE OTHER TWO is worth about one point. First caught as
+    2675 wins against 2744 out of 6000 ON IDENTICAL SEEDS, which a pure
+    relabelling cannot produce. aosorder.py, with the dot pinned low:
+
+      order       mean|off|      shape
+      ASCENDING  1.46 / 1.18   2.1 / 1.7    the only arm under the 2.1 bar
+      descending 2.22 / 1.61   1.4 / 3.4     on BOTH seeds
+      printed    2.36 / 1.64   3.1 / 4.0
+
+WHY THE RELABELLING ARGUMENT LOOKED SAFE AND WAS NOT. The mats are labelled
+"Element 1" to "Element 4" and carry no colour or character of their own, so
+swapping two Targets between slots looks like renaming them. But ELEMENTS
+RESOLVE IN ORDER and the model's per-element decisions key on which are still
+unresolved: the Architect moves dice "between unresolved elements", the
+Engineer chooses "up to 2 elements", and under a clean install bar a failure
+ends the run early. I DID NOT ISOLATE WHICH CHANNEL DOMINATES. The effect is
+measured; the mechanism is not.
+
+WHY LOW RATHER THAN HIGH, when the two are a point apart and both are near
+the bar: the sweep RANKS and cannot place, so the tie is broken on something
+that is not a number. Dotting the high Target puts a 6 on the Volatile
+Overheated face. NOTHING IN AoS PRINTS A TARGET ABOVE 3 TODAY - not a front,
+not a back - and the cut already introduces 4s and 5s on the fronts. A 6
+needs six successes from at most seven dice out of a pool of seventeen. Low
+also takes the best shape of any arm and is the only arm under the bar on
+both seeds, so nothing is being bought with the printability argument that
+the numbers were not already pointing at.
+
+AND IT COSTS THREE CARDS MORE THAN THE FLOOR: TWENTY-FOUR, NOT TWENTY-ONE.
+The three Specialized Programs that already print three elements - Traverse
+Difficult Terrain, Track a Moving Subject, Clear an Obstacle - do not carry
+their dot on their lowest Target, so pinning the dot moves their numbers too.
+All three classes in the cut now reprint ENTIRE. That is the price of one
+back multiset per class, and it is worth paying: it is what makes "no card in
+a class is harder than another" true on BOTH faces, which is the property the
+whole cut exists to deliver and which the index assignment silently broke.
+
 APPROVED 2026-12-22: THE THREE-ELEMENT REPRINT, AND WHEN IT CAN BE PRINTED
 ==========================================================================
 Jon's call, on the measurement in aoselem.txt: pay for the reprint. The cut
@@ -74,64 +133,73 @@ whose count holds but whose Targets move is listed as RETARGETED.
 -- Specialized ---------------------------------------------------------
   RETARGET Traverse Difficult Terrain     [3, 2, 3]      -> [2, 3, 3]   
                                           back [3, 3, 3] -> [3, 3, 3]    dots ['purple', 'yellow'] -> ['purple', 'yellow']
-  CHANGED  Move Without Detection         [2, 3, 2, 2]   -> [3, 2, 3]   
-                                          back [3, 3, 2, 2] -> [4, 2, 3]    dots ['green', 'blue'] -> ['green', 'blue']
-           Track a Moving Subject         [3, 3, 2]      -> [3, 3, 2]   
+  CHANGED  Move Without Detection         [2, 3, 2, 2]   -> [2, 3, 3]   
+                                          back [3, 3, 2, 2] -> [3, 3, 3]    dots ['green', 'blue'] -> ['green', 'blue']
+  RETARGET Track a Moving Subject         [3, 3, 2]      -> [3, 2, 3]   
+                                          back [3, 4, 2] -> [3, 3, 3]    dots ['yellow', 'purple'] -> ['yellow', 'purple']
   CHANGED  Climb a Vertical Surface       [2, 3, 2, 3]   -> [2, 3, 3]   
                                           back [2, 3, 2, 4] -> [3, 3, 3]    dots ['blue', 'green'] -> ['blue', 'green']
-           Clear an Obstacle              [3, 2, 3]      -> [3, 2, 3]   
-  CHANGED  Operate in Low Light           [3, 2, 3, 2]   -> [3, 3, 2]   
-                                          back [3, 2, 4, 2] -> [3, 4, 2]    dots ['green', 'blue'] -> ['green', 'blue']
+  RETARGET Clear an Obstacle              [3, 2, 3]      -> [2, 3, 3]   
+                                          back [4, 2, 3] -> [3, 3, 3]    dots ['purple', 'yellow'] -> ['purple', 'yellow']
+  CHANGED  Operate in Low Light           [3, 2, 3, 2]   -> [3, 2, 3]   
+                                          back [3, 2, 4, 2] -> [3, 3, 3]    dots ['green', 'blue'] -> ['green', 'blue']
   CHANGED  Maintain a Pursuit             [2, 3, 3, 2]   -> [2, 3, 3]   
                                           back [2, 4, 3, 2] -> [3, 3, 3]    dots ['yellow', 'purple'] -> ['yellow', 'purple']
-  CHANGED  Carry a Moving Load            [3, 2, 2, 3]   -> [3, 2, 3]   
-                                          back [3, 2, 3, 3] -> [4, 2, 3]    dots ['yellow', 'purple', 'blue', 'green'] -> ['yellow', 'purple', 'green']
+  CHANGED  Carry a Moving Load            [3, 2, 2, 3]   -> [2, 3, 3]   
+                                          back [3, 2, 3, 3] -> [3, 3, 3]    dots ['yellow', 'purple', 'blue', 'green'] -> ['yellow', 'purple', 'green']
 
 -- Unstable ------------------------------------------------------------
   CHANGED  Navigate Without Guidance      [3, 2, 3, 2]   -> [2, 3, 4]   
                                           back [4, 2, 3, 2] -> [3, 3, 4]    dots ['purple'] -> ['purple']
-  CHANGED  Evade Observation              [2, 3, 2, 3]   -> [2, 4, 3]   
-                                          back [2, 3, 2, 4] -> [2, 4, 4]    dots ['yellow'] -> ['yellow']
+  CHANGED  Evade Observation              [2, 3, 2, 3]   -> [3, 4, 2]   
+                                          back [2, 3, 2, 4] -> [3, 4, 3]    dots ['yellow'] -> ['yellow']
   CHANGED  Overcome a Barrier             [3, 2, 3, 2]   -> [3, 2, 4]   
                                           back [3, 2, 4, 2] -> [3, 3, 4]    dots ['blue'] -> ['blue']
   CHANGED  Intercept a Moving Subject     [2, 3, 3, 2]   -> [3, 4, 2]   
                                           back [2, 4, 3, 2] -> [3, 4, 3]    dots ['green'] -> ['green']
-  CHANGED  Maintain Control of a Load     [3, 2, 2, 3]   -> [4, 2, 3]   
-                                          back [4, 2, 2, 3] -> [5, 2, 3]    dots ['yellow'] -> ['yellow']
-  CHANGED  Adapt to Changing Terrain      [2, 3, 2, 3]   -> [4, 3, 2]   
-                                          back [2, 3, 2, 4] -> [4, 3, 3]    dots ['purple'] -> ['purple']
-  CHANGED  Execute a Complex Route        [3, 3, 2, 3]   -> [2, 3, 4]   
-                                          back [3, 4, 2, 3] -> [2, 4, 4]    dots ['green'] -> ['green']
-  CHANGED  Operate Autonomously           [3, 2, 3, 2]   -> [2, 4, 3]   
-                                          back [3, 3, 3, 2] -> [2, 4, 4]    dots ['blue'] -> ['blue']
+  CHANGED  Maintain Control of a Load     [3, 2, 2, 3]   -> [2, 3, 4]   
+                                          back [4, 2, 2, 3] -> [3, 3, 4]    dots ['yellow'] -> ['yellow']
+  CHANGED  Adapt to Changing Terrain      [2, 3, 2, 3]   -> [3, 4, 2]   
+                                          back [2, 3, 2, 4] -> [3, 4, 3]    dots ['purple'] -> ['purple']
+  CHANGED  Execute a Complex Route        [3, 3, 2, 3]   -> [3, 2, 4]   
+                                          back [3, 4, 2, 3] -> [3, 3, 4]    dots ['green'] -> ['green']
+  CHANGED  Operate Autonomously           [3, 2, 3, 2]   -> [3, 4, 2]   
+                                          back [3, 3, 3, 2] -> [3, 4, 3]    dots ['blue'] -> ['blue']
 
 -- Volatile ------------------------------------------------------------
   CHANGED  Operate Past Tolerance         [3, 3, 3, 2]   -> [2, 4, 5]   
                                           back [4, 3, 3, 2] -> [3, 4, 5]    dots ['purple'] -> ['purple']
-  CHANGED  Arrest a Fall                  [3, 3, 2, 3]   -> [2, 5, 4]   
-                                          back [3, 3, 3, 3] -> [2, 6, 4]    dots ['blue'] -> ['blue']
-  CHANGED  Work Without Calibration       [3, 2, 3, 3]   -> [4, 2, 5]   
-                                          back [3, 3, 3, 3] -> [4, 2, 6]    dots ['green'] -> ['green']
+  CHANGED  Arrest a Fall                  [3, 3, 2, 3]   -> [4, 2, 5]   
+                                          back [3, 3, 3, 3] -> [4, 3, 5]    dots ['blue'] -> ['blue']
+  CHANGED  Work Without Calibration       [3, 2, 3, 3]   -> [4, 5, 2]   
+                                          back [3, 3, 3, 3] -> [4, 5, 3]    dots ['green'] -> ['green']
   CHANGED  Brace a Collapsing Frame       [2, 3, 3, 3]   -> [4, 5, 2]   
                                           back [2, 3, 3, 4] -> [4, 5, 3]    dots ['yellow'] -> ['yellow']
-  CHANGED  Continue Through Damage        [3, 3, 2, 3]   -> [5, 2, 4]   
-                                          back [4, 3, 2, 3] -> [5, 2, 5]    dots ['purple'] -> ['purple']
-  CHANGED  Act on Incomplete Data         [3, 2, 3, 3]   -> [5, 4, 2]   
-                                          back [3, 2, 3, 4] -> [6, 4, 2]    dots ['blue'] -> ['blue']
-  CHANGED  Run at Full Extension          [3, 3, 3, 2]   -> [2, 4, 5]   
-                                          back [3, 4, 3, 2] -> [2, 5, 5]    dots ['green'] -> ['green']
-  CHANGED  Stop Without Warning           [2, 3, 3, 3]   -> [2, 5, 4]   
-                                          back [2, 3, 4, 3] -> [2, 5, 5]    dots ['yellow'] -> ['yellow']
+  CHANGED  Continue Through Damage        [3, 3, 2, 3]   -> [4, 5, 2]   
+                                          back [4, 3, 2, 3] -> [4, 5, 3]    dots ['purple'] -> ['purple']
+  CHANGED  Act on Incomplete Data         [3, 2, 3, 3]   -> [2, 4, 5]   
+                                          back [3, 2, 3, 4] -> [3, 4, 5]    dots ['blue'] -> ['blue']
+  CHANGED  Run at Full Extension          [3, 3, 3, 2]   -> [4, 2, 5]   
+                                          back [3, 4, 3, 2] -> [4, 3, 5]    dots ['green'] -> ['green']
+  CHANGED  Stop Without Warning           [2, 3, 3, 3]   -> [4, 5, 2]   
+                                          back [2, 3, 4, 3] -> [4, 5, 3]    dots ['yellow'] -> ['yellow']
 
-32 cards: 21 change element count, 1 retargeted, 10 untouched
+32 cards: 21 change element count, 3 retargeted, 8 untouched
 
-THE PERMUTATION ASSIGNMENT ABOVE IS ARBITRARY AND FREE.
-three_element_hard() assigns permutation i % 6 to card i. Every
-card in a class carries the same multiset, so the model cannot
-tell one assignment from another - which is the point of the cut.
-Choose the assignment for flavour when the cards are redrawn.
+THE ASSIGNMENT ABOVE IS THE ADOPTED RULE, NOT A FREE CHOICE.
+The dot keeps its printed slot and carries the class's lowest
+Target; the other two fill the remaining slots ascending. Both
+halves were measured - the dot is worth ~9 points of Standard win
+rate and the ordering ~1 - after this file first called them free.
+One back multiset per class, so no card in a class is harder than
+another on EITHER face, and no Overheated Target above 5.
 
-THE FLOOR: what the reprint costs if the assignment is chosen well
+  Routine       back multiset(s) [(2, 2, 2, 3), (2, 2, 3, 3), (2, 2, 4), (2, 3, 3)]
+  Specialized   back multiset(s) [(3, 3, 3)]
+  Unstable      back multiset(s) [(3, 3, 4)]
+  Volatile      back multiset(s) [(3, 4, 5)]
+
+THE COST: the floor, and what the adopted rule costs above it
 ------------------------------------------------------------------------
   Routine       not in the cut, 0 of 8
   Specialized   multiset (2, 3, 3)  5 of 8 need reprinting
@@ -139,6 +207,9 @@ THE FLOOR: what the reprint costs if the assignment is chosen well
   Unstable      multiset (2, 3, 4)  8 of 8 need reprinting
   Volatile      multiset (2, 4, 5)  8 of 8 need reprinting
 
-  FLOOR 21 cards. The index assignment above reprints 22, so it
-  spends 1 card(s) for nothing: a card that already prints the
-  right three numbers should simply keep them.
+  FLOOR 21 cards - what the element count alone forces.
+  THE ADOPTED RULE REPRINTS 24, which is 3 more: pinning the dot
+  to the lowest Target moves the three Specialized Programs that
+  already print three elements but do not dot their lowest. All
+  three classes in the cut reprint entire. That is the price of
+  one back multiset per class, and it was taken deliberately.

@@ -14,14 +14,42 @@ card that changes. Run it with no argument to print the manifest; run it with
 "check" to assert the generator still prints what this manifest calls the
 "before" column, which is the guard that was missing.
 
-WHAT IT CANNOT DECIDE, and deliberately leaves open: WHICH permutation goes on
-WHICH named card. three_element_hard() assigns them by index - card i takes
-permutation i % 6 - and that is arbitrary. The multiset is what was measured,
-and every card in a class carries the same one, so the model is INDIFFERENT to
-the assignment: that is the whole point of "no card in a class is harder than
-another". The assignment is therefore free for flavour, and should be chosen
-to suit each card's name rather than left at an index. aosreprint.txt lists
-the model's arbitrary choice as a starting point, not as a result.
+AND THE ASSIGNMENT IS NOT FREE, WHICH THIS FILE FIRST GOT WRONG. On the
+morning of 2026-12-22 it said the permutation was "free for flavour", because
+every card in a class carries the same multiset and so "no card in a class is
+harder than another". THAT IS TRUE ON THE REGULATED FRONT AND FALSE ON THE
+OVERHEATED BACK, and it was wrong again about the ordering. Two measured
+corrections, both made the same day:
+
+  * WHICH TARGET CARRIES THE DOT is worth about NINE POINTS of Standard win
+    rate (aosdot.py). The back is the front with +1 on the RINGED element and
+    the ring is the colour dot, so the Target under the dot decides what the
+    Overheated face asks. Under the index assignment the Volatile backs came
+    out as three different multisets - {3,4,5}, {2,5,5} and {2,4,6} - and a
+    6 is a far steeper ask than bumping a 2 to a 3.
+  * AND THE ORDER OF THE OTHER TWO is worth about one point (aosorder.py),
+    first caught as 2675 wins against 2744 out of 6000 ON IDENTICAL SEEDS,
+    which a pure relabelling cannot produce. Elements resolve in order and
+    the model's per-element decisions key on which elements are still
+    unresolved - the Architect moves dice "between unresolved elements", the
+    Engineer picks "up to 2 elements", and a clean-bar failure ends the run
+    early. I did not isolate which channel dominates; the effect is measured,
+    the mechanism is not.
+
+SO THE ADOPTED RULE, and there is no free parameter left in it:
+
+    THE COLOUR DOT KEEPS ITS PRINTED SLOT AND CARRIES THE CLASS'S LOWEST
+    TARGET. THE OTHER TWO TARGETS FILL THE REMAINING SLOTS ASCENDING.
+
+That pins one back multiset per class - Specialized {3,3,3}, Unstable
+{3,3,4}, Volatile {3,4,5} - which makes "no card in a class is harder than
+another" true on BOTH faces, keeps the largest Overheated Target at 5 rather
+than printing a 6, and measured the only arm under the 2.1 bar on both seeds.
+
+IT COSTS THREE MORE CARDS THAN THE FLOOR: 24, not 21. The three Specialized
+Programs that already print three elements do not carry their dot on their
+lowest Target, so pinning the dot moves their numbers too. All three classes
+reprint entire.
 """
 import ast, copy, io, os, sys
 sys.path.insert(0, r"C:/Users/weeks/Documents/BoardGame/20 Strong/NobulousSet_repo/simulation")
@@ -53,6 +81,41 @@ def generator_rows():
     return out
 
 
+def adopt(cut_t, cut_r):
+    """Apply the adopted rule over three_element_hard()'s index assignment.
+
+    The dot keeps its printed slot and carries the class's lowest Target; the
+    other two fill the remaining slots ascending. Routine is untouched, which
+    the identity test below keeps true without naming it.
+    """
+    for deck in DECKS:
+        # Only the classes the cut rewrote to ONE three-element multiset.
+        # Routine keeps its mixed 3- and 4-element fronts and is skipped by
+        # that test alone, without being named.
+        widths = set(len(f) for f in cut_t[deck]["front"])
+        if widths != {3}:
+            continue
+        ms = sorted(cut_t[deck]["front"][0])
+        if any(sorted(f) != ms for f in cut_t[deck]["front"]):
+            continue
+        lo, rest = ms[0], ms[1:]
+        fronts, backs = [], []
+        for row in cut_r[deck]:
+            k = next((j for j, c in enumerate(row[:3]) if c), 0)
+            f = [None, None, None]
+            f[k] = lo
+            it = iter(rest)
+            for j in range(3):
+                if f[j] is None:
+                    f[j] = next(it)
+            b = list(f)
+            b[k] += 1
+            fronts.append(f)
+            backs.append(b)
+        cut_t[deck]["front"] = fronts
+        cut_t[deck]["back"] = backs
+
+
 def main():
     printed_t = copy.deepcopy(aos.PROGRAM_TARGETS)
     printed_r = copy.deepcopy(aos.PROGRAM_REQS)
@@ -60,6 +123,7 @@ def main():
     aos.three_element_spec(dots=None)
     cut_t, cut_r = aos.PROGRAM_TARGETS, aos.PROGRAM_REQS
     rows = generator_rows()
+    adopt(cut_t, cut_r)
 
     if len(sys.argv) > 1 and sys.argv[1] == "check":
         # THE GUARD THAT WAS MISSING: the generator must still print what the
@@ -108,18 +172,24 @@ def main():
     print("%d cards: %d change element count, %d retargeted, %d untouched"
           % (total, changed, retarget, total - changed - retarget))
     print()
-    print("THE PERMUTATION ASSIGNMENT ABOVE IS ARBITRARY AND FREE.")
-    print("three_element_hard() assigns permutation i % 6 to card i. Every")
-    print("card in a class carries the same multiset, so the model cannot")
-    print("tell one assignment from another - which is the point of the cut.")
-    print("Choose the assignment for flavour when the cards are redrawn.")
+    print("THE ASSIGNMENT ABOVE IS THE ADOPTED RULE, NOT A FREE CHOICE.")
+    print("The dot keeps its printed slot and carries the class's lowest")
+    print("Target; the other two fill the remaining slots ascending. Both")
+    print("halves were measured - the dot is worth ~9 points of Standard win")
+    print("rate and the ordering ~1 - after this file first called them free.")
+    print("One back multiset per class, so no card in a class is harder than")
+    print("another on EITHER face, and no Overheated Target above 5.")
+    print()
+    for deck in DECKS:
+        bs = sorted(set(tuple(sorted(b)) for b in cut_t[deck]["back"]))
+        print("  %-13s back multiset(s) %s" % (deck, bs))
     print()
 
     # AND THE FREE ASSIGNMENT IS WORTH A CARD. A card that already prints
     # three elements in the right multiset needs no reprint at all - give it
     # the permutation it already carries. The index assignment above does not
     # bother, so it reprints one card for nothing.
-    print("THE FLOOR: what the reprint costs if the assignment is chosen well")
+    print("THE COST: the floor, and what the adopted rule costs above it")
     print("-" * 72)
     floor = 0
     for deck in DECKS:
@@ -146,11 +216,13 @@ def main():
             print("  %-13s already right, keep as printed: %s"
                   % ("", ", ".join(keep)))
     print()
-    print("  FLOOR %d cards. The index assignment above reprints %d, so it"
-          % (floor, changed + retarget))
-    print("  spends %d card(s) for nothing: a card that already prints the"
-          % (changed + retarget - floor))
-    print("  right three numbers should simply keep them.")
+    print("  FLOOR %d cards - what the element count alone forces." % floor)
+    print("  THE ADOPTED RULE REPRINTS %d, which is %d more: pinning the dot"
+          % (changed + retarget, changed + retarget - floor))
+    print("  to the lowest Target moves the three Specialized Programs that")
+    print("  already print three elements but do not dot their lowest. All")
+    print("  three classes in the cut reprint entire. That is the price of")
+    print("  one back multiset per class, and it was taken deliberately.")
     return 0
 
 

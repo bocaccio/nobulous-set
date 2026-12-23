@@ -1,3 +1,42 @@
+2026-12-22  AoS: the reprint's numbers are placed, and "the assignment is
+            free" was wrong twice
+  ADOPTED: the colour dot keeps its printed slot and carries the class's
+  lowest Target; the other two Targets fill the remaining slots in rising
+  order. No free parameter is left in that, and
+  simulation/aosreprint.txt is the rule applied card for card, verified
+  against the arm that measured it.
+  THE ENTRY EARLIER TODAY SAID THE ASSIGNMENT WAS FREE FOR FLAVOUR,
+  because every card in a class carries the same spread of numbers. That
+  is true of the Regulated face and false of the Overheated one, and it
+  was wrong about the ordering as well.
+  WHICH NUMBER CARRIES THE DOT IS WORTH ABOUT NINE POINTS of win rate at
+  Standard. The Overheated face is the Regulated face with one added to
+  the ringed element, and the ring is the colour dot - so the number
+  standing under the dot decides what that face asks. Left to the model's
+  own index assignment the Volatile Overheated faces came out as three
+  different spreads, one of them carrying a six.
+  AND THE ORDER OF THE OTHER TWO IS WORTH ABOUT ONE, caught first as 2675
+  wins against 2744 out of 6000 on identical seeds, which a pure
+  renaming cannot produce. The mats are numbered and carry no character,
+  which is what made the renaming argument look safe - but elements are
+  resolved in order and the technicians act on the ones not yet resolved,
+  so where a steep number sits in the sequence is a real design choice.
+  Which channel dominates was not isolated.
+  THE LOWEST NUMBER CARRIES THE DOT rather than the highest, the two being
+  about a point apart: dotting the highest would print a six on the
+  Volatile Overheated face, and nothing in this game prints above three
+  today, on either face. Rising order is the only arrangement inside the
+  difficulty bar on both seeds.
+  SO IT IS TWENTY-FOUR CARDS, NOT TWENTY-ONE: all three classes entire.
+  The three Specialized Programs that already print the right spread do
+  not carry their dot on their lowest number, so they move too. That buys
+  one Overheated spread per class, which is what makes "no card in a class
+  is harder than another" true on both faces - the property the whole cut
+  exists to deliver.
+  Still no card, rule, target or mix changed: the reprint ships with the
+  rework or not at all. generator/, tts/, rules/aos.html, rules/nrj.html
+  and the frozen lab are untouched.
+
 2026-12-22  AoS: the three-element reprint is approved, and it ships with
             the rework or not at all
   DECIDED. Jon's call on the measurement of earlier today: the set pays for

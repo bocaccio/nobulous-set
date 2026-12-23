@@ -178,15 +178,24 @@ reads: the source, the live module, or the published artifact - three
 different claims.
 
 AND THE THREE-ELEMENT REPRINT IS APPROVED BUT GATED. Jon took it on
-2026-12-22; it is 21 cards, listed in `simulation/aosreprint.txt`. DO NOT
+2026-12-22; it is 24 cards, listed in `simulation/aosreprint.txt`. DO NOT
 write it into `generator/aos.py` while `rules/aos.html` still describes the
 stages finale. The four-element cards are not an oversight - they are the
 CALIBRATION of the shipped game, and `aosship.py` measures the cut making
 that game 18 points easier at Standard, Hard and Nobulous alike, leaving
 Nobulous at 42% against a published 24.3. The reprint and the mission rework
-are ONE change. Which permutation goes on which card is free, so match what
-is already printed wherever you can: the index assignment in
-`three_element_hard()` reprints a 22nd card for nothing.
+are ONE change.
+
+AND WHICH PERMUTATION GOES ON WHICH CARD IS NOT FREE, whatever this file said
+first. The Overheated back is the front with +1 on the RINGED element, so the
+Target under the colour dot decides what that face asks - worth ~9 points of
+Standard win rate (`aosdot.py`) - and the order of the other two is worth ~1
+(`aosorder.py`), caught as 2675 wins against 2744 out of 6000 on IDENTICAL
+seeds. Elements resolve IN ORDER and the techs act on the UNRESOLVED ones, so
+a numbered mat is not a free label. The adopted rule: THE DOT KEEPS ITS
+PRINTED SLOT AND CARRIES THE CLASS'S LOWEST TARGET, THE OTHER TWO ASCENDING.
+That gives one back multiset a class, caps the Overheated Target at 5 where a
+6 would otherwise print, and costs 3 cards over the 21-card floor.
 
 Run `coverage.py` before trusting any statement in this repository about
 what is or is not modelled, including the ones in `simulation/README.md` and
