@@ -218,6 +218,30 @@ report. `tts/test_setup.py`'s `draft_finale_assertions` now asserts
 reachability as well as dealing, which is the only kind of check that
 would have caught it.
 
+AND THE MOD HAS AN `onSave` NOW, since 2026-12-23. It had none from the
+first commit: `STATE` came back as its table literal every time TTS
+rebuilt the table - a save, a rewind, the autosave - so `STATE.game` came
+back nil, and `onLoad`'s `refreshPanel` draws the game's own rows only
+`if CHAR_LIST[g]` and `if FINALE[g]`. A reloaded table with a whole game
+still spread on the felt therefore offered NO finale button and NO
+character button. SAME SURFACE AS THE MISSING DRAFT BUTTON: nothing
+visible is wrong, the only wrong thing is an absent control, and an
+absent control is indistinguishable from a feature nobody wrote. That is
+why it survived so long, and why `lua.lua`'s comment above `dialSet` had
+been admitting the dial's share of it since 2026-12-07 without anyone
+following it to the panel.
+
+A nil DEFAULT IS AN INVISIBLE KEY, and it is the trap in that fix.
+`STATE = { game = nil, ... }` means the key does not EXIST in the table,
+so `for k, v in pairs(STATE)` never yields `game` - the one field the
+whole feature is for. `restoreState` merges the save over the literal
+key by key and then copies `game` BY NAME; any future field defaulting
+to nil needs the same line. `save_state_assertions` in
+`tts/test_setup.py` reads the literal out of `lua.lua` as SOURCE for
+exactly this reason - a harness that enumerated the live table would
+assert every field but the broken one - and it fails if a key stops
+round-tripping or a new nil-defaulted one appears.
+
 THE PANEL'S FIT AND GAP ARE IN `tts/test_setup.py`, NOT `check_app_sync.py`,
 whatever the comment above `btnDiff` implies. `Panel.overflowing` and
 `Panel.overlaps` are the assertions; all `check_app_sync.py` does is

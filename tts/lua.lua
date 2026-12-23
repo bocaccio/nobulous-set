@@ -4378,10 +4378,14 @@ function batBattleDice()
   return #bag, #pool, short, stayed
 end
 
--- WHAT THE DIAL ON THE TABLE READS. There is no onSave in this
--- script, so STATE.dial is back to its table literal after a reload
--- while the disc still shows the number - and the battle has to
--- believe the disc. TTS answers getRotationValue off the disc's own
+-- WHAT THE DIAL ON THE TABLE READS. STATE.dial has survived a reload
+-- since onSave was written on 2026-12-23, and the battle STILL has to
+-- believe the disc: a player who turns it by hand is a turn the script
+-- never hears about, so the disc is the authority whether or not the
+-- number is saved. This said "there is no onSave in this script, so
+-- STATE.dial is back to its table literal after a reload" - a true
+-- premise under a conclusion that never needed it, which is why fixing
+-- the premise changes nothing here. TTS answers getRotationValue off the disc's own
 -- RotationValues, so it has an answer only for a disc something
 -- turned BY VALUE - every caller here does that now, and the test
 -- stub reads those same RotationValues out of the built save.
@@ -5687,8 +5691,66 @@ function onObjectNumberTyped(obj, player_color, number)
   return true
 end
 
--- ----------------------------------------------------------------- onLoad
-function onLoad()
+-- ------------------------------------------------------- onSave / onLoad
+-- WHAT A RELOAD USED TO COST. There was no onSave in this script until
+-- 2026-12-23, so STATE came back as its table literal every time TTS
+-- rebuilt the table - loading a save, a rewind, the autosave - and
+-- STATE.game came back NIL. onLoad calls refreshPanel, and that panel's
+-- middle rows are drawn only `if CHAR_LIST[g]` and `if FINALE[g]`. So a
+-- reloaded table with a whole game still spread across the felt offered
+-- NO finale button and NO character button: every card was where the
+-- player left it and the two controls that act on them were gone.
+--
+-- IT READS AS A BROKEN PANEL RATHER THAN AS LOST STATE, which is why it
+-- survived so long. Nothing visible is wrong; the only wrong thing is a
+-- button that is absent, and an absent button looks like a feature
+-- nobody wrote. The comment above dialSet noticed the dial's share of
+-- this on 2026-12-07 and drew the right conclusion for the dial alone.
+function onSave()
+  return JSON.encode(STATE)
+end
+
+-- MERGED OVER THE DEFAULTS, NOT ASSIGNED. A save written by an older
+-- build carries no key for a field added since, and `STATE =
+-- JSON.decode(s)` would hand every reader a nil where it expects a
+-- number - difficulty and tier are read by four setups before anything
+-- is dealt. So the literal at the top stays the one statement of what
+-- EXISTS, and the save only says what those fields are now.
+--
+-- AND game IS COPIED BY NAME, because it is not in pairs(STATE). Its
+-- default is nil, and a nil-valued key does not exist in a Lua table -
+-- so the one field this entire function was written for is the one
+-- field the loop cannot see. Any future field defaulting to nil needs
+-- the same line; tts/test_setup.py reads the literal out of this file
+-- and fails if a key stops round-tripping, which is the only way to
+-- catch a key that is invisible at run time.
+--
+-- pick IS ONE LEVEL DOWN and gets the same treatment for the same
+-- reason: it gained IMP after NAP and AoS.
+function restoreState(saved)
+  if not saved or saved == '' then return end
+  local ok, t = pcall(function() return JSON.decode(saved) end)
+  if not ok or type(t) ~= 'table' then return end
+  for k, v in pairs(STATE) do
+    if k == 'pick' then
+      if type(t.pick) == 'table' then
+        for which, _n in pairs(v) do
+          if t.pick[which] ~= nil then STATE.pick[which] = t.pick[which] end
+        end
+      end
+    elseif t[k] ~= nil then
+      STATE[k] = t[k]
+    end
+  end
+  if t.game ~= nil then STATE.game = t.game end
+end
+
+-- FIRST, BEFORE ANYTHING READS STATE. settle() and refreshPanel both
+-- do - refreshPanel draws the game's own rows off STATE.game and puts
+-- the right rulebook in the corner off it - so the restore is the first
+-- statement here and not the last.
+function onLoad(saved)
+  restoreState(saved)
   for _, o in ipairs(getAllObjects()) do
     if o.getName() == 'Control Panel' then PANEL = o end
   end

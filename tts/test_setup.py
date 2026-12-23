@@ -916,6 +916,39 @@ def install(lua, w):
 
     g.getAllObjects = all_objects
     g.broadcastToAll = lambda msg, col=None: w.said.append(msg)
+
+    # JSON, WHICH TTS PROVIDES AND onSave/onLoad USE. A real round trip,
+    # not a pass-through: STATE leaves as a string and comes back as a
+    # fresh table, so a field restoreState forgets to copy is a field
+    # this harness watches reset to its literal, exactly as the table
+    # does. A stub that handed the same table back would pass whatever
+    # restoreState did, including nothing.
+    def _to_py(v):
+        if type(v).__name__.endswith("_LuaTable"):
+            keys = list(v)
+            if keys and all(isinstance(k, int) for k in keys) and sorted(
+                    keys) == list(range(1, len(keys) + 1)):
+                return [_to_py(v[k]) for k in sorted(keys)]
+            return dict((str(k), _to_py(v[k])) for k in keys)
+        return v
+
+    def _to_lua(v):
+        if isinstance(v, dict):
+            t = lua.eval("{}")
+            for k, x in v.items():
+                t[k] = _to_lua(x)
+            return t
+        if isinstance(v, list):
+            t = lua.eval("{}")
+            for i, x in enumerate(v):
+                t[i + 1] = _to_lua(x)
+            return t
+        return v
+
+    js = lua.eval("{}")
+    js.encode = lambda v: json.dumps(_to_py(v), sort_keys=True)
+    js.decode = lambda t=None: _to_lua(json.loads(t)) if t else None
+    g.JSON = js
     # Global, for the snap points the NAP setup lays beside its Time
     # Slots. Recorded so the harness can count and place them.
     glob = lua.eval("{}")
@@ -3825,6 +3858,155 @@ def draft_finale_assertions():
 
 
 
+def save_state_assertions():
+    """A reloaded table keeps the game that is on it.
+
+    THERE WAS NO onSave IN THIS SCRIPT UNTIL 2026-12-23. STATE came back
+    as its table literal every time TTS rebuilt the table, so STATE.game
+    came back nil, and onLoad's refreshPanel draws the game's own rows
+    only `if CHAR_LIST[g]` and `if FINALE[g]` - a reloaded table with a
+    whole game on the felt offered no finale button and no character
+    button. Nothing visible was wrong. The only wrong thing was an
+    absent control, which is indistinguishable from a feature nobody
+    wrote, which is how it survived from the first commit.
+
+    THE KEYS ARE READ OUT OF lua.lua AND NOT OFF THE RUNNING TABLE. A
+    key whose default is nil does not exist in a Lua table, so
+    pairs(STATE) cannot see `game` - the one field the whole feature is
+    for. A harness that enumerated the live table would assert every
+    field but that one. So the literal is parsed from the source, and a
+    future field defaulting to nil fails here rather than silently
+    joining `game` in needing a line of its own in restoreState.
+    """
+    src = io.open(os.path.join(HERE, "lua.lua"), encoding="utf-8").read()
+    at = src.index("STATE = {")
+    i, depth = src.index("{", at), 0
+    for j in range(i, len(src)):
+        if src[j] == "{":
+            depth += 1
+        elif src[j] == "}":
+            depth -= 1
+            if depth == 0:
+                break
+    # DEPTH PER CHARACTER, NOT PER LINE. The first version of this
+    # tracked it line by line and collected NAP, AoS and IMP as
+    # top-level fields, because `pick = { NAP = 1, AoS = 1, IMP = 1 }`
+    # opens and closes its table inside one line - so the line began at
+    # depth 0 and every name on it was read as a field of STATE.
+    body, keys, d, k = src[i + 1:j], [], 0, 0
+    while k < len(body):
+        if body.startswith("--", k):
+            k = body.find("\n", k)
+            if k < 0:
+                break
+            continue
+        c = body[k]
+        if c == "{":
+            d += 1
+        elif c == "}":
+            d -= 1
+        elif d == 0 and (c.isalpha() or c == "_"):
+            m = re.match(r"(\w+)\s*=", body[k:])
+            if m:
+                keys.append(m.group(1))
+                k += m.end()
+                continue
+        k += 1
+    want("the STATE literal still has the fields this asserts",
+         sorted(keys),
+         ["backdoors", "chip", "credits", "dial", "difficulty", "finale",
+          "game", "pick", "rules", "session", "splices", "tier"])
+
+    # A WHOLE GAME, MID-PLAY. Every scalar moved off its default and off
+    # every other field's default, so a restore that copied the wrong
+    # key could not pass by coincidence.
+    w, g = start("Nobulous", 3, Panel())
+    g.setupAoS()
+    drain(w)
+    moved = {"difficulty": "Hard", "tier": 2, "splices": 4, "credits": 9,
+             "session": 3, "backdoors": 5, "chip": 7, "dial": 13}
+    for k, v in moved.items():
+        g.STATE[k] = v
+    g.STATE.pick.AoS = 3
+    g.STATE.pick.NAP = 2
+    saved = g.onSave()
+    want("onSave returns a string", isinstance(saved, str), True)
+
+    # THE RELOAD. A second world is a second table: fresh objects, the
+    # literal back in place, and nothing carried over but the string.
+    w2, g2 = start("Standard", 0, Panel())
+    g2.onLoad(saved)
+    drain(w2)
+    want("a reloaded table prints nothing in red", w2.errors[:2], [])
+    # A NEW CODE PATH AT LOAD TIME, and worth its own line. refreshPanel
+    # puts the game's own rulebook in the corner `if STATE.game`, so
+    # until there was an onSave that call could never happen during
+    # onLoad - STATE.game was always nil there. Now it can, and
+    # showRules deals the book out of the box if it is not already out.
+    want("...and finds every deck a reload now reaches for",
+         [m for m in w2.said if "MISSING" in m][:2], [])
+    want("a reload keeps the game that was on the table",
+         g2.STATE.game, "AoS")
+    for k, v in sorted(moved.items()):
+        want("a reload keeps STATE.%s" % k, g2.STATE[k], v)
+    want("a reload keeps the character picked for each game",
+         (g2.STATE.pick.AoS, g2.STATE.pick.NAP, g2.STATE.pick.IMP),
+         (3, 2, 1))
+
+    # AND THE PANEL IS THE POINT. This is the reported failure, asserted
+    # directly: the two controls that act on the cards still in front of
+    # the player.
+    fin = [b["label"] for b in g2.PANEL.buttons if b["fn"] == "btnFinale"]
+    draft = [b["label"] for b in g2.PANEL.buttons
+             if b["fn"] == "btnDraftFinale"]
+    char = [b["fn"] for b in g2.PANEL.buttons if b["fn"] == "btnChar"]
+    want("a reloaded AoS table still offers its finale",
+         fin, ["Start the Finale"])
+    want("...and the draft finale beside it",
+         draft, ["Start the Draft Finale"])
+    want("...and the character button", char, ["btnChar"])
+
+    # A FINALE ALREADY STARTED STAYS STARTED, which is the other half of
+    # STATE.finale: reloading used to hand the player a second press,
+    # and a second press deals a second set of Final Exams onto the
+    # first.
+    w3, g3 = start("Standard", 0, Panel())
+    g3.setupNAP()
+    drain(w3)
+    g3.btnFinale()
+    drain(w3)
+    after = g3.onSave()
+    w4, g4 = start("Standard", 0, Panel())
+    g4.onLoad(after)
+    drain(w4)
+    want("a reload does not hand back a finale already started",
+         [b["label"] for b in g4.PANEL.buttons if b["fn"] == "btnFinale"],
+         [])
+
+    # NOTHING SAVED, AND NOTHING BUT RUBBISH SAVED. A first load and a
+    # save from a build that wrote something else both have to leave the
+    # literal standing rather than throw inside onLoad - a script that
+    # errors there has no panel at all.
+    for bad in (None, "", "not json", "[1,2,3]", '{"game":"AoS"}'):
+        w5, g5 = start("Standard", 0, Panel())
+        g5.onLoad(bad)
+        drain(w5)
+        want("onLoad survives %r" % (bad,), w5.errors[:2], [])
+        want("...and leaves the literal standing",
+             str(g5.STATE.difficulty), "Standard")
+    # ...AND THE LAST OF THOSE IS AN OLD SAVE, not rubbish: one key,
+    # every other field absent. It must set the key and leave the rest.
+    w6, g6 = start("Standard", 0, Panel())
+    g6.onLoad('{"game":"AoS"}')
+    drain(w6)
+    want("an old save sets what it carries", g6.STATE.game, "AoS")
+    want("...and leaves what it does not", (str(g6.STATE.difficulty),
+                                            int(g6.STATE.tier),
+                                            int(g6.STATE.chip)),
+         ("Standard", 0, 1))
+
+
+
 def exam_pool_assertions():
     """The Final Exam pool, built from the Credits actually earned.
 
@@ -5129,6 +5311,7 @@ def main():
     alt_view_assertions()
     finale_assertions()
     draft_finale_assertions()
+    save_state_assertions()
     exam_pool_assertions()
     covered_assertions()
     rules_assertions()
