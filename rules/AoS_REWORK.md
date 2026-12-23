@@ -3575,3 +3575,57 @@ The draft now says so instead.
 \|off\| 1.11 and 1.90, against the 1.10 recorded when the cut was adopted — so
 the four-element arms were measured by a harness that gets the known cell
 right.
+
+### APPROVED 2026-12-22: pay for the reprint
+
+Jon's call on the measurement above. The cut is the only arm that lands and
+no rules-only alternative exists, so the set pays for it. `simulation/aosreprint.py`
+turns the decision into a list (`aosreprint.txt`); `aosreprint.py check`
+asserts the generator still prints the manifest's "before" column, which is
+the guard that was missing while the cut lived only as a runtime mutation.
+
+**Twenty-one cards, and that is the floor.** Unstable 8 and Volatile 8 all
+print four elements. Specialized prints 3/4/3/4/3/4/4/4, so five change and
+**the other three already print a permutation of (2,3,3)** — give each the
+permutation it already carries and it needs no reprint. Routine is not in the
+cut.
+
+**The permutation assignment is free, and that is worth a card.** Every card
+in a class carries the same multiset — the point of the cut is that no card in
+a class is harder than another — so the model cannot tell one assignment from
+another. `three_element_hard()` assigns permutation `i % 6` by index and so
+reprints **twenty-two**, reordering *Traverse Difficult Terrain* from [3,2,3]
+to [2,3,3] for nothing. **Choose the assignment for flavour** when the cards
+are redrawn, matching what is already printed wherever it is free to.
+
+**What the reprint does not touch**, checked rather than assumed: the Assembly
+backs (so the mission count is still 6–9); `rules/aos.html`, which states no
+element count anywhere; the TTS mod, whose five "four element" references are
+all the four element **mats**, the table row where the dice go, one per element
+*type*, not a Program's element count; and the card form itself — **six of the
+eight Routine cards already print three elements**, so nothing new has to be
+drawn.
+
+### But it breaks the shipped game, and that sets the order
+
+`simulation/aosship.py`, 72,000 games an arm:
+
+| rung | four (printed) | three (the cut) | published |
+|---|---|---|---|
+| Easy | 66.98 | 74.39 | 66.3 |
+| Standard | 49.29 | **67.26** | 49.8 |
+| Hard | 37.69 | **56.64** | 38.2 |
+| Nobulous | 23.93 | **42.18** | 24.3 |
+| mean \|off\| | 3.23 | 16.87 | |
+
+The control arm reproduces the published ladder within **0.7 of a point at
+every rung**, so the other arm is measured by a harness that gets the known
+cell right. **The cut makes the shipped game eighteen points easier** at
+Standard, Hard and Nobulous alike, leaving Nobulous at 42% — easier than
+Standard is today.
+
+**The four-element cards are not an oversight the rework corrects. They are
+the calibration of the game currently in the box.** So the reprint and the
+rework are **one change, not two**: the cut must not be written into
+`generator/aos.py` while `rules/aos.html` still describes stages. Nothing in
+`generator/`, `tts/` or `rules/aos.html` was touched for this decision.

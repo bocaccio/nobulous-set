@@ -2047,3 +2047,33 @@ against the IMPORT-TIME tables - still four elements, so they agree at 0
 failures. A SOURCE WALK CANNOT SEE A RUNTIME MUTATION, and the three-element
 game is nothing but a runtime mutation. Nothing compares the configured
 rework against the cards.
+APPROVED: PAY FOR THE REPRINT - 2026-12-22
+==========================================
+
+Jon's call on aoselem.txt. 21 cards, and the manifest is in aosreprint.txt
+(`python aosreprint.py`, and `aosreprint.py check` guards the before column).
+
+THE REPRINT CANNOT SHIP ON ITS OWN. aosship.py, 72,000 games an arm, measures
+the SHIPPED stages game under the cut:
+
+  rung       four (printed)   three (the cut)   published
+  Easy               66.98             74.39        66.3
+  Standard           49.29             67.26        49.8
+  Hard               37.69             56.64        38.2
+  Nobulous           23.93             42.18        24.3
+  mean|off|           3.23             16.87
+
+The control arm reproduces the published ladder within 0.7 of a point at every
+rung. The cut is worth +18 at Standard, Hard and Nobulous alike and leaves
+Nobulous at 42 per cent, easier than Standard is today. THE FOUR-ELEMENT CARDS
+ARE THE CALIBRATION OF THE GAME IN THE BOX, not an oversight. So the reprint
+and the rework are ONE CHANGE: do not write the cut into generator/aos.py
+while rules/aos.html still describes stages.
+
+21 IS THE FLOOR AND THE ASSIGNMENT IS FREE. Three Specialized Programs
+already print a permutation of (2,3,3); give each the one it carries and it
+needs no reprint. The index assignment in three_element_hard() reprints 22,
+reordering Traverse Difficult Terrain for nothing. Nothing new has to be
+drawn - six of eight Routine Programs are already three-element - and the
+mod's five "four element" references are the element MATS, one per element
+type, not a Program's element count.

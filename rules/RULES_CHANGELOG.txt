@@ -1,3 +1,40 @@
+2026-12-22  AoS: the three-element reprint is approved, and it ships with
+            the rework or not at all
+  DECIDED. Jon's call on the measurement of earlier today: the set pays for
+  the reprint. simulation/aosreprint.py turns the decision into a list a
+  person can read and a check can compare, and "aosreprint.py check"
+  guards the manifest's before column - the guard that was missing while
+  the cut existed only as something the model did at run time.
+  TWENTY-ONE CARDS, AND THAT IS THE FLOOR. Unstable and Volatile are eight
+  each. Specialized is five, because three of its eight already print three
+  numbers in the right spread; give each of those the spread it already
+  carries and it needs no reprint. Routine is not in the cut.
+  AND WHICH SPREAD GOES ON WHICH CARD IS FREE. No card in a class is harder
+  than another - that is the whole point of the cut - so the model cannot
+  tell one assignment from another. The model assigns them by index and so
+  reprints a twenty-second card for nothing, reordering Traverse Difficult
+  Terrain from 3,2,3 to 2,3,3. Choose the assignment to suit each card when
+  they are redrawn.
+  NOTHING NEW HAS TO BE DRAWN: six of the eight Routine Programs already
+  print three elements, so the card form exists. The Assembly backs are
+  untouched, so the mission count is unaffected. rules/aos.html states no
+  element count anywhere. The mod's five "four element" references are all
+  the four element MATS - the table row where the dice go, one per element
+  type - and not a Program's element count; the mats stay at four.
+  BUT IT CANNOT BE PRINTED ON ITS OWN, and that is the part worth writing
+  down. simulation/aosship.py measures the SHIPPED stages game under the
+  cut over 72,000 games an arm: Standard goes from 49.3 to 67.3, Hard from
+  37.7 to 56.6, Nobulous from 23.9 to 42.2, which leaves the hardest rung
+  easier than Standard is today. The control arm reproduces the published
+  ladder within 0.7 of a point at every rung.
+  THE FOUR-ELEMENT CARDS ARE NOT AN OVERSIGHT THE REWORK CORRECTS. They
+  are the calibration of the game currently in the box. So the reprint and
+  the mission rework are ONE change, and the cut must not be written into
+  generator/aos.py while rules/aos.html still describes stages.
+  Accordingly: no card, rule, target or mix changed today.
+  generator/, tts/, rules/aos.html, rules/nrj.html and the frozen lab are
+  untouched.
+
 2026-12-22  AoS mission draft: the three-element reprint is load-bearing,
             and there is no rules-only alternative
   MEASURED, 76,800 games (simulation/aoselem.py, aoselem.txt). The draft

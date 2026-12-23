@@ -123,6 +123,11 @@ python check_cards.py
 # reached the page.
 cd generator && python audit_pnp.py
 
+# Check the generator still prints what the reprint manifest calls "before"
+# (the three-element cut lives as a RUNTIME MUTATION, so check_app_sync.py
+#  cannot see it at all - see the paragraph below the commands)
+cd simulation && python aosreprint.py check
+
 # Check the mod's baked URLs resolve - AFTER pushing, BEFORE loading in TTS
 cd tts && python check_published.py
 
@@ -160,6 +165,28 @@ So DO NOT "simplify" that one-liner to hoist the `configure()` out of the
 loop. A check written in a different idiom from the code it guards is not
 redundancy - here the idiom WAS the test. If you ever do move it, assert
 that `configure()` is idempotent instead, which it now is.
+
+A CHECK THAT WALKS SOURCE CANNOT SEE A RUNTIME MUTATION. `check_app_sync.py`
+reads `simulation/aos.py` as an AST, so it compares the generator against the
+model's IMPORT-TIME tables. The AoS three-element cut is applied at run time
+by `three_element_hard()` and `three_element_spec()`, and for weeks the
+sync check read 0 failures while `rules/aos_mission_draft.html` claimed in as
+many words that "the sync check says so". It did not. Nothing compared the
+CONFIGURED rework against the cards until `aosreprint.py` was written on
+2026-12-22. Before citing a check as evidence two owners agree, ask what it
+reads: the source, the live module, or the published artifact - three
+different claims.
+
+AND THE THREE-ELEMENT REPRINT IS APPROVED BUT GATED. Jon took it on
+2026-12-22; it is 21 cards, listed in `simulation/aosreprint.txt`. DO NOT
+write it into `generator/aos.py` while `rules/aos.html` still describes the
+stages finale. The four-element cards are not an oversight - they are the
+CALIBRATION of the shipped game, and `aosship.py` measures the cut making
+that game 18 points easier at Standard, Hard and Nobulous alike, leaving
+Nobulous at 42% against a published 24.3. The reprint and the mission rework
+are ONE change. Which permutation goes on which card is free, so match what
+is already printed wherever you can: the index assignment in
+`three_element_hard()` reprints a 22nd card for nothing.
 
 Run `coverage.py` before trusting any statement in this repository about
 what is or is not modelled, including the ones in `simulation/README.md` and

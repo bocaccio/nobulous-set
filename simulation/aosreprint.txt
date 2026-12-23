@@ -1,0 +1,144 @@
+APPROVED 2026-12-22: THE THREE-ELEMENT REPRINT, AND WHEN IT CAN BE PRINTED
+==========================================================================
+Jon's call, on the measurement in aoselem.txt: pay for the reprint. The cut
+is the only arm that lands and no rules-only alternative exists.
+
+THE MANIFEST BELOW IS THE DECISION TURNED INTO A LIST. Until today the cut
+existed ONLY as a runtime mutation applied by three_element_hard() and
+three_element_spec(), which is why check_app_sync.py - an AST walk over the
+source - read 0 failures while the draft and the cards described different
+games. Reproduce with `python aosreprint.py`; `python aosreprint.py check`
+asserts the generator still prints the "before" column, which is the guard
+that was missing.
+
+TWENTY-ONE CARDS, AND THAT IS THE FLOOR. Unstable 8 and Volatile 8 print four
+elements and all sixteen must change. Specialized prints 3/4/3/4/3/4/4/4, so
+FIVE change and the other three already print a permutation of (2,3,3) - give
+each of those the permutation it already carries and it needs no reprint at
+all. Routine is not in the cut.
+
+AND THE PERMUTATION ASSIGNMENT IS FREE, which is worth a card. Every card in
+a class carries the same multiset - that is the point of the cut, "no card in
+a class is harder than another" - so the model cannot tell one assignment
+from another. three_element_hard() assigns permutation i % 6 by index and
+therefore reprints TWENTY-TWO, reordering Traverse Difficult Terrain from
+[3,2,3] to [2,3,3] for nothing. CHOOSE THE ASSIGNMENT FOR FLAVOUR when the
+cards are redrawn, and match what is already printed wherever it is free to.
+
+WHAT THE REPRINT DOES NOT TOUCH, checked rather than assumed:
+  * The ASSEMBLY BACKS, so the mission count is still 6-9.
+  * rules/aos.html, which states no element count anywhere.
+  * The TTS mod. Its five "four element" references are all the four element
+    MATS - the table row where the dice go, one per element TYPE - and not a
+    Program's element count. The mats stay at four.
+  * The CARD FORM. Three-element Programs already print: six of the eight
+    Routine cards are three-element, so nothing new has to be drawn.
+
+BUT IT BREAKS THE SHIPPED GAME, AND THAT SETS THE ORDER. aosship.py, 72,000
+games an arm:
+
+  rung       four (printed)   three (the cut)   published
+  Easy               66.98             74.39        66.3
+  Standard           49.29             67.26        49.8
+  Hard               37.69             56.64        38.2
+  Nobulous           23.93             42.18        24.3
+  mean|off|           3.23             16.87
+
+The control arm reproduces the published ladder within 0.7 of a point at
+every rung, so the other arm is trustworthy. THE CUT MAKES THE SHIPPED GAME
+EIGHTEEN POINTS EASIER at Standard, Hard and Nobulous alike, leaving Nobulous
+at 42 per cent - easier than Standard is today. The four-element cards are
+not an oversight the rework corrects; THEY ARE THE CALIBRATION OF THE GAME
+CURRENTLY IN THE BOX.
+
+SO THE REPRINT AND THE REWORK ARE ONE CHANGE, NOT TWO. The cut must not be
+written into generator/aos.py while rules/aos.html still describes stages,
+and nothing in generator/, tts/ or rules/aos.html was touched today.
+
+THE REPRINT MANIFEST - 21 cards, approved 2026-12-22
+========================================================================
+front/back Targets and the colour dots, printed against the cut.
+A card is listed as CHANGED when its element COUNT moves; a card
+whose count holds but whose Targets move is listed as RETARGETED.
+
+-- Routine -------------------------------------------------------------
+           Maintain Balance               [2, 3, 2]      -> [2, 3, 2]   
+           Lift a Heavy Object            [3, 2, 2]      -> [3, 2, 2]   
+           Climb an Incline               [2, 2, 3]      -> [2, 2, 3]   
+           Move at Speed                  [2, 3, 2]      -> [2, 3, 2]   
+           Navigate a Passage             [3, 2, 2]      -> [3, 2, 2]   
+           Cross Uneven Ground            [2, 2, 2, 2]   -> [2, 2, 2, 2]
+           Manipulate an Object           [2, 3, 2]      -> [2, 3, 2]   
+           Detect an Obstacle             [2, 2, 2, 3]   -> [2, 2, 2, 3]
+
+-- Specialized ---------------------------------------------------------
+  RETARGET Traverse Difficult Terrain     [3, 2, 3]      -> [2, 3, 3]   
+                                          back [3, 3, 3] -> [3, 3, 3]    dots ['purple', 'yellow'] -> ['purple', 'yellow']
+  CHANGED  Move Without Detection         [2, 3, 2, 2]   -> [3, 2, 3]   
+                                          back [3, 3, 2, 2] -> [4, 2, 3]    dots ['green', 'blue'] -> ['green', 'blue']
+           Track a Moving Subject         [3, 3, 2]      -> [3, 3, 2]   
+  CHANGED  Climb a Vertical Surface       [2, 3, 2, 3]   -> [2, 3, 3]   
+                                          back [2, 3, 2, 4] -> [3, 3, 3]    dots ['blue', 'green'] -> ['blue', 'green']
+           Clear an Obstacle              [3, 2, 3]      -> [3, 2, 3]   
+  CHANGED  Operate in Low Light           [3, 2, 3, 2]   -> [3, 3, 2]   
+                                          back [3, 2, 4, 2] -> [3, 4, 2]    dots ['green', 'blue'] -> ['green', 'blue']
+  CHANGED  Maintain a Pursuit             [2, 3, 3, 2]   -> [2, 3, 3]   
+                                          back [2, 4, 3, 2] -> [3, 3, 3]    dots ['yellow', 'purple'] -> ['yellow', 'purple']
+  CHANGED  Carry a Moving Load            [3, 2, 2, 3]   -> [3, 2, 3]   
+                                          back [3, 2, 3, 3] -> [4, 2, 3]    dots ['yellow', 'purple', 'blue', 'green'] -> ['yellow', 'purple', 'green']
+
+-- Unstable ------------------------------------------------------------
+  CHANGED  Navigate Without Guidance      [3, 2, 3, 2]   -> [2, 3, 4]   
+                                          back [4, 2, 3, 2] -> [3, 3, 4]    dots ['purple'] -> ['purple']
+  CHANGED  Evade Observation              [2, 3, 2, 3]   -> [2, 4, 3]   
+                                          back [2, 3, 2, 4] -> [2, 4, 4]    dots ['yellow'] -> ['yellow']
+  CHANGED  Overcome a Barrier             [3, 2, 3, 2]   -> [3, 2, 4]   
+                                          back [3, 2, 4, 2] -> [3, 3, 4]    dots ['blue'] -> ['blue']
+  CHANGED  Intercept a Moving Subject     [2, 3, 3, 2]   -> [3, 4, 2]   
+                                          back [2, 4, 3, 2] -> [3, 4, 3]    dots ['green'] -> ['green']
+  CHANGED  Maintain Control of a Load     [3, 2, 2, 3]   -> [4, 2, 3]   
+                                          back [4, 2, 2, 3] -> [5, 2, 3]    dots ['yellow'] -> ['yellow']
+  CHANGED  Adapt to Changing Terrain      [2, 3, 2, 3]   -> [4, 3, 2]   
+                                          back [2, 3, 2, 4] -> [4, 3, 3]    dots ['purple'] -> ['purple']
+  CHANGED  Execute a Complex Route        [3, 3, 2, 3]   -> [2, 3, 4]   
+                                          back [3, 4, 2, 3] -> [2, 4, 4]    dots ['green'] -> ['green']
+  CHANGED  Operate Autonomously           [3, 2, 3, 2]   -> [2, 4, 3]   
+                                          back [3, 3, 3, 2] -> [2, 4, 4]    dots ['blue'] -> ['blue']
+
+-- Volatile ------------------------------------------------------------
+  CHANGED  Operate Past Tolerance         [3, 3, 3, 2]   -> [2, 4, 5]   
+                                          back [4, 3, 3, 2] -> [3, 4, 5]    dots ['purple'] -> ['purple']
+  CHANGED  Arrest a Fall                  [3, 3, 2, 3]   -> [2, 5, 4]   
+                                          back [3, 3, 3, 3] -> [2, 6, 4]    dots ['blue'] -> ['blue']
+  CHANGED  Work Without Calibration       [3, 2, 3, 3]   -> [4, 2, 5]   
+                                          back [3, 3, 3, 3] -> [4, 2, 6]    dots ['green'] -> ['green']
+  CHANGED  Brace a Collapsing Frame       [2, 3, 3, 3]   -> [4, 5, 2]   
+                                          back [2, 3, 3, 4] -> [4, 5, 3]    dots ['yellow'] -> ['yellow']
+  CHANGED  Continue Through Damage        [3, 3, 2, 3]   -> [5, 2, 4]   
+                                          back [4, 3, 2, 3] -> [5, 2, 5]    dots ['purple'] -> ['purple']
+  CHANGED  Act on Incomplete Data         [3, 2, 3, 3]   -> [5, 4, 2]   
+                                          back [3, 2, 3, 4] -> [6, 4, 2]    dots ['blue'] -> ['blue']
+  CHANGED  Run at Full Extension          [3, 3, 3, 2]   -> [2, 4, 5]   
+                                          back [3, 4, 3, 2] -> [2, 5, 5]    dots ['green'] -> ['green']
+  CHANGED  Stop Without Warning           [2, 3, 3, 3]   -> [2, 5, 4]   
+                                          back [2, 3, 4, 3] -> [2, 5, 5]    dots ['yellow'] -> ['yellow']
+
+32 cards: 21 change element count, 1 retargeted, 10 untouched
+
+THE PERMUTATION ASSIGNMENT ABOVE IS ARBITRARY AND FREE.
+three_element_hard() assigns permutation i % 6 to card i. Every
+card in a class carries the same multiset, so the model cannot
+tell one assignment from another - which is the point of the cut.
+Choose the assignment for flavour when the cards are redrawn.
+
+THE FLOOR: what the reprint costs if the assignment is chosen well
+------------------------------------------------------------------------
+  Routine       not in the cut, 0 of 8
+  Specialized   multiset (2, 3, 3)  5 of 8 need reprinting
+                already right, keep as printed: Traverse Difficult Terrain, Track a Moving Subject, Clear an Obstacle
+  Unstable      multiset (2, 3, 4)  8 of 8 need reprinting
+  Volatile      multiset (2, 4, 5)  8 of 8 need reprinting
+
+  FLOOR 21 cards. The index assignment above reprints 22, so it
+  spends 1 card(s) for nothing: a card that already prints the
+  right three numbers should simply keep them.
