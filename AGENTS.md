@@ -193,6 +193,50 @@ that game 18 points easier at Standard, Hard and Nobulous alike, leaving
 Nobulous at 42% against a published 24.3. The reprint and the mission rework
 are ONE change.
 
+THE REWORKED FINALE IS PLAYABLE AS A DRAFT KIT, and it is deliberately
+NOT in the shipped registry. `generator/build_aosdraft.py` renders five
+`AoSD_*` decks - the mission deck, the standing threats, their damage chits,
+the payload track and the reference cards - which the shipped game has none
+of, plus `generator/out/AoSD_Kit_PnP.pdf` and `rules/AoS_FINALE_DRAFT_KIT.md`.
+It touches no shipped deck, rule or mix, so `rules/aos.html` still describes
+the stages finale its Program mix was calibrated for, and the gate above is
+untouched. The finale can be played with the cards in the box because it
+resolves the Assembly BACKS, which no part of the rework changes.
+
+DO NOT ADD IT TO `pack.py`'s `GAMES` to get one booklet. That makes
+`check_app_sync.py` require each deck in `catalog.json`, `CARD_MANIFEST.txt`
+AND `tts/decks.py` - and `catalog.json` is written by `build_catalog.py`
+into `playtest/dist/`, the frozen lab. Tried on 2026-12-23: it fails with
+"every deck pack.py prints is a deck that exists" and the only way through
+is to unfreeze the lab. The kit merges its own booklet with pypdf instead.
+These decks join `pack.GAMES` in the same change that rewrites
+`rules/aos.html`, not before.
+
+AND A CARD CAN RENDER AND STILL BE WRONG. `render_deck` returns how many
+faces it built, and on 2026-12-23 that was 3 while two of the three cards
+were broken: the turn sequence overflowed its card and the last four steps
+were simply gone, and the winning text overflowed onto the NEXT card and
+printed across the top of an unrelated face. `.card` is `position:absolute`
+with `overflow:hidden`, and WeasyPrint answers an overflow by PAGINATING it,
+not by clipping - so a card holding too much spills onto its neighbour. An
+unclosed `<div>` does the same thing from the other side: it nests the
+following cards inside an absolute box and they all collapse onto one page,
+which is how the Reference deck first rendered 1 face for 3 cards.
+`build_aosdraft.py`'s `verify()` renders the faces, reads the text back with
+`pdftotext` and asserts each card's own words reached its own page. Nothing
+else in the generator sees any of this. Its first version also had a "this
+token is on a page that did not ask for it" arm, which fired on honest
+shared vocabulary - "threats advance" is both a step of the turn and three
+words of Rapid Approach's prose - and was removed: overflow is caught anyway,
+because text that spills forward is MISSING from its own page.
+
+AND CONFIGURE BEFORE READING A NUMBER OFF THE MODEL. `aos.py`'s module-level
+`FINALE_*` are the SHIPPED stages game's defaults: `FINALE_TRACK` is 0 there,
+and the payload card first printed its START cell as the losing one because
+it read that straight. `aosdeck.configure()` sets the reworked cell and is
+idempotent, so a build script that prints the rework's numbers calls it and
+then asserts them.
+
 AND WHICH PERMUTATION GOES ON WHICH CARD IS NOT FREE, whatever this file said
 first. The Overheated back is the front with +1 on the RINGED element, so the
 Target under the colour dot decides what that face asks - worth ~9 points of
