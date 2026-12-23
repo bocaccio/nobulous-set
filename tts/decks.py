@@ -114,6 +114,34 @@ DECKS = [
     dict(key='AoS_ElementMats', count=4, w=4, h=1, back='CardBack_AoS_ElementMat',
 
          land=False, game='AoS', label='Element Mats', card='Element Mat'),
+    # ---- AoS finale draft kit --------------------------------------------
+    # THE REWORKED FINALE'S COMPONENTS, which the shipped game has none of:
+    # see rules/AoS_FINALE_DRAFT_KIT.md and generator/build_aosdraft.py.
+    # They sit in the AoS box and NOTHING IN lua.lua REACHES FOR THEM - the
+    # AoS setup button deals the shipped stages game, which is what
+    # rules/aos.html still describes and what the Program mix is calibrated
+    # for. A player who wants to try the rework takes these out by hand.
+    # game='AoS' is not a label of convenience: build_mod.py ships exactly
+    # four boxes, BAT/NAP/AoS/NRJ, and check_app_sync.py fails any deck
+    # whose game is not one of them, so a fifth game would be homeless.
+    dict(key='AoSD_Missions', count=8, w=8, h=1, back='CardBack_AoSD_Mission',
+         land=False, game='AoS', label='Draft Missions', card='Mission'),
+    # BOTH FACES ARE GAME FACES on these two, so back='unique'. A threat's
+    # fuse IS which way up it lies - Approaching on the front, Imminent on
+    # the back - and a damage chit reads 1 or 2 the same way. Dealing
+    # either of them face down would show a wrong state and hide nothing.
+    dict(key='AoSD_Threats', count=4, w=4, h=1, back='unique',
+         land=False, game='AoS', label='Draft Threats',
+         card='Standing Threat'),
+    dict(key='AoSD_Damage', count=3, w=3, h=1, back='unique',
+         land=False, game='AoS', label='Draft Threat Damage',
+         card='Threat Damage'),
+    dict(key='AoSD_Payload', count=1, w=1, h=1, back='CardBack_AoSD_Track',
+         land=True, game='AoS', label='Draft Payload Track',
+         card='Payload Track'),
+    dict(key='AoSD_Reference', count=5, w=5, h=1, back='CardBack_AoSD_Track',
+         land=True, game='AoS', label='Draft Reference',
+         card='Reference Card'),
     # ---- NRJ -------------------------------------------------------------
     dict(key='NRJ_BAT_Protocols', count=6, w=6, h=1, back='CardBack_NRJ_Protocol',
          land=False, game='NRJ', label='Experimental Protocols', card='Experimental Protocol'),

@@ -940,8 +940,16 @@ ASSIGN_SLOTS = 4
 --
 -- Named here so that "every deck a setup can reach" stays a real check
 -- rather than one that quietly stopped covering a deck.
+-- The five Draft* decks are the AoS FINALE DRAFT KIT. No setup deals
+-- them ON PURPOSE: the AoS button sets up the shipped stages game, which
+-- is what rules/aos.html describes and what the Program mix is calibrated
+-- for. Dealing the rework's components alongside it would put two
+-- different finales on one table. A player trying the rework takes them
+-- out of the AoS box by hand - rules/AoS_FINALE_DRAFT_KIT.md says how.
 IN_THE_BAG = { 'Final Exams', 'Prototyrant Systems (A / B)',
-               'Tyrant Attacks', 'Wake-Up' }
+               'Tyrant Attacks', 'Wake-Up',
+               'Draft Missions', 'Draft Threats', 'Draft Threat Damage',
+               'Draft Payload Track', 'Draft Reference' }
 
 -- The printed layout under the cards. One per game, each its own tile
 -- in its own bag, which is what lets them be different felts.
