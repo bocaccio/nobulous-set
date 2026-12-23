@@ -203,6 +203,30 @@ the stages finale its Program mix was calibrated for, and the gate above is
 untouched. The finale can be played with the cards in the box because it
 resolves the Assembly BACKS, which no part of the rework changes.
 
+AND IT HAS ITS OWN BUTTON ON THE TABLE - `startDraftFinale` in
+`tts/lua.lua`, beside `Start the Finale` and sharing `STATE.finale`, so
+only one ending can be started. IT SHIPPED FOR ONE DAY WITHOUT ONE, and
+what that cost is the lesson: the five decks were in the AoS box, every
+registry agreed, `check_app_sync.py` read 0 failures, and Jon pressed
+`Start the Finale` expecting the missions, got the stages finale it has
+always run, and reported it as NOTHING HAPPENING. Nothing was broken.
+The missing thing was an affordance, and no check in this repository
+looks for one - they all ask whether the owners agree about a component,
+never whether a player can reach it. A component that ships with no way
+to reach it reads as a broken component, and the report you get is a bug
+report. `tts/test_setup.py`'s `draft_finale_assertions` now asserts
+reachability as well as dealing, which is the only kind of check that
+would have caught it.
+
+THE PANEL'S FIT AND GAP ARE IN `tts/test_setup.py`, NOT `check_app_sync.py`,
+whatever the comment above `btnDiff` implies. `Panel.overflowing` and
+`Panel.overlaps` are the assertions; all `check_app_sync.py` does is
+assert that those two still exist in that file. So a panel button whose
+label outgrows its bubble fails only in a suite somebody RUNS - and that
+suite needs a rebuilt `NobulousSet.json`, which it refuses to run
+without. `Start the Draft Finale` is 22 glyphs in a bubble sized for 16,
+and it is the pair that goes first if either ever stops fitting.
+
 DO NOT ADD IT TO `pack.py`'s `GAMES` to get one booklet. That makes
 `check_app_sync.py` require each deck in `catalog.json`, `CARD_MANIFEST.txt`
 AND `tts/decks.py` - and `catalog.json` is written by `build_catalog.py`

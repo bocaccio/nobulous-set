@@ -1846,8 +1846,22 @@ def in_the_bag_assertions():
     # and the script never saw those chosen; dealing BOTH cards needs
     # no such guess, so check_app_sync's BY_HAND is down to the
     # Wake-Up alone.
-    want("four decks are declared as staying in the bag", bagged,
-         ["Final Exams", "Prototyrant Systems (A / B)",
+    #   AND NINE SINCE 2026-12-23, which is eight more than the four
+    # this list last counted: the five Draft* decks of the AoS finale
+    # draft kit joined IN_THE_BAG the day they were registered, and
+    # this list did not move with them. Same miss as the hero's, and
+    # it went unnoticed for a day because this suite was not run at
+    # all in the change that made it - check_app_sync.py and
+    # check_cards.py were, and neither reads IN_THE_BAG.
+    #   THEIR REASON IS NOT THE OTHERS'. The Final Exams and the pair
+    # are dealt by a finale button; the Wake-Up is handed over in
+    # words. These five are dealt by nothing at all, on purpose: the
+    # AoS button sets up the shipped stages game, and the rework's
+    # components alongside it would be two finales on one table.
+    want("nine decks are declared as staying in the bag", bagged,
+         ["Draft Missions", "Draft Payload Track", "Draft Reference",
+          "Draft Threat Damage", "Draft Threats",
+          "Final Exams", "Prototyrant Systems (A / B)",
           "Tyrant Attacks", "Wake-Up"])
     for which, tier in (("BAT", 0), ("BAT", 3), ("NAP", 0), ("NAP", 3),
                         ("AoS", 0), ("AoS", 3)):
@@ -1859,7 +1873,7 @@ def in_the_bag_assertions():
         still = sorted(n for n in bagged
                        for b in w.byguid.values() if b.bag
                        for k in b.kids if k.name == n)
-        want("%s t%d leaves all three in their boxes" % (which, tier),
+        want("%s t%d leaves every one of them in its box" % (which, tier),
              still, bagged)
 
 
@@ -3694,6 +3708,123 @@ def md5(path):
     return hashlib.md5(io.open(path, "rb").read()).hexdigest()[:8]
 
 
+def draft_finale_assertions():
+    """AoS's SECOND ending: the finale draft kit, dealt.
+
+    THE BUG THIS EXISTS FOR WAS NOT IN ANY CODE. The kit shipped on
+    2026-12-23 with no way to reach it - five decks in the AoS box and a
+    line in a markdown file - and what happened at the table was that
+    "Start the Finale" was pressed, correctly ran the SHIPPED stages
+    finale, and was reported as nothing happening. Every check in the
+    repository passed. So what is asserted here is reachability as much
+    as dealing: the button exists, only for AoS, only once a game is on
+    the table, and it is NOT the same button as the shipped one.
+
+    AND ONLY ONE ENDING PER TABLE. Both buttons set STATE.finale, so
+    starting either takes both off the panel. That is the whole of the
+    "two finales on one table" guard, and it is one flag - which is
+    exactly the kind of thing that works until somebody gives the
+    second button a flag of its own.
+    """
+    KIT = (("Draft Missions", "Mission", 8),
+           ("Draft Threats", "Standing Threat", 4),
+           ("Draft Threat Damage", "Threat Damage", 3),
+           ("Draft Payload Track", "Payload Track", 1),
+           ("Draft Reference", "Reference Card", 5))
+
+    def on_table(w, deckname, cardname):
+        n = 0
+        for o in w.table.values():
+            if o.name == deckname:
+                n += max(1, len(o.kids))
+            elif o.name == cardname or o.name.startswith(cardname + " "):
+                n += 1
+        return n
+
+    def drafted(pan):
+        return [b["label"] for b in pan.buttons if b["fn"] == "btnDraftFinale"]
+
+    def shipped(pan):
+        return [b["label"] for b in pan.buttons if b["fn"] == "btnFinale"]
+
+    # WHERE IT IS NOT. A bare table, the Imposter scenario, and the two
+    # games that have no draft kit - DRAFT_FINALE has one entry and the
+    # panel reads it, so a second game acquiring a button is a typo in
+    # that table and nothing else.
+    w, g = start("Standard", 0, Panel())
+    g.refreshPanel()
+    want("a bare table offers no draft finale", drafted(g.PANEL), [])
+    for game, setup in (("BAT", "setupBAT"), ("NAP", "setupNAP")):
+        w, g = start("Standard", 0, Panel())
+        getattr(g, setup)()
+        drain(w)
+        want("%s offers no draft finale" % game, drafted(g.PANEL), [])
+    w, g = start("Standard", 3, Panel())
+    g.setupImposter()
+    drain(w)
+    want("the Imposter scenario offers no draft finale",
+         drafted(g.PANEL), [])
+
+    # WHERE IT IS, and beside the shipped one rather than instead of it.
+    w, g = start("Standard", 0, Panel())
+    g.setupAoS()
+    drain(w)
+    want("AoS offers the draft finale once it is set up",
+         drafted(g.PANEL), ["Start the Draft Finale"])
+    want("...beside the shipped one, not instead of it",
+         shipped(g.PANEL), ["Start the Finale"])
+    # AND IN THE ROOM THERE IS. Asserted HERE rather than left to the
+    # sweep at the top of this file, because this is the one panel
+    # state with two buttons on one row and "Start the Draft Finale" is
+    # the longest label on the mat - 22 glyphs in a bubble sized for
+    # 16. If either ever stops fitting it is this pair that stops.
+    want("the two endings do not overlap", g.PANEL.overlaps(), [])
+    want("...and both labels fit their buttons", g.PANEL.overflowing(), [])
+
+    # PRESSING THE SHIPPED ONE TAKES THE DRAFT BUTTON TOO.
+    g.btnFinale()
+    drain(w)
+    want("the stages finale takes the draft button off as well",
+         drafted(g.PANEL) + shipped(g.PANEL), [])
+
+    # AND THE DEAL ITSELF.
+    w, g = start("Standard", 0, Panel())
+    g.setupAoS()
+    drain(w)
+    before = out_count(w, "Limitations") + out_count(w, "Limitation")
+    g.btnDraftFinale()
+    drain(w)
+    want("the draft finale takes both buttons off",
+         drafted(g.PANEL) + shipped(g.PANEL), [])
+    want("the draft finale prints nothing in red", w.errors[:2], [])
+    for deckname, cardname, n in KIT:
+        want("the draft finale deals %s" % deckname,
+             on_table(w, deckname, cardname), n)
+    # THE LIMITATION DECK STAYS, for finale_assertions' reason: this
+    # finale reveals one per run too (rules/aos_mission_draft.html).
+    want("...and leaves the Limitation deck out",
+         out_count(w, "Limitations") + out_count(w, "Limitation") > 0, True)
+    # THE ASSEMBLIES STAY. They are the three backs this finale
+    # resolves, which is why the kit needs no new Assembly cards.
+    want("...and leaves the Assembly offer alone",
+         sum(1 for o in w.table.values()
+             if o.name.startswith("Assembly ")), g.AOS_OFFER)
+
+    # WHICH WAY UP. The Mission deck is the only face-down thing the
+    # kit deals; the Threats and the Damage chits are back='unique', so
+    # their BACK is a game face - Imminent, and 2 - and a face-down
+    # stack would show a state the finale has not reached.
+    down = sorted(o.name for o in w.table.values()
+                  if o.is_face_down and (o.name.startswith("Draft ")
+                                         or o.name.startswith("Mission")
+                                         or o.name.startswith("Standing ")
+                                         or o.name.startswith("Threat Damage")
+                                         or o.name.startswith("Payload ")
+                                         or o.name.startswith("Reference ")))
+    want("only the Mission deck is dealt face down", down, ["Draft Missions"])
+
+
+
 def exam_pool_assertions():
     """The Final Exam pool, built from the Credits actually earned.
 
@@ -4997,6 +5128,7 @@ def main():
     markers_home_assertions()
     alt_view_assertions()
     finale_assertions()
+    draft_finale_assertions()
     exam_pool_assertions()
     covered_assertions()
     rules_assertions()

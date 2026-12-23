@@ -31,6 +31,11 @@ already printed. What the 24-card reprint buys is the difficulty of the
 From 20 Strong: the 17 unit dice, and a token of your own to mark the
 payload.
 
+In the TTS mod the five decks are in the **AoS box**, labelled `Draft
+Missions`, `Draft Threats`, `Draft Threat Damage`, `Draft Payload Track`
+and `Draft Reference`. No *setup* deals them, on purpose; the draft
+finale button does.
+
 ### Why a threat is a card with two faces and not a track
 
 Measured over 8,000 finale games: a standing threat's fuse reads 0 on
@@ -46,7 +51,22 @@ threat - so one double-sided chit per threat covers every state the game
 can show. At most 3 threats stand at once (3.5% of turns); the fourth
 threat card is margin.
 
+## At the table in Tabletop Simulator
+
+Set up AoS, then press **Start the Draft Finale** - the second button on
+the finale row, in the Mission cards' own colour. It clears the Program
+deck and both piles, deals the five decks, and says the turn in chat.
+Pressing it takes the shipped **Start the Finale** off the panel as well:
+you play one ending.
+
+It cannot do the two things the script cannot see - which three
+Assemblies you built, and how many elements their backs show - so turning
+the trio over and cutting the Mission deck to that number is still by
+hand, and the chat says so.
+
 ## Setting up a finale in two minutes
+
+(This is the by-hand version, and the one the printed kit needs.)
 
 You do not have to play a construction phase. Sampling what actually
 reaches the finale at Standard (`aosbench.entry_states`), the modal

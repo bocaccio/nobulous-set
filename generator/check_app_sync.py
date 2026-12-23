@@ -5885,20 +5885,24 @@ _dealt_by_finale = [d for d in _bagged
 # list is back to the one card nobody can deal: the Wake-Up's packet is
 # three deep, row 1 is full at Tier III, and TTS deck surgery at setup
 # is the least reliable thing in lua.lua.
-# AND THE FIVE DRAFT DECKS, for a different reason from the Wake-Up's.
-# The Wake-Up cannot be dealt; these must NOT be. They are the AoS FINALE
-# DRAFT KIT - the components of the reworked finale - and the AoS setup
-# button deals the SHIPPED stages finale, which is what rules/aos.html
-# describes and what the Program deck mix is calibrated for. Dealing both
-# would put two different finales on one table. So nothing reaches for
-# them, by design, and this entry is what makes that a recorded decision
-# rather than five decks somebody forgot to wire up. Every label begins
-# with "Draft" so a player opening the AoS box cannot mistake one for a
-# shipped component, and rules/AoS_FINALE_DRAFT_KIT.md is the setup.
-# THEY LEAVE THIS LIST the day the rework is adopted: at that point the
-# AoS setup deals them and they become an ordinary finale deal.
-BY_HAND = {"Wake-Up", "Draft Missions", "Draft Threats",
-           "Draft Threat Damage", "Draft Payload Track", "Draft Reference"}
+# THE FIVE DRAFT DECKS WERE IN HERE AND LEFT ON 2026-12-23, after one
+# day. They joined because nothing reached for them: the kit was handed
+# over in words, on the argument that the AoS setup deals the SHIPPED
+# stages finale and the rework's components alongside it would be two
+# finales on one table. That argument was about the SETUP and it still
+# holds - IN_THE_BAG in tts/lua.lua is where it lives. What it never
+# justified was leaving the player no button at all.
+#   WHAT THAT COST, exactly: Jon pressed "Start the Finale" on the AoS
+# panel expecting the missions and got the stages, and reported it as
+# nothing happening. The button was correct, the mod was correct, every
+# check here passed, and the one thing nobody had written was the
+# sentence saying which finale that button starts. A component that
+# ships with no way to reach it reads as a broken component.
+#   SO THE REWORK HAS ITS OWN BUTTON NOW - startDraftFinale, beside the
+# shipped one, sharing STATE.finale so only one ending can be started.
+# The five decks are an ordinary finale deal and _dealt_by_finale finds
+# them, which is why this list is back to the one card nobody can deal.
+BY_HAND = {"Wake-Up"}
 check("every deck that waits in a box is dealt by a finale or handed "
       "to the player in words",
       sorted(set(_bagged) - set(_dealt_by_finale) - BY_HAND) == [],
