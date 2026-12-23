@@ -1898,3 +1898,49 @@ question for a retention condition and it is not one clause isolated.
 
 NOTHING HERE PICKS A CONDITION. Four candidates and their prices are in
 rules/AoS_REWORK.md under "Can a player be asked for a clean finale?".
+ADOPTED: AT MOST ONE FAILED MISSION - 2026-12-22
+================================================
+
+Jon's call, off the grid in "THE CLEAN FINALE, MEASURED" above plus one more
+column. Settles prerequisite 4.
+
+  "Build it into your trio and complete the finale with at most one failed
+   mission."
+
+THE TWO-FAILURE COLUMN IS WHAT MADE THE CHOICE NARROW. aosclean.py now prints
+two%, and it equals finwin% in ALL FORTY ROWS, exactly. That is an identity
+and not a measurement: a finale is lost on the THIRD failed mission, so every
+finale completed already has at most two, and "at most two failed missions"
+is "complete the finale" with nothing added. The whole design space is
+therefore nought, one, or no condition at all.
+
+  the whole space, at Standard            seed 61   seed 211
+  no failed mission, shipped policy         11.95      13.54
+  no failed mission, no write-off           28.85      29.90
+  AT MOST ONE, shipped policy               53.43      56.30
+  AT MOST ONE, no write-off                 68.27      70.24
+  at most two - i.e. no condition           80.70      81.82
+  (what it replaces: one stage clean)       80.72      79.84
+
+TWO CANDIDATES WERE DROPPED WITH IT, and both remain available if the printed
+deck moves: "restore the quantifier" - name a single mission rather than the
+finale - keeps the old condition's shape but has nothing to name, because the
+rework does not tie missions to Assemblies; and keying it to the rework's own
+structures (the threat line, the payload track) is unmeasured and would stop
+the condition reading as a version of the old one at all.
+
+SOFTENING HALVES THE WRITE-OFF TENSION RATHER THAN REMOVING IT. 17 points of
+retention given up under the strict form, 14 under this one, because the
+player now has one failure to spend and the write-off policy spends 0.42-0.49
+of it on average. The card stays a decision.
+
+IT NAMES NO ASSEMBLY EFFECT, which the old wording did. Note that Erase the
+Audit Trail SURVIVES the rework as an Assembly back with an effect of its own
+- "remove an Overheat card from the Mission deck" - so what the old condition
+lost was its noun ("its stage"), not the card it named.
+
+NOTHING A PLAYER CAN READ HAS CHANGED. The wording is in
+rules/aos_mission_draft.html and rules/AoS_REWORK.md. rules/aos.html and
+rules/nrj.html still print the stage version, because the stages game is what
+is printed and the rework is still blocked on the other three prerequisites
+plus the four items in the draft's own open list.

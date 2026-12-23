@@ -2025,6 +2025,15 @@ every rung**, with composition carrying the rungs.
 
 ### 4. The Covert Sensor Array's retention condition
 
+> **SETTLED 2026-12-22: "build it into your trio and complete the finale with
+> at most one failed mission".** Jon's call off the measurement in "Can a
+> player be asked for a clean finale?" below. The strict form was six and a
+> half times harder than what it replaces; this one is the only other form
+> that is a condition at all. Recorded in the draft rulebook; `rules/aos.html`
+> and `rules/nrj.html` still carry the stage wording, because the stages game
+> is what is printed.
+
+
 Two sentences, both naming a structure the rework removes — `rules/nrj.html`
 ("build it and run **its stage** clean") and `rules/aos.html` ("run **its
 stage** — *Erase the Audit Trail* — with no failed element"). Stages cease
@@ -3317,22 +3326,52 @@ shipped game whose ladder is published: 68.0 / 50.7 / 39.9 / 25.8 and
 24.3 — within about a point at every rung, which is what says the harness is
 measuring the game and not something near it.
 
-### The decision, which is Jon's
+### The choice is narrower than four candidates, and one of them is not a condition
 
-Nothing here picks a condition. Four candidates, with what each would cost:
+Asked for the two-failure form as well, the grid settles the shape of the
+decision: **`two%` equals `finwin%` in all forty rows, exactly.** A finale is
+lost on the *third* failed mission, so every finale you complete already has
+at most two — "at most two failed missions" is *complete the finale* with
+nothing added, and that is an identity, not a measurement that happened to
+land. So the whole space is **nought, one, or no condition at all.**
 
-1. **No failed mission**, as drafted — about 12 in 100 as the game is
-   modelled, 29 if the player gives up the write-off. A badge, not a
-   retention condition.
-2. **At most one failed mission** — about 69. The only candidate that lands
-   near the 80 it replaces, and still eleven points under.
-3. **Restore the quantifier**: name a single mission rather than the finale.
-   This keeps the old condition's shape — one unit clean — but the rework
-   gives no way to say *which* mission is the Array's, since missions are not
-   tied to Assemblies.
-4. **Key it to the rework's own structures** instead of translating the old
-   sentence: the threat line or the payload track. Unmeasured, and it would
-   stop the condition reading as a reworded version of something else.
+| the whole design space, Standard | seed 61 | seed 211 |
+|---|---|---|
+| no failed mission, shipped policy | 11.95 | 13.54 |
+| no failed mission, no write-off | 28.85 | 29.90 |
+| **at most one, shipped policy** | **53.43** | **56.30** |
+| **at most one, no write-off** | **68.27** | **70.24** |
+| at most two — i.e. no condition | 80.70 | 81.82 |
+| *(what it replaces: one stage clean)* | *80.72* | *79.84* |
 
-Whatever replaces it must still not name an Assembly effect — the effects are
-drafts and one has already moved.
+### ADOPTED 2026-12-22: at most one failed mission
+
+**"Build it into your trio and complete the finale with at most one failed
+mission."** Jon's call off these figures. It settles prerequisite 4.
+
+It was the only remaining option that is a condition, and it is the one that
+lands nearest the 80 it replaces. Two candidates were considered and dropped
+with it: *restore the quantifier* — name a single mission rather than the
+finale — which keeps the old condition's shape but has nothing to name,
+because the rework does not tie missions to Assemblies; and *key it to the
+rework's own structures*, the threat line or the payload track, which is
+unmeasured and would stop the condition reading as a version of the old one
+at all. Both remain available if the printed deck moves.
+
+**Softening halves the write-off tension rather than removing it.** Every
+write-off is a failed mission. Under the strict form any write-off at all
+disqualifies, so the player gives up 17 points of retention by playing for
+the win; under the adopted form they have one to spend and the policy spends
+0.42–0.49 of it on average, so about half of finales qualify while still
+using it, and the gap is 14 points. The card stays a decision, and a softer
+one.
+
+**It names no Assembly effect**, which the old wording did — those nine
+effects are drafts and one has already moved. *Erase the Audit Trail* itself
+survives the rework as an Assembly back, so only the condition's noun was
+lost, not the card it named.
+
+**Nothing a player can read has changed.** The wording lives in
+`rules/aos_mission_draft.html`; `rules/aos.html` and `rules/nrj.html` still
+print "run its stage clean", because the stages game is what is printed and
+the rework is still blocked on four prerequisites.

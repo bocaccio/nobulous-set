@@ -1,3 +1,35 @@
+2026-12-22  AoS mission draft: the Covert Sensor Array's retention
+            condition settled - at most one failed mission
+  ADOPTED, Jon's call off the measurement: "build it into your trio and
+  complete the finale with at most one failed mission". This settles
+  prerequisite 4 of the rework, which had recorded that the condition
+  names a stage, that stages are gone, and that the nearest replacement
+  was unmeasured.
+  THE CHOICE WAS NARROWER THAN IT LOOKED. aosclean.py now prints the
+  two-failure form as well, and it equals the finale win rate in all
+  forty rows exactly - an identity, not a measurement, because a finale
+  is lost on the THIRD failed mission, so every finale you complete
+  already has at most two. "At most two" is "complete the finale" with
+  nothing added. The whole space is nought, one, or no condition at all.
+  At Standard, on two seeds: no failed mission reads 12 and 14 as the
+  game is modelled (29 and 30 without the deliberate write-off); at most
+  one reads 53 and 56 (68 and 70 without it); at most two reads 81 and
+  82, which is the finale win rate itself. What it replaces - one stage
+  clean - read 81 and 80.
+  Softening halves the write-off tension rather than removing it: 17
+  points of retention given up under the strict form, 14 under this one,
+  because the player now has one failure to spend and the write-off
+  policy spends about half of it.
+  Two candidates were dropped with it and both stay available: naming a
+  single mission (nothing to name - missions are not tied to Assemblies)
+  and keying it to the threat line or payload track (unmeasured).
+  NOTHING A PLAYER CAN READ HAS CHANGED. rules/aos.html and
+  rules/nrj.html still print the stage wording, because the stages game
+  is what is printed and the rework is still blocked. The new wording is
+  in the draft rulebook and rules/AoS_REWORK.md only. No card, rule,
+  target or mix changed; the generators, the mod and the frozen lab are
+  untouched.
+
 2026-12-22  AoS mission draft: the clean finale measured, and it is a
             different kind of condition
   The Covert Sensor Array is retained on "run its stage clean" and the
