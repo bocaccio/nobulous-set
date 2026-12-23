@@ -3494,3 +3494,84 @@ reason this was found.** A check written in a different idiom from the code
 it guards is not redundancy — here it was the whole signal. Nothing else
 compares the two, every local invariant held, and `check_app_sync.py` and
 `coverage.py` passed throughout.
+
+## Three elements or four, and is the reprint avoidable? — 2026-12-22
+
+The draft's open list: *"Three-element Unstable and Volatile are not
+printed."* `simulation/aoselem.py` is the reproducer, `aoselem.txt` the
+output: 76,800 games, four arms, two seeds.
+
+**There was a cheaper candidate and nobody had measured it.**
+`three_element_hard()`'s docstring says the cut was Jon's call *"against the
+alternative of loosening the install bar on the Overheated face"*, and
+`INSTALL_BARS`' own comment calls `("clean", "nocat")` **the rewrite**, keeping
+`("clean", "clean")` only *"so the cost of that cliff can be measured rather
+than asserted"*. The harnesses run `("clean", "clean")`. The two are
+**substitutes** for one deficiency — a clean bar multiplying over elements —
+and the looser bar costs nothing to print.
+
+| arm | Easy | Standard | Hard | Nobulous | mean \|off\| | shape |
+|---|---|---|---|---|---|---|
+| **3-clean** (incumbent) | 70.25 | 49.46 | 37.58 | 18.67 | **1.11** | 2.55 |
+| | 69.12 | 50.79 | 37.50 | 19.42 | **1.90** | 6.38 |
+| **4-nocat** (no reprint) | 62.21 | 22.96 | 17.71 | 4.62 | 16.38 | 28.42 |
+| | 64.17 | 21.92 | 17.42 | 5.75 | 15.94 | 33.58 |
+| **4-clean** (as printed) | 57.29 | 7.96 | 5.71 | 0.25 | 25.45 | 49.12 |
+| | 58.46 | 8.04 | 5.88 | 0.46 | 25.04 | 50.33 |
+| **3-nocat** (both) | 70.33 | 51.46 | 40.62 | 23.92 | 3.67 | 6.88 |
+| | 69.17 | 52.17 | 40.08 | 26.21 | 4.57 | 10.71 |
+| *house peg* | *71.0* | *48.1* | *36.2* | *17.7* | *bar 2.1* | |
+
+### The cards as printed cannot run this finale at all
+
+`4-clean` puts Standard at **8** against a peg of 48 and Nobulous at a
+**quarter of one per cent** — and only 0.46% of Nobulous games *reach* the
+finale, so every mission card, threat and payload rule of the past week would
+never be seen. That is the control, and it is why something had to change.
+
+### The looser bar is the largest single dial in the game, and still not enough
+
+Dropping the Overheated face from `clean` to `nocat` is worth about **fifteen
+points** at Standard (7.96 → 22.96). It needs forty. It leaves the row 24–25
+points low, and the **shape** error at 28–34 against the incumbent's 2.5–6.4 —
+so four elements is wrong in spacing as well as level, and composition cannot
+recover a shape error.
+
+### And the two do not stack — they substitute
+
+`3-nocat` **overshoots**: +3.36 to +4.07 at Standard and +6.22 to +8.51 at
+Nobulous, for a worse \|off\| than the cut alone. Pick one. The cut is the one
+that lands.
+
+**So the open item is not "which fix" — it is whether to pay for the reprint,
+and nothing cheaper exists.**
+
+### What the reprint actually is: 21 cards, and not divisible
+
+Counted rather than assumed: Unstable 8 and Volatile 8 go from four elements
+to three, and **five of the eight Specialized** do too (printed
+3/4/3/4/3/4/4/4), with its dots truncated into three slots. **The draft's open
+item named only two of the three classes.** It is not divisible either —
+calling `three_element_hard` without `three_element_spec` makes Specialized
+the hardest class in the set, which is the inversion the cut exists to fix.
+
+**The Assembly backs are untouched by either cut**, so the mission count is
+still 6–9 and none of the finale work of the past week depends on this. I had
+said it changed the mission count; it does not.
+
+### And the sync check does not say so, whatever the draft claimed
+
+The draft said *"this page and the cards are describing different games, and
+the sync check says so."* **It does not.** `check_app_sync.py` walks
+`simulation/aos.py` as an **AST**, so it compares the generator against
+`aos.py`'s *import-time* tables — which still print four elements and
+therefore agree, at 0 failures. The three-element game exists only as a
+runtime mutation applied by `three_element_hard()` and
+`three_element_spec()`, and **a source walk cannot see a runtime mutation.**
+Nothing in the repository compares the configured rework against the cards.
+The draft now says so instead.
+
+**Harness check:** the `3-clean` arm reproduces the incumbent placement at
+\|off\| 1.11 and 1.90, against the 1.10 recorded when the cut was adopted — so
+the four-element arms were measured by a harness that gets the known cell
+right.

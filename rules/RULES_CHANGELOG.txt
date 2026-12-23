@@ -1,3 +1,41 @@
+2026-12-22  AoS mission draft: the three-element reprint is load-bearing,
+            and there is no rules-only alternative
+  MEASURED, 76,800 games (simulation/aoselem.py, aoselem.txt). The draft
+  assumes three-element Programs; the generator prints four. There was a
+  cheaper candidate nobody had measured: this finale asks a Program to run
+  CLEAN to install, the strict bar is what multiplies over elements, and
+  loosening it on the Overheated face alone costs nothing to print. The
+  model's own comments call that bar "the rewrite" and keep the strict one
+  only to measure the cliff.
+  THE CARDS AS PRINTED CANNOT RUN THIS FINALE. Standard reads 8 against a
+  target of 48, Nobulous a quarter of one per cent, and under one game in
+  two hundred at Nobulous even reaches the finale - so every mission card,
+  threat and payload rule of the past week would never be seen.
+  THE LOOSER BAR IS THE LARGEST SINGLE DIAL IN THE GAME AND STILL NOT
+  ENOUGH: about fifteen points at Standard where forty are needed, and it
+  leaves the spacing between rungs wrong as well as the level, which
+  composition cannot repair. Doing both overshoots - they are substitutes,
+  not complements - so the three-element cut alone is the only arm that
+  lands, at |off| 1.11 and 1.90 against a bar of 2.1.
+  SO THE OPEN QUESTION IS WHETHER TO PAY FOR THE REPRINT. Nothing cheaper
+  exists.
+  AND THE REPRINT IS 21 CARDS, NOT 16, ACROSS THREE CLASSES. Unstable 8,
+  Volatile 8, and five of the eight Specialized, whose dots are truncated
+  with it. The draft named only two of the three classes; it now names
+  three. It is not divisible either - cutting the first two without
+  Specialized makes Specialized the hardest class in the set, the
+  inversion the cut exists to fix. The Assembly backs are untouched, so
+  the mission count is unaffected and the finale work of the past week
+  does not depend on this.
+  AND THE SYNC CHECK DOES NOT SAY SO, which this draft claimed. That check
+  walks the model as source, so it compares the generator against the
+  four-element tables the model still declares and passes. The
+  three-element game exists only while the model runs. Nothing compares
+  the game the draft describes against the cards. The draft now says that
+  instead of the opposite.
+  No card, rule, target or mix changed. rules/aos.html, rules/nrj.html,
+  the generators, the mod and the frozen lab are untouched.
+
 2026-12-22  AoS mission draft: the ninth mission settled - shuffle the
             discards and keep dealing
   ADOPTED, Jon's call: "if the Mission deck runs out, shuffle the discards

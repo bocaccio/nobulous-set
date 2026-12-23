@@ -1,0 +1,168 @@
+THREE ELEMENTS OR FOUR - AND IS THE REPRINT AVOIDABLE?  2026-12-22
+=================================================================
+Reproducer: aoselem.py <arm> 400 <seed>, arms 3-clean/4-nocat/4-clean/
+3-nocat, seeds 61 and 211.  9,600 games an arm a seed.  76,800 in all.
+
+THE QUESTION.  The draft assumes Unstable and Volatile Programs carry THREE
+elements with their difficulty in the Targets; generator/aos.py prints FOUR.
+three_element_hard()'s docstring says the cut was Jon's call "against the
+alternative of loosening the install bar on the Overheated face", and
+INSTALL_BARS' own comment calls ("clean", "nocat") THE REWRITE while keeping
+("clean", "clean") only "so the cost of that cliff can be measured rather
+than asserted".  The harnesses run ("clean", "clean").  So the two are
+SUBSTITUTES for one deficiency - a clean bar multiplying over elements - and
+the open question is which one the set pays for.  The looser bar costs
+nothing to print.  IT HAD NEVER BEEN MEASURED.
+
+THE ANSWER: THE REPRINT IS LOAD-BEARING AND THERE IS NO RULES-ONLY OPTION.
+
+  arm        Easy   Standard   Hard   Nobulous   mean|off|   shape
+  3-clean   70.25      49.46  37.58      18.67        1.11    2.55   <- incumbent
+            69.12      50.79  37.50      19.42        1.90    6.38
+  4-nocat   62.21      22.96  17.71       4.62       16.38   28.42
+            64.17      21.92  17.42       5.75       15.94   33.58
+  4-clean   57.29       7.96   5.71       0.25       25.45   49.12   <- the cards as they stand
+            58.46       8.04   5.88       0.46       25.04   50.33
+  3-nocat   70.33      51.46  40.62      23.92        3.67    6.88   <- both fixes
+            69.17      52.17  40.08      26.21        4.57   10.71
+
+  house peg 71.0       48.1   36.2       17.7         bar 2.1
+
+THE CARDS AS PRINTED CANNOT RUN THIS FINALE AT ALL.  4-clean puts Standard at
+8 against a peg of 48 and Nobulous at a quarter of one per cent - and only
+0.46 per cent of Nobulous games REACH the finale, so every mission card,
+threat and payload rule of the past week would never be seen.  That is the
+control, and it is why something had to change.
+
+THE LOOSER BAR IS THE BIGGEST SINGLE DIAL IN THIS PROJECT AND IT IS STILL NOT
+ENOUGH.  Dropping the Overheated face from "clean" to "nocat" is worth about
+FIFTEEN POINTS at Standard (7.96 -> 22.96).  It needs forty.  It leaves the
+row 24-25 points low and the SHAPE error at 28-34 against the incumbent's
+2.5-6.4, so four elements is wrong in shape as well as level and composition
+cannot recover it.
+
+AND THE TWO FIXES DO NOT STACK, they substitute: 3-nocat OVERSHOOTS, at +3.36
+to +4.07 on Standard and +6.22 to +8.51 on Nobulous, for a worse |off| than
+the cut alone.  Pick one.  The cut is the one that lands.
+
+SO THE OPEN ITEM IS NOT "WHICH FIX" - IT IS WHETHER TO PAY FOR THE REPRINT,
+and nothing cheaper exists.
+
+WHAT THE REPRINT ACTUALLY IS, counted rather than assumed: TWENTY-ONE Program
+cards, not sixteen.  Unstable 8 and Volatile 8 go from four elements to
+three; five of the eight Specialized do too (printed 3/4/3/4/3/4/4/4), and
+Specialized's dots are truncated into three slots with it.  The draft's open
+item names only two of the three classes.  Calling three_element_hard without
+three_element_spec inverts the class order, so Specialized is not optional.
+
+  * THE ASSEMBLY BACKS ARE UNTOUCHED by either cut, so the mission count is
+    still 6-9 and none of the finale work of the past week depends on this.
+
+AND THE SYNC CHECK DOES NOT SAY SO, whatever the draft claims.
+check_app_sync.py walks simulation/aos.py as an AST, so it compares the
+generator against aos.py's IMPORT-TIME tables - which still print four
+elements and therefore agree, 0 failures.  The three-element game exists only
+as a runtime mutation applied by three_element_hard() and
+three_element_spec(), and a source walk cannot see a runtime mutation.
+NOTHING IN THE REPOSITORY COMPARES THE CONFIGURED REWORK AGAINST THE CARDS.
+
+HARNESS CHECK: the 3-clean arm reproduces the incumbent placement, |off| 1.11
+and 1.90 against the 1.10 recorded when the cut was adopted, so the four-
+element arms are being measured by a harness that gets the known cell right.
+
+ARM 3-clean  elements=3  bars=('clean', 'clean')  games=400/tech/rung  seed=61
+  element counts: Routine [3, 4]  Specialized [3]  Unstable [3]  Volatile [3]
+rung          win%  finales   finwin%  reached%
+Easy         70.25     2053     82.12     85.54
+Standard     49.46     1456     81.52     60.67
+Hard         37.58     1097     82.22     45.71
+Nobulous     18.67      556     80.58     23.17
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-0.75', '+1.36', '+1.38', '+0.97')
+mean|off| 1.11   shape 2.55   Standard in band
+DONE 3-clean
+
+ARM 3-clean  elements=3  bars=('clean', 'clean')  games=400/tech/rung  seed=211
+  element counts: Routine [3, 4]  Specialized [3]  Unstable [3]  Volatile [3]
+rung          win%  finales   finwin%  reached%
+Easy         69.12     1998     83.03     83.25
+Standard     50.79     1486     82.03     61.92
+Hard         37.50     1116     80.65     46.50
+Nobulous     19.42      587     79.39     24.46
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-1.88', '+2.69', '+1.30', '+1.72')
+mean|off| 1.90   shape 6.38   Standard in band
+DONE 3-clean
+
+ARM 4-nocat  elements=4  bars=('clean', 'nocat')  games=400/tech/rung  seed=61
+  element counts: Routine [3, 4]  Specialized [3, 4]  Unstable [4]  Volatile [4]
+rung          win%  finales   finwin%  reached%
+Easy         62.21     1870     79.84     77.92
+Standard     22.96      700     78.71     29.17
+Hard         17.71      561     75.76     23.38
+Nobulous      4.62      152     73.03      6.33
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-8.79', '-25.14', '-18.49', '-13.07')
+mean|off| 16.38   shape 28.42   Standard 24.0 below
+DONE 4-nocat
+
+ARM 4-nocat  elements=4  bars=('clean', 'nocat')  games=400/tech/rung  seed=211
+  element counts: Routine [3, 4]  Specialized [3, 4]  Unstable [4]  Volatile [4]
+rung          win%  finales   finwin%  reached%
+Easy         64.17     1881     81.87     78.38
+Standard     21.92      697     75.47     29.04
+Hard         17.42      529     79.02     22.04
+Nobulous      5.75      191     72.25      7.96
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-6.83', '-26.18', '-18.78', '-11.95')
+mean|off| 15.94   shape 33.58   Standard 25.1 below
+DONE 4-nocat
+
+ARM 4-clean  elements=4  bars=('clean', 'clean')  games=400/tech/rung  seed=61
+  element counts: Routine [3, 4]  Specialized [3, 4]  Unstable [4]  Volatile [4]
+rung          win%  finales   finwin%  reached%
+Easy         57.29     1681     81.80     70.04
+Standard      7.96      226     84.51      9.42
+Hard          5.71      168     81.55      7.00
+Nobulous      0.25       11     54.55      0.46
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-13.71', '-40.14', '-30.49', '-17.45')
+mean|off| 25.45   shape 49.12   Standard 39.0 below
+DONE 4-clean
+
+ARM 4-clean  elements=4  bars=('clean', 'clean')  games=400/tech/rung  seed=211
+  element counts: Routine [3, 4]  Specialized [3, 4]  Unstable [4]  Volatile [4]
+rung          win%  finales   finwin%  reached%
+Easy         58.46     1698     82.63     70.75
+Standard      8.04      240     80.42     10.00
+Hard          5.88      159     88.68      6.62
+Nobulous      0.46       13     84.62      0.54
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-12.54', '-40.06', '-30.33', '-17.24')
+mean|off| 25.04   shape 50.33   Standard 39.0 below
+DONE 4-clean
+
+ARM 3-nocat  elements=3  bars=('clean', 'nocat')  games=400/tech/rung  seed=61
+  element counts: Routine [3, 4]  Specialized [3]  Unstable [3]  Volatile [3]
+rung          win%  finales   finwin%  reached%
+Easy         70.33     2091     80.73     87.12
+Standard     51.46     1575     78.41     65.62
+Hard         40.62     1257     77.57     52.38
+Nobulous     23.92      794     72.29     33.08
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-0.67', '+3.36', '+4.42', '+6.22')
+mean|off| 3.67   shape 6.88   Standard in band
+DONE 3-nocat
+
+ARM 3-nocat  elements=3  bars=('clean', 'nocat')  games=400/tech/rung  seed=211
+  element counts: Routine [3, 4]  Specialized [3]  Unstable [3]  Volatile [3]
+rung          win%  finales   finwin%  reached%
+Easy         69.17     2037     81.49     84.88
+Standard     52.17     1593     78.59     66.38
+Hard         40.08     1272     75.63     53.00
+Nobulous     26.21      835     75.33     34.79
+house   (71.0, 48.1, 36.2, 17.7)
+off     ('-1.83', '+4.07', '+3.88', '+8.51')
+mean|off| 4.57   shape 10.71   Standard in band
+DONE 3-nocat
+
