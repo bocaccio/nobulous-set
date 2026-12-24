@@ -113,15 +113,19 @@ mind, not a checklist:
   They balance; they were not jointly designed.
 - **The payload marker** is any token. A proper component has not been
   designed.
-- **There is no Overheat card, and no substitute works.** The Overheat
-  count is the only thing construction hands the ending, and the kit
-  prints no card for it. A Program card turned to its Overheated face
-  cannot serve: its other face is Regulated, not the Mission back, so it
-  is visible in a face-down deck and the mechanic is entirely *when* it
-  surfaces. The book now says to play with none, which is cheap - 0.35 /
-  0.77 / 1.21 / 1.63 cards a finale across the four rungs, with 62-87% of
-  finales carrying none even before this - but it means the one link
-  between construction and the ending is untested at the table.
+- **Six Overheat cards is a cap, and the cap is not measured.** They are
+  printed now, inside `AoSD_Missions` and on the Mission back, because
+  the mechanic is entirely *when* one surfaces and a card you can pick
+  out of a face-down deck tells you every rise before it lands. (A
+  Program card turned to its Overheated face cannot serve: its other
+  face is Regulated, not the Mission back.) What a game earns is NOT
+  capped - `OVERHEAT_SUPPLY = -1` under `aosdeck.configure()`, and over
+  1500 games a rung the worst finale carried 14 at Standard and 26 at
+  Hard. Six covers 97.2 / 94.1 / 89.3% of Standard / Hard / Nobulous
+  finales, and the mean is only 0.35 / 0.77 / 1.21 / 1.63, so the cap
+  binds in about the heaviest tenth - which are precisely the games
+  where a bad construction phase is supposed to make a hard ending.
+  Capping there may be exactly backwards, and nothing has measured it.
 - **The dice pool is not a resource in the finale.** Bite 1 a threat
   activation against Recover 2 a turn, with 0.81 activations in a whole
   finale, leaves a low-water mark of 16.01 of 17; recovery 2 and recovery

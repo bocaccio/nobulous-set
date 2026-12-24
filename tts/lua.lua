@@ -4843,6 +4843,22 @@ function startDraftFinale()
     missions = deckOut('Draft Missions', {aosCol(AOS_PROGRAMS), 3, AOS_ROW1},
                        FACEDOWN)
     if missions then
+      -- THE SIX OVERHEAT CARDS GO STRAIGHT HOME, and that is the right
+      -- DEFAULT rather than a tidy-up: how many a game earns is a count
+      -- construction hands over, the script cannot see it, and a cold
+      -- start uses NONE. Measured over 1500 games a rung, 78 / 69 / 63%
+      -- of Standard / Hard / Nobulous finales carry none at all, so the
+      -- deck this leaves on the table is the state most finales want and
+      -- the chat says how to take the others back out.
+      --
+      -- BY NAME, OUT OF DRAFT_OVERHEAT, which build_mod.py writes from
+      -- AoSD_Missions' own `names`. A loop to a typed 6 here would be a
+      -- second owner of that list; this one cannot count wrong.
+      --
+      -- BEFORE THE SHUFFLE, which is only tidiness - dropCard finds a
+      -- card wherever it lies - but a shuffle of 14 followed by taking
+      -- six out reads as a shuffle that did not happen.
+      for _, n in ipairs(DRAFT_OVERHEAT) do dropCard(missions, n) end
       missions.shuffle()
     else
       say('No Draft Missions in the AoS box. This save was built before' ..
@@ -4896,6 +4912,11 @@ function startDraftFinale()
         ' the three -- 6 to 9, 7 is typical -- and CUT THE MISSION DECK' ..
         ' TO THAT MANY, face down, without looking. If the trio asks' ..
         ' for 9, shuffle the discards back for the ninth.' ..
+        '\n\nThe six OVERHEAT cards are back in the AoS box, which is' ..
+        ' what a cold start wants. If you played a construction phase,' ..
+        ' take ONE out for each Program you overheated -- to a maximum' ..
+        ' of six -- and shuffle them into the Mission deck before you' ..
+        ' cut it. They are the same back as a mission on purpose.' ..
         '\n\nTake all 17 dice as your pool. Payload marker on START,' ..
         ' no threats standing, no failed missions. Health is whatever' ..
         ' you arrived with -- use 2 -- and it cannot fall during this' ..

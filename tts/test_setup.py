@@ -3833,6 +3833,29 @@ def draft_finale_assertions():
     for deckname, cardname, n in KIT:
         want("the draft finale deals %s" % deckname,
              on_table(w, deckname, cardname), n)
+    # THE SIX OVERHEAT CARDS ARE NOT ON THE TABLE. They ride inside
+    # AoSD_Missions and carry CardBack_AoSD_Mission precisely so they
+    # cannot be told from a mission face down - which is also why the
+    # script has to take them out: how many a game earned is a count
+    # construction hands over, startDraftFinale cannot see it, and the
+    # overwhelming majority of finales earn none. So the deal leaves the
+    # state most finales want, and the chat says how to take them back.
+    #
+    # BY NAME, which is the half that would rot quietly. build_mod.py
+    # nicknames a deck's cards positionally unless the deck names them,
+    # so an Overheat card was 'Mission 9' until AoSD_Missions grew a
+    # `names` list - and dropCard reaches for them BY NICKNAME, so a
+    # positional name would have left all fourteen on the table with
+    # nothing to say so.
+    want("the Mission deck is dealt without its Overheat cards",
+         sorted(k.name for o in w.table.values()
+                if o.name == "Draft Missions" for k in o.kids),
+         ["Mission %d" % k for k in range(1, 9)])
+    want("...and all six of them went home to a box",
+         sorted(k.name for b in w.byguid.values() if b.bag
+                for k in b.kids if k.name.startswith("Overheat ")),
+         ["Overheat %d" % k for k in range(1, 7)])
+
     # THE LIMITATION DECK STAYS, for finale_assertions' reason: this
     # finale reveals one per run too (rules/aos_mission_draft.html).
     want("...and leaves the Limitation deck out",

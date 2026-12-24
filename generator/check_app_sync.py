@@ -6693,6 +6693,51 @@ check("...and rulesWanted is what the panel and the book's button read",
 check("...and every name it uses is a book that is really there",
       sorted(_want.values()) == sorted(_books),
       "script %r vs save %r" % (sorted(_want.values()), sorted(_books)))
+
+# THE OVERHEAT CARDS, which are IN the Mission deck and not a deck of
+# their own. Their whole mechanic is that a face-down Mission deck gives
+# nothing away, so they have to share CardBack_AoSD_Mission - and the only
+# way to be certain of that is for them to be the same sheet. That makes
+# AoSD_Missions a deck of two kinds, which is why it names its own cards:
+# build_mod.py's positional default calls an Overheat card 'Mission 9',
+# and startDraftFinale takes them out of the deal BY NICKNAME.
+#
+# THREE OWNERS, as usual. decks.py says the names, build_mod.py writes
+# DRAFT_OVERHEAT out of them, and lua.lua iterates that. A count typed in
+# any of the three would be the RULES_NICK tuple again - a second owner of
+# a list, failing by doing less and saying nothing at all.
+#
+# decks.py IS IMPORTED rather than walked. It renders nothing and imports
+# nothing, which is the only reason the ban at the top of this file does
+# not reach it; every build_*.py still goes through py_tables.
+sys.path.insert(0, os.path.join(ROOT, "tts"))
+import decks as _ttsdecks
+_md = [d for d in _ttsdecks.DECKS if d["key"] == "AoSD_Missions"]
+_mnames = list(_md[0].get("names") or ()) if _md else []
+_ohs = [n for n in _mnames if n.startswith("Overheat")]
+check("the Overheat cards ride in the Mission deck, not a deck of their own",
+      len(_md) == 1 and _md[0]["count"] == len(_mnames) == 14
+      and len(_ohs) == 6
+      and _md[0]["back"] == "CardBack_AoSD_Mission",
+      "AoSD_Missions %r" % (_md,))
+check("...and the generator renders that many faces onto that sheet",
+      "8 + OVERHEATS" in text("generator/build_aosdraft.py")
+      and py_tables("generator/build_aosdraft.py").get("OVERHEATS") == len(_ohs),
+      "OVERHEATS %r vs decks.py %r"
+      % (py_tables("generator/build_aosdraft.py").get("OVERHEATS"), len(_ohs)))
+_dohs = re.search(r"DRAFT_OVERHEAT = \{([^}]*)\}", _sv["LuaScript"])
+check("...and the mod publishes every one of their names",
+      bool(_dohs) and bool(_ohs)
+      and sorted(re.findall(r"'([^']+)'", _dohs.group(1))) == sorted(_ohs),
+      "DRAFT_OVERHEAT %r vs decks.py %r"
+      % (_dohs.group(1) if _dohs else None, _ohs))
+check("...and the draft finale takes them out by that list, not by a count",
+      "for _, n in ipairs(DRAFT_OVERHEAT) do dropCard(missions, n) end"
+      in _sv["LuaScript"])
+check("...and they have a box to go home to, which putHome needs by base name",
+      all(_hmap.get(n.rsplit(" ", 1)[0]) == "AoS" for n in _ohs) and bool(_ohs),
+      "HOME %r" % ({n.rsplit(" ", 1)[0]: _hmap.get(n.rsplit(" ", 1)[0])
+                    for n in _ohs},))
 # THE CARRY-FORWARD BAG, and the two things about it that matter.
 #
 # Jon asked for somewhere to keep the cards he is carrying into the next

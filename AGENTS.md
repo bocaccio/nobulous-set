@@ -215,22 +215,42 @@ nobody can play reads as a broken component however correct it is.
 `rules/AoS_FINALE_DRAFT_KIT.md` is the argument and what is open; the book
 is the procedure, and setup and the turn live in ONE of them.
 
-AND THE KIT STILL HAS NO OVERHEAT CARD, which is the reachability family
-one step further out again. The Overheat count is the ONLY thing the finale
-knows about how construction went - `self.overheat_cards` shuffled into the
-mission deck, +1 to the next Target capped at +2 - and every owner agrees
-about it: the model counts it, `build_aosdraft.py`'s turn card prints the
-rule, the book describes it. THERE IS NO CARD. The book told players to use
-a Program card turned to its Overheated face, and that CANNOT WORK: a
-Program card's other face is Regulated, not `CardBack_AoSD_Mission`, so it
-is plainly visible in a face-down deck and the whole mechanic is WHEN it
-surfaces. Nothing you can mark or set aside randomises that without a
-matching back. Corrected 2026-12-24 to "play with none", which costs little
-- measured at 0.35 / 0.77 / 1.21 / 1.63 Overheat cards a finale across the
-four rungs, 62-87% of finales carrying none - but the component is still
-missing. No button, no rulebook, a rulebook with no name, and now a rule
-with no card: every owner agreeing is not the same as a player being able
-to play it.
+AND THE OVERHEAT CARDS ARE IN THE MISSION DECK, not a deck of their own.
+The Overheat count is the only thing the finale knows about how
+construction went - `self.overheat_cards`, +1 to the next Target capped at
++2 - and for its first days every owner printed the rule and NO CARD
+EXISTED. The book told players to use a Program card turned to its
+Overheated face, which cannot work: a Program card's other face is
+Regulated, not `CardBack_AoSD_Mission`, so it is plainly visible in a
+face-down deck and the whole mechanic is WHEN one surfaces. Six are
+printed since 2026-12-24, rendered into `AoSD_Missions` AFTER the eight
+missions, so the sheet is one deck with one back.
+
+SIX IS A CAP AND THEREFORE A RULE. What a game earns is unbounded
+(`OVERHEAT_SUPPLY = -1`); measured over 1500 games a rung, the worst
+finale carried 14 at Standard and 26 at Hard, against means of 0.35 /
+0.77 / 1.21 / 1.63 and 62-87% of finales carrying none. Six covers 97.2 /
+94.1 / 89.3%. "One per Overheated Program, to a maximum of six" binds in
+about the heaviest tenth of games - which are the games where a bad
+construction phase is meant to make a hard ending, so the cap may be
+exactly backwards. Nothing has measured it.
+
+AND A DECK OF TWO KINDS NAMES ITS OWN CARDS. `build_mod.py` nicknames a
+deck's cards `'<card> N'` positionally, so an Overheat card was
+`Mission 9`; `tts/decks.py` now carries a `names` list for
+`AoSD_Missions`, `build_mod.py` publishes `DRAFT_OVERHEAT` out of it, and
+`startDraftFinale` drops those cards home by iterating that list, because
+a cold start uses none and the script cannot see how construction went.
+THREE THINGS FOLLOW, each a real hole before it was plugged: a `names`
+list must be exactly `count` long or `build_mod.py` refuses; every base
+name in it needs a `HOME` entry, because `homeBox` strips the trailing
+number and `putHome` then does NOTHING AT ALL, silently, for a card with
+no box; and the Lua must iterate the published list and not a typed 6, or
+it is the `RULES_NICK` tuple again. `test_setup.py` asserts the deal
+leaves eight cards and that six went home; `check_app_sync.py` holds the
+four owners together and IMPORTS `tts/decks.py` to do it - the one module
+exempt from this file's walk-don't-import rule, because it renders
+nothing.
 
 AND THE FINALE'S DICE POOL IS NOT A RESOURCE at the printed numbers, so do
 not tune it as one. A threat activation exhausts `FINALE_THREAT_BITE` = 1

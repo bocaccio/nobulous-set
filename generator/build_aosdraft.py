@@ -109,6 +109,45 @@ MISSION_FTR = ('Successes from the Assemblies funding this mission are '
                'compared to the Target. Scoring is binary; surplus '
                'successes are discarded.')
 
+# HOW MANY OVERHEAT CARDS, and they are NOT a deck: they carry
+# CardBack_AoSD_Mission and are rendered into AoSD_Missions itself, after
+# the eight missions, so a cut sheet gives cards that are indistinguishable
+# from a mission face down. That is the entire point of them - the mechanic
+# is WHEN one surfaces. The book spent its first day telling players to use
+# a Program card turned to its Overheated face, which cannot work: a
+# Program card's other face is Regulated, not this back.
+#
+# SIX, which is a CAP and therefore a rule. The count a game earns is
+# unbounded - `self.overheat_cards` in simulation/aos.py, with
+# OVERHEAT_SUPPLY = -1 under aosdeck.configure() - and the tail is long:
+# measured 2026-12-24 over 1500 games a rung, the most any finale carried
+# was 14 at Standard and 26 at Hard. Six covers 97.2 / 94.1 / 89.3% of
+# Standard / Hard / Nobulous finales, and past six the Mission deck is more
+# than half Overheat cards and almost every mission hits the +2 cap anyway,
+# so the seventh card buys very little. "One per Overheated Program, to a
+# maximum of six" is the printed rule; it only bites in the heaviest tenth
+# of games, and that is worth measuring before it is called settled.
+OVERHEATS = 6
+
+OVERHEAT_FTR = ('Keep revealing until a mission appears. No mission rises '
+                'by more than +2, however many of these precede it.')
+
+
+def overheat():
+    """Not a mission. Same back, which is what makes it work."""
+    body = (
+        '<div class="c" style="margin-top:3.0mm">'
+        '<div style="font-size:7.0pt;letter-spacing:.18em;'
+        'text-transform:uppercase;color:#6b6257">Next Target</div>'
+        '<div style="font-size:30pt;line-height:1.02;font-weight:700;'
+        'color:var(--a)">+1</div></div>'
+        '<div class="sub" style="margin-top:3.4mm">On reveal</div>'
+        '<div class="txt" style="margin-top:.6mm;font-size:9.4pt">'
+        'Discard this card and reveal again. The <b>next mission</b> '
+        'revealed has its Target raised by <b>1</b>.</div>')
+    return C('Overheat', 'Mission deck &middot; not a mission', body,
+             OVERHEAT_FTR, acc=MISSION_ACCENT)
+
 
 def mission(target, clause):
     name, text = MISSIONS[clause]
@@ -453,15 +492,21 @@ _book_check()
 
 order = sorted(deck, key=lambda tc: (tc[0], MISSIONS[tc[1]][0]))
 cards = [mission(t, c) for t, c in order]
+# AFTER the missions, so the sheet's first eight cells are the eight
+# missions and build_mod.py's positional card nicknames stay readable.
+cards += [overheat() for _ in range(OVERHEATS)]
 verify('Missions', cards, PORTRAIT,
-       [[MISSIONS[c][0], _plain(MISSIONS[c][1])] for _t, c in order])
+       [[MISSIONS[c][0], _plain(MISSIONS[c][1])] for _t, c in order]
+       + [['Overheat', 'next mission', 'Target raised by']
+          for _ in range(OVERHEATS)])
 def built(label, got, want):
     assert got == want, '%s: rendered %d faces, expected %d' % (label, got, want)
     print(label, got)
 
 
 built('Missions', render_deck('AoSD_Missions', cards, 'AoS', PORTRAIT, BIG,
-                              back='CardBack_AoSD_Mission'), 8)
+                              back='CardBack_AoSD_Mission'),
+      8 + OVERHEATS)
 
 _tf = [threat_face(i + 1, False) for i in range(THREATS)]
 _tb = [threat_face(i + 1, True) for i in range(THREATS)]

@@ -124,7 +124,17 @@ DECKS = [
     # game='AoS' is not a label of convenience: build_mod.py ships exactly
     # four boxes, BAT/NAP/AoS/NRJ, and check_app_sync.py fails any deck
     # whose game is not one of them, so a fifth game would be homeless.
-    dict(key='AoSD_Missions', count=8, w=8, h=1, back='CardBack_AoSD_Mission',
+    # FOURTEEN, AND SIX OF THEM ARE NOT MISSIONS. The Overheat cards share
+    # this deck because they share CardBack_AoSD_Mission - that is the whole
+    # mechanic, since a card you can pick out of a face-down deck tells you
+    # every Target rise before it lands. `names` is here for them: the
+    # positional default would nickname an Overheat card 'Mission 9', and
+    # lua.lua's dropCard takes cards BY NICKNAME, so the names have to be
+    # true. generator/build_aosdraft.py renders the eight missions first.
+    dict(key='AoSD_Missions', count=14, w=10, h=2,
+         back='CardBack_AoSD_Mission',
+         names=(['Mission %d' % k for k in range(1, 9)]
+                + ['Overheat %d' % k for k in range(1, 7)]),
          land=False, game='AoS', label='Draft Missions', card='Mission'),
     # BOTH FACES ARE GAME FACES on these two, so back='unique'. A threat's
     # fuse IS which way up it lies - Approaching on the front, Imminent on

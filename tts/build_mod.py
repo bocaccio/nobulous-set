@@ -8,7 +8,7 @@ Set BASE_URL below to the folder that will contain them, keeping the filenames.
     python3 build_mod.py --local /path   -> file:/// URLs, for solo testing only
     python3 build_mod.py --install [tag] -> and copy it over the save TTS loads
 """
-import ast, hashlib, io, json, os, subprocess, sys, random
+import ast, hashlib, io, json, os, re, subprocess, sys, random
 import time
 
 sys.path.insert(0, os.path.dirname(__file__))
@@ -556,6 +556,13 @@ def lua_header(box_guids):
         g = 'NRJ' if d['game'] == 'IMP' else d['game']
         home[d['label']] = g
         home[d.get('card', d['label'])] = g
+        # A DECK THAT NAMES ITS OWN CARDS MAY HOLD MORE THAN ONE KIND.
+        # AoSD_Missions carries six Overheat cards, and homeBox() strips a
+        # trailing number and looks the base up in HERE - so without this an
+        # Overheat card has no box and putHome does nothing at all, silently,
+        # which is how a dropped card ends up on the felt forever.
+        for _n in d.get('names') or ():
+            home[re.sub(r' \d+$', '', _n)] = g
     # Not decks, but they live in a bag and go home like one. The
     # Imposter scenario's cards are in the NRJ bag, so its overlay is
     # too.
@@ -612,7 +619,18 @@ def lua_header(box_guids):
         'DECK_OF = { %s }' % j(
             "['%s'] = '%s'" % (n, d['label'])
             for d in DECKS
-            for n in dict.fromkeys([d.get('card') or d['label'], d['label']])),
+            for n in dict.fromkeys(
+                [d.get('card') or d['label'], d['label']]
+                + [re.sub(r' \d+$', '', _n) for _n in d.get('names') or ()])),
+        # THE OVERHEAT CARDS BY NAME, read off AoSD_Missions' own `names`
+        # so the script cannot fall out of step with the sheet. A count
+        # typed here instead would be the RULES_NICK tuple all over again:
+        # a second owner of a list, failing silently by doing less.
+        'DRAFT_OVERHEAT = { %s }' % j(
+            "'%s'" % _n
+            for _d in DECKS if _d['key'] == 'AoSD_Missions'
+            for _n in _d.get('names') or ()
+            if _n.startswith('Overheat')),
         'CHIP_FACE = { %s }' % j('%s = %d' % (c, CHIP_ANGLE[c])
                                  for c in ATTENTION),
         # THE MEASUREMENT, NOT ONLY WHAT IT COMES TO. The panel carries
@@ -1092,9 +1110,21 @@ def build_deck(d, deck_id, pos):
     deck_hover = '%s  |  %s' % (d['game'], many)
     card_hover = '%s %s  |  %s' % (d['game'], d['label'], many)
 
+    # A DECK MAY NAME ITS OWN CARDS. The positional '<card> N' is right for
+    # every deck whose cards are one kind of thing, and wrong the moment one
+    # is not: AoSD_Missions carries six Overheat cards that are emphatically
+    # not 'Mission 9'..'Mission 14', and lua.lua reaches for them by
+    # nickname. A `names` list must be exactly `count` long, which is the
+    # only thing that keeps it from drifting out of step with the sheet.
+    names = d.get('names')
+    if names is not None and len(names) != d['count']:
+        raise SystemExit('%s: %d names for %d cards'
+                         % (d['key'], len(names), d['count']))
     contained, ids = [], []
     for i in range(first, first + d['count']):
-        contained.append(card(deck_id, i, '%s %d' % (one, i - first + 1),
+        nick = (names[i - first] if names
+                else '%s %d' % (one, i - first + 1))
+        contained.append(card(deck_id, i, nick,
                               rot=DECK_ROT, s=scale,
                               sideways=bool(d['land']),
                               desc=card_hover))
