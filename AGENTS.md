@@ -225,6 +225,30 @@ for exactly that reason. They are in `BOOKS` now, and deliberately NOT in
 comparison: those name the four books the set ships, a draft has no page
 budget to hold, and a draft describes rules no card prints.
 
+AND THE BOOK IS ON THE TABLE SINCE 2026-12-24, as a fifth Custom_PDF.
+`RULES_NICK` IS KEYED BY BOOK AND NOT BY GAME - `IMP` was never a fifth
+game, and `AoSD` is the kit's book in the AoS box - so `RULES_BOX` in
+`build_mod.py` says which bag each one goes home to. A key taken for a
+box name files a book into a bag that does not exist, and the only
+symptom is `deckOut` finding nothing and saying MISSING RULEBOOK at the
+moment the player presses the button. `STATE.draft` says which ending was
+started, because `refreshPanel` reloads the corner from `rulesWanted()`
+on EVERY call - a difficulty click would otherwise swap the kit's book
+back to the shipped one, so the feature would work once and then undo
+itself.
+
+AND A TABLE IS NOT THE LIST THAT PUBLISHES IT. `RULES_NICK` gained its
+fifth entry and the Lua block that writes it into the mod went on
+iterating `('BAT', 'NAP', 'AoS', 'IMP')`, a tuple typed in `build_mod.py`.
+So the fifth book was BUILT, BOXED AND PUBLISHED and the script it was
+built for had no name for it: `showRules` returned on its first line and
+the draft finale dealt five decks under the shipped AoS rules. Every
+object was right. THIS IS THE KIT'S OWN BUG FOR THE THIRD TIME - no
+button, no rulebook, then a rulebook with no name - and the shape never
+changes: a component is correct in every owner and a player cannot get
+at it. When you add a row to a table, grep for the lists that enumerate
+it; `test_setup.py` caught this one and `check_app_sync.py` agreed.
+
 THE MISSION TEXT HAS THREE OWNERS NOW, and two checks hold it. The names
 and complications live in `build_aosdraft.py`'s `MISSIONS`, in
 `rules/aos_mission_draft.html` and in the kit book's table; the Targets

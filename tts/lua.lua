@@ -35,6 +35,20 @@ STATE = { game = nil, difficulty = 'Standard', tier = 0,
           -- deals cards and shuffles decks, so it is a thing you do
           -- once; this is what takes it off the panel afterwards.
           finale = false,
+          -- WHICH ENDING, once one has been started. finale says that
+          -- one has; this says it was the AoS draft kit's, which is a
+          -- different thing to the player because it has its own
+          -- rulebook. refreshPanel reloads the corner from this on
+          -- every bump, so without it the book would swap back to the
+          -- shipped AoS rules the first time any counter moved - the
+          -- feature would work once and then quietly undo itself.
+          --
+          -- FALSE AND NOT NIL, deliberately: a nil default is a key
+          -- that does not EXIST, so restoreState's `pairs(STATE)` loop
+          -- would never yield it and it would not survive a reload.
+          -- That is exactly what happened to `game`, which needs a
+          -- line of its own down there to this day.
+          draft = false,
           -- What the dial face was last set to, the way chip is what
           -- the colour face was last set to.
           dial = 0 }
@@ -2761,6 +2775,7 @@ function packUp(quiet)
     if not quiet then
       STATE.game = nil
       STATE.finale = false
+      STATE.draft = false
       resetCounters()
       refreshPanel()
     end
@@ -2778,6 +2793,7 @@ function setupBAT()
   packUp(true)
   STATE.game = 'BAT'
   STATE.finale = false
+  STATE.draft = false
   local spec, rounds = BAT_DIFF[STATE.difficulty][1],
                        BAT_DIFF[STATE.difficulty][2]
   local PROTO_HP = BAT_PROTO_HP
@@ -3045,6 +3061,7 @@ function setupNAP()
   packUp(true)
   STATE.game = 'NAP'
   STATE.finale = false
+  STATE.draft = false
   local goal, sb = NAP_DIFF[STATE.difficulty][1], NAP_DIFF[STATE.difficulty][2]
   -- TIER I IS ONE FOR ONE: three Following Setbacks in, three base ones
   -- out, so the deck still holds the number the difficulty asks for. The
@@ -3171,6 +3188,7 @@ function setupAoS()
   packUp(true)
   STATE.game = 'AoS'
   STATE.finale = false
+  STATE.draft = false
   local mix = AOS_MIX[STATE.difficulty]
   local prog, lim
 
@@ -3644,6 +3662,7 @@ function setupImposter()
   packUp(true)
   STATE.game = 'IMP'
   STATE.finale = false
+  STATE.draft = false
   local t = IMP_TIRED[STATE.difficulty]
   local ex
 
@@ -4934,6 +4953,7 @@ function btnFinale()
   local f = FINALE[STATE.game]
   if not f or STATE.finale then return end
   STATE.finale = true
+  STATE.draft = false
   refreshPanel()
   f[2]()
 end
@@ -4947,6 +4967,9 @@ function btnDraftFinale()
   local f = DRAFT_FINALE[STATE.game]
   if not f or STATE.finale then return end
   STATE.finale = true
+  -- BEFORE refreshPanel, which is what puts the kit's own book in the
+  -- corner: rulesWanted() reads this flag.
+  STATE.draft = true
   refreshPanel()
   f[2]()
 end
@@ -4984,7 +5007,7 @@ function refreshPanel()
   -- this is one respawn on the setup that changes game and a no-op on
   -- every counter bump. No camera move - nobody asked to be flown to
   -- the corner because they pressed Set up.
-  if STATE.game then showRules(STATE.game)
+  if STATE.game then showRules(rulesWanted())
   elseif RULES_OBJ then drawRulesButton(RULES_OBJ) end
   if not PANEL then return end
   PANEL.clearButtons()
@@ -5511,10 +5534,33 @@ function dialMinus() dialSet((STATE.dial or 0) - 1) end
 -- the rules to go away.
 RULES_OBJ = nil
 
+-- A GAME CAN HAVE A SECOND BOOK. RULES_NICK is keyed by BOOK and not by
+-- game - IMP has always been a book rather than a fifth game - and AoSD
+-- is the AoS finale draft kit's, added 2026-12-24. This maps the game to
+-- the book its DRAFT ending reads.
+DRAFT_BOOK = { AoS = 'AoSD' }
+
+-- Which book the corner ought to be showing: the game's own, unless an
+-- ending with a book of its own has been started.
+function rulesWanted()
+  if STATE.draft and DRAFT_BOOK[STATE.game] then
+    return DRAFT_BOOK[STATE.game]
+  end
+  return STATE.game
+end
+
+-- THE LABEL NAMES THE BOOK THAT IS OUT, not the game on the table. It
+-- read STATE.game until the draft kit got a book of its own, and at that
+-- moment the two stopped being the same thing: the corner would have
+-- shown the draft rules under a button reading "Rules: AoS", which is
+-- the exact failure the comment above RULES_OBJ records from the other
+-- direction - a label that says it is right.
 function rulesLabel()
-  local g = STATE.game
+  local g = STATE.rules
   if not g then return 'Rules: BAT' end
-  return 'Rules: ' .. (g == 'IMP' and 'NRJ' or g)
+  if g == 'IMP' then return 'Rules: NRJ' end
+  if g == 'AoSD' then return 'Rules: AoS draft' end
+  return 'Rules: ' .. g
 end
 
 -- Is this object one of the four books?
@@ -5572,7 +5618,7 @@ function showRules(game, who)
 end
 
 function btnRules(obj, color, alt)
-  local g = STATE.game or 'BAT'
+  local g = rulesWanted() or 'BAT'
   if not showRules(g, color) then
     say('That rulebook is not in its box.')
     return

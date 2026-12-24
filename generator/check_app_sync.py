@@ -6641,17 +6641,55 @@ _pdf = [o for o in _sv["ObjectStates"] if o["Name"] == "Custom_PDF"]
 _bagged = [d for o in _sv["ObjectStates"] if o["Name"] == "Bag"
            for d in o.get("ContainedObjects", [])
            if d["Name"] == "Custom_PDF"]
-check("there is one rulebook per game, and one of them starts out",
-      (len(_pdf), len(_bagged)) == (1, 3),
+# FIVE BOOKS, FOUR GAMES, SINCE 2026-12-24. The AoS finale draft kit has
+# one of its own - it is a different game of AoS, with its own setup,
+# turn and loss conditions, and the shipped AoS book describes none of
+# it. So this counts BOOKS and not games, and the two numbers are what
+# they are because exactly one stands on the rail at a time.
+check("there are five rulebooks, and one of them starts out",
+      (len(_pdf), len(_bagged)) == (1, 4),
       "%d on the table, %d in boxes" % (len(_pdf), len(_bagged)))
 _books = dict((o["Nickname"], o["CustomPDF"]["PDFUrl"])
               for o in _pdf + _bagged)
 _nick = re.search(r"RULES_NICK = \{([^}]*)\}", _sv["LuaScript"])
 _want = dict(re.findall(r"(\w+) = '([^']+)'",
                         _nick.group(1))) if _nick else {}
-check("the script names a rulebook for all four games",
-      sorted(_want) == ["AoS", "BAT", "IMP", "NAP"],
+check("the script names a rulebook for every game and for the draft kit",
+      sorted(_want) == ["AoS", "AoSD", "BAT", "IMP", "NAP"],
       "got %r" % (sorted(_want),))
+# TWO OF THOSE KEYS ARE NOT GAMES, and each one is a trap of its own.
+# IMP reads NRJ's supplement and goes home to the NRJ box; AoSD reads
+# the kit's book and goes home to the AoS box. A key that is taken for a
+# box name files a book into a bag that does not exist, and the only
+# symptom is deckOut finding nothing and saying MISSING RULEBOOK at the
+# moment a player presses the button.
+_hmap = dict(re.findall(r"\['([^']+)'\] = '([^']+)'",
+                        re.search(r"HOME = \{(.*?)\}",
+                                  _sv["LuaScript"], re.S).group(1)))
+check("...and each book goes home to a box that is really on the rail",
+      all(_hmap.get(_n) in ("BAT", "NAP", "AoS", "NRJ")
+          for _n in _want.values()),
+      "%r" % ({_n: _hmap.get(_n) for _n in _want.values()},))
+check("...with the draft kit's book in the AoS box, under the AoSD key",
+      _want.get("AoSD") == "AoS Draft Rules"
+      and _hmap.get("AoS Draft Rules") == "AoS"
+      and _books.get("AoS Draft Rules", "").split("/")[-1].split("?")[0]
+          == "AoS_Finale_Draft_Kit.pdf",
+      "%r / %r" % (_hmap.get("AoS Draft Rules"),
+                   _books.get("AoS Draft Rules")))
+# AND THE SCRIPT CAN REACH IT. The book is a component like any other,
+# so it can be right in every table here and still be a thing no button
+# loads - which is what the draft kit itself shipped as for a day. The
+# path is DRAFT_BOOK[game] -> RULES_NICK[key], read by rulesWanted().
+_dbook = re.search(r"DRAFT_BOOK = \{([^}]*)\}", _sv["LuaScript"])
+_dmap = dict(re.findall(r"(\w+) = '([^']+)'",
+                        _dbook.group(1))) if _dbook else {}
+check("...and a game's draft ending names a book the script knows",
+      _dmap == {"AoS": "AoSD"} and all(k in _want for k in _dmap.values()),
+      "DRAFT_BOOK %r" % (_dmap,))
+check("...and rulesWanted is what the panel and the book's button read",
+      _sv["LuaScript"].count("rulesWanted()") >= 3
+      and "showRules(rulesWanted())" in _sv["LuaScript"])
 check("...and every name it uses is a book that is really there",
       sorted(_want.values()) == sorted(_books),
       "script %r vs save %r" % (sorted(_want.values()), sorted(_books)))

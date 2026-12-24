@@ -575,7 +575,7 @@ def lua_header(box_guids):
     # scenario is NRJ's finale, so its book is the campaign supplement
     # and it lives in the NRJ box with the rest of NRJ.
     for _g, _nick in RULES_NICK.items():
-        home[_nick] = 'NRJ' if _g == 'IMP' else _g
+        home[_nick] = RULES_BOX[_g]
     for _nick, _ in NAP_COUNTERS:
         home[_nick] = 'NAP'
     j = lambda xs: ', '.join(xs)
@@ -674,11 +674,21 @@ def lua_header(box_guids):
         # right for one face and upside down on the other.
         'ALT_LOOK_UP = {%d, %d, %d}' % ALT_LOOK_UP,
         'ALT_LOOK_DOWN = {%d, %d, %d}' % ALT_LOOK_DOWN,
-        # WHICH BOOK BELONGS TO WHICH GAME, where a setup stands it,
-        # and which way up. Four objects now rather than one whose URL
-        # was swapped - see RULES_NICK for why.
+        # WHICH BOOK ANSWERS TO WHICH KEY, where a setup stands it, and
+        # which way up. Separate objects rather than one whose URL was
+        # swapped - see RULES_NICK for why.
+        #
+        # OFF THE TABLE ITSELF, NOT OFF A LIST TYPED HERE. It was the
+        # tuple ('BAT', 'NAP', 'AoS', 'IMP') until 2026-12-24, and the
+        # fifth book was added to RULES_NICK above without this line
+        # noticing: the AoSD object was built, boxed and published, and
+        # the script it was built for had no name for it. showRules
+        # returned on its first line, so the draft finale dealt five
+        # decks and left the shipped AoS rules standing in the corner -
+        # a book right in every owner and unreachable, which is this
+        # kit's own bug for the third time.
         'RULES_NICK = { %s }' % j("%s = '%s'" % (g, RULES_NICK[g])
-                                  for g in ('BAT', 'NAP', 'AoS', 'IMP')),
+                                  for g in sorted(RULES_NICK)),
         'RULES_POS = {%.2f, %.3f, %.3f}' % RULES_POS,
         'RULES_ROT = {%d, %d, %d}' % RULES_ROT,
         # Where the four one-of-a-kind markers live when nothing has
@@ -898,11 +908,21 @@ def url(name):
     return "%s?v=%s" % (u, _URL_HASH[name])
 
 
-# THE FOUR RULEBOOKS, by the game key the script uses. IMP is not a
-# fifth game - the Imposter Scenario is NRJ's finale - so it reads the
-# campaign supplement, which is where that scenario is written down.
+# THE RULEBOOKS, by the key the script looks one up under. TWO OF THESE
+# KEYS ARE NOT GAMES, and that is the whole trick of this table: it is
+# keyed by BOOK, not by game, so a game can have more than one and
+# something other than a game can have one at all.
+#
+#   IMP   the Imposter Scenario is NRJ's finale, not a fifth game, so it
+#         reads the campaign supplement, where that scenario is written.
+#   AoSD  the AoS finale draft kit, added 2026-12-24. The kit had five
+#         printed decks and a button that deals them, and its rules
+#         nowhere a player at the table could reach - which reads as an
+#         unclear component and comes back as a bug report. It is the
+#         same book as rules/AoS_Finale_Draft_Kit.pdf.
 RULEBOOK = {'BAT': 'BAT_Rulebook.pdf', 'NAP': 'NAP_Rulebook.pdf',
-            'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf'}
+            'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf',
+            'AoSD': 'AoS_Finale_Draft_Kit.pdf'}
 RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 
 # FOUR BOOKS, NOT ONE BOOK THAT CHANGES.
@@ -922,7 +942,20 @@ RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 # a thing out of a bag and putting it back is the one piece of
 # machinery in this mod that has never let us down.
 RULES_NICK = {'BAT': 'BAT Rules', 'NAP': 'NAP Rules',
-              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules'}
+              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules',
+              'AoSD': 'AoS Draft Rules'}
+# WHICH BOX EACH BOOK GOES HOME TO, which is NOT the key. Two books live
+# in a box named something else - NRJ's supplement under the key IMP, and
+# the AoS draft kit's under AoSD - and before this map existed the HOME
+# loop below said `'NRJ' if _g == 'IMP' else _g`, which would have filed
+# the draft book into a box called AoSD that does not exist. A deckOut
+# for it would then find nothing and say MISSING RULEBOOK.
+RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ',
+             'AoSD': 'AoS'}
+# WHAT THE BOOK SAYS IT IS, when the key is not a word a player knows.
+RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement',
+              'AoSD': 'the AoS finale DRAFT KIT - the reworked finale,'
+                      ' not the shipped one'}
 # WHERE JON PUT IT, read off his table rather than guessed at.
 RULES_POS = (30.10, 3.622, 19.092)
 RULES_ROT = (0, 180, 0)
@@ -976,7 +1009,7 @@ def rulebook(game, on_rail=False):
             "Transform": xf(pos[0], pos[1], pos[2], RULES_ROT, RULES_SCALE),
             "Nickname": RULES_NICK[game],
             "Description": "The rules for %s. Click the button, then zoom"
-                           " in to read." % game,
+                           " in to read." % RULES_DESC.get(game, game),
             "Tooltip": True,
             "ColorDiffuse": {"r": 1.0, "g": 1.0, "b": 1.0},
             "Locked": True, "Grid": False, "Snap": False,
@@ -1955,11 +1988,12 @@ def main():
     grouped['NRJ'].append(game_table('IMP'))
     grouped['BAT'].append(readout_object())
     # BAT's book starts on the rail so that a table nobody has set up
-    # yet still has something to read; the other three wait in their
-    # boxes until their setup deals them.
+    # yet still has something to read; the other four wait in their
+    # boxes until something deals them - a setup for three of them, and
+    # the draft finale button for the AoS kit's.
     rail = rulebook('BAT', on_rail=True)
-    for _g in ('NAP', 'AoS', 'IMP'):
-        grouped['NRJ' if _g == 'IMP' else _g].append(rulebook(_g))
+    for _g in sorted(k for k in RULEBOOK if k != 'BAT'):
+        grouped[RULES_BOX[_g]].append(rulebook(_g))
     for _nick, _text in NAP_COUNTERS:
         grouped['NAP'].append(counter(_nick, _text))
     box_guids = {}
@@ -2078,7 +2112,7 @@ def main():
         # than images/. Left off this list they would be the one set of
         # files nobody checked before publishing.
         f.write("\nAnd these to RULES_URL, from rules/:\n\n")
-        for g in ('BAT', 'NAP', 'AoS', 'IMP'):
+        for g in sorted(RULEBOOK):
             n = RULEBOOK[g]
             p = os.path.join(RULEBOOK_DIR, n)
             f.write("  %-38s %s\n" % (n, 'ok' if os.path.exists(p) else 'MISSING'))

@@ -3856,6 +3856,46 @@ def draft_finale_assertions():
                                          or o.name.startswith("Reference ")))
     want("only the Mission deck is dealt face down", down, ["Draft Missions"])
 
+    # AND THE BOOK IN THE CORNER IS THE KIT'S. The decks are the half a
+    # player can see; the rules are the half that says what to do with
+    # them, and shipping the first without the second is what the kit
+    # was reported as on 2026-12-24 - "it is unclear how the finale
+    # works". The shipped AoS book describes a different ending.
+    def corner(w):
+        return sorted(o.name for o in w.table.values()
+                      if o.name.endswith(" Rules"))
+
+    want("the draft finale puts its own book in the corner",
+         corner(w), ["AoS Draft Rules"])
+    want("...under a button that names the draft, not the game",
+         [b["label"] for o in w.table.values()
+          if o.name == "AoS Draft Rules" for b in o.buttons],
+         ["Rules: AoS draft"])
+    want("...and the shipped AoS book is back in its box",
+         sorted(k.name for b in w.byguid.values() if b.bag
+                for k in b.kids if k.name == "AoS Rules"),
+         ["AoS Rules"])
+
+    # IT SURVIVES THE NEXT BUMP, which is the half that is easy to get
+    # wrong. refreshPanel reloads the corner from rulesWanted() EVERY
+    # time it runs - a difficulty click, a counter, a dial - so a draft
+    # book chosen once and not recorded in STATE would be swapped back
+    # to the shipped one by the first thing the player touched.
+    g.btnDiff()
+    drain(w)
+    want("...and a panel bump does not swap it back", corner(w),
+         ["AoS Draft Rules"])
+
+    # AND A SETUP TAKES IT AWAY AGAIN, because setting AoS up is asking
+    # for the shipped game.
+    g.setupAoS()
+    drain(w)
+    want("setting AoS up again restores the shipped book",
+         corner(w), ["AoS Rules"])
+    want("...and offers both endings again",
+         drafted(g.PANEL) + shipped(g.PANEL),
+         ["Start the Draft Finale", "Start the Finale"])
+
 
 
 def save_state_assertions():
@@ -3914,8 +3954,8 @@ def save_state_assertions():
         k += 1
     want("the STATE literal still has the fields this asserts",
          sorted(keys),
-         ["backdoors", "chip", "credits", "dial", "difficulty", "finale",
-          "game", "pick", "rules", "session", "splices", "tier"])
+         ["backdoors", "chip", "credits", "dial", "difficulty", "draft",
+          "finale", "game", "pick", "rules", "session", "splices", "tier"])
 
     # A WHOLE GAME, MID-PLAY. Every scalar moved off its default and off
     # every other field's default, so a restore that copied the wrong
@@ -3924,7 +3964,13 @@ def save_state_assertions():
     g.setupAoS()
     drain(w)
     moved = {"difficulty": "Hard", "tier": 2, "splices": 4, "credits": 9,
-             "session": 3, "backdoors": 5, "chip": 7, "dial": 13}
+             "session": 3, "backdoors": 5, "chip": 7, "dial": 13,
+             # WHICH ENDING, and it earns its place here rather than in
+             # the finale block: refreshPanel reloads the corner from
+             # this on every call, so a draft flag that did not survive
+             # a reload would put the SHIPPED AoS book back in front of
+             # a player with the kit's cards on the felt.
+             "draft": True}
     for k, v in moved.items():
         g.STATE[k] = v
     g.STATE.pick.AoS = 3
@@ -3952,6 +3998,17 @@ def save_state_assertions():
     want("a reload keeps the character picked for each game",
          (g2.STATE.pick.AoS, g2.STATE.pick.NAP, g2.STATE.pick.IMP),
          (3, 2, 1))
+    # AND THE CORNER COMES BACK TO THE RIGHT BOOK. STATE.draft is only
+    # worth saving because rulesWanted() reads it; this is that path end
+    # to end, through a save and a reload into a second table.
+    want("...and the corner comes back to the draft kit's book",
+         sorted(o.name for o in w2.table.values()
+                if o.name.endswith(" Rules")),
+         ["AoS Draft Rules"])
+    want("...under a button that says which book it is",
+         [b["label"] for o in w2.table.values()
+          if o.name == "AoS Draft Rules" for b in o.buttons],
+         ["Rules: AoS draft"])
 
     # AND THE PANEL IS THE POINT. This is the reported failure, asserted
     # directly: the two controls that act on the cards still in front of
@@ -4156,11 +4213,18 @@ def rules_assertions():
     taking an object out of a bag is the one thing this harness has
     always modelled honestly.
     """
+    # FIVE BOOKS, FOUR GAMES. AoSD is the AoS finale draft kit's, and it
+    # is keyed by BOOK like IMP - no setup deals it, so it appears below
+    # only as one of the books that must be IN ITS BOX after a setup.
+    # What deals it is the draft finale button, asserted in
+    # draft_finale_assertions.
     nick = {"BAT": "BAT Rules", "NAP": "NAP Rules",
-            "AoS": "AoS Rules", "IMP": "NRJ Rules"}
+            "AoS": "AoS Rules", "IMP": "NRJ Rules",
+            "AoSD": "AoS Draft Rules"}
     pdf = {"BAT Rules": "BAT_Rulebook.pdf", "NAP Rules": "NAP_Rulebook.pdf",
            "AoS Rules": "AoS_Rulebook.pdf",
-           "NRJ Rules": "NRJ_Campaign_Supplement.pdf"}
+           "NRJ Rules": "NRJ_Campaign_Supplement.pdf",
+           "AoS Draft Rules": "AoS_Finale_Draft_Kit.pdf"}
 
     def out(w):
         return [o for o in w.table.values() if o.name in nick.values()]
@@ -4197,7 +4261,7 @@ def rules_assertions():
         want("...under a button naming the game",
              [b["label"] for b in books[0].buttons],
              ["Rules: " + ("NRJ" if which == "IMP" else which)])
-        want("...and the other three are in their boxes",
+        want("...and the other four are in their boxes",
              sorted(k.name for b in w.byguid.values() if b.bag
                     for k in b.kids if k.name in nick.values()),
              sorted(v for kk, v in nick.items() if kk != which))
