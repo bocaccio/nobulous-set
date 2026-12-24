@@ -215,6 +215,36 @@ nobody can play reads as a broken component however correct it is.
 `rules/AoS_FINALE_DRAFT_KIT.md` is the argument and what is open; the book
 is the procedure, and setup and the turn live in ONE of them.
 
+AND THE KIT STILL HAS NO OVERHEAT CARD, which is the reachability family
+one step further out again. The Overheat count is the ONLY thing the finale
+knows about how construction went - `self.overheat_cards` shuffled into the
+mission deck, +1 to the next Target capped at +2 - and every owner agrees
+about it: the model counts it, `build_aosdraft.py`'s turn card prints the
+rule, the book describes it. THERE IS NO CARD. The book told players to use
+a Program card turned to its Overheated face, and that CANNOT WORK: a
+Program card's other face is Regulated, not `CardBack_AoSD_Mission`, so it
+is plainly visible in a face-down deck and the whole mechanic is WHEN it
+surfaces. Nothing you can mark or set aside randomises that without a
+matching back. Corrected 2026-12-24 to "play with none", which costs little
+- measured at 0.35 / 0.77 / 1.21 / 1.63 Overheat cards a finale across the
+four rungs, 62-87% of finales carrying none - but the component is still
+missing. No button, no rulebook, a rulebook with no name, and now a rule
+with no card: every owner agreeing is not the same as a player being able
+to play it.
+
+AND THE FINALE'S DICE POOL IS NOT A RESOURCE at the printed numbers, so do
+not tune it as one. A threat activation exhausts `FINALE_THREAT_BITE` = 1
+and step 8 recovers `FINALE_THREAT_RECOVERY` = 2, against 0.81 activations
+in a WHOLE finale: the low-water mark averages 16.01 of 17 and 42% of
+finales never lose a die. Measured 2026-12-24, recovery 2 and recovery 0
+give THE SAME 565 wins of 1200 on identical seeds - not a small difference,
+the same games. The pool IS reachable (bite 3 with no recovery is -5.1
+points), it is simply never reached. What binds the allocation is 17 dice
+against an 18-22 capacity, which is a constraint on WHERE dice go and never
+on how many you hold. Nor does construction hand the pool back: the finale
+carries `self.available` over, and it is the full 17 in 82-88% of entries
+at every rung because an element returns its dice when it resolves.
+
 AND A DRAFT BOOK NOT IN `rules/build.py`'s `BOOKS` IS A BOOK NOTHING
 CHECKS. Both drafts were rendered by hand in a shell until that day, so
 neither got the footer-orphan question, neither was rebuilt by `python

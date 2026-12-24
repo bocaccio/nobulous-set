@@ -113,6 +113,32 @@ mind, not a checklist:
   They balance; they were not jointly designed.
 - **The payload marker** is any token. A proper component has not been
   designed.
+- **There is no Overheat card, and no substitute works.** The Overheat
+  count is the only thing construction hands the ending, and the kit
+  prints no card for it. A Program card turned to its Overheated face
+  cannot serve: its other face is Regulated, not the Mission back, so it
+  is visible in a face-down deck and the mechanic is entirely *when* it
+  surfaces. The book now says to play with none, which is cheap - 0.35 /
+  0.77 / 1.21 / 1.63 cards a finale across the four rungs, with 62-87% of
+  finales carrying none even before this - but it means the one link
+  between construction and the ending is untested at the table.
+- **The dice pool is not a resource in the finale.** Bite 1 a threat
+  activation against Recover 2 a turn, with 0.81 activations in a whole
+  finale, leaves a low-water mark of 16.01 of 17; recovery 2 and recovery
+  0 return *the same 565 wins of 1200 on identical seeds*. The pool is
+  reachable - bite 3 with no recovery is -5.1 points - it is just never
+  reached, so step 8 of the turn is ceremony. Either the bite rises, the
+  recovery falls, or the step goes.
+- **Eight mission cards is nearly the whole deck.** A trio asks 6-9
+  missions (7 typically, 9 in 2.1% of finales), and the deck is dealt down
+  to that count, so one finale faces about nine tenths of the deck and two
+  in a row face almost the same jobs. A ninth card costs about a point of
+  whole-game win whatever Target it carries - 46.1% at Target 7 against
+  the printed deck's 47.3%, 46.9% at 6 and 46.0% at 8, 1500 games on
+  shared seeds - so the objection is not cost. It needs a name, a
+  complication, a reading of the Target spread the deck was calibrated on
+  (mean 7.0, held exactly only by a third 7), and the two `8 -` literals
+  in `aos.py`'s twist and foresee lists.
 - **Not placed against the difficulty peg.** The reworked cell reads about
   72.0 / 49.6 / 37.9 / 18.8, mean |off| 1.18-1.46 against the shipped
   game's 3.75 - but that is the model's figure, not a played one, and the

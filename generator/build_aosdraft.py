@@ -225,18 +225,19 @@ def payload_mat():
 # ------------------------------------------------------------- reference
 
 TURN = [
-    ('Reveal', 'Reveal from the Mission deck. Each Overheat card revealed '
-               'raises that mission&rsquo;s Target by +1, to a maximum of '
-               '+2, then is discarded.'),
+    ('Reveal', 'Reveal from the Mission deck. Each Overheat card raises '
+               'that mission&rsquo;s Target by +1, max +2, then is '
+               'discarded.'),
     ('Threats advance', 'Turn each Approaching threat to Imminent. Each '
                         'Imminent threat <b>activates</b>: exhaust 1 die '
                         'and advance the payload one step.'),
     ('A threat arrives', 'Place one threat card Approaching side up.'),
-    ('Commit', 'For <b>each</b> Assembly independently: fund the mission, '
-               'or hold the line.'),
-    ('Allocate and roll', 'Dice onto the committed Assemblies&rsquo; slots '
-                          'up to capacity, colour dots first; the remainder '
-                          'onto the holding Assemblies. Roll both groups.'),
+    ('Commit', 'Before any dice are placed, for <b>each</b> Assembly: '
+               'fund the revealed mission&rsquo;s Target, or hold the '
+               'line.'),
+    ('Allocate and roll', 'A slot holds as many dice as its number &mdash; '
+                          'not a Target. Colour dots first, then the funding '
+                          'slots and the holding ones. Roll both groups.'),
     ('Resolve the mission', 'Compare the funding Assemblies&rsquo; successes '
                             'to the Target. Binary: surplus is discarded.'),
     ('Resolve the line', 'The holding Assemblies&rsquo; successes are damage '
