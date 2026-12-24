@@ -796,6 +796,50 @@ check("rules/aos.html prints both halves of the failure price",
       and "never above 6" in _aflat
       and "without a Catastrophic Failure" in _aflat)
 
+# THE FINALE DRAFT KIT HAS A RULEBOOK NOW, and its mission table is the
+# third copy of eight sentences. generator/build_aosdraft.py transcribed
+# them from rules/aos_mission_draft.html and asserts them against
+# simulation/aos.py's MISSION_DECK_V5; rules/aos_finale_draft.html prints
+# them again as a table, because a player reading the rules wants to see
+# the deck without dealing it.
+#
+# WHAT IS HELD HERE AND WHAT IS NOT. The pairing of a Target to a card
+# needs MISSION_DECK_V5, which is a comprehension over a comprehension -
+# nothing that walks source can resolve it - so build_aosdraft.py holds
+# that, with the model imported and live, and it refuses to render a deck
+# until the book agrees. This check is the half that costs nothing: the
+# NAMES and the COMPLICATION TEXTS come out of a literal dict, so a
+# reworded card fails here without WeasyPrint, without pdftoppm and
+# without six minutes.
+#
+# AND IT ASSERTS THE OTHER CHECK IS STILL THERE, the way the panel-fit
+# checks assert tts/test_setup.py's. A check that lives in a build script
+# is only run when somebody rebuilds; the cheapest way for it to go
+# missing is for the script to be tidied by someone who never ran it.
+_kit = py_tables("generator/build_aosdraft.py").get("MISSIONS") or {}
+_kitbook = text("rules/aos_finale_draft.html")
+_kitrows = re.findall(
+    r"<tr><td>(\d)</td><td>([^<]+)</td><td>(.*?)</td></tr>", _kitbook)
+_strip = lambda t: " ".join(re.sub(r"<[^>]+>", "", t).split())
+_kitwant = sorted((n, _strip(x)) for n, x in _kit.values())
+_kitgot = sorted((n, _strip(x)) for _t, n, x in _kitrows)
+check("the finale draft kit's rulebook prints the kit's own eight missions",
+      len(_kit) == 8 and _kitgot == _kitwant,
+      "book %r vs cards %r" % (_kitgot, _kitwant))
+check("...and build_aosdraft.py still holds that book against the model",
+      "def _book_check" in text("generator/build_aosdraft.py")
+      and "_book_check()" in text("generator/build_aosdraft.py")
+      and "MISSION_DECK_V5" in text("generator/build_aosdraft.py"))
+# THE BOOK IS THE ONE ITS HTML BUILDS, asked the only way that is cheap:
+# rules/build.py knows how to build it, so a draft that is not in BOOKS
+# is a draft nobody rebuilds. AoS_Rulebook.pdf shipped a version behind
+# its own HTML on 2026-11-25 for exactly this reason, and both draft
+# books were rendered by hand until 2026-12-24.
+check("...and rules/build.py knows how to rebuild both draft books",
+      "'aos_finale_draft': 'AoS_Finale_Draft_Kit.pdf'" in text("rules/build.py")
+      and "'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf'"
+          in text("rules/build.py"))
+
 # THE DECK MIX IS AoS'S DIFFICULTY DIAL and it had three unchecked copies:
 # simulation/aos.py's LEVELS, the lab's AOS_LEVELS and the printed table.
 # Retuned 2026-11-03, so hold them together from here on.

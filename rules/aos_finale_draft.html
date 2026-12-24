@@ -1,0 +1,217 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<!-- THE MISSION CARDS' OWN COLOUR, not AoS's #7b2235. This book is the
+     rules of the five AoSD_* decks, and MISSION_ACCENT in
+     generator/build_aosdraft.py is where that brown is decided. A reader
+     holding the kit and the book together should see one thing. -->
+<style>:root { --accent: #8a5a20; }</style>
+</head><body>
+
+<div class="cover">
+  <div class="eyebrow">The Nobulous Set &middot; Game Three &middot; <b>FINALE DRAFT KIT</b></div>
+  <p class="byline">Designed by Jonathan Weeks</p>
+  <h1>AoS: the finale draft kit</h1>
+  <p class="tagline">The machine is built. Now it has to carry something, under fire.</p>
+  <p class="blurb">A playable draft of the <b>reworked AoS finale</b>, so it can be judged at the table
+  instead of in a grid. Five small decks, the three Assemblies you already own, and twenty minutes. The
+  old finale turned your machine over and asked it to beat three hidden Targets &mdash; a test of what you
+  built. This one asks it to <em>do a job</em>: the backs stop being demands and become the board, the
+  demands come from a mission deck, and something is shooting at you while you work.</p>
+</div>
+
+<div class="body">
+
+<div class="box warn">
+  <span class="lbl">A playable draft, not the rules of the game</span>
+  <b>AoS_Rulebook.pdf</b> remains the rules of AoS as it is played, and its finale &mdash; the three
+  Assembly backs as three Targets in turn &mdash; is still the shipped game. This kit replaces
+  <em>that finale and nothing else</em>. No printed card, Target or deck mix of the shipped game changes,
+  and the construction phase is played exactly as the shipped book describes it. What is drafted here is
+  the ending, and the questions on the last page are what it is for.
+</div>
+
+<h2>Why it plays with the cards you have</h2>
+<p>The finale resolves the <b>three Assembly backs</b>, and nothing in the rework touches what those backs
+print. The trio you turn over is the trio already in the box. The kit adds only what the shipped game has
+no component for at all: the missions, the things shooting at you, and the thing you are carrying.</p>
+
+<h2>Components</h2>
+<table>
+  <tr><th>Deck</th><th>Cards</th><th>What it is</th></tr>
+  <tr><td>Missions</td><td>8</td><td>The mission deck. A Target and one complication each.</td></tr>
+  <tr><td>Standing Threats</td><td>4</td><td>Double&#8209;sided: <b>Approaching</b> / <b>Imminent</b>.</td></tr>
+  <tr><td>Threat damage</td><td>3</td><td>Double&#8209;sided chits, 1 / 2. One per threat that can stand.</td></tr>
+  <tr><td>Payload</td><td>1</td><td>The five&#8209;cell track.</td></tr>
+  <tr><td>Reference</td><td>5</td><td>The turn (2), Winning, Assembly uses (2).</td></tr>
+</table>
+<p>Print <b>generator/out/AoSD_Kit_PnP.pdf</b> (10 pages), or the five per&#8209;deck
+<b>AoSD_*_PnP.pdf</b> files. From the AoS box: <b>any three Assembly cards</b>. From 20 Strong: the
+17 unit dice &mdash;
+<span class="dice"><span class="sw P"></span>4 Purple, <span class="sw B"></span>4 Blue,
+<span class="sw G"></span>4 Green, <span class="sw Y"></span>4 Yellow,
+<span class="sw R"></span>1 Red</span> &mdash; and a token of your own for the payload.</p>
+
+<h2>The backs are the board, not the demand</h2>
+<p>This is the change everything else rests on, and the one rule to read before setting up. Each element
+printed on an Assembly <b>back</b> becomes a <b>slot</b>:</p>
+<ul>
+  <li>Its <b>colour dot still requires one die of that colour</b>, exactly as in construction. Red can
+      never satisfy a colour dot.</li>
+  <li>Its <b>number is how many dice fit</b> &mdash; a <b>capacity</b>, not a Target to beat.</li>
+</ul>
+<p>Three Advanced backs hold between 18 and 22 dice against a pool of 17, so <b>the allocation binds every
+turn</b>. That is the whole reason the finale has decisions in it: you cannot place everything, so you must
+choose where the dice go. No printed number changes to achieve this.</p>
+<div class="box">
+  <span class="lbl">It also dissolves the colour trap</span>
+  Under the shipped finale a handful of trios demanded more dice of one colour than the pool contains and
+  could not be allocated at all, and a colour you could not supply failed a whole stage. As a
+  <b>capacity</b>, a colour you cannot cover is just a slot you cannot fill &mdash; a disadvantage instead
+  of a dead game.
+</div>
+
+<h2>Setting up a finale in two minutes</h2>
+<p>You do not have to play a construction phase to try this. What follows is the state a Standard game
+actually arrives in.</p>
+<ol class="seq">
+  <li>Take <b>any three Assemblies</b> and turn them to their Advanced backs. Their backs carry
+      <b>6 to 9 elements</b> between them, since a back shows either two or three; 7 is typical. That
+      total <b>is</b> the number of missions you will face.</li>
+  <li>Shuffle the 8 Mission cards and deal that many <b>face down</b> as the Mission deck. If the trio
+      asks for 9, shuffle the discards back for the ninth.</li>
+  <li>Take <b>all 17 dice</b> as your pool.</li>
+  <li>Payload marker on <b>Start</b>. No threats standing, no damage chits in play, no failed missions.</li>
+  <li>Your Health is whatever you arrived with. It <b>cannot fall during the finale</b> &mdash; threat
+      activations cost none &mdash; so set it to <b>2</b> and leave it.</li>
+</ol>
+<p>To feel the pressure the rework is built around, add <b>1 or 2 Overheat cards</b> to the Mission deck
+before shuffling. Any Program card turned to its <b>Overheated</b> face serves as one; in a played game
+they are the Programs you overheated on the way here.</p>
+
+<h2>The turn</h2>
+<p>Resolve one mission card at a time, in this order. The two <b>The turn</b> reference cards carry the
+same eight steps.</p>
+<ol class="seq">
+  <li><b>Reveal</b> from the Mission deck. Each <b>Overheat</b> card revealed raises that mission&rsquo;s
+      Target by <b>+1</b>, to a maximum of <b>+2</b>, and is then discarded &mdash; keep revealing until a
+      mission appears.</li>
+  <li><b>Threats advance.</b> Turn each <b>Approaching</b> threat over to <b>Imminent</b>. Each threat
+      already <b>Imminent</b> <b>activates</b>: <b>exhaust 1 die</b> and <b>advance the payload one
+      step</b>, then discard it. Activations cost <b>no Health</b>.</li>
+  <li><b>A threat arrives.</b> Place one threat card <b>Approaching</b> side up.</li>
+  <li><b>Commit.</b> For <b>each Assembly independently</b>: fund the mission, or <b>hold the line</b>.
+      This is the decision the finale is built around.</li>
+  <li><b>Allocate and roll.</b> Dice onto the committed Assemblies&rsquo; slots up to capacity, colour dots
+      first; the remainder onto the holding Assemblies. Roll both groups.</li>
+  <li><b>Resolve the mission.</b> Compare the funding Assemblies&rsquo; successes to the Target. Scoring is
+      <b>binary</b>: meet it and the mission is completed, fall short and it is failed, and
+      <b>surplus successes are discarded</b>.</li>
+  <li><b>Resolve the line.</b> The holding Assemblies&rsquo; successes are <b>damage on the most advanced
+      threat</b>. <b>3 damage clears it</b>; damage carries over on a threat that survives.</li>
+  <li><b>Recover 2 dice</b> from the exhausted pile.</li>
+</ol>
+<div class="box warn">
+  <span class="lbl">Winning</span>
+  Work through every mission the trio asks for. You have won if you finish with <b>at most two failed
+  missions</b>, the payload <b>not at step 4</b>, and <b>at least 1 Health</b>. The <b>third</b> failed
+  mission loses the game, as does the payload arriving. The allowance is <b>2 at every rung</b> &mdash; it
+  is far too powerful a dial to vary, and the difficulty rungs do their work through the Program deck mix.
+</div>
+
+<h2>The payload, and the second way to lose</h2>
+<p>The track prints <b>five cells</b>: <b>Start</b>, three steps, and the fourth step, which
+<b>loses the game outright</b>. A threat activation advances the payload one step; <b>Dead Weight</b>
+advances it one as it is revealed and <b>Service Tunnel</b> moves it back one.</p>
+<p>The failure allowance and the payload track are <b>separate loss conditions</b>, and each turn spends one
+to protect the other. Dice sent to the mission are dice not holding the line, and a threat that goes off
+moves the payload whether or not the mission succeeded. The shipped finale has one loss condition, which
+is why nothing in it ever rewards holding back.</p>
+
+<h2>Standing threats</h2>
+<p>A threat arrives <b>Approaching</b> and is turned to <b>Imminent</b> at the next advance step; from
+Imminent it activates and leaves the table. The fuse is <b>the card&rsquo;s own two faces</b> &mdash; there
+is no track and no marker, because those two states are the whole of its life.</p>
+<p>Damage is the part that persists, so it gets the chit: tuck one <b>Damage</b> chit under a threat for
+the first point, turn it over for the second, and a third point <b>clears the threat</b> instead. Damage
+stays on a threat that survives the turn. At most three threats stand at once, which is why there are three
+chits; the fourth threat card is margin.</p>
+
+<h2>The eight missions</h2>
+<p>The Targets are the calibrated part of the deck. The complications are texture, and they are worth less
+than the Targets are.</p>
+<table>
+  <tr><th>Target</th><th>Mission</th><th>Complication</th></tr>
+  <tr><td>5</td><td>Dead Weight</td><td>Advance the payload one step as this card is revealed.</td></tr>
+  <tr><td>6</td><td>Sealed Corridor</td><td>No <b>purple</b> die may be placed on an Assembly funding this mission.</td></tr>
+  <tr><td>6</td><td>The Long Haul</td><td>Set this card aside as it is revealed. It is resolved after the last mission.</td></tr>
+  <tr><td>7</td><td>Precision Extraction</td><td>Only <b>one</b> Assembly may fund this mission.</td></tr>
+  <tr><td>7</td><td>Service Tunnel</td><td>Move the payload <b>back</b> one step as this card is revealed.</td></tr>
+  <tr><td>8</td><td>Hard Shoulder</td><td>Standing threats do not advance this turn.</td></tr>
+  <tr><td>8</td><td>Open Ground</td><td>No threat arrives this turn.</td></tr>
+  <tr><td>9</td><td>Point of No Return</td><td>If this mission fails, it counts as <b>two</b> failed missions.</td></tr>
+</table>
+<p>A trio can ask for nine missions and the deck holds eight. <b>If the Mission deck runs out, shuffle the
+discards and keep dealing</b> &mdash; the ninth is a repeat of a card you have already faced, Target and
+complication together. That is not the easiest of the three possible answers; it is the only one that does
+not change how many missions a long trio faces, which is the trade this finale is built on.</p>
+
+<h2>What each Assembly can do instead</h2>
+<p>Each Assembly may <b>always</b> send its successes to the mission. This is the one named alternative it
+has instead, printed on the two <b>Assembly uses</b> reference cards rather than on the Assembly cards
+themselves. <b>These nine are drafts.</b></p>
+<table>
+  <tr><th>Assembly</th><th>Instead of funding the mission</th></tr>
+  <tr><td>Rapid Approach</td><td>Spends <b>before</b> threats advance.</td></tr>
+  <tr><td>Correct a Heading</td><td>Move successes between Assemblies <b>after</b> the roll.</td></tr>
+  <tr><td>Recover from a Stumble</td><td>Absorb one threat activation.</td></tr>
+  <tr><td>Unobserved Entry</td><td>Stop a threat arriving, or remove one before it advances.</td></tr>
+  <tr><td>Carry a Moving Load</td><td>Carries the payload; the reserved die comes off this Assembly, not the pool.</td></tr>
+  <tr><td>Sustain Peak Output</td><td>Recover exhausted dice.</td></tr>
+  <tr><td>Place a Fragile Load</td><td>Bank successes between turns.</td></tr>
+  <tr><td>Cross Broken Ground</td><td>Ignore an Overheat rise on a mission it funds, and take the cost.</td></tr>
+  <tr><td>Erase the Audit Trail</td><td>Remove an Overheat card from the Mission deck.</td></tr>
+</table>
+
+<h2>At the table in Tabletop Simulator</h2>
+<p>Set AoS up as usual, then press <b>Start the Draft Finale</b> &mdash; the second button on the finale
+row, in this book&rsquo;s own brown. It clears the Program deck and both piles, deals the five decks, and
+says the turn in chat. Pressing it takes the shipped <b>Start the Finale</b> off the panel as well: you
+play one ending or the other, not both.</p>
+<p>It cannot do the two things the script cannot see &mdash; which three Assemblies you built, and how many
+elements their backs show &mdash; so <b>turning the trio over and cutting the Mission deck to that
+number is still by hand</b>, and the chat says so.</p>
+
+<h2>What this draft is for</h2>
+<p>These are the questions the rework exists to answer. They are worth holding in mind while playing, not
+ticking off afterwards.</p>
+<ul>
+  <li><b>Is the commit decision real?</b> Mission or line, per Assembly, every turn. If one of them is
+      obviously right most turns, the finale is a procedure and the rework has not done its job.</li>
+  <li><b>Does the payload track bite?</b> It is the second loss condition, and the reason holding the line
+      can ever pay. If it never gets past step 1, it is decoration.</li>
+  <li><b>Do the eight missions read as eight different jobs?</b> Facing a 5 and facing a 9 should feel
+      different.</li>
+  <li><b>Do the Assembly alternative uses earn their text?</b> Two earlier ones could not be priced at all
+      and were removed rather than reworded.</li>
+</ul>
+
+<h2>What is still open</h2>
+<ul>
+  <li><b>The nine Assembly alternative uses are drafts.</b> They are on a reference card, and not reprinted
+      onto the Assembly cards, for that reason.</li>
+  <li><b>The mission deck&rsquo;s Targets and text were never jointly designed.</b> The eight Targets were
+      calibrated while two of the slots were worth nothing. They balance; they were not designed together.</li>
+  <li><b>The payload marker is any token.</b> A proper component has not been designed.</li>
+  <li><b>The construction phase that feeds this finale is a separate change.</b> The rework shortens it and
+      makes the Program deck the clock, and it needs a 24&#8209;card reprint that is approved but not
+      printed. Until it is, play the construction phase as the shipped book says, or set a finale up by
+      hand as above.</li>
+  <li><b>Not placed against the difficulty peg.</b> The reworked ending has been measured, but by the model
+      and not at a table, and the modelled player is still short of what a one&#8209;step improvement in
+      skill ought to buy.</li>
+</ul>
+
+<div class="foot">AoS &middot; The Nobulous Set &middot; fan expansion for 20 Strong &middot; FINALE DRAFT KIT,
+not the rules of the shipped game &middot; not affiliated with Chip Theory Games</div>
+</div>
+</body></html>

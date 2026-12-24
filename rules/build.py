@@ -1,7 +1,8 @@
 """Rebuild the rulebook PDFs from the HTML sources.
 
-    python3 build.py            # all four
+    python3 build.py            # every book, drafts included
     python3 build.py bat nap    # just those
+    python3 build.py aos_finale_draft
 
 Needs WeasyPrint:  pip install weasyprint
 
@@ -70,11 +71,39 @@ import sys, os, re
 from weasyprint import HTML
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+# THE FOUR SHIPPED BOOKS, AND THE TWO DRAFTS UNDER THEM.
+#
+# A DRAFT BOOK THAT IS NOT BUILT HERE IS NOT CHECKED AT ALL. Both of these
+# were rendered by hand before 2026-12-24 - a one-line weasyprint call in a
+# shell - so neither got the footer-orphan question below, neither was
+# rebuilt by `python build.py`, and nothing noticed when its HTML moved
+# ahead of its PDF. The cost is the same one check_app_sync records against
+# AoS_Rulebook.pdf on 2026-11-25: the HTML was right and the PDF a reader
+# opens was a version behind, with no error anywhere.
+#
+# THEY ARE STILL NOT IN check_app_sync's RULEBOOK CHECKS, and that is not
+# an oversight. Its _PAGES budget, its Chip Theory credit sweep and its
+# PDF-matches-HTML comparison all name the four books the mod serves and
+# the set ships. A draft has no page budget to hold - it is as long as the
+# draft is - and it describes rules no card prints, so the number checks
+# further down that file would be comparing a draft against the shipped
+# generators and failing on purpose. What a draft DOES owe a reader is the
+# attribution line and a last page with something on it, and that is
+# exactly what this script asks of every key in here.
 BOOKS = {
     'bat': 'BAT_Rulebook.pdf',
     'nap': 'NAP_Rulebook.pdf',
     'aos': 'AoS_Rulebook.pdf',
     'nrj': 'NRJ_Campaign_Supplement.pdf',
+    # The reworked finale as a playable kit: the rules of the five AoSD_*
+    # decks, which is the book to hand someone who has pressed `Start the
+    # Draft Finale` and wants to know what to do next.
+    'aos_finale_draft': 'AoS_Finale_Draft_Kit.pdf',
+    # The whole rework written out as rules prose, construction phase
+    # included, with the design argument beside it. Longer, and not a book
+    # to play from - the construction half needs a reprint that is approved
+    # and not printed.
+    'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf',
 }
 
 FOOT = re.compile(r'<div class="foot">.*?</div>', re.S)

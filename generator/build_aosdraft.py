@@ -390,12 +390,65 @@ assert not extra, 'printed text for clause(s) not in the deck: %s' % \
 assert sorted(t for t, _c in deck) == [5, 6, 6, 7, 7, 8, 8, 9], \
     'the Targets moved: %s' % sorted(t for t, _c in deck)
 
+
+# ------------------------------------------------- and the book agrees
+
+# THE THIRD COPY OF THE MISSION TEXT, which is the one that can rot
+# quietly. MISSIONS above is transcribed from rules/aos_mission_draft.html
+# and asserted against the model; rules/aos_finale_draft.html prints the
+# same eight cards as a table, because a player reading the rules needs to
+# see what is in the deck without dealing it. Three owners of one sentence
+# is exactly the shape this repository keeps being bitten by, so the two
+# that are not the model are both held against it HERE, where the model is
+# live and the pairing of Target to card can be checked - nothing that
+# walks source can resolve MISSION_DECK_V5, which is a comprehension over
+# a comprehension.
+#
+# IT RUNS BEFORE ANY RENDERING, on purpose: a reworded complication fails
+# in under a second rather than after the decks are built. check_app_sync
+# holds the names and texts on its own, out of MISSIONS, so a drift is
+# still caught by a check that needs neither WeasyPrint nor this script.
+_BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir,
+                     'rules', 'aos_finale_draft.html')
+
+
+def _book_check():
+    html = open(_BOOK, encoding="utf-8").read()
+    rows = re.findall(r'<tr><td>(\d)</td><td>([^<]+)</td><td>(.*?)</td></tr>',
+                      html)
+    want = [(t, MISSIONS[c][0], _plain(MISSIONS[c][1]))
+            for t, c in sorted(deck, key=lambda tc: (tc[0], MISSIONS[tc[1]][0]))]
+    got = [(int(t), n, _plain(x)) for t, n, x in rows]
+    bad = []
+    if got != want:
+        bad.append('the mission table does not match the cards:\n'
+                   '    book  %s\n    cards %s' % (got, want))
+    # THE NUMBERS THE BOOK PRINTS IN PROSE, each against the constant that
+    # owns it. These are the sentences a player plays from, and every one
+    # of them is a model dial that has moved at least once.
+    for phrase, ok in (
+            ('the payload <b>not at step %d</b>' % aos.FINALE_TRACK, None),
+            ('<b>3 damage clears it</b>', aos.FINALE_THREAT_CLEAR == 3),
+            ('<b>Recover 2 dice</b>', aos.FINALE_THREAT_RECOVERY == 2),
+            ('maximum of <b>+%d</b>' % aos.FINALE_MISSION_RAISE_CAP, None),
+            ('at most two failed\n  missions', aos.FINALE_ALLOWANCE == 2),
+            ('<b>exhaust 1 die</b>', aos.FINALE_THREAT_BITE == 1),
+    ):
+        if ok is False:
+            bad.append('the model moved under %r' % phrase)
+        elif phrase not in html:
+            bad.append('the book does not say %r' % phrase)
+    assert not bad, 'rules/aos_finale_draft.html:\n  ' + '\n  '.join(bad)
+    print('Rulebook', len(rows), 'missions agree with the cards')
+
 make_back('CardBack_AoSD_Mission', 'AoS', 'Mission', MISSION_ACCENT)
 make_back('CardBack_AoSD_Track', 'AoS', 'Finale draft', TRACK_ACCENT, LANDSCAPE)
 
 def _plain(h):
     return re.sub(r'<[^>]+>', '', h)
 
+
+_book_check()
 
 order = sorted(deck, key=lambda tc: (tc[0], MISSIONS[tc[1]][0]))
 cards = [mission(t, c) for t, c in order]

@@ -203,6 +203,39 @@ the stages finale its Program mix was calibrated for, and the gate above is
 untouched. The finale can be played with the cards in the box because it
 resolves the Assembly BACKS, which no part of the rework changes.
 
+AND IT HAS A RULEBOOK SINCE 2026-12-24 - `rules/aos_finale_draft.html` ->
+`rules/AoS_Finale_Draft_Kit.pdf`, three pages, which is the book to play
+from and the thing to hand anyone who has pressed the button. It shipped
+for a day without one, and the report was "it is unclear how the finale
+works". SAME FAMILY AS THE MISSING BUTTON, one step on: the kit was
+reachable and not legible. Every check asks whether the owners agree about
+a component, and `test_setup.py` now asks whether a player can reach it -
+none asks whether a player can be TOLD WHAT TO DO WITH IT, and a component
+nobody can play reads as a broken component however correct it is.
+`rules/AoS_FINALE_DRAFT_KIT.md` is the argument and what is open; the book
+is the procedure, and setup and the turn live in ONE of them.
+
+AND A DRAFT BOOK NOT IN `rules/build.py`'s `BOOKS` IS A BOOK NOTHING
+CHECKS. Both drafts were rendered by hand in a shell until that day, so
+neither got the footer-orphan question, neither was rebuilt by `python
+build.py`, and nothing would have noticed its HTML moving ahead of its PDF
+- `AoS_Rulebook.pdf` shipped a version behind its own HTML on 2026-11-25
+for exactly that reason. They are in `BOOKS` now, and deliberately NOT in
+`check_app_sync.py`'s `_PAGES`, its credit sweep or its PDF-matches-HTML
+comparison: those name the four books the set ships, a draft has no page
+budget to hold, and a draft describes rules no card prints.
+
+THE MISSION TEXT HAS THREE OWNERS NOW, and two checks hold it. The names
+and complications live in `build_aosdraft.py`'s `MISSIONS`, in
+`rules/aos_mission_draft.html` and in the kit book's table; the Targets
+come from `simulation/aos.py`'s `MISSION_DECK_V5`, which is a
+comprehension over a comprehension, so NOTHING THAT WALKS SOURCE CAN
+RESOLVE IT. `_book_check()` in `build_aosdraft.py` holds the pairing with
+the model live, and refuses to render a deck until the book agrees;
+`check_app_sync.py` holds the names and texts out of that literal dict, so
+a reworded card fails without WeasyPrint. Put a model number in that book
+and put it in `_book_check`'s phrase list in the same change.
+
 AND IT HAS ITS OWN BUTTON ON THE TABLE - `startDraftFinale` in
 `tts/lua.lua`, beside `Start the Finale` and sharing `STATE.finale`, so
 only one ending can be started. IT SHIPPED FOR ONE DAY WITHOUT ONE, and

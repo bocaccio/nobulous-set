@@ -9,6 +9,13 @@ Built by `generator/build_aosdraft.py`. Print
 `generator/out/AoSD_Kit_PnP.pdf` (10 pages), or the five per-deck
 `AoSD_*_PnP.pdf` files.
 
+**The rules are `rules/AoS_Finale_Draft_Kit.pdf`**, built from
+`rules/aos_finale_draft.html` by `rules/build.py`. That book is what a
+player reads; this note is why the kit is shaped the way it is, and what
+is still open about it. The one thing both of them say is the mission
+deck, and `build_aosdraft.py` holds the book's table against the cards so
+the two cannot drift.
+
 ## Why this is playable with the cards in the box
 
 The finale resolves the **three Assembly backs**, and neither the
@@ -64,40 +71,19 @@ Assemblies you built, and how many elements their backs show - so turning
 the trio over and cutting the Mission deck to that number is still by
 hand, and the chat says so.
 
-## Setting up a finale in two minutes
+## Setting up a finale, and the turn
 
-(This is the by-hand version, and the one the printed kit needs.)
+Both are in the book - `rules/AoS_Finale_Draft_Kit.pdf`, "Setting up a
+finale in two minutes" and "The turn" - and they are deliberately not
+repeated here. A procedure written in two places is a procedure that
+disagrees with itself eventually, and the book is the copy a player has
+in front of them.
 
-You do not have to play a construction phase. Sampling what actually
-reaches the finale at Standard (`aosbench.entry_states`), the modal
-entry is **7 missions, no Overheat cards, the full 17-dice pool**:
-
-1. Take **any three Assemblies** and turn them to their Advanced backs.
-   Their backs carry **6 to 9 elements** between them; 7 is typical. That
-   total **is** the number of missions you will face.
-2. Shuffle the 8 Mission cards. Deal that many face down as the Mission
-   deck. If the trio asks for 9, shuffle the discards back for the ninth.
-3. Take **all 17 dice** as your pool.
-4. Payload marker on **Start**. No threats standing. No failed missions.
-5. Your Health is whatever you arrived with - **it cannot fall during the
-   finale**, since threat activations cost none. Use 2.
-
-To feel the pressure the rework is built around, add 1 or 2 Overheat cards
-(any Program's Overheated face) to the Mission deck: each one revealed
-raises the next mission's Target by +1, to a maximum of +2.
-
-## The turn
-
-The two Reference cards carry it. In short: reveal a mission; advance
-threats (Approaching turns to Imminent, Imminent **activates** - exhaust 1
-die and advance the payload); one new threat arrives; **commit each
-Assembly independently** to the mission or to holding the line; allocate
-and roll; resolve the mission against its Target (binary, surplus
-discarded); spend the line's successes as damage on the most advanced
-threat (3 clears it, damage carries); recover 2 dice.
-
-Win with **at most two failed missions**, the payload **not at step 4**,
-and **at least 1 Health**.
+Why a finale can be set up without playing a construction phase at all:
+sampling what actually reaches it at Standard (`aosbench.entry_states`),
+the modal entry is **7 missions, no Overheat cards, the full 17-dice
+pool** - so that state is worth starting from rather than earning, when
+the thing under test is the ending.
 
 ## What to look at
 
