@@ -72,11 +72,37 @@ chit, keeping carried damage and cutting the clear to 2 (one point of
 damage is a single bit, which a rotation can show), is worse at both:
 1.75 and 1.9%.
 
-What is **not** measured is what an all-or-nothing line does to the
-decision. Holding the line for one or two successes now pays nothing, so
-each threat is a commitment rather than a thing you chip at. That is a
-question about whether a choice survives, not about level, and no figure
-here answers it.
+**And the decision survives it** - measured 2026-12-24,
+`simulation/aosline.txt`, because a level figure cannot answer a question
+about whether a choice exists. What prices a decision is the gap between
+playing it well and not playing it at all, so the printed policy was run
+against the two that refuse to read the board: fund with **all** three
+every turn, and fund with exactly **one** and always hold two.
+
+| | Easy | Std | Hard | Nob |
+|---|---|---|---|---|
+| reading the board is worth, damage carries | +13.2 | +9.5 | +6.5 | +3.0 |
+| **reading the board is worth, one turn or nothing** | **+11.7** | **+8.1** | **+5.7** | **+2.7** |
+
+Eight points at Standard, against a whole difficulty budget of 2.1. The
+*shape* of the choice did not move either: the policy still commits two
+Assemblies on 63% of turns, one on 26%, three on 3% and writes the mission
+off on 8% - within a tenth of a point of the carrying version - and the
+best commitment margin is **interior at 1.5** under both rules, so the
+Target is still worth reading closely and the right play is unchanged.
+
+What the rule actually costs is **thrown-away output**: 50.7% of the line's
+successes now buy nothing, against 45.5%. And it charges that to the player
+who is reading. Funding with all three loses **exactly 0.0** at every rung -
+it has no holders, so the clearing rule cannot touch it - always-hold-two
+loses 0.1 to 0.2, and the printed policy loses 0.3 to 1.5. **A rule that
+wastes small outputs taxes skilled play specifically**, which is the same
+shape as a ladder-compressing cost one level down.
+
+One thing the sweep turned up and nothing acts on: the best commitment
+margin is 1.5 and the kit plays at **1.0**, worth about a point at Standard
+under both rules. A sweep cell is a candidate, never a placement, and the
+mixes were calibrated around the printed value.
 
 At most 3 threats stand at once (3.5% of turns); the fourth threat card
 is margin.

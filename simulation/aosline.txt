@@ -1,0 +1,66 @@
+DOES THE COMMIT DECISION SURVIVE THE ALL-OR-NOTHING LINE?
+simulation/aosline.py, 2026-12-24. 1500 games an arm, seeds shared.
+
+The question the kit's rulebooks flagged as open when damage stopped
+carrying: holding the line for one or two successes now pays nothing,
+so is 'fund or hold' still a decision every turn?
+
+==============================================================
+THE VALUE OF THE DECISION is READ minus the better of the two
+ends. A decision that has collapsed shows a figure near zero at
+every rung: the board stopped being worth reading.
+
+DAMAGE CARRIES (the old rule)
+policy                   Easy  Std Hard  Nob  | |off|  line waste
+ALL  (never hold)       56.7  39.2  29.3  12.0  |  8.95   53.0%
+ONE  (always hold 2)     7.1   4.4   3.3   0.9  | 39.32   57.9%
+READ (printed)          69.9  48.7  35.9  15.0  |  1.18   45.1%
+READ - best end        +13.2  +9.5  +6.5  +3.0
+ALL - ONE (the ends)   +49.5 +34.8 +26.0 +11.1
+
+DAMAGE DOES NOT CARRY (printed since 2026-12-24)
+policy                   Easy  Std Hard  Nob  | |off|  line waste
+ALL  (never hold)       56.7  39.2  29.3  12.0  |  8.95   53.0%
+ONE  (always hold 2)     6.9   4.3   3.1   0.9  | 39.43   58.5%
+READ (printed)          68.4  47.3  35.1  14.7  |  1.90   50.5%
+READ - best end        +11.7  +8.1  +5.7  +2.7
+ALL - ONE (the ends)   +49.7 +34.9 +26.2 +11.1
+
+WHAT THE RULE CHANGE DID TO IT, rung by rung:
+ALL  (never hold)       +0.0  +0.0  +0.0  +0.0
+ONE  (always hold 2)    -0.2  -0.1  -0.2  +0.0
+READ (printed)          -1.5  -1.4  -0.8  -0.3
+
+==============================================================
+HOW MANY ASSEMBLIES THE PRINTED POLICY COMMITS, per finale turn.
+0 is a mission written off on purpose. A policy that has stopped
+choosing reads as one column at or near 100%.
+arm                            0       1       2       3   turns    waste
+ Easy
+  damage carries            6.2%   27.0%   64.6%    2.1%    8574    43.9%
+  one turn or nothing       6.9%   26.9%   64.1%    2.1%    8537    49.4%
+ Standard
+  damage carries            7.4%   26.5%   62.9%    3.2%    5957    45.4%
+  one turn or nothing       8.0%   26.4%   62.3%    3.2%    5924    50.8%
+ Hard
+  damage carries            7.4%   25.8%   64.0%    2.8%    4354    45.6%
+  one turn or nothing       8.1%   25.8%   63.2%    2.9%    4340    50.9%
+ Nobulous
+  damage carries            7.6%   24.1%   63.8%    4.6%    1887    45.5%
+  one turn or nothing       8.1%   24.1%   63.1%    4.7%    1881    50.7%
+
+==============================================================
+FINALE_COMMIT_MARGIN swept, Standard. The printed value is 1.0.
+An interior optimum means the Target is worth reading closely;
+a best at either end means the policy should stop reading it.
+margin      chip ON chip OFF
+-2.0          15.5%    15.3%
+-1.0          34.1%    33.5%
+0.0           44.1%    43.1%
+0.5           46.7%    45.4%
+1.0           48.7%    47.3%
+1.5           49.7%    48.7%
+2.0           47.7%    46.3%
+3.0           44.1%    42.7%
+5.0           40.9%    40.5%
+

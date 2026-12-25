@@ -362,9 +362,45 @@ four rungs before it was taken (`simulation/aosrow.txt`): 69.9 / 46.3 /
 version read 1.25 - 0.42 of level, still passing - and THE PAYLOAD BITES
 HARDER for it, killing 6.0% of games against 4.2%. The other way to retire
 the chit, keeping carried damage and cutting the clear to 2 so one point
-is a single bit, is worse at both: 1.75 and 1.9%. What is NOT measured is
-whether an all-or-nothing line still holds a decision, since holding for
-one or two successes now pays nothing.
+is a single bit, is worse at both: 1.75 and 1.9%. IT DOES STILL HOLD A
+DECISION, measured the same day in `simulation/aosline.py` - see the
+paragraph below, because a level figure cannot answer that question.
+
+AND A LEVEL FIGURE CANNOT TELL YOU A DECISION IS STILL THERE. "Is it still
+a choice?" is not "is it still as hard?", and the AoS kit needed both
+answered about the same rule. What prices a decision is the gap between
+playing it well and NOT PLAYING IT AT ALL, which is an interval and not a
+number: `aosline.py` runs the printed policy against the two that refuse to
+read the board - fund with ALL three every turn, and fund with exactly ONE
+and always hold two. Reading the board is worth +11.7 / +8.1 / +5.7 / +2.7
+under the printed rule against +13.2 / +9.5 / +6.5 / +3.0 under the one it
+replaced. Eight points at Standard, against a whole difficulty budget of
+2.1, so the decision is not close to gone.
+
+AND THE SHAPE OF IT DID NOT MOVE AT ALL, which is the part a win rate hides.
+The policy still commits two Assemblies on 63% of turns, one on 26%, three
+on 3% and writes the mission off on 8% - within a tenth of a point of the
+carrying version at every rung - and `FINALE_COMMIT_MARGIN` still peaks
+INTERIOR, at 1.5 under both rules. An optimum at a corner would have been a
+tuition fee rather than a dilemma; it is neither. A MEAN WOULD HAVE HIDDEN
+THIS: "1.60 Assemblies of 3" is what a collapsed policy prints and also what
+a 26/63 split of one and two prints, and only the second is a choice. Count
+the turns, never average them.
+
+AND THE RULE TAXES SKILLED PLAY SPECIFICALLY. Funding with all three loses
+EXACTLY 0.0 at every rung - it has no holders, so the clearing rule cannot
+reach it, which is also the control proving the harness isolates the rule -
+always-hold-two loses 0.1 to 0.2, and the printed policy loses 0.3 to 1.5.
+What it costs is thrown-away output: 50.7% of the line's successes now buy
+nothing against 45.5%. A rule that wastes SMALL outputs is a rule that
+charges the player who is reading the board, which is the ladder-compressing
+shape one level down.
+
+AND THE PRINTED COMMITMENT MAY BE HALF A STEP TIMID. That sweep's best cell
+is `FINALE_COMMIT_MARGIN` 1.5 and the kit plays at 1.0, worth about a point
+at Standard under both rules. It is a sweep cell, so it is a candidate and
+never a placement, and the mixes were calibrated around the printed value.
+Nothing was changed on it.
 
 AND THE PAYLOAD IS A STACK, BECAUSE A TRACK NEEDS A MARKER. Three cards
 face up, the top one showing how many advances it still absorbs; advancing
