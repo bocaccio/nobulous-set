@@ -462,8 +462,22 @@ _BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir,
                      'rules', 'aos_finale_draft.html')
 
 
+# A PHRASE MUST NOT ENCODE WHERE THE LINE WRAPPED. The first version of
+# this check searched the raw HTML, so 'at most two failed\n  missions'
+# carried the book's own indentation into the test and re-flowing a
+# paragraph would have failed it for no reason at all. Phrases are written
+# naturally and matched against whitespace-collapsed HTML.
+_ORD = {1: 'first', 2: 'second', 3: 'third', 4: 'fourth', 5: 'fifth',
+        6: 'sixth', 7: 'seventh', 8: 'eighth'}
+
+
+def _flat(t):
+    return re.sub(r'\s+', ' ', t)
+
+
 def _book_check():
     html = open(_BOOK, encoding="utf-8").read()
+    flat = _flat(html)
     rows = re.findall(r'<tr><td>(\d)</td><td>([^<]+)</td><td>(.*?)</td></tr>',
                       html)
     want = [(t, MISSIONS[c][0], _plain(MISSIONS[c][1]))
@@ -477,7 +491,13 @@ def _book_check():
     # owns it. These are the sentences a player plays from, and every one
     # of them is a model dial that has moved at least once.
     for phrase, ok in (
-            ('the payload <b>not at step %d</b>' % aos.FINALE_TRACK, None),
+            # THE STACK REPLACED A TRACK, so the win condition names a
+            # card and not a cell - there is no step 4 to be short of any
+            # more. What still owns FINALE_TRACK is the advance that finds
+            # nothing left to discard, which is why this reads as a word.
+            ('a Payload card still in the stack', None),
+            ('the <b>%s</b> advance loses the game'
+             % _ORD[aos.FINALE_TRACK], None),
             ('<b>3 damage clears it</b>', aos.FINALE_THREAT_CLEAR == 3),
             # THE SENTENCE THAT RETIRED A COMPONENT. If damage ever carries
             # again the kit needs a chit back, and the set does not print
@@ -487,12 +507,12 @@ def _book_check():
             ('<b>3</b> showing', aos.FINALE_TRACK - 1 == 3),
             ('<b>Recover 2 dice</b>', aos.FINALE_THREAT_RECOVERY == 2),
             ('maximum of <b>+%d</b>' % aos.FINALE_MISSION_RAISE_CAP, None),
-            ('at most two failed\n  missions', aos.FINALE_ALLOWANCE == 2),
+            ('at most two failed missions', aos.FINALE_ALLOWANCE == 2),
             ('<b>exhaust 1 die</b>', aos.FINALE_THREAT_BITE == 1),
     ):
         if ok is False:
             bad.append('the model moved under %r' % phrase)
-        elif phrase not in html:
+        elif _flat(phrase) not in flat:
             bad.append('the book does not say %r' % phrase)
     assert not bad, 'rules/aos_finale_draft.html:\n  ' + '\n  '.join(bad)
     print('Rulebook', len(rows), 'missions agree with the cards')

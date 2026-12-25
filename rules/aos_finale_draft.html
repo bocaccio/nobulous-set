@@ -40,8 +40,8 @@ faced and nothing carries over, so the finale does not measure a total: it count
 came up short, and the <b>third</b> shortfall ends the run.</p>
 <p><b>The interference is the threats.</b> One arrives every turn and spends a turn <b>Approaching</b>
 before it goes off. A threat going off does not hurt the machine &mdash; the machine is fine. It is the
-<b>load</b> that is not: each activation shifts the payload one step along its track, and the fourth step
-loses the game however well the missions went.</p>
+<b>load</b> that is not: each activation <b>advances the payload one step</b>, and the <b>fourth</b>
+advance loses the game however well the missions went.</p>
 <p><b>So every turn asks the same question of three Assemblies.</b> Point them at the mission in front of
 you and the threats get a free turn; point them at the threats and the mission comes up short. The machine
 cannot do both, because its three backs hold more dice than you own. That is the whole finale. The shipped
@@ -146,16 +146,18 @@ same eight steps.</p>
 <div class="box warn">
   <span class="lbl">Winning</span>
   Work through every mission the trio asks for. You have won if you finish with <b>at most two failed
-  missions</b>, the payload <b>not at step 4</b>, and <b>at least 1 Health</b>. The <b>third</b> failed
+  missions</b>, <b>a Payload card still in the stack</b>, and <b>at least 1 Health</b>. The <b>third</b> failed
   mission loses the game, as does the payload arriving. The allowance is <b>2 at every rung</b> &mdash; it
   is far too powerful a dial to vary, and the difficulty rungs do their work through the Program deck mix.
 </div>
 
 <h2>The payload, and the second way to lose</h2>
-<p>The track prints <b>five cells</b>: <b>Start</b>, three steps, and the fourth step, which
-<b>loses the game outright</b>. A threat activation advances the payload one step; <b>Dead Weight</b>
-advances it one as it is revealed and <b>Service Tunnel</b> moves it back one.</p>
-<p>The failure allowance and the payload track are <b>separate loss conditions</b>, and each turn spends one
+<p>The payload starts as <b>three cards</b> and every advance discards the top one, so the
+<b>fourth</b> advance &mdash; the one that finds nothing left to discard &mdash; <b>loses the game
+outright</b>. A threat activation advances it one step; <b>Dead Weight</b> advances it one as it is
+revealed, and <b>Service Tunnel</b> moves it back one by returning the last card discarded. See
+<b>The payload is a stack</b> below for the component.</p>
+<p>The failure allowance and the payload are <b>separate loss conditions</b>, and each turn spends one
 to protect the other. Dice sent to the mission are dice not holding the line, and a threat that goes off
 moves the payload whether or not the mission succeeded. The shipped finale has one loss condition, which
 is why nothing in it ever rewards holding back.</p>
@@ -261,10 +263,15 @@ count are all by hand</b>, and the chat says so.</p>
 <p>These are the questions the rework exists to answer. They are worth holding in mind while playing, not
 ticking off afterwards.</p>
 <ul>
-  <li><b>Is the commit decision real?</b> Mission or line, per Assembly, every turn. If one of them is
-      obviously right most turns, the finale is a procedure and the rework has not done its job.</li>
-  <li><b>Does the payload track bite?</b> It is the second loss condition, and the reason holding the line
-      can ever pay. If it never gets past step 1, it is decoration.</li>
+  <li><b>Is the commit decision real?</b> Mission or line, per Assembly, every turn. <b>The model says
+      yes</b> &mdash; reading the board is worth +11.7 / +8.1 / +5.7 / +2.7 points over a policy that
+      refuses to, and the choice splits two Assemblies / one Assembly 63% / 26% of turns rather than
+      settling on an answer. What a model cannot tell you is whether it <em>feels</em> like a decision at
+      the table, or merely like arithmetic you are obliged to redo each turn.</li>
+  <li><b>Does the payload bite?</b> It is the second loss condition, and the reason holding the line can
+      ever pay. <b>It kills 6.0% of games</b> at Standard, up from 4.2% while damage still carried, so it
+      is not decoration. Whether it bites <em>visibly</em> &mdash; whether you feel it coming &mdash; is
+      the open half.</li>
   <li><b>Do the eight missions read as eight different jobs?</b> Facing a 5 and facing a 9 should feel
       different.</li>
   <li><b>Do the Assembly alternative uses earn their text?</b> Two earlier ones could not be priced at all
@@ -286,10 +293,12 @@ ticking off afterwards.</p>
       <b>thrown&#8209;away output</b> &mdash; 50.7% of the line&rsquo;s successes buy nothing, against
       45.5% &mdash; and it charges that almost entirely to the player who is reading: funding with
       everything loses <b>exactly 0.0</b> at every rung. See <b>simulation/aosline.txt</b>.</li>
-  <li><b>The printed commitment may be half a step timid.</b> Sweeping the margin the policy commits
-      against, the best cell is <b>1.5</b> under both rules and the kit plays at 1.0, worth about a point
-      at Standard. That is a sweep cell and not a placement, and the shipped mixes were calibrated around
-      the printed value.</li>
+  <li><s><b>Should the printed commitment be half a step bolder?</b></s> <b>Asked and declined,
+      2026&#8209;12&#8209;24.</b> Sweeping the margin the policy commits against, the best cell is
+      <b>1.5</b> and the kit plays at <b>1.0</b>, worth about a point at Standard under both rules. A
+      sweep cell is a candidate and never a placement, and the mixes were calibrated around the printed
+      value &mdash; a point bought by re&#8209;cutting a calibrated mix is not a point. Recorded here
+      because any later margin sweep reproduces the same cell.</li>
   <li><b>Six Overheat cards is a cap that has not been measured.</b> It binds in roughly the heaviest tenth
       of games, and those are the games where the link between a bad construction phase and a hard ending
       is supposed to be felt. Capping there may be exactly backwards.</li>

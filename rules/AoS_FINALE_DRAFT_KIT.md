@@ -41,8 +41,7 @@ cards, the 20 dice, and the dial chip."* The kit was the only place in the
 repository that broke it, in two ways, and both are fixed below.
 
 In the TTS mod the four decks are in the **AoS box**, labelled `Draft
-Missions`, `Draft Threats`, `Draft Threat Damage`, `Draft Payload Track`
-and `Draft Reference`. No *setup* deals them, on purpose; the draft
+Missions`, `Draft Threats`, `Draft Payload` and `Draft Reference`. No *setup* deals them, on purpose; the draft
 finale button does.
 
 ### Why a threat is a card with two faces and not a track
@@ -99,10 +98,13 @@ loses 0.1 to 0.2, and the printed policy loses 0.3 to 1.5. **A rule that
 wastes small outputs taxes skilled play specifically**, which is the same
 shape as a ladder-compressing cost one level down.
 
-One thing the sweep turned up and nothing acts on: the best commitment
-margin is 1.5 and the kit plays at **1.0**, worth about a point at Standard
-under both rules. A sweep cell is a candidate, never a placement, and the
-mixes were calibrated around the printed value.
+One thing the sweep turned up, **asked and declined on 2026-12-24**: the
+best commitment margin is 1.5 and the kit plays at **1.0**, worth about a
+point at Standard under both rules. A sweep cell is a candidate, never a
+placement, the mixes were calibrated around the printed value, and a point
+bought by re-cutting a calibrated mix is not a point. Recorded as settled
+rather than open, because any later margin sweep reproduces the same cell
+and would otherwise raise the same proposal again.
 
 At most 3 threats stand at once (3.5% of turns); the fourth threat card
 is margin.
@@ -140,11 +142,17 @@ The rework exists to answer these. They are the questions worth holding in
 mind, not a checklist:
 
 - **Is the commit decision real?** Mission or line, per Assembly, every
-  turn. If one of them is obviously right most turns, the finale is a
-  procedure and the rework has not done its job.
-- **Does the payload track bite?** It is the second loss condition, and the
-  reason holding the line can ever pay. If it never gets past step 1, it
-  is decoration.
+  turn. **The model says yes** - reading the board is worth +11.7 / +8.1 /
+  +5.7 / +2.7 points over a policy that refuses to, and the choice splits
+  two Assemblies / one Assembly 63% / 26% of turns rather than settling on
+  an answer (`simulation/aosline.txt`). What a model cannot tell you is
+  whether it *feels* like a decision at the table, or merely like
+  arithmetic you are obliged to redo every turn.
+- **Does the payload bite?** It is the second loss condition, and the
+  reason holding the line can ever pay. **It kills 6.0% of games** at
+  Standard, up from 4.2% while damage still carried, so it is not
+  decoration. Whether it bites *visibly* - whether you feel it coming - is
+  the open half.
 - **Do the eight missions read as eight different jobs?** Their Targets
   are the calibrated part - facing a 5 and facing a 9 should feel
   different. The complications are there for texture and are worth about
