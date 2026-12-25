@@ -1,0 +1,89 @@
+THE THREAT ROW - simulation/aosrow.py, 2026-12-24.
+Jon's alternative to the kit's threat queue, modelled as
+FINALE_THREAT_MODE = "row". 1500 games an arm, seeds shared across
+every arm, the reworked finale configured (MISSION_DECK_V5).
+
+Nothing here is printed. The kit deals four queue threats.
+
+==============================================================
+THE ROW AGAINST THE QUEUE, by rung. 'row 0' is how often the
+line emptied the row; 'payld' and 'miss' are the two deaths.
+
+Easy
+arm                          game   ticks   clrd  track   row 0  payld    miss
+  queue (printed)           71.0%    0.00   4.21   1.18    0.0%   3.8%   12.0%
+  row of 3                  64.5%    1.18   3.71   1.54   81.0%   9.6%   14.0%
+  row of 4                  65.5%    1.18   4.60   1.55   77.7%   8.6%   13.8%
+  row of 5                  64.7%    1.29   5.44   1.66   69.6%   9.7%   13.5%
+  row of 6                  64.7%    1.39   6.24   1.77   61.3%   8.9%   14.3%
+
+Standard
+arm                          game   ticks   clrd  track   row 0  payld    miss
+  queue (printed)           47.1%    0.00   4.12   1.28    0.0%   4.3%   13.7%
+  row of 3                  41.8%    1.23   3.70   1.63   79.4%  11.4%   15.9%
+  row of 4                  43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
+  row of 5                  43.2%    1.23   5.35   1.64   69.3%   8.7%   16.1%
+  row of 6                  41.7%    1.38   6.13   1.78   59.0%  10.8%   16.6%
+
+Hard
+arm                          game   ticks   clrd  track   row 0  payld    miss
+  queue (printed)           37.1%    0.00   4.14   1.29    0.0%   5.3%   12.0%
+  row of 3                  34.1%    1.14   3.66   1.54   81.9%   9.7%   14.4%
+  row of 4                  33.4%    1.16   4.52   1.59   77.0%  10.3%   15.3%
+  row of 5                  33.7%    1.27   5.40   1.70   68.9%  10.1%   14.9%
+  row of 6                  33.4%    1.39   6.20   1.82   60.5%  10.0%   15.6%
+
+Nobulous
+arm                          game   ticks   clrd  track   row 0  payld    miss
+  queue (printed)           14.5%    0.00   4.03   1.36    0.0%   3.4%   15.3%
+  row of 3                  13.4%    1.13   3.61   1.54   79.5%   8.6%   16.4%
+  row of 4                  13.1%    1.05   4.35   1.48   74.6%   8.6%   17.9%
+  row of 5                  13.3%    1.23   5.23   1.66   66.4%   6.3%   19.0%
+  row of 6                  12.7%    1.31   5.95   1.74   59.3%  10.8%   17.9%
+
+==============================================================
+ROW SIZE at the printed four-step track, Standard.
+arm                          game   ticks   clrd  track   row 0  payld    miss
+queue (printed)             47.1%    0.00   4.12   1.28    0.0%   4.3%   13.7%
+row of 2                    43.9%    1.11   2.74   1.49   85.0%   8.8%   14.8%
+row of 3                    41.8%    1.23   3.70   1.63   79.4%  11.4%   15.9%
+row of 4                    43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
+row of 5                    43.2%    1.23   5.35   1.64   69.3%   8.7%   16.1%
+row of 6                    41.7%    1.38   6.13   1.78   59.0%  10.8%   16.6%
+row of 7                    42.0%    1.46   6.81   1.89   49.8%   9.9%   17.1%
+row of 8                    42.9%    1.48   7.33   1.91   40.1%   8.0%   17.3%
+
+==============================================================
+TRACK LENGTH at a row of 4, Standard. The standalone sketch said
+a four-step track cannot run out in a seven-turn finale.
+arm                          game   ticks   clrd  track   row 0  payld    miss
+track 2                     24.7%    0.68   3.56   1.21   58.6%  45.0%   12.1%
+track 3                     35.7%    1.02   4.21   1.48   69.1%  23.3%   14.5%
+track 4                     43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
+track 5                     46.5%    1.28   4.61   1.69   74.8%   3.0%   16.1%
+
+==============================================================
+THE PROPOSAL AS WRITTEN vs the repair. False: the tick fires when
+every REMAINING card is flipped, so a cleared card is also a turn
+of clock. True: a marker walks the original row over the gaps.
+arm                          game   ticks   clrd  track   row 0  payld    miss
+row 3, gaps False           41.8%    1.23   3.70   1.63   79.4%  11.4%   15.9%
+row 3, gaps True            48.3%    0.38   3.14   0.85   91.1%   0.1%   15.9%
+row 4, gaps False           43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
+row 4, gaps True            48.1%    0.33   3.97   0.81   86.7%   0.0%   16.2%
+row 5, gaps False           43.2%    1.23   5.35   1.64   69.3%   8.7%   16.1%
+row 5, gaps True            48.1%    0.24   4.74   0.74   81.8%   0.0%   16.4%
+row 6, gaps False           41.7%    1.38   6.13   1.78   59.0%  10.8%   16.6%
+row 6, gaps True            48.0%    0.20   5.48   0.69   76.6%   0.0%   16.5%
+
+==============================================================
+WHAT AN EMPTIED ROW MEANS. 'done' ends the threat half; 'refill'
+lays a fresh row and makes the threats a tax with no end.
+arm                          game   ticks   clrd  track   row 0  payld    miss
+row 3, done                 41.8%    1.23   3.70   1.63   79.4%  11.4%   15.9%
+row 3, refill               35.1%    2.17   6.25   2.56   79.4%  22.5%   16.5%
+row 4, done                 43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
+row 4, refill               38.9%    1.91   6.83   2.32   75.8%  15.3%   17.1%
+row 5, done                 43.2%    1.23   5.35   1.64   69.3%   8.7%   16.1%
+row 5, refill               41.2%    1.74   7.34   2.15   69.3%  11.5%   16.8%
+

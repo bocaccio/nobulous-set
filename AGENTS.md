@@ -284,10 +284,27 @@ the whole-game win rate NOT AT ALL: 43.9 / 41.8 / 43.0 / 43.2 / 41.7 /
 42.0 / 42.9%, no trend over a dial that quadrupled the work. The player
 reallocates. Payload deaths hold at 8-11% while mission deaths climb from
 14.8 to 17.3%, so the two loss conditions trade and the total stands
-still. What does move it is the TRACK LENGTH: 24.7 / 35.7 / 43.0 / 46.5%
+still. THE REALLOCATION IS DIRECTLY VISIBLE and not an inference: the
+write-off rate per finale runs 0.45 / 0.64 / 0.71 / 0.75 at rows of 2 / 4
+/ 6 / 8 against the queue's 0.43, so the player is buying the line with
+missions they abandon on purpose. The row really is outrunning the line -
+the share of turns where more successes would have cleared it goes 32% to
+81% over that same range - and the GAME does not notice. What does move it is the TRACK LENGTH: 24.7 / 35.7 / 43.0 / 46.5%
 at 2 / 3 / 4 / 5 steps, about seven points a step. A standalone sketch of
 the subgame alone had predicted 62 / 53 / 42 / 33% from the row size, and
 it was measuring a player who could not respond.
+
+AND WHAT IT IS INSTEAD IS A LADDER-COMPRESSING COST. Across all four rungs
+the row is flat in its own size and uniformly WORSE than the queue, by an
+amount that shrinks as the game gets harder: Easy 71.0 against 64.5-65.5,
+Standard 47.1 against 41.7-43.2, Hard 37.1 against 33.4-34.1, Nobulous
+14.5 against 12.7-13.4 - so -5.9 / -4.7 / -3.4 / -1.4 points, and the
+ladder narrows from 56.5 points to 52.4. A Nobulous player is already
+losing to the missions and barely notices another burden; an Easy player
+had slack and the row eats it. That is the refund shape
+again from the other side, and it is the reason the row cannot simply be
+swapped in for the queue at the printed track: the Program mix would have
+to be re-cut, which is the gate this whole rework already sits behind.
 
 AND `FINALE_ROW_GAPS` DELETES THE FEATURE IT REPAIRS. The objection to the
 row on sight is that a cleared card leaves the row, the row's unflipped

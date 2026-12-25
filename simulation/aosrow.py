@@ -26,7 +26,8 @@ shooting at.
 
 EVERY ARM SHARES ITS SEEDS with every other, so differences are paired and
 the ranking is worth more than any single figure. Nothing here places a
-cell: see aosmix.py's note, and [[a-sweep-cannot-place]].
+cell: see aosmix.py's own note, and take candidates from a sweep, never
+numbers.
 """
 import collections
 import random
@@ -48,8 +49,8 @@ SEED = 60000
 # INHERITS THE PREVIOUS ARM'S. The first version of this file had exactly
 # that bug: every rung's "queue (printed)" baseline read the row of 6 from
 # the arm before it, to the decimal, and the tell was a queue line and a row
-# line agreeing on five figures at once. Identical cells are the same tell:
-# see [[zero-means-did-not-act]].
+# line agreeing on five figures at once. Two identical cells are always the
+# same tell, and it is never "the dial did nothing".
 ROW_DEFAULTS = dict(FINALE_THREAT_MODE="queue", FINALE_ROW_N=4,
                     FINALE_ROW_ADD=1, FINALE_ROW_GAPS=False,
                     FINALE_ROW_EMPTY="done")
