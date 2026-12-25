@@ -416,6 +416,29 @@ reading them - which a track with a borrowed token could not do either way.
 `_book_check` now holds the two sentences that decide what is in the box:
 "arrive in <b>one turn</b>" and "<b>3</b> showing".
 
+AND A PHRASE CHECK IS POSITIVE-ONLY, SO IT CANNOT SEE A LEFTOVER.
+`_book_check` asserts the book SAYS each sentence a dial owns; nothing
+asserts it does not ALSO say the sentence that dial replaced. So when the
+payload became a stack the kit book described it twice, two sections apart
+and disagreeing - "The track prints five cells: Start, three steps, and the
+fourth step" above "The payload is a stack" - and every check passed, the
+new phrases all being present. A player reading in order met the retired
+component first. WHEN A COMPONENT CHANGES, GREP THE PROSE FOR THE OLD ONE'S
+VOCABULARY: the new description gets ADDED, and only the writer removes the
+old. `AoS_FINALE_DRAFT_KIT.md` was still naming two mod decks that no longer
+exist by the same mechanism.
+
+AND DO NOT LET A PHRASE ENCODE WHERE A LINE WRAPPED. `_book_check` searched
+raw HTML, so `'at most two failed\n  missions'` carried the book's own
+indentation into the test and re-flowing that paragraph would have failed it
+for nothing. Phrases are matched whitespace-collapsed now, and are written
+naturally. The same change retied the win condition: it was
+`'the payload <b>not at step %d</b>' % FINALE_TRACK`, and a stack has no
+cell to name, so it is now the ordinal advance that finds nothing left to
+discard. A retied guard is worth proving sensitive - this one was checked
+to reject "third" and "fifth" - because a phrase that no longer mentions
+the dial is a check that passes whatever the dial does.
+
 AND `deploy.py --prune` CANNOT DROP A DECK YOU ONLY STOPPED RENDERING. It
 prunes the shipping trees against `generator/out/`, and the four
 `AoSD_Damage_*` files were still sitting there because `build_aosdraft.py`
