@@ -265,6 +265,51 @@ on how many you hold. Nor does construction hand the pool back: the finale
 carries `self.available` over, and it is the full 17 in 82-88% of entries
 at every rung because an element returns its dice when it resolves.
 
+AND THE THREAT ROW IS MODELLED, DEFAULTED OFF. `FINALE_THREAT_MODE = "row"`
+in `simulation/aos.py` is Jon's 2026-12-24 alternative to the kit's threat
+queue: every threat on the table at setup, resolved left to right at 3
+successes each, one card flipping at the end of each turn, and a row gone
+entirely to its flipped side advancing the payload, adding a card and
+turning back. `simulation/aosrow.py` is its harness. The whole of steps 1
+and 2 is GUARDED rather than rewritten, so the default "queue" reproduces
+the shipped figures exactly - the reference cell above reads 279, and all
+four rungs are identical to the commit before on 4800 games. NOTHING IS
+PRINTED FROM IT. The kit still deals four queue threats, and no rule, card
+or mix moved.
+
+AND THE ROW SIZE IS NOT A DIFFICULTY DIAL, which is what the model was
+written to find out. Rows of 2 to 8 cards move the rate at which the line
+empties the row from 85% to 40% - the subgame plainly getting harder - and
+the whole-game win rate NOT AT ALL: 43.9 / 41.8 / 43.0 / 43.2 / 41.7 /
+42.0 / 42.9%, no trend over a dial that quadrupled the work. The player
+reallocates. Payload deaths hold at 8-11% while mission deaths climb from
+14.8 to 17.3%, so the two loss conditions trade and the total stands
+still. What does move it is the TRACK LENGTH: 24.7 / 35.7 / 43.0 / 46.5%
+at 2 / 3 / 4 / 5 steps, about seven points a step. A standalone sketch of
+the subgame alone had predicted 62 / 53 / 42 / 33% from the row size, and
+it was measuring a player who could not respond.
+
+AND `FINALE_ROW_GAPS` DELETES THE FEATURE IT REPAIRS. The objection to the
+row on sight is that a cleared card leaves the row, the row's unflipped
+count is also the clock, so clearing a card shortens your own deadline -
+a rule that punishes trying. The repair is a marker that walks the
+ORIGINAL row and steps over the gaps, so a cycle is always as long as the
+row was laid out. Measured, it takes ticks from 1.2 to 0.2, the payload
+from killing 9-11% of games to 0.0%, and the win rate to a flat 48.0-48.3%
+- ABOVE the 47.1% of the queue it was meant to improve on. With the clock
+no longer shortening, the row is always cleared before it ticks and the
+second loss condition never fires. The ugly coupling was the whole
+mechanism. Measure the version WITHOUT an interaction before repairing it.
+
+AND A HARNESS THAT SWEEPS DIALS OWNS ITS OWN DEFAULTS. `aosdeck.configure()`
+predates the row and names none of its dials, so `aosrow.py`'s first
+version let an arm that passed no row dial inherit the previous arm's, and
+every rung's "queue (printed)" baseline silently reported the row of 6 that
+ran before it. The tell was a baseline line and an arm line agreeing on
+five figures to the decimal. `ROW_DEFAULTS` is applied before every arm's
+kwargs now. The BASELINE arm is where this lands first, because it is the
+arm that names nothing.
+
 AND A DRAFT BOOK NOT IN `rules/build.py`'s `BOOKS` IS A BOOK NOTHING
 CHECKS. Both drafts were rendered by hand in a shell until that day, so
 neither got the footer-orphan question, neither was rebuilt by `python

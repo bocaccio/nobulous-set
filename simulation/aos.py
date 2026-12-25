@@ -634,6 +634,66 @@ FINALE_THREAT_RECOVERY = -1
 # where one is about to activate and the pool has already eroded, writing
 # the mission off against the allowance on purpose. If the two policies
 # score the same, "progress, or hold the line" is not a choice.
+# ---------------------------------------------------------------------
+# THE THREAT ROW - FINALE_THREAT_MODE "row". Jon's proposal, 2026-12-24.
+#
+# The queue above is a drip: one threat a turn, a two-state fuse, cleared
+# or it goes off. Nothing in it escalates - measured that day, four
+# identical cards, flat rate, flat fuse, flat bite - and 53% of turns have
+# no threat standing at all, so on half the turns "hold the line" has
+# nothing to hold against.
+#
+# THE ROW IS THE OTHER SHAPE. Every threat is laid out at setup, left to
+# right. The line resolves them IN ORDER, FINALE_THREAT_CLEAR each. At the
+# end of a turn the rightmost unflipped card flips; when every card still
+# in the row is flipped, the payload advances, one card is added, and they
+# all flip back. You are never attacked - the threats cost you nothing
+# directly - but a row you cannot finish advances the payload on a cycle,
+# and the payload is the loss condition that was already printed.
+#
+# WHAT IS DIFFERENT, and it is not the escalation. The row escalates
+# (+FINALE_ROW_ADD a cycle) but so does the queue, weakly. The real change
+# is that the line ALWAYS HAS A TARGET: there is no turn where holding is
+# vacuous, so the commit decision is continuous instead of being switched
+# on by whether a threat happens to be standing.
+#
+# THE ONE THING TO WATCH, and it was the first objection: a cleared card
+# leaves the row, and the row's unflipped count is also the clock, so
+# clearing a card costs a turn of clock as well as the successes. It looks
+# like a mechanic that punishes trying. It is not - measured on the line
+# output this finale really produces, clearing greedily beats waiting for
+# a sweep by 21 to 30 points at every row size, because the line is lumpy
+# (26% of turns it makes nothing, and the tail runs to 23) and a sweep
+# cannot be planned. FINALE_ROW_GAPS is the repair for anyone who wants
+# it: a marker walks the ORIGINAL row and steps over the gaps, so a cycle
+# is always as long as the row was laid out. It is worth a uniform +13 to
+# +15 points, which makes it a difficulty dial and not a bug fix.
+#
+# WHAT IS INERT HERE. Every FINALE_EFFECT that acts on the fuse or the
+# arrival - rapid, setback, stumble, unobserved - has nothing to act on in
+# this mode, and the "noadvance", "nothreat" and "absorb" clauses with
+# them. Nothing is asserted about them; they simply do not fire, which is
+# a zero that means "had no job", not "was priced at nothing". See the
+# dial note at the head of this file.
+FINALE_THREAT_MODE = "queue"
+FINALE_THREAT_MODES = ("queue", "row")
+# The row as laid out. Measured 2026-12-24 in a standalone harness: with a
+# seven-turn finale and a four-step payload, a greedy player clears the
+# row in 62 / 53 / 42 / 33% of finales at 3 / 4 / 5 / 6 cards - monotone
+# and about ten points a card, which is better behaved than most dials in
+# this game.
+FINALE_ROW_N = 4
+FINALE_ROW_ADD = 1             # cards added when a cycle completes
+# False is the proposal as written. True walks a marker over the gaps, so
+# the cycle does not shorten when the line does well.
+FINALE_ROW_GAPS = False
+# WHAT AN EMPTY ROW MEANS. "done" is the proposal's own reading - clear
+# them all and the threat half of the finale is over, which is the reward
+# for spending the missions it cost. "refill" lays a fresh row and makes
+# the threats a tax that never ends.
+FINALE_ROW_EMPTY = "done"
+FINALE_ROW_EMPTIES = ("done", "refill")
+
 FINALE_THREAT_POLICY = "mission"
 FINALE_THREAT_POLICIES = ("mission", "triage")
 # Pool size at or below which "triage" starts protecting the dice.
@@ -4436,6 +4496,14 @@ class Game(object):
         pool = list(self.available)
         spent = []
         threats = []
+        # See FINALE_THREAT_MODE "row": every threat is on the table from
+        # the start. `span` is the marker FINALE_ROW_GAPS walks; it is
+        # ignored in the proposal's own reading, where the tick is read off
+        # the cards themselves.
+        span = 0
+        if FINALE_THREAT_MODE == "row":
+            threats = [[0, 0] for _ in range(FINALE_ROW_N)]
+            span = FINALE_ROW_N
         failed = 0
         raises = 0
         track = 0
@@ -4460,6 +4528,7 @@ class Game(object):
                           "fail_want": 0, "fail_luck": 0,
                           "spare_allow": 0,
                           "braced": 0, "brace_fund": 0, "dear_n": 0,
+                          "ticks": 0, "refills": 0, "row_end": 0,
                           "fails": 0, "dots_dead": 0,
                           "dots_asked": 0, "fired": 0,
                           "c_cap1": 0, "c_floor2": 0, "c_blind": 0,
@@ -4561,80 +4630,88 @@ class Game(object):
                                            worth=track >= FINALE_TRACK - 1):
                 track = max(0, track - FINALE_REPAIR_STEPS)
                 self._fin_stat["track"] = track
-            # 1. STANDING threats advance; the arrival below does not.
-            # "standing" is the denominator Hard Shoulder is really drawn
-            # against: a clause that holds standing threats can only act on
-            # a turn that HAS one, and at these dials chipping clears them
-            # often enough that many turns do not.
-            if threats:
-                self._fin_stat["standing"] += 1
-            if clause == "noadvance" and threats:
-                # "Hard Shoulder": standing threats do not advance this
-                # turn. Counted only when a threat was standing to hold,
-                # so the firing rate reads as "did something" and not as
-                # "was drawn" - the two differ here, which is the whole
-                # reason reroute was cut. A surge is advancement too, so
-                # it is held with the rest.
-                self._fin_stat["c_noadvance"] += 1
+            # STEPS 1 AND 2 ARE THE QUEUE'S. In FINALE_THREAT_MODE "row"
+            # nothing advances and nothing arrives: the row is dealt at
+            # setup and changes only when the line clears a card or a cycle
+            # completes, so this whole block has no work to do.
+            if FINALE_THREAT_MODE == "row":
+                if threats:
+                    self._fin_stat["standing"] += 1
             else:
-                for t in threats:
-                    t[0] += 1
-                if tw and FINALE_TWIST == "surge":
+                # 1. STANDING threats advance; the arrival below does not.
+                # "standing" is the denominator Hard Shoulder is really drawn
+                # against: a clause that holds standing threats can only act on
+                # a turn that HAS one, and at these dials chipping clears them
+                # often enough that many turns do not.
+                if threats:
+                    self._fin_stat["standing"] += 1
+                if clause == "noadvance" and threats:
+                    # "Hard Shoulder": standing threats do not advance this
+                    # turn. Counted only when a threat was standing to hold,
+                    # so the firing rate reads as "did something" and not as
+                    # "was drawn" - the two differ here, which is the whole
+                    # reason reroute was cut. A surge is advancement too, so
+                    # it is held with the rest.
+                    self._fin_stat["c_noadvance"] += 1
+                else:
                     for t in threats:
                         t[0] += 1
-            # Rapid Approach spends BEFORE threats advance, which against
-            # this turn order is worth exactly one more turn on the fuse:
-            # the output lands while the warning is still a warning.
-            would = [t for t in threats if t[0] >= FINALE_THREAT_FUSE]
-            lastlife = (not FINALE_TRACK) or track >= FINALE_TRACK - 1
-            fuse = FINALE_THREAT_FUSE + (
-                1 if self._eff_use("rapid", any=bool(would),
-                                   worth=bool(would) and lastlife) else 0)
-            # The DELAY rewrite of the absorber: knock the most advanced
-            # threat back a turn instead of eating its activation.
-            if threats and self._eff_use("setback", any=bool(would),
-                                         worth=bool(would) and lastlife):
-                k = threats.index(max(threats, key=lambda t: t[0]))
-                threats[k][0] = max(0, threats[k][0] - 1)
+                    if tw and FINALE_TWIST == "surge":
+                        for t in threats:
+                            t[0] += 1
+                # Rapid Approach spends BEFORE threats advance, which against
+                # this turn order is worth exactly one more turn on the fuse:
+                # the output lands while the warning is still a warning.
                 would = [t for t in threats if t[0] >= FINALE_THREAT_FUSE]
-            acts = [t for t in threats if t[0] >= fuse]
-            threats = [t for t in threats if t[0] < fuse]
-            if acts and self._eff_use("stumble", any=True, worth=lastlife):
-                acts = acts[1:]          # absorbed on the second step
-            for _ in acts:
-                self._fin_stat["acts"] += 1
-                for _d in range(FINALE_THREAT_BITE):
-                    if pool:
-                        spent.append(pool.pop())
-                if FINALE_THREAT_HP:
-                    self.hp -= FINALE_THREAT_HP
-                    if self.hp <= 0:
-                        return False
-                if FINALE_TRACK:
-                    if (clause == "absorb"
-                            and failed < FINALE_ALLOWANCE):
-                        # "Record a failure in place of a payload step."
-                        failed += 1
-                        self._fin_stat["fails"] += 1
-                        self._fin_stat["c_absorb"] += 1
-                        continue
-                    track += 1
-                    self._fin_stat["track"] = track
-                    if track >= FINALE_TRACK:
-                        self._fin_stat["lost_track"] = 1
-                        return False
-            # 2. A threat arrives.
-            rate = FINALE_THREAT_RATE
-            if clause == "nothreat":
-                rate = 0
-                self._fin_stat["c_nothreat"] += 1
-            if self._eff_use("unobserved", any=rate > 0,
-                             worth=(len(threats) >= 2
-                                    or (FINALE_TRACK
-                                        and track >= FINALE_TRACK - 2))):
-                rate = max(0, rate - 1)
-            threats += [[0, 0] for _ in range(rate)]
-            self._fin_stat["arrived"] += rate
+                lastlife = (not FINALE_TRACK) or track >= FINALE_TRACK - 1
+                fuse = FINALE_THREAT_FUSE + (
+                    1 if self._eff_use("rapid", any=bool(would),
+                                       worth=bool(would) and lastlife) else 0)
+                # The DELAY rewrite of the absorber: knock the most advanced
+                # threat back a turn instead of eating its activation.
+                if threats and self._eff_use("setback", any=bool(would),
+                                             worth=bool(would) and lastlife):
+                    k = threats.index(max(threats, key=lambda t: t[0]))
+                    threats[k][0] = max(0, threats[k][0] - 1)
+                    would = [t for t in threats if t[0] >= FINALE_THREAT_FUSE]
+                acts = [t for t in threats if t[0] >= fuse]
+                threats = [t for t in threats if t[0] < fuse]
+                if acts and self._eff_use("stumble", any=True, worth=lastlife):
+                    acts = acts[1:]          # absorbed on the second step
+                for _ in acts:
+                    self._fin_stat["acts"] += 1
+                    for _d in range(FINALE_THREAT_BITE):
+                        if pool:
+                            spent.append(pool.pop())
+                    if FINALE_THREAT_HP:
+                        self.hp -= FINALE_THREAT_HP
+                        if self.hp <= 0:
+                            return False
+                    if FINALE_TRACK:
+                        if (clause == "absorb"
+                                and failed < FINALE_ALLOWANCE):
+                            # "Record a failure in place of a payload step."
+                            failed += 1
+                            self._fin_stat["fails"] += 1
+                            self._fin_stat["c_absorb"] += 1
+                            continue
+                        track += 1
+                        self._fin_stat["track"] = track
+                        if track >= FINALE_TRACK:
+                            self._fin_stat["lost_track"] = 1
+                            return False
+                # 2. A threat arrives.
+                rate = FINALE_THREAT_RATE
+                if clause == "nothreat":
+                    rate = 0
+                    self._fin_stat["c_nothreat"] += 1
+                if self._eff_use("unobserved", any=rate > 0,
+                                 worth=(len(threats) >= 2
+                                        or (FINALE_TRACK
+                                            and track >= FINALE_TRACK - 2))):
+                    rate = max(0, rate - 1)
+                threats += [[0, 0] for _ in range(rate)]
+                self._fin_stat["arrived"] += rate
             # 3. Allocate.
             # Does the POOL bind, or does CAPACITY? Sustain Peak Output
             # recovers dice, so it can only be worth something on a turn
@@ -4805,6 +4882,11 @@ class Game(object):
                 0 if ((tw and FINALE_TWIST == "nohold")
                       or clause == "nochip") else spare,
                 spent, pool)
+            if FINALE_THREAT_MODE == "row":
+                threats, span, track, _lost = self._finale_row_end(
+                    threats, span, track)
+                if _lost:
+                    return False
             got_clear = self._fin_stat["cleared"] - cleared_was
             if FINALE_LINE_MODE == "relay":
                 relay = min(self._fin_spare_left, FINALE_RELAY_CAP)
@@ -4830,6 +4912,54 @@ class Game(object):
         self.finale_failed = failed
         self.advanced_done = len(adv)
         return self.hp > 0 and failed <= FINALE_ALLOWANCE
+
+    def _finale_row_end(self, threats, span, track):
+        """End of a turn in FINALE_THREAT_MODE "row": flip, and maybe tick.
+
+        Returns (threats, span, track, lost).
+
+        THE FLIP HAPPENS IN BOTH READINGS and only the TICK differs. A
+        flipped card is what _triage reads as urgency - t[0] >= FUSE - 1 is
+        1, which is exactly "this card is flipped" - so the policy sees the
+        row warming up either way, and FINALE_ROW_GAPS changes when the
+        cycle ends and nothing else.
+        """
+        if not threats:
+            # The row is clear. Under "done" that is the end of the threat
+            # half, and the reward for the missions it cost.
+            self._fin_stat["row_end"] = 1
+            if FINALE_ROW_EMPTY == "refill":
+                threats = [[0, 0] for _ in range(FINALE_ROW_N)]
+                span = FINALE_ROW_N
+                self._fin_stat["arrived"] += FINALE_ROW_N
+                self._fin_stat["refills"] += 1
+            return threats, span, track, False
+        unflipped = [t for t in threats if not t[0]]
+        if unflipped:
+            unflipped[-1][0] = 1          # the RIGHTMOST one
+        span -= 1
+        if FINALE_ROW_GAPS:
+            ticked = span <= 0
+        else:
+            # The proposal as written: every card still in the row is
+            # flipped. A card the line removed is a turn of clock removed
+            # with it, which is the whole of the objection to this reading.
+            ticked = all(t[0] for t in threats)
+        if not ticked:
+            return threats, span, track, False
+        self._fin_stat["ticks"] += 1
+        for t in threats:
+            t[0] = 0
+        threats = threats + [[0, 0] for _ in range(FINALE_ROW_ADD)]
+        self._fin_stat["arrived"] += FINALE_ROW_ADD
+        span = len(threats)
+        if FINALE_TRACK:
+            track += 1
+            self._fin_stat["track"] = track
+            if track >= FINALE_TRACK:
+                self._fin_stat["lost_track"] = 1
+                return threats, span, track, True
+        return threats, span, track, False
 
     def _eff_use(self, kind, any=False, worth=False):
         """Should FINALE_EFFECT fire now? See FINALE_EFFECT_USES above.
@@ -4955,7 +5085,20 @@ class Game(object):
 
     def _finale_hold(self, threats, spare, spent, pool):
         """Spend the line's successes on threats, then recover dice."""
-        if FINALE_THREAT_CHIP:
+        if FINALE_THREAT_MODE == "row":
+            # STRICTLY LEFT TO RIGHT, which is the rule that makes ONE
+            # damage chit enough for the whole row: only the leftmost card
+            # can ever be holding part of a clear. It also means the line
+            # cannot pick its target - the card about to complete the cycle
+            # is at the far end, and the output has to chew its way there.
+            while threats and spare > 0:
+                pay = min(spare, FINALE_THREAT_CLEAR - threats[0][1])
+                threats[0][1] += pay
+                spare -= pay
+                if threats[0][1] >= FINALE_THREAT_CLEAR:
+                    threats.pop(0)
+                    self._fin_stat["cleared"] += 1
+        elif FINALE_THREAT_CHIP:
             # Spend on the most advanced threat first and LEAVE THE DAMAGE
             # ON IT. Nothing is wasted, so any diverted output is worth
             # something - without this, a cold Assembly making 4 against a
