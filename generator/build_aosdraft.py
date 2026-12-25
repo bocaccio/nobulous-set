@@ -48,7 +48,9 @@ assert aos.FINALE_THREAT_BITE == 1, aos.FINALE_THREAT_BITE
 assert aos.FINALE_THREAT_RECOVERY == 2, aos.FINALE_THREAT_RECOVERY
 assert aos.FINALE_ALLOWANCE == 2, aos.FINALE_ALLOWANCE
 assert aos.FINALE_MISSION_RAISE_CAP == 2, aos.FINALE_MISSION_RAISE_CAP
-assert aos.FINALE_THREAT_CHIP, 'damage must persist, or the chits are wrong'
+assert not aos.FINALE_THREAT_CHIP, (
+    'damage must NOT persist: the kit prints no chit, and a threat '
+    'holding part of a clear is a state no card face can show')
 
 CARD_SIZE = PORTRAIT
 
@@ -172,16 +174,24 @@ def mission(target, clause):
 # in that same step. Two states is the whole range, so two faces carry it
 # with no track and no marker.
 #
-# DAMAGE IS THE ONE THING THAT NEEDS A MARKER. It persists on a survivor
-# (FINALE_THREAT_CHIP), and it is not rare: 42% of standing threats carry
-# damage once the line has been spent, and 31.5% of turns carry damage over.
-# It reads 0, 1 or 2 and never 3, since 3 clears the threat - so ONE
-# double-sided chit per threat covers every state the game can show.
-THREAT_FTR = ('3 damage clears this threat. Damage carries between turns. '
-              'An activation exhausts 1 die and advances the payload.')
+# DAMAGE DOES NOT PERSIST, AND THAT IS WHY THERE IS NO CHIT. It used to:
+# FINALE_THREAT_CHIP left part of a clear on a survivor, so a threat read 0,
+# 1 or 2 of a 3-point clear - three states, which two card faces cannot show
+# (they are already Approaching and Imminent) and a rotation cannot either.
+# The kit printed a double-sided chit for it until 2026-12-24, when Jon set
+# the component rule: "There should be no chits. Only cards, the 20 dice,
+# and the dial chip."
+#   SO THE STATE WENT RATHER THAN THE COMPONENT. A threat is cleared in one
+# turn or not at all, and there is nothing to mark. Measured over four rungs
+# first (simulation/aosrow.txt): 69.9 / 46.3 / 36.0 / 14.1, mean |off| 1.67
+# against the 2.1 bar where the carrying version read 1.25, and the payload
+# BITES HARDER for it - 6.0% of games against 4.2%. Cutting the clear cost
+# to 2 would also have retired the chit and is worse at both, 1.75 and 1.9%.
+THREAT_FTR = ('3 damage in one turn clears this threat; damage does not '
+              'carry over. An activation exhausts 1 die and advances the '
+              'payload.')
 
 THREATS = 4   # at most 3 stand at once (3.5% of turns); the 4th is margin
-DAMAGE = 3    # one chit per threat that can stand
 
 
 def threat_face(i, imminent):
@@ -211,53 +221,53 @@ def threat_face(i, imminent):
              body, THREAT_FTR, acc=CALM_ACCENT)
 
 
-def damage_face(n):
-    body = ('<div class="c" style="margin-top:7mm">'
-            '<div style="font-size:40pt;line-height:1;font-weight:700;'
-            'color:var(--a)">%d</div>'
-            '<div style="font-size:8.0pt;letter-spacing:.20em;'
-            'text-transform:uppercase;color:#6b6257;margin-top:1.4mm">'
-            'Damage</div></div>'
-            '<div class="txt c" style="margin-top:4mm;font-size:8.6pt">'
-            'Tuck under one standing threat. Turn it over for the '
-            'second point. A third clears the threat.</div>' % n)
-    return C('Damage', 'Threat damage',
-             body, acc=THREAT_ACCENT)
+# ----------------------------------------------------------- payload stack
+
+# THE SET PRINTS CARDS AND NOTHING ELSE. Jon, 2026-12-24: "There should be
+# no chits. Only cards, the 20 dice, and the dial chip." The shipped games
+# already hold to it - rules/aos.html's "overheat marker" is the RING
+# PRINTED ON THE PROGRAM, not a component - and this kit was the only place
+# in the repository that broke it, in two ways: a damage chit, and a
+# payload track whose own rulebook admitted "the payload marker is any
+# token. A proper component has not been designed."
+#
+# A TRACK NEEDS A MARKER; A STACK DOES NOT. The payload is a face-up stack
+# of cards and an advance DISCARDS THE TOP ONE. When an advance finds none
+# to discard, the payload is away. The height of the stack is the margin,
+# which is the thing a track with a borrowed token was trying to show.
+PAYLOAD = aos.FINALE_TRACK - 1
+# THREE, AND IT IS READ OFF THE MODEL. `track` starts at 0 and the finale
+# is lost when it REACHES FINALE_TRACK, so advances 1, 2 and 3 are survived
+# and the fourth ends the game - three cards to discard, and the fourth
+# discard is the one there is no card for. The old mat printed five cells
+# for the same arithmetic (Start, 1, 2, 3, Lost) and needed a token to say
+# which one you were on. Do not hardcode either number: aosdeck.configure()
+# above is what sets FINALE_TRACK to 4, and the module default is 0.
 
 
-# ------------------------------------------------------------ payload mat
+def payload_card(left):
+    """One card of the stack. `left` is how many advances it still absorbs.
 
-def payload_mat():
-    """FIVE CELLS, NOT FOUR. `track` starts at 0 and the finale is lost when
-    it reaches FINALE_TRACK, so the marker occupies 0, 1, 2 and 3 and the
-    fourth step is the one it must never reach. A track printed 1-2-3-4
-    has nowhere to put the payload at the start of the finale and loses a
-    whole step of room - the first draft of this card did exactly that.
+    THE NUMBER AND THE HEIGHT SAY THE SAME THING, deliberately. A player who
+    knocks the stack over can rebuild it from the faces, and a player who
+    never reads the faces can count the pile - the redundancy is the point
+    of a stack over a track.
     """
-    cells = []
-    for k in range(5):
-        lost = k == aos.FINALE_TRACK
-        cells.append(
-            '<div style="flex:1;border:1.1pt %s #8d8676;border-radius:1.4mm;'
-            'background:%s;display:flex;flex-direction:column;'
-            'align-items:center;justify-content:center;padding:1.0mm 0">'
-            '<div style="font-size:12.5pt;font-weight:700;color:%s">%s</div>'
-            '<div style="font-size:5.0pt;letter-spacing:.12em;'
-            'text-transform:uppercase;color:%s">%s</div></div>'
-            % ('solid' if lost else 'dashed',
-               '#efd9d9' if lost else '#f7f4ea',
-               '#7a3838' if lost else '#4a4239',
-               '&mdash;' if k == 0 else str(k),
-               '#7a3838' if lost else '#6b6257',
-               'Lost' if lost else ('Start' if k == 0 else 'Step')))
-    body = ('<div style="display:flex;gap:1.2mm;margin-top:1.8mm">%s</div>'
-            '<div class="txt" style="margin-top:2.4mm;font-size:8.0pt">'
-            'The payload begins on <b>Start</b>. Mark it with any token. '
-            'A threat activation advances it one step; <b>Dead Weight</b> '
-            'advances it one, <b>Service Tunnel</b> moves it back one. '
-            'Reaching the fourth step <b>loses the game outright</b>.</div>'
-            % ''.join(cells))
-    return C('Payload', 'Draft finale &middot; track',
+    body = ('<div class="c" style="margin-top:3.5mm">'
+            '<div style="font-size:34pt;line-height:1;font-weight:700;'
+            'color:var(--a)">%d</div>'
+            '<div style="font-size:7.4pt;letter-spacing:.18em;'
+            'text-transform:uppercase;color:#6b6257;margin-top:1.0mm">'
+            'Advance%s absorbed</div></div>'
+            '<div class="txt" style="margin-top:3.0mm;font-size:8.0pt">'
+            'Keep this stack face up. <b>Advance the payload</b>: discard '
+            'the top card. If there is none to discard, the payload is '
+            'away and <b>the game is lost</b>. A threat activation '
+            'advances it one, and so does <b>Dead Weight</b>; '
+            '<b>Service Tunnel</b> returns the last card discarded from '
+            'this stack.</div>'
+            % (left, '' if left == 1 else 's'))
+    return C('Payload', 'Draft finale &middot; stack',
              body, acc=TRACK_ACCENT, size=LANDSCAPE)
 
 
@@ -280,8 +290,8 @@ TURN = [
     ('Resolve the mission', 'Compare the funding Assemblies&rsquo; successes '
                             'to the Target. Binary: surplus is discarded.'),
     ('Resolve the line', 'The holding Assemblies&rsquo; successes are damage '
-                         'on the most advanced threat. 3 clears it; damage '
-                         'carries over.'),
+                         'on the most advanced threat. 3 in one turn clears '
+                         'it; otherwise none of it sticks.'),
     ('Recover', 'Return 2 dice from the exhausted pile.'),
 ]
 
@@ -469,6 +479,12 @@ def _book_check():
     for phrase, ok in (
             ('the payload <b>not at step %d</b>' % aos.FINALE_TRACK, None),
             ('<b>3 damage clears it</b>', aos.FINALE_THREAT_CLEAR == 3),
+            # THE SENTENCE THAT RETIRED A COMPONENT. If damage ever carries
+            # again the kit needs a chit back, and the set does not print
+            # one - so this phrase is load-bearing in a way the others are
+            # not: it is the only one whose dial decides what is in the box.
+            ('arrive in <b>one turn</b>', not aos.FINALE_THREAT_CHIP),
+            ('<b>3</b> showing', aos.FINALE_TRACK - 1 == 3),
             ('<b>Recover 2 dice</b>', aos.FINALE_THREAT_RECOVERY == 2),
             ('maximum of <b>+%d</b>' % aos.FINALE_MISSION_RAISE_CAP, None),
             ('at most two failed\n  missions', aos.FINALE_ALLOWANCE == 2),
@@ -517,17 +533,12 @@ verify('Threats (imminent)', _tb, PORTRAIT,
 built('Threats', render_duplex('AoSD_Threats', _tf, _tb,
                                'AoS', PORTRAIT, BIG), THREATS)
 
-_df = [damage_face(1) for _ in range(DAMAGE)]
-_db = [damage_face(2) for _ in range(DAMAGE)]
-verify('Damage', _df, PORTRAIT,
-       [['Damage', 'Tuck under one standing threat'] for _ in _df])
-built('Damage', render_duplex('AoSD_Damage', _df, _db,
-                              'AoS', PORTRAIT, BIG), DAMAGE)
-
-_pay = [payload_mat()]
-verify('Payload', _pay, LANDSCAPE, [['Payload', 'loses the game outright']])
+_pay = [payload_card(k) for k in range(PAYLOAD, 0, -1)]
+verify('Payload', _pay, LANDSCAPE,
+       [['Payload', 'the game is lost', 'Service Tunnel'] for _ in _pay])
 built('Payload', render_deck('AoSD_Payload', _pay, 'AoS',
-                             LANDSCAPE, BIG, back='CardBack_AoSD_Track'), 1)
+                             LANDSCAPE, BIG, back='CardBack_AoSD_Track'),
+      PAYLOAD)
 
 _ref = reference()
 verify('Reference', _ref, LANDSCAPE,
@@ -552,7 +563,7 @@ built('Reference', render_deck('AoSD_Reference', _ref, 'AoS',
 # shipped registry, and the frozen lab, alone. If the rework is ever
 # adopted, these decks join pack.GAMES in the same change that rewrites
 # rules/aos.html - not before.
-_parts = ['AoSD_Missions', 'AoSD_Threats', 'AoSD_Damage',
+_parts = ['AoSD_Missions', 'AoSD_Threats',
           'AoSD_Payload', 'AoSD_Reference']
 try:
     from pypdf import PdfWriter

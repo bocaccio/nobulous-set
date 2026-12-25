@@ -33,7 +33,26 @@ def configure():
             FINALE_MISSION_FUND="all", FINALE_THREAT_RATE=1,
             FINALE_THREAT_CLEAR=3, FINALE_THREAT_BITE=1,
             FINALE_THREAT_RECOVERY=2, FINALE_THREAT_FUSE=2,
-            FINALE_THREAT_CHIP=True, FINALE_THREAT_HP=0,
+            # CHIP OFF SINCE 2026-12-24, AND IT IS A COMPONENT DECISION
+            # BEFORE IT IS A DIFFICULTY ONE. True left part-damage on a
+            # threat, so a threat held 0, 1 or 2 of a 3-point clear - three
+            # states, which no card face can show, so the kit printed a
+            # double-sided damage chit. Jon: "There should be no chits.
+            # Only cards, the 20 dice, and the dial chip." False removes
+            # the STATE rather than shrinking it: a threat is cleared
+            # outright in one turn or not at all.
+            #   MEASURED BEFORE IT WAS TAKEN, four rungs, simulation/
+            # aosrow.txt. Against the peg this reads 69.9 / 46.3 / 36.0 /
+            # 14.1, mean |off| 1.67 against the 2.1 bar, where chip True
+            # read 1.25 - so it costs 0.42 and still passes. It also makes
+            # the payload BITE HARDER, 6.0% of games against 4.2%, which is
+            # the opposite of what dropping a component usually costs. The
+            # alternative that keeps the chit off by cutting the clear cost
+            # to 2 is worse on both counts: 1.75 and 1.9%.
+            #   THE REFERENCE CELL IN AGENTS.md MOVED 279 -> 270 WITH THIS.
+            # Every reworked-finale figure recorded before 2026-12-24 was
+            # measured at chip True; aos.FINALE_THREAT_CHIP reproduces them.
+            FINALE_THREAT_CHIP=False, FINALE_THREAT_HP=0,
             FINALE_MISSION_TARGET=6, FINALE_TRACK=4,
             # 0.5 until 2026-12-19. IT WAS NOT MIS-SET, IT WAS STALE:
             # fitted on 2026-12-17 against a Target-6 deck, before every

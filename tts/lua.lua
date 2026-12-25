@@ -900,13 +900,12 @@ AOS_BACKDOOR_X = AOS_RIGHT - AOS_COL
 -- AOS_BACKDOOR_X, which starts at 16.23; the track reaches 14.01.
 --
 -- THE TWO SUPPLIES TAKE THE RIGHT-HAND END OF THE OFFER ROW. The five
--- Assembly designs run out at 14.65 and the damage supply goes on the
--- discard's own space, which this finale has just emptied. Read as a
--- pair, left to right: the threats that are standing, then the damage
--- they are carrying.
+-- Assembly designs run out at 14.65. THE DAMAGE SUPPLY IS GONE since
+-- 2026-12-24 - the set prints cards, the 20 dice and the dial chip, so
+-- damage stopped persisting rather than keeping a chit - which leaves
+-- the discard's own space free again.
 AOSD_PAYLOAD_X = (aosCol(5) + aosCol(6)) / 2
 AOSD_THREAT_X = AOS_BACKDOOR_X
-AOSD_DAMAGE_X = AOS_DISCARD_X
 
 -- The NAP Time Slot column, down the left. It has to clear the dice at
 -- -26.5 on one side and the Assignment deck, which reaches -14.07, on
@@ -988,8 +987,8 @@ ASSIGN_SLOTS = 4
 -- do, and what it set up was the game the player had not asked for.
 IN_THE_BAG = { 'Final Exams', 'Prototyrant Systems (A / B)',
                'Tyrant Attacks', 'Wake-Up',
-               'Draft Missions', 'Draft Threats', 'Draft Threat Damage',
-               'Draft Payload Track', 'Draft Reference' }
+               'Draft Missions', 'Draft Threats',
+               'Draft Payload', 'Draft Reference' }
 
 -- The printed layout under the cards. One per game, each its own tile
 -- in its own bag, which is what lets them be different felts.
@@ -4807,7 +4806,7 @@ end
 -- ------------------------------------------- AoS, the finale draft kit
 -- THE REWORKED FINALE, DEALT. The one button in this mod that sets up
 -- something rules/aos.html does not describe: the AoS FINALE DRAFT KIT,
--- five AoSD_* decks the shipped game has no counterpart for.
+-- four AoSD_* decks the shipped game has no counterpart for.
 -- rules/AoS_FINALE_DRAFT_KIT.md is the setup sheet and
 -- generator/build_aosdraft.py renders the cards.
 --
@@ -4866,33 +4865,32 @@ function startDraftFinale()
     end
   end)
   step(function()
-    -- THE PAYLOAD TRACK, LOCKED, for the element mats' reason: it is a
-    -- board, everything goes ON it, and a board that slides under a
-    -- dropped marker has lost the step it was recording. 0.9s is the
-    -- wait the mats use, for the same reason.
-    local pay = deckOut('Draft Payload Track',
-                        {AOSD_PAYLOAD_X, 3, AOS_ROW1 + AOS_WIDE_LIFT},
-                        FACEUP)
-    if pay then
-      local gid = pay.getGUID()
-      Wait.time(function()
-        local o = getObjectFromGUID(gid)
-        if o then o.setLock(true) end
-      end, 0.9)
-    end
+    -- THE PAYLOAD STACK, FACE UP AND NOT LOCKED. It used to be a one-card
+    -- track and it was locked for the element mats' reason - a board that
+    -- slides under a dropped marker has lost the step it was recording.
+    -- It is three cards now and the player DISCARDS the top one every time
+    -- a threat goes off, so locking it would make the finale unplayable:
+    -- the lock was right for a board and is wrong for a deck.
+    --   FACE UP because the number on the top card is the margin, and the
+    -- height of the stack says the same thing - that redundancy is the
+    -- whole reason it is a stack rather than a track with a token.
+    deckOut('Draft Payload', {AOSD_PAYLOAD_X, 3, AOS_ROW1 + AOS_WIDE_LIFT},
+            FACEUP)
   end)
   step(function()
-    -- BOTH SUPPLIES FACE UP, and that is not a tidiness choice. Both
-    -- decks are back='unique' in tts/decks.py: the back IS a game face -
-    -- Imminent on a threat, 2 on a damage chit - so a stack dealt face
-    -- down would show a state the finale has not reached and hide the
-    -- one it starts in. Approaching and 1 are the fronts
-    -- (generator/build_aosdraft.py renders them as the duplex fronts).
+    -- FACE UP, and that is not a tidiness choice. The deck is
+    -- back='unique' in tts/decks.py: the back IS a game face - Imminent -
+    -- so a stack dealt face down would show a state the finale has not
+    -- reached and hide the one it starts in. Approaching is the front
+    -- (generator/build_aosdraft.py renders it as the duplex front).
     --
     -- NO THREAT STANDS AT THE START. These are a supply you reach into
     -- when one arrives, which is why they are a stack and not a row.
+    --
+    -- AND THERE IS NO DAMAGE SUPPLY TO DEAL BESIDE THEM any more. Damage
+    -- does not carry over, so a threat is cleared in one turn or not at
+    -- all and there is nothing to put on it.
     deckOut('Draft Threats', {AOSD_THREAT_X, 3, AOS_ROW2}, FACEUP)
-    deckOut('Draft Threat Damage', {AOSD_DAMAGE_X, 3, AOS_ROW2}, FACEUP)
   end)
   step(function()
     -- ONE FACE-UP STACK, the Technician idiom this file already uses

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html><head><meta charset="utf-8">
 <link rel="stylesheet" href="style.css">
 <!-- THE MISSION CARDS' OWN COLOUR, not AoS's #7b2235. This book is the
-     rules of the five AoSD_* decks, and MISSION_ACCENT in
+     rules of the four AoSD_* decks, and MISSION_ACCENT in
      generator/build_aosdraft.py is where that brown is decided. A reader
      holding the kit and the book together should see one thing. -->
 <style>:root { --accent: #8a5a20; }</style>
@@ -58,16 +58,16 @@ no component for at all: the missions, the things shooting at you, and the thing
   <tr><td>Mission deck</td><td>14</td><td><b>8 missions</b>, a Target and one complication each, and
       <b>6 Overheat cards</b>. One back: an Overheat card cannot be told from a mission face down.</td></tr>
   <tr><td>Standing Threats</td><td>4</td><td>Double&#8209;sided: <b>Approaching</b> / <b>Imminent</b>.</td></tr>
-  <tr><td>Threat damage</td><td>3</td><td>Double&#8209;sided chits, 1 / 2. One per threat that can stand.</td></tr>
-  <tr><td>Payload</td><td>1</td><td>The five&#8209;cell track.</td></tr>
+  <tr><td>Payload</td><td>3</td><td>A face&#8209;up stack. Discard the top card to advance it.</td></tr>
   <tr><td>Reference</td><td>5</td><td>The turn (2), Winning, Assembly uses (2).</td></tr>
 </table>
-<p>Print <b>generator/out/AoSD_Kit_PnP.pdf</b> (12 pages), or the five per&#8209;deck
+<p>Print <b>generator/out/AoSD_Kit_PnP.pdf</b> (10 pages), or the four per&#8209;deck
 <b>AoSD_*_PnP.pdf</b> files. From the AoS box: <b>any three Assembly cards</b>. From 20 Strong: the
 17 unit dice &mdash;
 <span class="dice"><span class="sw P"></span>4 Purple, <span class="sw B"></span>4 Blue,
 <span class="sw G"></span>4 Green, <span class="sw Y"></span>4 Yellow,
-<span class="sw R"></span>1 Red</span> &mdash; and a token of your own for the payload.</p>
+<span class="sw R"></span>1 Red</span>. <b>Nothing else.</b> This kit prints cards and asks for
+dice; it needs no chit, token or marker of any kind, which is the rule the whole set holds to.</p>
 
 <h2>The backs are the board, not the demand</h2>
 <p>This is the change everything else rests on, and the one rule to read before setting up. Each element
@@ -103,7 +103,8 @@ actually arrives in.</p>
       dice when it resolves and recovers more at the end of every Program, so it arrives here with all 17
       in about <b>six finales in seven</b>, at every rung. Seventeen for a cold start is the ordinary case
       and not a concession.</li>
-  <li>Payload marker on <b>Start</b>. No threats standing, no damage chits in play, no failed missions.</li>
+  <li>The three <b>Payload</b> cards in a face&#8209;up stack, <b>3</b> showing. No threats standing,
+      no failed missions.</li>
   <li>Your Health is whatever you arrived with. It <b>cannot fall during the finale</b> &mdash; threat
       activations cost none &mdash; so set it to <b>2</b> and leave it.</li>
 </ol>
@@ -190,10 +191,24 @@ is plainly visible in a face&#8209;down deck and every rise can be seen coming.<
 <p>A threat arrives <b>Approaching</b> and is turned to <b>Imminent</b> at the next advance step; from
 Imminent it activates and leaves the table. The fuse is <b>the card&rsquo;s own two faces</b> &mdash; there
 is no track and no marker, because those two states are the whole of its life.</p>
-<p>Damage is the part that persists, so it gets the chit: tuck one <b>Damage</b> chit under a threat for
-the first point, turn it over for the second, and a third point <b>clears the threat</b> instead. Damage
-stays on a threat that survives the turn. At most three threats stand at once, which is why there are three
-chits; the fourth threat card is margin.</p>
+<p><b>3 damage clears it</b>, and the three have to arrive in <b>one turn</b>: damage does not carry
+over, so a threat you hit for two is a threat you have not hit at all. That is what lets the kit print no
+damage component &mdash; there is no partial state to show, and a threat card&rsquo;s two faces are
+already spoken for by the fuse. It costs something: holding the line for one or two successes is now
+worth nothing, so the line is an all&#8209;or&#8209;nothing commitment against each threat. At most three
+threats stand at once; the fourth card is margin.</p>
+<p>The alternative was to keep the damage and cut the clear to <b>2</b>, which also needs no component
+because one point of damage is a single bit. It measures worse at both things that matter &mdash; further
+from the difficulty target, and a payload that kills half as often &mdash; so the rule went rather than
+the number.</p>
+
+<h2>The payload is a stack</h2>
+<p>Three cards, face up, the top one showing how many advances it still absorbs. <b>Advancing the payload
+discards the top card.</b> When an advance finds none to discard, the payload is away and the game is
+lost. <b>Service Tunnel</b> returns the last card discarded from the stack.</p>
+<p>The height of the stack and the number printed on it say the same thing on purpose: knock the pile over
+and you can rebuild it, and never read the faces and you can still count it. The earlier version was a
+five&#8209;cell track and <em>a token of your own</em>, which is the one thing this set does not print.</p>
 
 <h2>The eight missions</h2>
 <p>The Targets are the calibrated part of the deck. The complications are texture, and they are worth less
@@ -233,7 +248,7 @@ themselves. <b>These nine are drafts.</b></p>
 
 <h2>At the table in Tabletop Simulator</h2>
 <p>Set AoS up as usual, then press <b>Start the Draft Finale</b> &mdash; the second button on the finale
-row, in this book&rsquo;s own brown. It clears the Program deck and both piles, deals the five decks, and
+row, in this book&rsquo;s own brown. It clears the Program deck and both piles, deals the four decks, and
 says the turn in chat. Pressing it takes the shipped <b>Start the Finale</b> off the panel as well: you
 play one ending or the other, not both.</p>
 <p>It deals the Mission deck with the <b>six Overheat cards taken out and back in the AoS box</b>, which
@@ -262,7 +277,10 @@ ticking off afterwards.</p>
       onto the Assembly cards, for that reason.</li>
   <li><b>The mission deck&rsquo;s Targets and text were never jointly designed.</b> The eight Targets were
       calibrated while two of the slots were worth nothing. They balance; they were not designed together.</li>
-  <li><b>The payload marker is any token.</b> A proper component has not been designed.</li>
+  <li><b>What the all&#8209;or&#8209;nothing line does to the decision has not been measured, only its
+      price.</b> Dropping carried damage costs 0.42 of mean |off| and makes the payload bite harder, which
+      is the level; whether a line that pays nothing for one or two successes still presents a choice
+      every turn is a different question, and a sharper one.</li>
   <li><b>Six Overheat cards is a cap that has not been measured.</b> It binds in roughly the heaviest tenth
       of games, and those are the games where the link between a bad construction phase and a hard ending
       is supposed to be felt. Capping there may be exactly backwards.</li>

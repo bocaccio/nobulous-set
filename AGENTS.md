@@ -144,7 +144,11 @@ python audit.py                       # does every card reach the table and fire
 
 # Check the AoS MISSION finale, which the inert check cannot see at all:
 # aos.run uses FINALE_MODE "stages", so no change to the mission code can
-# move it in either direction. Expect 279/600 (275 with the write-off off).
+# move it in either direction. Expect 270/600 (255 with the write-off off).
+# IT READ 279/275 UNTIL 2026-12-24, when FINALE_THREAT_CHIP went False in
+# aosdeck.configure() so the kit could stop printing a damage chit. Every
+# reworked-finale figure recorded before that day was measured at chip
+# True; setting aos.FINALE_THREAT_CHIP reproduces them.
 cd simulation && python -c "import aos, aosdeck, random; print(sum(bool((aosdeck.configure(), setattr(aos,'FINALE_MISSION_DECK',aos.MISSION_DECK_V5), aos.Game('Specialized', random.Random(40000+i), 'none', composition=(0,6,7,1), tech='architect').play())[-1]) for i in range(600)))"
 ```
 
@@ -337,6 +341,49 @@ CONDITION into a pure tax on the line. The track length is the dial that
 chooses which of those two the threats are. (The payload still advances
 0.50 steps a game with no threats at all, from the reroute clause, so it
 is not purely threat-driven even then.)
+
+THE SET PRINTS CARDS, THE 20 DICE AND THE DIAL CHIP - NOTHING ELSE. Jon
+set that on 2026-12-24 and the shipped games already held to it: aos.html's
+"overheat marker" is the RING PRINTED ON THE PROGRAM, not a component. The
+AoS draft kit was the only thing in the repository that broke it, in two
+ways, and BOTH WERE IN ITS OWN RULEBOOK rather than hidden - the components
+table listed "Double-sided chits, 1 / 2", and the open-questions list said
+in as many words "the payload marker is any token. A proper component has
+not been designed." A kit can be correct in every owner, pass every check,
+and still ask the player for something the set does not make.
+
+SO THE DAMAGE STATE WENT, NOT THE CHIT. A threat held 0, 1 or 2 of a
+3-point clear - three states, and the card's two faces are already the
+fuse, so a rotation gives one more bit and not two. `FINALE_THREAT_CHIP`
+is False in `aosdeck.configure()` now: 3 damage clears a threat and the
+three must ARRIVE IN ONE TURN, otherwise none of it sticks. Measured over
+four rungs before it was taken (`simulation/aosrow.txt`): 69.9 / 46.3 /
+36.0 / 14.1, mean |off| 1.67 against the 2.1 bar where the carrying
+version read 1.25 - 0.42 of level, still passing - and THE PAYLOAD BITES
+HARDER for it, killing 6.0% of games against 4.2%. The other way to retire
+the chit, keeping carried damage and cutting the clear to 2 so one point
+is a single bit, is worse at both: 1.75 and 1.9%. What is NOT measured is
+whether an all-or-nothing line still holds a decision, since holding for
+one or two successes now pays nothing.
+
+AND THE PAYLOAD IS A STACK, BECAUSE A TRACK NEEDS A MARKER. Three cards
+face up, the top one showing how many advances it still absorbs; advancing
+discards the top card, and an advance with none to discard loses the game.
+The count is `aos.FINALE_TRACK - 1` read off the CONFIGURED model, never
+typed. The height of the stack and the printed number say the same thing
+deliberately - the pile can be rebuilt from the faces and counted without
+reading them - which a track with a borrowed token could not do either way.
+`build_aosdraft.py` asserts `not aos.FINALE_THREAT_CHIP` at import, and
+`_book_check` now holds the two sentences that decide what is in the box:
+"arrive in <b>one turn</b>" and "<b>3</b> showing".
+
+AND `deploy.py --prune` CANNOT DROP A DECK YOU ONLY STOPPED RENDERING. It
+prunes the shipping trees against `generator/out/`, and the four
+`AoSD_Damage_*` files were still sitting there because `build_aosdraft.py`
+had merely stopped writing them. Worse, `images/` is kept against the MOD's
+baked URLs, so the sheets survived a second prune until `build_mod.py` was
+re-run off the cleaned `tts/decks.py`. THE ORDER IS: delete from `out/`,
+rebuild the mod, then `--prune`. Nothing warns you; the sheets simply stay.
 
 AND DERIVE THE PEG, NEVER TYPE IT. `aosrow.py`'s first version carried the
 four target figures as a literal and `check_app_sync.py` failed with "no

@@ -1892,8 +1892,8 @@ def in_the_bag_assertions():
     # AoS button sets up the shipped stages game, and the rework's
     # components alongside it would be two finales on one table.
     want("nine decks are declared as staying in the bag", bagged,
-         ["Draft Missions", "Draft Payload Track", "Draft Reference",
-          "Draft Threat Damage", "Draft Threats",
+         ["Draft Missions", "Draft Payload", "Draft Reference",
+          "Draft Threats",
           "Final Exams", "Prototyrant Systems (A / B)",
           "Tyrant Attacks", "Wake-Up"])
     for which, tier in (("BAT", 0), ("BAT", 3), ("NAP", 0), ("NAP", 3),
@@ -3761,8 +3761,11 @@ def draft_finale_assertions():
     """
     KIT = (("Draft Missions", "Mission", 8),
            ("Draft Threats", "Standing Threat", 4),
-           ("Draft Threat Damage", "Threat Damage", 3),
-           ("Draft Payload Track", "Payload Track", 1),
+           # NO DAMAGE DECK since 2026-12-24 and the payload is a STACK of
+           # three, not a one-card track: the set prints cards, the 20 dice
+           # and the dial chip, so damage stopped persisting and the track's
+           # borrowed token became the cards themselves.
+           ("Draft Payload", "Payload", 3),
            ("Draft Reference", "Reference Card", 5))
 
     def on_table(w, deckname, cardname):
@@ -3867,15 +3870,15 @@ def draft_finale_assertions():
              if o.name.startswith("Assembly ")), g.AOS_OFFER)
 
     # WHICH WAY UP. The Mission deck is the only face-down thing the
-    # kit deals; the Threats and the Damage chits are back='unique', so
-    # their BACK is a game face - Imminent, and 2 - and a face-down
-    # stack would show a state the finale has not reached.
+    # kit deals; the Threats are back='unique', so their BACK is a game
+    # face - Imminent - and a face-down stack would show a state the finale
+    # has not reached. The Payload stack is face up for its own reason: the
+    # number on the top card is the margin.
     down = sorted(o.name for o in w.table.values()
                   if o.is_face_down and (o.name.startswith("Draft ")
                                          or o.name.startswith("Mission")
                                          or o.name.startswith("Standing ")
-                                         or o.name.startswith("Threat Damage")
-                                         or o.name.startswith("Payload ")
+                                         or o.name.startswith("Payload")
                                          or o.name.startswith("Reference ")))
     want("only the Mission deck is dealt face down", down, ["Draft Missions"])
 

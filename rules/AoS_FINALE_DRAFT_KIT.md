@@ -6,7 +6,7 @@ five new decks named `AoSD_*`, and `rules/aos.html` still describes the
 stages finale that the Program mix was calibrated for.
 
 Built by `generator/build_aosdraft.py`. Print
-`generator/out/AoSD_Kit_PnP.pdf` (10 pages), or the five per-deck
+`generator/out/AoSD_Kit_PnP.pdf` (10 pages), or the four per-deck
 `AoSD_*_PnP.pdf` files.
 
 **The rules are `rules/AoS_Finale_Draft_Kit.pdf`**, built from
@@ -31,14 +31,16 @@ already printed. What the 24-card reprint buys is the difficulty of the
 |---|---|---|
 | Missions | 8 | The mission deck. Target and one complication each. |
 | Standing Threats | 4 | Double-sided: **Approaching** / **Imminent**. |
-| Threat damage | 3 | Double-sided chits, 1 / 2. One per standing threat. |
-| Payload | 1 | The five-cell track. |
+| Payload | 3 | A face-up stack. Advancing it discards the top card. |
 | Reference | 5 | The turn (2), Winning, Assembly uses (2). |
 
-From 20 Strong: the 17 unit dice, and a token of your own to mark the
-payload.
+From 20 Strong: the 17 unit dice. **Nothing else** - the kit prints cards
+and asks for dice, and needs no chit, token or marker of any kind. That is
+the set's rule, given on 2026-12-24: *"There should be no chits. Only
+cards, the 20 dice, and the dial chip."* The kit was the only place in the
+repository that broke it, in two ways, and both are fixed below.
 
-In the TTS mod the five decks are in the **AoS box**, labelled `Draft
+In the TTS mod the four decks are in the **AoS box**, labelled `Draft
 Missions`, `Draft Threats`, `Draft Threat Damage`, `Draft Payload Track`
 and `Draft Reference`. No *setup* deals them, on purpose; the draft
 finale button does.
@@ -51,18 +53,39 @@ it reaches the end of its fuse and leaves the table in that same step. Two
 states is the whole range, so two faces carry it with no track and no
 marker.
 
-Damage is the one thing that needs a marker, because it **persists**: 42%
-of standing threats carry damage once the line has been spent, and 31.5%
-of turns carry it over. It reads 0, 1 or 2 and never 3, since 3 clears the
-threat - so one double-sided chit per threat covers every state the game
-can show. At most 3 threats stand at once (3.5% of turns); the fourth
-threat card is margin.
+Damage **used to** persist - 42% of standing threats carried damage once
+the line had been spent, and 31.5% of turns carried it over - and that is
+exactly why it needed a chit: it read 0, 1 or 2 of a 3-point clear, three
+states, and the card's two faces were already the fuse. A rotation gives
+one more bit, not two.
+
+**So the state went rather than the component.** `FINALE_THREAT_CHIP` is
+False since 2026-12-24: 3 damage clears a threat and the three must arrive
+in **one turn**, otherwise none of it sticks. There is nothing to mark.
+
+The price was measured across all four rungs before it was taken, and it
+is small and partly in the right direction: **69.9 / 46.3 / 36.0 / 14.1,
+mean |off| 1.67** against the 2.1 bar where the carrying version read 1.25
+- so it costs 0.42 and still passes - and the payload **bites harder**,
+killing 6.0% of games against 4.2%. The alternative that also retires the
+chit, keeping carried damage and cutting the clear to 2 (one point of
+damage is a single bit, which a rotation can show), is worse at both:
+1.75 and 1.9%.
+
+What is **not** measured is what an all-or-nothing line does to the
+decision. Holding the line for one or two successes now pays nothing, so
+each threat is a commitment rather than a thing you chip at. That is a
+question about whether a choice survives, not about level, and no figure
+here answers it.
+
+At most 3 threats stand at once (3.5% of turns); the fourth threat card
+is margin.
 
 ## At the table in Tabletop Simulator
 
 Set up AoS, then press **Start the Draft Finale** - the second button on
 the finale row, in the Mission cards' own colour. It clears the Program
-deck and both piles, deals the five decks, and says the turn in chat.
+deck and both piles, deals the four decks, and says the turn in chat.
 Pressing it takes the shipped **Start the Finale** off the panel as well:
 you play one ending.
 
@@ -111,8 +134,14 @@ mind, not a checklist:
 - **The mission deck's Targets and text were never jointly designed.** The
   eight Targets were calibrated while two of the slots were worth nothing.
   They balance; they were not jointly designed.
-- **The payload marker** is any token. A proper component has not been
-  designed.
+- **The payload is a stack of three cards**, face up, the top one showing
+  how many advances it still absorbs; advancing discards the top card, and
+  an advance with none to discard loses the game. The count is
+  `aos.FINALE_TRACK - 1`, read off the configured model. It replaces a
+  five-cell track and *a token of your own*, which was the second thing
+  the kit asked for that the set does not print. The height of the stack
+  and the printed number say the same thing deliberately: the pile can be
+  rebuilt from the faces, and counted without reading them.
 - **Six Overheat cards is a cap, and the cap is not measured.** They are
   printed now, inside `AoSD_Missions` and on the Mission back, because
   the mechanic is entirely *when* one surfaces and a card you can pick

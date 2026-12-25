@@ -143,12 +143,17 @@ DECKS = [
     dict(key='AoSD_Threats', count=4, w=4, h=1, back='unique',
          land=False, game='AoS', label='Draft Threats',
          card='Standing Threat'),
-    dict(key='AoSD_Damage', count=3, w=3, h=1, back='unique',
-         land=False, game='AoS', label='Draft Threat Damage',
-         card='Threat Damage'),
-    dict(key='AoSD_Payload', count=1, w=1, h=1, back='CardBack_AoSD_Track',
-         land=True, game='AoS', label='Draft Payload Track',
-         card='Payload Track'),
+    # NO DAMAGE DECK, SINCE 2026-12-24. It was three double-sided chits,
+    # and the set prints cards, the 20 dice and the dial chip - nothing
+    # else. Damage no longer persists (simulation/aosdeck.py sets
+    # FINALE_THREAT_CHIP False), so there is no state to mark.
+    #   AND THE PAYLOAD IS A STACK, NOT A TRACK. A track needs a marker and
+    # the kit had none - its own rulebook said "any token". Three cards,
+    # discarded one per advance, and the height of the stack is the margin.
+    # The count comes from aos.FINALE_TRACK - 1 in build_aosdraft.py.
+    dict(key='AoSD_Payload', count=3, w=3, h=1, back='CardBack_AoSD_Track',
+         land=True, game='AoS', label='Draft Payload',
+         card='Payload'),
     dict(key='AoSD_Reference', count=5, w=5, h=1, back='CardBack_AoSD_Track',
          land=True, game='AoS', label='Draft Reference',
          card='Reference Card'),
