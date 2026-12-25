@@ -5,6 +5,20 @@ every arm, the reworked finale configured (MISSION_DECK_V5).
 
 Nothing here is printed. The kit deals four queue threats.
 
+THESE ARE CANDIDATES AND NOT PLACEMENTS. 1500 games cannot resolve the
+gap between the five arms that pass the bar in the peg table; placing a
+cell needs peg.py's own sample, and the design call is Jon's.
+
+==============================================================
+CANDIDATES against the peg 71.0 / 48.1 / 36.2 / 17.7, bar 2.1 mean |off|.
+arm                    Easy  Std Hard  Nob  |  Easy  Std Hard  Nob | |off| 
+queue (printed)       71.0  47.1  37.1  14.5  |  +0.0  -1.0  +0.9  -3.2 |  1.25 PASS  tick 0.00  payld  4.2%
+row 4, track 4        65.5  43.0  33.4  13.1  |  -5.5  -5.1  -2.8  -4.6 |  4.50 fail  tick 1.14  payld  9.1%
+row 4, track 6        72.9  48.2  38.1  15.0  |  +1.9  +0.1  +1.9  -2.7 |  1.63 PASS  tick 1.30  payld  0.2%
+row 4, t4, clear 2    70.3  45.9  36.8  14.2  |  -0.7  -2.2  +0.6  -3.5 |  1.75 PASS  tick 0.81  payld  3.8%
+row 4, t5, clear 2    72.9  47.7  38.1  14.7  |  +1.9  -0.4  +1.9  -3.0 |  1.82 PASS  tick 0.86  payld  1.1%
+row 4, t4, gaps       72.7  48.1  37.8  14.7  |  +1.7  +0.0  +1.6  -3.0 |  1.57 PASS  tick 0.30  payld  0.0%
+
 ==============================================================
 THE ROW AGAINST THE QUEUE, by rung. 'row 0' is how often the
 line emptied the row; 'payld' and 'miss' are the two deaths.
@@ -43,8 +57,13 @@ arm                          game   ticks   clrd  track   row 0  payld    miss
 
 ==============================================================
 ROW SIZE at the printed four-step track, Standard.
+A ROW OF 0 IS THE CEILING - the reworked finale with no threat
+half at all - and it is what makes the track sweep legible: a
+long track does not reach it, so the row is still costing
+missions there even when the payload has stopped killing anyone.
 arm                          game   ticks   clrd  track   row 0  payld    miss
 queue (printed)             47.1%    0.00   4.12   1.28    0.0%   4.3%   13.7%
+row of 0                    50.7%    0.00   0.00   0.50  100.0%   0.0%   11.7%
 row of 2                    43.9%    1.11   2.74   1.49   85.0%   8.8%   14.8%
 row of 3                    41.8%    1.23   3.70   1.63   79.4%  11.4%   15.9%
 row of 4                    43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
@@ -86,4 +105,37 @@ row 4, done                 43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
 row 4, refill               38.9%    1.91   6.83   2.32   75.8%  15.3%   17.1%
 row 5, done                 43.2%    1.23   5.35   1.64   69.3%   8.7%   16.1%
 row 5, refill               41.2%    1.74   7.34   2.15   69.3%  11.5%   16.8%
+
+==============================================================
+TRACK against ROW_ADD, Standard only. ADD is how many cards a
+completed cycle adds; 0 means the row never grows, which keeps
+the ticks coming without making each cycle longer.
+Peg at Standard is 48.1.
+arm                          game   ticks   clrd  track   row 0  payld    miss
+track 4, add 0              44.0%    1.09   3.74   1.50   86.5%   6.7%   16.7%
+track 4, add 1              43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
+track 4, add 2              43.9%    1.16   5.11   1.57   66.9%   7.2%   16.4%
+track 5, add 0              47.2%    1.18   3.76   1.59   88.5%   2.0%   15.9%
+track 5, add 1              46.5%    1.28   4.61   1.69   74.8%   3.0%   16.1%
+track 5, add 2              48.0%    1.23   5.11   1.63   63.0%   0.3%   16.1%
+track 6, add 0              48.3%    1.23   3.76   1.63   88.9%   0.5%   15.5%
+track 6, add 1              48.2%    1.33   4.60   1.73   72.7%   0.5%   15.7%
+track 6, add 2              48.3%    1.24   5.05   1.64   60.6%   0.0%   16.0%
+track 7, add 0              48.6%    1.26   3.75   1.66   88.2%   0.0%   15.4%
+track 7, add 1              48.5%    1.34   4.60   1.74   72.0%   0.0%   15.7%
+track 7, add 2              48.3%    1.25   5.03   1.65   59.9%   0.0%   16.0%
+
+==============================================================
+CLEAR COST against TRACK, Standard only. 3 is printed.
+Peg at Standard is 48.1.
+arm                          game   ticks   clrd  track   row 0  payld    miss
+clear 2, track 4            45.9%    0.83   4.52   1.25   88.7%   4.3%   15.9%
+clear 2, track 5            47.7%    0.88   4.59   1.29   89.8%   0.7%   16.4%
+clear 2, track 6            48.0%    0.92   4.60   1.33   88.6%   0.6%   15.9%
+clear 3, track 4            43.0%    1.18   4.53   1.59   75.8%   8.9%   16.2%
+clear 3, track 5            46.5%    1.28   4.61   1.69   74.8%   3.0%   16.1%
+clear 3, track 6            48.2%    1.33   4.60   1.73   72.7%   0.5%   15.7%
+clear 4, track 4            39.6%    1.55   4.42   1.95   57.7%  14.8%   16.2%
+clear 4, track 5            46.1%    1.67   4.42   2.05   53.8%   3.7%   16.0%
+clear 4, track 6            47.9%    1.70   4.39   2.08   51.6%   0.7%   16.0%
 

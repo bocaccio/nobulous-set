@@ -23,6 +23,16 @@ shooting at.
     python aosrow.py track      track length, at the printed row
     python aosrow.py gaps       the proposal as written vs the repair
     python aosrow.py empty      what an emptied row should mean
+    python aosrow.py live       track x cards-a-cycle: level AND liveness
+    python aosrow.py cost       clear cost x track - the same axis, twice
+    python aosrow.py peg        THE CANDIDATES, four rungs, against the peg
+
+READ `live` AND `peg` TOGETHER AND NOTHING ELSE AS A VERDICT. A difficulty
+dial here saturates by switching the mechanic OFF - a track long enough to
+reach the peg is a track on which the payload kills nobody - so an arm's
+level means nothing without its payload share beside it. And one rung is
+not the ladder: `row 4, t4, clear 2` is -2.2 at Standard and passes the bar
+at 1.75 across four rungs.
 
 EVERY ARM SHARES ITS SEEDS with every other, so differences are paired and
 the ranking is worth more than any single figure. Nothing here places a
@@ -36,9 +46,23 @@ import sys
 
 import aos
 import aosdeck
+import peg
 
-MIX = {"Easy": (8, 4, 2, 0), "Standard": (0, 6, 7, 1),
-       "Hard": (1, 4, 6, 3), "Nobulous": (0, 3, 4, 7)}
+# THE REWORK'S OWN MIXES, imported and not copied. These are not
+# aos.LEVELS: the shipped game builds a different number of Programs, so a
+# row of this file's figures is about the reworked game only.
+MIX = aosdeck.MIX
+# THE PEG, DERIVED AND NEVER TYPED. peg.house_tuple() is the target; its
+# own comment says there is nothing there for a hand to copy out of step,
+# and check_app_sync.py enforces that by refusing any simulation/*.py but
+# peg.py carrying all four figures on one line - which is how the first
+# version of this file was caught. Note what peg.py says about the row it
+# publishes: BAT's own |off| is zero by construction, the shipped NAP and
+# AoS ladders are 4.25 and 3.75 out, and whether to re-peg is Jon's open
+# call. An arm that lands in band here is in band against a target the
+# SHIPPED game misses.
+PEG = peg.house_tuple()
+BAR = 2.1          # the bar all three shipped families were placed against
 GAMES = 1500
 SEED = 60000
 
@@ -123,9 +147,13 @@ def by_rung():
 
 def by_size():
     print("ROW SIZE at the printed four-step track, Standard.")
+    print("A ROW OF 0 IS THE CEILING - the reworked finale with no threat")
+    print("half at all - and it is what makes the track sweep legible: a")
+    print("long track does not reach it, so the row is still costing")
+    print("missions there even when the payload has stopped killing anyone.")
     print(HEAD)
     line("queue (printed)", "Standard")
-    for n in (2, 3, 4, 5, 6, 7, 8):
+    for n in (0, 2, 3, 4, 5, 6, 7, 8):
         line("row of %d" % n, "Standard",
              FINALE_THREAT_MODE="row", FINALE_ROW_N=n)
 
@@ -162,7 +190,94 @@ def by_empty():
                  FINALE_ROW_EMPTY=e)
 
 
+def ladder(label, **kw):
+    """One arm's four rungs, and its |off| against the peg."""
+    got = []
+    extra = []
+    for i, rung in enumerate(("Easy", "Standard", "Hard", "Nobulous")):
+        arm(**kw)
+        w, n, s, res = run(rung)
+        got.append(100.0 * w / n)
+        extra.append((statistics.mean(x["ticks"] for x in s) if s else 0.0,
+                      100.0 * res["payload"] / max(1, len(s))))
+    off = list(peg.off(got))      # peg.py owns the comparison too
+    mean = sum(abs(o) for o in off) / 4.0
+    print("%-20s %s  | %s | %5.2f %s  tick %.2f  payld %4.1f%%"
+          % (label,
+             " ".join("%5.1f" % g for g in got),
+             " ".join("%+5.1f" % o for o in off),
+             mean, "PASS" if mean <= BAR else "fail",
+             sum(e[0] for e in extra) / 4.0,
+             sum(e[1] for e in extra) / 4.0))
+    return mean
+
+
+def by_live():
+    """Standard only: where is the level, and is the payload still alive?
+
+    THE TENSION THIS IS FOR. The track length that lifts the row to the peg
+    may be the length at which the payload stops killing anyone - and a
+    second loss condition that never fires is the FINALE_ROW_GAPS result
+    over again. So read the win rate and the payload share together, and
+    treat an arm with the right level and a dead payload as a FAILURE.
+    """
+    print("TRACK against ROW_ADD, Standard only. ADD is how many cards a")
+    print("completed cycle adds; 0 means the row never grows, which keeps")
+    print("the ticks coming without making each cycle longer.")
+    print("Peg at Standard is %.1f." % PEG[1])
+    print(HEAD)
+    for t in (4, 5, 6, 7):
+        for add in (0, 1, 2):
+            line("track %d, add %d" % (t, add), "Standard",
+                 FINALE_THREAT_MODE="row", FINALE_ROW_N=4,
+                 FINALE_TRACK=t, FINALE_ROW_ADD=add)
+
+
+def by_cost():
+    """Standard only: the clear cost, which is a rule and not a component."""
+    print("CLEAR COST against TRACK, Standard only. 3 is printed.")
+    print("Peg at Standard is %.1f." % PEG[1])
+    print(HEAD)
+    for c in (2, 3, 4):
+        for t in (4, 5, 6):
+            line("clear %d, track %d" % (c, t), "Standard",
+                 FINALE_THREAT_MODE="row", FINALE_ROW_N=4,
+                 FINALE_TRACK=t, FINALE_THREAT_CLEAR=c)
+
+
+def by_peg():
+    """The candidates, across all four rungs, against the peg.
+
+    CANDIDATES ONLY. by_live and by_cost rank cheaply at one rung; this
+    verifies the few that survived. Never read a cell out of those sweeps
+    as a placement - see aosmix.py's note.
+    """
+    print("CANDIDATES against the peg %s, bar %.1f mean |off|."
+          % (" / ".join("%.1f" % p for p in PEG), BAR))
+    print("%-20s %s  | %s | %5s %s"
+          % ("arm", "  Easy  Std Hard  Nob", " Easy  Std Hard  Nob",
+             "|off|", ""))
+    ladder("queue (printed)")
+    # Track 4 is the only length where the payload still kills anyone, and
+    # clear 2 is the only cost there that comes near the peg - it also
+    # reproduces the QUEUE'S OWN payload share, 4.3%, which is the right
+    # yardstick for "the second loss condition is as alive as it was".
+    for t in (4, 6):
+        ladder("row 4, track %d" % t,
+               FINALE_THREAT_MODE="row", FINALE_ROW_N=4, FINALE_TRACK=t)
+    ladder("row 4, t4, clear 2",
+           FINALE_THREAT_MODE="row", FINALE_ROW_N=4, FINALE_TRACK=4,
+           FINALE_THREAT_CLEAR=2)
+    ladder("row 4, t5, clear 2",
+           FINALE_THREAT_MODE="row", FINALE_ROW_N=4, FINALE_TRACK=5,
+           FINALE_THREAT_CLEAR=2)
+    ladder("row 4, t4, gaps",
+           FINALE_THREAT_MODE="row", FINALE_ROW_N=4, FINALE_TRACK=4,
+           FINALE_ROW_GAPS=True)
+
+
 if __name__ == "__main__":
     what = sys.argv[1] if len(sys.argv) > 1 else "rung"
     {"rung": by_rung, "size": by_size, "track": by_track,
-     "gaps": by_gaps, "empty": by_empty}[what]()
+     "gaps": by_gaps, "empty": by_empty, "live": by_live,
+     "cost": by_cost, "peg": by_peg}[what]()

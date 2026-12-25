@@ -301,10 +301,54 @@ Standard 47.1 against 41.7-43.2, Hard 37.1 against 33.4-34.1, Nobulous
 14.5 against 12.7-13.4 - so -5.9 / -4.7 / -3.4 / -1.4 points, and the
 ladder narrows from 56.5 points to 52.4. A Nobulous player is already
 losing to the missions and barely notices another burden; an Easy player
-had slack and the row eats it. That is the refund shape
-again from the other side, and it is the reason the row cannot simply be
-swapped in for the queue at the printed track: the Program mix would have
-to be re-cut, which is the gate this whole rework already sits behind.
+had slack and the row eats it. That is the refund shape again from the
+other side.
+
+AND THE LEVER IS THE CLEAR COST, NOT THE TRACK, which reverses what this
+file said when the track sweep was read at Standard alone. Lengthening the
+track does lift the row to the peg - 24.7 / 35.7 / 43.0 / 46.5 / 48.2 /
+48.5% at 2 / 3 / 4 / 5 / 6 / 7 steps - but it SATURATES, and it saturates
+by turning the payload off: at track 6 the payload kills 0.2% of games
+against the printed queue's 4.2%, so the second loss condition stops being
+one. `FINALE_ROW_ADD` is inert too (44.0 / 43.0 / 43.9 at 0 / 1 / 2 cards a
+cycle). THE COST IS THE SAME AXIS TRAVERSED THE OTHER WAY - at track 6
+every clear cost reads about 48%, and at track 4 the cost moves the game
+45.9 / 43.0 / 39.6% at 2 / 3 / 4 - which is the substitutes lesson, not two
+dials.
+
+SO THE CELL THAT PASSES IS ROW 4, TRACK 4, CLEAR 2: 70.3 / 45.9 / 36.8 /
+14.2, mean |off| 1.75 against the 2.1 bar, with the payload still killing
+3.8% of games against the queue's 4.2%. **In band AND alive**, at the
+PRINTED track, with no Program mix re-cut. It also simplifies the
+components rather than complicating them - a card can hold only 1 damage
+at cost 2, so the two-faced chit becomes a plain marker. Read it as a
+candidate and not a placement: five arms pass the bar at 1.57 to 1.82 and
+1500 games cannot resolve that spread, so placing needs peg.py's own
+sample. The queue still wins on level (1.25), so nothing here argues the
+row is better calibrated - only that it can be made to fit. The case for
+the row is that the line always has a target and the commit decision is
+continuous; it is not a ladder argument.
+
+AND THE NO-THREAT CEILING IS 50.7%, pinned directly with a row of zero
+cards, which is what makes the track reading legible. At track 6 the row
+still costs 2.4 points - mission deaths 15.7% against 11.7% - so a long
+track does not make the threats decoration, it turns them from a LOSS
+CONDITION into a pure tax on the line. The track length is the dial that
+chooses which of those two the threats are. (The payload still advances
+0.50 steps a game with no threats at all, from the reroute clause, so it
+is not purely threat-driven even then.)
+
+AND DERIVE THE PEG, NEVER TYPE IT. `aosrow.py`'s first version carried the
+four target figures as a literal and `check_app_sync.py` failed with "no
+file but peg.py carries a published ladder on one line" - a check this file
+had never documented, and one that reads as a mystery until you find it at
+`check_app_sync.py:8178`. It is right: `peg.py` says of its own `HOUSE`
+dict "DERIVED, NEVER TYPED... there is nothing here for a hand to copy out
+of step", and it exposes `house_tuple()` and `off()` for exactly this.
+Import them. The same goes for the rework's difficulty mixes, which are
+`aosdeck.MIX` and are NOT `aos.LEVELS` - the shipped game builds a
+different number of Programs, so a figure measured at one family's mixes
+says nothing about the other's.
 
 AND `FINALE_ROW_GAPS` DELETES THE FEATURE IT REPAIRS. The objection to the
 row on sight is that a cleared card leaves the row, the row's unflipped
