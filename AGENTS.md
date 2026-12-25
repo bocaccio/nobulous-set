@@ -400,7 +400,10 @@ AND THE PRINTED COMMITMENT MAY BE HALF A STEP TIMID. That sweep's best cell
 is `FINALE_COMMIT_MARGIN` 1.5 and the kit plays at 1.0, worth about a point
 at Standard under both rules. It is a sweep cell, so it is a candidate and
 never a placement, and the mixes were calibrated around the printed value.
-Nothing was changed on it.
+JON LEFT IT AT 1.0 ON 2026-12-24, asked directly. So this is a CLOSED
+question and not an open one: do not re-open it on the strength of the same
+sweep, which any later margin sweep will reproduce. A point at Standard
+bought by re-cutting a calibrated mix is not a point.
 
 AND THE PAYLOAD IS A STACK, BECAUSE A TRACK NEEDS A MARKER. Three cards
 face up, the top one showing how many advances it still absorbs; advancing
