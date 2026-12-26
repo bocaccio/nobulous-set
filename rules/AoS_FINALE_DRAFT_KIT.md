@@ -2,8 +2,19 @@
 
 A playable draft of the **reworked finale**, so it can be judged at the
 table instead of in a grid. Nothing in the shipped game is touched: this is
-five new decks named `AoSD_*`, and `rules/aos.html` still describes the
+four new decks named `AoSD_*`, and `rules/aos.html` still describes the
 stages finale that the Program mix was calibrated for.
+
+> **A SUCCESSOR DESIGN EXISTS AND IS NOT THIS ONE.**
+> [`AoS_FINALE_ATTRITION.md`](AoS_FINALE_ATTRITION.md), 2026-12-26, in
+> which dice deplete, threats are a timer that can only be delayed,
+> Programs carry into the finale with two uses each, and winning means
+> completing *every* mission. It is written down and **nothing
+> implements it** - no card, rule, deck, mix or model. This kit is
+> unaffected and stays exactly as it is. If you change one of them, say
+> in your commit which one, because they disagree about the win
+> condition, about what dice are, and about what construction hands
+> forward.
 
 Built by `generator/build_aosdraft.py`. Print
 `generator/out/AoSD_Kit_PnP.pdf` (10 pages), or the four per-deck

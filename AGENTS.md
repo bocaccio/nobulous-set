@@ -342,6 +342,33 @@ chooses which of those two the threats are. (The payload still advances
 0.50 steps a game with no threats at all, from the reroute clause, so it
 is not purely threat-driven even then.)
 
+AND A THIRD FINALE IS WRITTEN DOWN, IMPLEMENTED BY NOTHING.
+`rules/AoS_FINALE_ATTRITION.md`, Jon's design of 2026-12-26: dice DEPLETE
+(20 Strong's own premise, which both existing finales had stopped
+honouring - 42% of finales never lose a die), REC returns a fixed number
+each turn and is meant to cover holding threat and no more, so all real
+progress is net depletion. Threats become a five-card timer that can only
+be delayed, never cleared, with the rung setting how many start Approaching
+and a ratchet that takes one away each cycle, floored at 1. Programs carry
+into the finale with TWO uses - Regulated at full value, Overheated at -1,
+then gone - so overheating in construction costs half a Program where today
+it nudges a Target by +1. Winning means completing EVERY mission before the
+payload or the dice run out; the failure allowance goes.
+
+NOTHING IMPLEMENTS ANY OF IT. No card, rule, deck, mix or model, and
+`aos.py` cannot represent it as dials: dice do not deplete, there is no
+REC, threats are cleared rather than delayed, and Programs do not reach the
+finale at all. It is a new model beside `aos.py`, not a guard inside
+`_finale_*`. The draft kit is UNAFFECTED and stays as it is. The two
+designs disagree about the win condition, about what dice are and about
+what construction hands forward, so a change to either must say which one
+it is changing. THE DOCUMENT CARRIES NO MEASURED FIGURE, deliberately:
+every number in it is arithmetic from its own rules or unset, and the four
+it most needs - REC, the flip price, starting dice and the element-to-
+mission mapping - are all unset. Its own "what to measure first" list is
+the place to start, and the flip price is the one that decides whether the
+ladder still has a top end.
+
 THE SET PRINTS CARDS, THE 20 DICE AND THE DIAL CHIP - NOTHING ELSE. Jon
 set that on 2026-12-24 and the shipped games already held to it: aos.html's
 "overheat marker" is the RING PRINTED ON THE PROGRAM, not a component. The
