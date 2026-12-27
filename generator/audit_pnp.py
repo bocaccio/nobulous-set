@@ -72,6 +72,31 @@ def ok(msg):
     print("  ok    %s" % msg)
 
 
+# ------------------------------------------------------- the draft-kit decks
+#
+# A DRAFT KIT IS DELIBERATELY OUTSIDE THE SHIPPED REGISTRIES, and this audit
+# did not know it. The AoS finale kit is not in pack.GAMES, not in
+# CARD_MANIFEST.txt and not in the lab's catalog, on purpose: AGENTS.md
+# records that adding it to pack.GAMES makes check_app_sync.py demand it in
+# catalog.json, which is written into the FROZEN lab, so the kit merges its
+# own booklet with pypdf instead.
+#
+# SO THIS AUDIT HAD BEEN FAILING ON IT SINCE THE KIT EXISTED - ten complaints
+# for the AoSD decks, twelve for the AoSF ones that replaced them - and a
+# check that is permanently red is a check nobody reads. That is the whole
+# reason to name the exemption rather than widen it: these decks are exempt
+# from the two REGISTRY questions and from nothing else. They are still
+# audited cell by cell, still counted, and their backs are still colour
+# checked - build_aosfinale.py is in the make_back scan above for exactly
+# that, which is also what retired three of the twelve honestly rather than
+# by exemption.
+KIT_PREFIXES = ("AoSF_",)
+
+
+def is_kit(stem):
+    return stem.startswith(KIT_PREFIXES)
+
+
 def note(msg):
     print("  note  %s" % msg)
 
@@ -137,7 +162,8 @@ def declared_back_colours():
     a finding and not a silent pass.
     """
     out = {}
-    for f in ("build_bat.py", "build_nap.py", "build_aos.py", "build_nrj.py"):
+    for f in ("build_bat.py", "build_nap.py", "build_aos.py", "build_nrj.py",
+              "build_aosfinale.py"):
         src = text("generator/" + f)
         tree = ast.parse(src)
         consts = {}
@@ -227,6 +253,10 @@ for g, decks in pack.GAMES.items():
 
 for stem in sorted(MF):
     if stem not in packed:
+        if is_kit(stem):
+            note("%s is a draft-kit deck: its own booklet, not pack.GAMES"
+                 % stem)
+            continue
         bad("inventory", "%s is rendered (%d card(s)) but is in NO print-and-play"
             % (stem, MF[stem]["count"]))
 for stem in sorted(packed):
@@ -247,6 +277,9 @@ for stem in sorted(MF):
     total += m["count"]
     grid = "%dx%d" % (m["cols"], m["rows"])
     if stem not in CM:
+        if is_kit(stem):
+            note("%s is a draft-kit deck: not in CARD_MANIFEST.txt" % stem)
+            continue
         bad("counts", "%s is not in CARD_MANIFEST.txt" % stem)
     else:
         g, orient, _ = CM[stem]

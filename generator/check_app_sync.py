@@ -796,47 +796,58 @@ check("rules/aos.html prints both halves of the failure price",
       and "never above 6" in _aflat
       and "without a Catastrophic Failure" in _aflat)
 
-# THE FINALE DRAFT KIT HAS A RULEBOOK NOW, and its mission table is the
-# third copy of eight sentences. generator/build_aosdraft.py transcribed
-# them from rules/aos_mission_draft.html and asserts them against
-# simulation/aos.py's MISSION_DECK_V5; rules/aos_finale_draft.html prints
-# them again as a table, because a player reading the rules wants to see
-# the deck without dealing it.
+# THE ATTRITION FINALE HAS A RULEBOOK, and its mission table is the second
+# copy of eight sentences. generator/build_aosfinale.py holds the cards and
+# rules/aos_finale_attrition.html prints them again as a table, because a
+# player reading the rules wants to see the deck without dealing it.
 #
-# WHAT IS HELD HERE AND WHAT IS NOT. The pairing of a Target to a card
-# needs MISSION_DECK_V5, which is a comprehension over a comprehension -
-# nothing that walks source can resolve it - so build_aosdraft.py holds
-# that, with the model imported and live, and it refuses to render a deck
-# until the book agrees. This check is the half that costs nothing: the
-# NAMES and the COMPLICATION TEXTS come out of a literal dict, so a
-# reworded card fails here without WeasyPrint, without pdftoppm and
-# without six minutes.
+# TWO OWNERS AND NO THIRD, which is the difference from the kit this
+# replaced. The AoSD missions took their Targets from simulation/aos.py's
+# MISSION_DECK_V5, so there was a model to appeal to. NOTHING MODELS THE
+# ATTRITION FINALE - aos.py describes the two earlier endings and cannot
+# represent this one - so the cards and the book are the whole of it, and
+# this check is the only thing that compares them cheaply. A reworded card
+# fails here without WeasyPrint, without pdftoppm and without six minutes.
 #
 # AND IT ASSERTS THE OTHER CHECK IS STILL THERE, the way the panel-fit
 # checks assert tts/test_setup.py's. A check that lives in a build script
 # is only run when somebody rebuilds; the cheapest way for it to go
 # missing is for the script to be tidied by someone who never ran it.
-_kit = py_tables("generator/build_aosdraft.py").get("MISSIONS") or {}
-_kitbook = text("rules/aos_finale_draft.html")
+_kit = py_tables("generator/build_aosfinale.py").get("MISSIONS") or []
+_kitbook = text("rules/aos_finale_attrition.html")
 _kitrows = re.findall(
-    r"<tr><td>(\d)</td><td>([^<]+)</td><td>(.*?)</td></tr>", _kitbook)
+    r"<tr><td>(\d)</td><td><b>([^<]+)</b></td><td>([^<]*)</td>"
+    r"<td>(.*?)</td></tr>", _kitbook, re.S)
 _strip = lambda t: " ".join(re.sub(r"<[^>]+>", "", t).split())
-_kitwant = sorted((n, _strip(x)) for n, x in _kit.values())
-_kitgot = sorted((n, _strip(x)) for _t, n, x in _kitrows)
-check("the finale draft kit's rulebook prints the kit's own eight missions",
+_kitwant = sorted((int(t), n, _strip(w), _strip(x))
+                  for t, n, w, x, _f in _kit)
+_kitgot = sorted((int(t), n, _strip(w), _strip(x))
+                 for t, n, w, x in _kitrows)
+check("the attrition finale's rulebook prints the kit's own eight missions",
       len(_kit) == 8 and _kitgot == _kitwant,
       "book %r vs cards %r" % (_kitgot, _kitwant))
-check("...and build_aosdraft.py still holds that book against the model",
-      "def _book_check" in text("generator/build_aosdraft.py")
-      and "_book_check()" in text("generator/build_aosdraft.py")
-      and "MISSION_DECK_V5" in text("generator/build_aosdraft.py"))
+check("...and build_aosfinale.py still holds that book against its cards",
+      "def _book_check" in text("generator/build_aosfinale.py")
+      and "_book_check()" in text("generator/build_aosfinale.py")
+      and "def verify" in text("generator/build_aosfinale.py"))
+# AND THAT ITS ASSEMBLIES HAVE NOT LEFT CONSTRUCTION BEHIND. The whole
+# reason these cards can be swapped in at the finale is that their Build
+# fronts ARE the shipped fronts - Jon, 2026-12-26: "the construction phase
+# stays as previously designed" - and v2's own table promised that in a
+# comment while changing three of them. The build script asserts it at
+# import; this asks that the assertion is still in the file.
+check("...and that its Assembly fronts are still pinned to the shipped ones",
+      "_assert_shipped_fronts" in text("generator/build_aosfinale.py")
+      and "from aos import ASSEMBLIES as SHIPPED"
+          in text("generator/build_aosfinale.py"))
 # THE BOOK IS THE ONE ITS HTML BUILDS, asked the only way that is cheap:
 # rules/build.py knows how to build it, so a draft that is not in BOOKS
 # is a draft nobody rebuilds. AoS_Rulebook.pdf shipped a version behind
 # its own HTML on 2026-11-25 for exactly this reason, and both draft
 # books were rendered by hand until 2026-12-24.
 check("...and rules/build.py knows how to rebuild both draft books",
-      "'aos_finale_draft': 'AoS_Finale_Draft_Kit.pdf'" in text("rules/build.py")
+      "'aos_finale_attrition': 'AoS_Finale_Attrition.pdf'"
+          in text("rules/build.py")
       and "'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf'"
           in text("rules/build.py"))
 
@@ -6655,10 +6666,10 @@ _nick = re.search(r"RULES_NICK = \{([^}]*)\}", _sv["LuaScript"])
 _want = dict(re.findall(r"(\w+) = '([^']+)'",
                         _nick.group(1))) if _nick else {}
 check("the script names a rulebook for every game and for the draft kit",
-      sorted(_want) == ["AoS", "AoSD", "BAT", "IMP", "NAP"],
+      sorted(_want) == ["AoS", "AoSF", "BAT", "IMP", "NAP"],
       "got %r" % (sorted(_want),))
 # TWO OF THOSE KEYS ARE NOT GAMES, and each one is a trap of its own.
-# IMP reads NRJ's supplement and goes home to the NRJ box; AoSD reads
+# IMP reads NRJ's supplement and goes home to the NRJ box; AoSF reads
 # the kit's book and goes home to the AoS box. A key that is taken for a
 # box name files a book into a bag that does not exist, and the only
 # symptom is deckOut finding nothing and saying MISSING RULEBOOK at the
@@ -6670,13 +6681,13 @@ check("...and each book goes home to a box that is really on the rail",
       all(_hmap.get(_n) in ("BAT", "NAP", "AoS", "NRJ")
           for _n in _want.values()),
       "%r" % ({_n: _hmap.get(_n) for _n in _want.values()},))
-check("...with the draft kit's book in the AoS box, under the AoSD key",
-      _want.get("AoSD") == "AoS Draft Rules"
-      and _hmap.get("AoS Draft Rules") == "AoS"
-      and _books.get("AoS Draft Rules", "").split("/")[-1].split("?")[0]
-          == "AoS_Finale_Draft_Kit.pdf",
-      "%r / %r" % (_hmap.get("AoS Draft Rules"),
-                   _books.get("AoS Draft Rules")))
+check("...with the attrition kit's book in the AoS box, under the AoSF key",
+      _want.get("AoSF") == "AoS Attrition Rules"
+      and _hmap.get("AoS Attrition Rules") == "AoS"
+      and _books.get("AoS Attrition Rules", "").split("/")[-1].split("?")[0]
+          == "AoS_Finale_Attrition.pdf",
+      "%r / %r" % (_hmap.get("AoS Attrition Rules"),
+                   _books.get("AoS Attrition Rules")))
 # AND THE SCRIPT CAN REACH IT. The book is a component like any other,
 # so it can be right in every table here and still be a thing no button
 # loads - which is what the draft kit itself shipped as for a day. The
@@ -6685,7 +6696,7 @@ _dbook = re.search(r"DRAFT_BOOK = \{([^}]*)\}", _sv["LuaScript"])
 _dmap = dict(re.findall(r"(\w+) = '([^']+)'",
                         _dbook.group(1))) if _dbook else {}
 check("...and a game's draft ending names a book the script knows",
-      _dmap == {"AoS": "AoSD"} and all(k in _want for k in _dmap.values()),
+      _dmap == {"AoS": "AoSF"} and all(k in _want for k in _dmap.values()),
       "DRAFT_BOOK %r" % (_dmap,))
 check("...and rulesWanted is what the panel and the book's button read",
       _sv["LuaScript"].count("rulesWanted()") >= 3
@@ -6694,50 +6705,140 @@ check("...and every name it uses is a book that is really there",
       sorted(_want.values()) == sorted(_books),
       "script %r vs save %r" % (sorted(_want.values()), sorted(_books)))
 
-# THE OVERHEAT CARDS, which are IN the Mission deck and not a deck of
-# their own. Their whole mechanic is that a face-down Mission deck gives
-# nothing away, so they have to share CardBack_AoSD_Mission - and the only
-# way to be certain of that is for them to be the same sheet. That makes
-# AoSD_Missions a deck of two kinds, which is why it names its own cards:
-# build_mod.py's positional default calls an Overheat card 'Mission 9',
-# and startDraftFinale takes them out of the deal BY NICKNAME.
+# THE ATTRITION FINALE'S FIVE DECKS, and the one simplification that
+# retired a whole class of bug. AoSD_Missions was a deck of TWO KINDS -
+# eight missions and six Overheat cards sharing one back, because a
+# face-down Mission deck had to give nothing away - so it carried a
+# `names` list, build_mod.py published DRAFT_OVERHEAT out of it, and the
+# Lua iterated that list to put the Overheat cards home. Three owners of
+# one list, each of which had been a real hole before it was plugged.
 #
-# THREE OWNERS, as usual. decks.py says the names, build_mod.py writes
-# DRAFT_OVERHEAT out of them, and lua.lua iterates that. A count typed in
-# any of the three would be the RULES_NICK tuple again - a second owner of
-# a list, failing by doing less and saying nothing at all.
+# AoSF_Missions IS EIGHT MISSIONS AND NOTHING ELSE. A Program's two uses
+# replaced the Overheat cards on 2026-12-26, so build_mod.py's positional
+# default - 'Mission 1' .. 'Mission 8' - is true and no list is published.
+# WHAT IS CHECKED HERE IS THAT IT STAYED THAT WAY: a `names` list on this
+# deck means a second kind of card has joined the sheet, and then all
+# three owners have to come back together.
 #
 # decks.py IS IMPORTED rather than walked. It renders nothing and imports
 # nothing, which is the only reason the ban at the top of this file does
 # not reach it; every build_*.py still goes through py_tables.
 sys.path.insert(0, os.path.join(ROOT, "tts"))
 import decks as _ttsdecks
-_md = [d for d in _ttsdecks.DECKS if d["key"] == "AoSD_Missions"]
-_mnames = list(_md[0].get("names") or ()) if _md else []
-_ohs = [n for n in _mnames if n.startswith("Overheat")]
-check("the Overheat cards ride in the Mission deck, not a deck of their own",
-      len(_md) == 1 and _md[0]["count"] == len(_mnames) == 14
-      and len(_ohs) == 6
-      and _md[0]["back"] == "CardBack_AoSD_Mission",
-      "AoSD_Missions %r" % (_md,))
-check("...and the generator renders that many faces onto that sheet",
-      "8 + OVERHEATS" in text("generator/build_aosdraft.py")
-      and py_tables("generator/build_aosdraft.py").get("OVERHEATS") == len(_ohs),
-      "OVERHEATS %r vs decks.py %r"
-      % (py_tables("generator/build_aosdraft.py").get("OVERHEATS"), len(_ohs)))
-_dohs = re.search(r"DRAFT_OVERHEAT = \{([^}]*)\}", _sv["LuaScript"])
-check("...and the mod publishes every one of their names",
-      bool(_dohs) and bool(_ohs)
-      and sorted(re.findall(r"'([^']+)'", _dohs.group(1))) == sorted(_ohs),
-      "DRAFT_OVERHEAT %r vs decks.py %r"
-      % (_dohs.group(1) if _dohs else None, _ohs))
-check("...and the draft finale takes them out by that list, not by a count",
-      "for _, n in ipairs(DRAFT_OVERHEAT) do dropCard(missions, n) end"
-      in _sv["LuaScript"])
-check("...and they have a box to go home to, which putHome needs by base name",
-      all(_hmap.get(n.rsplit(" ", 1)[0]) == "AoS" for n in _ohs) and bool(_ohs),
-      "HOME %r" % ({n.rsplit(" ", 1)[0]: _hmap.get(n.rsplit(" ", 1)[0])
-                    for n in _ohs},))
+_kitdecks = {d["key"]: d for d in _ttsdecks.DECKS if d["key"].startswith("AoSF_")}
+_kitwantdecks = {
+    "AoSF_Missions": (8, "CardBack_AoSF_Mission", "Attrition Missions"),
+    "AoSF_Assemblies": (8, "CardBack_AoSF_Assembly", "Attrition Assemblies"),
+    "AoSF_CovertAssembly": (1, "CardBack_AoSF_Assembly",
+                            "Attrition Covert Assembly"),
+    "AoSF_Threats": (5, "unique", "Attrition Threats"),
+    "AoSF_Payload": (3, "CardBack_AoSF_Track", "Attrition Payload"),
+}
+check("the attrition finale's five decks are registered in the mod",
+      {k: (d["count"], d["back"], d["label"])
+       for k, d in _kitdecks.items()} == _kitwantdecks,
+      "%r" % ({k: (d["count"], d["back"], d["label"])
+               for k, d in _kitdecks.items()},))
+check("...and the Mission deck is one kind of card, so it names none of them",
+      bool(_kitdecks) and not any(d.get("names") for d in _kitdecks.values()),
+      "names on %r" % ([k for k, d in _kitdecks.items() if d.get("names")],))
+# AND THE GENERATOR RENDERS THAT MANY FACES ONTO EACH SHEET. The counts
+# in decks.py are what build_mod.py cuts the sprite grid by, so a deck
+# that renders one card fewer than it registers deals a blank.
+_fin = py_tables("generator/build_aosfinale.py")
+check("...and the generator renders exactly those counts",
+      len(_fin.get("ASSEMBLIES") or []) == 8
+      and len(_fin.get("MISSIONS") or []) == 8
+      and _fin.get("THREATS") == 5 and _fin.get("PAYLOAD") == 3,
+      "ASSEMBLIES %r MISSIONS %r THREATS %r PAYLOAD %r"
+      % (len(_fin.get("ASSEMBLIES") or []), len(_fin.get("MISSIONS") or []),
+         _fin.get("THREATS"), _fin.get("PAYLOAD")))
+# AND A BUTTON REACHES EVERY ONE OF THEM. This is the check the kit's own
+# first day needed and did not have: five decks were in the box, every
+# registry agreed, and the only wrong thing was that no control dealt
+# them - which reads as a broken component and arrives as a bug report.
+_lua = text("tts/lua.lua")
+check("...and the attrition finale button deals all five of them",
+      "function startAttritionFinale()" in _lua
+      and "startAttritionFinale" in _lua.split("DRAFT_FINALE = {")[1][:200]
+      and all("deckOut('%s'" % d["label"] in _lua
+              or "deckOut('%s'," % d["label"] in _lua
+              for d in _kitdecks.values()),
+      "undealt %r" % ([d["label"] for d in _kitdecks.values()
+                       if "deckOut('%s'" % d["label"] not in _lua],))
+# AND THE THREAT ROW IS LAID OUT IN ORDER, which is a rule and not a
+# layout. The row is read LEFT TO RIGHT - the rightmost Approaching card
+# is the one that turns - so the deal has to take cards BY NAME. spread()
+# would centre them on world x=0, which is not AoS's end of the table,
+# and would deal them in whatever order takeObject handed back.
+check("...and the threat row is dealt by name, in order, not spread",
+      "lineUp(threats, AOSF_THREATS" in _lua
+      and "spread(threats" not in _lua)
+# AND NO TWO DECKS ANSWER TO ONE NICKNAME. build_mod.py nicknames a deck's
+# cards '<card> N', so two decks sharing a `card` give two different cards
+# the same name - and every by-nickname mechanism in lua.lua (dropCard,
+# putHome, lineUp, findDeck's loose arm) then has two answers to one
+# question. AoSF_Assemblies was written with card='Assembly' on 2026-12-26
+# and collided with AoS_Assemblies' own cards, on a table where both decks
+# are out at once; nothing in the repository would have said a word.
+#
+# A deck whose `card` IS its `label` is not a collision - a one-card deck
+# names itself - so this counts distinct KEYS per name and not names.
+_owners = {}
+for _d in _ttsdecks.DECKS:
+    for _n in {_d.get("card") or _d["label"], _d["label"]}:
+        _owners.setdefault(_n, set()).add(_d["key"])
+_shared = {k: sorted(v) for k, v in _owners.items() if len(v) > 1}
+check("no two decks give their cards the same nickname",
+      not _shared, "%r" % (_shared,))
+# AND A DECK DEALT AS A ROW OR A COLUMN NEEDS ITS LABEL TO START WITH ITS
+# CARD NAME. lineUp() and column() finish with snapFirst(label), which
+# hunts for the nearest object whose name STARTS WITH the card name and
+# drags it into slot 1 - that is how they repair TTS respawning a
+# collapsed deck's final card wherever it likes. If the deck's own label
+# does not match that prefix, snapFirst finds no deck, grabs the card in
+# slot 2 instead, and the row comes out with a hole in it and the deck
+# adrift. AoSF_Threats shipped that way for an hour on 2026-12-26.
+#
+# BAT's 'Lab Rats' / 'Lab Rat N' satisfies this BY LUCK, which is why it
+# was never written down. A deck dealt as a pile does not care at all, so
+# this only asks it of the decks lua.lua actually rows or columns out.
+_rowed = set()
+for _v, _lab in re.findall(r"local (\w+) = deckOut\('([^']+)'", _lua):
+    if re.search(r"(?:lineUp|column)\(%s\b" % re.escape(_v), _lua):
+        _rowed.add(_lab)
+_bylabel = {d["label"]: (d.get("card") or d["label"]) for d in _ttsdecks.DECKS}
+_prefix = sorted(l for l in _rowed
+                 if l in _bylabel and not l.startswith(_bylabel[l]))
+check("...and every deck dealt as a row starts with its own card's name",
+      not _prefix and bool(_rowed),
+      "rowed %r, mismatched %r"
+      % (sorted(_rowed), {l: _bylabel.get(l) for l in _prefix}))
+# AND THE KIT IT REPLACED IS REALLY GONE. A rename that leaves the old
+# name somewhere is this repository's commonest failure - a deck can be
+# right in every owner and still be registered twice.
+#
+# ASKED OF THE REGISTRIES AND NOT OF THE PROSE, which is the whole lesson
+# of the paragraph above about positive phrase checks, from the other
+# side. The first version of this check searched these files for the
+# substring "AoSD" and failed instantly: decks.py, lua.lua and
+# build_mod.py all EXPLAIN what the AoSD kit was and why it went, which is
+# exactly the comment a reader wants and exactly what a substring sweep
+# cannot tell from a live registration. So this reads the tables.
+_dead = []
+if any(d["key"].startswith("AoSD_") for d in _ttsdecks.DECKS):
+    _dead.append("tts/decks.py DECKS")
+if "AoSD" in (py_tables("tts/build_mod.py").get("RULEBOOK") or {}):
+    _dead.append("build_mod.py RULEBOOK")
+if "AoSD" in (py_tables("tts/build_mod.py").get("RULES_NICK") or {}):
+    _dead.append("build_mod.py RULES_NICK")
+for _g, _ds in (py_tables("generator/pack.py").get("GAMES") or {}).items():
+    if any("AoSD" in str(_d) for _d in _ds):
+        _dead.append("pack.GAMES[%s]" % _g)
+if "aos_finale_draft" in (py_tables("rules/build.py").get("BOOKS") or {}):
+    _dead.append("rules/build.py BOOKS")
+check("...and no registry still carries the draft kit it replaced",
+      not _dead, "still registered in %r" % (_dead,))
 # THE CARRY-FORWARD BAG, and the two things about it that matter.
 #
 # Jon asked for somewhere to keep the cards he is carrying into the next

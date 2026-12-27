@@ -557,10 +557,13 @@ def lua_header(box_guids):
         home[d['label']] = g
         home[d.get('card', d['label'])] = g
         # A DECK THAT NAMES ITS OWN CARDS MAY HOLD MORE THAN ONE KIND.
-        # AoSD_Missions carries six Overheat cards, and homeBox() strips a
-        # trailing number and looks the base up in HERE - so without this an
-        # Overheat card has no box and putHome does nothing at all, silently,
-        # which is how a dropped card ends up on the felt forever.
+        # No deck does today - AoSD_Missions carried six Overheat cards
+        # until 2026-12-26 and was the only one - but homeBox() strips a
+        # trailing number and looks the base up in HERE, so without this
+        # loop such a card has no box and putHome does nothing at all,
+        # silently, which is how a dropped card stays on the felt forever.
+        # The loop costs nothing over an empty `names` and is the second of
+        # the three things a two-kind deck needs; see the deck table.
         for _n in d.get('names') or ():
             home[re.sub(r' \d+$', '', _n)] = g
     # Not decks, but they live in a bag and go home like one. The
@@ -622,15 +625,15 @@ def lua_header(box_guids):
             for n in dict.fromkeys(
                 [d.get('card') or d['label'], d['label']]
                 + [re.sub(r' \d+$', '', _n) for _n in d.get('names') or ()])),
-        # THE OVERHEAT CARDS BY NAME, read off AoSD_Missions' own `names`
-        # so the script cannot fall out of step with the sheet. A count
-        # typed here instead would be the RULES_NICK tuple all over again:
-        # a second owner of a list, failing silently by doing less.
-        'DRAFT_OVERHEAT = { %s }' % j(
-            "'%s'" % _n
-            for _d in DECKS if _d['key'] == 'AoSD_Missions'
-            for _n in _d.get('names') or ()
-            if _n.startswith('Overheat')),
+        # NO DRAFT_OVERHEAT ANY MORE. It published the six Overheat cards
+        # by name, read off AoSD_Missions' own `names` so a count typed
+        # here could not fall out of step with the sheet. The attrition
+        # finale retired those cards on 2026-12-26 - a Program's two uses
+        # replaced them - and AoSF_Missions is eight missions and nothing
+        # else, so it carries no `names` list and needs no published one.
+        # IF A SECOND KIND OF CARD EVER JOINS THAT SHEET, all three come
+        # back together: the `names` list, a HOME entry per base name, and
+        # a published list for the Lua to iterate rather than a typed count.
         'CHIP_FACE = { %s }' % j('%s = %d' % (c, CHIP_ANGLE[c])
                                  for c in ATTENTION),
         # THE MEASUREMENT, NOT ONLY WHAT IT COMES TO. The panel carries
@@ -933,14 +936,15 @@ def url(name):
 #
 #   IMP   the Imposter Scenario is NRJ's finale, not a fifth game, so it
 #         reads the campaign supplement, where that scenario is written.
-#   AoSD  the AoS finale draft kit, added 2026-12-24. The kit had five
-#         printed decks and a button that deals them, and its rules
-#         nowhere a player at the table could reach - which reads as an
-#         unclear component and comes back as a bug report. It is the
-#         same book as rules/AoS_Finale_Draft_Kit.pdf.
+#   AoSF  the AoS attrition finale, which replaced the AoSD draft kit on
+#         2026-12-26. The kit before it had five printed decks and a
+#         button that deals them, and for one day its rules were nowhere
+#         a player at the table could reach - which reads as an unclear
+#         component and comes back as a bug report. It is the same book
+#         as rules/AoS_Finale_Attrition.pdf.
 RULEBOOK = {'BAT': 'BAT_Rulebook.pdf', 'NAP': 'NAP_Rulebook.pdf',
             'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf',
-            'AoSD': 'AoS_Finale_Draft_Kit.pdf'}
+            'AoSF': 'AoS_Finale_Attrition.pdf'}
 RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 
 # FOUR BOOKS, NOT ONE BOOK THAT CHANGES.
@@ -961,19 +965,19 @@ RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 # machinery in this mod that has never let us down.
 RULES_NICK = {'BAT': 'BAT Rules', 'NAP': 'NAP Rules',
               'AoS': 'AoS Rules', 'IMP': 'NRJ Rules',
-              'AoSD': 'AoS Draft Rules'}
+              'AoSF': 'AoS Attrition Rules'}
 # WHICH BOX EACH BOOK GOES HOME TO, which is NOT the key. Two books live
 # in a box named something else - NRJ's supplement under the key IMP, and
-# the AoS draft kit's under AoSD - and before this map existed the HOME
-# loop below said `'NRJ' if _g == 'IMP' else _g`, which would have filed
-# the draft book into a box called AoSD that does not exist. A deckOut
-# for it would then find nothing and say MISSING RULEBOOK.
+# the AoS attrition kit's under AoSF - and before this map existed the
+# HOME loop below said `'NRJ' if _g == 'IMP' else _g`, which would have
+# filed the kit's book into a box called AoSF that does not exist. A
+# deckOut for it would then find nothing and say MISSING RULEBOOK.
 RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ',
-             'AoSD': 'AoS'}
+             'AoSF': 'AoS'}
 # WHAT THE BOOK SAYS IT IS, when the key is not a word a player knows.
 RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement',
-              'AoSD': 'the AoS finale DRAFT KIT - the reworked finale,'
-                      ' not the shipped one'}
+              'AoSF': 'the AoS ATTRITION FINALE - a draft ending, not the'
+                      ' shipped one'}
 # WHERE JON PUT IT, read off his table rather than guessed at.
 RULES_POS = (30.10, 3.622, 19.092)
 RULES_ROT = (0, 180, 0)
@@ -1112,10 +1116,11 @@ def build_deck(d, deck_id, pos):
 
     # A DECK MAY NAME ITS OWN CARDS. The positional '<card> N' is right for
     # every deck whose cards are one kind of thing, and wrong the moment one
-    # is not: AoSD_Missions carries six Overheat cards that are emphatically
-    # not 'Mission 9'..'Mission 14', and lua.lua reaches for them by
-    # nickname. A `names` list must be exactly `count` long, which is the
-    # only thing that keeps it from drifting out of step with the sheet.
+    # is not: AoSD_Missions carried six Overheat cards that were emphatically
+    # not 'Mission 9'..'Mission 14', and lua.lua reached for them by
+    # nickname. No deck needs this today, and the check stays because the
+    # next two-kind deck will. A `names` list must be exactly `count` long,
+    # which is the only thing that keeps it in step with the sheet.
     names = d.get('names')
     if names is not None and len(names) != d['count']:
         raise SystemExit('%s: %d names for %d cards'

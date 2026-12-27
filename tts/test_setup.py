@@ -1892,8 +1892,8 @@ def in_the_bag_assertions():
     # AoS button sets up the shipped stages game, and the rework's
     # components alongside it would be two finales on one table.
     want("nine decks are declared as staying in the bag", bagged,
-         ["Draft Missions", "Draft Payload", "Draft Reference",
-          "Draft Threats",
+         ["Attrition Assemblies", "Attrition Covert Assembly",
+          "Attrition Missions", "Attrition Payload", "Attrition Threats",
           "Final Exams", "Prototyrant Systems (A / B)",
           "Tyrant Attacks", "Wake-Up"])
     for which, tier in (("BAT", 0), ("BAT", 3), ("NAP", 0), ("NAP", 3),
@@ -3759,14 +3759,21 @@ def draft_finale_assertions():
     exactly the kind of thing that works until somebody gives the
     second button a flag of its own.
     """
-    KIT = (("Draft Missions", "Mission", 8),
-           ("Draft Threats", "Standing Threat", 4),
-           # NO DAMAGE DECK since 2026-12-24 and the payload is a STACK of
-           # three, not a one-card track: the set prints cards, the 20 dice
-           # and the dial chip, so damage stopped persisting and the track's
+    KIT = (("Attrition Missions", "Mission", 8),
+           # FIVE, AND THEY NEVER LEAVE THE TABLE. The draft kit dealt four
+           # as a supply you reached into; these are the whole clock, laid
+           # out as a row at setup and only ever flipped.
+           ("Attrition Threats", "Attrition Threat", 5),
+           # THE PAYLOAD IS A STACK of three, not a one-card track: the set
+           # prints cards, the 20 dice and the dial chip, so the track's
            # borrowed token became the cards themselves.
-           ("Draft Payload", "Payload", 3),
-           ("Draft Reference", "Reference Card", 5))
+           ("Attrition Payload", "Payload", 3),
+           # AND THE ASSEMBLIES COME OUT TOO, which the draft kit never had
+           # to do - it resolved the Assembly backs already on the table.
+           # These are single-sided with the finale effect on the face, so
+           # the player trades three of them in.
+           ("Attrition Assemblies", "Attrition Assembly", 8),
+           ("Attrition Covert Assembly", "Covert Assembly", 1))
 
     def on_table(w, deckname, cardname):
         n = 0
@@ -3778,7 +3785,8 @@ def draft_finale_assertions():
         return n
 
     def drafted(pan):
-        return [b["label"] for b in pan.buttons if b["fn"] == "btnDraftFinale"]
+        return [b["label"] for b in pan.buttons
+                if b["fn"] == "btnAttritionFinale"]
 
     def shipped(pan):
         return [b["label"] for b in pan.buttons if b["fn"] == "btnFinale"]
@@ -3805,15 +3813,17 @@ def draft_finale_assertions():
     w, g = start("Standard", 0, Panel())
     g.setupAoS()
     drain(w)
-    want("AoS offers the draft finale once it is set up",
-         drafted(g.PANEL), ["Start the Draft Finale"])
+    want("AoS offers the attrition finale once it is set up",
+         drafted(g.PANEL), ["Attrition Finale"])
     want("...beside the shipped one, not instead of it",
          shipped(g.PANEL), ["Start the Finale"])
     # AND IN THE ROOM THERE IS. Asserted HERE rather than left to the
     # sweep at the top of this file, because this is the one panel
-    # state with two buttons on one row and "Start the Draft Finale" is
-    # the longest label on the mat - 22 glyphs in a bubble sized for
-    # 16. If either ever stops fitting it is this pair that stops.
+    # state with two buttons on one row. "Start the Draft Finale" was 22
+    # glyphs in a bubble sized for 16 and was the longest label on the
+    # mat; 'Start the Attrition Finale' would have been 26, so the label
+    # lost its verb instead and is 16. If either ever stops fitting it is
+    # still this pair that stops.
     want("the two endings do not overlap", g.PANEL.overlaps(), [])
     want("...and both labels fit their buttons", g.PANEL.overflowing(), [])
 
@@ -3828,44 +3838,68 @@ def draft_finale_assertions():
     g.setupAoS()
     drain(w)
     before = out_count(w, "Limitations") + out_count(w, "Limitation")
-    g.btnDraftFinale()
+    g.btnAttritionFinale()
     drain(w)
-    want("the draft finale takes both buttons off",
+    want("the attrition finale takes both buttons off",
          drafted(g.PANEL) + shipped(g.PANEL), [])
-    want("the draft finale prints nothing in red", w.errors[:2], [])
+    want("the attrition finale prints nothing in red", w.errors[:2], [])
     for deckname, cardname, n in KIT:
-        want("the draft finale deals %s" % deckname,
+        want("the attrition finale deals %s" % deckname,
              on_table(w, deckname, cardname), n)
-    # THE SIX OVERHEAT CARDS ARE NOT ON THE TABLE. They ride inside
-    # AoSD_Missions and carry CardBack_AoSD_Mission precisely so they
-    # cannot be told from a mission face down - which is also why the
-    # script has to take them out: how many a game earned is a count
-    # construction hands over, startDraftFinale cannot see it, and the
-    # overwhelming majority of finales earn none. So the deal leaves the
-    # state most finales want, and the chat says how to take them back.
-    #
-    # BY NAME, which is the half that would rot quietly. build_mod.py
-    # nicknames a deck's cards positionally unless the deck names them,
-    # so an Overheat card was 'Mission 9' until AoSD_Missions grew a
-    # `names` list - and dropCard reaches for them BY NICKNAME, so a
-    # positional name would have left all fourteen on the table with
-    # nothing to say so.
-    want("the Mission deck is dealt without its Overheat cards",
+    # THE MISSION DECK IS EIGHT MISSIONS AND NOTHING ELSE, which is the
+    # simplification that retired a whole class of bug. AoSD_Missions was
+    # fourteen cards of two kinds - six Overheat cards sharing the mission
+    # back - so it needed a `names` list, a published DRAFT_OVERHEAT and a
+    # Lua loop over it, three owners of one list. A Program's two uses
+    # replaced those cards, so the positional nicknames are true again.
+    want("the Mission deck is eight missions, named positionally",
          sorted(k.name for o in w.table.values()
-                if o.name == "Draft Missions" for k in o.kids),
+                if o.name == "Attrition Missions" for k in o.kids),
          ["Mission %d" % k for k in range(1, 9)])
-    want("...and all six of them went home to a box",
-         sorted(k.name for b in w.byguid.values() if b.bag
-                for k in b.kids if k.name.startswith("Overheat ")),
-         ["Overheat %d" % k for k in range(1, 7)])
+
+    # AND THE THREATS ARE A ROW, NOT A PILE. This is a RULE and not a
+    # layout: the turn names the RIGHTMOST Approaching card, so five cards
+    # in a heap is a different game. lineUp() takes them by name, so the
+    # row is in order and spread across x - asserted as five distinct x
+    # positions, which a stack could not produce.
+    #
+    # THE DECK OBJECT IS ONE OF THE FIVE. lineUp leaves card 1 inside the
+    # deck and repositions it with snapFirst, because taking the
+    # second-to-last card out destroys the deck and respawns its last card
+    # somewhere TTS chooses - the trap the comment above lineUp describes.
+    # snapFirst finds that object BY NAME PREFIX, so the deck's label has
+    # to start with the card's name: this deck is 'Attrition Threats' and
+    # its cards 'Attrition Threat N', the relationship 'Lab Rats' / 'Lab
+    # Rat N' has by luck. With card='Threat' snapFirst matched no deck,
+    # grabbed 'Threat 2' and dragged it into slot 1 - slot 2 empty, deck
+    # adrift. That is what these three assertions are really watching.
+    row = sorted((o for o in w.table.values()
+                  if o.name.startswith("Attrition Threat")),
+                 key=lambda o: o.pos[0])
+    want("the five threats are laid out in a row, not stacked",
+         [round(o.pos[0], 2) for o in row],
+         [round(float(g.aosMid(k, 5)), 2) for k in range(1, 6)])
+    want("...all on one line",
+         sorted({round(o.pos[2], 2) for o in row}),
+         [round(float(g.AOSF_THREAT_Z), 2)])
+    # AND IN ORDER, WHICH IS A RULE. The turn names the RIGHTMOST
+    # Approaching card, so the row has to be laid out 1..5 left to right -
+    # lineUp takes them by name for exactly this reason. Card 1 is the one
+    # still in the deck, at the left-hand end.
+    want("...in order, left to right",
+         [o.name for o in row[1:]],
+         ["Attrition Threat %d" % k for k in range(2, 6)])
 
     # THE LIMITATION DECK STAYS, for finale_assertions' reason: this
     # finale reveals one per run too (rules/aos_mission_draft.html).
     want("...and leaves the Limitation deck out",
          out_count(w, "Limitations") + out_count(w, "Limitation") > 0, True)
-    # THE ASSEMBLIES STAY. They are the three backs this finale
-    # resolves, which is why the kit needs no new Assembly cards.
-    want("...and leaves the Assembly offer alone",
+    # THE SHIPPED ASSEMBLY OFFER IS LEFT ALONE, and the attrition
+    # Assemblies are a SEPARATE set of cards beside it. They have to be:
+    # card='Attrition Assembly' in tts/decks.py exactly so the two decks
+    # do not give their cards one nickname, which they did on the first
+    # draft of this change. This assertion is what tells them apart.
+    want("...and leaves the shipped Assembly offer alone",
          sum(1 for o in w.table.values()
              if o.name.startswith("Assembly ")), g.AOS_OFFER)
 
@@ -3875,12 +3909,12 @@ def draft_finale_assertions():
     # has not reached. The Payload stack is face up for its own reason: the
     # number on the top card is the margin.
     down = sorted(o.name for o in w.table.values()
-                  if o.is_face_down and (o.name.startswith("Draft ")
+                  if o.is_face_down and (o.name.startswith("Attrition ")
                                          or o.name.startswith("Mission")
-                                         or o.name.startswith("Standing ")
                                          or o.name.startswith("Payload")
-                                         or o.name.startswith("Reference ")))
-    want("only the Mission deck is dealt face down", down, ["Draft Missions"])
+                                         or o.name.startswith("Covert ")))
+    want("only the Mission deck is dealt face down", down,
+         ["Attrition Missions"])
 
     # AND THE BOOK IN THE CORNER IS THE KIT'S. The decks are the half a
     # player can see; the rules are the half that says what to do with
@@ -3891,12 +3925,12 @@ def draft_finale_assertions():
         return sorted(o.name for o in w.table.values()
                       if o.name.endswith(" Rules"))
 
-    want("the draft finale puts its own book in the corner",
-         corner(w), ["AoS Draft Rules"])
+    want("the attrition finale puts its own book in the corner",
+         corner(w), ["AoS Attrition Rules"])
     want("...under a button that names the draft, not the game",
          [b["label"] for o in w.table.values()
-          if o.name == "AoS Draft Rules" for b in o.buttons],
-         ["Rules: AoS draft"])
+          if o.name == "AoS Attrition Rules" for b in o.buttons],
+         ["Rules: AoS attrition"])
     want("...and the shipped AoS book is back in its box",
          sorted(k.name for b in w.byguid.values() if b.bag
                 for k in b.kids if k.name == "AoS Rules"),
@@ -3910,7 +3944,7 @@ def draft_finale_assertions():
     g.btnDiff()
     drain(w)
     want("...and a panel bump does not swap it back", corner(w),
-         ["AoS Draft Rules"])
+         ["AoS Attrition Rules"])
 
     # AND A SETUP TAKES IT AWAY AGAIN, because setting AoS up is asking
     # for the shipped game.
@@ -3920,7 +3954,7 @@ def draft_finale_assertions():
          corner(w), ["AoS Rules"])
     want("...and offers both endings again",
          drafted(g.PANEL) + shipped(g.PANEL),
-         ["Start the Draft Finale", "Start the Finale"])
+         ["Attrition Finale", "Start the Finale"])
 
 
 
@@ -4027,26 +4061,26 @@ def save_state_assertions():
     # AND THE CORNER COMES BACK TO THE RIGHT BOOK. STATE.draft is only
     # worth saving because rulesWanted() reads it; this is that path end
     # to end, through a save and a reload into a second table.
-    want("...and the corner comes back to the draft kit's book",
+    want("...and the corner comes back to the attrition kit's book",
          sorted(o.name for o in w2.table.values()
                 if o.name.endswith(" Rules")),
-         ["AoS Draft Rules"])
+         ["AoS Attrition Rules"])
     want("...under a button that says which book it is",
          [b["label"] for o in w2.table.values()
-          if o.name == "AoS Draft Rules" for b in o.buttons],
-         ["Rules: AoS draft"])
+          if o.name == "AoS Attrition Rules" for b in o.buttons],
+         ["Rules: AoS attrition"])
 
     # AND THE PANEL IS THE POINT. This is the reported failure, asserted
     # directly: the two controls that act on the cards still in front of
     # the player.
     fin = [b["label"] for b in g2.PANEL.buttons if b["fn"] == "btnFinale"]
     draft = [b["label"] for b in g2.PANEL.buttons
-             if b["fn"] == "btnDraftFinale"]
+             if b["fn"] == "btnAttritionFinale"]
     char = [b["fn"] for b in g2.PANEL.buttons if b["fn"] == "btnChar"]
     want("a reloaded AoS table still offers its finale",
          fin, ["Start the Finale"])
-    want("...and the draft finale beside it",
-         draft, ["Start the Draft Finale"])
+    want("...and the attrition finale beside it",
+         draft, ["Attrition Finale"])
     want("...and the character button", char, ["btnChar"])
 
     # A FINALE ALREADY STARTED STAYS STARTED, which is the other half of
@@ -4239,18 +4273,18 @@ def rules_assertions():
     taking an object out of a bag is the one thing this harness has
     always modelled honestly.
     """
-    # FIVE BOOKS, FOUR GAMES. AoSD is the AoS finale draft kit's, and it
+    # FIVE BOOKS, FOUR GAMES. AoSF is the AoS attrition finale's, and it
     # is keyed by BOOK like IMP - no setup deals it, so it appears below
     # only as one of the books that must be IN ITS BOX after a setup.
-    # What deals it is the draft finale button, asserted in
+    # What deals it is the attrition finale button, asserted in
     # draft_finale_assertions.
     nick = {"BAT": "BAT Rules", "NAP": "NAP Rules",
             "AoS": "AoS Rules", "IMP": "NRJ Rules",
-            "AoSD": "AoS Draft Rules"}
+            "AoSF": "AoS Attrition Rules"}
     pdf = {"BAT Rules": "BAT_Rulebook.pdf", "NAP Rules": "NAP_Rulebook.pdf",
            "AoS Rules": "AoS_Rulebook.pdf",
            "NRJ Rules": "NRJ_Campaign_Supplement.pdf",
-           "AoS Draft Rules": "AoS_Finale_Draft_Kit.pdf"}
+           "AoS Attrition Rules": "AoS_Finale_Attrition.pdf"}
 
     def out(w):
         return [o for o in w.table.values() if o.name in nick.values()]

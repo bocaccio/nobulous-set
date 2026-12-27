@@ -121,7 +121,7 @@ python check_cards.py
 # Run it after a deck is added, renamed or dropped: the checks above
 # compare one source against another and cannot see a card that never
 # reached the page.
-cd generator && python audit_pnp.py
+cd generator && python audit_pnp.py        # exit code = failures; do NOT pipe it
 
 # Check the AoS technician spread, which NO LADDER CHECK CAN SEE: every rung's
 # MEAN is in band and the mean is what the ladder reads, so a change that
@@ -197,7 +197,71 @@ that game 18 points easier at Standard, Hard and Nobulous alike, leaving
 Nobulous at 42% against a published 24.3. The reprint and the mission rework
 are ONE change.
 
-THE REWORKED FINALE IS PLAYABLE AS A DRAFT KIT, and it is deliberately
+THE DRAFT KIT BELOW IS GONE, AND EVERYTHING AFTER THIS PARAGRAPH ABOUT IT
+IS HISTORY. Jon retired it on 2026-12-26 - "get rid of all the old stuff" -
+and the ATTRITION FINALE took its place at the table. Deleted outright:
+`generator/build_aosdraft.py`, `rules/aos_finale_draft.html`,
+`rules/AoS_Finale_Draft_Kit.pdf` and all five `AoSD_*` decks, in the
+generator, `tts/decks.py`, `tts/lua.lua` and every sheet under `images/`.
+What stands in their place is `generator/build_aosfinale.py` ->
+`AoSF_Assemblies` (8), `AoSF_CovertAssembly` (1), `AoSF_Missions` (8),
+`AoSF_Threats` (5, duplex) and `AoSF_Payload` (3), with
+`rules/aos_finale_attrition.html` -> `rules/AoS_Finale_Attrition.pdf` as the
+book and `Attrition Finale` on the AoS panel - `startAttritionFinale` - as
+the button. `rules/AoS_FINALE_ATTRITION_V2.md` is the design.
+
+READ THE REST OF THIS SECTION FOR ITS LESSONS, NOT ITS FILE NAMES. Every
+paragraph below about the kit records a real failure and the shape of it
+repeats; the components it names no longer exist. Three of those lessons
+were earned AGAIN on the day it was replaced, which is the argument for
+leaving them here: the threat row had to be dealt BY NAME because the rule
+says "rightmost" (`lineUp`, not `spread`, which centres on world x=0 and is
+not even AoS's end of the table); the new Assembly deck was written with
+`card='Assembly'` and collided with `AoS_Assemblies`' own card nicknames on
+a table where both are out at once - `check_app_sync.py` now counts distinct
+deck keys per nickname, which is the only thing that would ever have said
+so; and the first leftover sweep searched these files for the substring
+"AoSD" and failed instantly, because `decks.py`, `lua.lua` and
+`build_mod.py` all EXPLAIN what the kit was and why it went. A substring
+cannot tell a comment from a registration, so that check reads the tables.
+
+AND WHAT IS PRINTED IS NOT WHAT THE DESIGN SAYS, in one place that matters.
+v2's Assembly table gives Control Array, Power Regulator and Load Frame a
+THIRD Build slot. The cards carry the SHIPPED two-slot fronts instead -
+`_assert_shipped_fronts()` in `build_aosfinale.py` holds them to
+`aos.ASSEMBLIES` at import - because Jon said the same day that "the
+construction phase stays as previously designed", and a card asking three
+Programs takes one more out of a deck of ten however it is described. THE
+COST IS THAT THREE EFFECTS ARE UNPRICED: Fine Control, Steady Current and
+Reinforce were designed against that premium. v2 says so at the top now.
+That is also what SINGLE-SIDED means here - the Build front is untouched and
+the finale effect takes the place of the advanced back, so a player swaps
+eight cards at the finale and builds exactly as the calibrated game does.
+
+AND `audit_pnp.py` HAD BEEN RED SINCE THE KIT EXISTED, which nobody had
+noticed because the command in this file pipes it through `tail` and a
+pipe's exit code is `tail`'s, not the script's. It exits with the number of
+failures; run it with the pipe and you always see 0. Ten complaints for the
+AoSD decks, twelve for the AoSF ones, all three of a kind: a kit deck is in
+no `pack.GAMES`, in no `CARD_MANIFEST.txt`, and its backs were made by a
+script the `make_back` sweep never scanned. THE FIRST TWO ARE NOW A NAMED
+EXEMPTION - `KIT_PREFIXES` / `is_kit()`, exempt from the two REGISTRY
+questions and from nothing else, still audited cell by cell and still
+colour checked - and the third was fixed honestly by putting
+`build_aosfinale.py` in the scan. A check that is permanently red is a check
+nobody reads, which is how this one got to twelve.
+
+AND NOTHING MODELS IT, which is the difference from everything else in this
+file. `simulation/aos.py` carries the stages finale and the mission rework
+and cannot represent this one: dice do not deplete, there is no REC, threats
+are cleared rather than delayed, Programs never reach the finale, and the
+win condition is a failure allowance. So `build_aosfinale.py` calls no
+`configure()` and reads no number off the model - its figures are TYPED, and
+it says so - and `_book_check()` holding the book to them is two owners, not
+a measurement. Do not quote a number from this kit as measured. A model is
+`simulation/aosatt.py`, beside `aos.py`, and it does not exist.
+
+THE REWORKED FINALE WAS PLAYABLE AS A DRAFT KIT, and it was deliberately
 NOT in the shipped registry. `generator/build_aosdraft.py` renders five
 `AoSD_*` decks - the mission deck, the standing threats, their damage chits,
 the payload track and the reference cards - which the shipped game has none
@@ -480,9 +544,13 @@ The count is `aos.FINALE_TRACK - 1` read off the CONFIGURED model, never
 typed. The height of the stack and the printed number say the same thing
 deliberately - the pile can be rebuilt from the faces and counted without
 reading them - which a track with a borrowed token could not do either way.
-`build_aosdraft.py` asserts `not aos.FINALE_THREAT_CHIP` at import, and
-`_book_check` now holds the two sentences that decide what is in the box:
-"arrive in <b>one turn</b>" and "<b>3</b> showing".
+`build_aosdraft.py` asserted `not aos.FINALE_THREAT_CHIP` at import, and
+its `_book_check` held the two sentences that decided what was in the box:
+"arrive in <b>one turn</b>" and "<b>3</b> showing". `build_aosfinale.py`
+carries the same idiom against `rules/aos_finale_attrition.html`, over six
+typed numbers and all eight mission texts, and it was proved SENSITIVE to
+each of them rather than assumed to be - move any one and the render
+refuses.
 
 AND A PHRASE CHECK IS POSITIVE-ONLY, SO IT CANNOT SEE A LEFTOVER.
 `_book_check` asserts the book SAYS each sentence a dial owns; nothing

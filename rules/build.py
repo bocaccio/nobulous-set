@@ -2,7 +2,7 @@
 
     python3 build.py            # every book, drafts included
     python3 build.py bat nap    # just those
-    python3 build.py aos_finale_draft
+    python3 build.py aos_finale_attrition
 
 Needs WeasyPrint:  pip install weasyprint
 
@@ -95,10 +95,12 @@ BOOKS = {
     'nap': 'NAP_Rulebook.pdf',
     'aos': 'AoS_Rulebook.pdf',
     'nrj': 'NRJ_Campaign_Supplement.pdf',
-    # The reworked finale as a playable kit: the rules of the five AoSD_*
-    # decks, which is the book to hand someone who has pressed `Start the
-    # Draft Finale` and wants to know what to do next.
-    'aos_finale_draft': 'AoS_Finale_Draft_Kit.pdf',
+    # The attrition finale as a playable kit: the rules of the five AoSF_*
+    # decks, which is the book to hand someone who has pressed `Attrition
+    # Finale` and wants to know what to do next. It REPLACED the AoSD draft
+    # kit's book on 2026-12-26 - "get rid of all the old stuff" - so this is
+    # the only kit book, not a second one.
+    'aos_finale_attrition': 'AoS_Finale_Attrition.pdf',
     # The whole rework written out as rules prose, construction phase
     # included, with the design argument beside it. Longer, and not a book
     # to play from - the construction half needs a reprint that is approved

@@ -1,19 +1,128 @@
-"""Draft Assemblies and missions for the attrition finale.
+"""The AoS ATTRITION FINALE - the v2 design, playable at the table.
 
-DRAFT, 2026-12-26. Builds AoSF_* decks beside the shipped AoS decks and
-the AoSD_* draft kit, and changes none of them. Rules: rules/AoS_FINALE_ATTRITION_V2.md. Run it from
-generator/, like the other build scripts.
+REPLACES THE AoSD DRAFT KIT. `build_aosdraft.py` and its five `AoSD_*`
+decks are retired by the same change that added this file's threats and
+payload: Jon's call of 2026-12-26, "get rid of all the old stuff". What a
+player gets now is four families -
 
-It holds its own card table on purpose: aos.ASSEMBLIES still carries the
-backs that the shipped stages finale resolves, and check_app_sync.py reads it.
+    AoSF_Assemblies      8 single-sided Assemblies, each with a finale effect
+    AoSF_CovertAssembly  1 more, for NRJ Tier III
+    AoSF_Missions        8 missions
+    AoSF_Threats         5 threat cards that stay on the table and flip
+    AoSF_Payload         3 payload cards, played as a face-up stack
+
+- and no reference deck, because the rulebook is the reference.
+
+NOT THE SHIPPED GAME. Every deck here is new and named `AoSF_*`, so no
+shipped deck, rule or mix is touched and `rules/aos.html` still describes
+the stages finale it was calibrated for. The gate in AGENTS.md - do not
+write the three-element reprint into `generator/aos.py` while
+`rules/aos.html` still describes the stages finale - is about the Program
+CUT, and this kit prints no Program at all.
+
+CONSTRUCTION IS UNCHANGED, AND THE ASSEMBLY CARD IS WHY. The AoSD kit it
+replaces resolved the Assembly BACKS, so the trio you flipped was the trio
+already printed. These cards are single-sided: the Build front is the
+shipped front, slot for slot, and the finale effect takes the place of the
+advanced back. So a player swaps eight cards and builds exactly as before -
+the construction phase this repository calibrated is the construction phase
+they play. What the swap costs is the stages finale, which has nowhere to
+read its advanced tasks from once these are on the table.
+
+NOTHING MODELS THIS FINALE, so unlike `build_aosdraft.py` there is no
+`aosdeck.configure()` here and no number read off `simulation/aos.py`. Its
+FINALE_* dials describe the mission rework, which is a different game: a
+figure of its is not a figure of this one. The numbers below are owned by
+`rules/AoS_FINALE_ATTRITION_V2.md` and held against the rulebook by
+`_book_check()`. When a model is written, that is the time to derive them.
+
+IT HOLDS ITS OWN CARD TABLE on purpose: `aos.ASSEMBLIES` still carries the
+backs the shipped stages finale resolves, and `check_app_sync.py` reads it.
 """
-from gen import (render_deck, make_back, hdr_fit, title_cls, PORTRAIT, ACCENT, DOT)
+
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+from gen import (render_deck, render_duplex, make_back, hdr_fit, title_cls,
+                 page, OUT, LANDSCAPE, PORTRAIT, ACCENT, DOT)
 from aos import ASSEMBLY_FLAVOR
 from aos_faces import ASSEMBLY_CSS
 
 ACC = '#8a5a20'      # build_aos.DECK_ACCENT['Advanced']; that module builds on import
+THREAT_ACCENT = '#7a3838'
+CALM_ACCENT = '#6b6257'
+TRACK_ACCENT = '#2f5966'
+
+_BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                     os.pardir, 'rules', 'aos_finale_attrition.html')
+
+# ---- the numbers, owned by rules/AoS_FINALE_ATTRITION_V2.md ---------------
+#
+# TYPED, AND SAYING SO. Every other build script in this repository reads its
+# figures off a model and asserts them, because a model exists. This finale
+# has none - see the module docstring - so the design document is the owner
+# and these are a transcription of it. _book_check() holds the rulebook to
+# them, which makes two owners that cannot drift apart silently; it does not
+# make them measured. Do not quote any of them as a measurement.
+THREATS = 5          # five cards, never removed from the table
+PAYLOAD = 3          # a stack of three; the 4th advance finds none to discard
+THREAT_FLIP = 3      # successes to flip one Imminent card back to Approaching
+PROG_REGULATED = 3   # successes a Regulated Program pays
+PROG_OVERHEATED = 2  # ...and an Overheated one, before it leaves the game
+MISSION_FAIL_HP = 1  # Health lost by a failed mission
+
+CARD_SIZE = PORTRAIT
+
+# AoS's own header sizes, as build_aos.py sets them. A kit that measured its
+# titles against the default style would wrap them: see gen.HDR_STYLES.
+BIG = ('.hdr .t{font-size:11.6pt}.hdr .s{font-size:6.8pt}'
+       '.hdr .t.long{font-size:9.2pt}.hdr .t.xlong{font-size:8.2pt}')
+
+# Same header and body sizes as build_aos.BIG, plus the effect block.
+CSS = ('.hdr .t{font-size:11.6pt}.hdr .s{font-size:6.8pt}' + ASSEMBLY_CSS +
+       '.slots{gap:2.8mm;margin-top:1.4mm}.slothint{margin-top:1.8mm}'
+       '.fx{flex:none;margin-top:1.4mm;border:.8pt solid var(--a);border-radius:1.6mm;'
+       'padding:1.7mm 2mm;background:#f3ead9}'
+       '.fx b{display:block;font-size:9pt;margin-bottom:.6mm;color:var(--a)}'
+       '.fx span{display:block;font-size:8.4pt;line-height:1.26}')
+
+
+def C(title, sub, body, ftr='', acc=None, flavor='', size=None):
+    size = size or CARD_SIZE
+    f = '<div class="ftr">%s</div>' % ftr if ftr else ''
+    fl = '<div class="flavor">%s</div>' % flavor if flavor else ''
+    st = ' style="--a:%s"' % acc if acc else ''
+    cls = title_cls(title, size, 'aos')
+    fit = hdr_fit(title, cls, size, 'aos')
+    return ('<div class="card"%s><div class="hdr"%s><div class="t%s">%s</div>'
+            '<div class="s">%s</div></div>'
+            '<div class="body">%s<div class="spacer"></div>%s%s</div></div>'
+            % (st, ' style="%s"' % fit if fit else '', cls, title, sub,
+               body, fl, f))
+
+
+# ------------------------------------------------------------- assemblies
 
 # (name, build slots, effect name, effect text)
+#
+# THE BUILD SLOTS ARE THE SHIPPED FRONTS, every one of them, and they are
+# asserted against aos.ASSEMBLIES below. Jon, 2026-12-26: "The construction
+# phase stays as previously designed. It's just the finale that should be
+# updated." That is what SINGLE-SIDED means here - the front is untouched, so
+# construction plays exactly as it was calibrated, and the finale effect
+# takes the place of the ADVANCED BACK rather than of anything on the face.
+#
+# SO v2's THIRD SLOTS ARE NOT PRINTED. Its table gave Control Array, Power
+# Regulator and Load Frame a third colour (5P 5Y 5B 4G against the shipped
+# 4/4/4/4), which is a construction change however it is described: a card
+# that asks three Programs takes one more out of a deck of ten. v2 priced
+# its three strongest effects - +1 STR, +1 REC and Reinforce - against that
+# premium, so those three now sit on ordinary two-slot cards and are
+# UNPRICED. That is the open question this table leaves behind; it is not
+# mine to re-cut, and aosbuild.py owns the sweep either way.
 ASSEMBLIES = [
     ("Drive Train", "PY", "Momentum",
      "Skip Advance this turn. Recover 2 dice."),
@@ -25,11 +134,11 @@ ASSEMBLIES = [
      "On your next mission, you may spend up to 2 extra Programs from any of your Assemblies."),
     ("Traction Module", "PB", "Fresh Treads",
      "Recover 6 dice."),
-    ("Control Array", "BGY", "Fine Control",
+    ("Control Array", "BG", "Fine Control",
      "+1 STR for the rest of the finale."),
-    ("Power Regulator", "BGP", "Steady Current",
+    ("Power Regulator", "BG", "Steady Current",
      "+1 REC for the rest of the finale. Recover 4 dice now."),
-    ("Load Frame", "PYB", "Reinforce",
+    ("Load Frame", "PY", "Reinforce",
      "Return 1 discarded Payload card. Flip 2 Imminent threats to Approaching."),
 ]
 COVERT = ("Covert Sensor Array", "BY", "Early Warning",
@@ -38,13 +147,31 @@ COVERT = ("Covert Sensor Array", "BY", "Early Warning",
 FTR = ('Use once, after completing a mission with a Program from this Assembly. '
        'Turn this card sideways when used.')
 
-# Same header and body sizes as build_aos.BIG, plus the effect block.
-CSS = ('.hdr .t{font-size:11.6pt}.hdr .s{font-size:6.8pt}' + ASSEMBLY_CSS +
-       '.slots{gap:2.8mm;margin-top:1.4mm}.slothint{margin-top:1.8mm}'
-       '.fx{flex:none;margin-top:1.4mm;border:.8pt solid var(--a);border-radius:1.6mm;'
-       'padding:1.7mm 2mm;background:#f3ead9}'
-       '.fx b{display:block;font-size:9pt;margin-bottom:.6mm;color:var(--a)}'
-       '.fx span{display:block;font-size:8.4pt;line-height:1.26}')
+
+def _assert_shipped_fronts():
+    """The Build slots here ARE aos.ASSEMBLIES', and a check says so.
+
+    A COMMENT PROMISING "unchanged from the printed fronts" IS NOT A CHECK,
+    and v2's own table carried exactly that promise while changing three of
+    them. This is the smallest thing that cannot be wrong about it.
+    """
+    from aos import ASSEMBLIES as SHIPPED
+    shipped = {n: ''.join(s) for n, s, _t, _e in SHIPPED}
+    bad = []
+    for name, slots, _fx, _text in ASSEMBLIES:
+        if name not in shipped:
+            bad.append('%s is not a shipped Assembly' % name)
+        elif sorted(slots) != sorted(shipped[name]):
+            bad.append('%s asks %s, the shipped front asks %s'
+                       % (name, slots, shipped[name]))
+    missing = sorted(set(shipped) - {n for n, _s, _f, _t in ASSEMBLIES})
+    if missing:
+        bad.append('no finale card for %s' % ', '.join(missing))
+    assert not bad, ('the finale Assemblies have left construction behind:'
+                     '\n  ' + '\n  '.join(bad))
+
+
+_assert_shipped_fronts()
 
 
 def card(name, slots, fx, text):
@@ -63,6 +190,8 @@ def card(name, slots, fx, text):
             % (ACC, ' style="%s"' % fit if fit else '', cls, name, len(slots),
                rings, fx, text, ASSEMBLY_FLAVOR[name][0], FTR))
 
+
+# --------------------------------------------------------------- missions
 
 # (target, name, when it applies, text, flavor). Names and Targets are the
 # draft kit's (build_aosdraft.MISSIONS); the text is not, because most of it
@@ -94,8 +223,9 @@ MISSIONS = [
      "There is a sign. It faces the other way."),
 ]
 
-MISSION_FTR = ('You may spend 1 Program: Regulated 3, Overheated 2. Roll dice '
-               'for the rest. If you fail, lose 1 HP.')
+MISSION_FTR = ('You may spend 1 Program: Regulated %d, Overheated %d. Roll dice '
+               'for the rest. If you fail, lose %d HP.'
+               % (PROG_REGULATED, PROG_OVERHEATED, MISSION_FAIL_HP))
 
 
 def mission(target, name, when, text, flavor):
@@ -115,12 +245,273 @@ def mission(target, name, when, text, flavor):
                when, text, flavor, MISSION_FTR))
 
 
+# ---------------------------------------------------------------- threats
+
+# THE STATE GOES IN THE HEADER BAND, not in the body - kept from the kit,
+# because it was right there. The one thing a player reads off this card
+# from across the table is which side it is on, and the header is the only
+# part that carries colour. Approaching wears the set's muted brown and
+# Imminent the Unstable maroon, so a row of five sorts itself at a glance.
+#
+# WHAT CHANGED IS THE DIRECTION. In the kit a threat ARRIVED, burned down a
+# two-step fuse and then went off and left. Here the five cards never leave
+# the table: Advance pushes one card from Approaching to Imminent each turn
+# and dice push them back the other way, so Imminent is a TIMER FACE and
+# does nothing by itself. Jon, 2026-12-26: "I think Imminent is purely a
+# timer face." That is why neither face has an activation on it.
+THREAT_FTR = ('These five cards stay on the table all finale. Only dice '
+              'mediate threat: %d successes flip one card back to '
+              'Approaching.' % THREAT_FLIP)
+
+
+def threat_face(i, imminent):
+    if imminent:
+        body = ('<div class="txt c" style="margin-top:4.2mm;font-size:10.6pt">'
+                'A <b>timer face</b>. On its own it does nothing.</div>'
+                '<div class="txt c" style="margin-top:3.0mm;font-size:9.2pt">'
+                'When <b>all five</b> threats show this side, <b>advance the '
+                'payload</b> and reset the row with one fewer Approaching '
+                'than the last reset, minimum 1.</div>')
+        return C('Imminent', 'Threat %d &middot; the clock' % i,
+                 body, THREAT_FTR, acc=THREAT_ACCENT)
+    body = ('<div class="txt c" style="margin-top:4.2mm;font-size:10.6pt">'
+            'At <b>Advance</b>, the <b>rightmost</b> card on this side '
+            'turns over.</div>'
+            '<div class="txt c" style="margin-top:3.0mm;font-size:9.2pt">'
+            'The rung sets how many start this side up. Spend %d successes '
+            'on the Threat action to turn a card back to this side.</div>'
+            % THREAT_FLIP)
+    return C('Approaching', 'Threat %d &middot; held' % i,
+             body, THREAT_FTR, acc=CALM_ACCENT)
+
+
+# ----------------------------------------------------------- payload stack
+
+def payload_card(left):
+    """One card of the stack. `left` is how many advances it still absorbs.
+
+    THE NUMBER AND THE HEIGHT SAY THE SAME THING, deliberately. A player who
+    knocks the stack over can rebuild it from the faces, and a player who
+    never reads the faces can count the pile - the redundancy is the point
+    of a stack over a track, and it is why the set needs no payload marker.
+    """
+    body = ('<div class="c" style="margin-top:3.5mm">'
+            '<div style="font-size:34pt;line-height:1;font-weight:700;'
+            'color:var(--a)">%d</div>'
+            '<div style="font-size:7.4pt;letter-spacing:.18em;'
+            'text-transform:uppercase;color:#6b6257;margin-top:1.0mm">'
+            'Advance%s absorbed</div></div>'
+            '<div class="txt" style="margin-top:3.0mm;font-size:8.0pt">'
+            'Keep this stack face up. <b>Advance the payload</b>: discard '
+            'the top card. If there is none to discard, the payload is '
+            'away and <b>the game is lost</b>. The payload advances when '
+            '<b>all five</b> threats show Imminent, and when <b>Dead '
+            'Weight</b> says so; <b>Reinforce</b> returns one discarded '
+            'card.</div>'
+            % (left, '' if left == 1 else 's'))
+    return C('Payload', 'Attrition finale &middot; stack',
+             body, acc=TRACK_ACCENT, size=LANDSCAPE)
+
+
+# ------------------------------------------------------------------ check
+
+def _norm(t):
+    return ' '.join(''.join(
+        c.lower() if c.isalnum() else ' ' for c in t).split())
+
+
+def _flat(t):
+    return re.sub(r'\s+', ' ', t)
+
+
+def verify(label, faces, size, required, css):
+    """Assert each face's own words reached its own page.
+
+    THE CHECK THAT COUNTING FACES CANNOT DO, ported from build_aosdraft.py
+    because this deck needs it more: render_deck returns how many card
+    images it built, and on 2026-12-23 that was right while two cards were
+    wrong - text had overflowed onto a neighbour. `.card` is
+    position:absolute with overflow:hidden, and WeasyPrint answers an
+    overflow by PAGINATING it rather than clipping, so a card holding too
+    much spills forward. These cards carry more prose per face than the
+    kit's did, and the Assembly effect block is the longest text on any
+    card this repository prints.
+
+    There is deliberately NO "this token appears on a page that did not ask
+    for it" arm: the kit's first version had one and it fired on honest
+    shared vocabulary. Spill is caught anyway - text that overflows onto
+    the next page is MISSING from its own.
+    """
+    from weasyprint import HTML
+    html = ''.join('<div style="page-break-after:always">%s</div>' % f
+                   for f in faces)
+    fd, tmp = tempfile.mkstemp(suffix='.pdf')
+    os.close(fd)
+    try:
+        HTML(string=page(html, ACCENT['AoS'], size, css)).write_pdf(tmp)
+        out = subprocess.run(['pdftotext', tmp, '-'],
+                             capture_output=True, text=True, check=True)
+    finally:
+        os.remove(tmp)
+    pages = [x for x in (_norm(p) for p in out.stdout.split('\f')) if x]
+    bad = []
+    if len(pages) != len(faces):
+        bad.append('%d pages of text for %d faces' % (len(pages), len(faces)))
+    for i, want in enumerate(required):
+        if i >= len(pages):
+            break
+        for tok in want:
+            if _norm(tok) not in pages[i]:
+                bad.append('card %d does not say %r' % (i + 1, tok))
+    assert not bad, '%s:\n  ' % label + '\n  '.join(bad)
+    print('%s verified: %d faces, each on its own page' % (label, len(faces)))
+
+
+def _book_check():
+    """Hold rules/aos_finale_attrition.html to this file's card table.
+
+    THE BOOK AND THE CARDS ARE TWO OWNERS and nothing else compares them:
+    no model carries this finale, so there is no third opinion to appeal
+    to. Every mission name and text is asserted, and so is each sentence a
+    typed number owns.
+
+    PHRASES ARE MATCHED WHITESPACE-COLLAPSED. The kit's first version
+    searched raw HTML, so a phrase carried the book's own indentation into
+    the test and re-flowing a paragraph would have failed it for nothing.
+
+    AND THIS CHECK IS POSITIVE-ONLY, so it cannot see a leftover: it
+    asserts the book SAYS each sentence, never that it has stopped saying
+    what that sentence replaced. When a component changes, grep the prose
+    for the OLD one's vocabulary by hand. `_RETIRED` below is the one
+    concession - the vocabulary of the kit this file replaces, which must
+    not appear in the new book at all.
+    """
+    html = open(_BOOK, encoding="utf-8").read()
+    flat = _flat(html)
+    bad = []
+    for name, when, text, _fl in [(n, w, t, f)
+                                  for _t, n, w, t, f in MISSIONS]:
+        if name not in flat:
+            bad.append('no mission named %r' % name)
+        elif _flat(re.sub(r'<[^>]+>', '', text)) not in _flat(
+                re.sub(r'<[^>]+>', '', html)):
+            bad.append('%s: the book does not carry its text' % name)
+    for phrase, ok in (
+            ('<b>five</b> threat cards', THREATS == 5),
+            ('<b>%d</b> successes' % THREAT_FLIP, None),
+            ('Regulated <b>%d</b>' % PROG_REGULATED, None),
+            ('Overheated <b>%d</b>' % PROG_OVERHEATED, None),
+            ('stack of <b>%d</b>' % PAYLOAD, PAYLOAD == 3),
+            ('lose <b>%d HP</b>' % MISSION_FAIL_HP, None),
+            # THE TWO SENTENCES THAT DECIDE WHAT IS IN THE BOX, in the kit's
+            # own phrase-check idiom. An empty pool NOT being a loss is the
+            # whole of v2's correction to v1, and it is the one rule a
+            # player will assume the other way round.
+            ('an empty pool is <b>not</b> a loss', None),
+            ('Health reaches <b>0</b>', None),
+    ):
+        if ok is False:
+            bad.append('a number moved under %r' % phrase)
+        elif _flat(phrase) not in flat:
+            bad.append('the book does not say %r' % phrase)
+    for dead in _RETIRED:
+        if dead.lower() in flat.lower():
+            bad.append('the book still says %r, which this kit retired' % dead)
+    assert not bad, 'rules/aos_finale_attrition.html:\n  ' + '\n  '.join(bad)
+    print('Rulebook agrees with the cards: %d missions, %d numbers'
+          % (len(MISSIONS), 6))
+
+
+# The AoSD kit's vocabulary. A book that still uses any of it is describing
+# a component this change deleted - see AGENTS.md on positive phrase checks.
+#
+# KEPT DELIBERATELY SHORT. A substring ban is a crude instrument: it cannot
+# tell "the damage chit holds 1 or 2" from "there is no damage chit any
+# more", and the second is a sentence a replacement book has every reason to
+# write. So this list holds only names that CANNOT appear except as live
+# description. 'fuse', 'activates' and 'Assembly back' were on it and came
+# off for that reason - each is a word this book uses to say what the kit
+# used to do - which is the limit of the technique and not a hole in it.
+_RETIRED = ('damage chit', 'Overheat card', 'reference card',
+            'failed mission allowance')
+
+
+def _plain(h):
+    return re.sub(r'<[^>]+>', '', h)
+
+
 if __name__ == '__main__':
+    _book_check()
+
+    def built(label, got, want):
+        assert got == want, ('%s: rendered %d faces, expected %d'
+                             % (label, got, want))
+        print(label, got)
+
+    _asm = [card(*a) for a in ASSEMBLIES]
+    verify('Assemblies', _asm, PORTRAIT,
+           [[n, fx, t] for n, _s, fx, t in ASSEMBLIES], CSS)
     make_back('CardBack_AoSF_Assembly', 'AoS', 'Assembly', ACCENT['AoS'])
-    print('Assemblies', render_deck('AoSF_Assemblies', [card(*a) for a in ASSEMBLIES],
-                                    'AoS', PORTRAIT, CSS, back='CardBack_AoSF_Assembly'))
-    print('Covert', render_deck('AoSF_CovertAssembly', [card(*COVERT)],
-                                'AoS', PORTRAIT, CSS, back='CardBack_AoSF_Assembly'))
+    built('Assemblies', render_deck('AoSF_Assemblies', _asm, 'AoS', PORTRAIT,
+                                    CSS, back='CardBack_AoSF_Assembly'),
+          len(ASSEMBLIES))
+
+    _cov = [card(*COVERT)]
+    verify('Covert', _cov, PORTRAIT, [[COVERT[0], COVERT[2], COVERT[3]]], CSS)
+    built('Covert', render_deck('AoSF_CovertAssembly', _cov, 'AoS', PORTRAIT,
+                                CSS, back='CardBack_AoSF_Assembly'), 1)
+
+    _mis = [mission(*m) for m in MISSIONS]
+    verify('Missions', _mis, PORTRAIT,
+           [[n, w, _plain(t), f] for _t, n, w, t, f in MISSIONS], CSS)
     make_back('CardBack_AoSF_Mission', 'AoS', 'Mission', ACC)
-    print('Missions', render_deck('AoSF_Missions', [mission(*m) for m in MISSIONS],
-                                  'AoS', PORTRAIT, CSS, back='CardBack_AoSF_Mission'))
+    built('Missions', render_deck('AoSF_Missions', _mis, 'AoS', PORTRAIT,
+                                  CSS, back='CardBack_AoSF_Mission'),
+          len(MISSIONS))
+
+    # BOTH FACES ARE GAME FACES, so this deck is duplex and has no back.
+    # Dealing it face down would show a wrong state and hide nothing.
+    _tf = [threat_face(i + 1, False) for i in range(THREATS)]
+    _tb = [threat_face(i + 1, True) for i in range(THREATS)]
+    verify('Threats (approaching)', _tf, PORTRAIT,
+           [['Approaching', 'rightmost', 'turns over'] for _ in _tf], BIG)
+    verify('Threats (imminent)', _tb, PORTRAIT,
+           [['Imminent', 'timer face', 'all five'] for _ in _tb], BIG)
+    built('Threats', render_duplex('AoSF_Threats', _tf, _tb,
+                                   'AoS', PORTRAIT, BIG), THREATS)
+
+    _pay = [payload_card(k) for k in range(PAYLOAD, 0, -1)]
+    verify('Payload', _pay, LANDSCAPE,
+           [['Payload', 'the game is lost', 'Reinforce'] for _ in _pay], BIG)
+    make_back('CardBack_AoSF_Track', 'AoS', 'Attrition finale', TRACK_ACCENT,
+              LANDSCAPE)
+    built('Payload', render_deck('AoSF_Payload', _pay, 'AoS', LANDSCAPE, BIG,
+                                 back='CardBack_AoSF_Track'), PAYLOAD)
+
+    # ---------------------------------------------------------------- pack
+    #
+    # ONE BOOKLET, BUILT HERE AND NOT BY pack.py. Adding AoSF to pack.GAMES
+    # makes check_app_sync.py require each deck in catalog.json,
+    # CARD_MANIFEST.txt AND tts/decks.py - and catalog.json is written by
+    # build_catalog.py into playtest/dist/, which AGENTS.md freezes. Tried
+    # with the kit on 2026-12-23: it fails with "every deck pack.py prints
+    # is a deck that exists" and the only way through is to unfreeze the
+    # lab. These decks join pack.GAMES in the same change that rewrites
+    # rules/aos.html - not before.
+    _parts = ['AoSF_Assemblies', 'AoSF_CovertAssembly', 'AoSF_Missions',
+              'AoSF_Threats', 'AoSF_Payload']
+    try:
+        from pypdf import PdfWriter
+    except ImportError:
+        print('Kit booklet SKIPPED (pypdf not installed); print the five '
+              'per-deck _PnP.pdf files instead')
+    else:
+        w = PdfWriter()
+        for stem in _parts:
+            src = os.path.join(OUT, '%s_PnP.pdf' % stem)
+            assert os.path.exists(src), 'no PnP for %s' % stem
+            w.append(src)
+        dst = os.path.join(OUT, 'AoSF_Kit_PnP.pdf')
+        with open(dst, 'wb') as fh:
+            w.write(fh)
+        print('Kit booklet', len(w.pages), 'pages ->', dst)

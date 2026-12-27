@@ -886,26 +886,34 @@ AOS_BACKDOORS = 6
 AOS_OFFER = 5
 AOS_BACKDOOR_X = AOS_RIGHT - AOS_COL
 
--- THE FINALE DRAFT KIT'S SPACES, reached by startDraftFinale and by
+-- THE ATTRITION FINALE'S SPACES, reached by startAttritionFinale and by
 -- nothing else. Every one is either a space the construction phase has
 -- just been cleared out of or one this table has never used, so the kit
 -- adds no space to aosBoxes() - which is the right thing twice over,
 -- because that list is also the snap points AND the felt make_template.py
 -- prints. A draft the game has not adopted does not get a printed space.
 --
--- THE PAYLOAD TRACK TAKES TWO COLUMNS because it is landscape. aosCol(5)
+-- THE PAYLOAD STACK TAKES TWO COLUMNS because it is landscape. aosCol(5)
 -- and aosCol(6) are free on the top row - the comment above
 -- AOS_DISCARD_X has said aosCol(5) is since 2026-11-12 - and the
 -- Backdoor Routine stack that would have been in the way is on ROW1 at
--- AOS_BACKDOOR_X, which starts at 16.23; the track reaches 14.01.
+-- AOS_BACKDOOR_X, which starts at 16.23; the stack reaches 14.01.
 --
--- THE TWO SUPPLIES TAKE THE RIGHT-HAND END OF THE OFFER ROW. The five
--- Assembly designs run out at 14.65. THE DAMAGE SUPPLY IS GONE since
--- 2026-12-24 - the set prints cards, the 20 dice and the dial chip, so
--- damage stopped persisting rather than keeping a chit - which leaves
--- the discard's own space free again.
-AOSD_PAYLOAD_X = (aosCol(5) + aosCol(6)) / 2
-AOSD_THREAT_X = AOS_BACKDOOR_X
+-- THE ASSEMBLY SWAP STACK takes the right-hand end of the offer row,
+-- where the AoSD kit's threat supply used to stand. The five Assembly
+-- designs run out at 14.65.
+--
+-- AND THE THREATS ARE A ROW, NOT A STACK, which is the one space the
+-- attrition finale needs that the draft kit did not. Five cards that
+-- never leave the table and are read LEFT TO RIGHT - the rightmost
+-- Approaching card is the one that turns - so they want aosMid(), the
+-- centred-row idiom this file already uses for the element mats and the
+-- Backdoor Routines, and not a column or a pile. ROW3 is free now that
+-- the kit's reference deck has gone.
+AOSF_PAYLOAD_X = (aosCol(5) + aosCol(6)) / 2
+AOSF_ASSEMBLY_X = AOS_BACKDOOR_X
+AOSF_THREATS = 5
+AOSF_THREAT_Z = AOS_ROW3
 
 -- The NAP Time Slot column, down the left. It has to clear the dice at
 -- -26.5 on one side and the Assignment deck, which reaches -14.07, on
@@ -975,20 +983,24 @@ ASSIGN_SLOTS = 4
 --
 -- Named here so that "every deck a setup can reach" stays a real check
 -- rather than one that quietly stopped covering a deck.
--- The five Draft* decks are the AoS FINALE DRAFT KIT, and they are here
--- for the Final Exams' reason and not the Wake-Up's: no SETUP deals
+-- The five Attrition* decks are the AoS ATTRITION FINALE, and they are
+-- here for the Final Exams' reason and not the Wake-Up's: no SETUP deals
 -- them, because the AoS button sets up the shipped stages game that
 -- rules/aos.html describes and the Program mix is calibrated for, and
--- the rework's components alongside it would be two finales on one
--- table. A FINALE BUTTON DEALS THEM - startDraftFinale, since
--- 2026-12-23. They were handed over in words for one day before that,
--- which is how long it took for "nothing happens when I press start
--- the finale" to arrive: the button did exactly what it was written to
--- do, and what it set up was the game the player had not asked for.
+-- two finales' components on one table is two games. A FINALE BUTTON
+-- DEALS THEM - startAttritionFinale. The AoSD draft kit's four decks
+-- stood here until 2026-12-26 and were replaced wholesale.
+--
+-- THEY WERE HANDED OVER IN WORDS FOR ONE DAY once, which is how long it
+-- took for "nothing happens when I press start the finale" to arrive:
+-- the button did exactly what it was written to do, and what it set up
+-- was the game the player had not asked for. That is why every deck
+-- here is reached by a control and not by a sentence.
 IN_THE_BAG = { 'Final Exams', 'Prototyrant Systems (A / B)',
                'Tyrant Attacks', 'Wake-Up',
-               'Draft Missions', 'Draft Threats',
-               'Draft Payload', 'Draft Reference' }
+               'Attrition Missions', 'Attrition Threats',
+               'Attrition Payload', 'Attrition Assemblies',
+               'Attrition Covert Assembly' }
 
 -- The printed layout under the cards. One per game, each its own tile
 -- in its own bag, which is what lets them be different felts.
@@ -4803,139 +4815,142 @@ function startAdvanced()
   run()
 end
 
--- ------------------------------------------- AoS, the finale draft kit
--- THE REWORKED FINALE, DEALT. The one button in this mod that sets up
--- something rules/aos.html does not describe: the AoS FINALE DRAFT KIT,
--- four AoSD_* decks the shipped game has no counterpart for.
--- rules/AoS_FINALE_DRAFT_KIT.md is the setup sheet and
--- generator/build_aosdraft.py renders the cards.
+-- -------------------------------------------- AoS, the attrition finale
+-- THE ATTRITION FINALE, DEALT. The one button in this mod that sets up
+-- something rules/aos.html does not describe: five AoSF_* decks the
+-- shipped game has no counterpart for.
+-- rules/aos_finale_attrition.html is the book to play from,
+-- rules/AoS_FINALE_ATTRITION_V2.md is the design, and
+-- generator/build_aosfinale.py renders the cards.
+--
+-- IT REPLACED startDraftFinale ON 2026-12-26, Jon's call: "get rid of
+-- all the old stuff." The AoSD kit's missions, Overheat cards, standing
+-- threats, payload and reference deck are gone from the tree.
 --
 -- WHY A SECOND BUTTON RATHER THAN A CHANGE TO THE FIRST. The shipped
 -- finale runs the three Assembly backs as three STAGES, and every
--- published AoS figure was measured through a Program mix calibrated
--- for it. The rework replaces the stages with missions, standing
--- threats and a payload track. Both resolve THE SAME THREE ASSEMBLY
--- BACKS - which is the whole reason the kit can be played with the
--- cards in the box - so the only thing separating them is which button
--- you pressed. Two buttons, ONE STATE.finale: press either and both
+-- published AoS figure was measured through a Program mix calibrated for
+-- it. This one replaces the stages with missions, a threat row and a
+-- payload stack. Two buttons, ONE STATE.finale: press either and both
 -- leave the panel, because two finales on one table is the thing the
--- kit was kept out of the setup to avoid.
+-- panel exists to prevent.
 --
--- WHAT IT CANNOT DO is what startAdvanced cannot: pick up the three
--- Assemblies you built, because which three are built is a fact about
--- the cards and not about STATE. It also cannot count the missions.
--- That number is the elements on three backs the script never saw
--- turned - 6 to 9 - so the Mission deck goes down WHOLE and face-down
--- and the chat says what to cut it to. Dealing a guess would be worse
--- than dealing all eight: a mission deck one card short is a finale
--- that cannot be lost on missions, and nothing on the table says so.
-function startDraftFinale()
-  local missions = nil
+-- AND IT DEALS THE ASSEMBLIES, which the draft kit did not have to. That
+-- kit resolved the Assembly BACKS, so the trio you flipped was the trio
+-- already printed and nothing needed swapping. These Assemblies are
+-- single-sided: the Build front is the shipped front SLOT FOR SLOT - so
+-- construction is unchanged and a swap is lossless - and the finale
+-- effect is printed where the advanced back used to be. The player trades
+-- their three built Assemblies for the matching cards and leaves the
+-- Programs where they are.
+--
+-- WHAT IT CANNOT DO is set the rung. How many threats start Imminent and
+-- how many missions the run demands are the player's choice of
+-- difficulty, which no part of the table records, so the row goes down
+-- ALL FIVE APPROACHING and the Mission deck goes down WHOLE and face
+-- down, and the chat says what to cut each to. Dealing a guess would be
+-- worse: a row one card short is a clock that never runs out, and
+-- nothing on the table would say so.
+function startAttritionFinale()
   step(function() clearBoxes(aosAdvancedBoxes()) end)
   step(function()
     -- ON THE SPACE THE PROGRAM DECK LEFT, and the revealed mission goes
     -- on the space the revealed Program left - aosCol(AOS_PROGRAM),
-    -- deliberately empty here. The turn row is the same four spaces it
-    -- always was: deck, Limitation deck, what each has revealed. The
-    -- rework reveals a Limitation too (rules/aos_mission_draft.html,
-    -- "Reveal 1 Limitation"), so neither Limitation space is touched.
-    missions = deckOut('Draft Missions', {aosCol(AOS_PROGRAMS), 3, AOS_ROW1},
-                       FACEDOWN)
+    -- deliberately empty here. The Limitation deck stays where it is:
+    -- this finale does not reveal one, but the construction phase it
+    -- follows is unchanged and the deck is not the finale's to clear.
+    local missions = deckOut('Attrition Missions',
+                             {aosCol(AOS_PROGRAMS), 3, AOS_ROW1}, FACEDOWN)
     if missions then
-      -- THE SIX OVERHEAT CARDS GO STRAIGHT HOME, and that is the right
-      -- DEFAULT rather than a tidy-up: how many a game earns is a count
-      -- construction hands over, the script cannot see it, and a cold
-      -- start uses NONE. Measured over 1500 games a rung, 78 / 69 / 63%
-      -- of Standard / Hard / Nobulous finales carry none at all, so the
-      -- deck this leaves on the table is the state most finales want and
-      -- the chat says how to take the others back out.
-      --
-      -- BY NAME, OUT OF DRAFT_OVERHEAT, which build_mod.py writes from
-      -- AoSD_Missions' own `names`. A loop to a typed 6 here would be a
-      -- second owner of that list; this one cannot count wrong.
-      --
-      -- BEFORE THE SHUFFLE, which is only tidiness - dropCard finds a
-      -- card wherever it lies - but a shuffle of 14 followed by taking
-      -- six out reads as a shuffle that did not happen.
-      for _, n in ipairs(DRAFT_OVERHEAT) do dropCard(missions, n) end
       missions.shuffle()
     else
-      say('No Draft Missions in the AoS box. This save was built before' ..
-          ' the kit - rebuild the mod and load it.')
+      say('No Attrition Missions in the AoS box. This save was built' ..
+          ' before the attrition finale - rebuild the mod and load it.')
     end
   end)
   step(function()
-    -- THE PAYLOAD STACK, FACE UP AND NOT LOCKED. It used to be a one-card
-    -- track and it was locked for the element mats' reason - a board that
-    -- slides under a dropped marker has lost the step it was recording.
-    -- It is three cards now and the player DISCARDS the top one every time
-    -- a threat goes off, so locking it would make the finale unplayable:
-    -- the lock was right for a board and is wrong for a deck.
+    -- THE PAYLOAD STACK, FACE UP AND NOT LOCKED. The player DISCARDS the
+    -- top card every time the row fills, so locking it would make the
+    -- finale unplayable - the lock the element mats want is right for a
+    -- board and wrong for a deck.
     --   FACE UP because the number on the top card is the margin, and the
-    -- height of the stack says the same thing - that redundancy is the
-    -- whole reason it is a stack rather than a track with a token.
-    deckOut('Draft Payload', {AOSD_PAYLOAD_X, 3, AOS_ROW1 + AOS_WIDE_LIFT},
-            FACEUP)
+    -- height of the stack says the same thing. That redundancy is the
+    -- whole reason it is a stack rather than a track with a token, and it
+    -- is why this kit asks for no marker.
+    deckOut('Attrition Payload',
+            {AOSF_PAYLOAD_X, 3, AOS_ROW1 + AOS_WIDE_LIFT}, FACEUP)
   end)
   step(function()
-    -- FACE UP, and that is not a tidiness choice. The deck is
-    -- back='unique' in tts/decks.py: the back IS a game face - Imminent -
-    -- so a stack dealt face down would show a state the finale has not
-    -- reached and hide the one it starts in. Approaching is the front
-    -- (generator/build_aosdraft.py renders it as the duplex front).
+    -- THE ROW, LAID OUT AND NOT STACKED. These five cards are the whole
+    -- clock and they never leave the table, so they go down as a row that
+    -- is read LEFT TO RIGHT - lineUp() takes them BY NAME, which matters
+    -- here more than anywhere else in this file: the rule names the
+    -- RIGHTMOST Approaching card, so a row dealt in whatever order
+    -- takeObject felt like would be a different game.
     --
-    -- NO THREAT STANDS AT THE START. These are a supply you reach into
-    -- when one arrives, which is why they are a stack and not a row.
+    -- FACE UP, and that is not tidiness. The deck is back='unique' in
+    -- tts/decks.py: the back IS a game face - Imminent - so a row dealt
+    -- face down would show the state the finale ENDS in and hide the one
+    -- it starts in. Approaching is the duplex front.
     --
-    -- AND THERE IS NO DAMAGE SUPPLY TO DEAL BESIDE THEM any more. Damage
-    -- does not carry over, so a threat is cleared in one turn or not at
-    -- all and there is nothing to put on it.
-    deckOut('Draft Threats', {AOSD_THREAT_X, 3, AOS_ROW2}, FACEUP)
+    -- ALL FIVE APPROACHING, which is no rung at all: Easy starts 4 and
+    -- Nobulous 1. The player turns the others over, because the script
+    -- cannot know which difficulty was chosen.
+    local threats = deckOut('Attrition Threats',
+                            {aosMid(1, AOSF_THREATS), 3, AOSF_THREAT_Z},
+                            FACEUP)
+    lineUp(threats, AOSF_THREATS, aosMid(1, AOSF_THREATS), AOSF_THREAT_Z,
+           FACEUP, AOS_COL)
   end)
   step(function()
-    -- ONE FACE-UP STACK, the Technician idiom this file already uses
-    -- for cards you read once: five landscape cards would need a row
-    -- the table does not have. Below the Technician, on the space the
-    -- Programs set aside for good have just been cleared out of.
-    deckOut('Draft Reference',
-            {AOS_TECH_X, 3, AOS_ROW3 + AOS_WIDE_LIFT}, FACEUP)
+    -- THE SWAP STACK, face up so the effects can be read before the
+    -- trade. Nine cards come out: eight Assemblies and the Covert one,
+    -- which only an NRJ Tier III game uses and which the chat says to put
+    -- back otherwise.
+    deckOut('Attrition Assemblies', {AOSF_ASSEMBLY_X, 3, AOS_ROW2}, FACEUP)
+    deckOut('Attrition Covert Assembly',
+            {AOSF_ASSEMBLY_X, 3, AOS_ROW2 - AOS_COL}, FACEUP)
   end)
   step(function()
-    say('THE DRAFT FINALE -- the REWORKED finale, not the one in' ..
-        ' rules/aos.html. What is left of the Program deck and both' ..
-        ' piles are back in the box; the Limitation deck stays, because' ..
-        ' this finale reveals one too.' ..
-        '\n\nBY HAND, the part the script cannot see: turn any THREE' ..
-        ' Assemblies to their Advanced backs. Count the elements across' ..
-        ' the three -- 6 to 9, 7 is typical -- and CUT THE MISSION DECK' ..
-        ' TO THAT MANY, face down, without looking. If the trio asks' ..
-        ' for 9, shuffle the discards back for the ninth.' ..
-        '\n\nThe six OVERHEAT cards are back in the AoS box, which is' ..
-        ' what a cold start wants. If you played a construction phase,' ..
-        ' take ONE out for each Program you overheated -- to a maximum' ..
-        ' of six -- and shuffle them into the Mission deck before you' ..
-        ' cut it. They are the same back as a mission on purpose.' ..
-        '\n\nTake all 17 dice as your pool. Payload marker on START,' ..
-        ' no threats standing, no failed missions. Health is whatever' ..
-        ' you arrived with -- use 2 -- and it cannot fall during this' ..
-        ' finale, because a threat activation costs none.')
+    say('THE ATTRITION FINALE -- not the ending in rules/aos.html. What' ..
+        ' is left of the Program deck and both piles are back in the' ..
+        ' box. The book in the corner is the one to play from.' ..
+        '\n\nSWAP THE ASSEMBLIES. For each of your three built' ..
+        ' Assemblies, take the matching card from the face-up stack on' ..
+        ' the right -- the Build slots are identical, so leave every' ..
+        ' installed Program exactly where it is, Regulated or' ..
+        ' Overheated. The new face carries that Assembly\'s FINALE' ..
+        ' EFFECT, once per game. Put the Covert Sensor Array back unless' ..
+        ' you are playing NRJ Tier III.' ..
+        '\n\nSET THE RUNG, the part the script cannot see. The row is' ..
+        ' dealt ALL FIVE APPROACHING: turn cards to Imminent until the' ..
+        ' number left on Approaching matches your difficulty -- Easy 4,' ..
+        ' Standard 3, Hard 2, Nobulous 1. Then CUT THE MISSION DECK,' ..
+        ' face down and without looking, to Easy 3, Standard 4, Hard 5,' ..
+        ' Nobulous 6, and reveal the top one.' ..
+        '\n\nTake all 17 dice as your pool. REC and STR are whatever' ..
+        ' construction left them. Health is whatever you arrived with,' ..
+        ' raised to 3 if it is lower.')
   end)
   step(function()
-    say('THE TURN is on the two Reference cards, in the stack below the' ..
-        ' Technician. Reveal a mission; advance the threats' ..
-        ' (Approaching turns to Imminent, an Imminent one ACTIVATES --' ..
-        ' exhaust 1 die and advance the payload); one new threat' ..
-        ' arrives; COMMIT EACH ASSEMBLY INDEPENDENTLY to the mission or' ..
-        ' to holding the line; allocate and roll; resolve the mission' ..
-        ' against its Target (binary -- surplus is discarded); spend the' ..
-        " line's successes as damage on the most advanced threat (3" ..
-        ' clears it, and damage CARRIES); recover 2 dice.' ..
-        '\n\nWIN with at most TWO failed missions, the payload NOT at' ..
-        ' step 4, and at least 1 Health.' ..
-        '\n\nThis is a draft: the Targets and the nine Assembly' ..
-        ' alternative uses are not settled, and the cell is not placed' ..
-        ' against the difficulty peg. rules/AoS_FINALE_DRAFT_KIT.md' ..
-        ' says what to watch for.')
+    say('THE TURN. Commit to the THREAT ROW or to the MISSION, never' ..
+        ' both. Roll, re-rolling up to your STR. Threat: every 3' ..
+        ' successes turns one Imminent card back to Approaching, and' ..
+        ' leftovers are lost. Mission: spend one Program if you like --' ..
+        ' Regulated 3 successes then flip it, Overheated 2 then remove' ..
+        ' it -- and roll dice for the rest of the Target.' ..
+        '\n\nThen EXHAUST every die you committed, hit or miss;' ..
+        ' RECOVER dice equal to your REC; and ADVANCE -- the rightmost' ..
+        ' Approaching card turns to Imminent. When all five show' ..
+        ' Imminent, discard the top Payload card and reset the row with' ..
+        ' ONE FEWER Approaching than last time, floor of 1.' ..
+        '\n\nWIN by completing every mission the rung demanded. LOSE if' ..
+        ' an advance finds no Payload card to discard, or if Health' ..
+        ' reaches 0 -- a failed mission costs 1. AN EMPTY POOL IS NOT A' ..
+        ' LOSS: you may commit nothing and simply pass the turn.' ..
+        '\n\nThis is a draft and NOTHING IN IT HAS BEEN MEASURED -- no' ..
+        ' model carries this finale at all. rules/AoS_FINALE_ATTRITION_V2.md' ..
+        ' says what is open; REC is the number that decides everything.')
   end)
   run()
 end
@@ -4956,12 +4971,19 @@ FINALE = {
 -- AND THE ONE GAME WITH A SECOND ENDING TO CHOOSE FROM. Same shape as
 -- FINALE and read beside it, because it is the same row of the panel
 -- and the same STATE.finale; a game with no draft kit has no entry and
--- gets no button. The colour is the Mission cards' own band
--- (MISSION_ACCENT in generator/build_aosdraft.py), so the button and
--- the deck it deals are the one object to the eye - AoS red would have
--- made it a second copy of the button beside it.
+-- gets no button. The colour is the Mission cards' own band (ACC in
+-- generator/build_aosfinale.py), so the button and the deck it deals
+-- are the one object to the eye - AoS red would have made it a second
+-- copy of the button beside it.
+--
+-- AND THE LABEL IS SHORTER THAN THE ONE IT REPLACES, deliberately.
+-- 'Start the Draft Finale' was 22 glyphs in a bubble sized for 16 and
+-- AGENTS.md named it as the pair that goes first if either ever stops
+-- fitting; 'Start the Attrition Finale' would have been 26. The verb
+-- went instead, which Panel.overflowing in tts/test_setup.py is what
+-- actually decides.
 DRAFT_FINALE = {
-  AoS = {'Start the Draft Finale', startDraftFinale, {0.54, 0.35, 0.13}},
+  AoS = {'Attrition Finale', startAttritionFinale, {0.54, 0.35, 0.13}},
 }
 
 -- ONCE. Pressing it twice would deal a second set of Final Exams onto
@@ -4982,7 +5004,7 @@ end
 -- finale. Nothing here checks which cards are on the table - a player
 -- who presses this has three Assemblies built, the same assumption
 -- btnFinale makes.
-function btnDraftFinale()
+function btnAttritionFinale()
   local f = DRAFT_FINALE[STATE.game]
   if not f or STATE.finale then return end
   STATE.finale = true
@@ -5128,7 +5150,7 @@ function refreshPanel()
   -- assertions. Three owners, two of them one step removed - so a
   -- longer label fails in the suite, which has to be RUN.
   if DRAFT_FINALE[g] and not STATE.finale then
-    btn(DRAFT_FINALE[g][1], 'btnDraftFinale', 0.46, 0.36, 1240,
+    btn(DRAFT_FINALE[g][1], 'btnAttritionFinale', 0.46, 0.36, 1240,
         DRAFT_FINALE[g][3])
   end
 
@@ -5557,7 +5579,7 @@ RULES_OBJ = nil
 -- game - IMP has always been a book rather than a fifth game - and AoSD
 -- is the AoS finale draft kit's, added 2026-12-24. This maps the game to
 -- the book its DRAFT ending reads.
-DRAFT_BOOK = { AoS = 'AoSD' }
+DRAFT_BOOK = { AoS = 'AoSF' }
 
 -- Which book the corner ought to be showing: the game's own, unless an
 -- ending with a book of its own has been started.
@@ -5578,7 +5600,7 @@ function rulesLabel()
   local g = STATE.rules
   if not g then return 'Rules: BAT' end
   if g == 'IMP' then return 'Rules: NRJ' end
-  if g == 'AoSD' then return 'Rules: AoS draft' end
+  if g == 'AoSF' then return 'Rules: AoS attrition' end
   return 'Rules: ' .. g
 end
 

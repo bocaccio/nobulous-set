@@ -114,49 +114,80 @@ DECKS = [
     dict(key='AoS_ElementMats', count=4, w=4, h=1, back='CardBack_AoS_ElementMat',
 
          land=False, game='AoS', label='Element Mats', card='Element Mat'),
-    # ---- AoS finale draft kit --------------------------------------------
-    # THE REWORKED FINALE'S COMPONENTS, which the shipped game has none of:
-    # see rules/AoS_FINALE_DRAFT_KIT.md and generator/build_aosdraft.py.
-    # They sit in the AoS box and NOTHING IN lua.lua REACHES FOR THEM - the
-    # AoS setup button deals the shipped stages game, which is what
-    # rules/aos.html still describes and what the Program mix is calibrated
-    # for. A player who wants to try the rework takes these out by hand.
+    # ---- AoS attrition finale -------------------------------------------
+    # THE ATTRITION FINALE'S COMPONENTS, which the shipped game has none of:
+    # see rules/AoS_FINALE_ATTRITION_V2.md and generator/build_aosfinale.py.
+    # They sit in the AoS box, and `Attrition Finale` on the AoS panel deals
+    # them - startAttritionFinale. The AoS SETUP button still deals the
+    # shipped stages game, which is what rules/aos.html describes and what
+    # the Program mix is calibrated for.
+    #
+    # THESE REPLACED THE FIVE AoSD_* DECKS on 2026-12-26, Jon's call: "get
+    # rid of all the old stuff." The draft kit's missions, Overheat cards,
+    # standing threats, payload and reference deck are gone, and so is
+    # generator/build_aosdraft.py. Nothing in the tree renders an AoSD_*
+    # sheet any more, which is why deploy.py --prune had to run after the
+    # mod was rebuilt rather than before - see AGENTS.md.
+    #
     # game='AoS' is not a label of convenience: build_mod.py ships exactly
     # four boxes, BAT/NAP/AoS/NRJ, and check_app_sync.py fails any deck
     # whose game is not one of them, so a fifth game would be homeless.
-    # FOURTEEN, AND SIX OF THEM ARE NOT MISSIONS. The Overheat cards share
-    # this deck because they share CardBack_AoSD_Mission - that is the whole
-    # mechanic, since a card you can pick out of a face-down deck tells you
-    # every Target rise before it lands. `names` is here for them: the
-    # positional default would nickname an Overheat card 'Mission 9', and
-    # lua.lua's dropCard takes cards BY NICKNAME, so the names have to be
-    # true. generator/build_aosdraft.py renders the eight missions first.
-    dict(key='AoSD_Missions', count=14, w=10, h=2,
-         back='CardBack_AoSD_Mission',
-         names=(['Mission %d' % k for k in range(1, 9)]
-                + ['Overheat %d' % k for k in range(1, 7)]),
-         land=False, game='AoS', label='Draft Missions', card='Mission'),
-    # BOTH FACES ARE GAME FACES on these two, so back='unique'. A threat's
-    # fuse IS which way up it lies - Approaching on the front, Imminent on
-    # the back - and a damage chit reads 1 or 2 the same way. Dealing
-    # either of them face down would show a wrong state and hide nothing.
-    dict(key='AoSD_Threats', count=4, w=4, h=1, back='unique',
-         land=False, game='AoS', label='Draft Threats',
-         card='Standing Threat'),
-    # NO DAMAGE DECK, SINCE 2026-12-24. It was three double-sided chits,
-    # and the set prints cards, the 20 dice and the dial chip - nothing
-    # else. Damage no longer persists (simulation/aosdeck.py sets
-    # FINALE_THREAT_CHIP False), so there is no state to mark.
-    #   AND THE PAYLOAD IS A STACK, NOT A TRACK. A track needs a marker and
-    # the kit had none - its own rulebook said "any token". Three cards,
-    # discarded one per advance, and the height of the stack is the margin.
-    # The count comes from aos.FINALE_TRACK - 1 in build_aosdraft.py.
-    dict(key='AoSD_Payload', count=3, w=3, h=1, back='CardBack_AoSD_Track',
-         land=True, game='AoS', label='Draft Payload',
+    #
+    # NO `names` LIST HERE, and that is a simplification worth noticing.
+    # AoSD_Missions carried one because six of its fourteen cards were not
+    # missions and lua.lua took them out by nickname; the attrition Mission
+    # deck is eight missions and nothing else, so build_mod.py's positional
+    # default - 'Mission 1' .. 'Mission 8' - is true. If a second kind of
+    # card ever joins this sheet, it needs a `names` list, a HOME entry per
+    # base name, and a published list for the Lua to iterate. All three.
+    dict(key='AoSF_Missions', count=8, w=8, h=1,
+         back='CardBack_AoSF_Mission',
+         land=False, game='AoS', label='Attrition Missions', card='Mission'),
+    # SINGLE-SIDED, which is the whole point of them: the Build front is the
+    # shipped front slot for slot, so construction is unchanged, and the
+    # finale effect is printed where the advanced back used to be. The back
+    # is therefore an ordinary card back.
+    # card='Attrition Assembly' AND NOT 'Assembly', which is not cosmetic.
+    # build_mod.py nicknames a deck's cards '<card> N', so card='Assembly'
+    # would have given these the SAME NICKNAMES as AoS_Assemblies' own
+    # cards - 'Assembly 1' .. 'Assembly 8' - and every by-nickname
+    # mechanism in lua.lua (dropCard, putHome, lineUp, findDeck's loose
+    # arm) would then have had two different cards answering to one name,
+    # on a table where both are out at once. Caught by counting card and
+    # label names across DECKS; nothing else would have said a word.
+    dict(key='AoSF_Assemblies', count=8, w=8, h=1,
+         back='CardBack_AoSF_Assembly',
+         land=False, game='AoS', label='Attrition Assemblies',
+         card='Attrition Assembly'),
+    dict(key='AoSF_CovertAssembly', count=1, w=1, h=1,
+         back='CardBack_AoSF_Assembly',
+         land=False, game='AoS', label='Attrition Covert Assembly',
+         card='Covert Assembly'),
+    # BOTH FACES ARE GAME FACES, so back='unique'. Which way up a threat
+    # lies IS its state - Approaching on the front, Imminent on the back -
+    # so dealing this deck face down would show a wrong state and hide
+    # nothing. FIVE, and they never leave the table.
+    # card='Attrition Threat' SO THAT THE LABEL STARTS WITH IT, which is
+    # load-bearing for a row and for nothing else. lineUp() finishes with
+    # snapFirst(label), which hunts for the nearest object whose name
+    # STARTS WITH the card name and drags it to slot 1 - that is how it
+    # repairs TTS respawning a collapsed deck's last card somewhere of its
+    # own choosing. With card='Threat' the deck 'Attrition Threats' did not
+    # match, so snapFirst grabbed 'Threat 2' instead and the row came out
+    # with slot 2 empty and the deck adrift at x -13.94.
+    #   BAT's Lab Rat row only works because 'Lab Rats' happens to start
+    # with 'Lab Rat'. Any deck dealt with lineUp() or column() needs that
+    # relationship on purpose; a deck dealt as a pile does not care.
+    dict(key='AoSF_Threats', count=5, w=5, h=1, back='unique',
+         land=False, game='AoS', label='Attrition Threats',
+         card='Attrition Threat'),
+    # THE PAYLOAD IS A STACK, NOT A TRACK. A track needs a marker and the
+    # set prints cards, the 20 dice and the dial chip - nothing else. Three
+    # cards, discarded one per advance, and the height of the stack is the
+    # margin. The count comes from PAYLOAD in build_aosfinale.py.
+    dict(key='AoSF_Payload', count=3, w=3, h=1, back='CardBack_AoSF_Track',
+         land=True, game='AoS', label='Attrition Payload',
          card='Payload'),
-    dict(key='AoSD_Reference', count=5, w=5, h=1, back='CardBack_AoSD_Track',
-         land=True, game='AoS', label='Draft Reference',
-         card='Reference Card'),
     # ---- NRJ -------------------------------------------------------------
     dict(key='NRJ_BAT_Protocols', count=6, w=6, h=1, back='CardBack_NRJ_Protocol',
          land=False, game='NRJ', label='Experimental Protocols', card='Experimental Protocol'),

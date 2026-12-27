@@ -1,8 +1,30 @@
 # The attrition finale, v2
 
-**STATUS: A DESIGN, NOT A BUILD.** Nothing here is printed, rendered,
-modelled or measured. It revises `rules/AoS_FINALE_ATTRITION.md` after a
-conversation on 2026-12-26. Where the two disagree, this one is newer.
+**STATUS: PRINTED AND DEALT SINCE 2026-12-26, AND STILL NOT MEASURED.**
+It revises `rules/AoS_FINALE_ATTRITION.md` after a conversation on
+2026-12-26; where the two disagree, this one is newer.
+
+The cards exist: `generator/build_aosfinale.py` renders five `AoSF_*`
+decks, [`aos_finale_attrition.html`](aos_finale_attrition.html) is the book
+to play from, and `Attrition Finale` on the AoS panel deals them. They
+REPLACED the AoSD draft kit rather than joining it.
+
+**NOTHING HERE HAS BEEN MEASURED.** No model carries this finale -
+`simulation/aos.py` describes the two earlier endings and cannot represent
+this one - so every number is arithmetic from these rules or unset, and
+printing them did not change that. REC, the flip price, starting dice and
+the element-to-mission mapping are all still open.
+
+**TWO THINGS THE BUILD DECIDED AGAINST THIS DOCUMENT**, both because Jon
+asked for construction to stay as it was:
+
+- **The third Build slots are not printed.** The table below gives Control
+  Array, Power Regulator and Load Frame a third colour; the cards carry the
+  shipped two-slot fronts, asserted against `aos.ASSEMBLIES`. A card asking
+  three Programs is a construction change however it is described.
+- **So three effects are unpriced.** Fine Control, Steady Current and
+  Reinforce were designed against that premium and now sit on ordinary
+  two-slot cards.
 
 Each item is marked:
 

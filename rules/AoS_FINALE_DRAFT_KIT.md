@@ -1,8 +1,22 @@
 # The AoS finale draft kit
 
-A playable draft of the **reworked finale**, so it can be judged at the
-table instead of in a grid. Nothing in the shipped game is touched: this is
-four new decks named `AoSD_*`, and `rules/aos.html` still describes the
+> **RETIRED ON 2026-12-26. THE CARDS THIS DESCRIBES NO LONGER EXIST.**
+> Jon's call, in as many words: "get rid of all the old stuff." The five
+> `AoSD_*` decks, `generator/build_aosdraft.py`,
+> `rules/aos_finale_draft.html` and `AoS_Finale_Draft_Kit.pdf` were all
+> deleted, and the attrition finale took their place on the table -
+> `generator/build_aosfinale.py`, five `AoSF_*` decks and
+> [`aos_finale_attrition.html`](aos_finale_attrition.html).
+>
+> This file is kept as the ARGUMENT, not as a component list: it is where
+> the mission finale was measured, and the figures in it are still the only
+> measured figures any AoS finale has. Nothing below is a thing you can
+> print. The design that replaced it is
+> [`AoS_FINALE_ATTRITION_V2.md`](AoS_FINALE_ATTRITION_V2.md).
+
+A playable draft of the **reworked finale**, so it could be judged at the
+table instead of in a grid. Nothing in the shipped game was touched: it was
+four decks named `AoSD_*`, and `rules/aos.html` still describes the
 stages finale that the Program mix was calibrated for.
 
 > **A SUCCESSOR DESIGN EXISTS AND IS NOT THIS ONE.**
