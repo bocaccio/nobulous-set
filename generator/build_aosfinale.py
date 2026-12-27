@@ -141,8 +141,29 @@ ASSEMBLIES = [
     ("Load Frame", "PY", "Reinforce",
      "Return 1 discarded Payload card. Flip 2 Imminent threats to Approaching."),
 ]
-COVERT = ("Covert Sensor Array", "BY", "Early Warning",
-          "Flip 2 Imminent threats to Approaching.")
+# ITS FINALE STAGE IS THE ONLY THING THIS CARD IS. generator/aos.py says so
+# in as many words - "the same design as the card it displaces, so Tier III's
+# build problem is the base game's; only the finale stage it becomes
+# differs" - and the shipped backs bear it out: Sensor Array becomes
+# "Unobserved Entry", the Covert becomes "Erase the Audit Trail".
+#
+# SO THE FIRST VERSION OF THIS CARD DELETED THE CARD. It printed "Early
+# Warning" and the Sensor Array's own text, byte for byte, which left Tier
+# III's one AoS Assembly with nothing to tell it apart in the only phase it
+# was ever different in - and reversed the nine-distinct decision of
+# 2026-12-15, measured at +1.76 to an experienced player. Nothing caught it:
+# _book_check held the missions and the six numbers and no Assembly effect
+# at all, so the book and the card agreed about a duplicate. They are in the
+# phrase list now.
+#
+# ERASE THE AUDIT TRAIL UNDOES A PERMANENT LOSS, which is the one thing none
+# of the other eight do. This finale is attrition: Programs go Regulated ->
+# Overheated -> gone, and gone is forever. Reinforce already returns a
+# payload card, so the Program is the loss left to erase, and giving it back
+# Overheated is worth 2 successes - in the band the other effects sit in.
+COVERT = ("Covert Sensor Array", "BY", "Erase the Audit Trail",
+          "Return 1 Program removed from the game to its Assembly, "
+          "Overheated.")
 
 FTR = ('Use once, after completing a mission with a Program from this Assembly. '
        'Turn this card sideways when used.')
@@ -396,6 +417,30 @@ def _book_check():
         elif _flat(re.sub(r'<[^>]+>', '', text)) not in _flat(
                 re.sub(r'<[^>]+>', '', html)):
             bad.append('%s: the book does not carry its text' % name)
+
+    # AND EVERY ASSEMBLY'S EFFECT, which this check held NONE of until
+    # 2026-12-27. The Covert Sensor Array shipped carrying the Sensor
+    # Array's effect word for word - the one card in AoS whose whole
+    # identity is its finale stage, given the stage of the card it
+    # replaces - and the book said "does the same thing", so the two
+    # owners agreed perfectly about a card that had been deleted. A
+    # check that reads only the parts that carry NUMBERS cannot see a
+    # card lose its text to another card.
+    #
+    # DISTINCTNESS IS ASSERTED, NOT ASSUMED. The pairing is what went
+    # wrong, so the pairing is what is tested: nine effects, nine names,
+    # nine texts, no repeats.
+    _eff = [(nm, tx) for _n, _s, nm, tx in ASSEMBLIES] + \
+           [(COVERT[2], COVERT[3])]
+    for _nm, _tx in _eff:
+        if _nm not in flat:
+            bad.append('no effect named %r' % _nm)
+        elif _flat(_tx) not in _flat(re.sub(r'<[^>]+>', '', html)):
+            bad.append('%s: the book does not carry its effect' % _nm)
+    if len({n for n, _ in _eff}) != len(_eff):
+        bad.append('two Assemblies share an effect NAME')
+    if len({t for _, t in _eff}) != len(_eff):
+        bad.append('two Assemblies share an effect TEXT')
     for phrase, ok in (
             ('<b>five</b> threat cards', THREATS == 5),
             ('<b>%d</b> successes' % THREAT_FLIP, None),
@@ -418,7 +463,7 @@ def _book_check():
         if dead.lower() in flat.lower():
             bad.append('the book still says %r, which this kit retired' % dead)
     assert not bad, 'rules/aos_finale_attrition.html:\n  ' + '\n  '.join(bad)
-    print('Rulebook agrees with the cards: %d missions, %d numbers'
+    print('Rulebook agrees with the cards: %d missions, %d numbers, 9 distinct effects'
           % (len(MISSIONS), 6))
 
 

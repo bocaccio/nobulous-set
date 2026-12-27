@@ -312,6 +312,42 @@ successes. FOUR CONSEQUENCES, each checkable:
     ending. That reverses the nine-distinct decision of 2026-12-15, which
     was measured at +1.76 to an experienced player.
 
+AND TWO OF THOSE CARDS WERE REWRITTEN ON 2026-12-27, on Jon's word. ONE
+WORD WENT ONTO `Root Access`: "treat one failed element **or mission** as
+successful". The element clause is untouched DELIBERATELY - `simulation/aos.py`
+implements this card at `deck == "Advanced"` and prices it at +1.6 against a
+Tier II trough of 28.2%, so rewording that half would throw away the only
+measurement the card has, and the mission clause is unmeasurable anyway
+because nothing models this finale. Its IMPOSTER clause is a third text
+again ("Treat one missed die as a Crit", in `build_nrj.py`'s `imp_ftr`) and
+was never affected.
+
+AND THE COVERT SENSOR ARRAY GOT ITS OWN ENDING BACK. `generator/aos.py` says
+what that card is - "the same design as the card it displaces, so Tier III's
+build problem is the base game's; only the finale stage it becomes differs" -
+so a finale face is not one of its properties, it is the WHOLE of it. The
+attrition version printed "Early Warning" and the Sensor Array's text byte
+for byte, which deleted the card in the only phase it was ever different in.
+It is "Erase the Audit Trail - Return 1 Program removed from the game to its
+Assembly, Overheated" now: the one effect of the nine that undoes a
+PERMANENT loss, which is what a finale built on attrition has and the stages
+one did not.
+
+AND `_book_check` HELD NO ASSEMBLY EFFECT AT ALL until that day, which is how
+the duplicate survived. It read the missions and the six numbers - the parts
+carrying NUMBERS - so the book's "does the same thing" and the card's
+duplicated text agreed perfectly about a card that had been deleted. It now
+asserts nine effects, nine names, nine texts and NO REPEATS, and was proved
+to reject a duplicated text, a duplicated name and an effect the book never
+mentions. A CHECK THAT READS ONLY THE NUMBERS CANNOT SEE A CARD LOSE ITS TEXT
+TO ANOTHER CARD.
+
+AND THE BOOK WAS STILL NAMING THE OLD BUTTON - "Press Start the Attrition
+Finale" - an hour after that label stopped existing. `_book_check` is
+positive-only and the phrase was in no list, so nothing said so. Same family
+as the payload-stack leftover one paragraph up: when a label changes, grep
+the prose for it.
+
 AND THE FINALE REFUNDS HEALTH, which is the ladder-compressing shape this
 repository already has a name for. Setup says "If your Health is below 3,
 raise it to 3", so every Health cost construction charged - including the
