@@ -342,7 +342,8 @@ chooses which of those two the threats are. (The payload still advances
 0.50 steps a game with no threats at all, from the reroute clause, so it
 is not purely threat-driven even then.)
 
-AND A THIRD FINALE IS WRITTEN DOWN, IMPLEMENTED BY NOTHING.
+AND A THIRD FINALE IS WRITTEN DOWN, IMPLEMENTED BY NOTHING - AND REVISED
+THE SAME DAY, so read the V2 paragraph below before acting on any of it.
 `rules/AoS_FINALE_ATTRITION.md`, Jon's design of 2026-12-26: dice DEPLETE
 (20 Strong's own premise, which both existing finales had stopped
 honouring - 42% of finales never lose a die), REC returns a fixed number
@@ -368,6 +369,46 @@ it most needs - REC, the flip price, starting dice and the element-to-
 mission mapping - are all unset. Its own "what to measure first" list is
 the place to start, and the flip price is the one that decides whether the
 ladder still has a top end.
+
+AND ITS V2 RETIRES THE PREMISE THE PARAGRAPH ABOVE IS BUILT ON.
+`rules/AoS_FINALE_ATTRITION_V2.md` is where that design currently stands,
+from a later conversation the same day; v1 is the argument behind it and is
+superseded wherever the two disagree. THE DICE LOSS CONDITION IS GONE - an
+empty pool passes the turn, and Health is the second loss condition instead,
+1 HP a failed mission - because the core rulebook, Solar Sentinels, Too Many
+Bones and Tanglewoods Red all state ONE general loss, Health below 1, and
+none of them makes an empty pool one. So the thing v1 opens by calling
+"20 Strong's own premise" is not how 20 Strong actually ends a game, and
+depletion still bites, through failed missions rather than a pool check.
+Mission count is the RUNG's, 3 to 6, and no longer tied to the advanced
+element count; a Program pays 3 Regulated and 2 Overheated and is OPTIONAL,
+so running out of Programs is expensive rather than fatal; and the
+Assemblies go SINGLE-SIDED with the effect printed on the face, three of
+eight asking a third Program. That last one reverses the 2026-12-09 removal
+of three-slot fronts, and v2 says so itself, noting that
+`restore_big_fronts()` measured REPEATED-colour third slots and its figures
+therefore do not transfer - so it is re-opened, not re-settled, and
+`aosbuild.py` owns the sweep. V2 also STOPS BEING SHAREABLE: it replaces the
+advanced Assembly backs and the six Overheat cards, where the draft kit was
+built to touch nothing, so the shipped stages finale cannot use these cards
+and the kit is NOT a migration path. Every item in it is marked [DECIDED] or
+[PROPOSED], which is better provenance than v1 carries, and its "worth N
+dice" figures are arithmetic at 0.77 successes a die, not measurements.
+
+AND `generator/build_aosfinale.py` RENDERS IT, INTO NO REGISTRY. It builds
+`AoSF_Assemblies`, `AoSF_CovertAssembly` and `AoSF_Missions` - 8, 1 and 8
+faces - and holds its OWN card table on purpose, because `aos.ASSEMBLIES`
+still carries the backs the shipped finale resolves and `check_app_sync.py`
+reads it. It appears in no `pack.GAMES`, no `tts/decks.py`, no manifest and
+no mix, which is why every check passes without knowing it exists. RENDER IT
+TO `NOBULOUS_CARD_OUT` WHILE IT IS A DRAFT: `deploy.py` promotes whatever it
+finds in `generator/out/` by `os.listdir`, so rendering these decks into the
+normal place puts them in the shipping trees on the next run, and the
+paragraph above about `--prune` says how hard that is to take back. It has
+no `verify()` of its own; the faces were read back by hand on 2026-12-26 and
+each card's words were on its own page, but the next edit to those strings
+has nothing guarding it, and these cards carry more prose per face than the
+kit's did.
 
 THE SET PRINTS CARDS, THE 20 DICE AND THE DIAL CHIP - NOTHING ELSE. Jon
 set that on 2026-12-24 and the shipped games already held to it: aos.html's

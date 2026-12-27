@@ -6,11 +6,15 @@ four new decks named `AoSD_*`, and `rules/aos.html` still describes the
 stages finale that the Program mix was calibrated for.
 
 > **A SUCCESSOR DESIGN EXISTS AND IS NOT THIS ONE.**
-> [`AoS_FINALE_ATTRITION.md`](AoS_FINALE_ATTRITION.md), 2026-12-26, in
-> which dice deplete, threats are a timer that can only be delayed,
-> Programs carry into the finale with two uses each, and winning means
-> completing *every* mission. It is written down and **nothing
-> implements it** - no card, rule, deck, mix or model. This kit is
+> [`AoS_FINALE_ATTRITION_V2.md`](AoS_FINALE_ATTRITION_V2.md), 2026-12-26,
+> is where that design currently stands;
+> [`AoS_FINALE_ATTRITION.md`](AoS_FINALE_ATTRITION.md) is its first draft
+> and is superseded where the two disagree. In it dice deplete, threats
+> are a timer that can only be delayed, Programs carry into the finale
+> with two uses each, winning means completing *every* mission, and
+> Health - not an empty dice pool - is the other way to lose. **Nothing
+> implements it**: no rule, mix or model, and its cards are rendered by
+> `generator/build_aosfinale.py` into no registry at all. This kit is
 > unaffected and stays exactly as it is. If you change one of them, say
 > in your commit which one, because they disagree about the win
 > condition, about what dice are, and about what construction hands

@@ -1,5 +1,29 @@
 # The attrition finale
 
+> **SUPERSEDED THE SAME DAY, BY
+> [`AoS_FINALE_ATTRITION_V2.md`](AoS_FINALE_ATTRITION_V2.md).** Where the
+> two disagree, v2 is newer. Read this document for the reasoning - it
+> argues each piece at length and v2 does not repeat the argument - and
+> read v2 for what the design actually is. Four things below it reverses:
+>
+> - **The dice loss condition is gone**, which is the premise section
+>   immediately following. Running out of dice no longer loses the game:
+>   an empty pool simply passes the turn, and Health is the second loss
+>   condition instead, at 1 HP per failed mission. v2 argues it from the
+>   other 20 Strong games - the core rulebook, Solar Sentinels, Too Many
+>   Bones and Tanglewoods Red all state one general loss, Health below 1,
+>   and none of them makes an empty pool one. Depletion still bites; it
+>   bites through failed missions rather than through a pool check.
+> - **Mission count is set by the rung**, 3 to 6, not by the number of
+>   advanced Assembly elements. That was the tie this document kept and
+>   called the thing with the wrong feel.
+> - **Assemblies go single-sided**, with the finale effect printed on the
+>   face so it can be chosen during construction, and three of eight ask
+>   for a third Program.
+> - **It replaces the advanced Assembly backs and the six Overheat
+>   cards.** Unlike the draft kit, which was built to touch nothing, v2
+>   cannot share the shipped game's cards.
+
 **STATUS: A DESIGN, NOT A BUILD.** Nothing here is printed, rendered,
 modelled or measured. No card, rule, deck or mix in this repository
 implements it, and `simulation/aos.py` cannot represent it as written -
