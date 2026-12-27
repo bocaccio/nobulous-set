@@ -188,14 +188,18 @@ CONFIGURED rework against the cards until `aosreprint.py` was written on
 reads: the source, the live module, or the published artifact - three
 different claims.
 
-AND THE THREE-ELEMENT REPRINT IS APPROVED BUT GATED. Jon took it on
-2026-12-22; it is 24 cards, listed in `simulation/aosreprint.txt`. DO NOT
-write it into `generator/aos.py` while `rules/aos.html` still describes the
-stages finale. The four-element cards are not an oversight - they are the
-CALIBRATION of the shipped game, and `aosship.py` measures the cut making
-that game 18 points easier at Standard, Hard and Nobulous alike, leaving
-Nobulous at 42% against a published 24.3. The reprint and the mission rework
-are ONE change.
+AND THE THREE-ELEMENT REPRINT IS APPROVED, UNGATED AND UNJUSTIFIED. Jon
+took it on 2026-12-22; it is 24 cards, listed in `simulation/aosreprint.txt`.
+The gate was "do not write it into `generator/aos.py` while `rules/aos.html`
+still describes the stages finale", and that condition STOPPED BEING TRUE on
+2026-12-27 - the book describes the attrition finale now.
+  THE CONDITION LIFTING IS NOT THE ARGUMENT ARRIVING. `aosship.py` measures
+the cut making the shipped game 18 points easier at Standard, Hard and
+Nobulous alike, leaving Nobulous at 42% against a published 24.3 - ALL OF IT
+MEASURED THROUGH THE STAGES ENDING, which is the ending the book no longer
+carries. So the reprint is no longer blocked by that file and is no longer
+supported by it either. It waits on `simulation/aosatt.py`, which does not
+exist, and NOT on another rulebook change.
 
 THE DRAFT KIT BELOW IS GONE, AND EVERYTHING AFTER THIS PARAGRAPH ABOUT IT
 IS HISTORY. Jon retired it on 2026-12-26 - "get rid of all the old stuff" -
@@ -205,10 +209,18 @@ and the ATTRITION FINALE took its place at the table. Deleted outright:
 generator, `tts/decks.py`, `tts/lua.lua` and every sheet under `images/`.
 What stands in their place is `generator/build_aosfinale.py` ->
 `AoSF_Assemblies` (8), `AoSF_CovertAssembly` (1), `AoSF_Missions` (8),
-`AoSF_Threats` (5, duplex) and `AoSF_Payload` (3), with
-`rules/aos_finale_attrition.html` -> `rules/AoS_Finale_Attrition.pdf` as the
-book and `Attrition Finale` on the AoS panel - `startAttritionFinale` - as
-the button. `rules/AoS_FINALE_ATTRITION_V2.md` is the design.
+`AoSF_Threats` (5, duplex) and `AoSF_Payload` (3), with `Start the Finale`
+on the AoS panel - `startAttritionFinale` - as the button.
+`rules/AoS_FINALE_ATTRITION_V2.md` is the design.
+  THE BOOK IS `rules/aos.html` ITSELF, SINCE 2026-12-27. It was
+`rules/aos_finale_attrition.html` -> `rules/AoS_Finale_Attrition.pdf`, a
+fifth Custom_PDF in the AoS bag under the key `AoSF`, for as long as this
+was a DRAFT ending beside the shipped stages one - and for that whole time
+the book filed under `AoS Rules` described an ending no button had started.
+Both files are deleted, `RULES_NICK` is four entries again, and
+`STATE.draft` / `DRAFT_BOOK` / `rulesLabel`'s AoSF arm are all gone with
+them. A second book is the right shape for a draft ending BESIDE a shipped
+one and the wrong shape for THE ending.
 
 AND `AoSF_Assemblies` IS THE GAME'S ASSEMBLY DECK SINCE 2026-12-27, not
 the finale's. Jon: "the one-sided assembly cards are the cards that should
@@ -236,27 +248,31 @@ so Tier III would have dealt the standard Sensor Array AND the Covert one.
 WeasyPrint. A table that is only read is free to be in any order; a table
 that is DEALT is a table of names.
 
-AND THE TWO DOUBLE-SIDED DECKS ARE PRINTED BUT IN NO BAG. `AoS_Assemblies`
-and `NRJ_AoS_CovertAssembly` left `tts/decks.py` - THAT MANIFEST IS WHAT
-FILLS THE BAG - and `generator/check_app_sync.py` exempts those two keys
-BY NAME from "is in tts/decks.py", in `OFF_THE_TABLE` beside
-`AoS_ElementMats`, with the reason attached. The exemption is narrow: they
-are still held to `CARD_MANIFEST`, still required in a print-and-play and
-still audited cell by cell.
-  THE PRINT HAS NOT CAUGHT UP, DELIBERATELY. `build_aos.py` still renders
-both sheets, `pack.py` still puts them in the AoS and NRJ booklets, and
-`rules/aos.html` still describes the double-sided cards and the stages
-ending that READS THEIR BACKS. That book and those cards are consistent
-with each other; what is out of step is the TABLE. Retiring the print is
-the same change as rewriting `aos.html`, and that change also has to answer
-what the ladder means - 66.3/49.8/38.2/24.3 was measured through the stages
-finale, and NOTHING MODELS THE ATTRITION ONE.
-  IT ALSO VOIDS A SETUP RULE NOBODY WILL NOTICE. `aos.html` says the
-unoffered Assemblies go back "without turning them over", because a back
-was a set of finale Targets. A single-sided card has nothing to protect, so
-at the table that clause now protects nothing - which is the POINT of the
-change (the effect is readable while you build) and not a side effect of
-it.
+AND THE TWO DOUBLE-SIDED DECKS ARE GONE FROM THE PRINT, 2026-12-27.
+`AoS_Assemblies` and `NRJ_AoS_CovertAssembly` left `tts/decks.py` on
+2026-12-26 - THAT MANIFEST IS WHAT FILLS THE BAG - and for one day
+`check_app_sync.py` exempted those two keys BY NAME from "is in
+tts/decks.py", in `OFF_THE_TABLE`, because the print had not caught up:
+`build_aos.py` still rendered both sheets, `pack.py` still put them in the
+AoS and NRJ booklets, and `rules/aos.html` still described the double-sided
+cards and the stages ending that READ THEIR BACKS.
+  THE WHOLE OF THAT IS NOW UNDONE IN ONE CHANGE, which is how it had to go:
+`build_aos.py` renders neither (the `assembly_front` / `assembly_back` calls
+are gone, `aos_faces.py` is KEPT beside the model), `pack.py` lists the five
+`AoSF_*` decks instead - four under AoS, the Covert under NRJ - the sheets
+are pruned from `images/`, `CARD_MANIFEST.txt` and `catalog.json` are
+rebuilt, `OFF_THE_TABLE` is back to `AoS_ElementMats` alone, and the AoS
+booklet is 16 pages. AoS counts 69 cards now, not 53.
+  WHAT IT DID NOT ANSWER IS THE LADDER. 66.3/49.8/38.2/24.3 was measured
+through the stages finale, which is now the ending NOTHING DESCRIBES, and
+NOTHING MODELS THE ATTRITION ONE. That is the open question the rewrite
+left behind, and it is bigger than the one it closed.
+  AND IT RETIRED A SETUP RULE. `aos.html` said the unoffered Assemblies go
+back "without turning them over", because a back was a set of finale
+Targets. A single-sided card has nothing to protect, so the clause is gone
+and setup step 4 says instead that each card shows its Build slots AND the
+finale effect it grants - which is the POINT of the change (the effect is
+readable while you build) and not a side effect of it.
 
 AND ROW3 IS ONE ROW OF FIVE SERVING TWO PHASES, SINCE THE SAME DAY. Jon
 asked for "5 slots for the threat cards" and a landscape space "to the left
@@ -319,12 +335,26 @@ pipe's exit code is `tail`'s, not the script's. It exits with the number of
 failures; run it with the pipe and you always see 0. Ten complaints for the
 AoSD decks, twelve for the AoSF ones, all three of a kind: a kit deck is in
 no `pack.GAMES`, in no `CARD_MANIFEST.txt`, and its backs were made by a
-script the `make_back` sweep never scanned. THE FIRST TWO ARE NOW A NAMED
+script the `make_back` sweep never scanned. THE FIRST TWO WERE A NAMED
 EXEMPTION - `KIT_PREFIXES` / `is_kit()`, exempt from the two REGISTRY
 questions and from nothing else, still audited cell by cell and still
 colour checked - and the third was fixed honestly by putting
 `build_aosfinale.py` in the scan. A check that is permanently red is a check
 nobody reads, which is how this one got to twelve.
+  `KIT_PREFIXES` IS `()` SINCE 2026-12-27. The decks stopped being a kit:
+they are in `pack.GAMES`, `CARD_MANIFEST.txt` and `catalog.json`, so the
+audit asks them the two registry questions like any other deck. The
+comment is kept with its history, because the history is the argument for
+ever naming an exemption - and an exemption that outlives its reason is
+how a deck ends up printed and unprintable.
+  AND `check_cards.py` STILL CANNOT SEE THEM, which is a real hole and is
+named in that file. It stubs `gen` and imports the four build scripts,
+which render ON IMPORT; `build_aosfinale.py` renders under
+`if __name__ == '__main__'`, so the loop collects nothing from it. Its
+faces get `build_aosfinale.verify()` (each card's words on its own page)
+and `audit_pnp.py` (cell by cell, backs colour checked); what nothing asks
+is `check_cards.py`'s own ink pass. Closing it means extracting that
+script's card-HTML construction into a function the loop can call.
 
 AND AoS HAS ONE FINALE BUTTON, SINCE 2026-12-27. It had two for three
 days - `Start the Finale` and `Attrition Finale` side by side - and Jon's
@@ -335,8 +365,13 @@ NOTHING AND IS KEPT: it is the stages ending, the one `rules/aos.html`
 describes and `simulation/aos.py` models, so it is the only AoS finale any
 measurement in this repository is about. `test_setup.py` calls it directly
 for that reason - an unreachable function with no test is one nobody can
-bring back. THE PRICE IS THAT THE TABLE NO LONGER PLAYS WHAT THE SHIPPED
-RULEBOOK SAYS, and that gap closes when `aos.html` is rewritten.
+bring back. THE PRICE WAS THAT THE TABLE DID NOT PLAY WHAT THE SHIPPED
+RULEBOOK SAID, and that gap closed on 2026-12-27 when `aos.html` was
+rewritten around the attrition finale. `startAdvanced` is still kept, and
+the reason is now only the second half: it is the ending
+`simulation/aos.py` models and the Program mixes were calibrated against,
+so it is the only AoS finale any measurement here is about. The book no
+longer describes it.
 
 AND NOTHING COMPARED TWO SETUPS' POSITIONS UNTIL THAT DAY EITHER. Every
 assertion about a deal asked what ONE call put where - right cards, right
@@ -727,10 +762,10 @@ reading them - which a track with a borrowed token could not do either way.
 `build_aosdraft.py` asserted `not aos.FINALE_THREAT_CHIP` at import, and
 its `_book_check` held the two sentences that decided what was in the box:
 "arrive in <b>one turn</b>" and "<b>3</b> showing". `build_aosfinale.py`
-carries the same idiom against `rules/aos_finale_attrition.html`, over six
-typed numbers and all eight mission texts, and it was proved SENSITIVE to
-each of them rather than assumed to be - move any one and the render
-refuses.
+carries the same idiom against `rules/aos.html` - it was the finale's own
+book until 2026-12-27 - over six typed numbers, all eight mission texts and
+all nine Assembly effects, and it was proved SENSITIVE to each of them
+rather than assumed to be: move any one and the render refuses.
 
 AND A PHRASE CHECK IS POSITIVE-ONLY, SO IT CANNOT SEE A LEFTOVER.
 `_book_check` asserts the book SAYS each sentence a dial owns; nothing
@@ -889,14 +924,20 @@ suite needs a rebuilt `NobulousSet.json`, which it refuses to run
 without. `Start the Draft Finale` is 22 glyphs in a bubble sized for 16,
 and it is the pair that goes first if either ever stops fitting.
 
-DO NOT ADD IT TO `pack.py`'s `GAMES` to get one booklet. That makes
-`check_app_sync.py` require each deck in `catalog.json`, `CARD_MANIFEST.txt`
-AND `tts/decks.py` - and `catalog.json` is written by `build_catalog.py`
-into `playtest/dist/`, the frozen lab. Tried on 2026-12-23: it fails with
-"every deck pack.py prints is a deck that exists" and the only way through
-is to unfreeze the lab. The kit merges its own booklet with pypdf instead.
-These decks join `pack.GAMES` in the same change that rewrites
-`rules/aos.html`, not before.
+THEY ARE IN `pack.py`'s `GAMES` SINCE 2026-12-27, and the price named here
+was paid rather than dodged. Being in `GAMES` makes `check_app_sync.py`
+require each deck in `catalog.json`, `CARD_MANIFEST.txt` AND `tts/decks.py`
+- and `catalog.json` is written by `build_catalog.py` into
+`playtest/dist/`, the frozen lab. Tried on 2026-12-23 it failed with "every
+deck pack.py prints is a deck that exists", so the kit merged its own
+booklet with pypdf instead and these decks were to join `pack.GAMES` in the
+same change that rewrote `rules/aos.html`. That is this change.
+  SO `build_catalog.py` WAS RUN AND THE FROZEN LAB'S CATALOG MOVED UNDER
+IT. That is the cost: `playtest/dist/catalog.json` now lists eleven AoS
+decks and no `AoS_Assemblies`, and the lab hardcodes sheet names, so expect
+its AoS deck viewer to be another casualty beside the NAP Time Slots one.
+The alternative was a booklet a player cannot print, which is worse. The
+kit's own `AoSF_Kit_PnP.pdf` merge is gone from `build_aosfinale.py`.
 
 AND A CARD CAN RENDER AND STILL BE WRONG. `render_deck` returns how many
 faces it built, and on 2026-12-23 that was 3 while two of the three cards

@@ -58,6 +58,22 @@ def collect():
     stub.render_duplex = _record_duplex
     stub.make_back = lambda *a, **k: None
     sys.modules['gen'] = stub
+    # THE FIVE AoSF_* DECKS ARE NOT IN THIS PASS, and as of 2026-12-27 that
+    # is a real hole rather than a deliberate exclusion. They were a draft
+    # kit's cards until rules/aos.html took the attrition finale; now they
+    # are the shipped AoS ending - in pack.GAMES, in CARD_MANIFEST.txt and
+    # in the booklets - and this file's flow and ink passes have never seen
+    # one. The reason is mechanical: these four scripts render ON IMPORT, so
+    # stubbing gen and importing them collects every deck, and
+    # build_aosfinale.py renders under `if __name__ == '__main__'` instead,
+    # which collects nothing.
+    #   WHAT DOES COVER THEM, so the hole is bounded and not blind:
+    # build_aosfinale.verify() renders each face, reads it back with
+    # pdftotext and asserts the card's own words reached its own page, which
+    # is the overflow question; audit_pnp.py reads the printed PDFs cell by
+    # cell and colour checks their backs. What nothing asks is this file's
+    # ink pass over the faces themselves. Closing it means extracting that
+    # script's card-HTML construction into a function this loop can call.
     for mod in ('build_bat', 'build_nap', 'build_aos', 'build_nrj'):
         __import__(mod)
 

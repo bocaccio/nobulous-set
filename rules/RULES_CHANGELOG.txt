@@ -1,3 +1,35 @@
+2026-12-27  AoS: the rulebook is the attrition finale's, and the
+            double-sided Assemblies leave the print
+  rules/aos.html described the stages ending - three built Assemblies turned
+  over as three stages of one Advanced Program - until today, and no button
+  had started that ending since 2026-12-26.  The attrition finale is in the
+  book now, as a chapter of it, the way BAT's and NAP's endings are.
+  WHAT MOVED IN THE BOOK: the Components list (the 8 Assemblies are
+  single-sided with the finale effect under the Build slots, and 8 Missions,
+  5 Threats and 3 Payload cards are new lines, so AoS counts 69 cards and not
+  53); the object of the game (complete every mission the difficulty demands,
+  and the third way to lose is the payload); setup step 4, which no longer
+  returns the unoffered Assemblies "without turning them over", because a
+  single-sided card has no back to protect; the Program Reward note, since an
+  Assembly is not a Program; and the whole finale section, which now carries
+  the turn, the two losses, the threat row, the payload stack, what a Program
+  is worth, the eight missions and the nine Assembly effects.
+  AND THE SECOND BOOK IS GONE.  rules/aos_finale_attrition.html and
+  AoS_Finale_Attrition.pdf are deleted, with the fifth Custom_PDF in the AoS
+  bag and the STATE.draft / DRAFT_BOOK plumbing that chose between two books.
+  A second book is the right shape for a draft ending beside a shipped one
+  and the wrong shape for the ending itself.
+  AND THE PRINT CAUGHT UP.  build_aos.py renders neither AoS_Assemblies nor
+  NRJ_AoS_CovertAssembly; the five AoSF_* decks are in pack.GAMES, in
+  CARD_MANIFEST.txt and in catalog.json, so the AoS booklet (16 pages) prints
+  what the table plays.  generator/aos_faces.py is kept beside the model.
+  WHAT THIS DOES NOT ANSWER: the ladder.  66.3 / 49.8 / 38.2 / 24.3 was
+  measured through the stages ending, which is now the ending nothing
+  describes, and nothing models the attrition one.  The three-element
+  reprint's gate ("not while aos.html still describes stages") has therefore
+  lifted without its argument arriving - aosship.py's 18 points were measured
+  through the same retired ending.
+
 2026-12-22  AoS: the technician spread is accepted, and the accepted state
             is now guarded
   ACCEPTED. A technician choice worth very nearly a whole difficulty step

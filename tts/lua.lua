@@ -34,21 +34,21 @@ STATE = { game = nil, difficulty = 'Standard', tier = 0,
           -- WHETHER THE LAST PART HAS BEEN STARTED. The finale button
           -- deals cards and shuffles decks, so it is a thing you do
           -- once; this is what takes it off the panel afterwards.
-          finale = false,
-          -- WHICH ENDING, once one has been started. finale says that
-          -- one has; this says it was the AoS draft kit's, which is a
-          -- different thing to the player because it has its own
-          -- rulebook. refreshPanel reloads the corner from this on
-          -- every bump, so without it the book would swap back to the
-          -- shipped AoS rules the first time any counter moved - the
-          -- feature would work once and then quietly undo itself.
           --
           -- FALSE AND NOT NIL, deliberately: a nil default is a key
           -- that does not EXIST, so restoreState's `pairs(STATE)` loop
           -- would never yield it and it would not survive a reload.
           -- That is exactly what happened to `game`, which needs a
           -- line of its own down there to this day.
-          draft = false,
+          finale = false,
+          -- `draft` SAT HERE UNTIL 2026-12-27, and it is worth saying
+          -- what it was for: which ENDING had been started, because the
+          -- attrition finale had a rulebook of its own and refreshPanel
+          -- reloads the corner from rulesWanted() on every bump, so
+          -- without a saved flag the book swapped back to the shipped
+          -- AoS rules the first time any counter moved. The finale is in
+          -- rules/aos.html now and AoS has one book, so there is nothing
+          -- left for the flag to choose between.
           -- What the dial face was last set to, the way chip is what
           -- the colour face was last set to.
           dial = 0 }
@@ -1010,10 +1010,12 @@ ASSIGN_SLOTS = 4
 -- rather than one that quietly stopped covering a deck.
 -- The five Attrition* decks are the AoS ATTRITION FINALE, and they are
 -- here for the Final Exams' reason and not the Wake-Up's: no SETUP deals
--- them, because the AoS button sets up the shipped stages game that
--- rules/aos.html describes and the Program mix is calibrated for, and
--- two finales' components on one table is two games. A FINALE BUTTON
--- DEALS THEM - startAttritionFinale. The AoSD draft kit's four decks
+-- them, because they belong to the part of the game you REACH rather than
+-- the one you set up. A FINALE BUTTON DEALS THEM -
+-- startAttritionFinale. rules/aos.html describes this ending as the AoS
+-- ending since 2026-12-27; what the Program mix is still calibrated
+-- against is the stages ending that aos.html no longer carries, which is
+-- the open question that rewrite left behind. The AoSD draft kit's four decks
 -- stood here until 2026-12-26 and were replaced wholesale.
 --
 -- THEY WERE HANDED OVER IN WORDS FOR ONE DAY once, which is how long it
@@ -2831,7 +2833,6 @@ function packUp(quiet)
     if not quiet then
       STATE.game = nil
       STATE.finale = false
-      STATE.draft = false
       resetCounters()
       refreshPanel()
     end
@@ -2849,7 +2850,6 @@ function setupBAT()
   packUp(true)
   STATE.game = 'BAT'
   STATE.finale = false
-  STATE.draft = false
   local spec, rounds = BAT_DIFF[STATE.difficulty][1],
                        BAT_DIFF[STATE.difficulty][2]
   local PROTO_HP = BAT_PROTO_HP
@@ -3117,7 +3117,6 @@ function setupNAP()
   packUp(true)
   STATE.game = 'NAP'
   STATE.finale = false
-  STATE.draft = false
   local goal, sb = NAP_DIFF[STATE.difficulty][1], NAP_DIFF[STATE.difficulty][2]
   -- TIER I IS ONE FOR ONE: three Following Setbacks in, three base ones
   -- out, so the deck still holds the number the difficulty asks for. The
@@ -3244,7 +3243,6 @@ function setupAoS()
   packUp(true)
   STATE.game = 'AoS'
   STATE.finale = false
-  STATE.draft = false
   local mix = AOS_MIX[STATE.difficulty]
   local prog, lim
 
@@ -3430,9 +3428,10 @@ function setupAoS()
   -- finale Targets a player must not have seen. THE CARDS ARE SINGLE-SIDED
   -- SINCE 2026-12-27 - AoSF_Assemblies under this label now - so there is
   -- nothing on a back to protect, and what each card does in the finale is
-  -- printed on the face you build onto. rules/aos.html still describes the
-  -- double-sided cards and the stages ending that reads their backs; the
-  -- print still makes them. This table does not deal them.
+  -- printed on the face you build onto. rules/aos.html describes those
+  -- single-sided cards and this ending as of 2026-12-27, and the print
+  -- stopped making the double-sided ones the same day, so the three owners
+  -- finally say one thing.
   -- It was six from 2026-11-24, bought against a setup gate the
   -- flat fronts of 2026-12-09 had already closed - simulation/aos.py's
   -- OFFER_SIZE carries the sweep and check_app_sync.py holds the two
@@ -3725,7 +3724,6 @@ function setupImposter()
   packUp(true)
   STATE.game = 'IMP'
   STATE.finale = false
-  STATE.draft = false
   local t = IMP_TIRED[STATE.difficulty]
   local ex
 
@@ -4895,11 +4893,10 @@ function startAdvanced()
 end
 
 -- -------------------------------------------- AoS, the attrition finale
--- THE ATTRITION FINALE, DEALT. The one button in this mod that sets up
--- something rules/aos.html does not describe: five AoSF_* decks the
--- shipped game has no counterpart for.
--- rules/aos_finale_attrition.html is the book to play from,
--- rules/AoS_FINALE_ATTRITION_V2.md is the design, and
+-- THE ATTRITION FINALE, DEALT. It was the one button in this mod that set
+-- up something rules/aos.html did not describe; since 2026-12-27 that book
+-- IS its book, which is what the rewrite was for.
+-- rules/AoS_FINALE_ATTRITION_V2.md is the design and
 -- generator/build_aosfinale.py renders the cards.
 --
 -- IT REPLACED startDraftFinale ON 2026-12-26, Jon's call: "get rid of
@@ -5003,7 +5000,7 @@ function startAttritionFinale()
   -- which three Assemblies are built or which Programs sit on which; a
   -- trade it cannot perform is a trade that should not need performing.
   step(function()
-    say('THE ATTRITION FINALE -- not the ending in rules/aos.html. What' ..
+    say('THE FINALE, as rules/aos.html describes it. What' ..
         ' is left of the Program deck and both piles are back in the' ..
         ' box, AND SO ARE THE FOUR ELEMENT MATS: nothing in this finale' ..
         ' funds a Program, and the threat row needs their row. If you' ..
@@ -5040,9 +5037,10 @@ function startAttritionFinale()
         ' an advance finds no Payload card to discard, or if Health' ..
         ' reaches 0 -- a failed mission costs 1. AN EMPTY POOL IS NOT A' ..
         ' LOSS: you may commit nothing and simply pass the turn.' ..
-        '\n\nThis is a draft and NOTHING IN IT HAS BEEN MEASURED -- no' ..
-        ' model carries this finale at all. rules/AoS_FINALE_ATTRITION_V2.md' ..
-        ' says what is open; REC is the number that decides everything.')
+        '\n\nNOTHING IN THIS FINALE HAS BEEN MEASURED -- no model' ..
+        ' carries it at all, so the four difficulties are typed rather' ..
+        ' than placed. rules/AoS_FINALE_ATTRITION_V2.md says what is' ..
+        ' open; REC is the number that decides everything.')
   end)
   run()
 end
@@ -5065,13 +5063,17 @@ FINALE = {
   -- stuff" meant for the panel as well as for the cards.
   --
   -- startAdvanced IS NOW REACHED BY NOTHING, and is kept anyway. It is
-  -- the stages finale: the ending rules/aos.html still describes, the
-  -- one simulation/aos.py models, and the one the Program mixes were
-  -- calibrated against. Deleting it would throw away the only ending in
-  -- this repository that any measurement is about. THE PRICE OF KEEPING
-  -- THE BUTTON OFF is that the table no longer plays what the shipped
-  -- rulebook says it plays; that gap closes when aos.html is rewritten,
-  -- and not before.
+  -- the stages finale: the one simulation/aos.py models and the one the
+  -- Program mixes were calibrated against. Deleting it would throw away
+  -- the only ending in this repository that any measurement is about.
+  --
+  -- THE GAP IT USED TO NAME IS CLOSED AND A WORSE ONE IS OPEN. Until
+  -- 2026-12-27 the price of keeping this button off was that the table
+  -- did not play what the shipped rulebook said; aos.html describes the
+  -- attrition finale now, so the table and the book agree. What no
+  -- longer agrees is the LADDER: 66.3 / 49.8 / 38.2 / 24.3 was measured
+  -- through the stages ending, which is now the ending nothing
+  -- describes, and nothing models the one every game ends in.
   AoS = {'Start the Finale', startAttritionFinale, {0.48, 0.13, 0.21}},
 }
 
@@ -5083,13 +5085,11 @@ function btnFinale()
   local f = FINALE[STATE.game]
   if not f or STATE.finale then return end
   STATE.finale = true
-  -- BEFORE refreshPanel, which reloads the corner from rulesWanted() on
-  -- EVERY call. The flag is no longer "which of two buttons was
-  -- pressed" but simply "this game's finale has a book of its own",
-  -- which AoS's does and the other two do not. DRAFT_BOOK is declared
-  -- further down the file; Lua resolves a global when the line RUNS, so
-  -- the order does not matter here and would matter in a local.
-  STATE.draft = (DRAFT_BOOK[STATE.game] ~= nil)
+  -- NO BOOK IS CHOSEN HERE ANY MORE. This line used to set STATE.draft,
+  -- because AoS's finale had a rulebook of its own and refreshPanel
+  -- reloads the corner from rulesWanted() on EVERY call - so a
+  -- difficulty click would otherwise have swapped the book back. Every
+  -- game has exactly one book again.
   refreshPanel()
   f[2]()
 end
@@ -5646,18 +5646,17 @@ function dialMinus() dialSet((STATE.dial or 0) - 1) end
 -- the rules to go away.
 RULES_OBJ = nil
 
--- A GAME CAN HAVE A SECOND BOOK. RULES_NICK is keyed by BOOK and not by
--- game - IMP has always been a book rather than a fifth game - and AoSD
--- is the AoS finale draft kit's, added 2026-12-24. This maps the game to
--- the book its DRAFT ending reads.
-DRAFT_BOOK = { AoS = 'AoSF' }
-
--- Which book the corner ought to be showing: the game's own, unless an
--- ending with a book of its own has been started.
+-- Which book the corner ought to be showing. RULES_NICK is keyed by BOOK
+-- and not by game - IMP has always been a book rather than a fifth game -
+-- so this is not the identity it looks like.
+--
+-- IT BRANCHED UNTIL 2026-12-27, on STATE.draft and a DRAFT_BOOK table that
+-- mapped AoS to the attrition finale's own rulebook. That book is folded
+-- into rules/aos.html now and AoS ships one, so every game's book is its
+-- own again. The function is kept rather than inlined because a second
+-- book is a thing this set has had twice and may have again, and the two
+-- call sites should not have to learn the difference.
 function rulesWanted()
-  if STATE.draft and DRAFT_BOOK[STATE.game] then
-    return DRAFT_BOOK[STATE.game]
-  end
   return STATE.game
 end
 
@@ -5671,7 +5670,6 @@ function rulesLabel()
   local g = STATE.rules
   if not g then return 'Rules: BAT' end
   if g == 'IMP' then return 'Rules: NRJ' end
-  if g == 'AoSF' then return 'Rules: AoS attrition' end
   return 'Rules: ' .. g
 end
 

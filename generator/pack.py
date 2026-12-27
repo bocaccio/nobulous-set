@@ -61,9 +61,19 @@ GAMES = {
         ('AoS_Specialized', 'Specialized Programs'),
         ('AoS_Unstable', 'Unstable Programs'),
         ('AoS_Volatile', 'Volatile Programs'),
-        ('AoS_Assemblies', 'Assemblies (design / Advanced Program)'),
+        # THE ASSEMBLIES ARE SINGLE-SIDED AND THE FINALE IS IN THE BOOKLET,
+        # 2026-12-27. AoS_Assemblies - design front, finale stage back - left
+        # the print with the ending that read those backs; rules/aos.html
+        # describes the attrition finale now, so what a player prints is
+        # build_aosfinale.py's four decks. They were exempt from this list
+        # while they were a draft kit with its own merged booklet, which is
+        # exactly how a deck ends up printed and unprintable.
+        ('AoSF_Assemblies', 'Assemblies'),
         ('AoS_Technicians', 'Technicians (2 per card)'),
         ('AoS_ElementMats', 'Element mats'),
+        ('AoSF_Missions', 'Missions'),
+        ('AoSF_Threats', 'Threats (Approaching / Imminent)'),
+        ('AoSF_Payload', 'Payload stack'),
     ],
     'NRJ': [
         ('NRJ_BAT_Protocols', 'Experimental Protocols'),
@@ -75,7 +85,11 @@ GAMES = {
         ('NRJ_AoS_Interference', 'Nobulous Interference'),
         ('NRJ_AoS_CorruptedLimitations', 'Corrupted Limitations'),
         ('NRJ_AoS_BackdoorRoutines', 'Backdoor Routines'),
-        ('NRJ_AoS_CovertAssembly', 'Covert Sensor Array (Tier III Assembly)'),
+        # Single-sided since 2026-12-27, with the rest of the Assemblies.
+        # Still filed under NRJ, because it is offered only in a Tier III
+        # setup - the deck name says AoSF because build_aosfinale.py renders
+        # it, and this list is what decides which booklet it prints in.
+        ('AoSF_CovertAssembly', 'Covert Sensor Array (Tier III Assembly)'),
         ('NRJ_ImposterScenarios', 'Exhibits'),
         ('NRJ_Imposters', 'Imposters (A / B)'),
     ],

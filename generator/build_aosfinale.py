@@ -56,8 +56,14 @@ THREAT_ACCENT = '#7a3838'
 CALM_ACCENT = '#6b6257'
 TRACK_ACCENT = '#2f5966'
 
+# THE BOOK IS THE AoS RULEBOOK ITSELF, since 2026-12-27. This finale had
+# its own book - rules/aos_finale_attrition.html - for as long as it was a
+# draft ending beside the shipped one, and that is exactly how long AoS
+# shipped two rulebooks that disagreed: the one in the AoS box described the
+# stages ending the table had stopped playing. Folding it in retires the
+# second book, so the game has one, as BAT and NAP do.
 _BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                     os.pardir, 'rules', 'aos_finale_attrition.html')
+                     os.pardir, 'rules', 'aos.html')
 
 # ---- the numbers, owned by rules/AoS_FINALE_ATTRITION_V2.md ---------------
 #
@@ -412,7 +418,7 @@ def verify(label, faces, size, required, css):
 
 
 def _book_check():
-    """Hold rules/aos_finale_attrition.html to this file's card table.
+    """Hold rules/aos.html to this file's card table.
 
     THE BOOK AND THE CARDS ARE TWO OWNERS and nothing else compares them:
     no model carries this finale, so there is no third opinion to appeal
@@ -485,7 +491,7 @@ def _book_check():
     for dead in _RETIRED:
         if dead.lower() in flat.lower():
             bad.append('the book still says %r, which this kit retired' % dead)
-    assert not bad, 'rules/aos_finale_attrition.html:\n  ' + '\n  '.join(bad)
+    assert not bad, 'rules/aos.html:\n  ' + '\n  '.join(bad)
     print('Rulebook agrees with the cards: %d missions, %d numbers, 9 distinct effects'
           % (len(MISSIONS), 6))
 
@@ -558,28 +564,15 @@ if __name__ == '__main__':
 
     # ---------------------------------------------------------------- pack
     #
-    # ONE BOOKLET, BUILT HERE AND NOT BY pack.py. Adding AoSF to pack.GAMES
-    # makes check_app_sync.py require each deck in catalog.json,
-    # CARD_MANIFEST.txt AND tts/decks.py - and catalog.json is written by
-    # build_catalog.py into playtest/dist/, which AGENTS.md freezes. Tried
-    # with the kit on 2026-12-23: it fails with "every deck pack.py prints
-    # is a deck that exists" and the only way through is to unfreeze the
-    # lab. These decks join pack.GAMES in the same change that rewrites
-    # rules/aos.html - not before.
-    _parts = ['AoSF_Assemblies', 'AoSF_CovertAssembly', 'AoSF_Missions',
-              'AoSF_Threats', 'AoSF_Payload']
-    try:
-        from pypdf import PdfWriter
-    except ImportError:
-        print('Kit booklet SKIPPED (pypdf not installed); print the five '
-              'per-deck _PnP.pdf files instead')
-    else:
-        w = PdfWriter()
-        for stem in _parts:
-            src = os.path.join(OUT, '%s_PnP.pdf' % stem)
-            assert os.path.exists(src), 'no PnP for %s' % stem
-            w.append(src)
-        dst = os.path.join(OUT, 'AoSF_Kit_PnP.pdf')
-        with open(dst, 'wb') as fh:
-            w.write(fh)
-        print('Kit booklet', len(w.pages), 'pages ->', dst)
+    # NO BOOKLET IS MERGED HERE ANY MORE, since 2026-12-27. These five decks
+    # are in pack.GAMES now - four under AoS and the Covert under NRJ - so
+    # pack.py prints them into the booklets a player actually prints, and a
+    # second AoSF_Kit_PnP.pdf beside them would be the same cards twice.
+    #
+    # THAT MOVE HAD A PRICE AND IT WAS PAID RATHER THAN DODGED. Being in
+    # pack.GAMES makes check_app_sync.py require each deck in catalog.json,
+    # CARD_MANIFEST.txt and tts/decks.py; catalog.json is written into
+    # playtest/dist/, which AGENTS.md freezes, so build_catalog.py had to be
+    # run again and the frozen lab's AoS deck list moved under it. The kit
+    # merged its own booklet for exactly as long as it was a draft, and that
+    # is how a deck ends up printed, audited and still unprintable.

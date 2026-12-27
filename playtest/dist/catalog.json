@@ -913,7 +913,7 @@
    },
    {
     "title": "Assemblies",
-    "sheet": "AoS_Assemblies_TTS.png",
+    "sheet": "AoSF_Assemblies_TTS.png",
     "cols": 8,
     "rows": 1,
     "landscape": false,
@@ -926,48 +926,40 @@
     "cards": [
      {
       "name": "Drive Train",
-      "kind": "Assembly · design side",
-      "backName": "Rapid Approach"
+      "kind": "Assembly · design and finale effect"
      },
      {
       "name": "Control Array",
-      "kind": "Assembly · design side",
-      "backName": "Correct a Heading"
+      "kind": "Assembly · design and finale effect"
      },
      {
       "name": "Balance Gyro",
-      "kind": "Assembly · design side",
-      "backName": "Recover from a Stumble"
+      "kind": "Assembly · design and finale effect"
      },
      {
       "name": "Sensor Array",
-      "kind": "Assembly · design side",
-      "backName": "Unobserved Entry"
+      "kind": "Assembly · design and finale effect"
      },
      {
       "name": "Load Frame",
-      "kind": "Assembly · design side",
-      "backName": "Carry a Moving Load"
+      "kind": "Assembly · design and finale effect"
      },
      {
       "name": "Power Regulator",
-      "kind": "Assembly · design side",
-      "backName": "Sustain Peak Output"
+      "kind": "Assembly · design and finale effect"
      },
      {
       "name": "Articulated Arm",
-      "kind": "Assembly · design side",
-      "backName": "Place a Fragile Load"
+      "kind": "Assembly · design and finale effect"
      },
      {
       "name": "Traction Module",
-      "kind": "Assembly · design side",
-      "backName": "Cross Broken Ground"
+      "kind": "Assembly · design and finale effect"
      }
     ],
-    "back": "AoS_Assemblies_TTS_back.png",
-    "backIsSheet": true,
-    "backLabel": "Advanced Program · finale stage"
+    "back": "CardBack_AoSF_Assembly.png",
+    "backIsSheet": false,
+    "backLabel": "Card back"
    },
    {
     "title": "Limitations",
@@ -1075,6 +1067,129 @@
      }
     ],
     "back": "CardBack_AoS_ElementMat.png",
+    "backIsSheet": false,
+    "backLabel": "Card back"
+   },
+   {
+    "title": "Missions",
+    "sheet": "AoSF_Missions_TTS.png",
+    "cols": 8,
+    "rows": 1,
+    "landscape": false,
+    "cell": [
+     750,
+     1050
+    ],
+    "gutter": 24,
+    "hdr": "aos",
+    "cards": [
+     {
+      "name": "Dead Weight",
+      "kind": "Mission card"
+     },
+     {
+      "name": "Sealed Corridor",
+      "kind": "Mission card"
+     },
+     {
+      "name": "The Long Haul",
+      "kind": "Mission card"
+     },
+     {
+      "name": "Precision Extraction",
+      "kind": "Mission card"
+     },
+     {
+      "name": "Service Tunnel",
+      "kind": "Mission card"
+     },
+     {
+      "name": "Hard Shoulder",
+      "kind": "Mission card"
+     },
+     {
+      "name": "Open Ground",
+      "kind": "Mission card"
+     },
+     {
+      "name": "Point of No Return",
+      "kind": "Mission card"
+     }
+    ],
+    "back": "CardBack_AoSF_Mission.png",
+    "backIsSheet": false,
+    "backLabel": "Card back"
+   },
+   {
+    "title": "Threats",
+    "sheet": "AoSF_Threats_TTS.png",
+    "cols": 5,
+    "rows": 1,
+    "landscape": false,
+    "cell": [
+     750,
+     1050
+    ],
+    "gutter": 24,
+    "hdr": "aos",
+    "cards": [
+     {
+      "name": "Threat 1",
+      "kind": "Threat · Approaching",
+      "backName": "Threat 1 · Imminent"
+     },
+     {
+      "name": "Threat 2",
+      "kind": "Threat · Approaching",
+      "backName": "Threat 2 · Imminent"
+     },
+     {
+      "name": "Threat 3",
+      "kind": "Threat · Approaching",
+      "backName": "Threat 3 · Imminent"
+     },
+     {
+      "name": "Threat 4",
+      "kind": "Threat · Approaching",
+      "backName": "Threat 4 · Imminent"
+     },
+     {
+      "name": "Threat 5",
+      "kind": "Threat · Approaching",
+      "backName": "Threat 5 · Imminent"
+     }
+    ],
+    "back": "AoSF_Threats_TTS_back.png",
+    "backIsSheet": true,
+    "backLabel": "Threat · Imminent"
+   },
+   {
+    "title": "Payload",
+    "sheet": "AoSF_Payload_TTS.png",
+    "cols": 3,
+    "rows": 1,
+    "landscape": true,
+    "cell": [
+     1050,
+     750
+    ],
+    "gutter": 24,
+    "hdr": "aos",
+    "cards": [
+     {
+      "name": "Payload 3",
+      "kind": "Payload card"
+     },
+     {
+      "name": "Payload 2",
+      "kind": "Payload card"
+     },
+     {
+      "name": "Payload 1",
+      "kind": "Payload card"
+     }
+    ],
+    "back": "CardBack_AoSF_Track.png",
     "backIsSheet": false,
     "backLabel": "Card back"
    }
@@ -1447,7 +1562,7 @@
    },
    {
     "title": "AoS Covert Sensor Array",
-    "sheet": "NRJ_AoS_CovertAssembly_TTS.png",
+    "sheet": "AoSF_CovertAssembly_TTS.png",
     "cols": 1,
     "rows": 1,
     "landscape": false,
@@ -1460,13 +1575,12 @@
     "cards": [
      {
       "name": "Covert Sensor Array",
-      "kind": "Assembly · design side",
-      "backName": "Erase the Audit Trail"
+      "kind": "Assembly · design and finale effect"
      }
     ],
-    "back": "NRJ_AoS_CovertAssembly_TTS_back.png",
-    "backIsSheet": true,
-    "backLabel": "Advanced Program · finale stage"
+    "back": "CardBack_AoSF_Assembly.png",
+    "backIsSheet": false,
+    "backLabel": "Card back"
    },
    {
     "title": "Imposter Scenarios",

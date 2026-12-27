@@ -2,9 +2,11 @@ from gen import render_deck, render_duplex, make_back, elements, hdr_fit, title_
 
 # The shape of the cards being built, for header measurement.
 CARD_SIZE = PORTRAIT
-from aos import (ROUTINE, SPECIALIZED, UNSTABLE, VOLATILE, ASSEMBLIES,
-                 ASSEMBLY_FLAVOR, COVERT, REQ_MAP, FLAVOR, LIMITATIONS)
-from aos_faces import ASSEMBLY_CSS, assembly_back, assembly_front
+# ASSEMBLIES, ASSEMBLY_FLAVOR and COVERT came out with the duplex Assembly
+# decks below; generator/aos.py still owns all three, because the model and
+# check_app_sync.py read them.
+from aos import (ROUTINE, SPECIALIZED, UNSTABLE, VOLATILE,
+                 REQ_MAP, FLAVOR, LIMITATIONS)
 
 REWARD = {'hp1': 'Gain 1 HP',
           'rec3': 'Recover 3 exhausted dice',
@@ -106,35 +108,31 @@ make_back('CardBack_AoS_Limitation', 'AoS', 'Limitation', ACCENT['AoS'])
 make_back('CardBack_AoS_ElementMat', 'AoS', 'Element mat', '#555555', PORTRAIT)
 print("card backs done")
 
-# THE EIGHT ASSEMBLIES, replacing the eight standalone Advanced Programs.
-# Front is the design filled during the game, back is the finale stage it
-# becomes - two different jobs on one piece of card, which is why the faces
-# share nothing but the accent colour. The ninth, the Covert Sensor Array, is
-# printed in NRJ's print-and-play because it is offered only in a Tier III
-# setup; build_nrj.py builds it from these same two functions.
-ACC = DECK_ACCENT['Advanced']
-fronts = [assembly_front(n, rec, els, ASSEMBLY_FLAVOR[n][0], C, ACC)
-          for n, rec, _, els in ASSEMBLIES]
-backs = [assembly_back(bn, els, ASSEMBLY_FLAVOR[n][1], C, ACC)
-         for n, _, bn, els in ASSEMBLIES]
-print('Assemblies', render_duplex('AoS_Assemblies', fronts, backs, 'AoS', PORTRAIT,
-                                  BIG + ASSEMBLY_CSS), 'two-sided')
-
-# THE NINTH ASSEMBLY SHIPS IN NRJ'S PRINT-AND-PLAY but is built here, in AoS's
-# own stylesheet and header style, so all nine are one card format. That is not
-# tidiness: the design's Advanced colors line is what a player reads to
-# plan a build, and a ninth card that presented it differently would be a
-# different promise. It carries no NRJ tag for the same reason.
+# THE DOUBLE-SIDED ASSEMBLIES ARE NOT PRINTED ANY MORE, since 2026-12-27.
 #
-# The deck NAME is what files it: pack.py lists NRJ_* under NRJ, so this lands
-# in the NRJ booklet and the NRJ box beside the Backdoor Routines, which are
-# also AoS cards printed by the campaign.
-_cn, _crec, _cbn, _cels = COVERT
-print('Covert Sensor Array',
-      render_duplex('NRJ_AoS_CovertAssembly',
-                    [assembly_front(_cn, _crec, _cels, ASSEMBLY_FLAVOR[_cn][0], C, ACC)],
-                    [assembly_back(_cbn, _cels, ASSEMBLY_FLAVOR[_cn][1], C, ACC)],
-                    'AoS', PORTRAIT, BIG + ASSEMBLY_CSS), 'two-sided')
+# This file rendered two decks here - AoS_Assemblies, eight cards with the
+# design on the front and the finale stage it became on the back, and
+# NRJ_AoS_CovertAssembly, the ninth - from aos_faces.assembly_front and
+# aos_faces.assembly_back. Both are gone from the print, because the ending
+# that READ THOSE BACKS is gone from rules/aos.html: the AoS finale is the
+# attrition finale now, and the cards the game is played with are
+# build_aosfinale.py's AoSF_Assemblies and AoSF_CovertAssembly - single-sided,
+# the shipped Build slots on the face with the finale effect under them.
+#
+# THE CARDS LEFT THE TABLE FIRST AND THE PRINT FOLLOWED A DAY LATER, which
+# is why check_app_sync.py's OFF_THE_TABLE named these two keys by hand in
+# between: printed, audited, in a booklet, and in no bag. That exemption is
+# gone with them.
+#
+# aos_faces.py IS KEPT, and that is deliberate rather than an oversight.
+# simulation/aos.py still models the stages finale and it is the only AoS
+# ending any measurement in this repository is about - the published ladder
+# was measured through it - so the faces that ending resolves stay beside
+# the model, in the same spirit as tts/lua.lua keeping startAdvanced. What
+# is NOT kept is a second set of Assembly cards in a player's hands.
+#
+# DECK_ACCENT['Advanced'] is still read: build_aosfinale.py copies its value
+# with that name in a comment, because this module renders on import.
 
 LIM_FTR = ('Reveal before committing required-color dice. '
            'Withheld dice cannot be used in this Program.')

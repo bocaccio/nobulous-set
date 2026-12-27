@@ -589,6 +589,11 @@ check("...and simulation/aosbuild.py sweeps the offer the game deals",
 # 6" for three weeks while the Covert card was one of six; it would have
 # gone on saying so.
 _aoshtml = text("rules/aos.html")
+# AND A COLLAPSED COPY, because a phrase that spans a line break is a check
+# that fails when somebody re-flows a paragraph - see AGENTS.md on
+# build_aosfinale.py's _book_check, which learned this the same way. Use
+# _aosflat for any phrase long enough to wrap.
+_aosflat = " ".join(_aoshtml.split())
 check("...and rules/aos.html prints the offer and the floor",
       "reveal <b>%d</b> of them" % _offer in _aoshtml
       and "Return the other %d to the box" % (len(ga["ASSEMBLIES"]) - _offer)
@@ -632,12 +637,40 @@ check("the model scores the finale on two failed elements across all of it",
       and sa["ROUNDS"] == 3,
       "allowed %r build %r rounds %r"
       % (sa.get("FINALE_ALLOWED"), sa.get("BUILD_TARGET"), sa.get("ROUNDS")))
-check("...and rules/aos.html prints it that way round",
-      "At most two</b>, and <b>at least 1" in _aoshtml
-      and "The <b>third</b> <b>loses the game outright</b>." in _aoshtml)
-check("...and the Assembly card's own footer says the same",
+# AND THE BOOK NO LONGER PRINTS IT, which is the 2026-12-27 rewrite and
+# not drift. rules/aos.html described the stages ending - the one those
+# three dials score - until the attrition finale was folded into it; the
+# model still carries the stages ending because it is the only AoS ending
+# any measurement in this repository is about, so the dials above are
+# checked against the MODEL alone from here on. What the book has to print
+# is the ending the table plays, which is the next check.
+check("...and rules/aos.html prints the ending the table actually plays",
+      "<b>Complete every mission the difficulty demands and you have won.</b>"
+          in _aosflat
+      and "<b>an empty pool is <b>not</b> a loss</b>" in _aosflat
+      and "At most two</b>, and <b>at least 1" not in _aosflat,
+      "the book still scores the finale on failed elements")
+# THE STAGES ENDING SURVIVES BESIDE THE MODEL AND NOWHERE ELSE. Its card
+# faces are still in generator/aos_faces.py - deliberately, in the same
+# spirit as tts/lua.lua keeping startAdvanced - and build_aos.py stopped
+# RENDERING them the day aos.html stopped describing them. Both halves are
+# asserted, because keeping the faces is only defensible while nothing
+# prints a second set of Assembly cards.
+check("...and the stages ending survives beside the model, not in the print",
       "A 3rd failed element across the finale loses the game."
-      in text("generator/aos_faces.py"))
+      in text("generator/aos_faces.py")
+      and "render_duplex('AoS_Assemblies'" not in text("generator/build_aos.py")
+      # THE CALL AND NOT THE NAME: the comment that replaced these two
+      # decks says what aos_faces.assembly_back was for, which is the
+      # point of leaving it there.
+      and 'assembly_back(' not in text("generator/build_aos.py")
+      # AND THE SHEETS ARE ACTUALLY GONE, which is the only half a reader
+      # of the generator cannot verify: deploy.py --prune removes output a
+      # deck that stopped rendering left behind, and AGENTS.md records
+      # that it CANNOT do so for a deck still sitting in generator/out/.
+      and not any(os.path.exists(os.path.join(ROOT, "images", _f))
+                  for _f in ("AoS_Assemblies_TTS.png",
+                             "NRJ_AoS_CovertAssembly_TTS.png")))
 
 # AND THE SECOND FAILED ELEMENT IS NOT FREE. The three stages are one
 # Program, so the second failed element anywhere in the finale is that
@@ -651,13 +684,23 @@ check("the model charges the finale's second failed element 1 Health",
       sa.get("FINALE_CAT_COSTS_HP") is True
       and "FINALE_CAT_COSTS_HP and not self._finale_cat" in _asrc_f,
       "dial %r" % (sa.get("FINALE_CAT_COSTS_HP"),))
-check("...and rules/aos.html prints that cost",
-      "costs 1 Health</b> &mdash; once" in _aoshtml)
+# THE BOOK'S HALF OF THIS WENT WITH THE STAGES ENDING on 2026-12-27. It
+# asserted the sentence "costs 1 Health - once", which only means anything
+# where the finale is one Program in three stages. The dial above is still
+# the model's and still checked.
 
 # THE OLD ENDGAME IS GONE EVERYWHERE, which is the check that would have
 # caught a book still telling a player to face three Advanced Programs.
 _ghosts = [w for w in ("Advanced Programming", "AoS_Advanced")
            if w in _aoshtml or w in text("playtest/dist/app.js")]
+# AND THE STAGES VOCABULARY, in rules/aos.html only. The frozen lab still
+# plays that ending and still says so, which is what freezing means; the
+# shipped book must not, and a positive check on the new wording cannot see
+# the old wording left beside it - the leftover lesson, in the one file
+# where it is cheap to ask.
+_ghosts += [w for w in ("three stages", "Advanced Program", "design side up",
+                        "double&#8209;sided, the <b>design</b>")
+            if w in _aoshtml]
 
 
 # Required-colour dots. simulation/aos.py's PROGRAM_REQS is GENERATED from
@@ -772,12 +815,20 @@ check("no bare win-rate claim is left in rules/aos.html",
 # across three stages, so a stage you fail twice does lose the game. The
 # old danger was a book that read as "succeed at all three" when surviving
 # was enough; the new one is a book that still says surviving is enough.
-check("rules/aos.html scores the finale on failed elements, not survival",
-      "At most two</b>, and <b>at least 1" in _aoshtml
-      and "loses the game outright</b>" in _aoshtml
+# AND THEN IT STOPPED BEING SCORED ON THEM AT ALL, 2026-12-27. The book
+# describes the attrition finale now: the win condition is completing every
+# mission the difficulty demands, and the two losses are the payload and
+# Health. Both retired wordings are still refused - "succeed at all three"
+# and "surviving is enough" were the two ways the stages ending could be
+# told wrong - because a book that reacquired either would be describing an
+# ending nothing in the AoS bag can set up.
+check("rules/aos.html scores the finale on the missions, not the stages",
+      "Complete every mission the\ndifficulty demands" in _arules
+      and "running out of dice is not one of them" in _arules
       and "Work through all three with Health remaining" not in _arules
-      and "still counts as faced" not in _arules)
-check("simulation/aos.py scores it the same way",
+      and "still counts as faced" not in _arules
+      and "failed elements across" not in _arules)
+check("simulation/aos.py still scores the STAGES ending the same way",
       "self.finale_failed > FINALE_ALLOWED" in _asrc
       and "return self.hp > 0 and self.finale_failed <= FINALE_ALLOWED" in _asrc)
 # THE DEADLINE IS THE OTHER HALF, and it is the half the measurement says
@@ -785,8 +836,8 @@ check("simulation/aos.py scores it the same way",
 # three without three Assemblies built. A book that forgets to print it
 # leaves a player with no reason to hurry.
 check("rules/aos.html prints the three-round deadline",
-      "three rounds</b> to <b>build three Assemblies" in _aoshtml
-      and "without three Assemblies built" in _aoshtml)
+      "three rounds</b> to <b>build three Assemblies" in _aosflat
+      and "without three Assemblies\nbuilt</b>".replace("\n", " ") in _aosflat)
 # AND THE SIZE OF AN ASSEMBLY, which the book states once and the cards
 # print nine times. A book still saying "a row of Build slots" would be
 # true and useless; one saying two is the promise the flat fronts make.
@@ -816,10 +867,17 @@ check("rules/aos.html prints both halves of the failure price",
       and "never above 6" in _aflat
       and "without a Catastrophic Failure" in _aflat)
 
-# THE ATTRITION FINALE HAS A RULEBOOK, and its mission table is the second
-# copy of eight sentences. generator/build_aosfinale.py holds the cards and
-# rules/aos_finale_attrition.html prints them again as a table, because a
-# player reading the rules wants to see the deck without dealing it.
+# THE ATTRITION FINALE IS IN THE AoS RULEBOOK, and its mission table is the
+# second copy of eight sentences. generator/build_aosfinale.py holds the
+# cards and rules/aos.html prints them again as a table, because a player
+# reading the rules wants to see the deck without dealing it.
+#
+# IT HAD A BOOK OF ITS OWN FOR ONE DAY and that was one day too many: while
+# rules/aos_finale_attrition.html existed, the book in the AoS bag under
+# 'AoS Rules' described the stages ending no button had started since
+# 2026-12-26, so AoS shipped two rulebooks that disagreed about how it ends.
+# A second book is the right shape for a draft ending BESIDE a shipped one
+# and the wrong shape for THE ending.
 #
 # TWO OWNERS AND NO THIRD, which is the difference from the kit this
 # replaced. The AoSD missions took their Targets from simulation/aos.py's
@@ -834,7 +892,7 @@ check("rules/aos.html prints both halves of the failure price",
 # is only run when somebody rebuilds; the cheapest way for it to go
 # missing is for the script to be tidied by someone who never ran it.
 _kit = py_tables("generator/build_aosfinale.py").get("MISSIONS") or []
-_kitbook = text("rules/aos_finale_attrition.html")
+_kitbook = text("rules/aos.html")
 _kitrows = re.findall(
     r"<tr><td>(\d)</td><td><b>([^<]+)</b></td><td>([^<]*)</td>"
     r"<td>(.*?)</td></tr>", _kitbook, re.S)
@@ -865,11 +923,29 @@ check("...and that its Assembly fronts are still pinned to the shipped ones",
 # is a draft nobody rebuilds. AoS_Rulebook.pdf shipped a version behind
 # its own HTML on 2026-11-25 for exactly this reason, and both draft
 # books were rendered by hand until 2026-12-24.
-check("...and rules/build.py knows how to rebuild both draft books",
-      "'aos_finale_attrition': 'AoS_Finale_Attrition.pdf'"
-          in text("rules/build.py")
-      and "'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf'"
+check("...and rules/build.py knows how to rebuild the draft book",
+      "'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf'"
           in text("rules/build.py"))
+# AND THE SECOND AoS BOOK IS GONE FROM EVERY OWNER. It is not enough for
+# rules/build.py to stop building it: the file, the PDF, the mod's RULEBOOK
+# map and its RULES_NICK nickname are four places, and a book left in any
+# one of them is a book the table can still put in the corner.
+# A SUBSTRING CANNOT TELL A COMMENT FROM A REGISTRATION, which is the
+# AGENTS.md lesson from the first leftover sweep for the AoSD kit: all of
+# these files EXPLAIN what the second book was and why it went, so a bare
+# "aos_finale_attrition" is in them on purpose. What is checked is the
+# REGISTRATION - a key with a value after it.
+_second = [w for w in ("'aos_finale_attrition':", "'AoSF':")
+           if w in text("rules/build.py") or w in text("tts/build_mod.py")]
+check("the attrition finale's own rulebook is retired everywhere",
+      not _second
+      and not os.path.exists(os.path.join(ROOT, "rules",
+                                          "aos_finale_attrition.html"))
+      and not os.path.exists(os.path.join(ROOT, "rules",
+                                          "AoS_Finale_Attrition.pdf"))
+      and "DRAFT_BOOK" not in text("tts/lua.lua").split(
+          "IT BRANCHED UNTIL")[0],
+      "still named in: %r" % (_second,))
 
 # THE DECK MIX IS AoS'S DIFFICULTY DIAL and it had three unchecked copies:
 # simulation/aos.py's LEVELS, the lab's AOS_LEVELS and the printed table.
@@ -2449,9 +2525,15 @@ check("generator/aos.py: one Specialized Program carries four colours",
 # that the book tells a player the rule at all: a finale element always
 # asks a colour, where a Program element usually does not, and a player
 # who does not know that plans the wrong dice.
-check("rules/aos.html tells a player every finale element asks a colour",
-      "every element carries a required color" in _RULES["aos"].lower(),
-      "the book never says the finale asks a colour per element")
+# THAT RULE WAS THE STAGES ENDING'S AND WENT WITH IT, 2026-12-27. A finale
+# element always asked a colour where a Program element usually does not,
+# and a player who did not know planned the wrong dice. The attrition
+# finale has no elements at all - a Program is spent for a flat 3 or 2 -
+# so what the book owes a player instead is that price, in both halves.
+check("rules/aos.html tells a player what a Program is worth in the finale",
+      "regulated 3 successes" in _RULES["aos"].lower()
+      and "overheated 2 successes" in _RULES["aos"].lower(),
+      "the book never prices a Program in the finale")
 
 # -- NRJ and the finale ------------------------------------------------------
 _fin = py_tables("simulation/finale.py")
@@ -4084,8 +4166,16 @@ check("...and BAT no longer prints a reroll rule of its own",
 # number was right and the page was empty. rules/build.py now asks the
 # question this cannot, by rendering each book again with the footer cut
 # out and failing if that drops a page.
+# AoS IS SIX AND ITS NEIGHBOURS ARE THREE, since 2026-12-27, and that is a
+# budget raised deliberately rather than a book that grew. The attrition
+# finale was a second book - four pages of its own - for as long as it was a
+# DRAFT ending beside the shipped stages one, and for that whole time the
+# book in the AoS bag described an ending no button had started. Folding it
+# in costs three pages here and saves a whole book; AoS is also the one game
+# in the set with two reference tables to print, the eight missions and the
+# nine Assembly effects.
 _PAGES = {"BAT_Rulebook.pdf": 3, "NAP_Rulebook.pdf": 3,
-          "AoS_Rulebook.pdf": 3, "NRJ_Campaign_Supplement.pdf": 3}
+          "AoS_Rulebook.pdf": 6, "NRJ_Campaign_Supplement.pdf": 3}
 try:
     import pypdf
 except ImportError:
@@ -4231,10 +4321,15 @@ else:
             " ".join(
                 ("%s " % l) + " ".join(str(n) for n in sa["LEVELS"][l])
                 for l in ("Easy", "Standard", "Hard", "Nobulous")),
-            "Come out of the finale with %s and at least 1 Health"
-            % {1: "at most one failed element",
-               2: "at most two failed elements",
-               3: "at most three failed elements"}[sa["FINALE_ALLOWED"]],
+            # THE WIN SENTENCE MOVED OFF FINALE_ALLOWED on 2026-12-27.
+            # It was "Come out of the finale with at most two failed
+            # elements and at least 1 Health", derived from that dial -
+            # which still scores the STAGES ending the model carries, and
+            # which this book no longer describes. What the printed book
+            # owes a reader now is the attrition win condition, and the
+            # loss a player is most likely to assume backwards.
+            "Complete every mission the difficulty demands and you have won",
+            "an empty pool is not a loss",
         ],
     }
     for _b, _wants in sorted(_want_pdf.items()):
@@ -5926,22 +6021,34 @@ _nbaos = _despell(re.sub(
 _aos_bookside = _despell(_RULES["aos"]).lower()
 # Each phrase is one the notebook carries; the three marked BOTH are also
 # aos.html's own wording, so they fail from either side and say which.
-_aos_says = ("at most two failed elements across all three stages",
-             "the three stages are one program",
-             "costs 1 health",
-             "the third loses",
+# REWRITTEN 2026-12-27, when the tab stopped teaching the stages ending.
+# Every claim here was about one Program in three stages; the tab now
+# teaches the attrition finale, because that is the ending the AoS button
+# sets up and the ending rules/aos.html describes. The tab was a design
+# generation behind for six days once and this is the check that catches it.
+_aos_says = ("win by completing every mission the difficulty demanded",
+             "an empty pool is not a loss",
+             "running out of dice is not one of them",
+             "one fewer approaching than the last reset",
              "every assembly asks two programs",
-             "the number of slots tells you nothing about the back")
+             "the finale effect printed under its build slots")
 # THE RETIRED WORDINGS HAVE TO DISCRIMINATE, which two of these did not
 # when they were first written. "at most one failed element" is still the
 # INSTALL rule and always will be - only the finale's copy moved - and
 # "loses the game outright. the exhaust-2-misses" survives verbatim into
 # the new sentence, where the THIRD element is what loses. Both passed
 # while saying nothing. These three name the old sentences whole.
+#   AND THE STAGES SENTENCES JOINED THEM. Each of the three added in
+# 2026-12-27 is a WHOLE sentence of the retired tab rather than a fragment,
+# for the reason above: "at most two" alone is three words the new text has
+# every right to use about something else.
 _aos_gone = ("at most one failed element across all three stages",
              "the second failed element is a catastrophic failure on that "
              "one program and loses the game outright",
-             "two purple slots need two separate programs")
+             "two purple slots need two separate programs",
+             "at most two failed elements across all three stages",
+             "three stages of one advanced program",
+             "the number of slots tells you nothing about the back")
 _aos_bad = (["%r is not in the AoS notebook" % _q
              for _q in _aos_says if _q not in _nbaos]
             + ["%r is back in the AoS notebook" % _q
@@ -5950,12 +6057,15 @@ check("the mod's AoS notebook prints the finale's threshold and the flat "
       "fronts (%d claims, %d retired)" % (len(_aos_says), len(_aos_gone)),
       not _aos_bad, "; ".join(_aos_bad))
 # THE THREE THE BOOK AND THE TAB REALLY SHARE, so each fails from either
-# side. They are short because the two write the same rule differently -
-# the tab shouts "AT MOST TWO failed elements across all three stages"
-# where the book bolds "At most two, and at least 1 Health left" - and a
-# pin has to be a phrase both actually carry, not the longer one of them.
-_aos_both = ("at most two", "the three stages are one program",
-             "costs 1 health")
+# side. A pin has to be a phrase both actually carry, not the longer one of
+# them: the tab shouts where the book bolds, and the two write the same rule
+# in different words more often than not.
+#   RE-PINNED 2026-12-27 onto the attrition finale. The two losses are the
+# pins, because both are rules a player will assume the other way round -
+# an empty pool reads like a loss and is not one.
+_aos_both = ("an empty pool is not a loss",
+             "running out of dice is not one of them",
+             "the finale effect")
 _aos_miss = [_q for _q in _aos_both
              if _q not in _aos_bookside or _q not in _nbaos]
 check("...and aos.html says the three that are its wording too",
@@ -6706,28 +6816,34 @@ _pdf = [o for o in _sv["ObjectStates"] if o["Name"] == "Custom_PDF"]
 _bagged = [d for o in _sv["ObjectStates"] if o["Name"] == "Bag"
            for d in o.get("ContainedObjects", [])
            if d["Name"] == "Custom_PDF"]
-# FIVE BOOKS, FOUR GAMES, SINCE 2026-12-24. The AoS finale draft kit has
-# one of its own - it is a different game of AoS, with its own setup,
-# turn and loss conditions, and the shipped AoS book describes none of
-# it. So this counts BOOKS and not games, and the two numbers are what
-# they are because exactly one stands on the rail at a time.
-check("there are five rulebooks, and one of them starts out",
-      (len(_pdf), len(_bagged)) == (1, 4),
+# FOUR BOOKS AND FOUR GAMES AGAIN, though this still counts BOOKS and not
+# games: IMP is a book and not a fifth game.
+#   IT WAS FIVE FOR THREE DAYS, from 2026-12-24. The attrition finale had
+# one of its own, on the argument that it was a different game of AoS with
+# its own setup, turn and loss conditions that the shipped AoS book
+# described none of. That argument was right about the book and wrong about
+# which book should move: the ending was the real one and aos.html was the
+# stale one, so on 2026-12-27 the finale went into aos.html and the second
+# book went. The two numbers are what they are because exactly one stands
+# on the rail at a time.
+check("there are four rulebooks, and one of them starts out",
+      (len(_pdf), len(_bagged)) == (1, 3),
       "%d on the table, %d in boxes" % (len(_pdf), len(_bagged)))
 _books = dict((o["Nickname"], o["CustomPDF"]["PDFUrl"])
               for o in _pdf + _bagged)
 _nick = re.search(r"RULES_NICK = \{([^}]*)\}", _sv["LuaScript"])
 _want = dict(re.findall(r"(\w+) = '([^']+)'",
                         _nick.group(1))) if _nick else {}
-check("the script names a rulebook for every game and for the draft kit",
-      sorted(_want) == ["AoS", "AoSF", "BAT", "IMP", "NAP"],
+check("the script names a rulebook for every game",
+      sorted(_want) == ["AoS", "BAT", "IMP", "NAP"],
       "got %r" % (sorted(_want),))
-# TWO OF THOSE KEYS ARE NOT GAMES, and each one is a trap of its own.
-# IMP reads NRJ's supplement and goes home to the NRJ box; AoSF reads
-# the kit's book and goes home to the AoS box. A key that is taken for a
+# ONE OF THOSE KEYS IS NOT A GAME, and it is a trap of its own: IMP reads
+# NRJ's supplement and goes home to the NRJ box. A key that is taken for a
 # box name files a book into a bag that does not exist, and the only
 # symptom is deckOut finding nothing and saying MISSING RULEBOOK at the
-# moment a player presses the button.
+# moment a player presses the button. There were two such keys while the
+# attrition finale had a book - AoSF went home to the AoS box - which is
+# what made RULES_BOX a table rather than an `if`.
 _hmap = dict(re.findall(r"\['([^']+)'\] = '([^']+)'",
                         re.search(r"HOME = \{(.*?)\}",
                                   _sv["LuaScript"], re.S).group(1)))
@@ -6735,23 +6851,24 @@ check("...and each book goes home to a box that is really on the rail",
       all(_hmap.get(_n) in ("BAT", "NAP", "AoS", "NRJ")
           for _n in _want.values()),
       "%r" % ({_n: _hmap.get(_n) for _n in _want.values()},))
-check("...with the attrition kit's book in the AoS box, under the AoSF key",
-      _want.get("AoSF") == "AoS Attrition Rules"
-      and _hmap.get("AoS Attrition Rules") == "AoS"
-      and _books.get("AoS Attrition Rules", "").split("/")[-1].split("?")[0]
-          == "AoS_Finale_Attrition.pdf",
-      "%r / %r" % (_hmap.get("AoS Attrition Rules"),
-                   _books.get("AoS Attrition Rules")))
-# AND THE SCRIPT CAN REACH IT. The book is a component like any other,
-# so it can be right in every table here and still be a thing no button
-# loads - which is what the draft kit itself shipped as for a day. The
-# path is DRAFT_BOOK[game] -> RULES_NICK[key], read by rulesWanted().
-_dbook = re.search(r"DRAFT_BOOK = \{([^}]*)\}", _sv["LuaScript"])
-_dmap = dict(re.findall(r"(\w+) = '([^']+)'",
-                        _dbook.group(1))) if _dbook else {}
-check("...and a game's draft ending names a book the script knows",
-      _dmap == {"AoS": "AoSF"} and all(k in _want for k in _dmap.values()),
-      "DRAFT_BOOK %r" % (_dmap,))
+check("...with the AoS book in the AoS box, naming the AoS rulebook",
+      _want.get("AoS") == "AoS Rules"
+      and _hmap.get("AoS Rules") == "AoS"
+      and _books.get("AoS Rules", "").split("/")[-1].split("?")[0]
+          == "AoS_Rulebook.pdf",
+      "%r / %r" % (_hmap.get("AoS Rules"), _books.get("AoS Rules")))
+# AND NO SECOND BOOK IS REACHABLE. This asked that DRAFT_BOOK named a book
+# RULES_NICK knew, because the kit's own bug was a component correct in
+# every table and loaded by no button. The table is gone, so what is
+# checked is that it has not come back under a name nothing can serve: a
+# book the script can deal is a file in rules/, two checks further down.
+#   THE ASSIGNMENT AND NOT THE WORD. tts/lua.lua explains above
+# rulesWanted() what DRAFT_BOOK was and why it went, so the bare name is in
+# the published script on purpose - the third time in this one change that a
+# substring could not tell a comment from a registration.
+check("...and no ending names a second book of its own",
+      "DRAFT_BOOK = {" not in _sv["LuaScript"],
+      "DRAFT_BOOK is back in the published script")
 check("...and rulesWanted is what the panel and the book's button read",
       _sv["LuaScript"].count("rulesWanted()") >= 3
       and "showRules(rulesWanted())" in _sv["LuaScript"])

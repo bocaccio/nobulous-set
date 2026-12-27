@@ -3435,13 +3435,14 @@ def finale_assertions():
                                   "Health Readout")),
              sorted(n for n in (
                  # AoS's FINALE IS THE ATTRITION ONE SINCE 2026-12-27,
-                 # and it has a book of its own, so pressing the button
-                 # swaps the corner. The other two keep theirs: their
-                 # finale is a chapter of the same rulebook.
+                 # and for one day it had a book of its own, so pressing
+                 # the button swapped the corner to "AoS Attrition Rules".
+                 # It is a chapter of rules/aos.html now, like BAT's and
+                 # NAP's, so all three keep the book they set up with.
                  {"NAP": ["NAP Rules", "Credit Record",
                           "Banked Opportunities"],
                   "BAT": ["BAT Rules", "Health Readout"],
-                  "AoS": ["AoS Attrition Rules"]}[game])))
+                  "AoS": ["AoS Rules"]}[game])))
         want("%s: ...and raised no setup error" % game,
              [m for m in w.said if "Setup error" in m][:2], [])
         # NOTHING IS LEFT LYING ON THE FELT. A card swept off a space
@@ -3976,16 +3977,24 @@ def draft_finale_assertions():
         return sorted(o.name for o in w.table.values()
                       if o.name.endswith(" Rules"))
 
-    want("the attrition finale puts its own book in the corner",
-         corner(w), ["AoS Attrition Rules"])
-    want("...under a button that names the draft, not the game",
+    # THE BOOK IN THE CORNER IS THE AoS RULEBOOK, since 2026-12-27. For one
+    # day it was "AoS Attrition Rules", a fifth Custom_PDF under a button
+    # reading "Rules: AoS attrition" - and for that day the book filed under
+    # "AoS Rules" described the stages ending no button had started. The
+    # finale is in rules/aos.html now, so the corner keeps the book the
+    # setup put there and the player has one AoS rulebook, not two.
+    want("the finale leaves the AoS rulebook in the corner",
+         corner(w), ["AoS Rules"])
+    want("...under a button that names the game",
          [b["label"] for o in w.table.values()
-          if o.name == "AoS Attrition Rules" for b in o.buttons],
-         ["Rules: AoS attrition"])
-    want("...and the shipped AoS book is back in its box",
-         sorted(k.name for b in w.byguid.values() if b.bag
-                for k in b.kids if k.name == "AoS Rules"),
-         ["AoS Rules"])
+          if o.name == "AoS Rules" for b in o.buttons],
+         ["Rules: AoS"])
+    want("...and no second AoS book is anywhere on the table or in a bag",
+         sorted({k.name for b in w.byguid.values() if b.bag
+                 for k in b.kids if "Attrition" in k.name}
+                | {o.name for o in w.table.values()
+                   if "Attrition Rules" in o.name}),
+         [])
 
     # IT SURVIVES THE NEXT BUMP, which is the half that is easy to get
     # wrong. refreshPanel reloads the corner from rulesWanted() EVERY
@@ -3994,14 +4003,15 @@ def draft_finale_assertions():
     # to the shipped one by the first thing the player touched.
     g.btnDiff()
     drain(w)
-    want("...and a panel bump does not swap it back", corner(w),
-         ["AoS Attrition Rules"])
+    want("...and a panel bump leaves it alone", corner(w), ["AoS Rules"])
 
-    # AND A SETUP TAKES IT AWAY AGAIN, because setting AoS up is asking
-    # for the shipped game.
+    # AND A SETUP LEAVES IT THERE TOO. This asserted that setting AoS up
+    # RESTORED the shipped book, because the finale had swapped it; with one
+    # book per game there is nothing to restore, and the thing worth
+    # checking is that the corner never goes empty.
     g.setupAoS()
     drain(w)
-    want("setting AoS up again restores the shipped book",
+    want("setting AoS up again leaves one AoS book in the corner",
          corner(w), ["AoS Rules"])
     want("...and offers its one finale button again",
          shipped(g.PANEL), ["Start the Finale"])
@@ -4064,7 +4074,11 @@ def save_state_assertions():
         k += 1
     want("the STATE literal still has the fields this asserts",
          sorted(keys),
-         ["backdoors", "chip", "credits", "dial", "difficulty", "draft",
+         # `draft` was here until 2026-12-27: which ENDING had been
+         # started, saved because AoS's finale had a rulebook of its own
+         # and refreshPanel reloads the corner on every call. One book per
+         # game again, so there is nothing for it to choose between.
+         ["backdoors", "chip", "credits", "dial", "difficulty",
           "finale", "game", "pick", "rules", "session", "splices", "tier"])
 
     # A WHOLE GAME, MID-PLAY. Every scalar moved off its default and off
@@ -4073,14 +4087,14 @@ def save_state_assertions():
     w, g = start("Nobulous", 3, Panel())
     g.setupAoS()
     drain(w)
+    # `draft` WAS HERE UNTIL 2026-12-27 and earned its place: refreshPanel
+    # reloads the corner on every call, so a draft flag that did not survive
+    # a reload would have put the shipped AoS book back in front of a player
+    # with the attrition cards on the felt. AoS has one book now. `finale`
+    # is NOT in this dict for a different reason - setupAoS clears it, and
+    # the list above is fields that survive a setup.
     moved = {"difficulty": "Hard", "tier": 2, "splices": 4, "credits": 9,
-             "session": 3, "backdoors": 5, "chip": 7, "dial": 13,
-             # WHICH ENDING, and it earns its place here rather than in
-             # the finale block: refreshPanel reloads the corner from
-             # this on every call, so a draft flag that did not survive
-             # a reload would put the SHIPPED AoS book back in front of
-             # a player with the kit's cards on the felt.
-             "draft": True}
+             "session": 3, "backdoors": 5, "chip": 7, "dial": 13}
     for k, v in moved.items():
         g.STATE[k] = v
     g.STATE.pick.AoS = 3
@@ -4108,17 +4122,21 @@ def save_state_assertions():
     want("a reload keeps the character picked for each game",
          (g2.STATE.pick.AoS, g2.STATE.pick.NAP, g2.STATE.pick.IMP),
          (3, 2, 1))
-    # AND THE CORNER COMES BACK TO THE RIGHT BOOK. STATE.draft is only
-    # worth saving because rulesWanted() reads it; this is that path end
-    # to end, through a save and a reload into a second table.
-    want("...and the corner comes back to the attrition kit's book",
+    # AND THE CORNER COMES BACK TO THE RIGHT BOOK, which is the whole of
+    # why the rulebook field is saved at all: refreshPanel reloads the
+    # corner from rulesWanted() on every call, so a reload that lost the
+    # game would come back with no book or the wrong one. This asserted
+    # "AoS Attrition Rules" while the finale had a book of its own; the
+    # path it tests - save, reload into a second table, and find the book
+    # out of its box in the corner - is the same one.
+    want("...and the corner comes back to the AoS rulebook",
          sorted(o.name for o in w2.table.values()
                 if o.name.endswith(" Rules")),
-         ["AoS Attrition Rules"])
+         ["AoS Rules"])
     want("...under a button that says which book it is",
          [b["label"] for o in w2.table.values()
-          if o.name == "AoS Attrition Rules" for b in o.buttons],
-         ["Rules: AoS attrition"])
+          if o.name == "AoS Rules" for b in o.buttons],
+         ["Rules: AoS"])
 
     # AND THE PANEL IS THE POINT. This is the reported failure, asserted
     # directly: the two controls that act on the cards still in front of
@@ -4320,18 +4338,16 @@ def rules_assertions():
     taking an object out of a bag is the one thing this harness has
     always modelled honestly.
     """
-    # FIVE BOOKS, FOUR GAMES. AoSF is the AoS attrition finale's, and it
-    # is keyed by BOOK like IMP - no setup deals it, so it appears below
-    # only as one of the books that must be IN ITS BOX after a setup.
-    # What deals it is the attrition finale button, asserted in
-    # draft_finale_assertions.
+    # FOUR BOOKS, FOUR GAMES - though RULES_NICK is still keyed by BOOK and
+    # not by game, which is why IMP is here: the Imposter Scenario reads
+    # NRJ's supplement and is not a fifth game. There were FIVE for one day,
+    # when the attrition finale had a book of its own under the key AoSF;
+    # folding it into rules/aos.html retired it.
     nick = {"BAT": "BAT Rules", "NAP": "NAP Rules",
-            "AoS": "AoS Rules", "IMP": "NRJ Rules",
-            "AoSF": "AoS Attrition Rules"}
+            "AoS": "AoS Rules", "IMP": "NRJ Rules"}
     pdf = {"BAT Rules": "BAT_Rulebook.pdf", "NAP Rules": "NAP_Rulebook.pdf",
            "AoS Rules": "AoS_Rulebook.pdf",
-           "NRJ Rules": "NRJ_Campaign_Supplement.pdf",
-           "AoS Attrition Rules": "AoS_Finale_Attrition.pdf"}
+           "NRJ Rules": "NRJ_Campaign_Supplement.pdf"}
 
     def out(w):
         return [o for o in w.table.values() if o.name in nick.values()]
@@ -4368,7 +4384,7 @@ def rules_assertions():
         want("...under a button naming the game",
              [b["label"] for b in books[0].buttons],
              ["Rules: " + ("NRJ" if which == "IMP" else which)])
-        want("...and the other four are in their boxes",
+        want("...and the other three are in their boxes",
              sorted(k.name for b in w.byguid.values() if b.bag
                     for k in b.kids if k.name in nick.values()),
              sorted(v for kk, v in nick.items() if kk != which))

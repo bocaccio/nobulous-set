@@ -5,8 +5,9 @@
 > `AoSD_*` decks, `generator/build_aosdraft.py`,
 > `rules/aos_finale_draft.html` and `AoS_Finale_Draft_Kit.pdf` were all
 > deleted, and the attrition finale took their place on the table -
-> `generator/build_aosfinale.py`, five `AoSF_*` decks and
-> [`aos_finale_attrition.html`](aos_finale_attrition.html).
+> `generator/build_aosfinale.py`, five `AoSF_*` decks and a book of its
+> own, `aos_finale_attrition.html` - which was itself retired on
+> 2026-12-27 when the finale was folded into [`aos.html`](aos.html).
 >
 > This file is kept as the ARGUMENT, not as a component list: it is where
 > the mission finale was measured, and the figures in it are still the only

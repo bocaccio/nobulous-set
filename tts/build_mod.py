@@ -936,15 +936,15 @@ def url(name):
 #
 #   IMP   the Imposter Scenario is NRJ's finale, not a fifth game, so it
 #         reads the campaign supplement, where that scenario is written.
-#   AoSF  the AoS attrition finale, which replaced the AoSD draft kit on
-#         2026-12-26. The kit before it had five printed decks and a
-#         button that deals them, and for one day its rules were nowhere
-#         a player at the table could reach - which reads as an unclear
-#         component and comes back as a bug report. It is the same book
-#         as rules/AoS_Finale_Attrition.pdf.
+#
+#   AoSF WAS THE SECOND ONE AND IS GONE, 2026-12-27. The attrition finale
+# had a book of its own while it was a DRAFT ending beside the shipped
+# stages one - and for that whole time the book under 'AoS' described an
+# ending no button had started since 2026-12-26. Folding the finale into
+# rules/aos.html retires the second book, so AoS is one game with one
+# rulebook again, as BAT and NAP are.
 RULEBOOK = {'BAT': 'BAT_Rulebook.pdf', 'NAP': 'NAP_Rulebook.pdf',
-            'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf',
-            'AoSF': 'AoS_Finale_Attrition.pdf'}
+            'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf'}
 RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 
 # FOUR BOOKS, NOT ONE BOOK THAT CHANGES.
@@ -964,20 +964,19 @@ RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 # a thing out of a bag and putting it back is the one piece of
 # machinery in this mod that has never let us down.
 RULES_NICK = {'BAT': 'BAT Rules', 'NAP': 'NAP Rules',
-              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules',
-              'AoSF': 'AoS Attrition Rules'}
-# WHICH BOX EACH BOOK GOES HOME TO, which is NOT the key. Two books live
-# in a box named something else - NRJ's supplement under the key IMP, and
-# the AoS attrition kit's under AoSF - and before this map existed the
-# HOME loop below said `'NRJ' if _g == 'IMP' else _g`, which would have
-# filed the kit's book into a box called AoSF that does not exist. A
-# deckOut for it would then find nothing and say MISSING RULEBOOK.
-RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ',
-             'AoSF': 'AoS'}
+              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules'}
+# WHICH BOX EACH BOOK GOES HOME TO, which is NOT the key. One book lives
+# in a box named something else - NRJ's supplement, under the key IMP -
+# and before this map existed the HOME loop below said
+# `'NRJ' if _g == 'IMP' else _g`. That special case held while IMP was the
+# only such key and broke the moment there were two: the attrition kit's
+# book, under AoSF, would have been filed into a box called AoSF that does
+# not exist, and a deckOut for it finds nothing and says MISSING RULEBOOK.
+# AoSF is gone again, so the map is once more doing a job one `if` could
+# do - and it is kept, because the `if` is the version that was wrong.
+RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ'}
 # WHAT THE BOOK SAYS IT IS, when the key is not a word a player knows.
-RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement',
-              'AoSF': 'the AoS ATTRITION FINALE - a draft ending, not the'
-                      ' shipped one'}
+RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement'}
 # WHERE JON PUT IT, read off his table rather than guessed at.
 RULES_POS = (30.10, 3.622, 19.092)
 RULES_ROT = (0, 180, 0)
@@ -1836,13 +1835,14 @@ def notebook():
          "Two of the Rewards are permanent, +1 REC and +1 STR, and claiming\n"
          "either removes that Program from the deck - unless you install it,\n"
          "when it goes to the slot instead and the stat is still taken once.\n"
-         "Assembly backs carry no Reward at all.\n\n"
+         "An Assembly is not a Program and pays no Reward at all; what it hands\n"
+         "you is the finale effect printed under its Build slots.\n\n"
          "A Regulated Program that fails flips to Overheated, which raises the\n"
          "ringed element's Target; an Overheated Program that fails again is\n"
          "set aside and can never be installed. Programs that leave the deck\n"
          "never come back.\n\n"
          "INSTALLING. Completing a Program with at most ONE failed element\n"
-         "also lets you install it in one open Build slot on one of the six\n"
+         "also lets you install it in one open Build slot on one of the five\n"
          "revealed Assemblies. A Program fills exactly ONE slot and counts as\n"
          "ONE of its printed required colors, chosen as it\n"
          "goes in - two Assemblies that both want Purple need two separate\n"
@@ -1861,24 +1861,38 @@ def notebook():
          "it: each of the four must be a required-color dot on at least\n"
          "two of the 10 Programs, or reshuffle and deal again.\n\n"
          "THE OBJECT is to build THREE Assemblies within THREE rounds, and\n"
-         "every Assembly asks TWO Programs - the fronts are all the same size,\n"
-         "so the number of slots tells you nothing about the back. Build\n"
+         "every Assembly asks TWO Programs. The cards are single-sided: each one\n"
+         "prints the finale effect it grants under its Build slots, so which\n"
+         "effect you are working towards is a choice you make while you are\n"
+         "building. Build\n"
          "the third and you go to the finale at once; reach the end of round\n"
          "three without three and you lose.\n\n"
-         "THE FINALE is the three built Assemblies turned over: three stages\n"
-         "of ONE Advanced Program. Randomize their order with the Targets\n"
-         "concealed, then reveal one at a time. Each stage is one Program for\n"
-         "Limitation, Strategy and Recovery - 1 Limitation per stage, Recover\n"
-         "between stages. Every element of a stage has a required color, and\n"
-         "a color you cannot supply costs 1 Health AND fails every element in\n"
-         "that stage.\n"
-         "WIN with AT MOST TWO failed elements across all three stages and at\n"
-         "least 1 Health. The three stages are ONE Program, so the second failed\n"
-         "element is that Program's Catastrophic Failure: it costs 1 Health,\n"
-         "once, however the two are spread across the stages. The THIRD loses\n"
-         "the game outright. The exhaust-2-misses save can buy off that Health\n"
-         "cost only when both failed elements are in the SAME stage - between\n"
-         "stages the dice go back, so no misses are left showing to exhaust.\n"
+         "THE FINALE is carrying the payload out. Keep the machine: your three\n"
+         "built Assemblies stay on the table with their installed Programs,\n"
+         "each on the side construction left it. Lay all FIVE threat cards\n"
+         "face up - Easy 4 Approaching, Standard 3, Hard 2, Nobulous 1, the\n"
+         "rest Imminent. Build the payload as a stack of 3. Deal face down as\n"
+         "many Missions as the difficulty demands - Easy 3, Standard 4, Hard\n"
+         "5, Nobulous 6 - and reveal the top one. All 17 dice are available;\n"
+         "if Health is below 3, raise it to 3.\n\n"
+         "EACH TURN commit to ONE of the threat row or the revealed mission,\n"
+         "never both. Roll, re-roll up to your STR, resolve, then EXHAUST\n"
+         "every die you committed whether it hit or not, recover REC, and\n"
+         "ADVANCE: the rightmost Approaching card turns to Imminent. A row\n"
+         "showing all Imminent advances the payload and resets with ONE FEWER\n"
+         "APPROACHING than the last reset, floor 1. Every 3 successes turns\n"
+         "one Imminent card back to Approaching, so a threat turn that buys\n"
+         "back one card has only run in place.\n\n"
+         "A MISSION may spend one Program from an Assembly: Regulated 3\n"
+         "successes then it turns Overheated, Overheated 2 then it leaves the\n"
+         "game. Dice pay the rest of the Target. On success the mission is\n"
+         "done and that Assembly's effect may fire, once per finale. On\n"
+         "failure lose 1 HP, and the dice and the Program are gone; the\n"
+         "mission stays face up and must be attempted again.\n\n"
+         "WIN by completing every mission the difficulty demanded. You lose\n"
+         "if the payload advances with no card left to discard, or if Health\n"
+         "reaches 0 - and running out of dice is not one of them. AN EMPTY\n"
+         "POOL IS NOT A LOSS: committing no dice simply passes the turn.\n"
          "Health never goes above 6. Technicians start 2 HP / 2 STR / 3 REC."),
         ("NRJ campaign",
          "THE CAMPAIGN IS TIER III ONLY. Win BAT, NAP and AoS in any order; if\n"

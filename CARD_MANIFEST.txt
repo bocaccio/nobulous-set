@@ -336,15 +336,24 @@ TWO-SIDED CARDS
       AoS_Technicians   3 cards   two Technicians per card
       AoS_Routine / Specialized / Unstable / Volatile
                         8 cards each   Regulated face / Overheated back
+      AoSF_Threats      5 cards   Approaching face / Imminent back
 
 DECK SHEETS AND BACKS
+  AoS_Assemblies AND NRJ_AoS_CovertAssembly LEFT THIS TABLE on 2026-12-27.
+  They were the double-sided Assemblies - the design on the front and the
+  Advanced Program it became on the back - and they went with the ending
+  that resolved those backs: rules/aos.html describes the ATTRITION FINALE
+  now, so the cards a player builds on are the single-sided AoSF_Assemblies
+  and AoSF_CovertAssembly, which print the finale effect under the Build
+  slots.  The five AoSF_* decks are in the booklets for the first time with
+  them; they had been rendered, audited and printable only as a draft kit's
+  own merged PDF.
   BAT_HealthTrack LEFT THIS TABLE on 2026-11-23. It was a 15-space grid with
   the Health die standing on it; the dial beside the battle pool took the
   number on 2026-11-21, rules/bat.html dropped the component on 2026-11-22,
   and build_bat.py, pack.py, build_catalog.py and tts/decks.py stopped making
   it the day after. The sections below that still describe it are HISTORY.
   DECK                           GRID    ORIENT     BACK
-  AoS_Assemblies                 8x1     portrait   AoS_Assemblies_TTS_back.png  (Unique Backs)
   AoS_ElementMats                4x1     portrait   CardBack_AoS_ElementMat
 
   AoS_Limitations                6x1     portrait   CardBack_AoS_Limitation
@@ -353,6 +362,11 @@ DECK SHEETS AND BACKS
   AoS_Technicians                3x1     landscape  AoS_Technicians_TTS_back.png  (Unique Backs)
   AoS_Unstable                   8x1     portrait   AoS_Unstable_TTS_back.png  (Unique Backs)
   AoS_Volatile                   8x1     portrait   AoS_Volatile_TTS_back.png  (Unique Backs)
+  AoSF_Assemblies                8x1     portrait   CardBack_AoSF_Assembly
+  AoSF_CovertAssembly            1x1     portrait   CardBack_AoSF_Assembly
+  AoSF_Missions                  8x1     portrait   CardBack_AoSF_Mission
+  AoSF_Payload                   3x1     landscape  CardBack_AoSF_Track
+  AoSF_Threats                   5x1     portrait   AoSF_Threats_TTS_back.png  (Unique Backs)
   BAT_Encounters                 10x2    portrait   CardBack_BAT_Encounter
   BAT_Prototyrant                2x1     landscape  BAT_Prototyrant_TTS_back.png  (Unique Backs)
   BAT_WakeUp                     1x1     portrait   CardBack_BAT_Encounter
@@ -367,7 +381,6 @@ DECK SHEETS AND BACKS
   NAP_Slots                      3x1     landscape  CardBack_NAP_TimeSlot
   NAP_Tasks                      9x3     landscape  CardBack_NAP_Assignment
   NRJ_AoS_BackdoorRoutines       6x1     portrait   CardBack_NRJ_BackdoorRoutine
-  NRJ_AoS_CovertAssembly         1x1     portrait   NRJ_AoS_CovertAssembly_TTS_back.png  (Unique Backs)
   NRJ_AoS_CorruptedLimitations   6x1     portrait   CardBack_AoS_Limitation
   NRJ_AoS_Interference           6x1     portrait   CardBack_NRJ_Interference
   NRJ_BAT_Modifications          6x1     portrait   CardBack_BAT_Upgrade

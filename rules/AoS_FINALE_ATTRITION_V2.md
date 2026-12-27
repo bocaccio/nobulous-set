@@ -5,9 +5,18 @@ It revises `rules/AoS_FINALE_ATTRITION.md` after a conversation on
 2026-12-26; where the two disagree, this one is newer.
 
 The cards exist: `generator/build_aosfinale.py` renders five `AoSF_*`
-decks, [`aos_finale_attrition.html`](aos_finale_attrition.html) is the book
-to play from, and `Attrition Finale` on the AoS panel deals them. They
-REPLACED the AoSD draft kit rather than joining it.
+decks, [`aos.html`](aos.html) is the book to play from, and
+`Start the Finale` on the AoS panel deals them. They REPLACED the AoSD
+draft kit rather than joining it.
+
+**AND IT IS THE AoS ENDING, NOT A KIT, SINCE 2026-12-27.** It had a book of
+its own - `aos_finale_attrition.html` - while it was a draft beside the
+shipped stages ending, and for that whole time the book in the AoS bag
+described an ending no button had started. The finale is a chapter of
+`rules/aos.html` now, the double-sided Assembly cards have left the print,
+and the five decks are in the AoS and NRJ booklets. What that leaves open
+is the LADDER: 66.3 / 49.8 / 38.2 / 24.3 was measured through the stages
+ending, which is now the ending nothing describes.
 
 **NOTHING HERE HAS BEEN MEASURED.** No model carries this finale -
 `simulation/aos.py` describes the two earlier endings and cannot represent

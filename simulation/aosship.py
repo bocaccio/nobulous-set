@@ -25,6 +25,15 @@ they are the calibration of the game currently in the box.
 SO THE REPRINT CANNOT BE PRINTED BEFORE THE REWORK REPLACES THE STAGES
 FINALE. They are one change, not two, and the cut must not be written into
 generator/aos.py while rules/aos.html still describes stages.
+
+THAT GATE CAME OFF ON 2026-12-27 AND THE ARGUMENT DID NOT COME WITH IT.
+rules/aos.html describes the ATTRITION finale now, so the condition written
+above is simply no longer true - but the 18 points were measured THROUGH
+the stages ending, and nothing models the attrition one. So the reprint is
+no longer blocked by this file and is no longer justified by it either:
+every figure here is about an ending the book has stopped describing. What
+would re-open the question honestly is simulation/aosatt.py, which does
+not exist.
 """
 
 import random, sys

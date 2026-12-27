@@ -74,23 +74,30 @@ def ok(msg):
 
 # ------------------------------------------------------- the draft-kit decks
 #
+# THE EXEMPTION IS EMPTY AS OF 2026-12-27, and it is kept with its history
+# because the history is the argument for ever naming one.
+#
 # A DRAFT KIT IS DELIBERATELY OUTSIDE THE SHIPPED REGISTRIES, and this audit
-# did not know it. The AoS finale kit is not in pack.GAMES, not in
-# CARD_MANIFEST.txt and not in the lab's catalog, on purpose: AGENTS.md
-# records that adding it to pack.GAMES makes check_app_sync.py demand it in
-# catalog.json, which is written into the FROZEN lab, so the kit merges its
-# own booklet with pypdf instead.
+# did not know it. The AoS finale kit was in no pack.GAMES, no
+# CARD_MANIFEST.txt and no catalog, on purpose: adding it to pack.GAMES makes
+# check_app_sync.py demand it in catalog.json, which is written into the
+# FROZEN lab, so the kit merged its own booklet with pypdf instead.
 #
 # SO THIS AUDIT HAD BEEN FAILING ON IT SINCE THE KIT EXISTED - ten complaints
 # for the AoSD decks, twelve for the AoSF ones that replaced them - and a
-# check that is permanently red is a check nobody reads. That is the whole
-# reason to name the exemption rather than widen it: these decks are exempt
-# from the two REGISTRY questions and from nothing else. They are still
-# audited cell by cell, still counted, and their backs are still colour
-# checked - build_aosfinale.py is in the make_back scan above for exactly
-# that, which is also what retired three of the twelve honestly rather than
-# by exemption.
-KIT_PREFIXES = ("AoSF_",)
+# check that is permanently red is a check nobody reads. That was the whole
+# reason to name the exemption rather than widen it: those decks were exempt
+# from the two REGISTRY questions and from nothing else, still audited cell
+# by cell, still counted, and their backs still colour checked.
+#
+# AND THEN THE DECKS STOPPED BEING A KIT. rules/aos.html describes the
+# attrition finale, so the five AoSF_* decks are the shipped AoS ending: they
+# are in pack.GAMES, in CARD_MANIFEST.txt and in catalog.json, the frozen
+# lab's own catalog was rebuilt under them, and this audit asks them the two
+# registry questions like any other deck. An exemption that outlives the
+# reason for it is how a deck ends up printed and unprintable - which is
+# exactly what it was papering over.
+KIT_PREFIXES = ()
 
 
 def is_kit(stem):

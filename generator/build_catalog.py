@@ -70,10 +70,15 @@ class _Dots(dict):
 
 stub.DOT = _Dots()
 stub.DOT_NAP = _Dots()
+# build_aosfinale.py reads two more names off gen. A missing one here is an
+# ImportError at the top of that script and no catalog at all.
+stub.page = lambda *a, **k: ''
+stub.OUT = OUT
 sys.modules['gen'] = stub
 sys.path.insert(0, HERE)
 
 import build_bat, build_nap, build_aos, build_nrj  # noqa: E402
+import build_aosfinale as aosf  # noqa: E402
 import aos as aos_data  # noqa: E402
 
 
@@ -217,15 +222,16 @@ for label, data in [('Routine Programs', aos_data.ROUTINE),
         deck(label, sheet, names(data), '%s · Regulated side' % label[:-1],
              sheet.replace('_TTS.png', '_TTS_back.png'), '%s · Overheated side' % label[:-1]))
 CATALOG['aos']['decks'] += [
-    # AN ASSEMBLY'S TWO FACES ARE TWO DIFFERENT CARDS' WORTH OF JOB, so the
-    # back list is the Advanced Program names rather than the same names
-    # again: the design says "Drive Train" and its back says "Rapid
-    # Approach", which is the one deck in the set where that is true.
-    deck('Assemblies', 'AoS_Assemblies_TTS.png',
-         [a[0] for a in aos_data.ASSEMBLIES],
-         'Assembly · design side', 'AoS_Assemblies_TTS_back.png',
-         'Advanced Program · finale stage',
-         [a[2] for a in aos_data.ASSEMBLIES]),
+    # SINGLE-SIDED SINCE 2026-12-27. This was AoS_Assemblies, whose two
+    # faces were two different cards' worth of job - "Drive Train" on the
+    # front and "Rapid Approach", the finale stage, on the back. The ending
+    # that resolved those backs left rules/aos.html with the attrition
+    # finale, so the deck a player builds on is build_aosfinale.py's: the
+    # same Build slots, with the finale effect printed under them.
+    deck('Assemblies', 'AoSF_Assemblies_TTS.png',
+         [a[0] for a in aosf.ASSEMBLIES],
+         'Assembly · design and finale effect',
+         'CardBack_AoSF_Assembly.png'),
     deck('Limitations', 'AoS_Limitations_TTS.png', names(aos_data.LIMITATIONS),
          'Limitation card', 'CardBack_AoS_Limitation.png'),
     deck('Technicians', 'AoS_Technicians_TTS.png', names(build_aos.TECHS[0::2]),
@@ -237,6 +243,20 @@ CATALOG['aos']['decks'] += [
          ['Element mat %d' % i for i in range(1, 5)],
 
          'Element allocation mat', 'CardBack_AoS_ElementMat.png'),
+    # ---- the attrition finale, in the AoS booklet since 2026-12-27 -------
+    deck('Missions', 'AoSF_Missions_TTS.png',
+         [m[1] for m in aosf.MISSIONS], 'Mission card',
+         'CardBack_AoSF_Mission.png'),
+    # BOTH FACES ARE GAME FACES, so this deck carries a back SHEET and is
+    # never dealt face down: see tts/decks.py and build_aosfinale.py.
+    deck('Threats', 'AoSF_Threats_TTS.png',
+         ['Threat %d' % i for i in range(1, aosf.THREATS + 1)],
+         'Threat · Approaching', 'AoSF_Threats_TTS_back.png',
+         'Threat · Imminent',
+         ['Threat %d · Imminent' % i for i in range(1, aosf.THREATS + 1)]),
+    deck('Payload', 'AoSF_Payload_TTS.png',
+         ['Payload %d' % k for k in range(aosf.PAYLOAD, 0, -1)],
+         'Payload card', 'CardBack_AoSF_Track.png'),
 ]
 # Every AoS deck renders through build_aos.BIG, which sets its own header
 # sizes - one statement for the family rather than a keyword on seven calls.
@@ -266,12 +286,12 @@ CATALOG['nrj']['decks'] += [
     deck('AoS Backdoor Routines', 'NRJ_AoS_BackdoorRoutines_TTS.png', names(build_nrj.BACKDOOR),
          'Backdoor Routine · AoS', 'CardBack_NRJ_BackdoorRoutine.png'),
     # The ninth Assembly, printed in NRJ's booklet because it is offered
-    # only at Tier III, but built by build_aos.py in AoS's own stylesheet
-    # so all nine present their design identically.
-    deck('AoS Covert Sensor Array', 'NRJ_AoS_CovertAssembly_TTS.png',
-         [aos_data.COVERT[0]], 'Assembly · design side',
-         'NRJ_AoS_CovertAssembly_TTS_back.png',
-         'Advanced Program · finale stage', [aos_data.COVERT[2]]),
+    # only at Tier III. Single-sided with the other eight since 2026-12-27,
+    # and built by build_aosfinale.py in AoS's own stylesheet so all nine
+    # present their design identically.
+    deck('AoS Covert Sensor Array', 'AoSF_CovertAssembly_TTS.png',
+         [aosf.COVERT[0]], 'Assembly · design and finale effect',
+         'CardBack_AoSF_Assembly.png'),
     deck('Imposter Scenarios', 'NRJ_ImposterScenarios_TTS.png', names(build_nrj.SCEN),
          lambda n, i: 'Council Test · %s' % build_nrj.SCEN[i][1], 'CardBack_NRJ_CouncilTest.png'),
     deck('Imposters', 'NRJ_Imposters_TTS.png', names(build_nrj.IMPOSTERS[0::2]),

@@ -71,7 +71,7 @@ import sys, os, re
 from weasyprint import HTML
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# THE FOUR SHIPPED BOOKS, AND THE TWO DRAFTS UNDER THEM.
+# THE FOUR SHIPPED BOOKS, AND THE ONE DRAFT UNDER THEM.
 #
 # A DRAFT BOOK THAT IS NOT BUILT HERE IS NOT CHECKED AT ALL. Both of these
 # were rendered by hand before 2026-12-24 - a one-line weasyprint call in a
@@ -95,12 +95,15 @@ BOOKS = {
     'nap': 'NAP_Rulebook.pdf',
     'aos': 'AoS_Rulebook.pdf',
     'nrj': 'NRJ_Campaign_Supplement.pdf',
-    # The attrition finale as a playable kit: the rules of the five AoSF_*
-    # decks, which is the book to hand someone who has pressed `Attrition
-    # Finale` and wants to know what to do next. It REPLACED the AoSD draft
-    # kit's book on 2026-12-26 - "get rid of all the old stuff" - so this is
-    # the only kit book, not a second one.
-    'aos_finale_attrition': 'AoS_Finale_Attrition.pdf',
+    # THE ATTRITION FINALE'S OWN BOOK IS GONE, 2026-12-27. It was
+    # 'aos_finale_attrition' here for one day and a fifth Custom_PDF on the
+    # table, and for that day AoS shipped TWO rulebooks that disagreed: the
+    # one in the AoS box still described the stages ending, which no button
+    # had started since 2026-12-26. A second book is the right shape for a
+    # draft ending beside a shipped one and the wrong shape for THE ending,
+    # so the finale moved into rules/aos.html and the book went. That is
+    # also why AoS_Rulebook.pdf is 6 pages where its neighbours are 3:
+    # check_app_sync.py's _PAGES carries the new budget with this reason.
     # The whole rework written out as rules prose, construction phase
     # included, with the design argument beside it. Longer, and not a book
     # to play from - the construction half needs a reprint that is approved
