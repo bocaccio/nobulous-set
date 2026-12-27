@@ -6757,10 +6757,24 @@ check("...and the generator renders exactly those counts",
 # first day needed and did not have: five decks were in the box, every
 # registry agreed, and the only wrong thing was that no control dealt
 # them - which reads as a broken component and arrives as a bug report.
+#
+# IT READS THE FINALE TABLE NOW, not a second one beside it. Until
+# 2026-12-27 AoS had two finale buttons and this check looked in
+# DRAFT_FINALE for the attrition one; FINALE is where it lives, and
+# asserting that is also how this check notices if AoS's entry is ever
+# pointed back at startAdvanced, which is still in the file.
 _lua = text("tts/lua.lua")
+_aosfin = [l for l in _lua.split("FINALE = {", 1)[1].split("\n}", 1)[0].splitlines()
+           if l.strip().startswith("AoS =")]
 check("...and the attrition finale button deals all five of them",
       "function startAttritionFinale()" in _lua
-      and "startAttritionFinale" in _lua.split("DRAFT_FINALE = {")[1][:200]
+      and "DRAFT_FINALE" not in _lua
+      # THE TABLE'S OWN 'AoS =' LINE, not the first N characters after
+      # it. The window was 600 and a comment written above that line the
+      # same hour pushed the name out of it, so the check failed on
+      # prose. A check whose answer depends on how much you explained
+      # above the code is a check that punishes explaining.
+      and len(_aosfin) == 1 and "startAttritionFinale" in _aosfin[0]
       and all("deckOut('%s'" % d["label"] in _lua
               or "deckOut('%s'," % d["label"] in _lua
               for d in _kitdecks.values()),

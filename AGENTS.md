@@ -251,6 +251,75 @@ colour checked - and the third was fixed honestly by putting
 `build_aosfinale.py` in the scan. A check that is permanently red is a check
 nobody reads, which is how this one got to twelve.
 
+AND AoS HAS ONE FINALE BUTTON, SINCE 2026-12-27. It had two for three
+days - `Start the Finale` and `Attrition Finale` side by side - and Jon's
+report was "There are two finale buttons". `FINALE.AoS` points at
+`startAttritionFinale` now and `DRAFT_FINALE` is gone, which puts the row
+back exactly where it was before the kit. `startAdvanced` IS REACHED BY
+NOTHING AND IS KEPT: it is the stages ending, the one `rules/aos.html`
+describes and `simulation/aos.py` models, so it is the only AoS finale any
+measurement in this repository is about. `test_setup.py` calls it directly
+for that reason - an unreachable function with no test is one nobody can
+bring back. THE PRICE IS THAT THE TABLE NO LONGER PLAYS WHAT THE SHIPPED
+RULEBOOK SAYS, and that gap closes when `aos.html` is rewritten.
+
+AND NOTHING COMPARED TWO SETUPS' POSITIONS UNTIL THAT DAY EITHER. Every
+assertion about a deal asked what ONE call put where - right cards, right
+order, right spacing, right row - so when the attrition finale laid five
+threats at `aosMid(k, 5)` across a ROW3 that already held four element mats
+at `aosMid(k, 4)`, the row came down INTERLEAVED with the mats, alternating
+all the way across, and 2845 assertions passed. The report was "the
+overlay". `test_setup.py` now asserts that no two objects sit inside one
+painted box of each other, and that window caught a second one the same
+minute: the Covert card was offset from its stack by `AOS_COL`, a COLUMN
+pitch used as a ROW gap, so it lay across the deck above it.
+
+AND THE ROW HAD TO COME FROM SOMEWHERE. This table has exactly three rows
+and the felt is 36.1 deep, so at the 10.3 pitch there is no fourth; the book
+says "Keep the machine. Your Assemblies stay on the table", which spends
+ROW2. ROW3 is the only row construction is finished with - nothing in this
+finale funds a Program - so `aosAttritionBoxes()` puts the four element mats
+back in the box and the five threats take the width. The threats still land
+on BARE FELT, because painting five boxes at `aosMid(k, 5)` over four at
+`aosMid(k, 4)` would print nine overlapping rectangles across one row for
+the whole game. That is a real limit of this table, not an oversight.
+
+AND NRJ NOW STOPS AT THE END OF CONSTRUCTION. Checked 2026-12-27, and it is
+structural rather than a tuning question. Every tier acts on a PROGRAM being
+run element by element: Tier I's agendas constrain dice across elements,
+Tier II's Corrupted Limitations are revealed "before committing
+required-color dice", and Tier III's claims are all "after completing a
+Program". The stages finale ran its Advanced Programs through the SAME path
+- `run_program("Advanced", ...)` in `simulation/aos.py` - so all of it
+reached the ending. The attrition finale has no Programs-as-rows, no
+elements and no Limitations: a Program is spent for a flat 3 or 2
+successes. FOUR CONSEQUENCES, each checkable:
+
+  - `Root Access` is the ONLY NRJ card whose text names the finale, and its
+    reward is "treat one failed element as successful". There are no
+    elements, so it CANNOT BE SPENT. In the campaign that is not merely a
+    dead card: the Research Pool scores claimed-and-spent at -1 and
+    claimed-and-still-held at -2, so claiming it is now a guaranteed -2.
+  - `Resource Fork` and `Garbage Collection` recover dice, which the stages
+    finale measured as LITERALLY INERT - recovery 2 and recovery 0 gave the
+    same 565 wins of 1200 on identical seeds. Dice deplete by design here,
+    so both swing from worthless-at-the-ending to genuinely useful, which
+    pushes against the restraint the campaign is scored on.
+  - The six Corrupted Limitations never act after construction at all.
+  - The Covert Sensor Array's finale face is a BYTE-FOR-BYTE DUPLICATE of
+    the Sensor Array's - same "Early Warning", same "Flip 2 Imminent threats
+    to Approaching" - so Tier III's signature Assembly has no distinct
+    ending. That reverses the nine-distinct decision of 2026-12-15, which
+    was measured at +1.76 to an experienced player.
+
+AND THE FINALE REFUNDS HEALTH, which is the ladder-compressing shape this
+repository already has a name for. Setup says "If your Health is below 3,
+raise it to 3", so every Health cost construction charged - including the
+ones NRJ's tiers charge - is wiped at the boundary. It sits oddly beside
+v2's own claim that "overheating in construction is a real price now": what
+carries forward is Program state and nothing else. Nothing has measured it,
+because nothing models this finale.
+
 AND NOTHING MODELS IT, which is the difference from everything else in this
 file. `simulation/aos.py` carries the stages finale and the mission rework
 and cannot represent this one: dice do not deplete, there is no REC, threats

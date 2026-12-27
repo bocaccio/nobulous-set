@@ -3426,10 +3426,14 @@ def finale_assertions():
                     or o.name in ("Credit Record", "Banked Opportunities",
                                   "Health Readout")),
              sorted(n for n in (
+                 # AoS's FINALE IS THE ATTRITION ONE SINCE 2026-12-27,
+                 # and it has a book of its own, so pressing the button
+                 # swaps the corner. The other two keep theirs: their
+                 # finale is a chapter of the same rulebook.
                  {"NAP": ["NAP Rules", "Credit Record",
                           "Banked Opportunities"],
                   "BAT": ["BAT Rules", "Health Readout"],
-                  "AoS": ["AoS Rules"]}[game])))
+                  "AoS": ["AoS Attrition Rules"]}[game])))
         want("%s: ...and raised no setup error" % game,
              [m for m in w.said if "Setup error" in m][:2], [])
         # NOTHING IS LEFT LYING ON THE FELT. A card swept off a space
@@ -3604,11 +3608,20 @@ def finale_assertions():
           and abs(o.pos[2]
                   - float(g.batRowZ(int(g.BAT_TRASH_ROW)))) < 1.0], [])
 
-    # ---- AoS: the finale deals nothing, and takes nothing away --------
+    # ---- AoS: the STAGES finale deals nothing, and takes nothing away -
     # The three stages are the Assemblies the player built, and the script
     # never saw an install happen - which three they are is a fact about
     # the cards. So the finale's whole job here is the sweep, and the test
     # that matters is what it does NOT sweep.
+    #
+    # CALLED DIRECTLY, BECAUSE NO BUTTON REACHES IT SINCE 2026-12-27.
+    # FINALE.AoS points at startAttritionFinale now, and these assertions
+    # went on passing through btnFinale for as long as the two endings
+    # swept the same way - the element-mat ones are what finally told
+    # the two apart. Keeping the block is the point: startAdvanced is
+    # the ending rules/aos.html describes and simulation/aos.py models,
+    # and an unreachable function with no test is one nobody can bring
+    # back.
     w, g = start("Standard", 0, Panel())
     g.setupAoS()
     drain(w)
@@ -3618,7 +3631,7 @@ def finale_assertions():
     _offer = int(g.AOS_OFFER)
     want("AoS deals its whole Assembly offer during setup",
          out(w, "Assemblies"), _offer)
-    g.btnFinale()
+    g.startAdvanced()
     drain(w)
     want("the finale deals no further Assemblies",
          out(w, "Assemblies"), _offer)
@@ -3784,68 +3797,84 @@ def draft_finale_assertions():
                 n += 1
         return n
 
-    def drafted(pan):
-        return [b["label"] for b in pan.buttons
-                if b["fn"] == "btnAttritionFinale"]
-
     def shipped(pan):
         return [b["label"] for b in pan.buttons if b["fn"] == "btnFinale"]
 
-    # WHERE IT IS NOT. A bare table, the Imposter scenario, and the two
-    # games that have no draft kit - DRAFT_FINALE has one entry and the
-    # panel reads it, so a second game acquiring a button is a typo in
-    # that table and nothing else.
+    # ONE FINALE BUTTON PER GAME, WHICH IS THE WHOLE POINT OF THIS BLOCK
+    # SINCE 2026-12-27. AoS carried two for three days - the shipped
+    # stages ending and the attrition one beside it - and Jon's report
+    # was simply "There are two finale buttons". FINALE has one entry a
+    # game now and the panel draws one row, so a second button appearing
+    # anywhere is a typo in that table and nothing else.
     w, g = start("Standard", 0, Panel())
     g.refreshPanel()
-    want("a bare table offers no draft finale", drafted(g.PANEL), [])
-    for game, setup in (("BAT", "setupBAT"), ("NAP", "setupNAP")):
+    want("a bare table offers no finale", shipped(g.PANEL), [])
+    for game, setup, label in (("BAT", "setupBAT", "Start the Tyrant Battle"),
+                               ("NAP", "setupNAP", "Start the Final Exam")):
         w, g = start("Standard", 0, Panel())
         getattr(g, setup)()
         drain(w)
-        want("%s offers no draft finale" % game, drafted(g.PANEL), [])
+        want("%s offers exactly one finale button" % game,
+             shipped(g.PANEL), [label])
     w, g = start("Standard", 3, Panel())
     g.setupImposter()
     drain(w)
-    want("the Imposter scenario offers no draft finale",
-         drafted(g.PANEL), [])
+    want("the Imposter scenario offers no finale button -- it IS one",
+         shipped(g.PANEL), [])
 
-    # WHERE IT IS, and beside the shipped one rather than instead of it.
     w, g = start("Standard", 0, Panel())
     g.setupAoS()
     drain(w)
-    want("AoS offers the attrition finale once it is set up",
-         drafted(g.PANEL), ["Attrition Finale"])
-    want("...beside the shipped one, not instead of it",
+    want("AoS offers exactly one finale button once it is set up",
          shipped(g.PANEL), ["Start the Finale"])
-    # AND IN THE ROOM THERE IS. Asserted HERE rather than left to the
-    # sweep at the top of this file, because this is the one panel
-    # state with two buttons on one row. "Start the Draft Finale" was 22
-    # glyphs in a bubble sized for 16 and was the longest label on the
-    # mat; 'Start the Attrition Finale' would have been 26, so the label
-    # lost its verb instead and is 16. If either ever stops fitting it is
-    # still this pair that stops.
-    want("the two endings do not overlap", g.PANEL.overlaps(), [])
-    want("...and both labels fit their buttons", g.PANEL.overflowing(), [])
+    want("...and nothing beside it", g.PANEL.overlaps(), [])
+    want("...and its label fits its button", g.PANEL.overflowing(), [])
 
-    # PRESSING THE SHIPPED ONE TAKES THE DRAFT BUTTON TOO.
-    g.btnFinale()
-    drain(w)
-    want("the stages finale takes the draft button off as well",
-         drafted(g.PANEL) + shipped(g.PANEL), [])
-
-    # AND THE DEAL ITSELF.
+    # AND IT DEALS THE ATTRITION FINALE, not the stages one. This is the
+    # assertion that would have failed if FINALE.AoS were left pointing
+    # at startAdvanced, which is still in the file and reached by
+    # nothing.
     w, g = start("Standard", 0, Panel())
     g.setupAoS()
     drain(w)
     before = out_count(w, "Limitations") + out_count(w, "Limitation")
-    g.btnAttritionFinale()
+    g.btnFinale()
     drain(w)
-    want("the attrition finale takes both buttons off",
-         drafted(g.PANEL) + shipped(g.PANEL), [])
+    want("pressing it takes the finale button off",
+         shipped(g.PANEL), [])
     want("the attrition finale prints nothing in red", w.errors[:2], [])
     for deckname, cardname, n in KIT:
         want("the attrition finale deals %s" % deckname,
              on_table(w, deckname, cardname), n)
+
+    # AND NOTHING LANDS ON TOP OF ANYTHING ELSE. THIS IS THE QUESTION NO
+    # CHECK IN THIS REPOSITORY WAS ASKING. Every other assertion here is
+    # about what ONE call puts where: the right cards, the right order,
+    # the right spacing, the right row. Nothing compared a finale's
+    # positions against the positions SETUP had already filled, so the
+    # five threats were dealt straight through the four element mats -
+    # at aosMid(k, 5) against mats at aosMid(k, 4), alternating across
+    # ROW3 - and all 2845 assertions passed. The report was "the
+    # overlay".
+    #
+    # THE WINDOW IS THE PAINTED BOX, which is the honest definition of
+    # a collision on this table: AOS_BOX_HW/HD are sized so that two
+    # boxes at the standard pitch do not touch, so anything inside that
+    # window is two cards sharing felt. It caught a second one the same
+    # minute: the Covert Assembly was offset from its stack by AOS_COL,
+    # a COLUMN pitch used as a row gap, and lay across it.
+    _hw, _hd = 2 * float(g.AOS_BOX_HW), 2 * float(g.AOS_BOX_HD)
+    _at = [(o.name, o.pos[0], o.pos[2]) for o in w.table.values()
+           if not o.name.endswith((" Table", " Rules"))]
+    want("the attrition finale lands nothing on top of anything else",
+         sorted("%s / %s" % (a[0], b[0])
+                for i, a in enumerate(_at) for b in _at[i + 1:]
+                if abs(a[1] - b[1]) < _hw and abs(a[2] - b[2]) < _hd), [])
+    # AND THE ROW IT NEEDED IS THE ONE IT EMPTIED. The element mats do
+    # nothing in this finale and ROW3 is the only row the book leaves
+    # free - "Keep the machine. Your Assemblies stay on the table" -
+    # so they go back in the box and the five threats take the width.
+    want("...because the element mats went home", out(w, "Element Mats"), 0)
     # THE MISSION DECK IS EIGHT MISSIONS AND NOTHING ELSE, which is the
     # simplification that retired a whole class of bug. AoSD_Missions was
     # fourteen cards of two kinds - six Overheat cards sharing the mission
@@ -3952,9 +3981,8 @@ def draft_finale_assertions():
     drain(w)
     want("setting AoS up again restores the shipped book",
          corner(w), ["AoS Rules"])
-    want("...and offers both endings again",
-         drafted(g.PANEL) + shipped(g.PANEL),
-         ["Attrition Finale", "Start the Finale"])
+    want("...and offers its one finale button again",
+         shipped(g.PANEL), ["Start the Finale"])
 
 
 
@@ -4074,13 +4102,10 @@ def save_state_assertions():
     # directly: the two controls that act on the cards still in front of
     # the player.
     fin = [b["label"] for b in g2.PANEL.buttons if b["fn"] == "btnFinale"]
-    draft = [b["label"] for b in g2.PANEL.buttons
-             if b["fn"] == "btnAttritionFinale"]
     char = [b["fn"] for b in g2.PANEL.buttons if b["fn"] == "btnChar"]
-    want("a reloaded AoS table still offers its finale",
-         fin, ["Start the Finale"])
-    want("...and the attrition finale beside it",
-         draft, ["Attrition Finale"])
+    want("a reloaded AoS table still offers its finale", fin,
+         ["Start the Finale"])
+    want("...exactly once", len(fin), 1)
     want("...and the character button", char, ["btnChar"])
 
     # A FINALE ALREADY STARTED STAYS STARTED, which is the other half of

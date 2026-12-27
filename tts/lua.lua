@@ -910,6 +910,19 @@ AOS_BACKDOOR_X = AOS_RIGHT - AOS_COL
 -- centred-row idiom this file already uses for the element mats and the
 -- Backdoor Routines, and not a column or a pile. ROW3 is free now that
 -- the kit's reference deck has gone.
+-- THE RUNG'S OWN TWO NUMBERS: how many threats start Approaching, and
+-- how many missions the finale demands. Easy 4/3 down to Nobulous 1/6,
+-- straight off rules/aos_finale_attrition.html.
+--
+-- THE SCRIPT COULD ALWAYS READ THE RUNG and for three days told the
+-- player it could not: the chat said "SET THE RUNG, the part the script
+-- cannot see" and then recited all four rows of a table, while
+-- STATE.difficulty sat two lines away and every other AoS setup read it.
+-- A comment that explains an absence is worth checking against the
+-- state it claims is missing.
+AOSF_RUNG = { Easy = {4, 3}, Standard = {3, 4},
+              Hard = {2, 5}, Nobulous = {1, 6} }
+
 AOSF_PAYLOAD_X = (aosCol(5) + aosCol(6)) / 2
 AOSF_ASSEMBLY_X = AOS_BACKDOOR_X
 AOSF_THREATS = 5
@@ -4776,6 +4789,33 @@ end
 -- exactly 1 Limitation per stage" - so the Limitation deck and the card
 -- it has revealed are still in play. The element mats, the Backdoor
 -- Routines and whatever a tier laid face-up all stay too.
+-- AND WHAT THE ATTRITION FINALE CLEARS ON TOP OF THAT: the four element
+-- mats. THE ROW IS THE REASON. This table has exactly three rows -
+-- ROW1 the decks, ROW2 the five Assembly spaces, ROW3 the mats - and
+-- the felt measures 36.1 deep, so at the 10.3 pitch a fourth row would
+-- hang off the bottom edge. The attrition finale needs a row of FIVE
+-- cards that never leave the table, and the book says in as many words
+-- "Keep the machine. Your Assemblies stay on the table", so ROW2 is
+-- spoken for. ROW3 is the only row construction is genuinely finished
+-- with: nothing in this finale funds a Program, which is all an element
+-- mat is for.
+--
+-- IT WAS NOT CLEARED UNTIL 2026-12-27, and the row was dealt anyway, at
+-- aosMid(k, 5) against mats at aosMid(k, 4) - so the five threats came
+-- down INTERLEAVED with the four mats, alternating across one row,
+-- -11.72 / -8.79 / -5.86 / -2.93 and so on. Every assertion passed:
+-- the cards were in the right order, at the right spacing, on the right
+-- z. Nothing in this repository compares where one setup puts a card
+-- against where an EARLIER setup already put one.
+function aosAttritionBoxes()
+  local out = aosAdvancedBoxes()
+  for k = 1, AOS_MATS do
+    table.insert(out, {x = aosMid(k, AOS_MATS), z = AOS_ROW3,
+                       hw = AOS_BOX_HW, hd = AOS_BOX_HD})
+  end
+  return out
+end
+
 function aosAdvancedBoxes()
   local out = {}
   local function box(x, z)
@@ -4852,7 +4892,7 @@ end
 -- worse: a row one card short is a clock that never runs out, and
 -- nothing on the table would say so.
 function startAttritionFinale()
-  step(function() clearBoxes(aosAdvancedBoxes()) end)
+  step(function() clearBoxes(aosAttritionBoxes()) end)
   step(function()
     -- ON THE SPACE THE PROGRAM DECK LEFT, and the revealed mission goes
     -- on the space the revealed Program left - aosCol(AOS_PROGRAM),
@@ -4893,9 +4933,15 @@ function startAttritionFinale()
     -- face down would show the state the finale ENDS in and hide the one
     -- it starts in. Approaching is the duplex front.
     --
+    -- ON ROW3, WHICH THE STEP ABOVE EMPTIED. The four element mats live
+    -- here all through construction and do nothing in this finale, so
+    -- they go back in the box and the row of five takes the whole width.
+    --
     -- ALL FIVE APPROACHING, which is no rung at all: Easy starts 4 and
-    -- Nobulous 1. The player turns the others over, because the script
-    -- cannot know which difficulty was chosen.
+    -- Nobulous 1. The player turns the others over - not because the
+    -- script cannot see the rung, which it can and which the chat now
+    -- names, but because WHICH of the five start Imminent is a choice
+    -- the book does not make for you.
     local threats = deckOut('Attrition Threats',
                             {aosMid(1, AOSF_THREATS), 3, AOSF_THREAT_Z},
                             FACEUP)
@@ -4908,13 +4954,26 @@ function startAttritionFinale()
     -- which only an NRJ Tier III game uses and which the chat says to put
     -- back otherwise.
     deckOut('Attrition Assemblies', {AOSF_ASSEMBLY_X, 3, AOS_ROW2}, FACEUP)
+    -- BESIDE THE STACK, NOT UNDER IT. This card sat at
+    -- AOS_ROW2 - AOS_COL for three days and OVERLAPPED the stack above
+    -- it: AOS_COL is CARD_W, the pitch between COLUMNS, and these cards
+    -- are portrait, so a gap of one card's width is about three
+    -- quarters of a card's length. It reads as a tidy offset in the
+    -- source and as one card lying across another on the felt.
+    --   AOS_DISCARD_X / AOS_DISCARD_Z is a PAINTED box and it is empty
+    -- by now - aosAdvancedBoxes() sweeps the discard pile into the box
+    -- in this finale's first step - so the odd ninth card gets a space
+    -- of its own rather than a patch of felt.
     deckOut('Attrition Covert Assembly',
-            {AOSF_ASSEMBLY_X, 3, AOS_ROW2 - AOS_COL}, FACEUP)
+            {AOS_DISCARD_X, 3, AOS_DISCARD_Z}, FACEUP)
   end)
   step(function()
     say('THE ATTRITION FINALE -- not the ending in rules/aos.html. What' ..
         ' is left of the Program deck and both piles are back in the' ..
-        ' box. The book in the corner is the one to play from.' ..
+        ' box, AND SO ARE THE FOUR ELEMENT MATS: nothing in this finale' ..
+        ' funds a Program, and the threat row needs their row. If you' ..
+        ' had parked a built Assembly on one, take it back out of the' ..
+        ' AoS bag. The book in the corner is the one to play from.' ..
         '\n\nSWAP THE ASSEMBLIES. For each of your three built' ..
         ' Assemblies, take the matching card from the face-up stack on' ..
         ' the right -- the Build slots are identical, so leave every' ..
@@ -4922,12 +4981,12 @@ function startAttritionFinale()
         ' Overheated. The new face carries that Assembly\'s FINALE' ..
         ' EFFECT, once per game. Put the Covert Sensor Array back unless' ..
         ' you are playing NRJ Tier III.' ..
-        '\n\nSET THE RUNG, the part the script cannot see. The row is' ..
-        ' dealt ALL FIVE APPROACHING: turn cards to Imminent until the' ..
-        ' number left on Approaching matches your difficulty -- Easy 4,' ..
-        ' Standard 3, Hard 2, Nobulous 1. Then CUT THE MISSION DECK,' ..
-        ' face down and without looking, to Easy 3, Standard 4, Hard 5,' ..
-        ' Nobulous 6, and reveal the top one.' ..
+        '\n\nSET THE RUNG. The row is dealt ALL FIVE APPROACHING: on ' ..
+        STATE.difficulty .. ' turn ' .. (5 - AOSF_RUNG[STATE.difficulty][1]) ..
+        ' of them to Imminent, leaving ' .. AOSF_RUNG[STATE.difficulty][1] ..
+        ' Approaching. Then CUT THE MISSION DECK, face down and without' ..
+        ' looking, to ' .. AOSF_RUNG[STATE.difficulty][2] ..
+        ' cards, and reveal the top one.' ..
         '\n\nTake all 17 dice as your pool. REC and STR are whatever' ..
         ' construction left them. Health is whatever you arrived with,' ..
         ' raised to 3 if it is lower.')
@@ -4965,25 +5024,22 @@ end
 FINALE = {
   NAP = {'Start the Final Exam', startExam, {0.29, 0.23, 0.42}},
   BAT = {'Start the Tyrant Battle', startBattle, {0.17, 0.37, 0.29}},
-  AoS = {'Start the Finale', startAdvanced, {0.48, 0.13, 0.21}},
-}
-
--- AND THE ONE GAME WITH A SECOND ENDING TO CHOOSE FROM. Same shape as
--- FINALE and read beside it, because it is the same row of the panel
--- and the same STATE.finale; a game with no draft kit has no entry and
--- gets no button. The colour is the Mission cards' own band (ACC in
--- generator/build_aosfinale.py), so the button and the deck it deals
--- are the one object to the eye - AoS red would have made it a second
--- copy of the button beside it.
---
--- AND THE LABEL IS SHORTER THAN THE ONE IT REPLACES, deliberately.
--- 'Start the Draft Finale' was 22 glyphs in a bubble sized for 16 and
--- AGENTS.md named it as the pair that goes first if either ever stops
--- fitting; 'Start the Attrition Finale' would have been 26. The verb
--- went instead, which Panel.overflowing in tts/test_setup.py is what
--- actually decides.
-DRAFT_FINALE = {
-  AoS = {'Attrition Finale', startAttritionFinale, {0.54, 0.35, 0.13}},
+  -- AND AoS's IS THE ATTRITION ONE SINCE 2026-12-27. For three days
+  -- this row carried TWO AoS buttons, because the attrition ending
+  -- arrived as a draft kit beside the shipped one and both were offered.
+  -- Jon: "There are two finale buttons." They are one again, and the one
+  -- is the attrition finale - which is what "get rid of all the old
+  -- stuff" meant for the panel as well as for the cards.
+  --
+  -- startAdvanced IS NOW REACHED BY NOTHING, and is kept anyway. It is
+  -- the stages finale: the ending rules/aos.html still describes, the
+  -- one simulation/aos.py models, and the one the Program mixes were
+  -- calibrated against. Deleting it would throw away the only ending in
+  -- this repository that any measurement is about. THE PRICE OF KEEPING
+  -- THE BUTTON OFF is that the table no longer plays what the shipped
+  -- rulebook says it plays; that gap closes when aos.html is rewritten,
+  -- and not before.
+  AoS = {'Start the Finale', startAttritionFinale, {0.48, 0.13, 0.21}},
 }
 
 -- ONCE. Pressing it twice would deal a second set of Final Exams onto
@@ -4994,23 +5050,13 @@ function btnFinale()
   local f = FINALE[STATE.game]
   if not f or STATE.finale then return end
   STATE.finale = true
-  STATE.draft = false
-  refreshPanel()
-  f[2]()
-end
-
--- ONCE, AND INSTEAD OF THE OTHER ONE. It sets the same flag, so
--- starting either ending takes BOTH buttons off the panel: you play one
--- finale. Nothing here checks which cards are on the table - a player
--- who presses this has three Assemblies built, the same assumption
--- btnFinale makes.
-function btnAttritionFinale()
-  local f = DRAFT_FINALE[STATE.game]
-  if not f or STATE.finale then return end
-  STATE.finale = true
-  -- BEFORE refreshPanel, which is what puts the kit's own book in the
-  -- corner: rulesWanted() reads this flag.
-  STATE.draft = true
+  -- BEFORE refreshPanel, which reloads the corner from rulesWanted() on
+  -- EVERY call. The flag is no longer "which of two buttons was
+  -- pressed" but simply "this game's finale has a book of its own",
+  -- which AoS's does and the other two do not. DRAFT_BOOK is declared
+  -- further down the file; Lua resolves a global when the line RUNS, so
+  -- the order does not matter here and would matter in a local.
+  STATE.draft = (DRAFT_BOOK[STATE.game] ~= nil)
   refreshPanel()
   f[2]()
 end
@@ -5138,22 +5184,14 @@ function refreshPanel()
   if FINALE[g] and not STATE.finale then
     btn(FINALE[g][1], 'btnFinale', -2.44, 0.36, 1240, FINALE[g][3])
   end
-  -- BESIDE IT, NOT UNDER IT. The two endings are one choice, so they
-  -- are one row; the row below is the character button, which is a
-  -- different kind of thing. 1240 half-width puts the first button's
-  -- right edge at -1.20 and this one's left edge at -0.78, and the
-  -- label is 22 glyphs, the longest on the mat, in a bubble sized for
-  -- 16. THE FIT AND THE GAP ARE HELD IN tts/test_setup.py, by
-  -- Panel.overflowing and Panel.overlaps, and NOT in check_app_sync.py
-  -- whatever the comment above btnDiff implies: all check_app_sync
-  -- does with them is assert that test_setup still contains those two
-  -- assertions. Three owners, two of them one step removed - so a
-  -- longer label fails in the suite, which has to be RUN.
-  if DRAFT_FINALE[g] and not STATE.finale then
-    btn(DRAFT_FINALE[g][1], 'btnAttritionFinale', 0.46, 0.36, 1240,
-        DRAFT_FINALE[g][3])
-  end
-
+  -- AND NOTHING BESIDE IT. A second button sat at 0.46 on this row for
+  -- three days, while AoS offered two endings; the position above is
+  -- exactly the one this row had before that, so taking it away
+  -- restores the panel rather than leaving a hole. Panel.overflowing
+  -- and Panel.overlaps in tts/test_setup.py are what hold the fit, NOT
+  -- check_app_sync.py whatever the comment above btnDiff implies - all
+  -- check_app_sync does is assert those two assertions still exist. So
+  -- a label that outgrows its bubble fails in a suite somebody RUNS.
 
   btn('Pack up', 'btnPack', -3.80, 0.72, 420, {0.42, 0.18, 0.15})
 end
