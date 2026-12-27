@@ -887,29 +887,38 @@ AOS_OFFER = 5
 AOS_BACKDOOR_X = AOS_RIGHT - AOS_COL
 
 -- THE ATTRITION FINALE'S SPACES, reached by startAttritionFinale and by
--- nothing else. Every one is either a space the construction phase has
--- just been cleared out of or one this table has never used, so the kit
--- adds no space to aosBoxes() - which is the right thing twice over,
--- because that list is also the snap points AND the felt make_template.py
--- prints. A draft the game has not adopted does not get a printed space.
+-- nothing else - AND PAINTED, SINCE 2026-12-27. They were deliberately
+-- absent from aosBoxes() while this was a draft: that list is the snap
+-- points AND the felt make_template.py prints, and a draft the game had
+-- not adopted did not get a printed space. The game has adopted it, the
+-- cards came down on bare felt, and Jon's report was "the overlay".
 --
--- THE PAYLOAD STACK TAKES TWO COLUMNS because it is landscape. aosCol(5)
--- and aosCol(6) are free on the top row - the comment above
--- AOS_DISCARD_X has said aosCol(5) is since 2026-11-12 - and the
--- Backdoor Routine stack that would have been in the way is on ROW1 at
--- AOS_BACKDOOR_X, which starts at 16.23; the stack reaches 14.01.
+-- THE PAYLOAD STACK IS LANDSCAPE, ON ROW2, LEFT OF THE ASSEMBLY OFFER.
+-- Jon asked for it there by name. It was two columns of the TOP row -
+-- aosCol(5) and aosCol(6) - which is a space with nothing beside it to
+-- read it against; under the Technician and above SET ASIDE it joins the
+-- column this table already has down its left-hand edge. The offer row's
+-- leftmost box starts at -14.53 and a landscape space is 7.91 across, so
+-- at AOS_TECH_X it spans -27.80 to -19.89 and clears it by five.
+--   AND IT IS LIFTED, not dropped: AOS_WIDE_LIFT puts a landscape space's
+-- top edge level with the portrait spaces beside it, the same relation
+-- the Technician has to the decks on ROW1.
 --
--- THE ASSEMBLY SWAP STACK takes the right-hand end of the offer row,
--- where the AoSD kit's threat supply used to stand. The five Assembly
--- designs run out at 14.65.
---
--- AND THE THREATS ARE A ROW, NOT A STACK, which is the one space the
--- attrition finale needs that the draft kit did not. Five cards that
--- never leave the table and are read LEFT TO RIGHT - the rightmost
--- Approaching card is the one that turns - so they want aosMid(), the
--- centred-row idiom this file already uses for the element mats and the
--- Backdoor Routines, and not a column or a pile. ROW3 is free now that
--- the kit's reference deck has gone.
+-- THE THREAT ROW IS THE MAT ROW PLUS ONE SPACE. Five cards that never
+-- leave the table and are read LEFT TO RIGHT - the rightmost Approaching
+-- card is the one that turns - and ROW3 is the row construction is
+-- finished with. aosMid(k, AOS_MATS) for k = 1..5 is the four element-mat
+-- spaces and one more at 14.65, which is bare felt between the mats and
+-- the banished dice at 25.02.
+--   WHICH IS WHY IT IS NOT aosMid(k, 5). A centred row of five sits at
+-- INTEGER multiples of AOS_COL and the four mats at HALF-integer ones, so
+-- the two rows interleave at half a card's pitch - nine overlapping
+-- rectangles across one row for the whole game if both were painted, and
+-- a row dealt through the mats if only one was. That is exactly what
+-- happened on 2026-12-26: five threats at aosMid(k, 5) came down
+-- alternating with four mats at aosMid(k, 4), and 2845 assertions passed.
+-- Sharing the mats' own pitch is what lets ONE row of boxes serve both
+-- phases; the price is a fifth box that construction leaves empty.
 -- THE RUNG'S OWN TWO NUMBERS: how many threats start Approaching, and
 -- how many missions the finale demands. Easy 4/3 down to Nobulous 1/6,
 -- straight off rules/aos_finale_attrition.html.
@@ -923,10 +932,13 @@ AOS_BACKDOOR_X = AOS_RIGHT - AOS_COL
 AOSF_RUNG = { Easy = {4, 3}, Standard = {3, 4},
               Hard = {2, 5}, Nobulous = {1, 6} }
 
-AOSF_PAYLOAD_X = (aosCol(5) + aosCol(6)) / 2
-AOSF_ASSEMBLY_X = AOS_BACKDOOR_X
+AOSF_PAYLOAD_X = AOS_TECH_X
+AOSF_PAYLOAD_Z = AOS_ROW2 + AOS_WIDE_LIFT
 AOSF_THREATS = 5
 AOSF_THREAT_Z = AOS_ROW3
+
+-- The kth threat space: the element mats' own pitch, one space longer.
+function aosThreatX(k) return aosMid(k, AOS_MATS) end
 
 -- The NAP Time Slot column, down the left. It has to clear the dice at
 -- -26.5 on one side and the Assignment deck, which reaches -14.07, on
@@ -1009,11 +1021,16 @@ ASSIGN_SLOTS = 4
 -- the button did exactly what it was written to do, and what it set up
 -- was the game the player had not asked for. That is why every deck
 -- here is reached by a control and not by a sentence.
+-- THE TWO ASSEMBLY DECKS LEFT THIS LIST ON 2026-12-27 and are not in it
+-- for the Final Exams' reason either: SETUP deals them now. 'Assemblies'
+-- and 'Covert Sensor Array' are the one-sided cards, under the names the
+-- retired double-sided decks used to carry, so setupAoS reaches them by
+-- the names it has always used and this list has three AoS entries where
+-- it had five.
 IN_THE_BAG = { 'Final Exams', 'Prototyrant Systems (A / B)',
                'Tyrant Attacks', 'Wake-Up',
                'Attrition Missions', 'Attrition Threats',
-               'Attrition Payload', 'Attrition Assemblies',
-               'Attrition Covert Assembly' }
+               'Attrition Payload' }
 
 -- The printed layout under the cards. One per game, each its own tile
 -- in its own bag, which is what lets them be different felts.
@@ -2548,8 +2565,23 @@ function aosBoxes()
   box(AOS_BACKDOOR_X, AOS_ROW1)          -- the Backdoor Routine stack
   box(AOS_RIGHT, AOS_ROW1)               -- what a tier deals face-up
   for k = 1, AOS_OFFER do box(aosMid(k, AOS_OFFER), AOS_ROW2) end
+  -- THE PAYLOAD STACK, left of the offer row and turned on its side. It
+  -- belongs to the attrition finale alone and construction leaves it
+  -- empty, which is the one thing this table has said no to before - a
+  -- painted box nothing can land in. It is painted anyway because EVERY
+  -- AoS game now ends in that finale, so the space is always reached;
+  -- what an empty one does in the meantime is tell a player the ending
+  -- is coming. The reverse - the cards arriving on unpainted felt - is
+  -- what Jon reported.
+  box(AOSF_PAYLOAD_X, AOSF_PAYLOAD_Z, AOS_WIDE_HW, AOS_WIDE_HD)
   box(AOS_TECH_X, AOS_ROW3)              -- Programs finished with
-  for k = 1, AOS_MATS do box(aosMid(k, AOS_MATS), AOS_ROW3) end
+  -- ROW3 IS ONE ROW OF FIVE, SERVING TWO PHASES: the four element mats
+  -- during construction, the five threats in the finale. They share the
+  -- mats' pitch for that reason - see the paragraph above AOSF_PAYLOAD_X
+  -- for why a centred five cannot - so the fifth space is simply the row
+  -- one longer, and it is the only one of the five that construction
+  -- never fills.
+  for k = 1, AOSF_THREATS do box(aosThreatX(k), AOS_ROW3) end
   box(AOS_RIGHT, AOS_ROW3)               -- banished dice
   return out
 end
@@ -3392,9 +3424,16 @@ function setupAoS()
     end
   end)
   -- THE ASSEMBLY OFFER. Five of the eight since 2026-12-15, design side
-  -- up, there for the whole game: the other three go back in the bag
-  -- UNTURNED, because their backs are Targets a player must not have
-  -- seen. It was six from 2026-11-24, bought against a setup gate the
+  -- up, there for the whole game: the other three go back in the bag.
+  --
+  -- THEY USED TO GO BACK UNTURNED, because an Assembly's back was a set of
+  -- finale Targets a player must not have seen. THE CARDS ARE SINGLE-SIDED
+  -- SINCE 2026-12-27 - AoSF_Assemblies under this label now - so there is
+  -- nothing on a back to protect, and what each card does in the finale is
+  -- printed on the face you build onto. rules/aos.html still describes the
+  -- double-sided cards and the stages ending that reads their backs; the
+  -- print still makes them. This table does not deal them.
+  -- It was six from 2026-11-24, bought against a setup gate the
   -- flat fronts of 2026-12-09 had already closed - simulation/aos.py's
   -- OFFER_SIZE carries the sweep and check_app_sync.py holds the two
   -- numbers together.
@@ -4917,8 +4956,8 @@ function startAttritionFinale()
     -- height of the stack says the same thing. That redundancy is the
     -- whole reason it is a stack rather than a track with a token, and it
     -- is why this kit asks for no marker.
-    deckOut('Attrition Payload',
-            {AOSF_PAYLOAD_X, 3, AOS_ROW1 + AOS_WIDE_LIFT}, FACEUP)
+    deckOut('Attrition Payload', {AOSF_PAYLOAD_X, 3, AOSF_PAYLOAD_Z},
+            FACEUP)
   end)
   step(function()
     -- THE ROW, LAID OUT AND NOT STACKED. These five cards are the whole
@@ -4943,30 +4982,26 @@ function startAttritionFinale()
     -- names, but because WHICH of the five start Imminent is a choice
     -- the book does not make for you.
     local threats = deckOut('Attrition Threats',
-                            {aosMid(1, AOSF_THREATS), 3, AOSF_THREAT_Z},
-                            FACEUP)
-    lineUp(threats, AOSF_THREATS, aosMid(1, AOSF_THREATS), AOSF_THREAT_Z,
+                            {aosThreatX(1), 3, AOSF_THREAT_Z}, FACEUP)
+    lineUp(threats, AOSF_THREATS, aosThreatX(1), AOSF_THREAT_Z,
            FACEUP, AOS_COL)
   end)
-  step(function()
-    -- THE SWAP STACK, face up so the effects can be read before the
-    -- trade. Nine cards come out: eight Assemblies and the Covert one,
-    -- which only an NRJ Tier III game uses and which the chat says to put
-    -- back otherwise.
-    deckOut('Attrition Assemblies', {AOSF_ASSEMBLY_X, 3, AOS_ROW2}, FACEUP)
-    -- BESIDE THE STACK, NOT UNDER IT. This card sat at
-    -- AOS_ROW2 - AOS_COL for three days and OVERLAPPED the stack above
-    -- it: AOS_COL is CARD_W, the pitch between COLUMNS, and these cards
-    -- are portrait, so a gap of one card's width is about three
-    -- quarters of a card's length. It reads as a tidy offset in the
-    -- source and as one card lying across another on the felt.
-    --   AOS_DISCARD_X / AOS_DISCARD_Z is a PAINTED box and it is empty
-    -- by now - aosAdvancedBoxes() sweeps the discard pile into the box
-    -- in this finale's first step - so the odd ninth card gets a space
-    -- of its own rather than a patch of felt.
-    deckOut('Attrition Covert Assembly',
-            {AOS_DISCARD_X, 3, AOS_DISCARD_Z}, FACEUP)
-  end)
+  -- THERE IS NO SWAP STACK, SINCE 2026-12-27, and no step where one was.
+  -- This finale dealt nine Assemblies face up for three days and told the
+  -- player to trade their three built cards for the matching ones by hand,
+  -- because the shipped Assemblies were double-sided and the finale
+  -- effects were on cards construction had never seen.
+  --   SETUP DEALS THESE CARDS NOW. Jon's call: "the one-sided assembly
+  -- cards are the cards that should be used during the construction
+  -- phase... the old double-sided cards are not of use for anything
+  -- anymore." The effect is printed on the face a Program is installed
+  -- onto, so it is readable all through the build - which is the point of
+  -- it, since which effect you are working towards is now part of choosing
+  -- where a Program goes - and the finale has nothing to hand over.
+  --   WHICH ALSO RETIRES THE ONE THING THIS BUTTON COULD NOT DO. The swap
+  -- was by hand because the script never saw an install and does not know
+  -- which three Assemblies are built or which Programs sit on which; a
+  -- trade it cannot perform is a trade that should not need performing.
   step(function()
     say('THE ATTRITION FINALE -- not the ending in rules/aos.html. What' ..
         ' is left of the Program deck and both piles are back in the' ..
@@ -4974,13 +5009,11 @@ function startAttritionFinale()
         ' funds a Program, and the threat row needs their row. If you' ..
         ' had parked a built Assembly on one, take it back out of the' ..
         ' AoS bag. The book in the corner is the one to play from.' ..
-        '\n\nSWAP THE ASSEMBLIES. For each of your three built' ..
-        ' Assemblies, take the matching card from the face-up stack on' ..
-        ' the right -- the Build slots are identical, so leave every' ..
-        ' installed Program exactly where it is, Regulated or' ..
-        ' Overheated. The new face carries that Assembly\'s FINALE' ..
-        ' EFFECT, once per game. Put the Covert Sensor Array back unless' ..
-        ' you are playing NRJ Tier III.' ..
+        '\n\nYOUR THREE BUILT ASSEMBLIES ARE READY AS THEY STAND. Each' ..
+        ' one already prints its FINALE EFFECT under the Build slots --' ..
+        ' usable once, after completing a mission with a Program from' ..
+        ' that Assembly. Leave every installed Program where it is,' ..
+        ' Regulated or Overheated. The unbuilt ones go back in the box.' ..
         '\n\nSET THE RUNG. The row is dealt ALL FIVE APPROACHING: on ' ..
         STATE.difficulty .. ' turn ' .. (5 - AOSF_RUNG[STATE.difficulty][1]) ..
         ' of them to Imminent, leaving ' .. AOSF_RUNG[STATE.difficulty][1] ..

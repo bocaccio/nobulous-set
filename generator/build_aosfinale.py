@@ -123,23 +123,38 @@ def C(title, sub, body, ftr='', acc=None, flavor='', size=None):
 # premium, so those three now sit on ordinary two-slot cards and are
 # UNPRICED. That is the open question this table leaves behind; it is not
 # mine to re-cut, and aosbuild.py owns the sweep either way.
+# IN aos.ASSEMBLIES' OWN ORDER, AND THAT IS A RULE SINCE 2026-12-27, not a
+# tidiness. These cards became the ones construction deals that day, which
+# put them under every by-nickname mechanism in tts/lua.lua: build_mod.py
+# nicknames a deck's cards '<card> N' positionally, so a card's INDEX HERE
+# is the name the script calls it by. setupAoS drops 'Assembly 4' at Tier III
+# to make room for the Covert one, and check_app_sync.py holds that index
+# against aos.ASSEMBLIES.
+#
+# THIS TABLE WAS IN A DIFFERENT ORDER until that day - the five unchanged
+# designs first, then the three v2 wanted a third Build slot for - and
+# nothing noticed, because while these were kit cards nothing addressed one
+# by name. 'Assembly 4' would have been the Articulated Arm, so Tier III
+# would have dealt the standard Sensor Array AND the Covert one and dropped
+# an Arm nobody asked about. _assert_shipped_fronts() holds the ORDER now
+# and not just the slots, which is the only thing that would ever say so.
 ASSEMBLIES = [
     ("Drive Train", "PY", "Momentum",
      "Skip Advance this turn. Recover 2 dice."),
+    ("Control Array", "BG", "Fine Control",
+     "+1 STR for the rest of the finale."),
     ("Balance Gyro", "PG", "Steady",
      "Gain 2 HP."),
     ("Sensor Array", "BY", "Early Warning",
      "Flip 2 Imminent threats to Approaching."),
+    ("Load Frame", "PY", "Reinforce",
+     "Return 1 discarded Payload card. Flip 2 Imminent threats to Approaching."),
+    ("Power Regulator", "BG", "Steady Current",
+     "+1 REC for the rest of the finale. Recover 4 dice now."),
     ("Articulated Arm", "GY", "Extra Hands",
      "On your next mission, you may spend up to 2 extra Programs from any of your Assemblies."),
     ("Traction Module", "PB", "Fresh Treads",
      "Recover 6 dice."),
-    ("Control Array", "BG", "Fine Control",
-     "+1 STR for the rest of the finale."),
-    ("Power Regulator", "BG", "Steady Current",
-     "+1 REC for the rest of the finale. Recover 4 dice now."),
-    ("Load Frame", "PY", "Reinforce",
-     "Return 1 discarded Payload card. Flip 2 Imminent threats to Approaching."),
 ]
 # ITS FINALE STAGE IS THE ONLY THING THIS CARD IS. generator/aos.py says so
 # in as many words - "the same design as the card it displaces, so Tier III's
@@ -179,6 +194,14 @@ def _assert_shipped_fronts():
     from aos import ASSEMBLIES as SHIPPED
     shipped = {n: ''.join(s) for n, s, _t, _e in SHIPPED}
     bad = []
+    # THE ORDER, FIRST, because it is the card's NAME at the table. A deck's
+    # cards are nicknamed '<card> N' by position, so index 4 here is
+    # 'Assembly 4', which setupAoS drops at Tier III to seat the Covert
+    # card. Slots that match in a different order are eight right cards
+    # answering to eight wrong names.
+    if [n for n, _s, _f, _t in ASSEMBLIES] != [n for n, _s, _b, _e in SHIPPED]:
+        bad.append('the order is not aos.ASSEMBLIES\': %s'
+                   % ', '.join(n for n, _s, _f, _t in ASSEMBLIES))
     for name, slots, _fx, _text in ASSEMBLIES:
         if name not in shipped:
             bad.append('%s is not a shipped Assembly' % name)

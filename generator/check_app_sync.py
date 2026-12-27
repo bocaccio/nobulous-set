@@ -520,6 +520,26 @@ check("the Sensor Array is the fourth Assembly, which tts/lua.lua drops by index
       "fourth is %r" % (ga["ASSEMBLIES"][3][0],))
 check("...and lua.lua still drops that index at Tier III",
       "dropCard(asm, 'Assembly 4')" in text("tts/lua.lua"))
+# ...AND THE DECK IT DROPS IT FROM IS THE ONE-SIDED ONE, SINCE 2026-12-27.
+# The index above is an index into THIS table, and the table has not been
+# what the mod deals since the one-sided Assemblies became the cards
+# construction puts out. build_aosfinale.py holds its own card list, and
+# that list was in its OWN order - the five unchanged designs first, then
+# the three v2 wanted a third Build slot for - which nothing noticed while
+# these were kit cards addressed by nobody. 'Assembly 4' would have been
+# the Articulated Arm, so Tier III would have dealt the standard Sensor
+# Array AND the Covert one.
+#
+# AN INDEX IS AN INVARIANT ACROSS TWO FILES THE MOMENT A SECOND FILE
+# PRINTS THE CARDS. _assert_shipped_fronts() holds the order at import
+# now; this is the same claim from outside, so a reorder fails whether or
+# not WeasyPrint is installed.
+check("...and the deck it drops it from is in the same order",
+      [n for n, _s, _f, _t in (py_tables("generator/build_aosfinale.py")
+                               .get("ASSEMBLIES") or [])]
+      == [a[0] for a in ga["ASSEMBLIES"]],
+      "%r" % ([n for n, _s, _f, _t in (py_tables("generator/build_aosfinale.py")
+                                       .get("ASSEMBLIES") or [])],))
 
 # ONE NAME IS SHARED BY TWO CARDS THAT ARE BOTH IN PLAY. The Assembly back
 # "Carry a Moving Load" is also a Specialized Program, and both are on the
@@ -3337,6 +3357,40 @@ _pg = next(n.value for n in ast.parse(text("generator/pack.py")).body
            and getattr(n.targets[0], "id", None) == "GAMES")
 _packed = {stem for decks in ast.literal_eval(_pg).values()
            for stem, _label in decks}
+
+# PRINTED, BUT IN NO BAG. A sheet the generator renders is normally a deck
+# in the mod as well, and a key missing from tts/decks.py is the
+# half-removal this file exists to catch. These are the exceptions, each
+# one by name with the reason attached - which is the shape AGENTS.md asks
+# for when something has to be kept or skipped, rather than a loosened
+# check nobody can read afterwards.
+#
+#   AoS_ElementMats   a mat is not a deck. The mod spawns the four as
+#                     separate objects.
+#
+#   AoS_Assemblies    THE DOUBLE-SIDED ASSEMBLIES, retired from the table
+#   NRJ_AoS_          on 2026-12-27. Design on the front, finale STAGE on
+#   CovertAssembly    the back - and the table stopped playing the stages
+#                     ending on 2026-12-26, when the attrition finale took
+#                     its place. Jon: "the one-sided assembly cards are the
+#                     cards that should be used during the construction
+#                     phase... the old double-sided cards are not of use
+#                     for anything anymore."
+#                       THE PRINT HAS NOT CAUGHT UP, deliberately.
+#                     build_aos.py still renders both sheets, pack.py still
+#                     puts them in the AoS and NRJ booklets, and
+#                     rules/aos.html still describes the double-sided cards
+#                     and the ending that reads their backs. That book and
+#                     these cards are consistent with each other; what is
+#                     out of step is the TABLE, which plays an ending
+#                     aos.html does not describe. Retiring the print is the
+#                     same change as rewriting that book, and it is not
+#                     this one.
+#                       SO THE EXEMPTION IS NARROW: these keys may be
+#                     absent from tts/decks.py and from nothing else. They
+#                     are still held to CARD_MANIFEST, still required in a
+#                     print-and-play, and still audited cell by cell.
+OFF_THE_TABLE = ("AoS_ElementMats", "AoS_Assemblies", "NRJ_AoS_CovertAssembly")
 for game in sorted(cat):
     for d in cat[game]["decks"]:
         key = d["sheet"].replace("_TTS.png", "")
@@ -3382,7 +3436,7 @@ for game in sorted(cat):
                       % (key, len(ents)),
                       len(set(backs)) == len(backs) and tiled and at == n,
                       "%r %r" % (backs, spans))
-        elif key not in ("AoS_ElementMats",):
+        elif key not in OFF_THE_TABLE:
             check("  %s is in tts/decks.py" % key, False)
         row = re.search(r"\n  %s\s+(\d+)x(\d+)\s+(portrait|landscape)"
                         % re.escape(key), man)
@@ -6728,9 +6782,17 @@ import decks as _ttsdecks
 _kitdecks = {d["key"]: d for d in _ttsdecks.DECKS if d["key"].startswith("AoSF_")}
 _kitwantdecks = {
     "AoSF_Missions": (8, "CardBack_AoSF_Mission", "Attrition Missions"),
-    "AoSF_Assemblies": (8, "CardBack_AoSF_Assembly", "Attrition Assemblies"),
+    # UNDER THE RETIRED DECKS' OWN NAMES, since 2026-12-27. These are the
+    # cards construction deals now, so setupAoS reaches them by the labels
+    # it has always used - 'Assemblies' and 'Covert Sensor Array' - and
+    # 'Assembly 4' is once more the card Tier III drops. The names were
+    # only free because AoS_Assemblies left tts/decks.py in the same
+    # change; two decks answering to one nickname is what card='Attrition
+    # Assembly' was there to prevent, and the distinct-nickname check
+    # below is what would say so if they ever collided again.
+    "AoSF_Assemblies": (8, "CardBack_AoSF_Assembly", "Assemblies"),
     "AoSF_CovertAssembly": (1, "CardBack_AoSF_Assembly",
-                            "Attrition Covert Assembly"),
+                            "Covert Sensor Array"),
     "AoSF_Threats": (5, "unique", "Attrition Threats"),
     "AoSF_Payload": (3, "CardBack_AoSF_Track", "Attrition Payload"),
 }

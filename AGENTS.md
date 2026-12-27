@@ -210,6 +210,81 @@ What stands in their place is `generator/build_aosfinale.py` ->
 book and `Attrition Finale` on the AoS panel - `startAttritionFinale` - as
 the button. `rules/AoS_FINALE_ATTRITION_V2.md` is the design.
 
+AND `AoSF_Assemblies` IS THE GAME'S ASSEMBLY DECK SINCE 2026-12-27, not
+the finale's. Jon: "the one-sided assembly cards are the cards that should
+be used during the construction phase. They show the effects that would be
+available for use during the finale, so players can decide which effects
+they want to work for when installing programs. The old double-sided cards
+are not of use for anything anymore." So `setupAoS` deals them, the finale
+hands nothing over, and the nine-card face-up SWAP STACK that stood at
+`AOSF_ASSEMBLY_X` for one day is gone with its constant. THE SWAP WAS
+ALWAYS BY HAND because the script never saw an install and does not know
+which three Assemblies are built or which Programs sit on which; a trade it
+cannot perform is a trade that should not need performing.
+
+AND A DECK TAKES ON AN INDEX INVARIANT THE MOMENT A SETUP DEALS IT.
+`build_mod.py` nicknames a deck's cards `'<card> N'` by POSITION, so a
+card's index in `build_aosfinale.py`'s `ASSEMBLIES` is the name
+`tts/lua.lua` calls it by - and `setupAoS` drops `'Assembly 4'` at Tier III
+to seat the Covert card. That table had been in its OWN order since it was
+written (the five unchanged designs, then the three v2 wanted a third Build
+slot for) and nothing noticed, because while these were kit cards NOTHING
+ADDRESSED ONE BY NAME. `'Assembly 4'` would have been the Articulated Arm,
+so Tier III would have dealt the standard Sensor Array AND the Covert one.
+`_assert_shipped_fronts()` holds the ORDER now and not just the slots, and
+`check_app_sync.py` makes the same claim from outside so it fails without
+WeasyPrint. A table that is only read is free to be in any order; a table
+that is DEALT is a table of names.
+
+AND THE TWO DOUBLE-SIDED DECKS ARE PRINTED BUT IN NO BAG. `AoS_Assemblies`
+and `NRJ_AoS_CovertAssembly` left `tts/decks.py` - THAT MANIFEST IS WHAT
+FILLS THE BAG - and `generator/check_app_sync.py` exempts those two keys
+BY NAME from "is in tts/decks.py", in `OFF_THE_TABLE` beside
+`AoS_ElementMats`, with the reason attached. The exemption is narrow: they
+are still held to `CARD_MANIFEST`, still required in a print-and-play and
+still audited cell by cell.
+  THE PRINT HAS NOT CAUGHT UP, DELIBERATELY. `build_aos.py` still renders
+both sheets, `pack.py` still puts them in the AoS and NRJ booklets, and
+`rules/aos.html` still describes the double-sided cards and the stages
+ending that READS THEIR BACKS. That book and those cards are consistent
+with each other; what is out of step is the TABLE. Retiring the print is
+the same change as rewriting `aos.html`, and that change also has to answer
+what the ladder means - 66.3/49.8/38.2/24.3 was measured through the stages
+finale, and NOTHING MODELS THE ATTRITION ONE.
+  IT ALSO VOIDS A SETUP RULE NOBODY WILL NOTICE. `aos.html` says the
+unoffered Assemblies go back "without turning them over", because a back
+was a set of finale Targets. A single-sided card has nothing to protect, so
+at the table that clause now protects nothing - which is the POINT of the
+change (the effect is readable while you build) and not a side effect of
+it.
+
+AND ROW3 IS ONE ROW OF FIVE SERVING TWO PHASES, SINCE THE SAME DAY. Jon
+asked for "5 slots for the threat cards" and a landscape space "to the left
+of the assembly cards" for the payload, and both are in `aosBoxes()` now -
+which is the painted felt AND the snap points, so `make_template.py` has to
+be re-run and the mod rebuilt after either moves.
+  THE THREAT ROW TAKES THE ELEMENT MATS' OWN PITCH, `aosThreatX(k) =
+aosMid(k, AOS_MATS)` for k = 1..5: the four mat spaces and one more at
+14.65. NOT `aosMid(k, 5)`. A centred row of five sits at INTEGER multiples
+of `AOS_COL` and four mats at HALF-integer ones, so the two interleave at
+half a card's pitch - which is why the row came down THROUGH the mats on
+2026-12-26, and why painting both would print nine overlapping rectangles
+across one row for the whole game. Sharing the mats' pitch is the only
+thing that lets ONE row of boxes serve both phases; the price is a fifth
+box construction leaves empty.
+  AND THE PAYLOAD LEFT THE TOP ROW. It was `aosCol(5)`/`aosCol(6)`, a space
+with nothing beside it to read it against; at `AOS_TECH_X` on ROW2, lifted
+by `AOS_WIDE_LIFT` so a landscape space's top edge is level with the
+portrait ones, it joins the column this table already has down its left
+edge and clears the offer row by five units.
+  BOTH SPACES ARE PAINTED THOUGH CONSTRUCTION NEVER FILLS THEM, which is
+the one thing this table has said no to before - see `napSnaps`, where a
+snap with nothing to land on it printed a box on the mat for a card that
+had left the game. The difference is that EVERY AoS game now ends in this
+finale, so the spaces are always reached; what an empty one does in the
+meantime is tell a player the ending is coming. The reverse - cards
+arriving on unpainted felt - is what got reported.
+
 READ THE REST OF THIS SECTION FOR ITS LESSONS, NOT ITS FILE NAMES. Every
 paragraph below about the kit records a real failure and the shape of it
 repeats; the components it names no longer exist. Three of those lessons

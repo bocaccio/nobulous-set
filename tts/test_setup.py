@@ -1437,8 +1437,15 @@ def layout_assertions():
                     # is one space per Assembly. Cutting the offer to
                     # five is what separated the two numbers and made
                     # this read 21 against a table of 20.
+                    #   AND 21 SINCE 2026-12-27, for the two spaces the
+                    # attrition finale was dealing onto bare felt: the
+                    # landscape PAYLOAD space left of the offer row, and
+                    # a FIFTH space on the bottom row. That row is one
+                    # row serving two phases now - four element mats in
+                    # construction, five threats in the finale - so the
+                    # mats' count is not what sizes it any more.
                     exp = (1 + 4 + 1 + 1 + 1 + int(g.AOS_OFFER)
-                           + 1 + int(g.AOS_MATS) + 1)
+                           + 1 + 1 + int(g.AOSF_THREATS) + 1)
                 elif which == "IMP":
                     # The two candidate stacks and their discard in
                     # the back corner; the Dossier, five deployed
@@ -1888,12 +1895,13 @@ def in_the_bag_assertions():
     # check_cards.py were, and neither reads IN_THE_BAG.
     #   THEIR REASON IS NOT THE OTHERS'. The Final Exams and the pair
     # are dealt by a finale button; the Wake-Up is handed over in
-    # words. These five are dealt by nothing at all, on purpose: the
-    # AoS button sets up the shipped stages game, and the rework's
-    # components alongside it would be two finales on one table.
-    want("nine decks are declared as staying in the bag", bagged,
-         ["Attrition Assemblies", "Attrition Covert Assembly",
-          "Attrition Missions", "Attrition Payload", "Attrition Threats",
+    # words. The three Attrition decks are dealt by a finale button too.
+    #   AND SEVEN SINCE 2026-12-27, down from nine: the attrition
+    # Assemblies and the Covert one became the cards CONSTRUCTION deals,
+    # so a setup reaches them and they have no business in a list of
+    # decks no setup touches.
+    want("seven decks are declared as staying in the bag", bagged,
+         ["Attrition Missions", "Attrition Payload", "Attrition Threats",
           "Final Exams", "Prototyrant Systems (A / B)",
           "Tyrant Attacks", "Wake-Up"])
     for which, tier in (("BAT", 0), ("BAT", 3), ("NAP", 0), ("NAP", 3),
@@ -3781,12 +3789,14 @@ def draft_finale_assertions():
            # prints cards, the 20 dice and the dial chip, so the track's
            # borrowed token became the cards themselves.
            ("Attrition Payload", "Payload", 3),
-           # AND THE ASSEMBLIES COME OUT TOO, which the draft kit never had
-           # to do - it resolved the Assembly backs already on the table.
-           # These are single-sided with the finale effect on the face, so
-           # the player trades three of them in.
-           ("Attrition Assemblies", "Attrition Assembly", 8),
-           ("Attrition Covert Assembly", "Covert Assembly", 1))
+           # AND THE ASSEMBLIES ARE NOT HERE, SINCE 2026-12-27. They were,
+           # for one day, as a nine-card face-up swap stack the player
+           # traded three cards into by hand. SETUP deals them now - they
+           # are the Assemblies - so the finale has nothing to hand over
+           # and this list is back to the three decks the ending itself
+           # introduces. What asserts they are out is the offer assertion
+           # at the end of this function.
+           )
 
     def on_table(w, deckname, cardname):
         n = 0
@@ -3905,9 +3915,18 @@ def draft_finale_assertions():
     row = sorted((o for o in w.table.values()
                   if o.name.startswith("Attrition Threat")),
                  key=lambda o: o.pos[0])
+    # ON THE ELEMENT MATS' OWN PITCH, which is the fix for the overlap
+    # the assertion below this one caught. A centred row of five sits at
+    # integer multiples of AOS_COL and the mats at half-integer ones, so
+    # the two interleave; sharing the mats' pitch is what lets one row of
+    # painted boxes serve both phases. READ OUT OF aosThreatX AND NOT
+    # RETYPED: the whole point is that these are the mats' spaces.
     want("the five threats are laid out in a row, not stacked",
          [round(o.pos[0], 2) for o in row],
-         [round(float(g.aosMid(k, 5)), 2) for k in range(1, 6)])
+         [round(float(g.aosThreatX(k)), 2) for k in range(1, 6)])
+    want("...on the four element-mat spaces and one more",
+         [round(float(g.aosThreatX(k)), 2) for k in range(1, 5)],
+         [round(float(g.aosMid(k, g.AOS_MATS)), 2) for k in range(1, 5)])
     want("...all on one line",
          sorted({round(o.pos[2], 2) for o in row}),
          [round(float(g.AOSF_THREAT_Z), 2)])
@@ -3923,12 +3942,15 @@ def draft_finale_assertions():
     # finale reveals one per run too (rules/aos_mission_draft.html).
     want("...and leaves the Limitation deck out",
          out_count(w, "Limitations") + out_count(w, "Limitation") > 0, True)
-    # THE SHIPPED ASSEMBLY OFFER IS LEFT ALONE, and the attrition
-    # Assemblies are a SEPARATE set of cards beside it. They have to be:
-    # card='Attrition Assembly' in tts/decks.py exactly so the two decks
-    # do not give their cards one nickname, which they did on the first
-    # draft of this change. This assertion is what tells them apart.
-    want("...and leaves the shipped Assembly offer alone",
+    # AND THE ASSEMBLY OFFER IS STILL ON THE TABLE, UNTOUCHED. The book
+    # says "Keep the machine. Your Assemblies stay on the table", and
+    # since 2026-12-27 those cards ARE the one-sided ones - setup deals
+    # them, nicknamed 'Assembly N' under the names the retired
+    # double-sided decks used to carry. So this assertion changed meaning
+    # without changing its number: it used to prove the finale's swap
+    # stack had not been confused with the offer, and now it proves the
+    # finale leaves the built machine where it stands.
+    want("...and leaves the Assembly offer alone",
          sum(1 for o in w.table.values()
              if o.name.startswith("Assembly ")), g.AOS_OFFER)
 

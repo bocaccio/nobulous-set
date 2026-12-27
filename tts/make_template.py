@@ -498,6 +498,16 @@ def draw_aos(d, lua):
     r2 = float(g.AOS_ROW2)
     for _k in range(1, int(g.AOS_OFFER) + 1):
         label(d, "ASSEMBLY", float(g.aosMid(_k, int(g.AOS_OFFER))), r2, fit=fit)
+    # THE PAYLOAD STACK, left of them and turned on its side. Labelled
+    # because it is the one space on this felt that construction never
+    # fills: three cards come down on it at the finale and nothing before
+    # then, so an unlabelled rectangle there would read as a space the
+    # setup had forgotten. The five threat spaces on ROW3 are NOT
+    # labelled, for the opposite reason - four of them are element mats
+    # for the whole of construction, and a mat says what it is on the
+    # card, the way a threat does.
+    label(d, "PAYLOAD", float(g.AOSF_PAYLOAD_X), float(g.AOSF_PAYLOAD_Z),
+          fit=float(g.AOS_WIDE_HW) * 1.8)
 
 
 def draw_imp(d, lua):

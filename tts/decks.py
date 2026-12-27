@@ -90,15 +90,26 @@ DECKS = [
          game='AoS', label='Unstable Programs', card='Unstable Program'),
     dict(key='AoS_Volatile', count=8, w=8, h=1, back='unique', land=False,
          game='AoS', label='Volatile Programs', card='Volatile Program'),
-    # THE ASSEMBLIES ARE NOT A DECK YOU DRAW FROM. lua.lua's AOS_OFFER
-    # are revealed at setup design side up and stay there - five of the
-    # eight since 2026-12-15, six before it; the back is the finale stage
-    # the built Assembly becomes, which is why this is 'unique' backs and
-    # not a shared one. The card nickname is 'Assembly N' in the order of
-    # aos.ASSEMBLIES, and setupAoS drops 'Assembly 4' - the standard
-    # Sensor Array - at Tier III; check_app_sync.py holds that index.
-    dict(key='AoS_Assemblies', count=8, w=8, h=1, back='unique', land=False,
-         game='AoS', label='Assemblies', card='Assembly'),
+    # THERE IS NO AoS_Assemblies DECK ON THIS TABLE ANY MORE, since
+    # 2026-12-27. The eight double-sided Assemblies were the design on the
+    # front and the finale STAGE on the back, and the table stopped playing
+    # the stages ending when the attrition finale took its place on
+    # 2026-12-26. Jon's call: "the one-sided assembly cards are the cards
+    # that should be used during the construction phase... the old
+    # double-sided cards are not of use for anything anymore."
+    #   WHAT THAT BUYS is information. The one-sided card prints its finale
+    # effect on the face you build onto, so a player choosing where to
+    # install a Program can see which effect they are working towards -
+    # which the stages backs, being secret Targets, could not offer.
+    #   THE SHEET IS STILL PRINTED. generator/build_aos.py renders it,
+    # pack.py puts it in the AoS booklet and rules/aos.html describes the
+    # ending that resolves it; what left is the entry that puts the cards
+    # in a BAG, because THIS MANIFEST IS WHAT FILLS THE BAG. The two
+    # Assembly decks were out on one table at once for a day and the player
+    # was told to trade three cards by hand.
+    #   SO check_app_sync.py EXEMPTS THIS KEY BY NAME from "is in
+    # tts/decks.py", with the reason attached, rather than the check being
+    # loosened - see the AoS_ElementMats precedent beside it.
     dict(key='AoS_Limitations', count=6, w=6, h=1, back='CardBack_AoS_Limitation',
          land=False, game='AoS', label='Limitations', card='Limitation'),
     # ITS OWN BACK, NOT THE LIMITATION DECK'S. Jon spotted it on
@@ -147,22 +158,39 @@ DECKS = [
     # shipped front slot for slot, so construction is unchanged, and the
     # finale effect is printed where the advanced back used to be. The back
     # is therefore an ordinary card back.
-    # card='Attrition Assembly' AND NOT 'Assembly', which is not cosmetic.
-    # build_mod.py nicknames a deck's cards '<card> N', so card='Assembly'
-    # would have given these the SAME NICKNAMES as AoS_Assemblies' own
-    # cards - 'Assembly 1' .. 'Assembly 8' - and every by-nickname
-    # mechanism in lua.lua (dropCard, putHome, lineUp, findDeck's loose
-    # arm) would then have had two different cards answering to one name,
-    # on a table where both are out at once. Caught by counting card and
-    # label names across DECKS; nothing else would have said a word.
+    #
+    # THESE ARE THE ASSEMBLIES NOW, since 2026-12-27. They were a finale
+    # swap stack for a day - dealt face up at the finale, the player trading
+    # their three built cards for the matching ones by hand - and they are
+    # what setupAoS deals instead, so the trade never happens and the effect
+    # is readable all through construction. That is the point of the change
+    # and not a side effect of it: which effect you are working towards is
+    # now part of choosing where a Program goes.
+    #
+    # SO THEY CARRY THE RETIRED DECK'S OWN NAMES. card='Attrition Assembly'
+    # was not cosmetic while both decks were out at once - build_mod.py
+    # nicknames a deck's cards '<card> N', so two decks with card='Assembly'
+    # would have had 'Assembly 1'..'Assembly 8' answering to two cards each,
+    # and every by-nickname mechanism in lua.lua (dropCard, putHome, lineUp,
+    # findDeck's loose arm) would have picked whichever it found first. The
+    # names are FREE now that AoS_Assemblies has left this manifest, and
+    # taking them back is what lets setupAoS and its Tier III swap stand
+    # unchanged. check_app_sync.py counts card and label names across DECKS,
+    # which is the only thing that would ever say they had collided.
+    #
+    # AND THE ORDER IS LOAD-BEARING AGAIN BECAUSE OF THAT. 'Assembly 4' is
+    # the Sensor Array, which setupAoS drops at Tier III, and the nickname
+    # is the card's POSITION in generator/build_aosfinale.py's ASSEMBLIES.
+    # That table was in its own order until this change; it is held to
+    # aos.ASSEMBLIES' order now by _assert_shipped_fronts().
     dict(key='AoSF_Assemblies', count=8, w=8, h=1,
          back='CardBack_AoSF_Assembly',
-         land=False, game='AoS', label='Attrition Assemblies',
-         card='Attrition Assembly'),
+         land=False, game='AoS', label='Assemblies',
+         card='Assembly'),
     dict(key='AoSF_CovertAssembly', count=1, w=1, h=1,
          back='CardBack_AoSF_Assembly',
-         land=False, game='AoS', label='Attrition Covert Assembly',
-         card='Covert Assembly'),
+         land=False, game='AoS', label='Covert Sensor Array',
+         card='Covert Sensor Array'),
     # BOTH FACES ARE GAME FACES, so back='unique'. Which way up a threat
     # lies IS its state - Approaching on the front, Imminent on the back -
     # so dealing this deck face down would show a wrong state and hide
@@ -207,12 +235,10 @@ DECKS = [
          land=False, game='NRJ', label='Corrupted Limitations', card='Corrupted Limitation'),
     dict(key='NRJ_AoS_BackdoorRoutines', count=6, w=6, h=1, back='CardBack_NRJ_BackdoorRoutine',
          land=False, game='NRJ', label='Backdoor Routines', card='Backdoor Routine'),
-    # The ninth Assembly. Printed in AoS's own stylesheet so all nine are
-    # one card format - see generator/build_aos.py - but it ships with the
-    # campaign, so it is an NRJ deck here.
-    dict(key='NRJ_AoS_CovertAssembly', count=1, w=1, h=1, back='unique',
-         land=False, game='NRJ', label='Covert Sensor Array',
-         card='Covert Sensor Array'),
+    # THE NINTH ASSEMBLY IS OFF THIS TABLE TOO, for the reason above its
+    # eight siblings: it is double-sided, its back is a finale stage, and
+    # the one-sided AoSF_CovertAssembly took over its label and its job on
+    # 2026-12-27. Still printed, still in NRJ's booklet, no longer in a bag.
     dict(key='NRJ_ImposterScenarios', count=24, w=10, h=3, back='CardBack_NRJ_CouncilTest',
          land=False, game='IMP', label='Exhibits', card='Exhibit'),
     dict(key='NRJ_Imposters', count=5, w=5, h=1, back='unique', land=True,
