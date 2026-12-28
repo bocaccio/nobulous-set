@@ -204,6 +204,27 @@ def _d(name):
     return getattr(sys.modules[__name__], name)
 
 
+def turns_before_loss(rung):
+    """How many turns the row gives if no card is ever flipped back.
+
+    THE ONE PIECE OF ARITHMETIC THE BOOK PRINTS AND THIS FILE OWNS. Each
+    cycle is as long as the Approaching count it reset to, the ratchet
+    shortens the next one, and the payload absorbs ATT_PAYLOAD advances
+    before the next one loses - so the time the finale gives you is the sum
+    of the first ATT_PAYLOAD + 1 cycles.
+
+    IT IS DERIVED BECAUSE THE BOOK GOT IT WRONG. rules/aos.html said "the
+    first cycle is seven turns of runway and the last is four" until
+    2026-12-27; at Standard the first cycle is THREE turns, the last is one,
+    and seven is the TOTAL. check() holds the book to this function, so the
+    row of figures in the book cannot survive a change to the ratchet, the
+    payload depth or a rung's Approaching count.
+    """
+    a = _d("ATT_APPROACH")[rung]
+    return sum(max(_d("ATT_RATCHET_FLOOR"), a - i * _d("ATT_RATCHET"))
+               for i in range(_d("ATT_PAYLOAD") + 1))
+
+
 # ---------------------------------------------------------------------------
 
 class Finale(object):
@@ -921,6 +942,36 @@ def check():
         bad.append("the payload loss is unreachable: %d finales on a "
                    "one-card stack and none of them lost it" % fin1)
     configure()
+
+    # 6. THE BOOK'S OWN ARITHMETIC. rules/aos.html prints how many turns the
+    # row gives at each rung, and that row is derivable from three dials -
+    # so derive it and hold the book to it. The book carried "the first
+    # cycle is seven turns of runway and the last is four" for a day, which
+    # confuses a cycle with the whole row and is wrong about both; nothing
+    # could have caught it before this function existed.
+    configure()
+    book = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                        os.pardir, "rules", "aos.html")
+    try:
+        prose = " ".join(open(book, encoding="utf-8").read().split())
+    except IOError:
+        prose = ""
+        bad.append("rules/aos.html is not where this check expects it")
+    want = ", ".join("%d at %s" % (turns_before_loss(r), r) for r in RUNGS)
+    if prose and want not in prose:
+        bad.append("rules/aos.html does not print the turns the row gives: "
+                   "expected %r" % want)
+    # AND THE THRESHOLD IT TEACHES. Three flips is the first threat turn
+    # that gains time; the sidebar advised two until 2026-12-27 and a player
+    # following it measures 6.2 points behind at Hard. A positive phrase
+    # check cannot see a leftover, so the retired wording is banned too.
+    if prose and "<b>Three</b> is the first threat turn that gains" not in \
+            open(book, encoding="utf-8").read():
+        bad.append("rules/aos.html no longer teaches the gaining threshold")
+    for gone in ("treads water", "Two or more is what moves the clock",
+                 "turns of runway"):
+        if gone in prose:
+            bad.append("rules/aos.html still says %r" % gone)
 
     for line in bad:
         print("  FAIL  %s" % line)

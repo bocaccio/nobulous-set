@@ -1,3 +1,36 @@
+2026-12-27  AoS: the finale's turn-sequence sidebar taught a losing line,
+            and it is corrected
+  THE SIDEBAR SAID "Two or more is what moves the clock".  It is break-even
+  arithmetic: two flips put two cards back to Approaching and step 6 turns
+  one straight to Imminent, so a two-flip threat turn leaves you ONE card
+  ahead, bought with the whole turn you spent earning it.  Three flips is
+  the first turn that gains time, and three flips is 9 successes.
+  MEASURED, a player following that sidebar is 3.89 mean |off| against the
+  peg; one who defends the row only when the next advance would end the
+  game is 2.81, and one who never touches the row is 2.94.  Every arm fails
+  the 2.10 bar, and the sidebar itself costs 6.2 points at Hard.  It also
+  switches which loss condition fires: under the sidebar the payload takes
+  0.5% of finales and Health 21.0%, and under either sane policy the
+  payload takes 5.8-10.1% and Health 3.6-5.4%.
+  WHAT THE BOOK SAYS NOW: one flip runs in place, two leaves you a card
+  ahead for the turn you spent, three (9 successes) is the first that
+  gains - so do not hold the row.  The payload is three cards and that is
+  three advances you are ALLOWED to spend; let them go and do the work.
+  Once the stack is empty, running in place is the whole game, and on that
+  turn one flip is a turn you survive.
+  AND THE RATCHET PARAGRAPH'S ARITHMETIC WAS WRONG.  "The first cycle is
+  seven turns of runway and the last is four" confuses a cycle with the
+  whole row: at Standard the first cycle is three turns, the last is one,
+  and seven is the total.  The book prints the row - 10 at Easy, 7 at
+  Standard, 5 at Hard, 4 at Nobulous - and aosatt.turns_before_loss()
+  derives it from the ratchet, the payload depth and the rung's Approaching
+  count.
+  NO CARD, TARGET OR MIX MOVED.  The sentence changed and so did the TTS
+  quick-reference notebook; build_aosfinale.py pins the new threshold to
+  3 x THREAT_FLIP and aosatt.check() bans the retired wording, because a
+  positive phrase check cannot see a leftover.  Both guards were proved to
+  reject a regression.
+
 2026-12-27  AoS: the rulebook is the attrition finale's, and the
             double-sided Assemblies leave the print
   rules/aos.html described the stages ending - three built Assemblies turned

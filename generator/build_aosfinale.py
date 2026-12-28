@@ -483,6 +483,16 @@ def _book_check():
             # player will assume the other way round.
             ('an empty pool is <b>not</b> a loss', None),
             ('Health reaches <b>0</b>', None),
+            # THE THRESHOLD THE BOOK TEACHES, built from the dial so it
+            # cannot drift back. The sidebar said "two or more is what moves
+            # the clock" until 2026-12-27, which is break-even arithmetic -
+            # two flips against one Advance leave you ONE card ahead for a
+            # whole turn spent - and simulation/aosatt.py measured a player
+            # following it 6.2 points behind at Hard. Three flips is the
+            # first turn that gains, so the sentence is now pinned to
+            # 3 x THREAT_FLIP: move the flip price and the phrase the book
+            # must print moves with it.
+            ('<b>%d</b> successes' % (THREAT_FLIP * 3), None),
     ):
         if ok is False:
             bad.append('a number moved under %r' % phrase)

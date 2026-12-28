@@ -508,13 +508,31 @@ games an arm, all six technicians:
     never touch the row at all          72.7 / 54.0 / 39.1 / 16.4   |off| 2.94
 
 The bar is 2.10, so EVERY arm fails it - but following `aos.html`'s own
-sidebar costs 6.2 points at Hard and 5.2 at Nobulous against defending the
+sidebar cost 6.2 points at Hard and 5.2 at Nobulous against defending the
 row only when the next advance would end the game. THE ARITHMETIC IS
 INDEPENDENT OF THE MEASUREMENT: two flips put two cards back and step 6
 turns one straight to Imminent, so a two-flip turn is +1 card of runway for
 a whole turn spent - break-even on time before the eight dice it costs. The
-book's "Two or more is what moves the clock" is the wrong threshold; three
+book's "Two or more is what moves the clock" was the wrong threshold; three
 flips is the first turn that gains, and three flips is 9 successes.
+  THE SIDEBAR IS FIXED, SAME DAY, on Jon's word - the sentence and not step
+6. `aos.html` teaches the three-flip threshold now and tells the player to
+SPEND the payload rather than hold the row; `build_aosfinale.py` pins that
+sentence to 3 x `THREAT_FLIP` and `aosatt.check()` bans "treads water",
+"Two or more is what moves the clock" and "turns of runway" outright, since
+a positive phrase check cannot see a leftover. SO EVERY FIGURE IN THE TABLE
+ABOVE WAS MEASURED AGAINST ADVICE THE BOOK NO LONGER GIVES: the model's
+default player still follows it, and the corrected advice sits close to
+`defend only the last`, so the honest default is now that arm and the 3.89
+line is history. Re-running `peg` is the next thing the model owes.
+  AND THE BOOK'S ARITHMETIC WAS WRONG TWO PARAGRAPHS DOWN. "The first cycle
+is seven turns of runway and the last is four" confuses a cycle with the
+whole row: at Standard the first cycle is THREE turns, the last is one, and
+seven is the total. `aosatt.turns_before_loss()` derives the row - 10 / 7 /
+5 / 4 - from the ratchet, the payload depth and the rung's Approaching
+count, and `check()` holds the book to it. Both guards were PROVED to reject
+a regression rather than assumed to, which is this repository's own standard
+for a retied check.
   AND THE ROW IS NOT DECORATION - THE ADVICE KILLS IT. Under the sidebar the
 payload takes 0.5% of finales and Health 21.0%; under either sane policy the
 payload takes 5.8 to 10.1% and Health 3.6 to 5.4%. Defending the row trades

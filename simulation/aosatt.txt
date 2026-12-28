@@ -164,10 +164,25 @@ TWO POLICY BUGS WERE FOUND BY THE CHECKS AND BOTH WERE REAL:
 
 WHAT IS STILL OPEN
 ------------------
-- THE BOOK'S ADVICE. "Two or more is what moves the clock" is the one
-  sentence here that is measurably wrong, and it is a sentence rather than a
-  dial. Three flips is the first turn that gains; whether to say so or to
-  change step 6 is Jon's call.
+- THE BOOK'S ADVICE - CLOSED THE SAME DAY. "Two or more is what moves the
+  clock" was measurably wrong, and Jon's call was to fix the sentence rather
+  than step 6. rules/aos.html now teaches the three-flip threshold and tells
+  the player to spend the payload instead of holding the row;
+  build_aosfinale.py pins that sentence to 3 x THREAT_FLIP and
+  aosatt.check() bans the retired wording, so it cannot drift back.
+    EVERY FIGURE ABOVE WAS MEASURED AGAINST THE OLD SIDEBAR, and the default
+  player still follows it - which makes the "printed" arm a measurement of
+  advice THE BOOK NO LONGER GIVES. Re-reading it against the corrected book
+  is the next thing this file needs, and it is not a re-run of the same arm:
+  the corrected advice sits close to `defend only the last`, so the honest
+  default is now that arm and the 3.89 line becomes history.
+    AND THE BOOK'S OWN ARITHMETIC WAS WRONG TWO PARAGRAPHS DOWN. "The first
+  cycle is seven turns of runway and the last is four" confuses a cycle with
+  the whole row: at Standard the first cycle is three turns, the last is
+  one, and seven is the total. aosatt.turns_before_loss() derives the row -
+  10 / 7 / 5 / 4 - from the ratchet, the payload depth and the rung's
+  Approaching count, and check() holds the book to it. Both new guards were
+  proved to reject a regression rather than assumed to.
 - STANDARD, +6.0 UNDER GOOD PLAY. One rung, and the mix is construction's.
 - THE HEALTH REFUND. The finale raises Health to 3, so every Health cost
   construction charged - the NRJ tiers' included - is wiped at the boundary.

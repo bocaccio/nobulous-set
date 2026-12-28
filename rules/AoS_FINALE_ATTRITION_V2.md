@@ -24,16 +24,22 @@ this finale, so the model sits beside it and reuses only the construction
 phase. The numbers in THIS document are still arithmetic from its own rules
 and are not measurements; the model's are.
 
-**AND THE FIRST THING IT SAYS IS THAT THE TURN-SEQUENCE SIDEBAR IS WRONG.**
-"One flip only treads water... A threat turn needs two or more flips to gain
-time" is the wrong threshold: two flips put two cards back and step 6 turns
-one straight to Imminent, so a two-flip turn buys +1 card of runway for a
-whole turn spent - break-even on time before the dice. Three flips is the
-first turn that gains, and three flips is 9 successes. A player following
-that sidebar reads 3.89 mean |off| against the peg; one who defends the row
-only when the next advance would end the game reads 2.81, and one who never
-touches the row reads 2.94. Every arm fails the 2.10 bar, and the gap
+**AND THE FIRST THING IT SAID WAS THAT THE TURN-SEQUENCE SIDEBAR WAS WRONG -
+AND THE BOOK IS FIXED, 2026-12-27.** This document's own sidebar below still
+reads "One flip only treads water... A threat turn needs two or more flips to
+gain time", and that is the wrong threshold: two flips put two cards back and
+step 6 turns one straight to Imminent, so a two-flip turn buys +1 card of
+runway for a whole turn spent - break-even on time before the dice. Three
+flips is the first turn that gains, and three flips is 9 successes. A player
+following that sidebar reads 3.89 mean |off| against the peg; one who defends
+the row only when the next advance would end the game reads 2.81, and one who
+never touches the row reads 2.94. Every arm fails the 2.10 bar, and the gap
 between them is 6.2 points at Hard.
+  `rules/aos.html` now teaches the three-flip threshold and tells the player
+to spend the payload rather than hold the row, and `build_aosfinale.py` pins
+that sentence to 3 x `THREAT_FLIP` so it cannot drift back. The sidebar in
+THIS document is left as written, because it is the design as Jon approved it
+and the correction belongs in the book.
 
 **WATCH-FOR #1 AND #2 ARE ANSWERED.** Stalling is real but is a PLAYER
 error rather than a free lunch - a policy that holds the row every turn
@@ -118,6 +124,10 @@ the pool average, with no extra STR rolls. They are not measurements.
 
 > **One flip only treads water,** because step 6 flips one straight back.
 > A threat turn needs two or more flips to gain time.
+>
+> **[SUPERSEDED 2026-12-27 - two is break-even, not gaining.]** Two flips
+> against one Advance leave you ONE card ahead for a whole turn spent.
+> Three is the first turn that gains. `rules/aos.html` teaches three.
 
 ## Winning and losing
 
