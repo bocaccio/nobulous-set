@@ -75,7 +75,15 @@ _BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 # make them measured. Do not quote any of them as a measurement.
 THREATS = 5          # five cards, never removed from the table
 PAYLOAD = 3          # a stack of three; the 4th advance finds none to discard
-THREAT_FLIP = 3      # successes to flip one Imminent card back to Approaching
+# THREAT_FLIP WAS 3 UNTIL 2026-12-27. Jon took 4 that day, and it is the
+# only change of the five simulation/aosatt.py measured that gives the
+# finale's last act a clock: at 3 the four weakest dice in the game make
+# 3.33 successes, so treading water is affordable at ANY pool size and the
+# grind never ends (76.9% of a Nobulous finale, 96% of it forced). At 4 the
+# dregs cannot pay. THE PRICE IS ON FIVE CARDS AND IN THE BOOK'S OWN
+# ARITHMETIC - _book_check() holds rules/aos.html to both this number and
+# 3 x this number - so it is a reprint and a rulebook change, never a dial.
+THREAT_FLIP = 4      # successes to flip one Imminent card back to Approaching
 PROG_REGULATED = 3   # successes a Regulated Program pays
 PROG_OVERHEATED = 2  # ...and an Overheated one, before it leaves the game
 MISSION_FAIL_HP = 1  # Health lost by a failed mission
@@ -492,12 +500,42 @@ def _book_check():
             # first turn that gains, so the sentence is now pinned to
             # 3 x THREAT_FLIP: move the flip price and the phrase the book
             # must print moves with it.
+            #
+            # THE PRICE MOVED ON 2026-12-27 AND THE THRESHOLD DID NOT, which
+            # is why only this phrase's number changes. Which flip count
+            # gains time is arithmetic about the RATCHET - n flips against
+            # one Advance leave n-1 cards, so 3 is the first that buys more
+            # than the turn it cost - and that holds at any price. What the
+            # price decides is whether the pool can ever raise it: at 3 the
+            # sentence read 9 and the four weakest dice in the game could
+            # still tread water for ever, which is the clock the last act
+            # did not have. See simulation/aosatt.py's grind().
             ('<b>%d</b> successes' % (THREAT_FLIP * 3), None),
     ):
         if ok is False:
             bad.append('a number moved under %r' % phrase)
         elif _flat(phrase) not in flat:
             bad.append('the book does not say %r' % phrase)
+    # AND THE SAME TWO SENTENCES, THE OTHER WAY ROUND. A positive phrase
+    # check cannot see a leftover - AGENTS.md records the payload describing
+    # itself twice, two sections apart and disagreeing, with every check
+    # green. When THREAT_FLIP moved from 3 to 4 the risk was exactly that:
+    # the turn sequence updated and the sidebar left saying 9. So the number
+    # inside each of these two sentences is read back out of the book and
+    # compared, rather than the right number merely being looked for. This
+    # is derived from the dial and types no retired figure, so it goes on
+    # working at the next price.
+    for pat, want, what in (
+            (r'every <b>(\d+)</b> successes turns one', THREAT_FLIP,
+             'the flip price in the turn sequence'),
+            (r'three costs <b>(\d+)</b> successes', THREAT_FLIP * 3,
+             "the sidebar's gaining threshold")):
+        says = [int(m) for m in re.findall(pat, flat)]
+        if not says:
+            bad.append('%s: the book no longer states it' % what)
+        elif set(says) != {want}:
+            bad.append('%s: the book says %s, the cards say %d'
+                       % (what, '/'.join(str(x) for x in says), want))
     for dead in _RETIRED:
         if dead.lower() in flat.lower():
             bad.append('the book still says %r, which this kit retired' % dead)

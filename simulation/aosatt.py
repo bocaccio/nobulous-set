@@ -102,7 +102,14 @@ SEED = 70000
 # the model their owner and quietly diverge from the box.
 ATT_THREATS = 5          # cards in the row, never removed
 ATT_PAYLOAD = 3          # the stack; the 4th advance finds none to discard
-ATT_FLIP_COST = 3        # successes that turn one Imminent back to Approaching
+# 4 SINCE 2026-12-27, AND IT IS A PRINTED NUMBER AND NOT A DIAL. It was 3,
+# and at 3 the four weakest dice in the game make 3.33 successes, so treading
+# water was affordable at any pool size and the last act never ended: 76.9%
+# of a Nobulous finale with 96% of it forced. by_grind() tried five clocks and
+# this was the only one that worked. Jon took it the same day; the five
+# AoSF_Threats cards and rules/aos.html moved with it, and check() compares
+# this constant against build_aosfinale.THREAT_FLIP in both directions.
+ATT_FLIP_COST = 4        # successes that turn one Imminent back to Approaching
 ATT_PROG_REG = 3         # successes a Regulated Program pays
 ATT_PROG_OVER = 2        # ...and an Overheated one, before it leaves the game
 ATT_FAIL_HP = 1          # Health a failed mission costs
@@ -194,7 +201,7 @@ _DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=3,
                  ATT_THREAT_WHEN="last", ATT_RATCHET_FLOOR=1,
                  ATT_POOL=None,
                  ATT_REC=None, ATT_MISSIONS=dict(ATT_MISSIONS),
-                 ATT_APPROACH=dict(ATT_APPROACH), ATT_FLIP_COST=3,
+                 ATT_APPROACH=dict(ATT_APPROACH), ATT_FLIP_COST=4,
                  ATT_PAYLOAD=3, ATT_PROG_REG=3, ATT_PROG_OVER=2,
                  ATT_FAIL_HP=1, ATT_HP_FLOOR=3)
 
@@ -981,13 +988,24 @@ def by_dead(games=500):
 def by_pace(games=500):
     """HOW LONG IS A FINALE, AND HOW MUCH OF IT IS THE LAST ACT?
 
-    THE LENGTH OF THE LAST ACT IS ARITHMETIC, not an emergent figure. Once the
-    stack is empty the player must spend every turn on the row or lose, and a
-    survival turn aiming at ATT_FLIP_COST successes commits
-    ceil((cost + margin) / EV_REROLL) = 4 dice while step 5 recovers REC = 3.
-    So treading water costs ONE NET DIE A TURN against a 17-die pool, and the
-    phase runs about seventeen turns before the pool cannot pay for a flip.
-    `net` checks that against the model.
+    THE LENGTH OF THE LAST ACT IS NOT THE ARITHMETIC, which is what this
+    command was written to predict and got wrong twice. Once the stack is
+    empty the player must spend every turn on the row or lose, and a survival
+    turn aiming at ATT_FLIP_COST successes commits
+    ceil((cost + margin) / EV_REROLL) dice - 4 at the retired price of 3,
+    5 at the printed 4 - while step 5 recovers a flat REC = 3. That predicts
+    1 net die a turn and then 2, so a phase of about seventeen turns and then
+    nine. THE MEASURED `net` IS 0.20 AND 0.31. take() commits only what the
+    pool HOLDS, so a thinning pool thins the commitment while recovery stays
+    flat and the two meet at an EQUILIBRIUM; raising the price moves where
+    they meet and does not stop them meeting. Read `net` as the correction to
+    this paragraph, not as a confirmation of it.
+
+    WHAT THE PRICE DID BUY, measured at 800 games a technician on 2026-12-27:
+    the Nobulous last act falls from 15.79 turns to 11.78 and its share of the
+    finale from 76.9% to 71.2%. A quarter shorter. `forced` went the other way,
+    96.0% to 98.3%, which is the finding and not a defect of the price - see
+    by_grind().
 
     AND `forced` IS THE POINT. It counts last-act turns on which the row was
     at its floor, so a mission turn would have lost outright and the player
@@ -1019,9 +1037,11 @@ def by_grind(games=400):
     THE GRIND HAS NO CLOCK, which by_pace() shows and the pool arithmetic
     explains: step 5 recovers a flat REC while a shrinking pool commits fewer
     and fewer dice, so the two meet at an EQUILIBRIUM instead of running out.
-    Nobulous loses 0.20 dice a last-act turn, not the 1.09 a full pool loses,
-    so the phase ends on a slow random walk across the flip price rather than
-    on exhaustion.
+    Nobulous loses 0.31 dice a last-act turn at the printed price and 0.20 at
+    the retired one, against the 1.09 a full pool loses, so the phase ends on a
+    slow random walk across the flip price rather than on exhaustion. RAISING
+    THE PRICE MOVED THE WALK AND DID NOT END IT, which is why the grind is
+    shorter and not gone.
 
     THE DESIGN READING: v1 of the attrition design ended a game on an empty
     pool and called REC "enough to cover holding threat and no more" - which
@@ -1042,37 +1062,49 @@ def by_grind(games=400):
     barely shortens it at all, 16.42 turns to 14.90, and DELETES THE PAYLOAD -
     0.0% against 7.5% - because a row that costs Health instead of ending the
     game is no longer a loss condition; the ratchet floor for the third time.
-      THE ONE THAT SURVIVES IS THE FLIP PRICE, which is where the equilibrium
-    arithmetic points. At 4 the grind falls to 10.95 turns and the payload
-    gets STRONGER, 10.6% against 7.5%, with |off| unmoved inside sampling
-    (2.45 against 2.58); at 5 it falls to 5.85 at a cost of 3.5 points at
-    Nobulous. Easy and Standard do not move under any arm, the row being inert
-    there.
-      BUT `forced` NEVER MOVES - 96.1%, 98.0%, 99.1% as the price rises. Every
-    arm here changes how LONG the last act is and none of them puts a decision
-    in it, because what makes those turns forced is the ratchet floor of 1 and
-    lifting that deletes the payload. Shorter tedium is not play.
-      AND THE PRICE IS COUPLED TO THE BOOK. THREAT_FLIP is printed on five
-    cards, pinned in build_aosfinale.py, and rules/aos.html's corrected
-    sidebar derives "three flips is 9 successes" from it. At 4 that sentence
-    reads 12 and the three-flip threshold needs re-deriving - the sidebar was
-    corrected on 2026-12-27 and this dial moves it again.
+      THE ONE THAT SURVIVED WAS THE FLIP PRICE, which is where the
+    equilibrium arithmetic points, AND JON TOOK 4 ON 2026-12-27. So the
+    "printed" line of this sweep IS flip 4 now and 3 is the retired arm. At
+    1500 games a technician the two read 72.6 / 54.5 / 37.7 / 15.8 at |off|
+    2.86 against 72.6 / 54.4 / 39.4 / 18.6 at 3.02, which is INSIDE the half a
+    point this file can read, so the price did not buy a ladder and was never
+    expected to. What it bought is measured: the grind falls from 15.79 turns
+    to 11.78 at Nobulous and the payload kills 10.3% of finales against 6.9%,
+    while Health holds at 4.1%. At 5 the grind falls to 5.85 at a cost of 3.5
+    points at Nobulous. Easy and Standard do not move under any arm, the row
+    being inert there.
+      AND `forced` DID NOT MOVE, WHICH IS THE PART THE CHANGE DID NOT BUY -
+    96.1%, 98.0%, 99.1% as the price rises, and 98.3% at the shipped 4 on a
+    larger sample. Every arm here changes how LONG the last act is and none of
+    them puts a decision in it, because what makes those turns forced is the
+    ratchet floor of 1 and lifting that deletes the payload. Shorter tedium is
+    not play, so the Nobulous grind is still 11.8 forced turns and is still
+    open; what closed is the question of whether it ends.
+      AND THE PRICE IS COUPLED TO THE BOOK, which is why this was a reprint
+    and not a dial. THREAT_FLIP is printed on five AoSF_Threats cards, pinned
+    both ways in build_aosfinale.py, and rules/aos.html's sidebar derives its
+    threshold from it: the sentence reads 12 successes now. The THRESHOLD
+    itself did not move - which flip count gains time is arithmetic about the
+    ratchet and holds at any price - so only the number in that sentence
+    changed, plus a clause saying a pool that cannot raise four is out of road.
     """
     print("ENDING THE FORCED GRIND, %d games a technician a rung." % games)
     print(HEAD)
-    ladder("printed", games=games)
+    ladder("printed (flip 4)", games=games)
     for n in (2, 1):
         ladder("REC %d (whole finale)" % n, games=games, ATT_REC=n)
     ladder("full row costs 1 HP", games=games, ATT_GRIND_HP=1)
-    for n in (4, 5):
+    # 3 IS THE RETIRED PRICE AND STAYS AS AN ARM, so the measurement that
+    # got it moved reproduces; 5 is the next step up, which costs the game.
+    for n in (3, 5):
         ladder("flip costs %d" % n, games=games, ATT_FLIP_COST=n)
     print()
     print("and the last act under each, Nobulous only:")
     print("%-24s %7s %8s %7s" % ("arm", "after", "forced", "win"))
-    for label, kw in (("printed", {}), ("REC 2", dict(ATT_REC=2)),
+    for label, kw in (("printed (flip 4)", {}), ("REC 2", dict(ATT_REC=2)),
                       ("REC 1", dict(ATT_REC=1)),
                       ("full row costs 1 HP", dict(ATT_GRIND_HP=1)),
-                      ("flip costs 4", dict(ATT_FLIP_COST=4)),
+                      ("flip costs 3 (retired)", dict(ATT_FLIP_COST=3)),
                       ("flip costs 5", dict(ATT_FLIP_COST=5))):
         configure(**kw)
         w, n, fin, st = run("Nobulous", games=games)

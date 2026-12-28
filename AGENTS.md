@@ -508,8 +508,14 @@ AND THE FIRST THING THE MODEL SAID WAS THAT THE BOOK'S ADVICE LOSES - SO THE
 BOOK WAS CORRECTED AND RE-MEASURED, both on 2026-12-27. 24,000 games an arm,
 all six technicians:
 
-    the book, corrected                 72.6 / 54.4 / 39.4 / 18.6   |off| 3.02
-    the retired sidebar                 73.4 / 52.7 / 32.1 / 13.1   |off| 3.94
+    PRINTED: corrected, flip 4          72.6 / 54.5 / 37.7 / 15.8   |off| 2.86
+    the same book at flip 3             72.6 / 54.4 / 39.4 / 18.6   |off| 3.02
+    the retired sidebar, flip 3         73.4 / 52.7 / 32.1 / 13.1   |off| 3.94
+
+EACH LINE IS MEASURED AGAINST THE ONE BELOW IT. The advice was corrected and
+then THREAT_FLIP went 3 to 4, both on 2026-12-27, and no arm crosses the two:
+there is no corrected-book-at-the-old-price-with-the-old-advice cell because
+nobody ever played that game.
 
 The correction is worth 7.3 points at Hard and 5.5 at Nobulous, and it PUTS
 THE PAYLOAD BACK: 6.9% of finales against 1.2%, while Health falls from
@@ -523,7 +529,13 @@ SHAPE on 2026-11-30 THROUGH THE STAGES ENDING. A finale dial cannot reach it.
 stream reads 3.02 over 1500 games a technician and 2.55 over the first 600 of
 them.
 
-The bar is 2.10, so BOTH arms fail it. THE ARITHMETIC BEHIND THE CORRECTION IS
+The bar is 2.10, so ALL THREE arms fail it, and THE FLIP PRICE BOUGHT PACING
+AND NOT A LADDER - 2.86 against 3.02 is inside the half a point |off| can be
+read to, so treat the mean as unchanged. What it moved is the hard end and the
+second loss condition: Hard +3.2 to +1.5, Nobulous +0.9 to -1.9 (the bottom
+rung is now marginally HARDER than its peg), payload deaths 6.9% of finales to
+10.3%, Health unmoved at 4.1%. STANDARD DID NOT MOVE AT ALL, +6.3 to +6.4, so
+it is now the whole of the miss on its own. THE ARITHMETIC BEHIND THE CORRECTION IS
 INDEPENDENT OF THE MEASUREMENT: two flips put two cards back and step 6
 turns one straight to Imminent, so a two-flip turn is +1 card of runway for
 a whole turn spent - break-even on time before the eight dice it costs. The
@@ -560,9 +572,12 @@ without changing one card, which is clearing a check by tuning the player.
 The headline figure of a game is the game as its own rulebook teaches it,
 and the gap is the finding.
 
-AND WHAT IS ACTUALLY OUT OF BAND IS ONE RUNG. Under the best policy found
-Easy, Hard and Nobulous land at +1.7, +2.8 and +0.7 - inside the bar - and
-STANDARD IS +6.0. That points at the Standard mix, 1/4/5/0, which
+AND WHAT IS ACTUALLY OUT OF BAND IS ONE RUNG, which the flip price confirmed
+from the other side: at the printed 4 the other three rungs read +1.6, +1.5
+and -1.9 and Standard reads +6.4, so a change that moved the hard end by 2 to 3
+points left Standard exactly where it was. Under the best policy found at the
+retired price Easy, Hard and Nobulous landed at +1.7, +2.8 and +0.7 - inside
+the bar - and STANDARD WAS +6.0. That points at the Standard mix, 1/4/5/0, which
 `aosshape.py` moved for SHAPE on 2026-11-30 THROUGH THE STAGES ENDING, and
 not at any finale dial. Read the printed arm's -3.4 and -4.5 at the hard end
 as the advice and not the game.
@@ -613,8 +628,9 @@ on the good grounds that no 20 Strong game ends on an empty pool, and NOTHING
 TOOK ITS PLACE. The payload was the clock and it is spent by definition before
 the grind begins; treading water costs no Health.
 
-AND FOUR OF FIVE CANDIDATE CLOCKS FAIL, `aosatt.py grind` at 400 games a
-technician, `after`/`forced` at Nobulous:
+AND FOUR OF FIVE CANDIDATE CLOCKS FAILED AND THE FIFTH SHIPPED. `aosatt.py
+grind` at 400 games a technician, `after`/`forced` at Nobulous, measured at
+the retired price (so the first line is flip 3 and reads 2.58, not 2.86):
 
     printed               72.1 / 53.5 / 39.7 / 17.3  2.58   7.5%  16.42  96.1%
     REC 2 (whole finale)  70.1 / 48.7 / 31.0 /  8.8  3.90  13.0%   8.31  97.3%
@@ -626,19 +642,33 @@ technician, `after`/`forced` at Nobulous:
 REC is a whole-finale dial answering a last-act problem - REC 2 halves the
 grind for 8.5 points at Nobulous, REC 1 ends it and takes the game. THE HEALTH
 ARM DELETES THE PAYLOAD, the ratchet floor for the third time: 0.0% against
-7.5% while Health deaths hold at 4.1%, and it barely shortens the grind. THE
-FLIP PRICE IS THE ONE THAT SURVIVES, where the arithmetic points: at 4 the
-weakest dice cannot pay, the grind falls to 10.95 turns, the payload gets
-STRONGER and |off| does not move outside sampling.
-  BUT `forced` NEVER MOVES - 96.1 / 98.0 / 99.1% as the price rises. Every arm
-changes how LONG the last act is and none puts a decision in it, because what
-makes those turns forced is the ratchet floor and lifting that deletes the
-payload. SHORTER TEDIUM IS NOT PLAY.
-  AND THE PRICE IS COUPLED TO THE BOOK: `THREAT_FLIP` is on five cards, pinned
-in `build_aosfinale.py`, and `rules/aos.html`'s corrected sidebar DERIVES
-"three flips is 9 successes" from it. At 4 that reads 12 and the gaining
-threshold needs re-deriving - the sidebar was corrected the same day. Anything
-here is a card change plus a rulebook change, not a dial.
+7.5% while Health deaths hold at 4.1%, and it barely shortens the grind.
+
+SO JON TOOK FLIP 4 ON 2026-12-27, and it is a PRINTED NUMBER: the five
+`AoSF_Threats` cards, `rules/aos.html` and `simulation/aosatt.py` all carry 4
+now, so `aosatt.py grind`'s "printed" line IS flip 4 and 3 is the retired arm.
+Measured at 800 games a technician, the Nobulous last act falls from 15.79
+turns to 11.78 and from 76.9% of the finale to 71.2%, and the payload gets
+STRONGER. A quarter shorter, and the question of whether the phase TERMINATES
+is closed: four yellows make 3.33 and can no longer pay.
+  BUT `forced` NEVER MOVED - 96.1 / 98.0 / 99.1% as the price rises in that
+sweep, and 98.3% at the shipped 4. Every arm changes how LONG the last act is
+and none puts a decision in it, because what makes those turns forced is the
+ratchet floor and lifting that deletes the payload. SHORTER TEDIUM IS NOT
+PLAY, so 11.78 forced turns at Nobulous is still table time nobody has
+defended, and the remaining move is structural - something other than the row
+for a last-act turn to do.
+  AND THE PRICE WAS COUPLED TO THE BOOK, which is why this was a reprint and
+not a dial. `THREAT_FLIP` is on five cards and `rules/aos.html`'s sidebar
+DERIVES its threshold from it, so the sentence reads 12 successes now. THE
+THRESHOLD ITSELF DID NOT MOVE - which flip count gains time is arithmetic
+about the RATCHET, n flips against one Advance leaving n-1 cards, and that
+holds at any price - so only the number changed, plus a clause saying a pool
+that can no longer raise four is out of road. `build_aosfinale.py` pins both
+sentences BOTH WAYS now: it asserts the book states the price and the
+threshold, AND it reads the number back out of each sentence and compares it,
+because a positive phrase check cannot see the sidebar left saying 9 beside a
+new 12. All three regressions were proved rejected rather than assumed to be.
 
 AND THE RATCHET FLOOR ITSELF DELETES THE FEATURE, which is why it is not the
 answer to the above: it is "never fewer than 1", and at floor 2 the row stops

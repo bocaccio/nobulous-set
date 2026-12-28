@@ -18,17 +18,33 @@ which this change did not touch. A finale dial moves at most half of each
 figure.
 
 
-THE HEADLINE: THE BOOK WAS CORRECTED, AND RE-MEASURED
------------------------------------------------------
-1500 games a technician a rung, all six technicians - 24,000 games an arm.
-Peg and |off| from peg.py; the bar is 2.10.
+THE HEADLINE: TWO CHANGES SHIPPED ON ONE DAY
+--------------------------------------------
+1500 games a technician a rung, all six technicians. Peg and |off| from
+peg.py; the bar is 2.10.
 
-    policy                 Easy   Std  Hard   Nob  | |off| | payld     hp
-    the book, corrected    72.6  54.4  39.4  18.6  | 3.02  |  6.9%   4.2%
-    the retired sidebar    73.4  52.7  32.1  13.1  | 3.94  |  1.2%  20.7%
+EACH LINE IS MEASURED AGAINST THE ONE BELOW IT, and that is the only honest
+way to read this table: the book's threat-turn advice was corrected and then
+the flip price was raised, both on 2026-12-27, and no arm here crosses the
+two. There is no corrected-book-at-the-old-price-with-the-old-advice cell
+because nobody ever played that game.
 
-    off, corrected         +1.6  +6.3  +3.2  +0.9
-    off, retired sidebar   +2.4  +4.6  -4.1  -4.6
+    arm                             Easy   Std  Hard   Nob  | |off| | payld     hp
+    PRINTED: corrected, flip 4      72.6  54.5  37.7  15.8  | 2.86  | 10.3%   4.1%
+    the same book at flip 3         72.6  54.4  39.4  18.6  | 3.02  |  6.9%   4.2%
+    the retired sidebar, flip 3     73.4  52.7  32.1  13.1  | 3.94  |  1.2%  20.7%
+
+    off, printed                    +1.6  +6.4  +1.5  -1.9
+    off, at flip 3                  +1.6  +6.3  +3.2  +0.9
+    off, retired sidebar            +2.4  +4.6  -4.1  -4.6
+
+THE FLIP PRICE BOUGHT PACING, NOT A LADDER, and it was never meant to buy
+one. 2.86 against 3.02 is inside the half a point this file can read, so read
+the mean as unchanged. What moved is the hard end and the second loss
+condition: Hard from +3.2 to +1.5, Nobulous from +0.9 to -1.9 - the bottom
+rung is now marginally HARDER than its peg rather than easier - and payload
+deaths from 6.9% of finales to 10.3% with Health unmoved at 4.1%. Standard
+did not move at all. What it was for is three sections down.
 
 THE FIRST READING OF THIS FILE MEASURED ADVICE THE BOOK NO LONGER GIVES.
 It said "Two or more is what moves the clock", which is break-even
@@ -155,15 +171,24 @@ the whole mechanism.
 
 THE LAST ACT HAS NO CLOCK
 -------------------------
-500 games a technician a rung. `turns` is turns a finale, `after` turns once
-the stack is empty, `forced` the share of those with no decision available,
-`net` dice lost a last-act turn.
+`turns` is turns a finale, `after` turns once the stack is empty, `forced`
+the share of those with no decision available, `net` dice lost a last-act
+turn. THE SECOND TABLE IS THE SHIPPED GAME; the first is what got the price
+raised.
 
+    at the retired flip 3 - 500 games a technician
     rung         turns   after   share   forced    net
     Easy          3.12    0.00    0.0%     0.0%   0.00
     Standard      4.21    0.01    0.3%   100.0%   1.09
     Hard          6.61    1.73   26.2%    94.9%   0.54
     Nobulous     20.53   15.79   76.9%    96.0%   0.20
+
+    at the printed flip 4 - 800 games a technician
+    rung         turns   after   share   forced    net
+    Easy          3.12    0.00    0.0%     0.0%   0.00
+    Standard      4.19    0.00    0.1%   100.0%   3.56
+    Hard          7.16    2.30   32.1%    98.9%   0.47
+    Nobulous     16.55   11.78   71.2%    98.3%   0.31
 
 A NOBULOUS FINALE IS 20.53 TURNS AND 15.79 OF THEM COME AFTER THE STACK IS
 EMPTY - 76.9% of the finale - AND 96% OF THOSE HAVE NO DECISION IN THEM. With
@@ -179,11 +204,18 @@ turns long. Nobulous loses 0.20 dice a last-act turn, not 1.09: `take()`
 commits only what the pool holds, so as the pool thins the commitment thins
 with it while recovery stays a flat 3, and the two MEET.
 
-AND THE PRICE IS WHY THE EQUILIBRIUM IS SURVIVABLE. A flip costs 3 successes.
-The four weakest dice in the game - four yellows - are worth 3.33 at STR 2. So
-treading water is affordable at ANY pool size down to four dice, and the phase
-ends not when the pool runs out but when a roll happens to miss. The margin is
-0.33 of a success.
+AND THE PRICE WAS WHY THE EQUILIBRIUM WAS SURVIVABLE, which is what got it
+raised. At 3 a flip costs 3 successes and the four weakest dice in the game -
+four yellows - are worth 3.33 at STR 2, so treading water was affordable at
+ANY pool size down to four dice and the phase ended not when the pool ran out
+but when a roll happened to miss. The margin was 0.33 of a success. At the
+printed 4 those four dice cannot pay and the walk runs the other way.
+
+BUT IT MOVED THE WALK RATHER THAN ENDING IT. At flip 4 Nobulous still loses
+only 0.31 dice a last-act turn against the 2 the arithmetic predicts, by the
+same mechanism - a thinning pool commits less - so the last act is a quarter
+shorter (15.79 turns to 11.78) and is still 11.78 turns. The equilibrium is
+a property of take() against a flat REC and no price removes it.
 
 THE DESIGN READING: v1 of the attrition design ended a game on an empty pool
 and called REC "enough to cover holding threat and no more" - which is exactly
@@ -193,9 +225,12 @@ payload was the clock and it is spent by definition before the grind starts;
 treading water costs no Health. So this is a missing clock, not a difficulty.
 
 
-WHAT WOULD END IT: FOUR ARMS FAIL, ONE SURVIVES
------------------------------------------------
-400 games a technician a rung.
+WHAT WOULD END IT: FOUR ARMS FAILED, ONE SHIPPED
+------------------------------------------------
+400 games a technician a rung, measured at the retired price, which is why
+the first line reads 2.58 and not the headline's 2.86. JON TOOK FLIP 4 ON
+2026-12-27: the five AoSF_Threats cards and rules/aos.html carry it now, and
+this sweep's "printed" line is flip 4 as of that day.
 
     arm                   Easy   Std  Hard   Nob  | |off| | payld | after  forced
     printed               72.1  53.5  39.7  17.3  | 2.58  |  7.5% | 16.42  96.1%
@@ -218,28 +253,40 @@ payload deaths from 7.5% to 0.0% while Health deaths barely move (3.9% to
 It also barely shortens the grind - 16.42 to 14.90. A loss condition converted
 into nothing.
 
-THE FLIP PRICE IS THE ONE THAT SURVIVES, and it is where the equilibrium
-arithmetic points: at 4 the four weakest dice cannot pay, so the phase
-terminates. The grind falls to 10.95 turns, THE PAYLOAD GETS STRONGER (10.6%
-against 7.5%) and |off| does not move outside sampling, 2.45 against 2.58. At
-5 the grind falls to 5.85 for 3.5 points at Nobulous. Easy and Standard do not
-move under any arm, the row being inert there.
+THE FLIP PRICE IS THE ONE THAT SURVIVED, and it is where the equilibrium
+arithmetic points: at 4 the four weakest dice cannot pay. The grind falls to
+10.95 turns here and 11.78 on the larger sample, THE PAYLOAD GETS STRONGER
+(10.6% against 7.5%, 10.3% against 6.9% at 1500 games) and |off| does not
+move outside sampling. At 5 the grind falls to 5.85 for 3.5 points at
+Nobulous. Easy and Standard do not move under any arm, the row being inert
+there.
 
-BUT `forced` NEVER MOVES - 96.1%, 98.0%, 99.1% as the price rises. Every arm
-changes how LONG the last act is and none puts a decision in it, because what
-makes those turns forced is the ratchet floor of 1, and lifting that deletes
-the payload (see the section above). SHORTER TEDIUM IS NOT PLAY, and no dial
-measured here turns the last act into a game.
+BUT `forced` NEVER MOVES - 96.1%, 98.0%, 99.1% as the price rises, and 98.3%
+at the shipped 4 on 800 games. Every arm changes how LONG the last act is and
+none puts a decision in it, because what makes those turns forced is the
+ratchet floor of 1, and lifting that deletes the payload (see the section
+above). SHORTER TEDIUM IS NOT PLAY. So what shipped shortens the Nobulous
+grind by a quarter and leaves 11.78 forced turns in it: the question of
+whether the last act ENDS is closed, and the question of whether it is worth
+playing is not.
 
-AND THE PRICE IS COUPLED TO THE BOOK. THREAT_FLIP is printed on five threat
-cards, pinned in build_aosfinale.py, and rules/aos.html's corrected sidebar
-DERIVES "three flips is 9 successes" from it. At 4 that sentence reads 12,
-and the three-flip gaining threshold has to be re-derived - the sidebar was
-corrected on 2026-12-27 and this dial moves it again the same day. Anything
-here is a card change plus a rulebook change, not a dial.
+AND THE PRICE WAS COUPLED TO THE BOOK, which is why this was a reprint and
+not a dial. THREAT_FLIP is printed on five threat cards and rules/aos.html's
+sidebar DERIVES its threshold from it, so the sentence reads 12 successes
+now. THE THRESHOLD ITSELF DID NOT MOVE - which flip count gains time is
+arithmetic about the RATCHET, n flips against one Advance leaving n-1 cards,
+and that holds at any price - so only the number changed, plus a clause
+saying a pool that can no longer raise four is out of road. build_aosfinale.py
+pins both sentences BOTH WAYS now: it asserts the book states the price and
+the threshold, and it reads the number back out of each sentence and compares
+it, because a positive phrase check cannot see the sidebar left saying 9
+beside a new 12. All three regressions were proved rejected.
 
-A SWEEP RANKS AND CANNOT PLACE: 2.45 against 2.58 is noise, and flip 4 is a
-candidate.
+A SWEEP RANKS AND CANNOT PLACE, and this placement was Jon's, not the
+sweep's: 2.45 against 2.58 was noise and 2.86 against 3.02 still is. What the
+sweep established is the MECHANISM - that four yellows make 3.33 and a flip
+cost of 4 puts the price above the dregs - and the mechanism is what was
+bought. The ladder figure is unchanged and is not the argument.
 
 
 WHAT EACH PIECE IS WORTH
@@ -339,17 +386,21 @@ WHAT IS STILL OPEN
   10 / 7 / 5 / 4 - from the ratchet, the payload depth and the rung's
   Approaching count, and check() holds the book to it. Both new guards were
   proved to reject a regression rather than assumed to.
-- STANDARD, +6.3, WHICH IS NOW THE WHOLE OF THE MISS. Easy, Hard and
-  Nobulous are +1.6, +3.2 and +0.9 against a 2.10 bar. One rung, and the mix
-  is construction's: 1/4/5/0, which aosshape.py set for SHAPE through the
-  stages ending. A finale dial cannot reach it, and nothing here places a
-  mix.
-- THE LAST ACT, which has no clock and almost no decisions - see its own two
-  sections above. 76.9% of a Nobulous finale comes after the stack empties
-  and 96% of that is forced. Of five candidate clocks only the flip price
-  survives, it costs a card change and a rulebook change, and NONE of them
-  puts a decision into those turns. Jon's call, and the question is table
-  time rather than difficulty.
+- STANDARD, +6.4, WHICH IS NOW THE WHOLE OF THE MISS, and the flip price did
+  not touch it: Easy, Hard and Nobulous print at +1.6, +1.5 and -1.9 against
+  a 2.10 bar. One rung, and the mix is construction's: 1/4/5/0, which
+  aosshape.py set for SHAPE through the stages ending. A finale dial cannot
+  reach it, and nothing here places a mix. THIS IS THE ONE THING LEFT
+  BETWEEN THE FINALE AND ITS PEG.
+- THE LAST ACT IS SHORTER AND STILL FORCED - HALF CLOSED. The flip price
+  went to 4 on 2026-12-27, which ends the question of whether the phase
+  terminates: four yellows make 3.33 and can no longer pay, and the Nobulous
+  grind falls from 15.79 turns to 11.78 while the payload gets stronger. What
+  it did NOT buy is a decision - `forced` went 96.0% to 98.3% - because what
+  makes those turns forced is the ratchet floor of 1 and lifting that deletes
+  the payload. So 11.78 forced turns at the bottom rung is still table time
+  nobody has defended, and no dial measured here changes that. The remaining
+  move is structural: something other than the row for a last-act turn to do.
 - THE HEALTH REFUND. The finale raises Health to 3, so every Health cost
   construction charged - the NRJ tiers' included - is wiped at the boundary.
   `dials` has an HP-floor arm; nothing has swept it yet.
