@@ -18,11 +18,27 @@ and the five decks are in the AoS and NRJ booklets. What that leaves open
 is the LADDER: 66.3 / 49.8 / 38.2 / 24.3 was measured through the stages
 ending, which is now the ending nothing describes.
 
-**NOTHING HERE HAS BEEN MEASURED.** No model carries this finale -
-`simulation/aos.py` describes the two earlier endings and cannot represent
-this one - so every number is arithmetic from these rules or unset, and
-printing them did not change that. REC, the flip price, starting dice and
-the element-to-mission mapping are all still open.
+**IT IS MEASURED SINCE 2026-12-27** - `simulation/aosatt.py`, with the
+figures in `simulation/aosatt.txt`. `simulation/aos.py` could not represent
+this finale, so the model sits beside it and reuses only the construction
+phase. The numbers in THIS document are still arithmetic from its own rules
+and are not measurements; the model's are.
+
+**AND THE FIRST THING IT SAYS IS THAT THE TURN-SEQUENCE SIDEBAR IS WRONG.**
+"One flip only treads water... A threat turn needs two or more flips to gain
+time" is the wrong threshold: two flips put two cards back and step 6 turns
+one straight to Imminent, so a two-flip turn buys +1 card of runway for a
+whole turn spent - break-even on time before the dice. Three flips is the
+first turn that gains, and three flips is 9 successes. A player following
+that sidebar reads 3.89 mean |off| against the peg; one who defends the row
+only when the next advance would end the game reads 2.81, and one who never
+touches the row reads 2.94. Every arm fails the 2.10 bar, and the gap
+between them is 6.2 points at Hard.
+
+**WATCH-FOR #1 AND #2 ARE ANSWERED.** Stalling is real but is a PLAYER
+error rather than a free lunch - a policy that holds the row every turn
+never wins a game at all. Easy is indeed flat: 74.0% with 0.01 threat turns
+a finale and nobody dying to anything.
 
 **TWO THINGS THE BUILD DECIDED AGAINST THIS DOCUMENT**, both because Jon
 asked for construction to stay as it was:

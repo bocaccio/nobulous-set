@@ -1,0 +1,179 @@
+THE ATTRITION FINALE, MEASURED - simulation/aosatt.py, 2026-12-27
+================================================================
+
+THE FIRST MEASUREMENT OF THE ENDING AoS ACTUALLY PLAYS. The table has dealt
+this finale since 2026-12-26 and rules/aos.html has described it since
+2026-12-27, and until this file nothing modelled it. Every AoS figure in
+this repository before today - the published ladder in peg.py included - was
+measured through the STAGES ending, which is now the ending nothing
+describes.
+
+Construction is aos.LEVELS, unchanged, because the Assembly cards went
+single-sided with the shipped Build fronts. So this is the same first phase
+with a different second one, and the comparison below is clean.
+
+HALF THE GAME IS STILL CONSTRUCTION. Only 50.8% of games reach the finale at
+all - by rung 74.8 / 57.8 / 43.6 / 28.1 - and the rest lose construction,
+which this change did not touch. A finale dial moves at most half of each
+figure.
+
+
+THE HEADLINE: THE RULEBOOK'S OWN ADVICE LOSES
+---------------------------------------------
+1000 games a technician a rung, all six technicians - 24,000 games an arm.
+Peg and |off| from peg.py; the bar is 2.10.
+
+    policy                 Easy   Std  Hard   Nob  | |off| | payld     hp
+    read the row (printed) 73.8  52.9  32.8  13.2  | 3.89  |  0.5%  21.0%
+    defend only the last   72.7  54.1  39.0  18.4  | 2.81  |  5.8%   5.4%
+    ignore the row         72.7  54.0  39.1  16.4  | 2.94  | 10.1%   3.6%
+
+    off, printed           +2.8  +4.8  -3.4  -4.5
+    off, defend the last   +1.7  +6.0  +2.8  +0.7
+
+FOLLOWING THE BOOK COSTS 6.2 POINTS AT HARD AND 5.2 AT NOBULOUS. The book
+says "a threat turn that buys back one card has bought nothing... Two or
+more is what moves the clock", and a player who acts on it is 3.89 off the
+peg. A player who defends the row ONLY when the next advance would actually
+end the game is 2.81 off, and a player who never touches the row at all is
+2.94 off - so the row's whole contribution to good play is the 2.0 points at
+Nobulous between "ignore" and "defend the last", and nothing anywhere else.
+
+THE ARITHMETIC, WHICH DOES NOT DEPEND ON THE MEASUREMENT: two flips put two
+cards back to Approaching and step 6 turns one straight to Imminent, so a
+two-flip turn is +1 card of runway bought with a whole turn. That is
+break-even on time BEFORE the eight or so dice it costs. The book's "two or
+more" is therefore the wrong threshold - three flips is the first turn that
+gains - and three flips is 9 successes, which the pool can rarely pay.
+
+AND IT IS NOT THAT THE ROW IS DECORATION - IT IS THAT THE ADVICE KILLS IT.
+Under the printed advice the payload takes 0.5% of finales and Health 21.0%.
+Under either sane policy the payload takes 5.8 to 10.1% and Health 3.6 to
+5.4%. So defending the row TRADES A PAYLOAD DEATH FOR A HEALTH DEATH at
+about four to one against: the defender spends dice on the row, arrives at
+each mission short, fails it, and pays 1 HP from a floor of 3. A stack of
+three payload cards is three cards the game ALLOWS you to spend, and buying
+one back early buys a card you were never going to need.
+
+SO THE SKILL GRADIENT IS WHERE THE DIFFICULTY IS. Reading this finale well
+is worth +6.2 at Hard against a whole difficulty budget of 2.1 - the
+decision is not close to gone, which is the aosline.py question answered in
+the affirmative. What it is NOT is a decision the book helps with.
+
+
+WHAT IS ACTUALLY OUT OF BAND
+----------------------------
+Under the best policy found, three rungs land inside the bar - +1.7 Easy,
++2.8 Hard, +0.7 Nobulous - and STANDARD IS 6.0 POINTS EASY. That is one rung
+and not a ladder, which is a far smaller problem than the printed 3.89
+suggests, and it points at the Standard mix (1/4/5/0) rather than at any
+finale dial: Standard is the rung aosshape.py moved for SHAPE on 2026-11-30
+and the shape argument was made through the stages ending.
+
+Under the printed advice the two ends are out in OPPOSITE directions - Easy
+and Standard easy, Hard and Nobulous hard - so no single finale dial can fix
+that arm. It spans 60.6 points where the peg spans 53.3.
+
+
+WHERE THE GAMES GO, UNDER THE PRINTED ADVICE
+--------------------------------------------
+Shares OF FINALES, 300 games a technician a rung.
+
+    rung        win    fin  payld     hp   miss   fail    thr     fx
+    Easy      74.0%  74.8%   0.0%   1.1%   3.13   0.15   0.01   0.80
+    Standard  53.1%  57.8%   0.0%   8.3%   4.22   0.38   0.60   1.26
+    Hard      32.6%  43.6%   0.5%  24.6%   5.25   0.88   1.93   1.58
+    Nobulous  14.6%  28.1%   1.6%  46.4%   5.85   1.50   2.99   1.52
+
+At Easy the row is never touched (0.01 threat turns a finale) and nobody
+dies to anything: the finale is 3.13 mission attempts and a win. Assembly
+effects fire 0.80 to 1.58 times out of the three available, so about half
+the trio's effects go unused.
+
+
+WHAT EACH PIECE IS WORTH
+------------------------
+400 games a technician a rung, so read these as ranks and not placements.
+
+    arm                    Easy   Std  Hard   Nob  | |off|
+    read the row (printed) 73.5  53.8  32.2  14.6  | 3.81
+    programs: strongest    73.9  51.1  31.3  12.3  | 4.04
+    programs: none         56.0  13.5   1.1   0.1  | 25.56
+    no Assembly effects    70.3  49.3  20.6   4.0  | 7.81
+    no mission clauses     74.0  53.1  30.4  11.4  | 5.02
+    always_threat           0.0   0.0   0.0   0.0  | 43.25
+
+PROGRAMS ARE NOT "ABOUT A THIRD". Taking them away costs 17.5 points at Easy
+and essentially the whole game below it - 13.5% at Standard, 1.1% at Hard.
+The design says "dice pay roughly two thirds of a typical mission and a
+Program the other third"; measured, the Program is the mission.
+
+SPENDING THE PERISHABLE FUEL FIRST IS RIGHT, by 2.7 points at Standard:
+`strongest` spends the Regulated card and throws away the 2 it would have
+paid later.
+
+THE ASSEMBLY EFFECTS CARRY THE HARD END, and only the hard end: -0.7 and
++1.2 at Easy and Standard against -15.6 and -13.7 at Hard and Nobulous. They
+are the trio's whole answer to a bad run.
+
+always_threat NEVER WINS A GAME, which is the control: it never attempts a
+mission, so it cannot complete the demand. An arm that reads exactly 0.0 at
+every rung is the harness proving it has isolated the decision.
+
+
+WHAT THIS MODEL IS, AND IS NOT
+------------------------------
+It subclasses aos.Game and overrides ONE method, _finale_missions, which
+play() calls at the construction boundary. check() asserts the two classes
+build the same machine from the same seed, so construction is the shipped
+one and not a copy of it.
+
+EVERY PRINTED NUMBER IS TRANSCRIBED FROM THE CARDS, not derived - the
+components shipped before the model existed, which is the opposite of this
+repository's usual direction. check() compares all six against
+generator/build_aosfinale.py's own typed constants, the eight mission
+Targets against its table, and asserts nine distinct Assembly effects.
+
+THE DEFAULT PLAYER FOLLOWS THE BOOK, deliberately, even though the book is
+wrong. Making `defend only the last` the default would take |off| from 3.89
+to 2.81 without changing one card, which is clearing a check by tuning the
+player - and the headline figure of a game should be the game as its own
+rulebook teaches it. The better policy is an ARM, and the gap between them
+is the finding.
+
+THREE POLICY CHOICES ARE LOAD-BEARING AND NONE IS A RULE:
+  - it keeps every die that scored, the plain reading of "set aside the hits
+    you want to keep", which is not optimal (a purple 1 re-rolls to 1.17
+    expected, a yellow 1 to 0.50);
+  - it spends the perishable Program first, measured above as right;
+  - it fires an Assembly effect only when the effect does something now, and
+    never holds one for a moment it can see coming.
+
+TWO POLICY BUGS WERE FOUND BY THE CHECKS AND BOTH WERE REAL:
+  - The Long Haul set itself aside for ever once it was the last mission, so
+    137 finales of 256 ended in NO state - neither won nor lost. "Attempt it
+    after all other missions" is the half of the clause that makes it
+    finite, and check() now asserts no finale ends with an empty demand.
+  - The first policy ground the row for ever: it committed to the row
+    whenever time was short, bought ONE flip with a thin pool, Advance took
+    it straight back, and time was short again. 22.7 threat turns a finale
+    at Hard and 41.2 at Nobulous against 3.9 at Standard - a figure that
+    grows without bound as the rung gets harder is a policy that cannot act,
+    not a game that is hard.
+
+
+WHAT IS STILL OPEN
+------------------
+- THE BOOK'S ADVICE. "Two or more is what moves the clock" is the one
+  sentence here that is measurably wrong, and it is a sentence rather than a
+  dial. Three flips is the first turn that gains; whether to say so or to
+  change step 6 is Jon's call.
+- STANDARD, +6.0 UNDER GOOD PLAY. One rung, and the mix is construction's.
+- THE HEALTH REFUND. The finale raises Health to 3, so every Health cost
+  construction charged - the NRJ tiers' included - is wiped at the boundary.
+  `dials` has an HP-floor arm; nothing has swept it yet.
+- THE POOL REFUND. All 17 dice come back however construction ended.
+  `dials` turns it off at 12.
+- WHETHER THE PAYLOAD SHOULD BITE EARLIER. Three cards is three advances the
+  game lets you spend, which is what makes defending the row early a trap.
+- NOTHING HERE PLACES A RUNG, and no figure above should be read as one.

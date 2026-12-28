@@ -33,6 +33,7 @@ import os
 import sys
 
 import aos
+import aosatt
 import bat
 import batrev
 import finale
@@ -43,8 +44,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 CATALOG = os.path.join(HERE, os.pardir, "playtest", "dist", "catalog.json")
 
 # The sim module that owns each game's cards, for the report header only.
-OWNER = {"BAT": "bat.py", "NAP": "nap.py", "AoS": "aos.py",
-         "NRJ": "bat.py / nap.py / aos.py / finale.py"}
+OWNER = {"BAT": "bat.py", "NAP": "nap.py", "AoS": "aos.py / aosatt.py",
+         "NRJ": "bat.py / nap.py / aos.py / aosatt.py / finale.py"}
 
 
 # catalog.json keys the four games in lower case; these are the names the
@@ -75,42 +76,96 @@ def catalog():
 
 
 def _aos_assembly_sides():
-    """Both faces of the eight base Assemblies, counted only where the
-    model actually reaches for that face.
+    """The eight Assemblies: a Build front AND the finale effect under it.
 
-    NOT len(ASSEMBLIES), which is the mistake this file exists to catch -
-    a table of nine names satisfies a count of nine whether or not one
-    line of code ever reads it. The predicate here is call sites: the
-    design counts when install() reads an Assembly's Build slots AND
-    writes a Program into one of them, and the back counts when the
-    finale runs it through run_program and adds its failures to the
-    total the game is scored on. Remove either and this drops to 8.
+    SINGLE-SIDED SINCE 2026-12-26, and this predicate was 16 until
+    2026-12-27 - both faces of eight duplex cards, the design and the
+    advanced back the stages finale resolved. Those cards left the print
+    when rules/aos.html took the attrition finale, and for one commit this
+    claim read "16 modelled of 8" because nothing had re-keyed it: the
+    checks that caught the rest of that change all compare the generator,
+    the rules and the mod, and this file compares the MODEL to the catalog.
+    It was the only red check in the repository and it went unrun.
+
+    NOT len(ASSEMBLIES), which is the mistake this file exists to catch - a
+    table of eight names satisfies a count of eight whether or not one line
+    of code ever reads it. Both halves of the card are call sites: the Build
+    front counts when install() reads its slots and writes a Program into
+    one, and the finale effect counts when aosatt's fire() has a branch for
+    the effect THAT CARD prints. An effect added to EFFECTS and never
+    implemented does not count.
     """
     src = inspect.getsource(aos)
     builds = ("def install" in src
               and "build_slots(ix)" in src
               and "self.slots[ix][k] = prog[\"id\"]" in src)
-    backs = ('self.run_program("Advanced", pid, "front")' in src
-             and "self.finale_failed += failed" in src)
-    n = len(aos.ASSEMBLIES)
-    return (n if builds else 0) + (n if backs else 0)
+    if not builds:
+        return 0
+    fx = inspect.getsource(aosatt)
+    return sum(1 for name, _s, _b, _e in aos.ASSEMBLIES
+               if ('fx == "%s"' % aosatt.EFFECTS.get(name, "")) in fx)
 
 
 def _aos_covert_sides():
-    """The ninth Assembly's two faces.
+    """The ninth Assembly, now one card.
 
-    Its design is the standard Sensor Array's, so what makes it a
-    card rather than a reskin is the Tier III swap that puts it in the
-    offer; its back is a finale stage like any other, which is true only
-    while the Advanced tables are built from ALL_ASSEMBLIES rather than
-    from the eight.
+    ITS FINALE EFFECT IS THE WHOLE OF IT. generator/aos.py says so - "the
+    same design as the card it displaces, so Tier III's build problem is the
+    base game's; only the finale stage it becomes differs" - so a predicate
+    that asked only about the Tier III swap would pass for a card whose
+    effect had been deleted, which is exactly what happened to it on
+    2026-12-26: the first attrition version printed the Sensor Array's text
+    byte for byte. So this asks for BOTH the swap and an `erase` branch.
     """
     src = inspect.getsource(aos)
     offered = ('tier == "III"' in src
                and 'ALL_ASSEMBLIES[i][0] != "Sensor Array"' in src)
-    runs = (len(aos.PROGRAM_TARGETS["Advanced"]["front"])
-            == len(aos.ALL_ASSEMBLIES))
-    return (1 if offered else 0) + (1 if runs else 0)
+    fired = ('fx == "erase"' in inspect.getsource(aosatt))
+    return 1 if (offered and fired) else 0
+
+
+def _aosf_missions():
+    """The eight mission cards: a Target and a clause that acts.
+
+    THE CLAUSE IS THE CARD. Every mission carries a Target and seven of the
+    eight carry a clause, and a Target alone is a number the deck would have
+    without the card - so the predicate counts clauses with a comparison site
+    in aosatt, not entries in MISSIONS. The Long Haul is the one that proves
+    it is worth doing this way: its clause had no stopping condition on the
+    first draft, so the card existed, was named, was dealt and sent 137
+    finales of 256 into no state at all.
+    """
+    return fires(aosatt, 'clause == "%s"', [c for _t, c in aosatt.MISSIONS])
+
+
+def _aosf_threats():
+    """Five threat cards, two faces each - Approaching and Imminent.
+
+    BOTH FACES ARE MECHANISMS, which is why this counts 10 and not 5: the
+    Imminent face is what Advance turns a card to and the Approaching face is
+    what dice turn it back to, so a model with only one of the two has half
+    the row. flip_down also carries the reset and the ratchet, which is where
+    the payload advance comes from.
+    """
+    src = inspect.getsource(aosatt)
+    up = "def flip_up" in src and "self.row[i] = True" in src
+    down = ("def flip_down" in src and "self.row[i] = False" in src
+            and "self.reset_to - _d(\"ATT_RATCHET\")" in src)
+    n = aosatt.ATT_THREATS
+    return (n if up else 0) + (n if down else 0)
+
+
+def _aosf_payload():
+    """Three payload cards: each absorbs an advance, and running out loses.
+
+    THE PRINTED STACK AND NOT THE DIAL. aosatt sweeps ATT_PAYLOAD, so
+    reading it live would make this claim agree with whatever arm ran last;
+    _DEFAULTS is the printed three.
+    """
+    src = inspect.getsource(aosatt)
+    absorbs = "self.payload -= 1" in src
+    loses = 'self.stat["lost_payload"] = 1' in src
+    return aosatt._DEFAULTS["ATT_PAYLOAD"] if (absorbs and loses) else 0
 
 
 def fires(module, template, keys):
@@ -605,15 +660,33 @@ CLAIMS = [
                "only. It pays the same six Rewards as Unstable, so this is "
                "the same predicate: a Reward with no branch in Game.reward "
                "does not count, however many names the table holds"),
-    Claim("AoS", "Assemblies", 16, _aos_assembly_sides,
-          note="both faces of all eight: the design is modelled only "
-               "if install() reads its Build slots and writes a Program "
-               "into one, and the back only if the finale runs it through "
-               "run_program's Advanced tables and counts its failures"),
-    Claim("NRJ", "AoS Covert Sensor Array", 2, _aos_covert_sides,
+    Claim("AoS", "Assemblies", 8, _aos_assembly_sides,
+          note="single-sided since 2026-12-26 - the Build front and the "
+               "finale effect printed under it. The front is modelled only "
+               "if install() reads its slots and writes a Program into one, "
+               "and the effect only if aosatt's fire() has a branch for the "
+               "effect THAT card prints"),
+    Claim("NRJ", "AoS Covert Sensor Array", 1, _aos_covert_sides,
           note="the ninth Assembly: offered only when a Tier III setup "
-               "displaces the standard Sensor Array, and run as a finale "
-               "stage from the same tables as the other eight"),
+               "displaces the standard Sensor Array, and its finale effect "
+               "is the whole of what makes it a card rather than a reskin"),
+    # THE THREE DECKS THE ATTRITION FINALE ADDED, claimed for the first time
+    # on 2026-12-27 because simulation/aosatt.py is the first model of that
+    # ending. They were printed, dealt and in every registry on 2026-12-26
+    # and this file said "has N cards and no claim" about all three - which
+    # is the right thing for it to say about a component nothing modelled,
+    # and is why coverage.py is the check to run after a deck arrives.
+    Claim("AoS", "Missions", 8, _aosf_missions,
+          note="the clause is the card: a Target alone is a number the "
+               "deck would have without it, so this counts clauses with a "
+               "comparison site in aosatt and not rows in MISSIONS"),
+    Claim("AoS", "Threats", 10, _aosf_threats,
+          note="five cards, both faces - Imminent is what Advance turns a "
+               "card to and Approaching is what dice turn it back to, so a "
+               "model with one face has half the row"),
+    Claim("AoS", "Payload", 3, _aosf_payload,
+          note="a stack, not a track: each card absorbs one advance and an "
+               "advance with none left loses the game"),
     Claim("AoS", "Limitations", 6,
           lambda: len(aos.LIMITATIONS),
           note="all six distinct in withhold_for - four colour shortages, "

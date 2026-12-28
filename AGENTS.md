@@ -142,6 +142,13 @@ cd tts && python check_published.py
 cd simulation && python coverage.py   # is every printed effect implemented?
 python audit.py                       # does every card reach the table and fire?
 
+# Check the ATTRITION FINALE's model - the ending the book describes.
+# check() is seconds; the measuring arms are tens of minutes.
+cd simulation && python aosatt.py check    # exit code = failures
+python aosatt.py shape 300                 # where the games are lost, by rung
+python aosatt.py policy 400                # what reading the board is worth
+python aosatt.py peg                       # the four rungs, 1500 a technician
+
 # Check the AoS MISSION finale, which the inert check cannot see at all:
 # aos.run uses FINALE_MODE "stages", so no change to the mission code can
 # move it in either direction. Expect 270/600 (255 with the write-off off).
@@ -198,8 +205,14 @@ the cut making the shipped game 18 points easier at Standard, Hard and
 Nobulous alike, leaving Nobulous at 42% against a published 24.3 - ALL OF IT
 MEASURED THROUGH THE STAGES ENDING, which is the ending the book no longer
 carries. So the reprint is no longer blocked by that file and is no longer
-supported by it either. It waits on `simulation/aosatt.py`, which does not
-exist, and NOT on another rulebook change.
+supported by it either. It waited on `simulation/aosatt.py`, WHICH EXISTS
+SINCE 2026-12-27 - and the first thing that model says is that the attrition
+finale is 3.89 off the peg under the rulebook's own advice and 2.81 under
+the best policy found, against a 2.10 bar. So the ending the reprint would
+ship into is not calibrated yet, and re-measuring an 18-point Program cut
+against a finale whose own ladder is out by 3 to 6 points answers nothing.
+The reprint waits on the finale landing, not on another rulebook change and
+not on the model existing.
 
 THE DRAFT KIT BELOW IS GONE, AND EVERYTHING AFTER THIS PARAGRAPH ABOUT IT
 IS HISTORY. Jon retired it on 2026-12-26 - "get rid of all the old stuff" -
@@ -463,18 +476,84 @@ repository already has a name for. Setup says "If your Health is below 3,
 raise it to 3", so every Health cost construction charged - including the
 ones NRJ's tiers charge - is wiped at the boundary. It sits oddly beside
 v2's own claim that "overheating in construction is a real price now": what
-carries forward is Program state and nothing else. Nothing has measured it,
-because nothing models this finale.
+carries forward is Program state and nothing else. `aosatt.py` can measure
+it now - `python aosatt.py dials` has an HP-floor arm and a pool arm, since
+the 17 dice come back at the boundary too - and NOBODY HAS SWEPT EITHER. A
+refund that nothing has measured is still a refund.
 
-AND NOTHING MODELS IT, which is the difference from everything else in this
-file. `simulation/aos.py` carries the stages finale and the mission rework
-and cannot represent this one: dice do not deplete, there is no REC, threats
-are cleared rather than delayed, Programs never reach the finale, and the
-win condition is a failure allowance. So `build_aosfinale.py` calls no
-`configure()` and reads no number off the model - its figures are TYPED, and
-it says so - and `_book_check()` holding the book to them is two owners, not
-a measurement. Do not quote a number from this kit as measured. A model is
-`simulation/aosatt.py`, beside `aos.py`, and it does not exist.
+AND IT IS MODELLED SINCE 2026-12-27 - `simulation/aosatt.py`, beside
+`aos.py` and not a dial inside it, with `simulation/aosatt.txt` for the
+figures. `aos.py` cannot represent this ending: dice do not deplete, there is
+no REC, threats are cleared rather than delayed, Programs never reach the
+finale, and the win condition is a failure allowance. So the model
+SUBCLASSES `aos.Game` and overrides ONE method, `_finale_missions`, which
+`play()` reaches at the construction boundary when `FINALE_MODE` is
+"missions" - the one dial `play()` dispatches on and nothing else reads. That
+keeps CONSTRUCTION the shipped phase rather than a copy of it, which matters
+because the Assembly cards went single-sided with the shipped Build fronts,
+and `aosatt.check()` proves it by running both classes on one seed and
+asserting the same machine gets built.
+  `build_aosfinale.py` STILL TYPES ITS NUMBERS, and that stays right: the
+components shipped before the model, so the design document owns them and
+`aosatt.check()` now compares all six against the generator's own constants,
+the eight mission Targets against its table, and asserts nine distinct
+effects. Two typed copies that nothing compares is how a component and its
+model drift.
+
+AND THE FIRST THING THE MODEL SAYS IS THAT THE BOOK'S ADVICE LOSES. 24,000
+games an arm, all six technicians:
+
+    read the row, as the book advises   73.8 / 52.9 / 32.8 / 13.2   |off| 3.89
+    defend only the last payload card   72.7 / 54.1 / 39.0 / 18.4   |off| 2.81
+    never touch the row at all          72.7 / 54.0 / 39.1 / 16.4   |off| 2.94
+
+The bar is 2.10, so EVERY arm fails it - but following `aos.html`'s own
+sidebar costs 6.2 points at Hard and 5.2 at Nobulous against defending the
+row only when the next advance would end the game. THE ARITHMETIC IS
+INDEPENDENT OF THE MEASUREMENT: two flips put two cards back and step 6
+turns one straight to Imminent, so a two-flip turn is +1 card of runway for
+a whole turn spent - break-even on time before the eight dice it costs. The
+book's "Two or more is what moves the clock" is the wrong threshold; three
+flips is the first turn that gains, and three flips is 9 successes.
+  AND THE ROW IS NOT DECORATION - THE ADVICE KILLS IT. Under the sidebar the
+payload takes 0.5% of finales and Health 21.0%; under either sane policy the
+payload takes 5.8 to 10.1% and Health 3.6 to 5.4%. Defending the row trades
+a payload death for a Health death at about four to one against, because a
+stack of three payload cards is three advances THE GAME ALLOWS YOU TO SPEND
+and buying one back early buys a card you were never going to need.
+  SO THE DEFAULT PLAYER STILL FOLLOWS THE BOOK, deliberately. Making
+`ATT_THREAT_WHEN = "last"` the default would take |off| from 3.89 to 2.81
+without changing one card, which is clearing a check by tuning the player.
+The headline figure of a game is the game as its own rulebook teaches it,
+and the gap is the finding.
+
+AND WHAT IS ACTUALLY OUT OF BAND IS ONE RUNG. Under the best policy found
+Easy, Hard and Nobulous land at +1.7, +2.8 and +0.7 - inside the bar - and
+STANDARD IS +6.0. That points at the Standard mix, 1/4/5/0, which
+`aosshape.py` moved for SHAPE on 2026-11-30 THROUGH THE STAGES ENDING, and
+not at any finale dial. Read the printed arm's -3.4 and -4.5 at the hard end
+as the advice and not the game.
+
+AND HALF THE GAME IS STILL CONSTRUCTION: 50.8% of games reach the finale at
+all, by rung 74.8 / 57.8 / 43.6 / 28.1. A finale dial moves at most half of
+each figure.
+
+AND THE PROGRAM IS THE MISSION, not "about a third" of it. v2 says "dice pay
+roughly two thirds of a typical mission and a Program the other third";
+taking the Programs away reads 56.0 / 13.5 / 1.1 / 0.1. The Assembly effects
+carry the HARD END and only the hard end, -15.6 and -13.7 at Hard and
+Nobulous against -0.7 and +1.2 at Easy and Standard.
+
+AND TWO POLICY BUGS CAME OUT OF ITS OWN CHECKS, both the shapes this file
+already names. The Long Haul set itself aside FOR EVER once it was the last
+mission - 137 finales of 256 ended in no state at all, neither won nor lost -
+because "attempt it after all other missions" is the half of the clause that
+makes it finite. And the first policy GROUND THE ROW for ever: it committed
+whenever time was short, bought one flip with a thin pool, Advance took it
+straight back, and time was short again. 22.7 threat turns a finale at Hard
+and 41.2 at Nobulous against 3.9 at Standard - a figure that grows without
+bound as the rung gets harder is a policy that cannot act, not a game that
+is hard, which is "triage never runs" from the other side.
 
 THE REWORKED FINALE WAS PLAYABLE AS A DRAFT KIT, and it was deliberately
 NOT in the shipped registry. `generator/build_aosdraft.py` renders five

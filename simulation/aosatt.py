@@ -1,0 +1,938 @@
+"""THE ATTRITION FINALE - the first model of the ending AoS actually plays.
+
+`rules/aos.html` has described this finale since 2026-12-27 and the table
+has dealt it since 2026-12-26. Until this file nothing modelled it, which
+is why AGENTS.md says of every AoS figure in the repository that it was
+measured through the STAGES ending - the one the book stopped describing.
+So the AoS ladder peg.LADDERS publishes is not this game's ladder, and
+nothing here should be read as confirming or refuting it: it is a FIRST
+measurement of a different ending, against the same peg.
+
+AND IT DOES NOT TYPE THAT LADDER EITHER. check_app_sync.py refuses any
+simulation/*.py but peg.py carrying all four of a published ladder's figures
+on one line, and the first draft of this docstring tripped it - quoting the
+ending this file REPLACES is as stale-able as quoting the peg. Read both out
+of peg.py; simulation/aosatt.txt is where the comparison is written down,
+dated.
+
+WHY IT IS A FILE AND NOT A DIAL. `simulation/aos.py` carries the stages
+finale and the mission rework, and it cannot represent this one:
+
+    - dice DEPLETE. Committed dice exhaust whether they hit or not and
+      Recovery returns a fixed few; aos.py's finale returns the whole
+      allocation (FINALE_DICE_RETURN) or at best shrinks a pool it never
+      measured - 42% of its finales never lose a die at all.
+    - threats are DELAYED, never cleared. aos.py's threats are removed at
+      3 successes; here the five cards never leave the table.
+    - PROGRAMS reach the finale. aos.py's finale resolves Assembly BACKS
+      and the Programs you installed are spent; here they are the fuel,
+      Regulated 3 then Overheated 2 then gone.
+    - the win condition is EVERY mission, not an allowance.
+
+AGENTS.md says it in as many words: "It is a new model beside `aos.py`,
+not a guard inside `_finale_*`."
+
+HOW IT REUSES CONSTRUCTION, WHICH IS THE POINT. Construction is UNCHANGED -
+Jon, 2026-12-26: "the construction phase stays as previously designed" - and
+the finale inherits its result, so this file must not re-implement it. It
+subclasses `aos.Game` and overrides ONE method, `_finale_missions`, which
+`play()` calls at the construction boundary when `FINALE_MODE` is
+"missions". Nothing else in `aos.py` reads that dial (checked: one call
+site), so the mode is a pure hook here and the construction phase that runs
+is byte-for-byte the shipped one. `check()` proves that by running both
+classes on identical seeds and asserting the same Assemblies get built.
+
+WHAT CARRIES OVER, and it is a short list the rulebook fixes: the three
+Assemblies with their installed Programs, each on the face construction left
+it; REC and STR; Health, floored at 3. NOT the dice - "All 17 unit dice are
+available" - and not the technician, whose abilities stop at construction.
+
+EVERY NUMBER IN THE FINALE IS TYPED, and it is typed FROM THE RULEBOOK and
+the cards, which `generator/build_aosfinale.py` holds to each other. That is
+the opposite of the usual direction in this repository: normally the build
+script reads the model. Here the components shipped first and the model came
+second, so ATT_* below is a transcription, and `check()` asserts the ones
+the generator also carries rather than trusting the comment.
+
+    python aosatt.py check      the hook is inert; construction is shipped
+    python aosatt.py peg        the four rungs against the peg
+    python aosatt.py shape      where the games are lost, by rung
+    python aosatt.py policy     what reading the board is worth
+    python aosatt.py dials      the open numbers, one at a time
+
+READ `peg` AND `shape` TOGETHER. A ladder that lands in band on a finale
+where one loss condition never fires is the FINALE_ROW_GAPS result again -
+see AGENTS.md - so an arm's level means nothing without the share of games
+each loss condition took.
+
+EVERY ARM SHARES ITS SEEDS, so differences are paired. Nothing here places
+a cell: take candidates from a sweep, never numbers.
+"""
+import collections
+import math
+import random
+import sys
+
+import aos
+import peg
+from dice import COLORS, EV, EV_REROLL, roll
+
+# THE PEG, DERIVED AND NEVER TYPED. peg.py says of its own table "DERIVED,
+# NEVER TYPED... there is nothing here for a hand to copy out of step", and
+# check_app_sync.py refuses any simulation/*.py but peg.py carrying all four
+# of a published ladder's figures on one line. aosrow.py tripped that check
+# on 2026-12-22 and the check was right.
+PEG = peg.house_tuple()
+BAR = 2.1          # the bar all three shipped families were placed against
+RUNGS = ("Easy", "Standard", "Hard", "Nobulous")
+
+GAMES = 1500
+SEED = 70000
+
+
+# ---------------------------------------------------------------------------
+# THE RULES, as rules/aos.html and the AoSF_* cards print them.
+#
+# TRANSCRIBED, AND SAYING SO. generator/build_aosfinale.py carries THREATS,
+# PAYLOAD, THREAT_FLIP, PROG_REGULATED, PROG_OVERHEATED and MISSION_FAIL_HP
+# as its own typed constants, with a comment admitting they are typed
+# because no model existed. This file is that model, and the honest move
+# while the cards are already printed is to transcribe the same figures and
+# CHECK them against the generator - see check() - rather than to declare
+# the model their owner and quietly diverge from the box.
+ATT_THREATS = 5          # cards in the row, never removed
+ATT_PAYLOAD = 3          # the stack; the 4th advance finds none to discard
+ATT_FLIP_COST = 3        # successes that turn one Imminent back to Approaching
+ATT_PROG_REG = 3         # successes a Regulated Program pays
+ATT_PROG_OVER = 2        # ...and an Overheated one, before it leaves the game
+ATT_FAIL_HP = 1          # Health a failed mission costs
+ATT_HP_FLOOR = 3         # "If your Health is below 3, raise it to 3"
+ATT_RATCHET = 1          # fewer Approaching at each reset...
+ATT_RATCHET_FLOOR = 1    # ...never fewer than this
+
+# THE RUNG'S TWO NUMBERS. The difficulty sets how many missions the run
+# demands and how many threat cards start Approaching, and nothing else:
+# the Program mix is aos.LEVELS, unchanged, because construction is.
+ATT_MISSIONS = {"Easy": 3, "Standard": 4, "Hard": 5, "Nobulous": 6}
+ATT_APPROACH = {"Easy": 4, "Standard": 3, "Hard": 2, "Nobulous": 1}
+
+# (target, clause) - the eight printed missions, in Target order as the
+# rulebook's table prints them. The clause names are this file's.
+MISSIONS = (
+    (5, "deadweight"),      # when revealed, flip the rightmost Approaching
+    (6, "nopurple"),        # no purple dice may be committed
+    (6, "longhaul"),        # set aside; attempt after all others
+    (7, "onestr"),          # only 1 roll, whatever your STR
+    (7, "tunnel"),          # on success, flip 1 Imminent to Approaching
+    (8, "shoulder"),        # on success, skip Advance this turn
+    (8, "openground"),      # on success, recover 3 dice
+    (9, "noreturn"),        # on failure, lose 2 HP instead of 1
+)
+
+# name -> the printed finale effect. Keyed by the Assembly's own name so the
+# table is readable beside the card; aos.ALL_ASSEMBLIES is the order.
+EFFECTS = {
+    "Drive Train":        "momentum",    # skip Advance, recover 2
+    "Control Array":      "finecontrol",  # +1 STR for the rest
+    "Balance Gyro":       "steady",      # +2 HP
+    "Sensor Array":       "earlywarning",  # flip 2 Imminent
+    "Load Frame":         "reinforce",   # return 1 payload card, flip 2
+    "Power Regulator":    "current",     # +1 REC, recover 4 now
+    "Articulated Arm":    "extrahands",  # next mission: up to 2 extra Programs
+    "Traction Module":    "treads",      # recover 6
+    "Covert Sensor Array": "erase",      # return 1 removed Program, Overheated
+}
+
+
+# ---------------------------------------------------------------------------
+# THE POLICY DIALS. Everything above is printed; everything here is a choice
+# this model makes on the player's behalf, and each one is a thing a sweep
+# can move. Keep the two lists apart: a printed number that drifts is a
+# component bug, a policy number that drifts is a different player.
+ATT_COMMIT_MARGIN = 1.0   # successes of slack a commitment aims for
+ATT_THREAT_WANT = 2       # flips a threat turn aims to buy (1 treads water)
+ATT_PROGRAM = "cheapest"  # which Program to spend: cheapest / strongest / none
+ATT_PROGRAMS = ("cheapest", "strongest", "none")
+ATT_EFFECTS = True        # fire the Assembly effects at all
+ATT_CLAUSES = True        # apply the mission clauses at all
+ATT_POLICY = "read"       # read / always_mission / always_threat
+ATT_POLICIES = ("read", "always_mission", "always_threat")
+ATT_THREAT_FLOOR = 1      # buy time when this many cards are still Approaching
+ATT_THREAT_WHEN = "soon"  # soon = the rulebook's advice; last = only to survive
+ATT_THREAT_WHENS = ("soon", "last")
+ATT_POOL = None           # None = the printed 17; a number overrides it
+ATT_REC = None            # None = whatever construction left; a number overrides
+
+_DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=2,
+                 ATT_PROGRAM="cheapest", ATT_EFFECTS=True, ATT_CLAUSES=True,
+                 ATT_POLICY="read", ATT_THREAT_FLOOR=1,
+                 ATT_THREAT_WHEN="soon", ATT_POOL=None,
+                 ATT_REC=None, ATT_MISSIONS=dict(ATT_MISSIONS),
+                 ATT_APPROACH=dict(ATT_APPROACH), ATT_FLIP_COST=3,
+                 ATT_PAYLOAD=3, ATT_PROG_REG=3, ATT_PROG_OVER=2,
+                 ATT_FAIL_HP=1, ATT_HP_FLOOR=3)
+
+
+def configure(**kw):
+    """Point aos.play() at this file's finale, then apply an arm's dials.
+
+    IDEMPOTENT, AND THAT IS A RULE HERE. AGENTS.md records a whole day lost
+    to a configure() that was not: three_element_hard() read a table it then
+    rewrote, so a figure depended on how many times setup had run. This one
+    only assigns, and check() asserts two calls leave the module equal.
+
+    AND IT RESETS EVERY DIAL IT OWNS. aosrow.py's first version let an arm
+    that named no row dial inherit the previous arm's - the tell was a
+    baseline line and an arm line agreeing to the decimal - so the defaults
+    go on before the kwargs, every time. The BASELINE arm is where that
+    lands first, because it is the arm that names nothing.
+    """
+    mod = sys.modules[__name__]
+    for k, v in _DEFAULTS.items():
+        setattr(mod, k, dict(v) if isinstance(v, dict) else v)
+    # THE HOOK. aos.play() dispatches on this one dial and nothing else in
+    # aos.py reads it, so setting it here routes the boundary into Finale
+    # and changes no part of construction.
+    aos.FINALE_MODE = "missions"
+    for k, v in kw.items():
+        assert hasattr(mod, k), k
+        setattr(mod, k, v)
+
+
+def _d(name):
+    """Read a dial live, so a sweep's setattr is seen inside a game."""
+    return getattr(sys.modules[__name__], name)
+
+
+# ---------------------------------------------------------------------------
+
+class Finale(object):
+    """One attrition finale, played out turn by turn.
+
+    `game` is the aos.Game that just finished construction; `adv` is its
+    three built Assemblies, as indices into aos.ALL_ASSEMBLIES.
+    """
+
+    def __init__(self, game, adv):
+        self.g = game
+        self.rng = game.rng
+        self.adv = list(adv)
+        # ---- what construction hands over
+        self.hp = max(game.hp, _d("ATT_HP_FLOOR"))
+        self.str_ = game.str_
+        self.rec = _d("ATT_REC") if _d("ATT_REC") is not None else game.rec
+        # THE POOL IS NOT CARRIED. "Take the pool. All 17 unit dice are
+        # available" - the finale starts full however construction ended,
+        # which is one of the two refunds at this boundary and is the
+        # ladder-compressing shape AGENTS.md has a name for. Nothing has
+        # measured it; `dials` has an arm that turns it off.
+        n = _d("ATT_POOL")
+        self.pool = aos.fresh_dice() if n is None else aos.fresh_dice()[:n]
+        self.spent = []
+        # ---- the Programs, each on the face construction left it
+        #
+        # ONE ENTRY PER INSTALLED PROGRAM, tagged with the Assembly it sits
+        # in, because the Assembly's EFFECT fires off the Program you spend.
+        # game.slots_over is the face: True is Overheated, and AGENTS.md
+        # records that the model used to discard this - a Program that
+        # failed an element and was installed anyway was never marked, and
+        # nothing read an installed card's face until the finale made it
+        # load-bearing. It is load-bearing here: an Overheated Program is
+        # worth 2 once against a Regulated one's 3 then 2.
+        self.fuel = []
+        for ix in self.adv:
+            for k, pid in enumerate(game.slots[ix]):
+                if pid is None:
+                    continue
+                self.fuel.append({"asm": ix, "pid": pid,
+                                  "over": bool(game.slots_over[ix][k])})
+        self.removed = []
+        self.effects = {ix: EFFECTS.get(aos.ALL_ASSEMBLIES[ix][0])
+                        for ix in self.adv}
+        self.used = set()
+        self.extra_programs = 0
+        # ---- the row: True is Approaching, False is Imminent.
+        #
+        # LEFT TO RIGHT, AND THE ORDER MATTERS. Advance turns "the rightmost
+        # Approaching card" and Dead Weight turns the same one, so the row is
+        # a list and not a count - a count would make Dead Weight free
+        # whenever an Approaching card existed anywhere.
+        rung = game.deck if game.deck in ATT_APPROACH else "Standard"
+        self.reset_to = _d("ATT_APPROACH")[rung]
+        self.row = [i < self.reset_to for i in range(ATT_THREATS)]
+        self.payload = _d("ATT_PAYLOAD")
+        # ---- the demand
+        deck = list(MISSIONS)
+        self.rng.shuffle(deck)
+        self.todo = deck[:_d("ATT_MISSIONS")[rung]]
+        self.aside = []
+        self.skip_advance = False
+        self.stat = collections.Counter()
+        self.stat["dealt"] = len(self.todo)
+
+    # -------------------------------------------------------------- the row
+
+    def approaching(self):
+        return sum(1 for c in self.row if c)
+
+    def flip_up(self, n=1):
+        """Turn n Imminent cards back to Approaching. Leftovers are lost."""
+        done = 0
+        for i in range(len(self.row)):
+            if done >= n:
+                break
+            if not self.row[i]:
+                self.row[i] = True
+                done += 1
+        self.stat["flipped"] += done
+        return done
+
+    def flip_down(self):
+        """Turn the rightmost Approaching card to Imminent, and settle.
+
+        RETURNS False WHEN THAT LOSES THE GAME. Advance and Dead Weight share
+        this, which is the rulebook's own wording - "If Dead Weight turns the
+        last Approaching card, the payload advances and the row resets
+        exactly as it would at Advance" - and sharing it is the only way the
+        clause cannot drift from the step it imitates.
+        """
+        for i in range(len(self.row) - 1, -1, -1):
+            if self.row[i]:
+                self.row[i] = False
+                break
+        if any(self.row):
+            return True
+        # Every card Imminent: the payload takes a hit and the row resets,
+        # one fewer Approaching than the last reset, floored.
+        self.payload -= 1
+        self.stat["advances"] += 1
+        if self.payload < 0:
+            self.stat["lost_payload"] = 1
+            return False
+        self.reset_to = max(_d("ATT_RATCHET_FLOOR"),
+                            self.reset_to - _d("ATT_RATCHET"))
+        self.row = [i < self.reset_to for i in range(len(self.row))]
+        return True
+
+    # ------------------------------------------------------------- the dice
+
+    def take(self, n, ban=None):
+        """Commit n dice from the pool, strongest first, minus a banned colour.
+
+        STRONGEST FIRST is dice.best_first, the ordering every policy in this
+        repository uses. It is also the one that makes Sealed Corridor bite:
+        purple is the best die, so banning it costs more than a quarter of
+        the pool's strength.
+        """
+        avail = [c for c in self.pool if c != ban]
+        avail.sort(key=lambda c: -EV[c])
+        got = avail[:max(0, n)]
+        for c in got:
+            self.pool.remove(c)
+        self.spent += got
+        self.stat["committed"] += len(got)
+        return got
+
+    def recover(self, n):
+        """Return n exhausted dice to the pool, strongest first."""
+        self.spent.sort(key=lambda c: -EV[c])
+        back = self.spent[:max(0, n)]
+        self.spent = self.spent[len(back):]
+        self.pool += back
+        self.stat["recovered"] += len(back)
+        return len(back)
+
+    def _per_die(self, rolls):
+        return EV_REROLL["purple"] if rolls > 1 else EV["purple"]
+
+    def pool_power(self):
+        """What the pool could produce if the whole of it were committed.
+
+        THE POOL IS HETEROGENEOUS and the strong dice go first, so a count of
+        dice is not a count of successes: 17 dice are worth 13.1 at STR 2 and
+        the last four of them a third of that. Every "can I afford this?"
+        question here reads this and not len(self.pool).
+        """
+        key = EV_REROLL if self.str_ > 1 else EV
+        return sum(key[c] for c in self.pool)
+
+    def attempt(self, need, rolls, ban=None):
+        """20 Strong's own roll: keep the hits, add dice, re-roll the rest.
+
+        THIS IS NOT CONSTRUCTION'S ROLL, and the difference is the whole
+        reason the finale needed its own model. AoS construction allocates
+        dice to elements before rolling and an extra STR roll re-rolls a
+        whole element; here you commit, keep what hit, may ADD from the pool,
+        and re-roll only the blanks - the core rule, and the one BAT prints.
+        v2 flags it: "The STR roll differs from AoS construction."
+
+        Returns (successes, dice committed). Every committed die is spent
+        whether it hit or not; the caller exhausts them.
+        """
+        if need <= 0:
+            return 0, 0
+        margin = _d("ATT_COMMIT_MARGIN")
+        per = self._per_die(rolls)
+        live = self.take(int(math.ceil((need + margin) / per)), ban=ban)
+        n = len(live)
+        kept = 0
+        for r in range(max(1, rolls)):
+            res = [roll(c, self.rng) for c in live]
+            kept += sum(v for v in res if v >= 1)
+            # KEEP EVERY DIE THAT SCORED, which is the plain reading of "set
+            # aside the hits you want to keep" and is not always optimal: a
+            # purple 1 re-rolls to 1.17 expected and a yellow 1 to 0.50, so a
+            # sharper player keeps yellow hits and gambles purple ones. The
+            # plain rule is the one a table plays and the one this model
+            # prices; a dial for the sharper rule is an open question, not a
+            # default.
+            live = [c for c, v in zip(live, res) if v == 0]
+            if kept >= need or r >= rolls - 1:
+                break
+            short = need - kept
+            want = int(math.ceil(short / per)) - len(live)
+            if want > 0:
+                add = self.take(want, ban=ban)
+                live += add
+                n += len(add)
+        return kept, n
+
+    # ---------------------------------------------------------- the mission
+
+    def program_for(self, target):
+        """Pick the Program to spend, and say what it pays.
+
+        CHEAPEST SPENDS THE PERISHABLE FUEL FIRST. An Overheated Program is
+        worth 2 once; a Regulated one is worth 3 and then 2, so spending the
+        Overheated card keeps five successes on the table and spending the
+        Regulated card keeps two. That is the policy the design implies -
+        "a Program is optional", "dice pay about two thirds" - and
+        `strongest` is its opposite arm, kept so the choice has a price.
+        """
+        how = _d("ATT_PROGRAM")
+        if how == "none" or not self.fuel:
+            return None
+        over = [f for f in self.fuel if f["over"]]
+        reg = [f for f in self.fuel if not f["over"]]
+        if how == "strongest":
+            order = reg + over
+        else:
+            order = over + reg
+        # PREFER AN ASSEMBLY WHOSE EFFECT IS STILL UNUSED, among equals. The
+        # effect fires off the Program you spend, so which card you draw from
+        # is a real choice and a trio with a spent Assembly has fewer of them.
+        order.sort(key=lambda f: (f["asm"] in self.used,))
+        return order[0]
+
+    def spend(self, f):
+        """Spend a Program: Regulated pays and flips, Overheated pays and goes."""
+        if f["over"]:
+            self.fuel.remove(f)
+            self.removed.append(f)
+            self.stat["burned"] += 1
+            return _d("ATT_PROG_OVER")
+        f["over"] = True
+        self.stat["overheated"] += 1
+        return _d("ATT_PROG_REG")
+
+    def do_mission(self):
+        """Attempt the revealed mission. Returns False when the game is lost."""
+        target, clause = self.todo[0]
+        if not _d("ATT_CLAUSES"):
+            clause = None
+        rolls = 1 if clause == "onestr" else self.str_
+        ban = "purple" if clause == "nopurple" else None
+        paid = 0
+        spent = []
+        f = self.program_for(target)
+        if f is not None:
+            paid += self.spend(f)
+            spent.append(f)
+            # Extra Hands: up to 2 more Programs on this mission only.
+            while self.extra_programs > 0 and paid < target and self.fuel:
+                g = self.program_for(target)
+                if g is None:
+                    break
+                paid += self.spend(g)
+                spent.append(g)
+                self.extra_programs -= 1
+        got, _n = self.attempt(target - paid, rolls, ban=ban)
+        self.stat["missions"] += 1
+        if got + paid < target:
+            self.stat["failed"] += 1
+            self.hp -= 2 if clause == "noreturn" else _d("ATT_FAIL_HP")
+            if self.hp <= 0:
+                self.stat["lost_health"] = 1
+                return False
+            return True
+        # Complete. The card leaves the demand; its on-success clause and the
+        # Assembly effect both fire now.
+        self.todo.pop(0)
+        self.stat["completed"] += 1
+        if clause == "tunnel":
+            self.flip_up(1)
+        elif clause == "shoulder":
+            self.skip_advance = True
+        elif clause == "openground":
+            self.recover(3)
+        if _d("ATT_EFFECTS") and spent:
+            self.fire(spent[0]["asm"])
+        return True
+
+    def reveal(self):
+        """Reveal the top mission and resolve a `when revealed` clause.
+
+        Returns False when revealing loses the game, which Dead Weight can
+        do: it turns the rightmost Approaching card, and if that was the
+        last one the payload advances exactly as it would at Advance.
+        """
+        while self.todo:
+            _t, clause = self.todo[0]
+            if not _d("ATT_CLAUSES"):
+                return True
+            if clause == "longhaul" and len(self.todo) > 1:
+                # "Set this mission aside and reveal another. Attempt it
+                # after all other missions."
+                #
+                # ONLY WHILE THERE IS ANOTHER TO REVEAL. The first version
+                # dropped the condition and the card set itself aside for
+                # ever: once The Long Haul was the last mission, every turn
+                # revealed it, moved it back to `aside` and ended the turn
+                # with an empty demand, so 137 finales of 256 ended in none of
+                # the three states - neither won nor lost. "Attempt it after
+                # all other missions" is the second half of the clause and it
+                # is the half that makes it finite.
+                self.aside.append(self.todo.pop(0))
+                continue
+            if clause == "deadweight" and not self.stat["dw"]:
+                self.stat["dw"] = 1
+                return self.flip_down()
+            return True
+        return True
+
+    # ---------------------------------------------------------- the effects
+
+    def fire(self, ix):
+        """Use an Assembly's effect, once per finale, if it is worth using.
+
+        WORTH USING IS THE WHOLE OF THE TIMING, and it is a policy. The card
+        is spent for good, so a model that fires on sight prices a different
+        player from one that holds - aos.py carries the same choice as
+        FINALE_EFFECT_TIMING. The test here is cheap and local: fire when the
+        effect does something now, otherwise keep the card. Nothing holds an
+        effect for a better moment it can see coming, which is a real gap and
+        an open question rather than a claim.
+        """
+        if ix in self.used:
+            return
+        fx = self.effects.get(ix)
+        if fx is None:
+            return
+        low = len(self.pool) <= 6
+        if fx == "momentum" and self.approaching() <= 1:
+            self.skip_advance = True
+            self.recover(2)
+        elif fx == "steady" and self.hp <= 2:
+            self.hp += 2
+        elif fx == "earlywarning" and self.approaching() <= 2:
+            self.flip_up(2)
+        elif fx == "reinforce" and self.payload < _d("ATT_PAYLOAD"):
+            self.payload += 1
+            self.flip_up(2)
+        elif fx == "current":
+            self.rec += 1
+            self.recover(4)
+        elif fx == "finecontrol":
+            self.str_ += 1
+        elif fx == "treads" and low:
+            self.recover(6)
+        elif fx == "extrahands" and self.todo and self.todo[0][0] >= 8:
+            self.extra_programs = 2
+        elif fx == "erase" and self.removed:
+            back = self.removed.pop(0)
+            back["over"] = True
+            self.fuel.append(back)
+        else:
+            return      # held, and still available
+        self.used.add(ix)
+        self.stat["effects"] += 1
+
+    # ------------------------------------------------------------- the turn
+
+    def want_threat(self):
+        """Commit to the row this turn, or to the mission?
+
+        THE SHAPE OF THE DECISION, and it is one number: Advance turns a card
+        every single turn, so the Approaching count IS the turns left before
+        the payload takes a hit. Buying time is worth it when that count has
+        run down to the floor; otherwise the row is affordable and the work
+        is not, which the rulebook states as the whole of the decision.
+        """
+        pol = _d("ATT_POLICY")
+        if pol == "always_mission":
+            return False
+        if pol == "always_threat":
+            return bool(self.todo)
+        if not self.todo:
+            return False
+        # The last mission wins the game outright, so take it if the pool can
+        # pay for it at all - there is no row left to lose to.
+        if len(self.todo) == 1 and self.pool_power() >= 2.0:
+            return False
+        if self.approaching() > _d("ATT_THREAT_FLOOR"):
+            return False
+        # AND, UNDER "last", ONLY WHEN THE ADVANCE WOULD END THE GAME. The
+        # row costs a turn and about eight dice to save ONE payload card,
+        # and a stack of three is three cards you are allowed to spend. So
+        # defending the row early buys a card you were never going to need;
+        # the arithmetic only turns round on the last one, where the card
+        # being saved is the game. This is the arm that asks whether the
+        # rulebook's own advice - "two or more is what moves the clock" - is
+        # advice worth taking.
+        if _d("ATT_THREAT_WHEN") == "last" and self.payload > 0:
+            return False
+        # AND ONLY IF THE TURN BUYS TIME. The rulebook is explicit that one
+        # flip treads water - "a threat turn that buys back one card has
+        # bought nothing" - because Advance turns a card every turn either
+        # way. So a commitment that cannot reach TWO flips is a turn thrown
+        # away, and the player who cannot afford one must race the row with
+        # missions instead and take the Health.
+        #   THIS IS NOT A TUNING CHOICE. Without it the policy grinds: it
+        # commits to the row whenever time is short, buys one flip with a
+        # thin pool, Advance takes it straight back, time is short again, and
+        # the finale runs for ever at no progress. Measured before the fix,
+        # 22.7 threat turns a finale at Hard and 41.2 at Nobulous against
+        # 3.9 at Standard - the tell being a figure that grows without bound
+        # as the rung gets harder, which is a policy that cannot act and not
+        # a game that is hard. AGENTS.md calls this shape "triage never
+        # runs": a branch the player can never reach is a decision they do
+        # not have.
+        return self.pool_power() >= _d("ATT_FLIP_COST") * max(
+            1, _d("ATT_THREAT_WANT"))
+
+    def do_threat(self):
+        """Commit to the row: every ATT_FLIP_COST successes turns one card."""
+        want = max(1, _d("ATT_THREAT_WANT"))
+        got, _n = self.attempt(_d("ATT_FLIP_COST") * want, self.str_)
+        self.flip_up(got // _d("ATT_FLIP_COST"))
+        self.stat["threat_turns"] += 1
+
+    def turn(self):
+        """One finale turn. Returns False when the game has ended."""
+        if not self.reveal():
+            return False
+        if not self.todo and self.aside:
+            # The Long Haul, attempted after all the others.
+            self.todo = self.aside
+            self.aside = []
+            if not self.reveal():
+                return False
+        if not self.todo:
+            # UNREACHABLE, AND COUNTED ANYWAY. A completed last mission
+            # returns below with `won` set and The Long Haul comes back out
+            # of `aside` above, so an empty demand here is a policy bug and
+            # not an ending. It was reachable for exactly as long as the
+            # longhaul clause had no stopping condition, and a bare
+            # `return False` is what let 137 finales end as nothing at all.
+            # check() asserts this is zero.
+            self.stat["stranded"] = 1
+            return False
+        self.skip_advance = False
+        if self.want_threat():
+            self.do_threat()
+        else:
+            if not self.do_mission():
+                return False
+            if not self.todo and not self.aside:
+                self.stat["won"] = 1
+                return False        # "wins the game at once"
+        # Step 4 exhausts every committed die - attempt() already moved them
+        # to self.spent - and step 5 recovers REC of them, the player's pick.
+        self.recover(self.rec)
+        if self.skip_advance:
+            self.stat["skipped"] += 1
+            return True
+        return self.flip_down()
+
+    def run(self):
+        """Play the finale out. Returns True on a win.
+
+        THE GUARD IS NOT A TIE-BREAK. A finale cannot run for ever - Advance
+        turns a card every turn that is not explicitly skipped, and the
+        payload is three deep - but a policy bug that skips Advance every
+        turn would hang, so the loop is bounded and a game that reaches the
+        bound is counted as a LOSS and tallied. A silent cap that scored as a
+        win would read as the design working.
+        """
+        for _ in range(200):
+            if not self.turn():
+                break
+        else:
+            self.stat["ranout"] = 1
+        self.g.hp = self.hp
+        self.g.finale_failed = self.stat["failed"]
+        self.g.advanced_done = len(self.adv)
+        self.g._att_stat = self.stat
+        return bool(self.stat["won"])
+
+
+class Game(aos.Game):
+    """The shipped construction phase, then the attrition finale.
+
+    ONE OVERRIDDEN METHOD, DELIBERATELY. Everything about construction -
+    the offer, the colour floor, the trio choice, the deck, the technician,
+    Health, REC and STR - is aos.Game's, unchanged, and check() asserts that
+    the two classes build the same machine from the same seed.
+    """
+
+    def _finale_missions(self, adv):
+        return Finale(self, adv).run()
+
+
+# ---------------------------------------------------------------------------
+
+def run(rung, games=GAMES, seed=SEED, techs=None):
+    """One rung, over every technician, as the shipped ladder is measured.
+
+    aosship.py and aostech.py both sweep aos.TECHS and divide, because the
+    published AoS figures are a mean over the six - AGENTS.md records that
+    the spread between them is nearly a whole difficulty step, so a figure
+    at one technician is not this ladder's figure.
+    """
+    comp = aos.LEVELS[rung]
+    wins = n = 0
+    stat = collections.Counter()
+    fin = 0
+    for ti, t in enumerate(techs or aos.TECHS):
+        rng = random.Random(seed * 1000 + ti)
+        for _ in range(games):
+            g = Game(rung, rng, "none", composition=comp, tech=t)
+            if g.play():
+                wins += 1
+            n += 1
+            s = getattr(g, "_att_stat", None)
+            if s is not None:
+                fin += 1
+                stat.update(s)
+    return wins, n, fin, stat
+
+
+def ladder(label, games=GAMES, **kw):
+    """One arm's four rungs, and its mean |off| against the peg."""
+    got, shares = [], []
+    for rung in RUNGS:
+        configure(**kw)
+        w, n, fin, s = run(rung, games=games)
+        got.append(100.0 * w / n)
+        shares.append((100.0 * s["lost_payload"] / max(1, fin),
+                       100.0 * s["lost_health"] / max(1, fin),
+                       100.0 * fin / n))
+    off = list(peg.off(got))
+    mean = sum(abs(o) for o in off) / 4.0
+    print("%-24s %s  | %s | %5.2f %s   payld %4.1f%%  hp %4.1f%%  fin %4.1f%%"
+          % (label,
+             " ".join("%5.1f" % g for g in got),
+             " ".join("%+5.1f" % o for o in off),
+             mean, "PASS" if mean <= BAR else "fail",
+             sum(x[0] for x in shares) / 4.0,
+             sum(x[1] for x in shares) / 4.0,
+             sum(x[2] for x in shares) / 4.0))
+    return mean, got
+
+
+HEAD = ("%-24s %s  | %s | %5s %s"
+        % ("arm", "  Easy  Std Hard  Nob", " Easy  Std Hard  Nob", "|off|", ""))
+
+
+def by_peg(games=GAMES):
+    """The printed finale against the peg, with the two loss shares beside it."""
+    print("THE PRINTED ATTRITION FINALE against the peg %s, bar %.2f."
+          % (" / ".join("%.1f" % p for p in PEG), BAR))
+    print("Construction is aos.LEVELS, unchanged; %d games a technician a rung."
+          % games)
+    print(HEAD)
+    ladder("printed", games=games)
+
+
+def by_shape(games=GAMES):
+    """Where the games go, rung by rung. Read this beside by_peg."""
+    print("WHERE A GAME ENDS, by rung. `fin` is the share of games that")
+    print("reach the finale at all - the rest lost construction, which this")
+    print("change did not touch. The other columns are shares OF FINALES.")
+    print("%-10s %6s %6s %6s %6s %6s %6s %6s %6s"
+          % ("rung", "win", "fin", "payld", "hp", "miss", "fail", "thr", "fx"))
+    for rung in RUNGS:
+        configure()
+        w, n, fin, s = run(rung, games=games)
+        f = max(1, fin)
+        print("%-10s %5.1f%% %5.1f%% %5.1f%% %5.1f%% %6.2f %6.2f %6.2f %6.2f"
+              % (rung, 100.0 * w / n, 100.0 * fin / n,
+                 100.0 * s["lost_payload"] / f, 100.0 * s["lost_health"] / f,
+                 float(s["missions"]) / f, float(s["failed"]) / f,
+                 float(s["threat_turns"]) / f, float(s["effects"]) / f))
+
+
+def by_policy(games=500):
+    """What reading the board is worth - the aosline.py question.
+
+    A LEVEL FIGURE CANNOT TELL YOU A DECISION IS STILL THERE. "Is it still a
+    choice?" is not "is it still as hard?", and what prices a decision is the
+    gap between playing it well and not playing it at all. So the printed
+    policy runs against the two that refuse to read the row: commit to the
+    mission every turn, and commit to the row every turn.
+    """
+    print("READING THE BOARD, %d games a technician a rung." % games)
+    print(HEAD)
+    base, got = ladder("read the row (printed)", games=games)
+    for pol in ("always_mission", "always_threat"):
+        m, g = ladder(pol, games=games, ATT_POLICY=pol)
+        print("%-24s %s"
+              % ("  worth of reading",
+                 " ".join("%+5.1f" % (a - b) for a, b in zip(got, g))))
+    ladder("defend only the last", games=games, ATT_THREAT_WHEN="last")
+    ladder("threat turns want 3", games=games, ATT_THREAT_WANT=3)
+    for how in ("strongest", "none"):
+        ladder("programs: %s" % how, games=games, ATT_PROGRAM=how)
+    ladder("no Assembly effects", games=games, ATT_EFFECTS=False)
+    ladder("no mission clauses", games=games, ATT_CLAUSES=False)
+
+
+def by_dials(games=500):
+    """The numbers v2 left open, one at a time. CANDIDATES, never placements."""
+    print("THE OPEN NUMBERS, %d games a technician a rung. A sweep ranks;" % games)
+    print("it cannot place - see aosmix.py's note and AGENTS.md.")
+    print(HEAD)
+    ladder("printed", games=games)
+    for n in (2, 4):
+        ladder("payload %d" % n, games=games, ATT_PAYLOAD=n)
+    for c in (2, 4):
+        ladder("flip costs %d" % c, games=games, ATT_FLIP_COST=c)
+    for v in (1, 2):
+        ladder("Overheated pays %d" % v, games=games, ATT_PROG_OVER=v)
+    for hp in (2, 4):
+        ladder("HP floor %d" % hp, games=games, ATT_HP_FLOOR=hp)
+    # THE REFUND, TURNED OFF. The finale starts on a full pool however
+    # construction ended, which is the ladder-compressing shape AGENTS.md
+    # names: a component sized by how badly you did compresses the ladder.
+    # 12 dice is a pool construction could plausibly leave.
+    ladder("pool 12, not 17", games=games, ATT_POOL=12)
+
+
+def check():
+    """Assert what this file claims, before any figure of its is quoted."""
+    bad = []
+
+    # 1. THE HOOK IS INERT. The whole argument for subclassing rather than
+    # copying is that construction is untouched, so prove it: the same seed
+    # through aos.Game and through this one must build the same machine.
+    for i in range(60):
+        configure()
+        a = aos.Game("Specialized", random.Random(900 + i), "none",
+                     composition=aos.LEVELS["Standard"], tech="architect")
+        aos.FINALE_MODE = "stages"
+        a.play()
+        configure()
+        b = Game("Specialized", random.Random(900 + i), "none",
+                 composition=aos.LEVELS["Standard"], tech="architect")
+        b.play()
+        if a.offer != b.offer or a.plan != b.plan:
+            bad.append("seed %d: construction diverged (offer/plan)" % i)
+            break
+        if sorted(a.built()) != sorted(b.built()):
+            bad.append("seed %d: a different machine was built" % i)
+            break
+
+    # 2. CONFIGURE IS IDEMPOTENT. AGENTS.md's own lesson, and cheap to hold.
+    configure(ATT_PAYLOAD=2)
+    configure()
+    one = {k: getattr(sys.modules[__name__], k) for k in _DEFAULTS}
+    configure()
+    two = {k: getattr(sys.modules[__name__], k) for k in _DEFAULTS}
+    if one != two:
+        bad.append("configure() is not idempotent")
+    if one["ATT_PAYLOAD"] != 3:
+        bad.append("configure() did not reset a dial an arm had set")
+
+    # 3. THE PRINTED NUMBERS ARE THE CARDS'. generator/build_aosfinale.py
+    # types the same six, because it shipped before this model existed. Two
+    # typed copies that nothing compares is how a component and its model
+    # drift, so compare them - AND READ THE GENERATOR AS SOURCE, not by
+    # importing it: it renders at import and needs WeasyPrint.
+    import os
+    import re
+    src = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       os.pardir, "generator", "build_aosfinale.py")
+    try:
+        text = open(src, encoding="utf-8").read()
+    except IOError:
+        text = ""
+        bad.append("build_aosfinale.py is not where this check expects it")
+    pairs = (("THREATS", ATT_THREATS), ("PAYLOAD", _d("ATT_PAYLOAD")),
+             ("THREAT_FLIP", _d("ATT_FLIP_COST")),
+             ("PROG_REGULATED", _d("ATT_PROG_REG")),
+             ("PROG_OVERHEATED", _d("ATT_PROG_OVER")),
+             ("MISSION_FAIL_HP", _d("ATT_FAIL_HP")))
+    for name, mine in pairs:
+        m = re.search(r"^%s = (\d+)" % name, text, re.M)
+        if not m:
+            bad.append("build_aosfinale.py no longer types %s" % name)
+        elif int(m.group(1)) != mine:
+            bad.append("%s: the cards say %s, this model says %s"
+                       % (name, m.group(1), mine))
+    # The eight missions, by Target, and the nine Assembly effects by name.
+    want = sorted(t for t, _c in MISSIONS)
+    have = sorted(int(x) for x in re.findall(r"^    \((\d), \"", text, re.M))
+    if want != have:
+        bad.append("mission Targets: cards %s, model %s" % (have, want))
+    for ix, (name, _s, _b, _e) in enumerate(aos.ALL_ASSEMBLIES):
+        if name not in EFFECTS:
+            bad.append("no finale effect modelled for %s" % name)
+    if len(set(EFFECTS.values())) != len(EFFECTS):
+        bad.append("two Assemblies share one modelled effect")
+
+    # 4. THE FINALE ENDS. Every game must finish in one of the four states,
+    # and none may hit the loop guard - a guard that fires is a policy bug
+    # wearing a difficulty figure.
+    configure()
+    w, n, fin, s = run("Standard", games=120, techs=("architect",))
+    if s["ranout"]:
+        bad.append("%d finale(s) hit the loop guard" % s["ranout"])
+    if s["stranded"]:
+        bad.append("%d finale(s) ended with an empty demand and no result"
+                   % s["stranded"])
+    if fin and s["won"] + s["lost_payload"] + s["lost_health"] != fin:
+        bad.append("%d finales, %d accounted for"
+                   % (fin, s["won"] + s["lost_payload"] + s["lost_health"]))
+    if s["lost_health"] == 0:
+        bad.append("Health never killed anyone in %d finales" % fin)
+
+    # 5. THE PAYLOAD LOSS IS REACHABLE, which is a question about this file
+    # and not about the design. At the printed numbers it fires in 0.0 to
+    # 1.6% of finales by rung - see `shape`, and that near-dead second loss
+    # condition is this model's first real finding - so asserting it fires on
+    # a printed arm would be asserting a design property with a sample too
+    # small to see it. What is checkable here is that the CODE can lose that
+    # way at all: a one-card stack must kill people. A check that cannot
+    # tell an unreachable branch from a rare one is a check that goes red for
+    # the wrong reason and then gets ignored.
+    configure(ATT_PAYLOAD=1)
+    _w, _n, fin1, s1 = run("Nobulous", games=60, techs=("architect",))
+    if fin1 and s1["lost_payload"] == 0:
+        bad.append("the payload loss is unreachable: %d finales on a "
+                   "one-card stack and none of them lost it" % fin1)
+    configure()
+
+    for line in bad:
+        print("  FAIL  %s" % line)
+    print("%d check(s) failed" % len(bad))
+    return len(bad)
+
+
+if __name__ == "__main__":
+    what = sys.argv[1] if len(sys.argv) > 1 else "check"
+    g = int(sys.argv[2]) if len(sys.argv) > 2 else None
+    if what == "check":
+        sys.exit(check())
+    fn = {"peg": by_peg, "shape": by_shape, "policy": by_policy,
+          "dials": by_dials}[what]
+    fn(**({"games": g} if g else {}))

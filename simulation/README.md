@@ -52,6 +52,7 @@ figures. Read the fidelity notes before quoting anything here.
 | `bat.py` | RETIRED - the PRINTED Build-a-Tyrant that preceded the 2026-11-20 revision: Splice Phase and the old Tyrant Battle. Still the source of the transcribed card tables `check_app_sync.py` holds against `generator/build_bat.py`, and nothing else in it describes BAT any more |
 | `nap.py` | Apprenticeship: the Assignment row, Demand penalties, the Final Exam |
 | `aos.py` | Automaton of Shale: Element allocation, Programs, cycles, Advanced |
+| `aosatt.py` | **the ATTRITION FINALE, the ending `rules/aos.html` describes since 2026-12-27** - threat row, payload stack, Programs spent as fuel, Health as the second loss. Subclasses `aos.Game` and overrides ONE method, so construction is the shipped phase and not a copy; `check()` proves it. Output in `aosatt.txt` |
 | `finale.py` | **the Imposter finale that ships**: the Dossier, the attention dial, the pace against the clock |
 | `nrj.py` | SUPERSEDED - the nine-attempt Suspicion finale it replaced, kept because other files cite it |
 | `table.py` | the cross-tab: difficulty x NRJ tier x hero card |

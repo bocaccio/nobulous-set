@@ -32,8 +32,12 @@ above is simply no longer true - but the 18 points were measured THROUGH
 the stages ending, and nothing models the attrition one. So the reprint is
 no longer blocked by this file and is no longer justified by it either:
 every figure here is about an ending the book has stopped describing. What
-would re-open the question honestly is simulation/aosatt.py, which does
-not exist.
+would re-open the question honestly is simulation/aosatt.py, WHICH EXISTS
+SINCE 2026-12-27 - and its first reading is that the attrition finale is
+itself 2.81 to 3.89 off the peg against a 2.10 bar. So the ending this cut
+would ship into is not calibrated, and re-measuring an 18-point Program cut
+against a finale out by 3 to 6 points answers nothing. The reprint waits on
+the finale landing.
 """
 
 import random, sys
