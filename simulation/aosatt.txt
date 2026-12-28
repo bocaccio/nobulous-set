@@ -84,34 +84,73 @@ THE ROW ONLY BECOMES A GAME AT NOBULOUS, where it takes 15.02 turns a finale
 and the payload takes 24.5% of them. And that figure is not the row working.
 
 
-AN EMPTY STACK IS A LOSS, NOT A WARNING
----------------------------------------
-THIS IS THE STRUCTURAL FINDING AND IT IS NOT A TUNING QUESTION. When the
-payload's last card is discarded, the row has ratcheted to its floor of 1 -
-at every rung, because the ratchet reaches 1 by the third advance whatever
-it started at. So the row is one card from filling on EVERY subsequent turn,
-and any turn not spent on the row advances a payload that has nothing left
-to discard. A player with an empty stack therefore cannot attempt another
-mission at all: every turn must be a threat turn or the game ends.
+THE EMPTY-STACK ENDGAME: NOT A DEAD END, AND A LONG ONE
+-------------------------------------------------------
+THIS SECTION REPLACES A CLAIM THAT WAS WRONG. It read "an empty payload
+stack is a loss, not a warning" and argued that the third advance is the real
+deadline. The arithmetic behind it was right and the inference was not.
 
-SO THE REAL DEADLINE IS THE THIRD ADVANCE, NOT THE FOURTH. If missions are
-still outstanding when the stack empties, the game is already lost and the
-remaining turns are a formality - which is exactly what 15.02 threat turns a
-finale at Nobulous is. The model is politely finishing games that were over.
+    rung        empty   work   left  after   done   skip    won
+    Easy         0.0%   0.0%   0.00   0.00   0.00   0.00   0.0%
+    Standard     0.4%   0.4%   1.17   3.83   0.50   0.00  50.0%
+    Hard        21.8%  21.8%   1.62   7.95   1.17   0.11  72.0%
+    Nobulous    59.2%  59.2%   2.65  26.67   1.47   0.18  48.9%
 
-THE ONLY OUTS ARE THE TWO CARDS THAT SKIP ADVANCE: Drive Train's Momentum
-and the Hard Shoulder mission. With an empty stack those are the only things
-in the game that buy a turn you can work in, which is a load neither was
-designed to carry.
+`empty` is the share of finales that reach an empty stack, `work` the share
+that reach it with missions outstanding, `left` how many were left, `after`
+turns spent there, `done` missions COMPLETED there, `skip` Advances skipped
+there, `won` wins from that state. 500 games a technician a rung.
 
-AND THE MEASUREMENT AGREES WITH THE ARITHMETIC, which is why it is worth
-stating. How many flips the survival turn buys is INERT - 1, 2 and 3 flips
-read 72.5 / 53.6 / 39.2 / 17.9, 72.5 / 53.7 / 38.6 / 17.7 and 72.5 / 53.6 /
-38.9 / 18.3, identical at Easy to a tenth and within sampling everywhere
-else. If an empty stack still allowed progress, buying a second flip would
-buy a working turn and the dial would move. It does not, because there is no
-progress left to buy. A zero that CONFIRMS a mechanism is rarer than one
-that hides a bug, and this one was predicted before it was run.
+THE CLAIM SAID `done` SHOULD ONLY EVER BE BOUGHT BY `skip`, because any
+mission turn with a one-card row ends the game at Advance, and the only two
+things in the game that skip Advance are Drive Train's Momentum and the Hard
+Shoulder mission. Hard completes 1.17 missions there against 0.11 skips, and
+72.0% of the finales that reach the state go on to WIN. The completions are
+not being bought by skips, so the claim is false.
+
+THE STEP THAT WAS WRONG IS "ONE FLIP". A survival turn aims at 3 successes,
+commits ceil((3 + 1) / 1.167) = 4 dice worth 1.167 each, and KEEPS EVERY HIT
+- so it expects 4.67 and reaches 6 often enough to flip TWO cards. Two flips
+against one Advance leave the row a card up, and that is a turn to work in.
+The arithmetic of a single flip was right; the inference assumed the policy
+buys exactly what it aims at, and it over-delivers. READ WHAT A POLICY DOES,
+NOT WHAT IT AIMS AT.
+
+AND THE SAME MISTAKE MIS-READ A ZERO. The survival-flip dial is inert - 1, 2
+and 3 flips read 72.5 / 53.6 / 39.2 / 17.9, 72.5 / 53.7 / 38.6 / 17.7 and
+72.5 / 53.6 / 38.9 / 18.3 - and that was reported as CONFIRMING the dead end,
+on the argument that a second flip would buy a working turn if progress were
+possible. It is inert for the opposite reason: the policy already overshoots,
+so asking for two flips changes little when two flips are what arrives. Same
+zero, wrong reason - which is worse than no reason, because it was offered as
+evidence.
+
+WHAT IS LEFT IS A PACING FINDING, AND IT IS REAL. The state is reached by
+21.8% of Hard finales and 59.2% of Nobulous ones, and those games then spend
+7.95 and 26.67 TURNS in it - against a whole finale of about six mission
+attempts. A Nobulous finale is roughly six attempts and then twenty-seven
+turns of row maintenance, which is the last act running several times the
+length of the rest. That is the thing worth looking at, and it is a question
+about pacing and not about the loss condition.
+
+AT HARD, REACHING THE STATE CORRELATES WITH WINNING - 72.0% against a 39.4%
+overall rate - which is selection and not a benefit: those are the games that
+survived construction and the early row long enough to get there.
+
+AND THE OBVIOUS REPAIR DELETES THE FEATURE. The ratchet floor is the one
+printed number that governs this endgame ("never fewer than 1"), and lifting
+it is FINALE_ROW_GAPS over again:
+
+    arm              Easy   Std  Hard   Nob  | |off| | payload
+    floor 1 printed  72.1  53.3  39.6  17.5  | 2.46  |  7.3%
+    floor 2          72.1  53.2  41.4  23.6  | 4.34  |  0.3%
+    floor 3          72.1  53.2  41.2  22.5  | 4.01  |  0.0%
+
+A floor of 2 leaves a turn to work in on every cycle, so the row stops
+filling and THE PAYLOAD STOPS KILLING ANYBODY - 0.3% against 7.3%. It also
+touches only Hard and Nobulous, so it widens the ladder at the bottom while
+leaving the top alone. The printed 1 is right, and the ugly coupling is again
+the whole mechanism.
 
 
 WHAT EACH PIECE IS WORTH
@@ -216,11 +255,11 @@ WHAT IS STILL OPEN
   is construction's: 1/4/5/0, which aosshape.py set for SHAPE through the
   stages ending. A finale dial cannot reach it, and nothing here places a
   mix.
-- THE EMPTY STACK ENDING MISSION PROGRESS, which is the structural finding
-  above and the biggest thing this model has turned up. The third advance is
-  the real deadline; the fourth is a formality. Whether that is the intended
-  shape - and whether Momentum and Hard Shoulder should be the only two
-  cards that buy a working turn after it - is Jon's call and not a dial.
+- THE LENGTH OF THE LAST ACT. Not a dead end - that claim was wrong and is
+  corrected above - but 26.67 turns after the stack empties at Nobulous and
+  7.95 at Hard, against a finale of about six mission attempts. The ratchet
+  floor is the dial that governs it and lifting it deletes the payload, so
+  anything here is a design question rather than a tuning one.
 - THE HEALTH REFUND. The finale raises Health to 3, so every Health cost
   construction charged - the NRJ tiers' included - is wiped at the boundary.
   `dials` has an HP-floor arm; nothing has swept it yet.

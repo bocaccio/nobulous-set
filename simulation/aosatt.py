@@ -184,7 +184,8 @@ _DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=3,
                  ATT_SURVIVE_WANT=1,
                  ATT_PROGRAM="cheapest", ATT_EFFECTS=True, ATT_CLAUSES=True,
                  ATT_POLICY="read", ATT_THREAT_FLOOR=1,
-                 ATT_THREAT_WHEN="last", ATT_POOL=None,
+                 ATT_THREAT_WHEN="last", ATT_RATCHET_FLOOR=1,
+                 ATT_POOL=None,
                  ATT_REC=None, ATT_MISSIONS=dict(ATT_MISSIONS),
                  ATT_APPROACH=dict(ATT_APPROACH), ATT_FLIP_COST=3,
                  ATT_PAYLOAD=3, ATT_PROG_REG=3, ATT_PROG_OVER=2,
@@ -306,6 +307,14 @@ class Finale(object):
         self.todo = deck[:_d("ATT_MISSIONS")[rung]]
         self.aside = []
         self.skip_advance = False
+        # THE ENDGAME AFTER THE STACK EMPTIES, instrumented because a
+        # structural claim was made about it and turned out to be WRONG. The
+        # claim: once the last payload card is discarded the row stands at
+        # ATT_RATCHET_FLOOR, so every turn not spent on the row advances a
+        # payload with nothing to discard, and no further mission can ever be
+        # attempted. The arithmetic is right and the inference is not - see
+        # by_dead() for what the counters actually say.
+        self.empty_turn = None
         self.stat = collections.Counter()
         self.stat["dealt"] = len(self.todo)
 
@@ -348,6 +357,12 @@ class Finale(object):
         if self.payload < 0:
             self.stat["lost_payload"] = 1
             return False
+        if self.payload == 0 and self.empty_turn is None:
+            self.empty_turn = self.stat["turns"]
+            self.stat["empty"] = 1
+            if self.todo or self.aside:
+                self.stat["empty_work"] = 1
+                self.stat["empty_left"] = len(self.todo) + len(self.aside)
         self.reset_to = max(_d("ATT_RATCHET_FLOOR"),
                             self.reset_to - _d("ATT_RATCHET"))
         self.row = [i < self.reset_to for i in range(len(self.row))]
@@ -508,6 +523,12 @@ class Finale(object):
         # Assembly effect both fire now.
         self.todo.pop(0)
         self.stat["completed"] += 1
+        if self.empty_turn is not None:
+            # A MISSION COMPLETED WITH AN EMPTY STACK. The structural claim
+            # says this costs a skip-Advance - Momentum or Hard Shoulder -
+            # because any other turn spent on a mission ends the game at
+            # Advance. Counted rather than assumed.
+            self.stat["after_done"] += 1
         if clause == "tunnel":
             self.flip_up(1)
         elif clause == "shoulder":
@@ -692,6 +713,8 @@ class Finale(object):
             self.stat["stranded"] = 1
             return False
         self.skip_advance = False
+        if self.empty_turn is not None:
+            self.stat["after_turns"] += 1
         if self.want_threat():
             self.do_threat()
         else:
@@ -705,6 +728,8 @@ class Finale(object):
         self.recover(self.rec)
         if self.skip_advance:
             self.stat["skipped"] += 1
+            if self.empty_turn is not None:
+                self.stat["after_skip"] += 1
             return True
         return self.flip_down()
 
@@ -719,6 +744,7 @@ class Finale(object):
         win would read as the design working.
         """
         for _ in range(200):
+            self.stat["turns"] += 1
             if not self.turn():
                 break
         else:
@@ -726,6 +752,8 @@ class Finale(object):
         self.g.hp = self.hp
         self.g.finale_failed = self.stat["failed"]
         self.g.advanced_done = len(self.adv)
+        if self.stat["won"] and self.empty_turn is not None:
+            self.stat["won_after_empty"] = 1
         self.g._att_stat = self.stat
         return bool(self.stat["won"])
 
@@ -865,6 +893,88 @@ def by_policy(games=500):
         ladder("programs: %s" % how, games=games, ATT_PROGRAM=how)
     ladder("no Assembly effects", games=games, ATT_EFFECTS=False)
     ladder("no mission clauses", games=games, ATT_CLAUSES=False)
+
+
+def by_dead(games=500):
+    """THE EMPTY-STACK ENDGAME. It is NOT a dead end, and that is measured.
+
+    THE CLAIM THAT FAILED: when the last payload card is discarded the row
+    stands at ATT_RATCHET_FLOOR - it reaches the floor by the third advance
+    whatever the rung laid - so the row is one card from filling on every
+    later turn, any turn not spent on the row advances a payload with nothing
+    left to discard, and no further mission can ever be attempted. That would
+    make the THIRD advance the real deadline and the fourth a formality.
+
+    WHAT FALSIFIES IT IS `done` AGAINST `skip`. A mission completed after the
+    stack empties should cost a skip-Advance - Momentum or the Hard Shoulder -
+    because any other mission turn ends the game at Advance. Measured, Hard
+    completes 1.17 missions after the stack empties against 0.11 skips, and
+    72.0% of the finales that reach the state go on to WIN. So the completions
+    are not being bought by skips.
+
+    THE STEP THAT WAS WRONG IS "ONE FLIP". A survival turn aims at
+    ATT_FLIP_COST successes, commits ceil((need + margin) / EV_REROLL) = 4
+    dice at 1.167 each, and KEEPS EVERY HIT - so it expects 4.67 and reaches 6
+    often enough to flip TWO cards. Two flips against one Advance leave the
+    row one card up, which is a turn to work in. The arithmetic of a single
+    flip was right; the inference assumed the policy buys exactly what it aims
+    at, and it over-delivers. READ WHAT A POLICY DOES, NOT WHAT IT AIMS AT.
+
+    AND THE SAME MISTAKE MIS-READ A ZERO. How many flips the survival turn
+    buys is inert, which was reported as CONFIRMING the dead end. It is inert
+    because the policy already overshoots: asking for two flips changes little
+    when two flips are what arrives. Same zero, wrong reason.
+
+    WHAT IS LEFT IS A PACING FINDING, and it is real. The state is reached by
+    21.8% of Hard finales and 59.2% of Nobulous ones, and those games then
+    spend 7.95 and 26.67 TURNS in it - against a whole finale of about six
+    mission attempts. The last act is several times the length of the rest.
+    """
+    print("THE EMPTY-STACK ENDGAME, %d games a technician a rung." % games)
+    print("Shares are OF FINALES. `work` reached it with missions left,")
+    print("`left` is how many were left, `after` is turns spent there,")
+    print("`done` is missions completed there and `skip` the Advances")
+    print("skipped there. `won` is wins from that state.")
+    print("%-10s %6s %6s %6s %6s %6s %6s %6s"
+          % ("rung", "empty", "work", "left", "after", "done", "skip", "won"))
+    for rung in RUNGS:
+        configure()
+        _w, _n, fin, s = run(rung, games=games)
+        f = max(1, fin)
+        e = max(1, s["empty_work"])
+        print("%-10s %5.1f%% %5.1f%% %6.2f %6.2f %6.2f %6.2f %5.1f%%"
+              % (rung, 100.0 * s["empty"] / f, 100.0 * s["empty_work"] / f,
+                 float(s["empty_left"]) / e, float(s["after_turns"]) / e,
+                 float(s["after_done"]) / e, float(s["after_skip"]) / e,
+                 100.0 * s["won_after_empty"] / e))
+
+
+def by_floor(games=500):
+    """THE CANDIDATE REPAIR: what the row resets to once it has ratcheted.
+
+    rules/aos.html prints "never fewer than 1", and 1 is what makes the empty
+    stack a dead end: a one-card row fills on the next Advance, so every turn
+    must be a threat turn. A floor of 2 leaves a turn to work in, which is the
+    smallest change to the printed rule that reopens the endgame.
+
+    A SWEEP RANKS AND CANNOT PLACE - see AGENTS.md and aosmix.py. Read the
+    `dead` columns beside these, because a floor that lifts the win rate by
+    switching the payload off is the FINALE_ROW_GAPS result over again.
+
+    AND THAT IS EXACTLY WHAT IT IS. Measured 2026-12-27, 500 games a
+    technician a rung: floor 1 (printed) 72.1 / 53.3 / 39.6 / 17.5 at |off|
+    2.46 with the payload killing 7.3%; floor 2 72.1 / 53.2 / 41.4 / 23.6 at
+    4.34 with the payload killing 0.3%; floor 3 the same shape at 4.01 and
+    0.0%. Lifting the floor does not ease the endgame, it DELETES the second
+    loss condition - and it only touches Hard and Nobulous, so it widens the
+    ladder at the bottom. The printed 1 is right. Do not re-open this without
+    a reason that is not the win rate.
+    """
+    print("THE RATCHET FLOOR, %d games a technician a rung. 1 is printed."
+          % games)
+    print(HEAD)
+    for n in (1, 2, 3):
+        ladder("ratchet floor %d" % n, games=games, ATT_RATCHET_FLOOR=n)
 
 
 def by_dials(games=500):
@@ -1034,5 +1144,5 @@ if __name__ == "__main__":
     if what == "check":
         sys.exit(check())
     fn = {"peg": by_peg, "shape": by_shape, "policy": by_policy,
-          "dials": by_dials}[what]
+          "dials": by_dials, "dead": by_dead, "floor": by_floor}[what]
     fn(**({"games": g} if g else {}))

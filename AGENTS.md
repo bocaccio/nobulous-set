@@ -567,24 +567,37 @@ AND HALF THE GAME IS STILL CONSTRUCTION: 50.2% of games reach the finale at
 all, by rung 74.1 / 53.9 / 44.0 / 27.2. A finale dial moves at most half of
 each figure.
 
-AND AN EMPTY PAYLOAD STACK IS A LOSS, NOT A WARNING - the structural finding,
-and the biggest thing the model has turned up. When the last payload card is
-discarded the row has ratcheted to its floor of 1 (it reaches 1 by the third
-advance whatever the rung started at), so the row is one card from filling on
-EVERY later turn and any turn not spent on the row advances a payload with
-nothing left to discard. A player with an empty stack therefore CANNOT ATTEMPT
-ANOTHER MISSION: every turn must be a threat turn or the game ends. So the
-real deadline is the THIRD advance and the fourth is a formality, which is
-what 15.02 threat turns a finale at Nobulous is - the model finishing games
-that were already over. The only outs are the two things that skip Advance,
-Drive Train's Momentum and the Hard Shoulder mission, which is a load neither
-was designed to carry.
-  AND THE MEASUREMENT AGREES WITH THE ARITHMETIC. How many flips the survival
-turn buys is INERT - 1, 2 and 3 read 72.5 / 53.6 / 39.2 / 17.9, 72.5 / 53.7 /
-38.6 / 17.7 and 72.5 / 53.6 / 38.9 / 18.3 - because if an empty stack still
-allowed progress, a second flip would buy a working turn and the dial would
-move. A zero that CONFIRMS a mechanism is rarer than one that hides a bug,
-and this one was predicted before it was run.
+AND THE EMPTY-STACK ENDGAME IS NOT A DEAD END, though this file said it was
+for about an hour on 2026-12-27. The claim was that once the last payload card
+is discarded the row stands at its floor of 1, so every turn not spent on the
+row advances a payload with nothing to discard and NO FURTHER MISSION CAN EVER
+BE ATTEMPTED - making the third advance the real deadline. `aosatt.py dead`
+counts it: Hard completes 1.17 missions after the stack empties against 0.11
+skip-Advances, and 72.0% of the finales that reach the state go on to WIN, so
+the completions are not being bought by Momentum or the Hard Shoulder.
+  THE STEP THAT WAS WRONG IS "ONE FLIP". A survival turn aims at 3 successes,
+commits 4 dice worth 1.167 each and KEEPS EVERY HIT, so it expects 4.67 and
+reaches 6 often enough to flip TWO cards - which leaves the row a card up and
+buys a turn to work in. The arithmetic of a single flip was right; the
+inference assumed the policy buys exactly what it aims at. READ WHAT A POLICY
+DOES, NOT WHAT IT AIMS AT.
+  AND THE SAME MISTAKE MIS-READ A ZERO AS EVIDENCE. The survival-flip dial is
+inert - 1, 2 and 3 read 72.5 / 53.6 / 39.2 / 17.9, 72.5 / 53.7 / 38.6 / 17.7
+and 72.5 / 53.6 / 38.9 / 18.3 - and that was reported as CONFIRMING the dead
+end, since a second flip would buy a working turn if progress were possible.
+It is inert for the opposite reason: the policy already overshoots. Same zero,
+wrong reason, offered as proof.
+
+AND WHAT IS LEFT OF IT IS PACING. The state is reached by 21.8% of Hard
+finales and 59.2% of Nobulous ones, and those games then spend 7.95 and 26.67
+TURNS in it against a whole finale of about six mission attempts - a last act
+running several times the length of the rest. THE ONE PRINTED DIAL THAT
+GOVERNS IT DELETES THE FEATURE: the ratchet floor is "never fewer than 1", and
+at floor 2 the row stops filling, so the payload kills 0.3% of games against
+7.3% and |off| goes from 2.46 to 4.34 (500 games a technician). It moves Hard
+and Nobulous alone, so it widens the ladder at the bottom. The printed 1 is
+right and the ugly coupling is the whole mechanism - `FINALE_ROW_GAPS` over
+again.
 
 AND THE ROW IS INERT AT THE TOP OF THE LADDER, under the corrected book as
 under the old: 0.00 threat turns a finale at Easy AND at Standard, and a
