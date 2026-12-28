@@ -5299,9 +5299,9 @@ end
 -- touched this control plays the game rules/nap.html describes.
 NAP_ENDINGS = {'Final Exam', 'Master Adept'}
 
--- WHICH ROW EACH FORMAT'S STACK SITS IN, Morning / Afternoon / Evening.
--- It is an order and not a set: startMasterAdept walks it with ipairs and
--- the index IS the Time Slot, so reordering this line moves the stacks.
+-- WHICH SLOT EACH FORMAT'S STACK SITS IN, left to right along the top
+-- row. It is an order and not a set: startMasterAdept walks it with ipairs
+-- and the index IS the slot, so reordering this line moves the stacks.
 NAPM_ORDER = {'Written', 'Practical', 'Demonstration'}
 
 function btnEnding()
@@ -5339,10 +5339,36 @@ end
 -- where the other three subjects run Written / Demonstration / Practical,
 -- so a table typed here would be wrong on two cards and every count would
 -- still be right.
+-- WHAT THIS FINALE SWEEPS: everything the exam sweeps, AND the three Time
+-- Slot cards. The exam keeps them out deliberately - Jon's call of
+-- 2026-11-30, so that Morning, Afternoon and Evening say which exam is
+-- which - and the Master Adept does not, because its nine cards are three
+-- stacks in ONE row rather than one card in each of three. Leaving the
+-- column out while the stacks ran across it is what the table looked like
+-- on 2026-12-28, and the report was that the finale does not work.
+--
+-- clearBoxes ALREADY HANDLES THE LOCK. The Time Slots are locked when
+-- they are dealt and a locked card cannot go in a bag, which that
+-- function has known since it was written.
+function napMasterBoxes()
+  local out = napExamBoxes()
+  local hw, hd = CARD_L / 2 - 0.15, CARD_W / 2 - 0.15
+  for r = 1, NAP_ROWS do
+    table.insert(out, {x = ASSIGN_X, z = napRowZ(r), hw = hw, hd = hd})
+  end
+  return out
+end
+
+-- THE TOP ROW, SLOT BY SLOT. Slot 0 is where the Time Slot card was and
+-- holds the Master Adept reference; slots 1 to 3 hold the three stacks.
+-- The row's fourth Assignment space is left empty: there are three
+-- formats and the row was built for four Assignments.
+function napMasterSlotX(k) return ASSIGN_X + k * ASSIGN_PITCH end
+
 function startMasterAdept()
   local exams, adept = nil, nil
-  local pick, subjects = nil, ''
-  step(function() clearBoxes(napExamBoxes()) end)
+  local pick, subjects, byName = nil, '', nil
+  step(function() clearBoxes(napMasterBoxes()) end)
   step(function()
     exams = deckOut('Master Adept Examinations', OFF, FACEDOWN)
     if not exams then
@@ -5383,47 +5409,68 @@ function startMasterAdept()
       end
     end
   end)
-  step(function()
-    if not exams then return end
-    local base = CARD_NAME['Master Adept Examinations'] or 'Examination'
-    local byName = {}
-    for _, e in ipairs(exams.getObjects()) do byName[e.nickname] = e.guid end
-    local x = examSlotX()
-    for r, f in ipairs(NAPM_ORDER) do
-      local ids = pick[f]
+  -- ONE ROW OF THREE STACKS, in the top row's first three Assignment
+  -- spaces. They were one stack per ROW until 2026-12-28, down the column
+  -- the Time Slot cards head, which put the nine cards across three rows
+  -- of a table whose own column was still out.
+  --
+  -- AND ONE STEP PER STACK, not one step for all nine. takeObject spawns
+  -- asynchronously, and nine calls on one deck inside a single frame is
+  -- far more than anything else in this file asks for - the shipped exam
+  -- takes three. pump() leaves 8 frames between steps, so three takes a
+  -- step gives each stack time to settle into a deck before the next one
+  -- is pulled. This is the half of the 2026-12-28 report that the layout
+  -- change does not explain on its own.
+  for n = 1, #NAPM_ORDER do
+    step(function()
+      if not exams or not pick then return end
+      local base = CARD_NAME['Master Adept Examinations'] or 'Examination'
+      if not byName then
+        byName = {}
+        for _, e in ipairs(exams.getObjects()) do
+          byName[e.nickname] = e.guid
+        end
+      end
+      local ids, x = pick[NAPM_ORDER[n]], napMasterSlotX(n)
       for k, i in ipairs(ids) do
         local guid = byName[base .. ' ' .. i]
         if guid then
           -- The LAST card of each stack lands face UP: it is the active
           -- examination, and the two beneath it are the ones you do not
-          -- get to look at.
+          -- get to look at. They go down at rising heights so TTS merges
+          -- them into one deck as they settle.
           exams.takeObject({guid = guid,
-                            position = {x, 3 + (k - 1) * 0.4, napRowZ(r)},
+                            position = {x, 3 + (k - 1) * 0.4, napRowZ(1)},
                             rotation = (k == #ids) and FACEUP or FACEDOWN,
                             smooth = false})
         end
       end
-    end
-  end)
+    end)
+  end
   step(function()
     -- WHAT IS LEFT IS THE THREE CARDS NOBODY DREW. They go home rather
     -- than staying on the felt beside the stacks, where a fourth pile
     -- reads as a fourth stack.
     if exams then putHome(exams) end
-    -- THE TWO REFERENCE CARDS GO WHERE THE ASSIGNMENT DECK WAS. That
-    -- space is empty by now - the deck went home when the apprenticeship
-    -- ended - and it is already painted, so the pair lands on felt that
-    -- shows a card rather than on bare table. napExamBoxes() paints it.
+    -- THE REFERENCE PAIR HEADS THE ROW, in the space the top row's Time
+    -- Slot card has just left: Jon's layout of 2026-12-28, "in the
+    -- leftmost slot of the top row put the adept card and place the three
+    -- exam stacks in the next three slots". It reads as one line now -
+    -- what you are being examined on, then the three examinations - where
+    -- it sat on the old Assignment-deck space before, a row up and with
+    -- nothing beside it.
     adept = deckOut('Master Adept Reference', OFF, FACEUP)
     if adept then
-      adept.setPosition({DECK_X, 3, ROW_CHAR})
+      adept.setPosition({napMasterSlotX(0), 3, napRowZ(1)})
       adept.setRotation(FACEUP)
     end
   end)
   step(function()
-    say('THE MASTER ADEPT -- DRAFT FINALE. Three stacks of three, one per' ..
-        ' format, in the first space of each Time Slot. The top card of each' ..
-        ' is the active examination; the two under it stay face down.' ..
+    say('THE MASTER ADEPT -- DRAFT FINALE. The Time Slot cards are back in' ..
+        ' the box: the day is over. The top row reads left to right -- the' ..
+        ' Master Adept reference, then three stacks of three, one per' ..
+        ' format. The top card of each stack is the active examination;' ..
+        ' the two under it stay face down.' ..
         ' ' .. subjects .. '.' ..
         ' NOTHING HERE HAS BEEN SIMULATED: the shipped Final Exam is the' ..
         ' calibrated ending, and this one is a draft. Its rulebook is out' ..

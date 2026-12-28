@@ -1301,6 +1301,28 @@ shipped deck, rule, mix or model:
     and `btnFinale` dispatches on it. Not a second finale button - that
     row holds exactly one, which is Jon's 2026-12-27 report.
 
+AND THE DEAL IS ONE ROW, NOT ONE STACK A ROW, since the day after it
+shipped. It dealt a stack into the first Assignment space of each of the
+three Time Slot rows - the shipped exam's own shape, where Morning,
+Afternoon and Evening say which exam is which - and Jon's report was "The
+TTS NAP finale doesn't work". His layout: "remove the time slot cards, in
+the leftmost slot of the top row put the adept card and place the three
+exam stacks in the next three slots". So `napMasterBoxes()` is
+`napExamBoxes()` plus the three Time Slot spaces, which `clearBoxes`
+sweeps home - it has always handled their lock - and `napMasterSlotX(k)`
+is `ASSIGN_X + k * ASSIGN_PITCH`, slot 0 for the reference pair and 1 to 3
+for the stacks. The row's fourth Assignment space stays empty: three
+formats, a row built for four Assignments.
+  THE EXAM KEEPS THAT COLUMN OUT AND THIS ENDING CANNOT. Nine cards across
+ONE row run straight through the space the Time Slot cards head, so a
+sweep the shipped exam is right to skip is one this finale must do. A
+layout inherited from the phase next door is not a layout.
+  AND NINE takeObject CALLS WENT IN ONE FRAME, which the layout does not
+explain and which is the other half of that report. They spawn
+asynchronously, `pump()` leaves 8 frames between steps, and the shipped
+exam takes three cards. It is one step per stack now - three takes a step,
+each stack settling into a deck before the next is pulled.
+
 A SECOND BOOK IS RIGHT HERE AND WAS WRONG FOR AoS, and the difference is
 the only thing that licenses it. AoS's attrition book went because the
 ending was the real one and `aos.html` was the stale one; `nap.html` is

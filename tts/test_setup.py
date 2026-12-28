@@ -4113,20 +4113,47 @@ def master_adept_assertions():
     want("...which is a real book in the mod",
          "Master Adept Rules" in list(g.RULES_NICK.values()), True)
 
-    # THREE STACKS OF THREE, one per Time Slot row. Counting nine cards
-    # cannot see nine in a heap, and a heap is what a deal that ignores
-    # napRowZ produces.
-    rows = {}
+    # THE TIME SLOT CARDS ARE GONE, which the shipped exam keeps out on
+    # purpose. This finale puts nine cards across ONE row, so the column
+    # those cards head is in the way - leaving them out while the stacks
+    # ran over them is what was reported on 2026-12-28 as the finale not
+    # working.
+    want("the Time Slot cards go back in the box",
+         sorted(o.name for o in w.table.values()
+                if o.name.startswith("Time Slot")), [])
+
+    # THREE STACKS OF THREE, side by side in the TOP row. Counting nine
+    # cards cannot see nine in a heap, and a heap is what a deal that
+    # ignores the slot pitch produces.
+    cols = {}
     for o in w.table.values():
         if o.name.startswith("Examination "):
-            rows.setdefault(round(float(o.pos[2]), 2), []).append(o.name)
-    want("the nine sit in three rows", len(rows), 3)
-    want("...three to a row", sorted(len(v) for v in rows.values()), [3, 3, 3])
+            want("...every examination is in the top row",
+                 round(float(o.pos[2]), 2), round(float(g.napRowZ(1)), 2))
+            cols.setdefault(round(float(o.pos[0]), 2), []).append(o.name)
+    want("the nine sit in three stacks", len(cols), 3)
+    want("...three to a stack", sorted(len(v) for v in cols.values()),
+         [3, 3, 3])
+    # AND IN THE THREE SLOTS AFTER THE LEFTMOST, which is the layout
+    # itself and not a consequence of it.
+    want("...in the top row's first three Assignment spaces",
+         sorted(cols), sorted(round(float(g.napMasterSlotX(k)), 2)
+                              for k in (1, 2, 3)))
+
+    # AND THE REFERENCE PAIR HEADS THE ROW, in the space the Time Slot
+    # card just left.
+    ad = [o for o in w.table.values() if o.name.startswith("Adept Card")
+          or o.name == "Master Adept Reference"]
+    want("the Master Adept reference heads the row",
+         sorted(set((round(float(o.pos[0]), 2), round(float(o.pos[2]), 2))
+                    for o in ad)),
+         [(round(float(g.napMasterSlotX(0)), 2),
+           round(float(g.napRowZ(1)), 2))])
 
     # ALL FOUR SUBJECTS AMONG THE NINE, which is a setup rule in the book
     # and a redeal loop in startMasterAdept. The subject of a card is its
     # INDEX, published by build_mod.py out of the card table.
-    idx = [int(n.rsplit(" ", 1)[1]) for v in rows.values() for n in v]
+    idx = [int(n.rsplit(" ", 1)[1]) for v in cols.values() for n in v]
     subj = set(str(g.NAPM_SUBJECT[i]) for i in idx)
     want("...covering all four subjects", sorted(subj),
          ["Anatomy", "Engineering", "Procedure", "Theory"])
