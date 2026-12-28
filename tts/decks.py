@@ -66,6 +66,36 @@ DECKS = [
     # 9 wide for the same reason as NAP_Tasks above.
     dict(key='NAP_FinalExams', count=12, w=9, h=2, back='CardBack_NAP_FinalExam',
          land=True, game='NAP', label='Final Exams', card='Final Exam'),
+    # THE MASTER ADEPT DRAFT FINALE, 2026-12-28. Both decks are NAPM_*, and
+    # NAP_FinalExams above is untouched: this is a draft ending beside a
+    # shipped one, so both are on the table and the player chooses.
+    #
+    # `card` IS 'Examination' AND NOT 'Final Exam'. Both decks can be out at
+    # once, and build_mod.py nicknames a deck's cards '<card> N' - so
+    # sharing a base would put two different 'Final Exam 3' objects on one
+    # table, which is the collision AoSF_Assemblies made against
+    # AoS_Assemblies on 2026-12-27. check_app_sync.py counts distinct deck
+    # keys per nickname now and is the only thing that would ever say so.
+    dict(key='NAPM_Examinations', count=12, w=9, h=2, back='CardBack_NAPM_Exam',
+         land=True, game='NAP', label='Master Adept Examinations',
+         card='Examination'),
+    # TWO CARDS UNDER ONE BASE NAME, positionally 'Adept Card 1' and
+    # 'Adept Card 2' - the rotation cycle and the difficulty table. A
+    # `names` list would read better and there is no longer any: that
+    # mechanism was added for AoSD_Missions and deleted with the kit, so
+    # using it here would mean re-adding it to build_mod.py for two cards.
+    # The base name needs a HOME entry or putHome does nothing at all,
+    # silently, which is the trap that list came with.
+    # 'MASTER ADEPT REFERENCE' AND NOT 'MASTER ADEPT', which was the first
+    # label and is a literal PREFIX of the deck above it. check_app_sync.py
+    # refuses that outright: a card matched by another deck's name fails
+    # SILENTLY, which is how BAT Tier II once looked for "Upgrades " among
+    # cards called "Upgrade N", removed nothing, and added six cards to a
+    # deck that was already full. Neither of these two labels is a prefix
+    # of the other now.
+    dict(key='NAPM_MasterAdept', count=2, w=2, h=1, back='CardBack_NAPM_Adept',
+         land=True, game='NAP', label='Master Adept Reference',
+         card='Adept Card'),
     # THREE TIME SLOTS, ONE BACK, AND NO SLICING. This was NAP_SlotsFINF,
     # 6x1, under TWO decks sharing one face - the Slots wanting the Time
     # Slot back and FINF the Assignment back, because a TTS deck carries

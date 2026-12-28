@@ -6816,18 +6816,27 @@ _pdf = [o for o in _sv["ObjectStates"] if o["Name"] == "Custom_PDF"]
 _bagged = [d for o in _sv["ObjectStates"] if o["Name"] == "Bag"
            for d in o.get("ContainedObjects", [])
            if d["Name"] == "Custom_PDF"]
-# FOUR BOOKS AND FOUR GAMES AGAIN, though this still counts BOOKS and not
-# games: IMP is a book and not a fifth game.
-#   IT WAS FIVE FOR THREE DAYS, from 2026-12-24. The attrition finale had
-# one of its own, on the argument that it was a different game of AoS with
-# its own setup, turn and loss conditions that the shipped AoS book
-# described none of. That argument was right about the book and wrong about
-# which book should move: the ending was the real one and aos.html was the
-# stale one, so on 2026-12-27 the finale went into aos.html and the second
-# book went. The two numbers are what they are because exactly one stands
-# on the rail at a time.
-check("there are four rulebooks, and one of them starts out",
-      (len(_pdf), len(_bagged)) == (1, 3),
+# FIVE BOOKS AND FOUR GAMES, which still counts BOOKS and not games: IMP
+# is a book and not a fifth game, and NAPM is not a sixth.
+#   IT WAS FIVE FOR THREE DAYS BEFORE, from 2026-12-24. The attrition
+# finale had one of its own, on the argument that it was a different game
+# of AoS with its own setup, turn and loss conditions that the shipped AoS
+# book described none of. That argument was right about the book and wrong
+# about which book should move: the ending was the real one and aos.html
+# was the stale one, so on 2026-12-27 the finale went into aos.html and the
+# second book went.
+#   AND IT IS FIVE AGAIN SINCE 2026-12-28, for NAP - and the difference is
+# the whole of why this one stays. rules/nap.html is NOT stale: the Final
+# Exam is the ending NAP's ladder was measured through and the one the
+# finale button deals by default, while the Master Adept is a DRAFT beside
+# it that nothing has simulated. A second book is the right shape for a
+# draft ending beside a shipped one and the wrong shape for THE ending,
+# which is exactly what the AoS case decided; the two cases differ in which
+# of those they are.
+# The two numbers are what they are because exactly one stands on the rail
+# at a time.
+check("there are five rulebooks, and one of them starts out",
+      (len(_pdf), len(_bagged)) == (1, 4),
       "%d on the table, %d in boxes" % (len(_pdf), len(_bagged)))
 _books = dict((o["Nickname"], o["CustomPDF"]["PDFUrl"])
               for o in _pdf + _bagged)
@@ -6835,7 +6844,7 @@ _nick = re.search(r"RULES_NICK = \{([^}]*)\}", _sv["LuaScript"])
 _want = dict(re.findall(r"(\w+) = '([^']+)'",
                         _nick.group(1))) if _nick else {}
 check("the script names a rulebook for every game",
-      sorted(_want) == ["AoS", "BAT", "IMP", "NAP"],
+      sorted(_want) == ["AoS", "BAT", "IMP", "NAP", "NAPM"],
       "got %r" % (sorted(_want),))
 # ONE OF THOSE KEYS IS NOT A GAME, and it is a trap of its own: IMP reads
 # NRJ's supplement and goes home to the NRJ box. A key that is taken for a

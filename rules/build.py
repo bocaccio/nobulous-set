@@ -109,6 +109,15 @@ BOOKS = {
     # to play from - the construction half needs a reprint that is approved
     # and not printed.
     'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf',
+    # THE NAP MASTER ADEPT DRAFT FINALE, 2026-12-28. A draft ending BESIDE
+    # a shipped one, which is the shape a second book is right for - see the
+    # AoS note above for the shape it is wrong for. It is here and NOT in
+    # check_app_sync.py's _PAGES, credit sweep or PDF comparison, for the
+    # reasons that file gives: those name the four books the set ships. What
+    # being here buys is that `python build.py` rebuilds it, so its HTML
+    # cannot drift ahead of its PDF the way AoS_Rulebook.pdf did on
+    # 2026-11-25, and it gets the footer-orphan question asked of it.
+    'nap_finale_master': 'NAP_Finale_Master_Adept.pdf',
 }
 
 FOOT = re.compile(r'<div class="foot">.*?</div>', re.S)

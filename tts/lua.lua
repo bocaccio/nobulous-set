@@ -41,6 +41,17 @@ STATE = { game = nil, difficulty = 'Standard', tier = 0,
           -- That is exactly what happened to `game`, which needs a
           -- line of its own down there to this day.
           finale = false,
+          -- WHICH NAP ENDING IS ARMED, and whether the draft one was
+          -- started. NAP has two endings since 2026-12-28: the shipped
+          -- Final Exam and the Master Adept draft finale, which has a
+          -- book of its own in the NAP box.
+          --
+          -- A STRING AND A FALSE, never nil, for the reason the comment
+          -- above `finale` gives: a nil default is a key that does not
+          -- EXIST, so restoreState's pairs(STATE) loop never yields it
+          -- and it does not survive a reload.
+          ending = 'Final Exam',
+          napm = false,
           -- `draft` SAT HERE UNTIL 2026-12-27, and it is worth saying
           -- what it was for: which ENDING had been started, because the
           -- attrition finale had a rulebook of its own and refreshPanel
@@ -1029,10 +1040,20 @@ ASSIGN_SLOTS = 4
 -- retired double-sided decks used to carry, so setupAoS reaches them by
 -- the names it has always used and this list has three AoS entries where
 -- it had five.
+-- NAP'S DRAFT ENDING JOINED THIS LIST ON 2026-12-28. Both of its decks
+-- are the Final Exams' case exactly: a setup must leave them alone and a
+-- finale button deals them. Being here is what keeps "every deck is dealt
+-- by a setup" an honest check, and the kit before this one was registered
+-- WITHOUT joining it, so the suite went a day a deck short.
+--
+-- AND THE COMMENT IS HERE AND NOT INSIDE THE BRACES, where it went first:
+-- check_app_sync.py reads this literal with a regex and parsed the
+-- comment's own words as the name of a deck nothing deals.
 IN_THE_BAG = { 'Final Exams', 'Prototyrant Systems (A / B)',
                'Tyrant Attacks', 'Wake-Up',
                'Attrition Missions', 'Attrition Threats',
-               'Attrition Payload' }
+               'Attrition Payload',
+               'Master Adept Examinations', 'Master Adept Reference' }
 
 -- The printed layout under the cards. One per game, each its own tile
 -- in its own bag, which is what lets them be different felts.
@@ -2833,6 +2854,7 @@ function packUp(quiet)
     if not quiet then
       STATE.game = nil
       STATE.finale = false
+      STATE.napm = false
       resetCounters()
       refreshPanel()
     end
@@ -2850,6 +2872,7 @@ function setupBAT()
   packUp(true)
   STATE.game = 'BAT'
   STATE.finale = false
+  STATE.napm = false
   local spec, rounds = BAT_DIFF[STATE.difficulty][1],
                        BAT_DIFF[STATE.difficulty][2]
   local PROTO_HP = BAT_PROTO_HP
@@ -3117,6 +3140,7 @@ function setupNAP()
   packUp(true)
   STATE.game = 'NAP'
   STATE.finale = false
+  STATE.napm = false
   local goal, sb = NAP_DIFF[STATE.difficulty][1], NAP_DIFF[STATE.difficulty][2]
   -- TIER I IS ONE FOR ONE: three Following Setbacks in, three base ones
   -- out, so the deck still holds the number the difficulty asks for. The
@@ -3243,6 +3267,7 @@ function setupAoS()
   packUp(true)
   STATE.game = 'AoS'
   STATE.finale = false
+  STATE.napm = false
   local mix = AOS_MIX[STATE.difficulty]
   local prog, lim
 
@@ -3724,6 +3749,7 @@ function setupImposter()
   packUp(true)
   STATE.game = 'IMP'
   STATE.finale = false
+  STATE.napm = false
   local t = IMP_TIRED[STATE.difficulty]
   local ex
 
@@ -5085,11 +5111,23 @@ function btnFinale()
   local f = FINALE[STATE.game]
   if not f or STATE.finale then return end
   STATE.finale = true
-  -- NO BOOK IS CHOSEN HERE ANY MORE. This line used to set STATE.draft,
-  -- because AoS's finale had a rulebook of its own and refreshPanel
-  -- reloads the corner from rulesWanted() on EVERY call - so a
-  -- difficulty click would otherwise have swapped the book back. Every
-  -- game has exactly one book again.
+  -- A BOOK IS CHOSEN HERE AGAIN, 2026-12-28. The line that did this was
+  -- removed when AoS folded its draft ending into rules/aos.html and
+  -- every game had exactly one book; NAP has two again, because the
+  -- Master Adept finale is a DRAFT beside a shipped ending and the
+  -- shipped NAP book must stay in the corner until the draft is started.
+  --
+  -- IT IS STATE AND NOT A LOCAL, for the reason the removed version
+  -- recorded: refreshPanel reloads the corner from rulesWanted() on
+  -- EVERY call, so a difficulty click after the finale started would
+  -- otherwise swap the book straight back to the shipped one. The
+  -- feature would work once and then undo itself.
+  if STATE.game == 'NAP' and STATE.ending == 'Master Adept' then
+    STATE.napm = true
+    refreshPanel()
+    startMasterAdept()
+    return
+  end
   refreshPanel()
   f[2]()
 end
@@ -5226,6 +5264,18 @@ function refreshPanel()
   -- check_app_sync does is assert those two assertions still exist. So
   -- a label that outgrows its bubble fails in a suite somebody RUNS.
 
+  -- WHICH NAP ENDING THE FINALE BUTTON WILL DEAL, on the LAST row and
+  -- deliberately not beside the finale button. The row above holds one
+  -- control and the comment there says why: a second button sat next to
+  -- it for three days while AoS offered two endings and was reported as
+  -- "There are two finale buttons". Two endings still need choosing
+  -- between, so the choice is a toggle on another row rather than a
+  -- rival button on that one - and the shipped Final Exam is the
+  -- default, so a table that never touches this plays the calibrated
+  -- game.
+  if g == 'NAP' and not STATE.finale then
+    btn('Ending  ' .. STATE.ending, 'btnEnding', -1.15, 0.72, 1240)
+  end
   btn('Pack up', 'btnPack', -3.80, 0.72, 420, {0.42, 0.18, 0.15})
 end
 
@@ -5243,6 +5293,154 @@ function btnDiff()
   STATE.difficulty = LEVELS[(i % #LEVELS) + 1]
   refreshPanel()
   say('Difficulty: ' .. STATE.difficulty .. '. Press a setup button to deal it.')
+end
+
+-- NAP'S TWO ENDINGS. The shipped one first, so a table that has never
+-- touched this control plays the game rules/nap.html describes.
+NAP_ENDINGS = {'Final Exam', 'Master Adept'}
+
+-- WHICH ROW EACH FORMAT'S STACK SITS IN, Morning / Afternoon / Evening.
+-- It is an order and not a set: startMasterAdept walks it with ipairs and
+-- the index IS the Time Slot, so reordering this line moves the stacks.
+NAPM_ORDER = {'Written', 'Practical', 'Demonstration'}
+
+function btnEnding()
+  local i = 1
+  for n, v in ipairs(NAP_ENDINGS) do if v == STATE.ending then i = n end end
+  STATE.ending = NAP_ENDINGS[(i % #NAP_ENDINGS) + 1]
+  refreshPanel()
+  if STATE.ending == 'Master Adept' then
+    say('Ending: the Master Adept DRAFT finale. Its own rulebook comes out' ..
+        ' with it. Nothing in it has been simulated -- the shipped Final' ..
+        ' Exam is the calibrated one.')
+  else
+    say('Ending: the Final Exam, as rules/nap.html describes it.')
+  end
+end
+
+-- THE MASTER ADEPT DRAFT FINALE, 2026-12-28. Three stacks of three, one
+-- per FORMAT, with all four subjects among the nine, and the top card of
+-- each turned face up.
+--
+-- IT REUSES THE THREE TIME SLOT SPACES, which is Jon's own layout decision
+-- of 2026-11-30 for the shipped exam: "one exam is dealt into the first
+-- Assignment space of each row, so Morning, Afternoon and Evening are what
+-- say which exam is which". A stack of three sits where a single card did.
+-- That is why this finale paints no new boxes and needs no change to
+-- make_template.py - a space construction already reaches is a space the
+-- felt already shows.
+--
+-- THE STACKS ARE BUILT BY GUID, not by taking from the top. takeObject
+-- with no guid takes whatever card is uppermost, which is fine when a deal
+-- does not care which card goes where and useless here: each stack must
+-- hold one named format. The nicknames come from NAPM_FORMATS, which
+-- build_mod.py reads out of build_napmaster.py rather than letting this
+-- file type them - Engineering runs Written / Practical / Demonstration
+-- where the other three subjects run Written / Demonstration / Practical,
+-- so a table typed here would be wrong on two cards and every count would
+-- still be right.
+function startMasterAdept()
+  local exams, adept = nil, nil
+  local pick, subjects = nil, ''
+  step(function() clearBoxes(napExamBoxes()) end)
+  step(function()
+    exams = deckOut('Master Adept Examinations', OFF, FACEDOWN)
+    if not exams then
+      say('No Master Adept Examinations in the NAP box.')
+      return
+    end
+    -- THREE OF EACH FORMAT, REDEALT UNTIL ALL FOUR SUBJECTS APPEAR. The
+    -- book asks for that in as many words. A player could check it by eye;
+    -- the script knows every card's subject, so a rule it can keep is a
+    -- rule it should keep. The loop is bounded because an unbounded retry
+    -- inside a step() would hang the table rather than report anything.
+    -- A `while`, for no reason but that it is the idiom this file uses:
+    -- the first form was the only repeat/until in lua.lua. It was NOT the
+    -- bug, whatever a comment here claimed for an hour - test_setup.py
+    -- embeds a real Lua through lupa, so both forms run.
+    local tries = 0
+    while tries < 100 do
+      tries = tries + 1
+      pick = {}
+      local seen, n = {}, 0
+      for _, f in ipairs(NAPM_ORDER) do
+        local ids = {}
+        for _, i in ipairs(NAPM_FORMATS[f]) do table.insert(ids, i) end
+        table.remove(ids, math.random(#ids))
+        pick[f] = ids
+        for _, i in ipairs(ids) do seen[NAPM_SUBJECT[i]] = true end
+      end
+      for _s, _v in pairs(seen) do n = n + 1 end
+      if n == 4 then
+        local names = {}
+        for _, f in ipairs(NAPM_ORDER) do
+          local row = {}
+          for _, i in ipairs(pick[f]) do table.insert(row, NAPM_SUBJECT[i]) end
+          table.insert(names, f .. ': ' .. table.concat(row, ', '))
+        end
+        subjects = table.concat(names, ' | ')
+        break
+      end
+    end
+  end)
+  step(function()
+    if not exams then return end
+    local base = CARD_NAME['Master Adept Examinations'] or 'Examination'
+    local byName = {}
+    for _, e in ipairs(exams.getObjects()) do byName[e.nickname] = e.guid end
+    local x = examSlotX()
+    for r, f in ipairs(NAPM_ORDER) do
+      local ids = pick[f]
+      for k, i in ipairs(ids) do
+        local guid = byName[base .. ' ' .. i]
+        if guid then
+          -- The LAST card of each stack lands face UP: it is the active
+          -- examination, and the two beneath it are the ones you do not
+          -- get to look at.
+          exams.takeObject({guid = guid,
+                            position = {x, 3 + (k - 1) * 0.4, napRowZ(r)},
+                            rotation = (k == #ids) and FACEUP or FACEDOWN,
+                            smooth = false})
+        end
+      end
+    end
+  end)
+  step(function()
+    -- WHAT IS LEFT IS THE THREE CARDS NOBODY DREW. They go home rather
+    -- than staying on the felt beside the stacks, where a fourth pile
+    -- reads as a fourth stack.
+    if exams then putHome(exams) end
+    -- THE TWO REFERENCE CARDS GO WHERE THE ASSIGNMENT DECK WAS. That
+    -- space is empty by now - the deck went home when the apprenticeship
+    -- ended - and it is already painted, so the pair lands on felt that
+    -- shows a card rather than on bare table. napExamBoxes() paints it.
+    adept = deckOut('Master Adept Reference', OFF, FACEUP)
+    if adept then
+      adept.setPosition({DECK_X, 3, ROW_CHAR})
+      adept.setRotation(FACEUP)
+    end
+  end)
+  step(function()
+    say('THE MASTER ADEPT -- DRAFT FINALE. Three stacks of three, one per' ..
+        ' format, in the first space of each Time Slot. The top card of each' ..
+        ' is the active examination; the two under it stay face down.' ..
+        ' ' .. subjects .. '.' ..
+        ' NOTHING HERE HAS BEEN SIMULATED: the shipped Final Exam is the' ..
+        ' calibrated ending, and this one is a draft. Its rulebook is out' ..
+        ' in the corner -- read it, because no Credit reduces a target any' ..
+        ' more. BY HAND: discard unresolved Assignments and exhaust their' ..
+        ' stored dice, then settle your Credit goal as usual.')
+  end)
+  -- AND run(), WITHOUT WHICH NONE OF THE ABOVE HAPPENS. step() does
+  -- nothing but table.insert into QUEUE; run() is what starts the pump.
+  -- Leaving it off dealt NOTHING, silently and with no error anywhere:
+  -- the four steps sat in the queue, and because pump() is also what
+  -- reports a step's error, a function that never pumps cannot even
+  -- complain. The symptom was a finale button that set its flag, swapped
+  -- the rulebook and left the table untouched, which reads exactly like
+  -- a deal that was never written. Every other setup in this file ends
+  -- with this line.
+  run()
 end
 
 function btnTier()
@@ -5657,6 +5855,9 @@ RULES_OBJ = nil
 -- book is a thing this set has had twice and may have again, and the two
 -- call sites should not have to learn the difference.
 function rulesWanted()
+  -- THE DRAFT FINALE'S OWN BOOK, once it has been started. Keyed by BOOK
+  -- and not by game - RULES_NICK is too - so NAPM is not a fifth game.
+  if STATE.game == 'NAP' and STATE.napm then return 'NAPM' end
   return STATE.game
 end
 
@@ -5670,6 +5871,7 @@ function rulesLabel()
   local g = STATE.rules
   if not g then return 'Rules: BAT' end
   if g == 'IMP' then return 'Rules: NRJ' end
+  if g == 'NAPM' then return 'Rules: Master Adept' end
   return 'Rules: ' .. g
 end
 

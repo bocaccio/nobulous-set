@@ -97,7 +97,32 @@ def ok(msg):
 # registry questions like any other deck. An exemption that outlives the
 # reason for it is how a deck ends up printed and unprintable - which is
 # exactly what it was papering over.
-KIT_PREFIXES = ()
+# AND IT IS NAMED AGAIN SINCE 2026-12-28, for NAP's Master Adept draft
+# finale. Same two registry questions, same reason, and the reason is live
+# this time rather than historical: these decks are deliberately NOT in
+# pack.GAMES, because being there makes check_app_sync.py require a
+# catalog.json entry and catalog.json is written into playtest/dist/, the
+# FROZEN lab. The AoS kit paid that price on 2026-12-27 when its ending
+# became the shipped one and the lab's catalog moved under it; a DRAFT
+# ending beside a calibrated one is not worth moving the lab for.
+#   SO THE EXEMPTION HAS A CONDITION ATTACHED: it lifts the day the Master
+# Adept becomes NAP's ending and rules/nap.html describes it, which is the
+# same change that would put these decks in pack.GAMES.
+#   AND IT COSTS MORE THAN THE TWO QUESTIONS IT NAMES, which the comment
+# above said for a year and which is not true. What it exempts is sections
+# 1 and 2. Section 3 still colour checks the backs - it walks make_back
+# calls, so build_napmaster.py is in that scan. But SECTION 4 READS THE
+# FOUR print-and-play BOOKLETS, so a deck that is in none of them is not
+# cell-audited AT ALL: it is not exempted from the page pass, it is simply
+# outside it, which is worse because nothing says so in the output. The
+# AoSD kit was in the same position for the four days it existed and the
+# old wording here claimed otherwise.
+#   WHAT STANDS IN ITS PLACE is build_napmaster.py's own verify(): each
+# card rendered one per page, read back with pdftotext, every card's words
+# asserted to be on its own page. That catches the thing section 4 is for -
+# a card whose text overflowed onto its neighbour - and catches nothing
+# about where a cell sits on a sheet.
+KIT_PREFIXES = ("NAPM_",)
 
 
 def is_kit(stem):
@@ -170,7 +195,7 @@ def declared_back_colours():
     """
     out = {}
     for f in ("build_bat.py", "build_nap.py", "build_aos.py", "build_nrj.py",
-              "build_aosfinale.py"):
+              "build_aosfinale.py", "build_napmaster.py"):
         src = text("generator/" + f)
         tree = ast.parse(src)
         consts = {}

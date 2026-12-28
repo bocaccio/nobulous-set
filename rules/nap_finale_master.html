@@ -1,0 +1,171 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="style.css">
+<style>
+/* NAP's own accent, a copy of gen.ACCENT['NAP'] - a rulebook cannot
+   import it, and check_app_sync.py holds nap.html's copy to it.
+   THIS BOOK IS A DRAFT and is deliberately outside that check's _PAGES,
+   its credit sweep and its PDF-matches-HTML comparison: those name the
+   four books the set ships, a draft has no page budget to hold, and a
+   draft describes rules no shipped card prints. It IS in rules/build.py's
+   BOOKS, because a draft book outside that list is a book nothing
+   rebuilds and nothing asks the footer-orphan question of. */
+:root { --accent: #4a3b6b; }
+</style>
+<title>The Master Adept</title></head><body>
+
+<div class="cover">
+  <div class="eyebrow">The Nobulous Set &middot; Game Two &middot; Draft finale</div>
+  <p class="byline">Designed by Jonathan Weeks</p>
+  <h1>The Master&nbsp;Adept</h1>
+  <p class="tagline">Someone survived this gauntlet last year. Now they run it.</p>
+  <p class="blurb">A draft replacement for NAP's Final Exam. The apprenticeship is
+  unchanged &mdash; the same Assignments, the same Time Slots, the same Credit goal.
+  What changes is the ending: nine examinations across three stacks, your Credits
+  spent as knowledge rather than as a discount, and an examiner you cannot fight.</p>
+</div>
+
+<div class="body">
+
+<div class="box warn">
+  <span class="lbl">This is a draft, and it is not the shipped game</span>
+  Play the apprenticeship exactly as <i>NAP Rules</i> describes it. When you leave
+  it, set the twelve <b>Final Exam</b> cards aside unused and build this finale from
+  the <b>Master Adept</b> deck instead.
+  <p><b>Nothing here has been simulated.</b> NAP's published difficulty figures were
+  measured through the Final Exam this replaces, so they say nothing about what
+  follows. The design argument, and what is still open, lives beside this book in
+  <b>NAP_FINALE_MASTER_ADEPT.md</b>.</p>
+</div>
+
+<h2>Components</h2>
+<ul>
+  <li>12 Master Adept Examination cards</li>
+  <li>2 Master Adept reference cards</li>
+  <li>Your Credit cards, your dice and the dial chip</li>
+</ul>
+
+<h2>Preparation</h2>
+<ol class="seq">
+  <li><b>Leave the apprenticeship as normal.</b> Discard unresolved Assignments and
+      exhaust their stored dice. If you are short of your Credit goal, exhaust 1
+      available die per missing Credit in the order Red, Purple, Blue, Green,
+      Yellow, looping as needed. Recover 1 further exhausted die per Credit
+      <em>above</em> your goal.</li>
+  <li><b>Sort the Examinations by format.</b> Every card is a <b>Written</b>, a
+      <b>Practical</b> or a <b>Demonstration</b>, printed under its name. There are
+      four of each, one per subject.</li>
+  <li><b>Deal the stacks.</b> Make <b>3</b> stacks, one per format. Shuffle each format's four cards,
+      deal three of them face down as that format's stack, and return the fourth to
+      the box unseen. If that leaves a subject with no card anywhere, return all
+      nine and deal again &mdash; all four subjects must appear among the <b>9</b>
+      examinations.</li>
+  <li><b>Turn the top card of each stack face up.</b> Those three are
+      <em>active</em>. The six beneath them stay face down, and you do not get to
+      look.</li>
+  <li><b>Lay out your Credits.</b> Every Credit you earned is available knowledge.
+      Put the dial chip on <b>Rotation 1</b> of the Master Adept card.</li>
+</ol>
+
+<h2>Knowledge</h2>
+<p>Every examination prints a <b>knowledge</b> cost beside its success target. You
+must pay that cost in full before you may commit a single die to that
+examination.</p>
+<ul>
+  <li>A Credit whose subject matches the examination is <b>aligned</b>, and is worth
+      the aligned value for your difficulty.</li>
+  <li>Any other Credit is worth the smaller value beside it.</li>
+  <li>An available die may be committed as knowledge instead, worth <b>1</b>. It is
+      not rolled, and it does not become exhausted.</li>
+</ul>
+<p>Knowledge committed to an examination <b>stays there until that examination is
+complete</b>. It cannot be withdrawn, moved, or spent on anything else. When the
+examination completes, every Credit and die committed to it comes back to you at
+full value. Knowledge beyond a card's printed cost does nothing at all: there is no
+reward for overpaying, and no way to bank the excess.</p>
+
+<div class="box">
+  <span class="lbl">Credits do not make an examination easier</span>
+  They make it possible. Under the Final Exam a Credit shaved a point off what you
+  had to roll; here it opens the door, and the dice still have to walk through it.
+  <p>So the shape of your apprenticeship matters in a way it did not before. Three
+  stacks mean up to three subjects are live at once, and two of them agreeing is
+  common &mdash; a second Credit in one subject is often worth having, and a
+  third sometimes is.</p>
+</div>
+
+<h2>The strategy roll</h2>
+<ol class="seq">
+  <li><b>Pay knowledge.</b> Commit Credits and dice to any active examinations you
+      mean to work on. One, two, all three, or none.</li>
+  <li><b>Roll your available dice</b> and allocate successes among the examinations
+      you have paid for, honoring each card's printed restriction. Successes stay on
+      the card between rolls.</li>
+  <li><b>Complete what you can.</b> An examination holding successes equal to its
+      target is complete: set it aside face up, take its knowledge back, and turn
+      the next card of that stack face up. A newly revealed examination cannot be
+      paid for or rolled against until your <em>next</em> strategy roll.</li>
+  <li><b>Honor as much of a restriction as your dice allow.</b> One you cannot meet
+      at all is waived at no cost.</li>
+  <li><b>Perform REC</b> and any special recovery, as in the apprenticeship.</li>
+  <li><b>Advance the Master Adept.</b> Move the chip one Rotation and resolve what
+      it shows. On Rotation <b>4</b>, lose <b>1</b> Health and return the chip to
+      Rotation 1.</li>
+</ol>
+
+<h2>Winning and losing</h2>
+<p>Complete all <b>9</b> examinations and you graduate, whatever your Health is when
+you finish. Drop to zero Health and the Council sends you home. <b>Health is the
+only way to lose.</b> An examination you cannot finish costs you nothing but the
+knowledge locked inside it, the dice you spent on it, and the turns it took.</p>
+
+<div class="box warn">
+  <span class="lbl">Where the pressure actually is</span>
+  The Master Adept has no success target and cannot be attacked, delayed or
+  bargained with. Every four rolls it takes a Health, and you arrive here with two
+  or three. So the question is never whether you can pass an examination &mdash; it
+  is how many rolls you can afford to spend passing all nine.
+  <p><b>That makes a wasted roll the expensive mistake.</b> Paying knowledge for an
+  examination you then fail to finish locks that knowledge up for nothing while the
+  chip advances anyway.</p>
+</div>
+
+<h2>Difficulty</h2>
+<p>The <i>Preparation</i> card carries this table. The Credit goal and the Setback
+count are unchanged from <i>NAP Rules</i>.</p>
+<table>
+  <tr><th>Rung</th><th>Aligned Credit</th><th>Other Credit</th>
+      <th>Exhaust per cycle</th><th>Knowledge surcharge</th></tr>
+  <tr><td>Easy</td><td>4</td><td>2</td><td>0</td><td>&mdash;</td></tr>
+  <tr><td>Standard</td><td>3</td><td>2</td><td>1</td><td>&mdash;</td></tr>
+  <tr><td>Hard</td><td>2</td><td>1</td><td>2</td><td>&mdash;</td></tr>
+  <tr><td>Nobulous</td><td>2</td><td>1</td><td>3</td><td>+1</td></tr>
+</table>
+<p><b>Exhaust per cycle</b> is how many of Rotations 1 to 3 cost you an available
+die at your rung; which Rotations those are is printed on the Master Adept card.
+The <b>knowledge surcharge</b> is added to every examination's printed cost.</p>
+
+<h2>The twelve examinations</h2>
+<table>
+  <tr><th>Written</th><th>Practical</th><th>Demonstration</th></tr>
+  <tr><td>Cranial Integrity Inspection</td>
+      <td>Physiological Stress Test</td>
+      <td>Fine Motor Assessment</td></tr>
+  <tr><td>Council Etiquette Simulation</td>
+      <td>Final Imposter Examination</td>
+      <td>Identity Recall Demonstration</td></tr>
+  <tr><td>Neural Response Screening</td>
+      <td>Adaptive Reasoning Trial</td>
+      <td>Council Recognition Drill</td></tr>
+  <tr><td>Procedural Knowledge Review</td>
+      <td>Nobulous&rsquo; Comprehensive Review</td>
+      <td>Unexpected Policy Debate</td></tr>
+</table>
+<p>Read down a column for a format and across a row for a subject &mdash; Anatomy,
+Theory, Engineering, Procedure, in that order. A Written asks the most knowledge
+and the fewest successes, a Practical the reverse, and a Demonstration sits between
+them and asks a named color to contribute.</p>
+
+<div class="foot">NAP &middot; The Nobulous Set &middot; fan expansion for 20 Strong &middot; prototype rules,
+not affiliated with Chip Theory Games</div>
+</div>
+</body></html>

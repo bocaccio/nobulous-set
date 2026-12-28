@@ -372,6 +372,59 @@ def nap_exam_subjects():
     return out
 
 
+def napm_formats():
+    """({'Written': [1, 4, 7, 10], ...}, {1: 'Anatomy', ...}).
+
+    The formats by card index, and each card's subject. TWO RETURNS AND NOT
+    ONE DICT WITH A '_subject' KEY: that was the first shape, and the very
+    next line - "is this 12 cards?", summing the values - counted the
+    subject map's twelve keys as well and refused its own table. A
+    collection that has to be filtered at every use is the wrong shape.
+
+    READ OUT OF build_napmaster.py, NEVER TYPED HERE. build_mod.py nicknames
+    a deck's cards '<card> N' by POSITION, so a card's index in that file's
+    EXAMS table IS the name startMasterAdept() deals it by - the same
+    invariant AoSF_Assemblies took on the day setupAoS started dealing it,
+    and the reason _assert_shipped_fronts() holds an order and not just a set.
+
+    AND THE PATTERN IS NOT A REPEAT, which is the whole argument for reading
+    it. Three subjects run Written / Demonstration / Practical and
+    ENGINEERING RUNS Written / Practical / Demonstration, because its
+    Practical is the card with the dice floor and its Demonstration is the
+    one with the `need` clause. A Lua table typed as 1,4,7,10 / 2,5,8,11 /
+    3,6,9,12 would be wrong on exactly two cards and would deal a Practical
+    onto the Demonstration stack with every count correct.
+
+    Parsed rather than imported because build_napmaster.py imports gen,
+    which needs WeasyPrint's GTK libraries on PATH - build_mod.py must run
+    without them.
+    """
+    src = io.open(os.path.join(GENERATOR, 'build_napmaster.py'),
+                  encoding='utf-8').read()
+    out, subj = {}, {}
+    names = {'ANA': 'Anatomy', 'ENG': 'Engineering',
+             'PRO': 'Procedure', 'THE': 'Theory'}
+    for n in ast.parse(src).body:
+        if (isinstance(n, ast.Assign) and len(n.targets) == 1
+                and getattr(n.targets[0], 'id', None) == 'EXAMS'):
+            for i, el in enumerate(n.value.elts, 1):
+                fmt = el.elts[3].value
+                out.setdefault(fmt, []).append(i)
+                subj[i] = names[el.elts[1].id]
+    if sorted(set(subj.values())) != sorted(names.values()):
+        raise SystemExit('build_napmaster.py no longer names four subjects')
+
+    if sorted(out) != ['Demonstration', 'Practical', 'Written']:
+        raise SystemExit('build_napmaster.py no longer names three formats: %s'
+                         % sorted(out))
+    if sorted(i for v in out.values() for i in v) != list(range(1, 13)):
+        raise SystemExit('build_napmaster.py EXAMS is not 12 cards')
+    for f, v in out.items():
+        if len(v) != 4:
+            raise SystemExit('%s holds %d cards, not 4' % (f, len(v)))
+    return out, subj
+
+
 def nap_subject_names():
     """ANA -> 'Anatomy', read out of build_nap.py's own line.
 
@@ -551,6 +604,7 @@ def lua_header(box_guids):
     """The generated block prepended to lua.lua: GUIDs and card indices."""
     # Both names map home: a deck is found by its label, a card by its
     # own name with the number stripped off.
+    _NAPM_FMT, _NAPM_SUBJ = napm_formats()
     home = {}
     for d in DECKS:
         g = 'NRJ' if d['game'] == 'IMP' else d['game']
@@ -710,6 +764,21 @@ def lua_header(box_guids):
         # kit's own bug for the third time.
         'RULES_NICK = { %s }' % j("%s = '%s'" % (g, RULES_NICK[g])
                                   for g in sorted(RULES_NICK)),
+        # WHICH CARD INDICES HOLD EACH FORMAT, read out of
+        # build_napmaster.py by napm_formats(). startMasterAdept deals
+        # three stacks by these names, and the pattern is NOT a repeat -
+        # Engineering runs Written / Practical / Demonstration where the
+        # other three subjects run Written / Demonstration / Practical, so
+        # a table typed in Lua would be wrong on two cards with every
+        # count still correct. See napm_formats' own docstring.
+        'NAPM_FORMATS = { %s }'
+        % j("%s = {%s}" % (f, ', '.join(str(i) for i in _NAPM_FMT[f]))
+            for f in sorted(_NAPM_FMT)),
+        # AND WHICH SUBJECT EACH CARD IS, for the setup rule that all four
+        # must appear among the nine. Same reason as the formats: it is a
+        # property of the card table, so it is read and not typed.
+        'NAPM_SUBJECT = { %s }'
+        % j("'%s'" % _NAPM_SUBJ[i] for i in range(1, 13)),
         'RULES_POS = {%.2f, %.3f, %.3f}' % RULES_POS,
         'RULES_ROT = {%d, %d, %d}' % RULES_ROT,
         # Where the four one-of-a-kind markers live when nothing has
@@ -944,7 +1013,14 @@ def url(name):
 # rules/aos.html retires the second book, so AoS is one game with one
 # rulebook again, as BAT and NAP are.
 RULEBOOK = {'BAT': 'BAT_Rulebook.pdf', 'NAP': 'NAP_Rulebook.pdf',
-            'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf'}
+            'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf',
+            # THE MASTER ADEPT DRAFT FINALE'S BOOK, 2026-12-28. A fifth
+            # Custom_PDF, in the NAP bag, under a key that is NOT a game -
+            # the same shape AoSF had for its one day, and right for the
+            # same reason: this is a draft ending BESIDE a shipped one, so
+            # the shipped NAP book must stay in the corner until the draft
+            # finale is actually started.
+            'NAPM': 'NAP_Finale_Master_Adept.pdf'}
 RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 
 # FOUR BOOKS, NOT ONE BOOK THAT CHANGES.
@@ -964,7 +1040,8 @@ RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 # a thing out of a bag and putting it back is the one piece of
 # machinery in this mod that has never let us down.
 RULES_NICK = {'BAT': 'BAT Rules', 'NAP': 'NAP Rules',
-              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules'}
+              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules',
+              'NAPM': 'Master Adept Rules'}
 # WHICH BOX EACH BOOK GOES HOME TO, which is NOT the key. One book lives
 # in a box named something else - NRJ's supplement, under the key IMP -
 # and before this map existed the HOME loop below said
@@ -974,9 +1051,11 @@ RULES_NICK = {'BAT': 'BAT Rules', 'NAP': 'NAP Rules',
 # not exist, and a deckOut for it finds nothing and says MISSING RULEBOOK.
 # AoSF is gone again, so the map is once more doing a job one `if` could
 # do - and it is kept, because the `if` is the version that was wrong.
-RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ'}
+RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ',
+             'NAPM': 'NAP'}
 # WHAT THE BOOK SAYS IT IS, when the key is not a word a player knows.
-RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement'}
+RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement',
+              'NAPM': 'the Master Adept draft finale, in the NAP box'}
 # WHERE JON PUT IT, read off his table rather than guessed at.
 RULES_POS = (30.10, 3.622, 19.092)
 RULES_ROT = (0, 180, 0)

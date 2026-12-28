@@ -1281,6 +1281,90 @@ PRINTED SLOT AND CARRIES THE CLASS'S LOWEST TARGET, THE OTHER TWO ASCENDING.
 That gives one back multiset a class, caps the Overheated Target at 5 where a
 6 would otherwise print, and costs 3 cards over the 21-card floor.
 
+AND NAP HAS TWO ENDINGS SINCE 2026-12-28. The shipped Final Exam is still
+the calibrated one - `nap.LEVELS` and the 64.7/50.2/41.2/21.3 ladder were
+measured through it, `simulation/nap.py` models it, `rules/nap.html`
+describes it, and the finale button deals it by DEFAULT. Beside it is the
+MASTER ADEPT, a draft ending built as a parallel kit that touches no
+shipped deck, rule, mix or model:
+
+  - `generator/build_napmaster.py` -> `NAPM_Examinations` (12) and
+    `NAPM_MasterAdept` (2), both landscape, plus `out/NAPM_Kit_PnP.pdf`.
+    `NAP_FinalExams` IS UNTOUCHED. The twelve are the shipped twelve
+    reclassified into Written / Practical / Demonstration, three per
+    subject, with knowledge costs 4/2/3 and successes 2/4/3.
+  - `rules/nap_finale_master.html` -> `rules/NAP_Finale_Master_Adept.pdf`,
+    the FIFTH Custom_PDF, in the NAP box under the key `NAPM`.
+  - `rules/NAP_FINALE_MASTER_ADEPT.md` is the design, 21 [DECIDED] and 7
+    [PROPOSED]. `simulation/napm.py` DOES NOT EXIST.
+  - On the panel: an `Ending  <name>` toggle on the LAST row, NAP only,
+    and `btnFinale` dispatches on it. Not a second finale button - that
+    row holds exactly one, which is Jon's 2026-12-27 report.
+
+A SECOND BOOK IS RIGHT HERE AND WAS WRONG FOR AoS, and the difference is
+the only thing that licenses it. AoS's attrition book went because the
+ending was the real one and `aos.html` was the stale one; `nap.html` is
+NOT stale. A second book is the right shape for a DRAFT ending beside a
+shipped one and the wrong shape for THE ending.
+
+NOTHING MODELS THE MASTER ADEPT. Every NAP figure in this repository is
+the Final Exam's. The design's own numbers are arithmetic from its rules,
+and the one finding so far is arithmetic too: Credits needed per
+examination, `ceil(requirement / aligned)`, come to 3/4/5/5 against goals
+of 3/4/5/7, so three rungs have EXACTLY ENOUGH and allocation is forced.
+A +1 knowledge surcharge at Nobulous makes the trio 12 and costs 7, which
+is exactly its goal. +0 spare is the one value with neither a decision nor
+pressure in it.
+
+FOUR THINGS WENT WRONG BUILDING IT, each the shape this file already
+names, and the first is new:
+
+  - `step()` ONLY QUEUES. `run()` is what starts the pump, and
+    `startMasterAdept` had no `run()`: four steps sat in `QUEUE`, nothing
+    was dealt, and because `pump()` is ALSO what reports a step's error, a
+    function that never pumps cannot even complain. The button set its
+    flag, swapped the rulebook and left the table untouched - which reads
+    exactly like a deal nobody wrote. Every other setup in `lua.lua` ends
+    with that line. AND A WRONG DIAGNOSIS WENT IN FIRST: the loop was
+    rewritten from `repeat ... until` on the theory that `test_setup.py`
+    reads the Lua rather than running it. It embeds a real Lua through
+    `lupa`. Check what a harness IS before blaming a construct.
+  - A SHORT DECK LABEL THAT PREFIXES A LONGER ONE. The reference deck was
+    `'Master Adept'`, and `'Master Adept ` appears inside
+    `'Master Adept Examinations'`. `check_app_sync.py` refuses that
+    outright and should: the BAT Tier II bug looked for `"Upgrades "`
+    among cards called `"Upgrade N"`, removed nothing, and added six cards
+    to a full deck, SILENTLY. It is `'Master Adept Reference'` now.
+  - A COMMENT INSIDE A LITERAL A REGEX READS. The `IN_THE_BAG` note went
+    between the braces, and `check_app_sync.py` parses that table with a
+    regex - so it reported the comment's own words as a deck nothing
+    deals. Comments go ABOVE a table a check reads.
+  - AND THE DECKS HAD TO JOIN `IN_THE_BAG` AT ALL, which is what made the
+    deal fail in the first place: `deckOut` found neither until they were
+    declared there. Same miss as the AoS kit's, which went a day with the
+    suite a deck short.
+
+WHAT STILL CANNOT SEE THESE CARDS. `check_cards.py` imports the build
+scripts and these render under `if __name__ == '__main__'`, so its ink
+pass reads 287 cards in 40 decks with the Master Adept's 14 outside it -
+the same hole `build_aosfinale.py` has, named in that file. And
+`audit_pnp.py`'s PAGE pass reads the four `print-and-play/` booklets, so
+a kit deck with its own booklet is not cell-audited at all; `KIT_PREFIXES`
+exempts sections 1 and 2, section 3 still colour checks the backs, and
+section 4 simply never reaches them. `build_napmaster.py`'s `verify()` -
+each card's words on its own page - is what stands in its place.
+
+AND THE BOOKLET IS THE PRICE OF STAYING OUT OF `pack.GAMES`. Being in
+`GAMES` makes `check_app_sync.py` require a `catalog.json` entry, and
+`catalog.json` is written into `playtest/dist/`, the FROZEN lab - the AoS
+kit paid that on 2026-12-27 and the lab's catalog moved under it. A draft
+beside a calibrated ending is not worth moving the lab for. But a deck in
+no booklet is a deck nobody can PRINT, which is the Wake-Up card exactly,
+so `build_napmaster.py` merges `out/NAPM_Kit_PnP.pdf` with pypdf. If the
+Master Adept is ever adopted, these decks join `pack.GAMES` in the same
+change that rewrites `rules/nap.html`, and that merge goes with the
+exemption.
+
 Run `coverage.py` before trusting any statement in this repository about
 what is or is not modelled, including the ones in `simulation/README.md` and
 in the model docstrings. It asserts every claim against the live modules and

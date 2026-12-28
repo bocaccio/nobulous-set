@@ -1900,9 +1900,15 @@ def in_the_bag_assertions():
     # Assemblies and the Covert one became the cards CONSTRUCTION deals,
     # so a setup reaches them and they have no business in a list of
     # decks no setup touches.
-    want("seven decks are declared as staying in the bag", bagged,
+    #   AND NINE SINCE 2026-12-28: NAP's Master Adept draft finale is
+    # two more decks a finale button deals, which is the Final Exams'
+    # case and not the Wake-Up's. Counting them here is what caught
+    # them -- deckOut found neither until they joined this list, so the
+    # draft finale dealt nothing at all and every other owner agreed.
+    want("nine decks are declared as staying in the bag", bagged,
          ["Attrition Missions", "Attrition Payload", "Attrition Threats",
-          "Final Exams", "Prototyrant Systems (A / B)",
+          "Final Exams", "Master Adept Examinations",
+          "Master Adept Reference", "Prototyrant Systems (A / B)",
           "Tyrant Attacks", "Wake-Up"])
     for which, tier in (("BAT", 0), ("BAT", 3), ("NAP", 0), ("NAP", 3),
                         ("AoS", 0), ("AoS", 3)):
@@ -4018,6 +4024,129 @@ def draft_finale_assertions():
 
 
 
+def master_adept_assertions():
+    """NAP's SECOND ending: the Master Adept draft finale.
+
+    WHAT THIS BLOCK IS REALLY FOR IS REACHABILITY, for the third time.
+    The AoS kit shipped with no button, then with no rulebook, then with
+    a rulebook the script had no name for, and each time every registry
+    agreed and a player could not get at the thing. So the first claims
+    here are that the control exists, that it is NAP's alone, and that
+    pressing the finale button after it actually deals a different
+    ending - not that the cards are in the box.
+
+    AND THE CONTROL IS A TOGGLE, NOT A SECOND BUTTON. AoS carried two
+    finale buttons for three days and Jon's report was "There are two
+    finale buttons". NAP genuinely has two endings, so the choice had to
+    go somewhere; it is on the last panel row, and the assertion that
+    the finale row still holds exactly one button is in
+    draft_finale_assertions above.
+    """
+    def on_table(w, deckname, cardname):
+        n = 0
+        for o in w.table.values():
+            if o.name == deckname:
+                n += max(1, len(o.kids))
+            elif o.name == cardname or o.name.startswith(cardname + " "):
+                n += 1
+        return n
+
+    def toggles(pan):
+        return [b["label"] for b in pan.buttons if b["fn"] == "btnEnding"]
+
+    # NO ENDING TOGGLE WITHOUT A NAP GAME, and none for anybody else.
+    w, g = start("Standard", 0, Panel())
+    g.refreshPanel()
+    want("a bare table offers no ending toggle", toggles(g.PANEL), [])
+    for setup in ("setupBAT", "setupAoS"):
+        w, g = start("Standard", 0, Panel())
+        getattr(g, setup)()
+        drain(w)
+        want("%s offers no ending toggle -- it is NAP's" % setup,
+             toggles(g.PANEL), [])
+
+    w, g = start("Standard", 0, Panel())
+    g.setupNAP()
+    drain(w)
+    want("NAP offers the ending toggle, shipped ending first",
+         toggles(g.PANEL), ["Ending  Final Exam"])
+    want("...and nothing overlaps it", g.PANEL.overlaps(), [])
+    want("...and its label fits its button", g.PANEL.overflowing(), [])
+    g.btnEnding()
+    want("...and it toggles to the draft ending",
+         toggles(g.PANEL), ["Ending  Master Adept"])
+    want("...whose label also fits", g.PANEL.overflowing(), [])
+    g.btnEnding()
+    want("...and back again", toggles(g.PANEL), ["Ending  Final Exam"])
+
+    # THE DEFAULT STILL DEALS THE CALIBRATED ENDING. This is the
+    # assertion that fails if the toggle is ever defaulted the other way,
+    # which would quietly make the draft the game NAP plays.
+    w, g = start("Standard", 0, Panel())
+    g.setupNAP()
+    drain(w)
+    g.btnFinale()
+    drain(w)
+    want("untouched, the finale button still deals the Final Exam",
+         on_table(w, "Final Exams", "Final Exam") > 0, True)
+    want("...and no Master Adept Examination is out",
+         on_table(w, "Master Adept Examinations", "Examination"), 0)
+    want("...and the corner still wants the shipped NAP book",
+         g.rulesWanted(), "NAP")
+
+    # AND THE TOGGLE DEALS THE OTHER ONE.
+    w, g = start("Standard", 0, Panel())
+    g.setupNAP()
+    drain(w)
+    g.btnEnding()
+    g.btnFinale()
+    drain(w)
+    want("toggled, it deals nine Master Adept Examinations",
+         on_table(w, "Master Adept Examinations", "Examination"), 9)
+    want("...and the two reference cards",
+         on_table(w, "Master Adept Reference", "Adept Card"), 2)
+    # THE SHIPPED EXAM MUST STAY IN THE BOX, which counting the nine
+    # cannot prove: a finale that dealt both would read as nine too.
+    want("...and leaves the shipped Final Exams in the bag",
+         on_table(w, "Final Exams", "Final Exam"), 0)
+    want("...and the corner wants the draft book", g.rulesWanted(), "NAPM")
+    want("...which is a real book in the mod",
+         "Master Adept Rules" in list(g.RULES_NICK.values()), True)
+
+    # THREE STACKS OF THREE, one per Time Slot row. Counting nine cards
+    # cannot see nine in a heap, and a heap is what a deal that ignores
+    # napRowZ produces.
+    rows = {}
+    for o in w.table.values():
+        if o.name.startswith("Examination "):
+            rows.setdefault(round(float(o.pos[2]), 2), []).append(o.name)
+    want("the nine sit in three rows", len(rows), 3)
+    want("...three to a row", sorted(len(v) for v in rows.values()), [3, 3, 3])
+
+    # ALL FOUR SUBJECTS AMONG THE NINE, which is a setup rule in the book
+    # and a redeal loop in startMasterAdept. The subject of a card is its
+    # INDEX, published by build_mod.py out of the card table.
+    idx = [int(n.rsplit(" ", 1)[1]) for v in rows.values() for n in v]
+    subj = set(str(g.NAPM_SUBJECT[i]) for i in idx)
+    want("...covering all four subjects", sorted(subj),
+         ["Anatomy", "Engineering", "Procedure", "Theory"])
+
+    # AND A FRESH SETUP PUTS THE SHIPPED BOOK BACK. napm is cleared
+    # beside finale in every setup; without that, a new NAP game would
+    # keep the draft rules in the corner, because refreshPanel reloads
+    # from rulesWanted() on every call.
+    g.setupNAP()
+    drain(w)
+    want("a fresh NAP game wants the shipped book again",
+         g.rulesWanted(), "NAP")
+    # AND THE CHOICE ITSELF SURVIVES, which is the opposite of napm and
+    # deliberate: `ending` is a preference like `difficulty`, so a player
+    # who set up a second game still has the ending they picked. Only the
+    # flag saying the draft was STARTED is cleared.
+    want("...while the ending you chose is still chosen",
+         toggles(g.PANEL), ["Ending  Master Adept"])
+
+
 def save_state_assertions():
     """A reloaded table keeps the game that is on it.
 
@@ -4076,10 +4205,15 @@ def save_state_assertions():
          sorted(keys),
          # `draft` was here until 2026-12-27: which ENDING had been
          # started, saved because AoS's finale had a rulebook of its own
-         # and refreshPanel reloads the corner on every call. One book per
-         # game again, so there is nothing for it to choose between.
-         ["backdoors", "chip", "credits", "dial", "difficulty",
-          "finale", "game", "pick", "rules", "session", "splices", "tier"])
+         # and refreshPanel reloads the corner on every call. AoS has one
+         # book again - and NAP HAS TWO SINCE 2026-12-28, so the same
+         # problem came back under two names: `ending` is which NAP finale
+         # the button will deal, and `napm` is whether the draft one was
+         # started. Both default to a value and not to nil, which is what
+         # this assertion is really guarding.
+         ["backdoors", "chip", "credits", "dial", "difficulty", "ending",
+          "finale", "game", "napm", "pick", "rules", "session", "splices",
+          "tier"])
 
     # A WHOLE GAME, MID-PLAY. Every scalar moved off its default and off
     # every other field's default, so a restore that copied the wrong
@@ -4093,8 +4227,13 @@ def save_state_assertions():
     # with the attrition cards on the felt. AoS has one book now. `finale`
     # is NOT in this dict for a different reason - setupAoS clears it, and
     # the list above is fields that survive a setup.
+    # `ending` IS HERE AND `napm` IS NOT, which is the same split as
+    # `finale`: a setup clears napm (all five of them do, beside finale,
+    # or a fresh NAP game would keep the draft book in the corner), while
+    # `ending` is a preference like `difficulty` and survives one.
     moved = {"difficulty": "Hard", "tier": 2, "splices": 4, "credits": 9,
-             "session": 3, "backdoors": 5, "chip": 7, "dial": 13}
+             "session": 3, "backdoors": 5, "chip": 7, "dial": 13,
+             "ending": "Master Adept"}
     for k, v in moved.items():
         g.STATE[k] = v
     g.STATE.pick.AoS = 3
@@ -5498,6 +5637,7 @@ def main():
     alt_view_assertions()
     finale_assertions()
     draft_finale_assertions()
+    master_adept_assertions()
     save_state_assertions()
     exam_pool_assertions()
     covered_assertions()
