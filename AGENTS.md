@@ -152,6 +152,9 @@ python aosatt.py dead                      # the empty-stack endgame: NOT a dead
 python aosatt.py pace                      # how long a finale is, and how forced
 python aosatt.py grind                     # five candidate clocks; one survives
 python aosatt.py floor                     # the ratchet floor; it deletes the payload
+python aosatt.py phases 800                # BOTH PHASES, both endings, against sqrt(peg)
+python aosatt.py stdmix                    # can Standard's mix close its +6.4? yes, and no
+python aosatt.py stdfin                    # the finale dials at Standard; both exhausted
 
 # Check the AoS MISSION finale, which the inert check cannot see at all:
 # aos.run uses FINALE_MODE "stages", so no change to the mission code can
@@ -577,7 +580,84 @@ from the other side: at the printed 4 the other three rungs read +1.6, +1.5
 and -1.9 and Standard reads +6.4, so a change that moved the hard end by 2 to 3
 points left Standard exactly where it was. Under the best policy found at the
 retired price Easy, Hard and Nobulous landed at +1.7, +2.8 and +0.7 - inside
-the bar - and STANDARD WAS +6.0. That points at the Standard mix, 1/4/5/0, which
+the bar - and STANDARD WAS +6.0.
+
+AND STANDARD IS THE FINALE AND NOT THE MIX, measured 2026-12-27 by
+`aosatt.py phases`, which is the FIRST THING IN THIS REPOSITORY TO CHECK THE
+RULE OF 2026-12-17 - both phases about as hard, each near sqrt(the rung),
+because a published rung is the PRODUCT of the two. Every AoS harness before
+it reported the product. 800 games a technician a rung, both endings through
+ONE probe (`hasattr(g, "_finale_cat")`, which `aos.play()` sets after the
+build check and before it dispatches on `FINALE_MODE`):
+
+    stages, the ending the peg was placed through
+    rung       peg    want   REACH    FIN   product  balance
+    Easy      71.0   84.3    73.4   89.4     65.6     +15.9
+    Standard  48.1   69.4    57.0   87.5     49.8     +30.5
+    Hard      36.2   60.2    43.5   86.2     37.5     +42.7
+    Nobulous  17.7   42.1    29.2   83.9     24.5     +54.8
+
+    attrition at the printed flip 4
+    Easy      71.0   84.3    73.2   99.2     72.6     +26.0
+    Standard  48.1   69.4    55.6   97.4     54.1     +41.8
+    Hard      36.2   60.2    42.8   87.1     37.3     +44.3
+    Nobulous  17.7   42.1    27.9   55.6     15.5     +27.7
+
+THE STAGES COLUMN REPRODUCES THE PUBLISHED LADDER - 65.6 / 49.8 / 37.5 / 24.5
+against 66.3 / 49.8 / 38.2 / 24.3, within 0.7 - which is the control that
+licenses the rest. REACH is the same under both endings to within 1.5 points,
+which is the second: construction IS the same phase, so FIN is the only thing
+that moved.
+  SO STANDARD'S +6.4 IS ARITHMETIC. The peg was placed through an 87.5%
+finale and this one is 97.4%: 57.0 x 0.875 = 49.9 and 55.6 x 0.974 = 54.2.
+  AND THE STAGES FINALE WAS NOT A LADDER AT ALL - 89.4 / 87.5 / 86.2 / 83.9,
+a 5.5-point spread, a flat tax rather than a second phase. The attrition
+finale IS one, 99.2 / 97.4 / 87.1 / 55.6 over 43.6 points, but it only grows
+teeth at the BOTTOM TWO RUNGS and at the top two it is EASIER than what it
+replaced. That is the trade the rework made and nothing could see it while
+every harness reported the product.
+  AND THE RECORDED FIGURE DOES NOT REPRODUCE: `aos.py:367` says the stages
+finale was won by "94%" of the games reaching it and the live model says
+84-89%. The model reproduces the published ladder; the comment does not
+reproduce. Read the model.
+  AND CONSTRUCTION IS 11 TO 17 POINTS TOO HARD AT EVERY RUNG UNDER BOTH
+ENDINGS - REACH 73 / 57 / 43 / 28 against a wanted 84 / 69 / 60 / 42 - so the
+rule has never been satisfied anywhere on this ladder, and the fix direction
+is the OPPOSITE of the one a peg miss suggests.
+
+AND THE MIX CAN LAND THE PEG, AND SHOULD NOT. `aosatt.py stdmix` over twenty
+cells: FIN sits at 95.5 to 98.4% across ALL of them, over a range that moves
+the product by 26 points, so THE MIX CANNOT TOUCH THE FINALE - at Standard the
+product is construction's figure. 0/5/3/2 reads -2.8 and 1/3/4/2 -3.4, and
+both put VOLATILE INTO STANDARD where this ladder has never dealt it;
+0/2/8/0 reads +1.4 without Volatile and is eight Unstable Programs out of ten.
+EVERY LANDING CELL MAKES THE BALANCE WORSE, by 3 to 8 points, because the only
+phase a mix moves is the one already too hard. And the hardness ordering is
+not the obvious one: Unstable drives it and SPECIALIZED SOFTENS (0/6/4/0 reads
++8.6, easier than shipped, on two more Specialized), because Specialized is
+the colour carrier and buys fewer re-deals.
+
+AND THE FINALE'S OWN DIALS ARE EXHAUSTED AT STANDARD. `aosatt.py stdfin`: the
+rung has exactly two and BOTH ARE PRINTED - the mission count ("three at Easy,
+six at Nobulous", 3/4/5/6 of eight printed missions) and how many threats
+start Approaching (4/3/2/1). 7 missions lands at +0.2 AND halves the phase gap
+to +25.8, 1 Approaching lands at +0.8 at +32.3 - the finale lever moves BOTH,
+which is the shape of the right answer - and NEITHER IS PLACEABLE: 7 at
+Standard is more than Hard's 5 and Nobulous's 6, and 1 sets Standard equal to
+Nobulous. The free values do nothing (5 missions is 0.7 points; 2 Approaching
+makes it easier).
+  BECAUSE AT STANDARD NONE OF THE FINALE'S THREE LOSS PRESSURES REACHES THE
+RUNG: 0.00 threat turns a finale and a payload killing 0.0% of games at Easy
+AND Standard, with Health taking 2.5%. What is left is the mission count, and
+it has to pass Nobulous's before it bites.
+  AND THE DIAL IS SET AGAINST THE PHASE'S OWN LENGTH. A Standard finale runs
+4.2 turns and starts with 3 Approaching, so the first advance cannot arrive
+before turn 3 and the stack absorbs three: a game that short can NEVER spend
+the payload. `ATT_APPROACH` runs 4 at Easy down to 1 at Nobulous - THE MOST
+RUNWAY WHERE THE FINALE IS SHORTEST - so the easy rungs are precisely the ones
+guaranteed never to meet the mechanism. That is the thing to change, and it is
+a rulebook line and five cards' worth of setup text, not a dial. NOTHING IS
+PLACED: this is a diagnosis. That points at the Standard mix, 1/4/5/0, which
 `aosshape.py` moved for SHAPE on 2026-11-30 THROUGH THE STAGES ENDING, and
 not at any finale dial. Read the printed arm's -3.4 and -4.5 at the hard end
 as the advice and not the game.

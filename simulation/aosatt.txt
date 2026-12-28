@@ -289,6 +289,140 @@ cost of 4 puts the price above the dregs - and the mechanism is what was
 bought. The ladder figure is unchanged and is not the argument.
 
 
+STANDARD IS THE FINALE, NOT THE MIX
+-----------------------------------
+`aosatt.py phases`, 800 games a technician a rung, BOTH endings through one
+probe - `hasattr(g, "_finale_cat")`, which aos.play() sets after the build
+check and before it dispatches on FINALE_MODE. One definition of REACH for
+both, which is what makes the two tables a comparison.
+
+    stages - the ending the peg was placed through
+    rung         peg    want   REACH    FIN   product  balance
+    Easy       71.0%   84.3%   73.4%  89.4%    65.6%    +15.9
+    Standard   48.1%   69.4%   57.0%  87.5%    49.8%    +30.5
+    Hard       36.2%   60.2%   43.5%  86.2%    37.5%    +42.7
+    Nobulous   17.7%   42.1%   29.2%  83.9%    24.5%    +54.8
+
+    attrition at the printed flip 4
+    rung         peg    want   REACH    FIN   product  balance
+    Easy       71.0%   84.3%   73.2%  99.2%    72.6%    +26.0
+    Standard   48.1%   69.4%   55.6%  97.4%    54.1%    +41.8
+    Hard       36.2%   60.2%   42.8%  87.1%    37.3%    +44.3
+    Nobulous   17.7%   42.1%   27.9%  55.6%    15.5%    +27.7
+
+`want` is sqrt(peg): the rule Jon set on 2026-12-17 - both phases about as
+hard, the earlier a little above, because a published rung is the PRODUCT of
+the two and a 95% finale means the rung measures construction alone. NOTHING
+IN THIS REPOSITORY CHECKED THAT RULE until `phases` was written; every AoS
+harness reports the product.
+
+THE STAGES COLUMN REPRODUCES THE PUBLISHED LADDER - 65.6 / 49.8 / 37.5 / 24.5
+against 66.3 / 49.8 / 38.2 / 24.3, within 0.7 at every rung. That is the
+control, and it is what licenses everything below.
+
+REACH IS THE SAME UNDER BOTH ENDINGS, within 1.5 points at every rung, which
+is the second control: construction IS the same phase. So the only thing that
+moved between the two tables is FIN.
+
+AND THAT IDENTIFIES STANDARD'S MISS EXACTLY. The peg was placed through an
+87.5% finale; the attrition finale is 97.4%. 57.0 x 0.875 = 49.9, and
+55.6 x 0.974 = 54.2. **Standard's whole +6.4 is the finale getting ten points
+easier at that rung.** No Program mix caused it.
+
+THE STAGES FINALE WAS NOT A LADDER AT ALL: 89.4 / 87.5 / 86.2 / 83.9, a
+spread of 5.5 points across the whole difficulty range - a flat tax, not a
+second phase. The attrition finale IS a ladder, 99.2 / 97.4 / 87.1 / 55.6, a
+spread of 43.6 - but it only grows teeth at the bottom two rungs, and at the
+top two it is EASIER than the thing it replaced. That is the trade the rework
+made, and it was invisible while nothing measured the phases apart.
+  AND THE RECORDED FIGURE DOES NOT REPRODUCE. aos.py:367 and the
+phases-equally-hard note both say the stages finale was won by 94% (or 94-96%)
+of the games reaching it. The same model that reproduces the published ladder
+to 0.7 reads 84-89%. Read the model.
+
+AND CONSTRUCTION IS 11 TO 17 POINTS TOO HARD AT EVERY RUNG, UNDER BOTH
+ENDINGS - REACH 73 / 57 / 43 / 28 against a wanted 84 / 69 / 60 / 42. The rule
+has never been satisfied anywhere on this ladder. So the fix direction is the
+OPPOSITE of what a peg miss suggests: construction should get easier and the
+finale harder.
+
+
+WHAT THE MIX CAN DO, AND WHY IT SHOULD NOT
+------------------------------------------
+`aosatt.py stdmix`, 400 games a technician (2400 a cell) - A RANK, NOT A
+PLACEMENT; the standard error is about a point.
+
+    R/S/U/V      win    off   REACH    FIN   balance
+    1/4/5/0     53.3   +5.2   54.7   97.5    +42.8   SHIPS
+    2/3/5/0     57.2   +9.1   58.9   97.2    +38.3   the cell it replaced
+    0/5/3/2     45.3   -2.8   46.8   96.8    +50.0   lands
+    1/3/4/2     44.8   -3.4   46.2   96.8    +50.6   lands
+    0/2/8/0     49.5   +1.4   50.6   97.9    +47.4   lands, no Volatile
+    0/3/7/0     50.2   +2.1   51.5   97.6    +46.1   on the bar
+    0/2/4/4     30.8  -17.3   32.2   95.5    +63.2   the far end
+
+FIN SITS AT 95.5 TO 98.4% ACROSS EVERY CELL, over a range that moves the
+product by 26 points. THE MIX CANNOT TOUCH THE FINALE. At Standard the
+product is construction's figure, so chasing the peg with a mix means making
+construction harder still - and construction is already 14 points harder than
+the rule wants.
+
+SO EVERY LANDING CELL MAKES THE BALANCE WORSE, by 3 to 8 points. The two
+nearest the peg put VOLATILE INTO STANDARD, where this ladder has never dealt
+it (Volatile is 0 at Easy and Standard, Routine 0 at Hard and Nobulous, which
+aos-class-floor records as the ladder working as intended). The cells that
+keep Volatile out pay in deck variety instead: 0/2/8/0 is eight Unstable
+Programs out of ten.
+
+AND THE HARDNESS ORDERING IS NOT THE OBVIOUS ONE. Unstable drives it and
+SPECIALIZED SOFTENS - 0/6/4/0 reads +8.6, EASIER than the shipped cell, on two
+more Specialized - because Specialized is the colour carrier and buys fewer
+re-deals. aos.py's note on LEVELS said so when the cell was placed.
+
+
+AND THE FINALE'S OWN DIALS ARE EXHAUSTED AT STANDARD
+----------------------------------------------------
+`aosatt.py stdfin`, 400 games a technician. The rung has exactly two finale
+dials and BOTH ARE PRINTED in rules/aos.html: the mission count ("three at
+Easy, six at Nobulous", 3/4/5/6 against eight printed missions) and how many
+threats start Approaching (4/3/2/1).
+
+    arm                       win    off   REACH    FIN   balance
+    printed: 4 miss, 3 app   53.3   +5.2   54.7   97.5    +42.8
+    5 missions               54.0   +5.9   56.2   95.9    +39.7
+    6 missions               51.0   +2.9   55.7   91.5    +35.8
+    7 missions               48.3   +0.2   57.8   83.6    +25.8
+    2 Approaching            55.0   +6.9   57.5   95.7    +38.1
+    1 Approaching            48.9   +0.8   55.6   87.9    +32.3
+    0 Approaching            47.6   -0.5   55.3   86.1    +30.7
+    5 missions, 1 app        43.3   -4.8   56.2   77.1    +20.9
+
+THE FINALE LEVER MOVES BOTH THINGS AT ONCE, which the mix cannot: 7 missions
+lands dead on the peg at +0.2 AND halves the phase gap, 42.8 to 25.8. That is
+the shape of the right answer.
+
+AND NEITHER LANDING CELL IS PLACEABLE. 7 missions at Standard is more than
+Hard's 5 and more than Nobulous's 6; 1 Approaching sets Standard equal to
+NOBULOUS. Every cell that fixes Standard inverts the ladder it belongs to, and
+the only free values do nothing - 5 missions is worth 0.7 points and 2
+Approaching makes it easier.
+
+BECAUSE AT STANDARD NONE OF THE FINALE'S THREE LOSS PRESSURES REACHES THE
+RUNG. `shape` at the printed price reads 0.00 threat turns a finale and a
+payload that kills 0.0% of games at Easy AND Standard; Health takes 2.5%. The
+row, the ratchet, the stack, the three card-turning Assembly effects and two
+of the eight mission clauses are components those rungs never use. What is
+left is the mission count, and it has to pass Nobulous's before it bites.
+
+AND THE DIAL IS SET AGAINST THE PHASE'S OWN LENGTH. A Standard finale runs 4.2
+turns and starts with 3 Approaching, so the first advance cannot arrive before
+turn 3 and the stack absorbs three of them: a game that short can never spend
+the payload. ATT_APPROACH runs 4 at Easy down to 1 at Nobulous - THE MOST
+RUNWAY WHERE THE FINALE IS SHORTEST - so the easy rungs are precisely the ones
+guaranteed never to meet the mechanism. That is a rulebook line and not a
+dial, and it is the thing to change.
+
+
 WHAT EACH PIECE IS WORTH
 ------------------------
 400 games a technician a rung, so read these as ranks and not placements.
@@ -386,12 +520,17 @@ WHAT IS STILL OPEN
   10 / 7 / 5 / 4 - from the ratchet, the payload depth and the rung's
   Approaching count, and check() holds the book to it. Both new guards were
   proved to reject a regression rather than assumed to.
-- STANDARD, +6.4, WHICH IS NOW THE WHOLE OF THE MISS, and the flip price did
-  not touch it: Easy, Hard and Nobulous print at +1.6, +1.5 and -1.9 against
-  a 2.10 bar. One rung, and the mix is construction's: 1/4/5/0, which
-  aosshape.py set for SHAPE through the stages ending. A finale dial cannot
-  reach it, and nothing here places a mix. THIS IS THE ONE THING LEFT
-  BETWEEN THE FINALE AND ITS PEG.
+- STANDARD, +6.4, WHICH IS NOW THE WHOLE OF THE MISS - AND IT IS THE FINALE
+  AND NOT THE MIX. Measured 2026-12-27 and it has its own three sections
+  above: the peg was placed through an 87.5% finale and the attrition finale
+  is 97.4% at that rung, which is the whole of it to a decimal. The mix can
+  land the peg and every cell that does makes the phase balance WORSE, since
+  FIN is 95.5-98.4% whatever the mix. The finale's own two dials move both
+  at once and are PRINTED and ladder-ordered, so every value that lands
+  inverts the ladder. WHAT IS ACTUALLY WRONG is that ATT_APPROACH gives the
+  most runway where the finale is shortest, so Easy and Standard are
+  guaranteed never to meet the row, the ratchet or the stack. A rulebook
+  line, not a dial.
 - THE LAST ACT IS SHORTER AND STILL FORCED - HALF CLOSED. The flip price
   went to 4 on 2026-12-27, which ends the question of whether the phase
   terminates: four yellows make 3.33 and can no longer pay, and the Nobulous

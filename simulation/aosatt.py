@@ -1115,6 +1115,284 @@ def by_grind(games=400):
                  100.0 * w / max(1, n)))
 
 
+# THE BOUNDARY, FOR BOTH ENDINGS AT ONCE. aos.play() checks
+# `len(self.built()) < BUILD_TARGET: return False` and then assigns
+# self._finale_cat = False before it dispatches on FINALE_MODE, so that
+# attribute exists for exactly the games that reached a finale - stages and
+# missions alike. It is set nowhere else and not in __init__, which is what
+# makes it a predicate on a CALL SITE and not on a name.
+#
+# MY FIRST PROBE WAS WRONG AND ITS OWN ASSERTION CAUGHT IT. I used
+# aos.py's `_bench_hook`, which reads like a declared boundary - its comment
+# even says "capture what reaches the finale" - and lives in
+# _finale_threatened(), a threat-mode variant the plain stages path never
+# calls. So it counted nothing under stages, the Easy row came out with more
+# wins than finales, and the assert fired on the first rung. THAT ASSERT IS
+# WHY THERE IS A FIGURE HERE AT ALL, so it stays in: a REACH probe that
+# undercounts reports the finale as harder than it is, which is the
+# direction this whole command is arguing about.
+def reached_finale(g):
+    """True if this game got past construction, under any FINALE_MODE."""
+    return hasattr(g, "_finale_cat")
+
+
+def by_phases(games=800):
+    """THE TWO PHASES SEPARATELY, against the rule of 2026-12-17.
+
+    Jon set it for AoS and extended it to all four games: both phases of a
+    game should feel about as hard, the earlier one a little above, so for a
+    rung of R aim each phase near sqrt(R). A published rung is the PRODUCT of
+    the two, so a 95% finale means the rung is really measuring construction
+    alone. NOTHING IN THIS REPOSITORY CHECKED THAT until this command - the
+    rule was ten days old and unmeasured, and every AoS harness reports the
+    product.
+
+    WHAT IT SAYS, 800 games a technician a rung, both endings through the one
+    probe above (REACH / FIN / balance = FIN - REACH):
+
+        stages, the ending the peg was placed through
+        Easy      want 84.3   REACH 73.4   FIN 89.4   =  65.6   +15.9
+        Standard  want 69.4   REACH 57.0   FIN 87.5   =  49.8   +30.5
+        Hard      want 60.2   REACH 43.5   FIN 86.2   =  37.5   +42.7
+        Nobulous  want 42.1   REACH 29.2   FIN 83.9   =  24.5   +54.8
+
+        attrition at the printed flip 4
+        Easy      want 84.3   REACH 73.2   FIN 99.2   =  72.6   +26.0
+        Standard  want 69.4   REACH 55.6   FIN 97.4   =  54.1   +41.8
+        Hard      want 60.2   REACH 42.8   FIN 87.1   =  37.3   +44.3
+        Nobulous  want 42.1   REACH 27.9   FIN 55.6   =  15.5   +27.7
+
+    REACH IS THE SAME UNDER BOTH, within a point and a half at every rung,
+    which is the control: construction IS the same phase, so the only thing
+    that moved is FIN. That is what makes the rest of this table a comparison
+    and not two measurements.
+
+    AND IT IDENTIFIES STANDARD'S +6.4 EXACTLY. The peg was placed through an
+    87.5% finale and the attrition finale is 97.4%: 57.0 x 0.875 = 49.9 and
+    55.6 x 0.974 = 54.2. Standard's whole miss is the finale getting ten
+    points easier AT THAT RUNG, and no Program mix caused it or can undo it -
+    see by_stdmix().
+
+    THE STAGES FINALE WAS NOT A LADDER AT ALL: FIN 89.4 / 87.5 / 86.2 / 83.9,
+    a spread of 5.5 points over the whole difficulty range. It was a flat tax.
+    The attrition finale IS a ladder - 99.2 / 97.4 / 87.1 / 55.6, a spread of
+    43.6 - but it only grows teeth at the bottom two rungs, and at the top two
+    it is EASIER than the thing it replaced. (AGENTS.md and aos.py:367 both
+    say the stages finale was won by "94%" of the games reaching it. The live
+    model says 84-89%. Read the model.)
+
+    AND CONSTRUCTION IS 11 TO 17 POINTS TOO HARD AT EVERY RUNG UNDER BOTH
+    ENDINGS - REACH 73 / 57 / 43 / 28 against a wanted 84 / 69 / 60 / 42. So
+    the rule has never been satisfied anywhere on this ladder, and the fix
+    direction is the opposite of the one a peg miss suggests: construction
+    should get EASIER and the finale harder. A mix re-cut that chases the peg
+    moves the product by moving the phase that is already wrong.
+    """
+    print("THE TWO PHASES, %d games a technician a rung. REACH is the share"
+          % games)
+    print("of games that reach the finale, FIN the share of those that then")
+    print("win, `want` the sqrt(peg) the rule of 2026-12-17 asks of each.")
+    for label, cls, setup in (
+            ("the stages finale (the peg was placed through this)",
+             aos.Game, lambda: None),
+            ("the attrition finale, printed", Game, configure)):
+        setup()
+        print()
+        print(label)
+        print("%-10s %7s %8s %8s %8s %8s %9s"
+              % ("rung", "peg", "want", "REACH", "FIN", "product", "balance"))
+        for i, rung in enumerate(RUNGS):
+            comp = aos.LEVELS[rung]
+            wins = n = fin = 0
+            for ti, t in enumerate(aos.TECHS):
+                rng = random.Random(SEED * 1000 + ti)
+                for _ in range(games):
+                    g = cls(rung, rng, "none", composition=comp, tech=t)
+                    won = g.play()
+                    wins += bool(won)
+                    fin += reached_finale(g)
+                    n += 1
+                    assert not (won and not reached_finale(g)), \
+                        "won without reaching a finale: the probe is wrong"
+            reach = 100.0 * fin / n
+            cond = 100.0 * wins / max(1, fin)
+            print("%-10s %6.1f%% %7.1f%% %7.1f%% %7.1f%% %7.1f%% %+8.1f"
+                  % (rung, PEG[i], 100.0 * math.sqrt(PEG[i] / 100.0),
+                     reach, cond, 100.0 * wins / n, cond - reach))
+
+
+# Sum to 10. THE CLASS FLOOR HOLDS: Specialized and Unstable are never 0 at
+# any rung (ruled 2026-11-27, pinned by check_app_sync.py, and the two cells
+# that landed by breaking it were refused). Routine and Volatile are not
+# under it - Routine is 0 at Hard and Nobulous and Volatile 0 at Easy and
+# Standard, which is the ladder working as intended, so a Standard cell with
+# Volatile in it is a change to THAT and not a floor violation.
+STD_CELLS = (
+    (1, 4, 5, 0),   # SHIPS, since 2026-11-30
+    (2, 3, 5, 0),   # the cell it replaced
+    (2, 5, 1, 2),   # the rest of aosshape.py's shape-closing set
+    (1, 6, 1, 2),
+    (0, 5, 3, 2),
+    (1, 3, 4, 2),
+    (0, 4, 4, 2),   # == Hard's own mix, as a span probe
+    (0, 3, 5, 2),
+    (1, 2, 5, 2),
+    (0, 4, 3, 3),
+    (0, 2, 5, 3),
+    (0, 2, 4, 4),
+    # ...and the cells that keep Volatile OUT of Standard.
+    (0, 5, 5, 0),
+    (0, 6, 4, 0),
+    (0, 4, 6, 0),
+    (1, 3, 6, 0),
+    (0, 3, 7, 0),
+    (1, 2, 7, 0),
+    (0, 2, 8, 0),
+    (1, 1, 8, 0),
+)
+
+
+def by_stdmix(games=400):
+    """CAN STANDARD'S PROGRAM MIX CLOSE ITS +6.4? Yes, and it should not.
+
+    A SWEEP RANKS AND CANNOT PLACE - see AGENTS.md. At 2400 games a cell the
+    standard error is about a point, so read only the big differences, and
+    read `balance` beside every one of them.
+
+    MEASURED 2026-12-27. FIN SITS AT 95.5 TO 98.4% ACROSS EVERY CELL, over a
+    range of mixes that moves the product by 26 points. THE MIX CANNOT TOUCH
+    THE FINALE, which is the whole finding: at Standard the product IS
+    construction's figure, so chasing the peg with a mix means making
+    construction harder still, and construction is already 14 points harder
+    than the balance rule wants.
+
+        R/S/U/V      win    off   REACH   FIN   balance
+        1/4/5/0     53.3   +5.2   54.7   97.5    +42.8   SHIPS
+        0/5/3/2     45.3   -2.8   46.8   96.8    +50.0   lands
+        1/3/4/2     44.8   -3.4   46.2   96.8    +50.6   lands
+        0/2/8/0     49.5   +1.4   50.6   97.9    +47.4   lands, no Volatile
+        0/3/7/0     50.2   +2.1   51.5   97.6    +46.1   on the bar
+
+    EVERY CELL THAT LANDS MAKES THE BALANCE WORSE, by 3 to 8 points, because
+    the only thing a mix moves is the phase that is already too hard. The two
+    nearest the peg, 0/5/3/2 and 1/3/4/2, also put Volatile into Standard,
+    where the ladder has never dealt it; the ones that do not pay for it in
+    deck variety instead - 0/2/8/0 is eight Unstable Programs out of ten.
+
+    AND THE HARDNESS ORDERING IS NOT THE OBVIOUS ONE. Unstable drives it and
+    SPECIALIZED SOFTENS, because Specialized is the colour carrier and buys
+    fewer re-deals: 0/6/4/0 reads +8.6, EASIER than the shipped 1/4/5/0, on
+    two more Specialized. aos.py's note on LEVELS called this out when the
+    cell was placed and it is worth re-reading before proposing a mix - "a mix
+    that buys difficulty by ADDING Specialized buys fewer re-deals at the
+    same time".
+    """
+    print("STANDARD'S MIX against the attrition finale, %d games a technician"
+          % games)
+    print("- A RANK, NOT A PLACEMENT. Peg %.1f%%; the balance rule of"
+          % PEG[1])
+    print("2026-12-17 wants each phase near %.1f%%."
+          % (100.0 * math.sqrt(PEG[1] / 100.0)))
+    print()
+    print("%-12s %7s %8s %8s %8s %9s"
+          % ("R/S/U/V", "win", "off", "REACH", "FIN", "balance"))
+    shipped = aos.LEVELS["Standard"]
+    try:
+        for cell in STD_CELLS:
+            aos.LEVELS["Standard"] = cell
+            configure()
+            w, n, fin, _s = run("Standard", games=games)
+            win, reach = 100.0 * w / n, 100.0 * fin / n
+            cond = 100.0 * w / max(1, fin)
+            print("%-12s %6.1f%% %+7.1f %7.1f%% %7.1f%% %+8.1f%s"
+                  % ("/".join(str(x) for x in cell), win, win - PEG[1],
+                     reach, cond, cond - reach,
+                     "  SHIPS" if cell == shipped else ""))
+    finally:
+        aos.LEVELS["Standard"] = shipped
+
+
+def by_stdfin(games=400):
+    """AND THE OTHER LEVER: make the FINALE bite at Standard.
+
+    THE RUNG HAS EXACTLY TWO FINALE DIALS and both are PRINTED in
+    rules/aos.html: the mission count, "three at Easy, six at Nobulous"
+    (ATT_MISSIONS 3/4/5/6 against eight printed missions), and how many
+    threats start Approaching (ATT_APPROACH 4/3/2/1). Both are ladder-ordered,
+    so a value for Standard is not free: it has to stay between Easy's and
+    Hard's or the ladder stops being one.
+
+    MEASURED 2026-12-27, and this is where the answer is - the finale lever
+    moves the peg AND the balance, where the mix moves only the peg and
+    moves the balance the wrong way:
+
+        arm                       win    off   REACH   FIN   balance
+        printed: 4 miss, 3 app   53.3   +5.2   54.7   97.5    +42.8
+        5 missions               54.0   +5.9   56.2   95.9    +39.7
+        6 missions               51.0   +2.9   55.7   91.5    +35.8
+        7 missions               48.3   +0.2   57.8   83.6    +25.8
+        2 Approaching            55.0   +6.9   57.5   95.7    +38.1
+        1 Approaching            48.9   +0.8   55.6   87.9    +32.3
+        0 Approaching            47.6   -0.5   55.3   86.1    +30.7
+        5 missions, 1 app        43.3   -4.8   56.2   77.1    +20.9
+
+    7 MISSIONS LANDS DEAD ON THE PEG AND HALVES THE PHASE GAP - and it is not
+    placeable, because 7 at Standard is more than Hard's 5 and more than
+    Nobulous's 6. The same goes for 1 Approaching, which lands at +0.8 with a
+    ten-point better balance and sets Standard equal to NOBULOUS on that dial.
+    Every cell that fixes Standard inverts the ladder it belongs to.
+
+    SO WITHIN THE PRINTED DIALS THERE IS NO MOVE. The only free values are 5
+    missions (+0.7, nothing) and 2 Approaching (which makes it EASIER, +1.7 -
+    fewer Approaching means the row fills sooner, but it also hands the player
+    a reason to touch the row at all, and at Standard that is worth more than
+    the turn it costs).
+
+    AND THE REASON IS STRUCTURAL: AT STANDARD NONE OF THE FINALE'S THREE LOSS
+    PRESSURES REACHES THE RUNG. by_shape() reads 0.00 threat turns a finale
+    and a payload that kills 0.0% of games at Easy AND Standard, so the row,
+    the ratchet, the stack, the three card-turning Assembly effects and two of
+    the eight mission clauses are components those rungs never use. What is
+    left is the mission count, and it has to pass Nobulous's before it bites.
+      THE DIAL IS SET AGAINST THE PHASE'S OWN LENGTH. A Standard finale runs
+    4.2 turns and starts with 3 Approaching, so the first advance cannot
+    arrive before turn 3 and the stack absorbs three; a game that short can
+    never spend the payload. ATT_APPROACH runs 4 at Easy down to 1 at
+    Nobulous - MOST runway where the finale is shortest - so the easy rungs
+    are the ones guaranteed never to meet the mechanism. That is the thing to
+    change, and it is a rulebook line, not a dial.
+    """
+    print("THE OTHER LEVER: the FINALE at Standard, %d games a technician."
+          % games)
+    print("Both dials are printed and ladder-ordered: missions 3/4/5/6 of 8,")
+    print("Approaching 4/3/2/1. Peg %.1f%%, balance wants %.1f%%."
+          % (PEG[1], 100.0 * math.sqrt(PEG[1] / 100.0)))
+    print()
+    print("%-26s %7s %8s %8s %8s %9s"
+          % ("arm", "win", "off", "REACH", "FIN", "balance"))
+
+    def arm(label, **kw):
+        configure(**kw)
+        w, n, fin, _s = run("Standard", games=games)
+        win, reach = 100.0 * w / n, 100.0 * fin / n
+        cond = 100.0 * w / max(1, fin)
+        print("%-26s %6.1f%% %+7.1f %7.1f%% %7.1f%% %+8.1f"
+              % (label, win, win - PEG[1], reach, cond, cond - reach))
+
+    arm("printed: 4 miss, 3 app")
+    for m in (5, 6, 7):
+        d = dict(ATT_MISSIONS)
+        d["Standard"] = m
+        arm("%d missions" % m, ATT_MISSIONS=d)
+    for a in (2, 1, 0):
+        d = dict(ATT_APPROACH)
+        d["Standard"] = a
+        arm("%d Approaching" % a, ATT_APPROACH=d)
+    d, e = dict(ATT_MISSIONS), dict(ATT_APPROACH)
+    d["Standard"], e["Standard"] = 5, 1
+    arm("5 missions, 1 app", ATT_MISSIONS=d, ATT_APPROACH=e)
+
+
 def by_floor(games=500):
     """THE CANDIDATE REPAIR: what the row resets to once it has ratcheted.
 
@@ -1311,5 +1589,6 @@ if __name__ == "__main__":
         sys.exit(check())
     fn = {"peg": by_peg, "shape": by_shape, "policy": by_policy,
           "dials": by_dials, "dead": by_dead, "floor": by_floor,
-          "pace": by_pace, "grind": by_grind}[what]
+          "pace": by_pace, "grind": by_grind, "phases": by_phases,
+          "stdmix": by_stdmix, "stdfin": by_stdfin}[what]
     fn(**({"games": g} if g else {}))
