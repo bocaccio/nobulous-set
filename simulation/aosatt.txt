@@ -153,6 +153,95 @@ leaving the top alone. The printed 1 is right, and the ugly coupling is again
 the whole mechanism.
 
 
+THE LAST ACT HAS NO CLOCK
+-------------------------
+500 games a technician a rung. `turns` is turns a finale, `after` turns once
+the stack is empty, `forced` the share of those with no decision available,
+`net` dice lost a last-act turn.
+
+    rung         turns   after   share   forced    net
+    Easy          3.12    0.00    0.0%     0.0%   0.00
+    Standard      4.21    0.01    0.3%   100.0%   1.09
+    Hard          6.61    1.73   26.2%    94.9%   0.54
+    Nobulous     20.53   15.79   76.9%    96.0%   0.20
+
+A NOBULOUS FINALE IS 20.53 TURNS AND 15.79 OF THEM COME AFTER THE STACK IS
+EMPTY - 76.9% of the finale - AND 96% OF THOSE HAVE NO DECISION IN THEM. With
+the stack gone and the row at its floor of 1 a mission turn loses outright, so
+the player must spend the turn on the row. Against 3.12 turns at Easy and 4.21
+at Standard, the bottom rung plays a finale five times as long whose last
+three quarters are forced.
+
+THE REASON IS AN EQUILIBRIUM, NOT EXHAUSTION, and the first version of this
+section had the arithmetic wrong. A survival turn commits 4 dice and step 5
+recovers REC = 3, which predicts 1 net die a turn and a phase about seventeen
+turns long. Nobulous loses 0.20 dice a last-act turn, not 1.09: `take()`
+commits only what the pool holds, so as the pool thins the commitment thins
+with it while recovery stays a flat 3, and the two MEET.
+
+AND THE PRICE IS WHY THE EQUILIBRIUM IS SURVIVABLE. A flip costs 3 successes.
+The four weakest dice in the game - four yellows - are worth 3.33 at STR 2. So
+treading water is affordable at ANY pool size down to four dice, and the phase
+ends not when the pool runs out but when a roll happens to miss. The margin is
+0.33 of a success.
+
+THE DESIGN READING: v1 of the attrition design ended a game on an empty pool
+and called REC "enough to cover holding threat and no more" - which is exactly
+what REC does, for ever. V2 removed that loss condition, on the good grounds
+that no 20 Strong game ends on an empty pool, and NOTHING TOOK ITS PLACE. The
+payload was the clock and it is spent by definition before the grind starts;
+treading water costs no Health. So this is a missing clock, not a difficulty.
+
+
+WHAT WOULD END IT: FOUR ARMS FAIL, ONE SURVIVES
+-----------------------------------------------
+400 games a technician a rung.
+
+    arm                   Easy   Std  Hard   Nob  | |off| | payld | after  forced
+    printed               72.1  53.5  39.7  17.3  | 2.58  |  7.5% | 16.42  96.1%
+    REC 2 (whole finale)  70.1  48.7  31.0   8.8  | 3.90  | 13.0% |  8.31  97.3%
+    REC 1 (whole finale)  65.2  36.5  18.1   3.8  |12.35  | 14.0% |  1.43  94.4%
+    full row costs 1 HP   72.1  53.5  42.2  20.1  | 3.72  |  0.0% | 14.90  95.6%
+    flip costs 4          72.1  53.3  37.0  15.0  | 2.45  | 10.6% | 10.95  98.0%
+    flip costs 5          72.1  53.4  37.4  13.8  | 2.86  | 11.8% |  5.85  99.1%
+
+`after` and `forced` are Nobulous.
+
+REC IS A WHOLE-FINALE DIAL ANSWERING A LAST-ACT PROBLEM. REC 2 halves the
+grind and costs 8.5 points at Nobulous and 8.7 at Hard; REC 1 ends it and
+takes the game with it. Paying the whole ladder for a sixteen-turn fix.
+
+THE HEALTH ARM DELETES THE PAYLOAD, which is the ratchet floor for the third
+time. Making the full row cost 1 Health instead of ending the game takes
+payload deaths from 7.5% to 0.0% while Health deaths barely move (3.9% to
+4.1%), because the floor is 3 and the player is preventing the fill anyway.
+It also barely shortens the grind - 16.42 to 14.90. A loss condition converted
+into nothing.
+
+THE FLIP PRICE IS THE ONE THAT SURVIVES, and it is where the equilibrium
+arithmetic points: at 4 the four weakest dice cannot pay, so the phase
+terminates. The grind falls to 10.95 turns, THE PAYLOAD GETS STRONGER (10.6%
+against 7.5%) and |off| does not move outside sampling, 2.45 against 2.58. At
+5 the grind falls to 5.85 for 3.5 points at Nobulous. Easy and Standard do not
+move under any arm, the row being inert there.
+
+BUT `forced` NEVER MOVES - 96.1%, 98.0%, 99.1% as the price rises. Every arm
+changes how LONG the last act is and none puts a decision in it, because what
+makes those turns forced is the ratchet floor of 1, and lifting that deletes
+the payload (see the section above). SHORTER TEDIUM IS NOT PLAY, and no dial
+measured here turns the last act into a game.
+
+AND THE PRICE IS COUPLED TO THE BOOK. THREAT_FLIP is printed on five threat
+cards, pinned in build_aosfinale.py, and rules/aos.html's corrected sidebar
+DERIVES "three flips is 9 successes" from it. At 4 that sentence reads 12,
+and the three-flip gaining threshold has to be re-derived - the sidebar was
+corrected on 2026-12-27 and this dial moves it again the same day. Anything
+here is a card change plus a rulebook change, not a dial.
+
+A SWEEP RANKS AND CANNOT PLACE: 2.45 against 2.58 is noise, and flip 4 is a
+candidate.
+
+
 WHAT EACH PIECE IS WORTH
 ------------------------
 400 games a technician a rung, so read these as ranks and not placements.
@@ -255,11 +344,12 @@ WHAT IS STILL OPEN
   is construction's: 1/4/5/0, which aosshape.py set for SHAPE through the
   stages ending. A finale dial cannot reach it, and nothing here places a
   mix.
-- THE LENGTH OF THE LAST ACT. Not a dead end - that claim was wrong and is
-  corrected above - but 26.67 turns after the stack empties at Nobulous and
-  7.95 at Hard, against a finale of about six mission attempts. The ratchet
-  floor is the dial that governs it and lifting it deletes the payload, so
-  anything here is a design question rather than a tuning one.
+- THE LAST ACT, which has no clock and almost no decisions - see its own two
+  sections above. 76.9% of a Nobulous finale comes after the stack empties
+  and 96% of that is forced. Of five candidate clocks only the flip price
+  survives, it costs a card change and a rulebook change, and NONE of them
+  puts a decision into those turns. Jon's call, and the question is table
+  time rather than difficulty.
 - THE HEALTH REFUND. The finale raises Health to 3, so every Health cost
   construction charged - the NRJ tiers' included - is wiped at the boundary.
   `dials` has an HP-floor arm; nothing has swept it yet.

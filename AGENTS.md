@@ -148,6 +148,10 @@ cd simulation && python aosatt.py check    # exit code = failures
 python aosatt.py shape 300                 # where the games are lost, by rung
 python aosatt.py policy 400                # what reading the board is worth
 python aosatt.py peg                       # the four rungs, 1500 a technician
+python aosatt.py dead                      # the empty-stack endgame: NOT a dead end
+python aosatt.py pace                      # how long a finale is, and how forced
+python aosatt.py grind                     # five candidate clocks; one survives
+python aosatt.py floor                     # the ratchet floor; it deletes the payload
 
 # Check the AoS MISSION finale, which the inert check cannot see at all:
 # aos.run uses FINALE_MODE "stages", so no change to the mission code can
@@ -588,16 +592,60 @@ end, since a second flip would buy a working turn if progress were possible.
 It is inert for the opposite reason: the policy already overshoots. Same zero,
 wrong reason, offered as proof.
 
-AND WHAT IS LEFT OF IT IS PACING. The state is reached by 21.8% of Hard
-finales and 59.2% of Nobulous ones, and those games then spend 7.95 and 26.67
-TURNS in it against a whole finale of about six mission attempts - a last act
-running several times the length of the rest. THE ONE PRINTED DIAL THAT
-GOVERNS IT DELETES THE FEATURE: the ratchet floor is "never fewer than 1", and
-at floor 2 the row stops filling, so the payload kills 0.3% of games against
-7.3% and |off| goes from 2.46 to 4.34 (500 games a technician). It moves Hard
-and Nobulous alone, so it widens the ladder at the bottom. The printed 1 is
-right and the ugly coupling is the whole mechanism - `FINALE_ROW_GAPS` over
-again.
+AND WHAT IS LEFT OF IT IS PACING, WHICH IS A REAL AND OPEN PROBLEM.
+`aosatt.py pace`, 500 games a technician: a finale runs 3.12 / 4.21 / 6.61 /
+20.53 turns, of which 0.00 / 0.01 / 1.73 / 15.79 come after the stack empties
+- 76.9% of a NOBULOUS finale - and 96% OF THOSE TURNS HAVE NO DECISION IN
+THEM, the row at its floor of 1 meaning a mission turn loses outright. The
+bottom rung plays a finale five times the length of Standard's whose last
+three quarters are forced.
+  AND IT IS AN EQUILIBRIUM, NOT EXHAUSTION. A survival turn commits 4 dice and
+step 5 recovers REC = 3, which predicts 1 net die a turn; Nobulous loses 0.20,
+because `take()` commits only what the pool holds, so a thinning pool thins the
+commitment while recovery stays flat and the two MEET. The price is why that is
+survivable: a flip costs 3 successes and the four weakest dice in the game are
+worth 3.33, so treading water is affordable at ANY pool size down to four dice.
+The margin is a third of a success.
+  THE DESIGN READING IS A MISSING CLOCK. v1 of the attrition design ended a
+game on an empty pool and called REC "enough to cover holding threat and no
+more", which is exactly what REC does FOR EVER; v2 removed that loss condition
+on the good grounds that no 20 Strong game ends on an empty pool, and NOTHING
+TOOK ITS PLACE. The payload was the clock and it is spent by definition before
+the grind begins; treading water costs no Health.
+
+AND FOUR OF FIVE CANDIDATE CLOCKS FAIL, `aosatt.py grind` at 400 games a
+technician, `after`/`forced` at Nobulous:
+
+    printed               72.1 / 53.5 / 39.7 / 17.3  2.58   7.5%  16.42  96.1%
+    REC 2 (whole finale)  70.1 / 48.7 / 31.0 /  8.8  3.90  13.0%   8.31  97.3%
+    REC 1 (whole finale)  65.2 / 36.5 / 18.1 /  3.8 12.35  14.0%   1.43  94.4%
+    full row costs 1 HP   72.1 / 53.5 / 42.2 / 20.1  3.72   0.0%  14.90  95.6%
+    flip costs 4          72.1 / 53.3 / 37.0 / 15.0  2.45  10.6%  10.95  98.0%
+    flip costs 5          72.1 / 53.4 / 37.4 / 13.8  2.86  11.8%   5.85  99.1%
+
+REC is a whole-finale dial answering a last-act problem - REC 2 halves the
+grind for 8.5 points at Nobulous, REC 1 ends it and takes the game. THE HEALTH
+ARM DELETES THE PAYLOAD, the ratchet floor for the third time: 0.0% against
+7.5% while Health deaths hold at 4.1%, and it barely shortens the grind. THE
+FLIP PRICE IS THE ONE THAT SURVIVES, where the arithmetic points: at 4 the
+weakest dice cannot pay, the grind falls to 10.95 turns, the payload gets
+STRONGER and |off| does not move outside sampling.
+  BUT `forced` NEVER MOVES - 96.1 / 98.0 / 99.1% as the price rises. Every arm
+changes how LONG the last act is and none puts a decision in it, because what
+makes those turns forced is the ratchet floor and lifting that deletes the
+payload. SHORTER TEDIUM IS NOT PLAY.
+  AND THE PRICE IS COUPLED TO THE BOOK: `THREAT_FLIP` is on five cards, pinned
+in `build_aosfinale.py`, and `rules/aos.html`'s corrected sidebar DERIVES
+"three flips is 9 successes" from it. At 4 that reads 12 and the gaining
+threshold needs re-deriving - the sidebar was corrected the same day. Anything
+here is a card change plus a rulebook change, not a dial.
+
+AND THE RATCHET FLOOR ITSELF DELETES THE FEATURE, which is why it is not the
+answer to the above: it is "never fewer than 1", and at floor 2 the row stops
+filling, so the payload kills 0.3% of games against 7.3% and |off| goes from
+2.46 to 4.34 (500 games a technician). It moves Hard and Nobulous alone, so it
+widens the ladder at the bottom. The printed 1 is right and the ugly coupling
+is the whole mechanism - `FINALE_ROW_GAPS` over again.
 
 AND THE ROW IS INERT AT THE TOP OF THE LADDER, under the corrected book as
 under the old: 0.00 threat turns a finale at Easy AND at Standard, and a

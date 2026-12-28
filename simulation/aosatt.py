@@ -162,6 +162,13 @@ ATT_COMMIT_MARGIN = 1.0   # successes of slack a commitment aims for
 # and in `peg`, and it is still named.
 ATT_THREAT_WANT = 3       # flips a threat turn buys when it means to GAIN
 ATT_SURVIVE_WANT = 1      # ...and when the empty stack means it must SURVIVE
+# A CANDIDATE REPAIR FOR THE FORCED GRIND, DEFAULTED OFF AND PRINTED NOWHERE.
+# With the stack empty the row filling ends the game, and treading water is
+# nearly free, so the finale has NO CLOCK: see by_pace(). This arm makes the
+# row filling cost 1 Health instead of ending the game, which hands the
+# existing second loss condition the job the payload has finished doing. It
+# is a measurement, not a proposal - no card prints it.
+ATT_GRIND_HP = 0
 ATT_PROGRAM = "cheapest"  # which Program to spend: cheapest / strongest / none
 ATT_PROGRAMS = ("cheapest", "strongest", "none")
 ATT_EFFECTS = True        # fire the Assembly effects at all
@@ -181,7 +188,7 @@ ATT_POOL = None           # None = the printed 17; a number overrides it
 ATT_REC = None            # None = whatever construction left; a number overrides
 
 _DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=3,
-                 ATT_SURVIVE_WANT=1,
+                 ATT_SURVIVE_WANT=1, ATT_GRIND_HP=0,
                  ATT_PROGRAM="cheapest", ATT_EFFECTS=True, ATT_CLAUSES=True,
                  ATT_POLICY="read", ATT_THREAT_FLOOR=1,
                  ATT_THREAT_WHEN="last", ATT_RATCHET_FLOOR=1,
@@ -355,6 +362,18 @@ class Finale(object):
         self.payload -= 1
         self.stat["advances"] += 1
         if self.payload < 0:
+            if _d("ATT_GRIND_HP"):
+                # THE ARM, not the printed rule. The advance that finds
+                # nothing to discard costs Health instead of ending the game,
+                # so the grind runs down a resource that construction set and
+                # the finale cannot refill.
+                self.payload = 0
+                self.hp -= _d("ATT_GRIND_HP")
+                self.stat["grind_hp"] += _d("ATT_GRIND_HP")
+                if self.hp < 1:
+                    self.stat["lost_hp"] = 1
+                    return False
+                return True
             self.stat["lost_payload"] = 1
             return False
         if self.payload == 0 and self.empty_turn is None:
@@ -385,6 +404,8 @@ class Finale(object):
             self.pool.remove(c)
         self.spent += got
         self.stat["committed"] += len(got)
+        if self.empty_turn is not None:
+            self.stat["after_committed"] += len(got)
         return got
 
     def recover(self, n):
@@ -394,6 +415,8 @@ class Finale(object):
         self.spent = self.spent[len(back):]
         self.pool += back
         self.stat["recovered"] += len(back)
+        if self.empty_turn is not None:
+            self.stat["after_recovered"] += len(back)
         return len(back)
 
     def _per_die(self, rolls):
@@ -715,6 +738,12 @@ class Finale(object):
         self.skip_advance = False
         if self.empty_turn is not None:
             self.stat["after_turns"] += 1
+            if self.approaching() <= _d("ATT_RATCHET_FLOOR"):
+                # NO DECISION ON THIS TURN. The stack is empty and the row is
+                # one card from filling, so a mission turn ends the game at
+                # Advance: the player must spend the turn on the row or lose.
+                # Table time with nothing in it, which is the pacing question.
+                self.stat["after_forced"] += 1
         if self.want_threat():
             self.do_threat()
         else:
@@ -949,6 +978,111 @@ def by_dead(games=500):
                  100.0 * s["won_after_empty"] / e))
 
 
+def by_pace(games=500):
+    """HOW LONG IS A FINALE, AND HOW MUCH OF IT IS THE LAST ACT?
+
+    THE LENGTH OF THE LAST ACT IS ARITHMETIC, not an emergent figure. Once the
+    stack is empty the player must spend every turn on the row or lose, and a
+    survival turn aiming at ATT_FLIP_COST successes commits
+    ceil((cost + margin) / EV_REROLL) = 4 dice while step 5 recovers REC = 3.
+    So treading water costs ONE NET DIE A TURN against a 17-die pool, and the
+    phase runs about seventeen turns before the pool cannot pay for a flip.
+    `net` checks that against the model.
+
+    AND `forced` IS THE POINT. It counts last-act turns on which the row was
+    at its floor, so a mission turn would have lost outright and the player
+    had no decision to make. A long endgame full of decisions is a finale; a
+    long endgame of forced turns is table time.
+    """
+    print("FINALE LENGTH AND THE LAST ACT, %d games a technician a rung."
+          % games)
+    print("`turns` is turns a finale, `after` turns once the stack is empty,")
+    print("`share` the second as a share of the first, `forced` the share of")
+    print("last-act turns with no decision, `net` dice lost a last-act turn.")
+    print("%-10s %7s %7s %7s %8s %6s" % ("rung", "turns", "after", "share",
+                                         "forced", "net"))
+    for rung in RUNGS:
+        configure()
+        _w, _n, fin, s = run(rung, games=games)
+        f = max(1, fin)
+        a = max(1, s["after_turns"])
+        print("%-10s %7.2f %7.2f %6.1f%% %7.1f%% %6.2f"
+              % (rung, float(s["turns"]) / f, float(s["after_turns"]) / f,
+                 100.0 * s["after_turns"] / max(1, s["turns"]),
+                 100.0 * s["after_forced"] / a,
+                 float(s["after_committed"] - s["after_recovered"]) / a))
+
+
+def by_grind(games=400):
+    """WHAT ENDS THE FORCED GRIND, and what each candidate costs.
+
+    THE GRIND HAS NO CLOCK, which by_pace() shows and the pool arithmetic
+    explains: step 5 recovers a flat REC while a shrinking pool commits fewer
+    and fewer dice, so the two meet at an EQUILIBRIUM instead of running out.
+    Nobulous loses 0.20 dice a last-act turn, not the 1.09 a full pool loses,
+    so the phase ends on a slow random walk across the flip price rather than
+    on exhaustion.
+
+    THE DESIGN READING: v1 of the attrition design ended a game on an empty
+    pool and called REC "enough to cover holding threat and no more" - which
+    is exactly what REC does, for ever. V2 removed that loss condition on the
+    grounds that no 20 Strong game ends on an empty pool, and NOTHING TOOK ITS
+    PLACE: the payload was the clock, it is spent by definition once the grind
+    starts, and treading water costs no Health. So the arms below are about
+    giving the last act a clock, not about difficulty.
+
+    READ `after` AND `forced` BESIDE THE LADDER. An arm that shortens the
+    grind by making the game easier has not fixed the pacing, and one that
+    deletes the payload is the ratchet floor over again.
+
+    MEASURED 2026-12-27, 400 games a technician, and FOUR OF THE FIVE ARMS
+    FAIL. REC is a whole-finale dial answering a last-act problem: REC 2
+    halves the grind and costs 8.5 points at Nobulous and 8.7 at Hard, REC 1
+    ends it and takes the game with it (-18.1 at Hard). `full row costs 1 HP`
+    barely shortens it at all, 16.42 turns to 14.90, and DELETES THE PAYLOAD -
+    0.0% against 7.5% - because a row that costs Health instead of ending the
+    game is no longer a loss condition; the ratchet floor for the third time.
+      THE ONE THAT SURVIVES IS THE FLIP PRICE, which is where the equilibrium
+    arithmetic points. At 4 the grind falls to 10.95 turns and the payload
+    gets STRONGER, 10.6% against 7.5%, with |off| unmoved inside sampling
+    (2.45 against 2.58); at 5 it falls to 5.85 at a cost of 3.5 points at
+    Nobulous. Easy and Standard do not move under any arm, the row being inert
+    there.
+      BUT `forced` NEVER MOVES - 96.1%, 98.0%, 99.1% as the price rises. Every
+    arm here changes how LONG the last act is and none of them puts a decision
+    in it, because what makes those turns forced is the ratchet floor of 1 and
+    lifting that deletes the payload. Shorter tedium is not play.
+      AND THE PRICE IS COUPLED TO THE BOOK. THREAT_FLIP is printed on five
+    cards, pinned in build_aosfinale.py, and rules/aos.html's corrected
+    sidebar derives "three flips is 9 successes" from it. At 4 that sentence
+    reads 12 and the three-flip threshold needs re-deriving - the sidebar was
+    corrected on 2026-12-27 and this dial moves it again.
+    """
+    print("ENDING THE FORCED GRIND, %d games a technician a rung." % games)
+    print(HEAD)
+    ladder("printed", games=games)
+    for n in (2, 1):
+        ladder("REC %d (whole finale)" % n, games=games, ATT_REC=n)
+    ladder("full row costs 1 HP", games=games, ATT_GRIND_HP=1)
+    for n in (4, 5):
+        ladder("flip costs %d" % n, games=games, ATT_FLIP_COST=n)
+    print()
+    print("and the last act under each, Nobulous only:")
+    print("%-24s %7s %8s %7s" % ("arm", "after", "forced", "win"))
+    for label, kw in (("printed", {}), ("REC 2", dict(ATT_REC=2)),
+                      ("REC 1", dict(ATT_REC=1)),
+                      ("full row costs 1 HP", dict(ATT_GRIND_HP=1)),
+                      ("flip costs 4", dict(ATT_FLIP_COST=4)),
+                      ("flip costs 5", dict(ATT_FLIP_COST=5))):
+        configure(**kw)
+        w, n, fin, st = run("Nobulous", games=games)
+        f = max(1, fin)
+        print("%-24s %7.2f %7.1f%% %6.1f%%"
+              % (label, float(st["after_turns"]) / f,
+                 100.0 * st["after_forced"] / max(1, st["after_turns"]),
+                 100.0 * w / max(1, n)))
+
+
 def by_floor(games=500):
     """THE CANDIDATE REPAIR: what the row resets to once it has ratcheted.
 
@@ -1144,5 +1278,6 @@ if __name__ == "__main__":
     if what == "check":
         sys.exit(check())
     fn = {"peg": by_peg, "shape": by_shape, "policy": by_policy,
-          "dials": by_dials, "dead": by_dead, "floor": by_floor}[what]
+          "dials": by_dials, "dead": by_dead, "floor": by_floor,
+          "pace": by_pace, "grind": by_grind}[what]
     fn(**({"games": g} if g else {}))
