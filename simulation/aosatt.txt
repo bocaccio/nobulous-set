@@ -18,77 +18,100 @@ which this change did not touch. A finale dial moves at most half of each
 figure.
 
 
-THE HEADLINE: THE RULEBOOK'S OWN ADVICE LOSES
----------------------------------------------
-1000 games a technician a rung, all six technicians - 24,000 games an arm.
+THE HEADLINE: THE BOOK WAS CORRECTED, AND RE-MEASURED
+-----------------------------------------------------
+1500 games a technician a rung, all six technicians - 24,000 games an arm.
 Peg and |off| from peg.py; the bar is 2.10.
 
     policy                 Easy   Std  Hard   Nob  | |off| | payld     hp
-    read the row (printed) 73.8  52.9  32.8  13.2  | 3.89  |  0.5%  21.0%
-    defend only the last   72.7  54.1  39.0  18.4  | 2.81  |  5.8%   5.4%
-    ignore the row         72.7  54.0  39.1  16.4  | 2.94  | 10.1%   3.6%
+    the book, corrected    72.6  54.4  39.4  18.6  | 3.02  |  6.9%   4.2%
+    the retired sidebar    73.4  52.7  32.1  13.1  | 3.94  |  1.2%  20.7%
 
-    off, printed           +2.8  +4.8  -3.4  -4.5
-    off, defend the last   +1.7  +6.0  +2.8  +0.7
+    off, corrected         +1.6  +6.3  +3.2  +0.9
+    off, retired sidebar   +2.4  +4.6  -4.1  -4.6
 
-FOLLOWING THE BOOK COSTS 6.2 POINTS AT HARD AND 5.2 AT NOBULOUS. The book
-says "a threat turn that buys back one card has bought nothing... Two or
-more is what moves the clock", and a player who acts on it is 3.89 off the
-peg. A player who defends the row ONLY when the next advance would actually
-end the game is 2.81 off, and a player who never touches the row at all is
-2.94 off - so the row's whole contribution to good play is the 2.0 points at
-Nobulous between "ignore" and "defend the last", and nothing anywhere else.
+THE FIRST READING OF THIS FILE MEASURED ADVICE THE BOOK NO LONGER GIVES.
+It said "Two or more is what moves the clock", which is break-even
+arithmetic - two flips against one Advance leave you ONE card ahead for a
+whole turn spent - and a player following it read 3.94. The sentence was
+corrected on 2026-12-27 rather than the player: rules/aos.html now teaches
+that three flips is the first turn that GAINS, that the payload's three
+cards are three advances you are allowed to SPEND, and that once the stack
+is empty one flip is a turn you survive. The default player here follows
+that, and "soon" with ATT_THREAT_WANT 2 reproduces the old reading.
 
-THE ARITHMETIC, WHICH DOES NOT DEPEND ON THE MEASUREMENT: two flips put two
-cards back to Approaching and step 6 turns one straight to Imminent, so a
-two-flip turn is +1 card of runway bought with a whole turn. That is
-break-even on time BEFORE the eight or so dice it costs. The book's "two or
-more" is therefore the wrong threshold - three flips is the first turn that
-gains - and three flips is 9 successes, which the pool can rarely pay.
+THE CORRECTION IS WORTH 7.3 POINTS AT HARD AND 5.5 AT NOBULOUS, and it does
+not merely move the level: it puts the payload back. Under the retired
+sidebar the payload took 1.2% of finales and Health 20.7%; under the
+corrected book the payload takes 6.9% and Health 4.2%. The old advice was
+spending dice on the row, arriving at every mission short and paying 1 HP
+from a floor of 3 - trading a payload death for a Health death at four to
+one against.
 
-AND IT IS NOT THAT THE ROW IS DECORATION - IT IS THAT THE ADVICE KILLS IT.
-Under the printed advice the payload takes 0.5% of finales and Health 21.0%.
-Under either sane policy the payload takes 5.8 to 10.1% and Health 3.6 to
-5.4%. So defending the row TRADES A PAYLOAD DEATH FOR A HEALTH DEATH at
-about four to one against: the defender spends dice on the row, arrives at
-each mission short, fails it, and pays 1 HP from a floor of 3. A stack of
-three payload cards is three cards the game ALLOWS you to spend, and buying
-one back early buys a card you were never going to need.
+AND THE WHOLE OF WHAT IS LEFT IS STANDARD. Easy +1.6 and Nobulous +0.9 are
+comfortably inside the 2.10 bar and Hard +3.2 is marginally out; STANDARD IS
++6.3, which is two thirds of the mean on its own. That is one rung, not a
+ladder, and it points at the Standard mix - 1/4/5/0, which aosshape.py moved
+for SHAPE on 2026-11-30 THROUGH THE STAGES ENDING - and not at any finale
+dial. Nothing here places a mix and this file should not be used to.
 
-SO THE SKILL GRADIENT IS WHERE THE DIFFICULTY IS. Reading this finale well
-is worth +6.2 at Hard against a whole difficulty budget of 2.1 - the
-decision is not close to gone, which is the aosline.py question answered in
-the affirmative. What it is NOT is a decision the book helps with.
-
-
-WHAT IS ACTUALLY OUT OF BAND
-----------------------------
-Under the best policy found, three rungs land inside the bar - +1.7 Easy,
-+2.8 Hard, +0.7 Nobulous - and STANDARD IS 6.0 POINTS EASY. That is one rung
-and not a ladder, which is a far smaller problem than the printed 3.89
-suggests, and it points at the Standard mix (1/4/5/0) rather than at any
-finale dial: Standard is the rung aosshape.py moved for SHAPE on 2026-11-30
-and the shape argument was made through the stages ending.
-
-Under the printed advice the two ends are out in OPPOSITE directions - Easy
-and Standard easy, Hard and Nobulous hard - so no single finale dial can fix
-that arm. It spans 60.6 points where the peg spans 53.3.
+READ |off| TO ABOUT HALF A POINT AND NO FINER. The same arm on the same
+stream reads 3.02 over 1500 games a technician and 2.55 over the first 600
+of them, almost all of it Standard and Nobulous. 1500 is the headline;
+differences under ~0.5 are sampling.
 
 
-WHERE THE GAMES GO, UNDER THE PRINTED ADVICE
+WHERE THE GAMES GO, UNDER THE CORRECTED BOOK
 --------------------------------------------
 Shares OF FINALES, 300 games a technician a rung.
 
     rung        win    fin  payld     hp   miss   fail    thr     fx
-    Easy      74.0%  74.8%   0.0%   1.1%   3.13   0.15   0.01   0.80
-    Standard  53.1%  57.8%   0.0%   8.3%   4.22   0.38   0.60   1.26
-    Hard      32.6%  43.6%   0.5%  24.6%   5.25   0.88   1.93   1.58
-    Nobulous  14.6%  28.1%   1.6%  46.4%   5.85   1.50   2.99   1.52
+    Easy      73.6%  74.1%   0.0%   0.7%   3.13   0.14   0.00   0.81
+    Standard  52.8%  53.9%   0.0%   2.0%   4.20   0.24   0.00   1.40
+    Hard      39.3%  44.0%   5.3%   4.8%   5.13   0.34   1.92   1.90
+    Nobulous  17.3%  27.2%  24.5%   9.2%   5.68   0.55  15.02   1.98
 
-At Easy the row is never touched (0.01 threat turns a finale) and nobody
-dies to anything: the finale is 3.13 mission attempts and a win. Assembly
-effects fire 0.80 to 1.58 times out of the three available, so about half
-the trio's effects go unused.
+AT EASY AND STANDARD THE THREAT ROW IS NEVER TOUCHED - 0.00 threat turns a
+finale - AND THE PAYLOAD NEVER KILLS ANYONE. Five threat cards, the
+ratchet, the three-card stack, the three Assembly effects that turn cards
+and two of the eight mission clauses are INERT at the two rungs most people
+play. The finale there is 3.13 and 4.20 mission attempts and a win. This was
+true under the old advice too and is now true under the book's own: the
+correction did not make the row matter at the top of the ladder, it stopped
+the player wasting dice on something that never mattered there.
+
+THE ROW ONLY BECOMES A GAME AT NOBULOUS, where it takes 15.02 turns a finale
+and the payload takes 24.5% of them. And that figure is not the row working.
+
+
+AN EMPTY STACK IS A LOSS, NOT A WARNING
+---------------------------------------
+THIS IS THE STRUCTURAL FINDING AND IT IS NOT A TUNING QUESTION. When the
+payload's last card is discarded, the row has ratcheted to its floor of 1 -
+at every rung, because the ratchet reaches 1 by the third advance whatever
+it started at. So the row is one card from filling on EVERY subsequent turn,
+and any turn not spent on the row advances a payload that has nothing left
+to discard. A player with an empty stack therefore cannot attempt another
+mission at all: every turn must be a threat turn or the game ends.
+
+SO THE REAL DEADLINE IS THE THIRD ADVANCE, NOT THE FOURTH. If missions are
+still outstanding when the stack empties, the game is already lost and the
+remaining turns are a formality - which is exactly what 15.02 threat turns a
+finale at Nobulous is. The model is politely finishing games that were over.
+
+THE ONLY OUTS ARE THE TWO CARDS THAT SKIP ADVANCE: Drive Train's Momentum
+and the Hard Shoulder mission. With an empty stack those are the only things
+in the game that buy a turn you can work in, which is a load neither was
+designed to carry.
+
+AND THE MEASUREMENT AGREES WITH THE ARITHMETIC, which is why it is worth
+stating. How many flips the survival turn buys is INERT - 1, 2 and 3 flips
+read 72.5 / 53.6 / 39.2 / 17.9, 72.5 / 53.7 / 38.6 / 17.7 and 72.5 / 53.6 /
+38.9 / 18.3, identical at Easy to a tenth and within sampling everywhere
+else. If an empty stack still allowed progress, buying a second flip would
+buy a working turn and the dial would move. It does not, because there is no
+progress left to buy. A zero that CONFIRMS a mechanism is rarer than one
+that hides a bug, and this one was predicted before it was run.
 
 
 WHAT EACH PIECE IS WORTH
@@ -96,7 +119,7 @@ WHAT EACH PIECE IS WORTH
 400 games a technician a rung, so read these as ranks and not placements.
 
     arm                    Easy   Std  Hard   Nob  | |off|
-    read the row (printed) 73.5  53.8  32.2  14.6  | 3.81
+    the retired sidebar    73.5  53.8  32.2  14.6  | 3.81
     programs: strongest    73.9  51.1  31.3  12.3  | 4.04
     programs: none         56.0  13.5   1.1   0.1  | 25.56
     no Assembly effects    70.3  49.3  20.6   4.0  | 7.81
@@ -134,12 +157,16 @@ repository's usual direction. check() compares all six against
 generator/build_aosfinale.py's own typed constants, the eight mission
 Targets against its table, and asserts nine distinct Assembly effects.
 
-THE DEFAULT PLAYER FOLLOWS THE BOOK, deliberately, even though the book is
-wrong. Making `defend only the last` the default would take |off| from 3.89
-to 2.81 without changing one card, which is clearing a check by tuning the
-player - and the headline figure of a game should be the game as its own
-rulebook teaches it. The better policy is an ARM, and the gap between them
-is the finding.
+THE DEFAULT PLAYER FOLLOWS THE BOOK, and that is a rule rather than a
+preference: the headline figure of a game is the game as its own rulebook
+teaches it. It is also the rule that decided what to do when the book turned
+out to be wrong. The first reading of this file had the default following
+the old sidebar at 3.94, with the better policy at 2.81 beside it as an arm,
+and re-defaulting to that arm WOULD HAVE TAKEN |off| FROM 3.94 TO 2.81
+WITHOUT CHANGING ONE CARD - clearing a check by tuning the player. So the
+SENTENCE was corrected instead, and the default moved only because the book
+moved. The retired sidebar is still an arm, still named, in both `policy`
+and `peg`.
 
 THREE POLICY CHOICES ARE LOAD-BEARING AND NONE IS A RULE:
   - it keeps every die that scored, the plain reading of "set aside the hits
@@ -170,12 +197,13 @@ WHAT IS STILL OPEN
   the player to spend the payload instead of holding the row;
   build_aosfinale.py pins that sentence to 3 x THREAT_FLIP and
   aosatt.check() bans the retired wording, so it cannot drift back.
-    EVERY FIGURE ABOVE WAS MEASURED AGAINST THE OLD SIDEBAR, and the default
-  player still follows it - which makes the "printed" arm a measurement of
-  advice THE BOOK NO LONGER GIVES. Re-reading it against the corrected book
-  is the next thing this file needs, and it is not a re-run of the same arm:
-  the corrected advice sits close to `defend only the last`, so the honest
-  default is now that arm and the 3.89 line becomes history.
+    AND IT IS RE-MEASURED, same day: the default player follows the corrected
+  book and reads 3.02, against 3.94 for the sidebar it replaced. The headline
+  table above is the re-run. The default moved because the BOOK moved, which
+  is the rule this file works to - the default player plays the game as its
+  own rulebook teaches it - and the old reading is still an arm in `policy`
+  and in `peg`, still named, so the figure that got the sentence corrected
+  stays reproducible.
     AND THE BOOK'S OWN ARITHMETIC WAS WRONG TWO PARAGRAPHS DOWN. "The first
   cycle is seven turns of runway and the last is four" confuses a cycle with
   the whole row: at Standard the first cycle is three turns, the last is
@@ -183,12 +211,27 @@ WHAT IS STILL OPEN
   10 / 7 / 5 / 4 - from the ratchet, the payload depth and the rung's
   Approaching count, and check() holds the book to it. Both new guards were
   proved to reject a regression rather than assumed to.
-- STANDARD, +6.0 UNDER GOOD PLAY. One rung, and the mix is construction's.
+- STANDARD, +6.3, WHICH IS NOW THE WHOLE OF THE MISS. Easy, Hard and
+  Nobulous are +1.6, +3.2 and +0.9 against a 2.10 bar. One rung, and the mix
+  is construction's: 1/4/5/0, which aosshape.py set for SHAPE through the
+  stages ending. A finale dial cannot reach it, and nothing here places a
+  mix.
+- THE EMPTY STACK ENDING MISSION PROGRESS, which is the structural finding
+  above and the biggest thing this model has turned up. The third advance is
+  the real deadline; the fourth is a formality. Whether that is the intended
+  shape - and whether Momentum and Hard Shoulder should be the only two
+  cards that buy a working turn after it - is Jon's call and not a dial.
 - THE HEALTH REFUND. The finale raises Health to 3, so every Health cost
   construction charged - the NRJ tiers' included - is wiped at the boundary.
   `dials` has an HP-floor arm; nothing has swept it yet.
 - THE POOL REFUND. All 17 dice come back however construction ended.
   `dials` turns it off at 12.
 - WHETHER THE PAYLOAD SHOULD BITE EARLIER. Three cards is three advances the
-  game lets you spend, which is what makes defending the row early a trap.
+  game lets you spend, which is what makes defending the row early a trap -
+  and, by the finding above, what makes the third of them fatal in all but
+  name.
+- WHY THE ROW IS INERT AT EASY AND STANDARD, which is the other half of the
+  same question: 0.00 threat turns a finale and a payload that kills nobody.
+  Either the row has to get faster at the top of the ladder or it is
+  components those two rungs do not use.
 - NOTHING HERE PLACES A RUNG, and no figure above should be read as one.

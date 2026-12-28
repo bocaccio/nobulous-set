@@ -500,16 +500,26 @@ the eight mission Targets against its table, and asserts nine distinct
 effects. Two typed copies that nothing compares is how a component and its
 model drift.
 
-AND THE FIRST THING THE MODEL SAYS IS THAT THE BOOK'S ADVICE LOSES. 24,000
-games an arm, all six technicians:
+AND THE FIRST THING THE MODEL SAID WAS THAT THE BOOK'S ADVICE LOSES - SO THE
+BOOK WAS CORRECTED AND RE-MEASURED, both on 2026-12-27. 24,000 games an arm,
+all six technicians:
 
-    read the row, as the book advises   73.8 / 52.9 / 32.8 / 13.2   |off| 3.89
-    defend only the last payload card   72.7 / 54.1 / 39.0 / 18.4   |off| 2.81
-    never touch the row at all          72.7 / 54.0 / 39.1 / 16.4   |off| 2.94
+    the book, corrected                 72.6 / 54.4 / 39.4 / 18.6   |off| 3.02
+    the retired sidebar                 73.4 / 52.7 / 32.1 / 13.1   |off| 3.94
 
-The bar is 2.10, so EVERY arm fails it - but following `aos.html`'s own
-sidebar cost 6.2 points at Hard and 5.2 at Nobulous against defending the
-row only when the next advance would end the game. THE ARITHMETIC IS
+The correction is worth 7.3 points at Hard and 5.5 at Nobulous, and it PUTS
+THE PAYLOAD BACK: 6.9% of finales against 1.2%, while Health falls from
+20.7% to 4.2%. What the old advice did was spend dice on the row, arrive at
+every mission short and pay 1 HP from a floor of 3.
+  AND THE WHOLE OF WHAT IS LEFT IS STANDARD, +6.3 - two thirds of the mean on
+its own, against Easy +1.6, Hard +3.2 and Nobulous +0.9. One rung, not a
+ladder, and it points at the Standard mix 1/4/5/0 that `aosshape.py` set for
+SHAPE on 2026-11-30 THROUGH THE STAGES ENDING. A finale dial cannot reach it.
+  READ |off| TO ABOUT HALF A POINT AND NO FINER: the same arm on the same
+stream reads 3.02 over 1500 games a technician and 2.55 over the first 600 of
+them.
+
+The bar is 2.10, so BOTH arms fail it. THE ARITHMETIC BEHIND THE CORRECTION IS
 INDEPENDENT OF THE MEASUREMENT: two flips put two cards back and step 6
 turns one straight to Imminent, so a two-flip turn is +1 card of runway for
 a whole turn spent - break-even on time before the eight dice it costs. The
@@ -520,11 +530,12 @@ flips is the first turn that gains, and three flips is 9 successes.
 SPEND the payload rather than hold the row; `build_aosfinale.py` pins that
 sentence to 3 x `THREAT_FLIP` and `aosatt.check()` bans "treads water",
 "Two or more is what moves the clock" and "turns of runway" outright, since
-a positive phrase check cannot see a leftover. SO EVERY FIGURE IN THE TABLE
-ABOVE WAS MEASURED AGAINST ADVICE THE BOOK NO LONGER GIVES: the model's
-default player still follows it, and the corrected advice sits close to
-`defend only the last`, so the honest default is now that arm and the 3.89
-line is history. Re-running `peg` is the next thing the model owes.
+a positive phrase check cannot see a leftover. THE MODEL'S DEFAULT PLAYER
+FOLLOWS THE CORRECTED BOOK, and that is the rule and not a preference: the
+headline figure of a game is the game as its own rulebook teaches it, so the
+default moved because the BOOK moved. Re-defaulting to the better arm instead
+would have taken |off| from 3.94 to 2.81 without changing one card, which is
+clearing a check by tuning the player.
   AND THE BOOK'S ARITHMETIC WAS WRONG TWO PARAGRAPHS DOWN. "The first cycle
 is seven turns of runway and the last is four" confuses a cycle with the
 whole row: at Standard the first cycle is THREE turns, the last is one, and
@@ -552,9 +563,36 @@ STANDARD IS +6.0. That points at the Standard mix, 1/4/5/0, which
 not at any finale dial. Read the printed arm's -3.4 and -4.5 at the hard end
 as the advice and not the game.
 
-AND HALF THE GAME IS STILL CONSTRUCTION: 50.8% of games reach the finale at
-all, by rung 74.8 / 57.8 / 43.6 / 28.1. A finale dial moves at most half of
+AND HALF THE GAME IS STILL CONSTRUCTION: 50.2% of games reach the finale at
+all, by rung 74.1 / 53.9 / 44.0 / 27.2. A finale dial moves at most half of
 each figure.
+
+AND AN EMPTY PAYLOAD STACK IS A LOSS, NOT A WARNING - the structural finding,
+and the biggest thing the model has turned up. When the last payload card is
+discarded the row has ratcheted to its floor of 1 (it reaches 1 by the third
+advance whatever the rung started at), so the row is one card from filling on
+EVERY later turn and any turn not spent on the row advances a payload with
+nothing left to discard. A player with an empty stack therefore CANNOT ATTEMPT
+ANOTHER MISSION: every turn must be a threat turn or the game ends. So the
+real deadline is the THIRD advance and the fourth is a formality, which is
+what 15.02 threat turns a finale at Nobulous is - the model finishing games
+that were already over. The only outs are the two things that skip Advance,
+Drive Train's Momentum and the Hard Shoulder mission, which is a load neither
+was designed to carry.
+  AND THE MEASUREMENT AGREES WITH THE ARITHMETIC. How many flips the survival
+turn buys is INERT - 1, 2 and 3 read 72.5 / 53.6 / 39.2 / 17.9, 72.5 / 53.7 /
+38.6 / 17.7 and 72.5 / 53.6 / 38.9 / 18.3 - because if an empty stack still
+allowed progress, a second flip would buy a working turn and the dial would
+move. A zero that CONFIRMS a mechanism is rarer than one that hides a bug,
+and this one was predicted before it was run.
+
+AND THE ROW IS INERT AT THE TOP OF THE LADDER, under the corrected book as
+under the old: 0.00 threat turns a finale at Easy AND at Standard, and a
+payload that kills nobody at either. Five threat cards, the ratchet, the
+stack, the three Assembly effects that turn cards and two of the eight
+mission clauses are components those two rungs never use. The correction did
+not make the row matter there - it stopped the player wasting dice on
+something that never did.
 
 AND THE PROGRAM IS THE MISSION, not "about a third" of it. v2 says "dice pay
 roughly two thirds of a typical mission and a Program the other third";

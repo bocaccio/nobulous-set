@@ -150,7 +150,18 @@ EFFECTS = {
 # can move. Keep the two lists apart: a printed number that drifts is a
 # component bug, a policy number that drifts is a different player.
 ATT_COMMIT_MARGIN = 1.0   # successes of slack a commitment aims for
-ATT_THREAT_WANT = 2       # flips a threat turn aims to buy (1 treads water)
+# THE DEFAULT PLAYER FOLLOWS THE BOOK, and on 2026-12-27 the book moved. It
+# advised "two or more is what moves the clock" and the first version of this
+# file encoded that, measuring 3.89 mean |off| against 2.81 for a player who
+# ignored the advice. That was a finding about the ADVICE, so the SENTENCE
+# was corrected rather than the player, and these defaults now encode what
+# the corrected book teaches. "soon" with want 2 reproduces the old reading.
+#   THIS IS NOT A RE-DEFAULT TO FLATTER A FIGURE. The rule is that the
+# default player plays the game as its own rulebook teaches it; the default
+# moved because the book moved, the old reading is still an arm in `policy`
+# and in `peg`, and it is still named.
+ATT_THREAT_WANT = 3       # flips a threat turn buys when it means to GAIN
+ATT_SURVIVE_WANT = 1      # ...and when the empty stack means it must SURVIVE
 ATT_PROGRAM = "cheapest"  # which Program to spend: cheapest / strongest / none
 ATT_PROGRAMS = ("cheapest", "strongest", "none")
 ATT_EFFECTS = True        # fire the Assembly effects at all
@@ -158,15 +169,22 @@ ATT_CLAUSES = True        # apply the mission clauses at all
 ATT_POLICY = "read"       # read / always_mission / always_threat
 ATT_POLICIES = ("read", "always_mission", "always_threat")
 ATT_THREAT_FLOOR = 1      # buy time when this many cards are still Approaching
-ATT_THREAT_WHEN = "soon"  # soon = the rulebook's advice; last = only to survive
+# WHEN TO SPEND A TURN ON THE ROW. "last" is what rules/aos.html teaches
+# since 2026-12-27 - do not hold the row, spend the payload, and defend only
+# once the stack is empty, where running in place IS survival. "soon" is the
+# sidebar it replaced, which advised buying the row back whenever it was
+# about to fill; it is kept as an arm because every figure measured before
+# that day was measured through it.
+ATT_THREAT_WHEN = "last"
 ATT_THREAT_WHENS = ("soon", "last")
 ATT_POOL = None           # None = the printed 17; a number overrides it
 ATT_REC = None            # None = whatever construction left; a number overrides
 
-_DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=2,
+_DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=3,
+                 ATT_SURVIVE_WANT=1,
                  ATT_PROGRAM="cheapest", ATT_EFFECTS=True, ATT_CLAUSES=True,
                  ATT_POLICY="read", ATT_THREAT_FLOOR=1,
-                 ATT_THREAT_WHEN="soon", ATT_POOL=None,
+                 ATT_THREAT_WHEN="last", ATT_POOL=None,
                  ATT_REC=None, ATT_MISSIONS=dict(ATT_MISSIONS),
                  ATT_APPROACH=dict(ATT_APPROACH), ATT_FLIP_COST=3,
                  ATT_PAYLOAD=3, ATT_PROG_REG=3, ATT_PROG_OVER=2,
@@ -580,6 +598,22 @@ class Finale(object):
 
     # ------------------------------------------------------------- the turn
 
+    def threat_want(self):
+        """How many flips this threat turn is trying to buy.
+
+        SURVIVAL AND GAIN ARE DIFFERENT NUMBERS, which the first version of
+        this file missed: it asked for ATT_THREAT_WANT on every threat turn,
+        so on the turn that actually mattered it committed for two flips and
+        REFUSED TO DEFEND AT ALL when it could not afford six successes.
+        rules/aos.html is explicit that this is wrong - "once the stack is
+        empty, running in place becomes the whole game: on that turn one flip
+        is a turn you survive" - because a flip plus the Advance leaves the
+        row exactly where it was, which is all survival needs. Gaining time is
+        the other thing, and it takes three.
+        """
+        return (_d("ATT_SURVIVE_WANT") if self.payload <= 0
+                else _d("ATT_THREAT_WANT"))
+
     def want_threat(self):
         """Commit to the row this turn, or to the mission?
 
@@ -628,12 +662,11 @@ class Finale(object):
         # a game that is hard. AGENTS.md calls this shape "triage never
         # runs": a branch the player can never reach is a decision they do
         # not have.
-        return self.pool_power() >= _d("ATT_FLIP_COST") * max(
-            1, _d("ATT_THREAT_WANT"))
+        return self.pool_power() >= _d("ATT_FLIP_COST") * self.threat_want()
 
     def do_threat(self):
         """Commit to the row: every ATT_FLIP_COST successes turns one card."""
-        want = max(1, _d("ATT_THREAT_WANT"))
+        want = max(1, self.threat_want())
         got, _n = self.attempt(_d("ATT_FLIP_COST") * want, self.str_)
         self.flip_up(got // _d("ATT_FLIP_COST"))
         self.stat["threat_turns"] += 1
@@ -766,13 +799,21 @@ HEAD = ("%-24s %s  | %s | %5s %s"
 
 
 def by_peg(games=GAMES):
-    """The printed finale against the peg, with the two loss shares beside it."""
-    print("THE PRINTED ATTRITION FINALE against the peg %s, bar %.2f."
+    """The finale against the peg, with the two loss shares beside it.
+
+    BOTH READINGS OF THE BOOK, because the book changed on 2026-12-27 and
+    every figure measured before that day was measured through the sidebar it
+    retired. The second line is history and is labelled as history; it is
+    here so the 3.89 that got the sentence corrected stays reproducible.
+    """
+    print("THE ATTRITION FINALE against the peg %s, bar %.2f."
           % (" / ".join("%.1f" % p for p in PEG), BAR))
     print("Construction is aos.LEVELS, unchanged; %d games a technician a rung."
           % games)
     print(HEAD)
-    ladder("printed", games=games)
+    ladder("the book, corrected", games=games)
+    ladder("the retired sidebar", games=games, ATT_THREAT_WHEN="soon",
+           ATT_THREAT_WANT=2)
 
 
 def by_shape(games=GAMES):
@@ -804,14 +845,22 @@ def by_policy(games=500):
     """
     print("READING THE BOARD, %d games a technician a rung." % games)
     print(HEAD)
-    base, got = ladder("read the row (printed)", games=games)
+    base, got = ladder("the book, corrected", games=games)
     for pol in ("always_mission", "always_threat"):
         m, g = ladder(pol, games=games, ATT_POLICY=pol)
         print("%-24s %s"
               % ("  worth of reading",
                  " ".join("%+5.1f" % (a - b) for a, b in zip(got, g))))
-    ladder("defend only the last", games=games, ATT_THREAT_WHEN="last")
-    ladder("threat turns want 3", games=games, ATT_THREAT_WANT=3)
+    ladder("the retired sidebar", games=games, ATT_THREAT_WHEN="soon",
+           ATT_THREAT_WANT=2)
+    ladder("defend early, want 3", games=games, ATT_THREAT_WHEN="soon")
+    # SURVIVING IS NOT PROGRESSING, and this is the arm that asks whether the
+    # corrected sidebar's last clause is enough. One flip holds the row where
+    # it was, so with an empty stack a one-flip player must defend EVERY turn
+    # for ever and can never attempt a mission again. Two flips leave the row
+    # one card up, which buys a turn to work in.
+    for w in (2, 3):
+        ladder("survive with %d flips" % w, games=games, ATT_SURVIVE_WANT=w)
     for how in ("strongest", "none"):
         ladder("programs: %s" % how, games=games, ATT_PROGRAM=how)
     ladder("no Assembly effects", games=games, ATT_EFFECTS=False)
