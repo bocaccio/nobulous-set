@@ -1550,24 +1550,24 @@ three Time Slot rows - the shipped exam's own shape, where Morning,
 Afternoon and Evening say which exam is which - and Jon's report was "The
 TTS NAP finale doesn't work". His layout: "remove the time slot cards, in
 the leftmost slot of the top row put the adept card and place the three
-exam stacks in the next three slots". So `napMasterSlotX(k)` is
-`ASSIGN_X + (k + 1) * ASSIGN_PITCH`, slot 0 for the reference pair and 1
-to 3 for the stacks, and `napMasterBoxes()` clears what the exam clears.
-  THE EXAM KEEPS THAT COLUMN OUT AND SO DOES THIS ENDING, SINCE 2026-12-29.
-For one day it did not: nine cards across ONE row ran straight through the
-space the Time Slot cards head, because the row started at `ASSIGN_X`
-itself, so `napMasterBoxes()` was `napExamBoxes()` plus the three Time Slot
-spaces and `clearBoxes` swept them home - it has always handled their lock.
-Moving the row one space right took the collision away, Jon's word took the
-sweep, and the function is a forwarder now, KEPT rather than collapsed into
-`napExamBoxes`: what this finale clears is a decision of its own that
-agrees with the exam's, and collapsing the two would make the next change
-to either silently a change to both.
-  A LAYOUT INHERITED FROM THE PHASE NEXT DOOR IS NOT A LAYOUT, which is
-what the original one-stack-a-row deal was. But the thing that layout
-BORROWED and should have kept is the rule that the day stays on the felt -
-so a week's work ends with the finale reading the shipped exam's own way
-round, and the detour was the geometry's fault and not the rule's.
+exam stacks in the next three slots". So `napMasterBoxes()` is
+`napExamBoxes()` plus the three Time Slot spaces, which `clearBoxes`
+sweeps home - it has always handled their lock - and `napMasterSlotX(k)`
+is `ASSIGN_X + (k + 1) * ASSIGN_PITCH`, slot 0 for the reference pair and
+1 to 3 for the stacks.
+  THE EXAM KEEPS THAT COLUMN OUT AND THIS ENDING PUTS IT AWAY, and the two
+differ because the DEAL does: the exam puts one card in each of the three
+rows so every Time Slot card labels a paper, and this finale puts the
+reference card and all three stacks in ONE row, so Afternoon and Evening
+would head rows with nothing beside them. A layout inherited from the phase
+next door is not a layout - and neither is a rule inherited from it.
+  AND THAT SENTENCE IS JON'S CALL OF 2026-12-29, not a derivation. The
+sweep began as GEOMETRY: the row started at `ASSIGN_X` itself, so nine
+cards ran straight through the column, which is the 2026-12-28 report. When
+the row moved one space right the collision went and the sweep was left
+standing on a dead reason; asked which way it should fall, Jon said remove
+them. It is the same three boxes it always was, now resting on something
+that cannot expire.
   AND THE WHOLE ROW MOVED ONE SPACE RIGHT ON 2026-12-29, Jon's word, which
 is why that helper reads `k + 1`. It was `ASSIGN_X + k * ASSIGN_PITCH`, so
 the reference pair stood at `ASSIGN_X` ITSELF - the Time Slot column, which
@@ -1585,15 +1585,24 @@ the only thing that says whether there is anything under a card;
 was PROVED to reject the old maths rather than assumed to - it reads
 `['Adept Card 1']`, which is the card that was on felt. A coordinate
 assertion that derives from the code it checks is a tautology.
-  AND IT RETIRED THE SWEEP'S REASON, AND THEN THE SWEEP. Nothing of this
-finale reaches the Time Slot column once the row has moved, so the
+  AND IT RETIRED THE SWEEP'S REASON WITHOUT RETIRING THE SWEEP. Nothing of
+this finale reaches the Time Slot column once the row has moved, so the
 collision that put `napMasterBoxes` in was gone and what was left was a
-sweep standing on a dead reason. Asked, Jon kept the cards on the table the
-same day. A refusal or a rule with a reason attached needs re-reading when
-the reason dies - `moveN` is the same lesson from the other side, and the
-tell there was a comment explaining a refusal by a FINF card that had left
-the game. The assertion is flipped and was proved to reject a returning
-sweep.
+sweep standing on a dead reason. A refusal or a rule with a reason attached
+needs re-reading when the reason dies - `moveN` is the same lesson from the
+other side, and the tell there was a comment explaining a refusal by a FINF
+card that had left the game. Asked, Jon kept the sweep, so what the finale
+does is unchanged and only the reason under it moved.
+  AND IT WAS TAKEN OUT FOR ONE COMMIT ON A MISREAD, which is a lesson about
+the ASKING and not the rule. The two buttons offered were "Leave them
+swept" and "Keep them out", and in this repository's own vocabulary "out"
+means out of the box, ON THE TABLE - `napExamBoxes` says "THE TIME SLOT
+CARDS STAY OUT, 2026-11-30, Jon's call" and means exactly that. Jon meant
+out of the game. Both readings are live in English, the labels were
+therefore the same answer twice, and a whole commit was spent going the
+wrong way and coming back. WHEN A WORD IN THE PROJECT'S VOCABULARY HAS
+DRIFTED FROM ITS PLAIN ENGLISH SENSE, DO NOT PUT IT IN A BUTTON: name the
+cards and the box.
   AND NINE takeObject CALLS WENT IN ONE FRAME, which the layout does not
 explain and which is the other half of that report. They spawn
 asynchronously, `pump()` leaves 8 frames between steps, and the shipped

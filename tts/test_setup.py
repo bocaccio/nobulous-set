@@ -4194,21 +4194,24 @@ def master_adept_assertions():
     want("...and the button has gone, as every finale button does",
          finale_buttons(g.PANEL), [])
 
-    # THE TIME SLOT CARDS STAY, Jon's call of 2026-12-29, which is the
-    # shipped exam's own rule of 2026-11-30 applied to this ending: the day
-    # you studied in is on the felt while you sit the examination.
+    # THE TIME SLOT CARDS GO BACK IN THE BOX, which the shipped exam does
+    # NOT do on purpose - Jon's call of 2026-11-30 there, and his call of
+    # 2026-12-29 here, asked directly. The deal is what separates them: the
+    # exam puts one card in each of the three rows so every Time Slot card
+    # labels a paper, and this finale puts everything in ONE row, so
+    # Afternoon and Evening would head rows with nothing beside them.
     #
-    # THEY WERE SWEPT FOR ONE DAY AND THE REASON WAS GEOMETRY. The row
-    # started at ASSIGN_X, the Time Slot column itself, so nine cards ran
-    # straight over the three cards heading it - the 2026-12-28 report that
-    # the finale does not work. Moving the row one space right took the
-    # collision away and the sweep went with it; this assertion is the
-    # other side of that, and it is the one that fails if a sweep is ever
-    # put back for a collision that no longer exists.
-    want("the Time Slot cards stay on the table",
+    # IT WAS GEOMETRY FIRST. The row started at ASSIGN_X, the Time Slot
+    # column itself, so nine cards ran straight over the three cards
+    # heading it - the 2026-12-28 report that the finale does not work.
+    # Moving the row one space right took that collision away and left the
+    # sweep standing on a dead reason, and for one commit it was taken out
+    # on a misread of the answer. So this assertion guards the same three
+    # cards it always did and the reason underneath it is now the one that
+    # cannot expire.
+    want("the Time Slot cards go back in the box",
          sorted(o.name for o in w.table.values()
-                if o.name.startswith("Time Slot")),
-         ["Time Slot 1", "Time Slot 2", "Time Slot 3"])
+                if o.name.startswith("Time Slot")), [])
 
     # THREE STACKS OF THREE, side by side in the TOP row. Counting nine
     # cards cannot see nine in a heap, and a heap is what a deal that
