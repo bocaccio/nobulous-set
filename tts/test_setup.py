@@ -4195,10 +4195,15 @@ def master_adept_assertions():
          finale_buttons(g.PANEL), [])
 
     # THE TIME SLOT CARDS ARE GONE, which the shipped exam keeps out on
-    # purpose. This finale puts nine cards across ONE row, so the column
-    # those cards head is in the way - leaving them out while the stacks
-    # ran over them is what was reported on 2026-12-28 as the finale not
-    # working.
+    # purpose. Nine cards across ONE row ran straight over the column
+    # those cards head, and leaving them in while the stacks ran over
+    # them is what was reported on 2026-12-28 as the finale not working.
+    #
+    # THE COLLISION IS GONE AND THE SWEEP IS NOT, since the row moved one
+    # space right on 2026-12-29 and nothing of this finale reaches that
+    # column any more. So this is now a claim about what the table shows
+    # at the end of the apprenticeship, and the assertion is kept on that
+    # footing rather than because the geometry forces it.
     want("the Time Slot cards go back in the box",
          sorted(o.name for o in w.table.values()
                 if o.name.startswith("Time Slot")), [])
@@ -4217,12 +4222,12 @@ def master_adept_assertions():
          [3, 3, 3])
     # AND IN THE THREE SLOTS AFTER THE LEFTMOST, which is the layout
     # itself and not a consequence of it.
-    want("...in the top row's first three Assignment spaces",
+    want("...in the top row's last three Assignment spaces",
          sorted(cols), sorted(round(float(g.napMasterSlotX(k)), 2)
                               for k in (1, 2, 3)))
 
-    # AND THE REFERENCE PAIR HEADS THE ROW, in the space the Time Slot
-    # card just left.
+    # AND THE REFERENCE PAIR HEADS THE ROW, on the row's first Assignment
+    # space - not on the column the Time Slot card just left.
     ad = [o for o in w.table.values() if o.name.startswith("Adept Card")
           or o.name == "Master Adept"]
     want("the Master Adept reference heads the row",
@@ -4230,6 +4235,26 @@ def master_adept_assertions():
                     for o in ad)),
          [(round(float(g.napMasterSlotX(0)), 2),
            round(float(g.napRowZ(1)), 2))])
+
+    # AND EVERY ONE OF THE TEN IS ON A PAINTED SPACE, which is the claim
+    # the two assertions above cannot make: they read napMasterSlotX and
+    # agree with it whatever it returns. The mat prints a box for every
+    # snap point the NAP setup lays, so the snap list is what says
+    # whether there is anything under a card - and until 2026-12-29 the
+    # reference pair was dealt at ASSIGN_X, which has no snap, so it
+    # stood on bare felt beside a row whose fourth space was empty.
+    def snapped(x, z):
+        return any(abs(float(s[0]) - x) < 0.05 and abs(float(s[1]) - z) < 0.05
+                   for s in w.snaps)
+
+    want("every card of the finale lands on a painted space",
+         sorted(o.name for o in w.table.values()
+                if (o.name.startswith("Examination ")
+                    or o.name.startswith("Adept Card")
+                    or o.name == "Master Adept")
+                and not snapped(round(float(o.pos[0]), 2),
+                                round(float(o.pos[2]), 2))),
+         [])
 
     # ALL FOUR SUBJECTS AMONG THE NINE, which is a setup rule in the book
     # and a redeal loop in startMasterAdept. The subject of a card is its

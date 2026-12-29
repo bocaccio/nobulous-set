@@ -5253,11 +5253,27 @@ function napMasterBoxes()
   return out
 end
 
--- THE TOP ROW, SLOT BY SLOT. Slot 0 is where the Time Slot card was and
--- holds the Master Adept reference; slots 1 to 3 hold the three stacks.
--- The row's fourth Assignment space is left empty: there are three
--- formats and the row was built for four Assignments.
-function napMasterSlotX(k) return ASSIGN_X + k * ASSIGN_PITCH end
+-- THE TOP ROW, SLOT BY SLOT, AND THEY ARE THE PAINTED SPACES SINCE
+-- 2026-12-29. Slot 0 holds the Master Adept reference and slots 1 to 3
+-- the three stacks, and all four sit on Assignment spaces now: the row
+-- fills spaces 1 to 4 and the Time Slot column at ASSIGN_X is left
+-- empty. Four cards against four painted spaces is an exact fit.
+--
+-- IT HAD THE REFERENCE ON BARE FELT. The card was dealt at ASSIGN_X
+-- itself, the space the Time Slot card had just been swept out of -
+-- which is not an Assignment space. napSnaps makes no snap there, and
+-- the mat draws a box for every snap point NAP makes, so there was
+-- nothing under it: the head of the row sat BESIDE the row while the
+-- row's fourth painted space stood empty. A card arriving on unpainted
+-- felt is the complaint this table has had before, which is why the AoS
+-- threats and payload got spaces of their own on 2026-12-26.
+--
+-- AND THE TIME SLOT SWEEP IS NO LONGER FORCED BY THE GEOMETRY. It went
+-- in because nine cards across one row ran straight through that
+-- column; nothing of this finale reaches it now. napMasterBoxes still
+-- clears it, which is a choice about what the table shows at the end of
+-- the apprenticeship and no longer a collision.
+function napMasterSlotX(k) return ASSIGN_X + (k + 1) * ASSIGN_PITCH end
 
 function startMasterAdept()
   local exams, adept = nil, nil

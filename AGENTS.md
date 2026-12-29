@@ -1553,13 +1553,36 @@ the leftmost slot of the top row put the adept card and place the three
 exam stacks in the next three slots". So `napMasterBoxes()` is
 `napExamBoxes()` plus the three Time Slot spaces, which `clearBoxes`
 sweeps home - it has always handled their lock - and `napMasterSlotX(k)`
-is `ASSIGN_X + k * ASSIGN_PITCH`, slot 0 for the reference pair and 1 to 3
-for the stacks. The row's fourth Assignment space stays empty: three
-formats, a row built for four Assignments.
+is `ASSIGN_X + (k + 1) * ASSIGN_PITCH`, slot 0 for the reference pair and
+1 to 3 for the stacks.
   THE EXAM KEEPS THAT COLUMN OUT AND THIS ENDING CANNOT. Nine cards across
 ONE row run straight through the space the Time Slot cards head, so a
 sweep the shipped exam is right to skip is one this finale must do. A
 layout inherited from the phase next door is not a layout.
+  AND THE WHOLE ROW MOVED ONE SPACE RIGHT ON 2026-12-29, Jon's word, which
+is why that helper reads `k + 1`. It was `ASSIGN_X + k * ASSIGN_PITCH`, so
+the reference pair stood at `ASSIGN_X` ITSELF - the Time Slot column, which
+is NOT an Assignment space: `napSnaps` makes no snap there, the mat draws a
+box for every snap point NAP makes, and the head of the row therefore sat on
+bare felt BESIDE the row while the row's fourth painted space stood empty.
+Four cards against four painted spaces is an exact fit, and "the row was
+built for four Assignments" was the argument for the layout that did not
+use them. A card arriving on unpainted felt is what got reported about the
+AoS threat row three days earlier.
+  AND NOTHING COULD SEE IT, because both position assertions read
+`napMasterSlotX` and agree with it whatever it returns. The snap list is
+the only thing that says whether there is anything under a card;
+`test_setup.py` asserts every card of the finale lands on one now, and it
+was PROVED to reject the old maths rather than assumed to - it reads
+`['Adept Card 1']`, which is the card that was on felt. A coordinate
+assertion that derives from the code it checks is a tautology.
+  AND IT RETIRED THE SWEEP'S REASON WITHOUT RETIRING THE SWEEP. Nothing of
+this finale reaches the Time Slot column any more, so the collision that
+put `napMasterBoxes` in is gone; the sweep is kept as a claim about what
+the table shows at the end of the apprenticeship, and `test_setup.py` says
+so where it asserts it. A refusal or a rule with a reason attached needs
+re-reading when the reason dies - `moveN` is the same lesson, from the
+other side.
   AND NINE takeObject CALLS WENT IN ONE FRAME, which the layout does not
 explain and which is the other half of that report. They spawn
 asynchronously, `pump()` leaves 8 frames between steps, and the shipped
