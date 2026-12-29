@@ -283,23 +283,43 @@ of it; it fell out.
 
 ## Provisional knowledge and Targets
 
-- [PROPOSED] Everything in this section.
+- [PROPOSED] Everything in this section EXCEPT the success Targets.
+- [DECIDED, 2026-12-29] The success Targets are the format's: **Written 6,
+  Demonstration 7, Practical 8**. They were 2 / 3 / 4, and open questions 4
+  and 5 below were right about them - the restrictions are lifted verbatim
+  from cards whose Targets run 5 to 8, and against 2 / 3 / 4 a dice floor of
+  4 or 5 met or overshot the whole Target while a Yellow Crit worth 3 was
+  three quarters of a Practical. Jon read two of those off the printed cards
+  on 2026-12-29 and chose to move the Targets rather than rewrite twelve
+  clauses. 6 / 7 / 8 is the shipped Target of each format collapsed to one
+  number, so seven of the twelve now ask exactly what their original asked
+  and the rest are within 1; a nine-card draw totals 63 against the shipped
+  draw's ~62. THE PRICE IS THE BUDGET BELOW: 27 successes against 27
+  knowledge was the premise of the cut, and the success side is 63 now while
+  the knowledge side is untouched. Neither figure is measured.
+- [DECIDED, 2026-12-29] Council Recognition Drill asks for a **Blue** die,
+  not a Purple one. Its dot is blue and it was the one card of the twelve
+  whose contribution clause named a colour its own dot does not. The shipped
+  original prints that mismatch too, so this is a deliberate divergence from
+  it; the dot cannot move, because `_assert_shipped()` holds it against the
+  model, and this file already states for Unexpected Policy Debate that a
+  clause follows the card's own dot.
 
 The balance targets are 27 total successes and 27 total knowledge. The flat
 split hits both exactly - 9 x 3 successes, and 3x4 + 3x3 + 3x2 knowledge -
 so **any per-card variation is a zero-sum trade within its format.** That
 constraint is worth knowing before twelve numbers are assigned.
 
-Put the variation on **knowledge** and leave successes flat at 2 / 3 / 4.
+Put the variation on **knowledge** and leave successes flat per format.
 The success side already carries per-card texture through the restrictions;
 knowledge has none. Harsher clause, less knowledge, so a card is not charged
 twice:
 
 | format | successes | Anatomy | Theory | Engineering | Procedure | sum |
 |---|---:|---:|---:|---:|---:|---:|
-| Written | 2 | 4 | 4 | 5 | 3 | 16 |
-| Demonstration | 3 | 2 | 4 | 3 | 3 | 12 |
-| Practical | 4 | 3 | 1 | 2 | 2 | 8 |
+| Written | 6 | 4 | 4 | 5 | 3 | 16 |
+| Demonstration | 7 | 2 | 4 | 3 | 3 | 12 |
+| Practical | 8 | 3 | 1 | 2 | 2 | 8 |
 
 Reasons, so the numbers can be argued with rather than copied: Engineering's
 Written is a bonus clause and its Target is the lowest in the set, so it
@@ -347,13 +367,16 @@ impossible one is whether the apprenticeship happened to bank a Health.
 3. **Whether +0 leaves a decision in the finale at all.** See above. The
    single most important open question, because every other number here is
    tuned around +0.
-4. **The success Targets.** 2 / 3 / 4 is a guess at a nine-examination
-   budget. The shipped twelve total 83 across all twelve and about 62 across
-   a nine-card draw, so these are a large cut, and the restrictions were
-   priced against the old Targets.
-5. **What the restrictions cost at the new Targets.** All twelve are
-   modelled and calibrated against Targets of 5 to 8. A `no_red` clause
-   against a Target of 2 is a different card from the same clause against 6.
+4. ~~**The success Targets.**~~ CLOSED 2026-12-29 by putting them back:
+   6 / 7 / 8, a nine-card draw of 63 against the shipped draw's ~62. The
+   2 / 3 / 4 cut was the thing this question warned about, and it was read
+   off the printed cards before any model existed to measure it.
+5. ~~**What the restrictions cost at the new Targets.**~~ CLOSED by the
+   same change, and closed by REMOVING the new Targets rather than by
+   pricing the clauses at them. What is still open is the opposite
+   question: whether the Targets are now so close to the shipped ones that
+   nine examinations is three times too much work for an 8-to-12-roll
+   clock. That is question 6's territory and wants the model.
 6. **Whether the dice ever bind.** With knowledge covering the bill at every
    rung and no exam failure, it is not yet clear what the player is short
    of. The exhaust gradient is the only pressure, and at Easy it is zero.

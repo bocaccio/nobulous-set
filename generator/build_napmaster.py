@@ -93,7 +93,34 @@ RUNGS = [
 # successes asked by each format. Knowledge varies per card; successes do
 # not, because the success side already carries texture through the
 # restrictions and the knowledge side carried none.
-FORMAT_SUCCESSES = {'Written': 2, 'Demonstration': 3, 'Practical': 4}
+#
+# 6 / 7 / 8 SINCE 2026-12-29, AND IT WAS 2 / 3 / 4. The restriction column
+# is LIFTED VERBATIM from the shipped Final Exam, whose Targets run 5 to 8,
+# and against 2 / 3 / 4 the clauses stopped meaning what they were written
+# to mean: "commit at least 4 dice" against a Target of 4 IS the Target,
+# "at least 5 dice" against 4 overshoots it, "at least 3 different colors"
+# against a Written 2 asks more dice than the card asks successes, and one
+# Yellow Crit worth 3 was three quarters of a Practical from a single die
+# at one chance in six. Jon read two of those off the printed cards and
+# called them off; the design document's own open questions 4 and 5 had
+# said the same thing in advance - "these are a large cut, and the
+# restrictions were priced against the old Targets".
+#
+# SO THE TARGETS MOVED AND THE CLAUSES DID NOT. Jon's call of 2026-12-29,
+# asked which side should give. These three numbers are the shipped
+# Targets by format - Written 6/6/5/7, Demonstration 7/7/7/8, Practical
+# 7/8/7/8 - collapsed to one number each, so seven of the twelve cards now
+# ask exactly what their shipped original asked and the other five are
+# within 1. The nine-card draw totals 63 successes against the shipped
+# draw's ~62.
+#
+# WHAT IT COSTS is the design's own "27 successes and 27 knowledge" budget,
+# which was the premise of the cut: the success side is 63 now and the
+# knowledge side is untouched, so the two are no longer the same size.
+# Nothing models this finale, so neither figure was measured; the argument
+# for 63 is that the clauses were priced there and the argument for 27 was
+# that nine examinations is three times three.
+FORMAT_SUCCESSES = {'Written': 6, 'Demonstration': 7, 'Practical': 8}
 
 # ------------------------------------------------------------------ cards
 #
@@ -111,6 +138,18 @@ FORMAT_SUCCESSES = {'Written': 2, 'Demonstration': 3, 'Practical': 4}
 # its Demonstration had nothing to demonstrate. Unexpected Policy Debate
 # gains "At least 1 Purple die must contribute", following the card's OWN
 # printed dot rather than a placeholder colour.
+#
+# AND ONE CARD'S CLAUSE FOLLOWS ITS DOT, 2026-12-29. Council Recognition
+# Drill printed a BLUE dot and asked for a Purple die, which is the one
+# card of the twelve whose contribution clause named a colour its own dot
+# does not - Jon read it straight off the card. The shipped original
+# prints the same mismatch (`nap.py`: Engineering, "B", 7, need purple),
+# so this is a divergence from it and not a correction of a typo: the dot
+# cannot move, because _assert_shipped() holds it against the model, and
+# the rule this file already states for Unexpected Policy Debate one
+# paragraph up is that a clause follows the card's own dot. Blue is also
+# the harder ask - a blue die hits on four faces of six against purple's
+# five - so the card did not get easier for being made consistent.
 ANA, ENG, PRO, THE = 'Anatomy', 'Engineering', 'Procedure', 'Theory'
 EXAMS = [
  ("Cranial Integrity Inspection", ANA, 'B', 'Written', 4,
@@ -138,7 +177,7 @@ EXAMS = [
   "Commit at least 4 dice. One Yellow Crit counts as 3 successes.",
   "The rules change halfway through. So does the examiner."),
  ("Council Recognition Drill", ENG, 'B', 'Demonstration', 3,
-  "Red cannot be committed. At least 1 Purple die must contribute.",
+  "Red cannot be committed. At least 1 Blue die must contribute.",
   "Match every face to a name. Some of the faces have been replaced."),
  ("Procedural Knowledge Review", PRO, 'Y', 'Written', 3,
   "Red cannot be committed; use at least 3 different colors.",
@@ -538,6 +577,16 @@ def _book_check():
         ('quarter turn', 'the gesture that runs the clock'),
         ('double-sided <b>Master Adept</b> cards, one side per difficulty',
          'what the Master Adept card is'),
+        # AND THE THREE SUCCESS TARGETS, which the book did not state at
+        # all until 2026-12-29 - so when they moved from 2 / 3 / 4 to
+        # 6 / 7 / 8 there was nothing for this function to disagree with.
+        # A number printed on twelve cards and nowhere in the book is a
+        # number a player cannot check and a check cannot hold.
+        ('a Written asks <b>%d</b> successes, a Demonstration <b>%d</b> and '
+         'a Practical <b>%d</b>' % (FORMAT_SUCCESSES['Written'],
+                                    FORMAT_SUCCESSES['Demonstration'],
+                                    FORMAT_SUCCESSES['Practical']),
+         'what each format asks'),
     ]
     for phrase, what in says:
         if re.sub(r'\s+', ' ', phrase) not in flat:

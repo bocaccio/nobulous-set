@@ -1390,6 +1390,42 @@ check asks - did this card's words reach ITS OWN PAGE - is unaffected,
 because an overflowed face is still missing from its page however it is
 spaced.
 
+AND A CLAUSE CARRIES THE TARGET IT WAS WRITTEN FOR, 2026-12-29. The twelve
+examinations keep the shipped Final Exam's restrictions VERBATIM, and the kit
+printed them against format Targets of 2 / 3 / 4 where the shipped cards run
+5 to 8. Every clause holding a NUMBER therefore stopped meaning what it says:
+"commit at least 4 dice" against a Practical 4 IS the Target, "at least 5
+dice" overshoots it, "at least 3 different colors" against a Written 2 asks
+more dice than the card asks successes, and one Yellow Crit worth 3 was three
+quarters of an exam from a single die at one chance in six. Jon read two of
+those straight off the printed cards; `rules/NAP_FINALE_MASTER_ADEPT.md`'s own
+open questions 4 and 5 had said the same thing in advance and nobody acted on
+them. A COPIED CLAUSE IS A MEASUREMENT IN DISGUISE: it was priced somewhere,
+and the price does not come with it.
+  SO THE TARGETS WENT BACK, Jon's call, asked which side should give:
+`FORMAT_SUCCESSES` is 6 / 7 / 8, the shipped Target of each format collapsed
+to one number, so seven of the twelve now ask exactly what their original
+asked and the rest are within 1 - a nine-card draw of 63 successes against
+the shipped draw's ~62. The clauses are untouched. THE PRICE IS THE DESIGN'S
+OWN BUDGET, "27 successes and 27 knowledge", which was the premise of the
+cut: the success side is 63 now and the knowledge side is untouched, so the
+two are no longer the same size, and nothing models either.
+  AND THE BOOK DID NOT STATE THOSE NUMBERS AT ALL, which is why they could
+move from 2 / 3 / 4 with every check green: a number printed on twelve cards
+and nowhere in the rulebook is a number a player cannot check and
+`_book_check` cannot hold. One sentence in `rules/nap_finale_master.html`
+now says what each format asks, derived from `FORMAT_SUCCESSES`, and it was
+proved to reject each of the three numbers drifting and the sentence going.
+  AND ONE CLAUSE FOLLOWS ITS DOT NOW. Council Recognition Drill printed a
+BLUE dot and asked for a Purple die - the one card of the twelve whose
+contribution clause named a colour its own dot does not, which Jon also read
+off the card. It asks for Blue. The SHIPPED original prints the same
+mismatch, so this is a deliberate divergence from it rather than a typo
+fixed: the dot cannot move, `_assert_shipped()` holding it against
+`simulation/nap.py`, and the rule the generator already states for
+Unexpected Policy Debate is that a clause follows the card's own dot. Blue
+is also the harder ask, hitting on four faces of six against purple's five.
+
 AND A DECK CUT TO ONE CARD IS A CORPSE, 2026-12-29. `startMasterAdept`
 took the rung's card out of the two-card deck and then called
 `putHome(adept)` on the handle - and TTS destroys a deck the moment a take
