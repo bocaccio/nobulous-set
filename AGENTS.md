@@ -1281,12 +1281,36 @@ PRINTED SLOT AND CARRIES THE CLASS'S LOWEST TARGET, THE OTHER TWO ASCENDING.
 That gives one back multiset a class, caps the Overheated Target at 5 where a
 6 would otherwise print, and costs 3 cards over the 21-card floor.
 
-AND NAP HAS TWO ENDINGS SINCE 2026-12-28. The shipped Final Exam is still
-the calibrated one - `nap.LEVELS` and the 64.7/50.2/41.2/21.3 ladder were
-measured through it, `simulation/nap.py` models it, `rules/nap.html`
-describes it, and the finale button deals it by DEFAULT. Beside it is the
-MASTER ADEPT, a draft ending built as a parallel kit that touches no
-shipped deck, rule, mix or model:
+AND NAP'S ENDING IS THE MASTER ADEPT SINCE 2026-12-28, which is the AoS
+move of the day before. It shipped that morning as the SECOND of two,
+behind an `Ending` toggle with the shipped Final Exam armed by default;
+Jon pressed the finale button, got the Final Exam and reported the finale
+as broken. IT WAS NOT. The table's own saved state said so - `ending`
+"Final Exam", `napm` false, `finale` true - and the deal code, the decks
+and the book were all correct. `FINALE.NAP` points at
+`startMasterAdept` now, the toggle is gone with `STATE.ending` and
+`STATE.napm`, and the corner follows `STATE.finale`.
+  `startExam` IS REACHED BY NOTHING AND IS KEPT, exactly as
+`startAdvanced` is. It is the ending `rules/nap.html` describes, the one
+`simulation/nap.py` models, and the one `nap.LEVELS` and the
+64.7/50.2/41.2/21.3 ladder were measured through - so it is the only NAP
+finale any figure here is about. `test_setup.py` calls it directly for
+that reason, and everything that block asserts is a rule nothing else
+covers: the sweep that spares the Completed Credits pile, the face-down
+deal, and the Time Slot cards it keeps out.
+  AND THE PRICE IS THE ONE AoS PAID FOR THREE WEEKS: the table no longer
+plays what the shipped NAP rulebook describes. That gap is open
+DELIBERATELY, and it is not the AoS situation in reverse - `aos.html` had
+gone stale and `nap.html` has NOT. The Master Adept is a draft with 7
+[PROPOSED] items and nothing modelling it, so rewriting the book around it
+would throw the ladder away without putting one back. THE OPEN QUESTION IS
+WHICH WAY THAT CLOSES: model the Master Adept and rewrite `nap.html`, or
+put the Final Exam back on the button. Until one of them happens, a second
+book in the NAP box is the shape AGENTS.md itself calls wrong for THE
+ending, and it is carried knowingly.
+
+WHAT THE MASTER ADEPT IS, as a parallel kit that touches no shipped deck,
+rule, mix or model:
 
   - `generator/build_napmaster.py` -> `NAPM_Examinations` (12) and
     `NAPM_MasterAdept` (2), both landscape, plus `out/NAPM_Kit_PnP.pdf`.
@@ -1297,9 +1321,40 @@ shipped deck, rule, mix or model:
     the FIFTH Custom_PDF, in the NAP box under the key `NAPM`.
   - `rules/NAP_FINALE_MASTER_ADEPT.md` is the design, 21 [DECIDED] and 7
     [PROPOSED]. `simulation/napm.py` DOES NOT EXIST.
-  - On the panel: an `Ending  <name>` toggle on the LAST row, NAP only,
-    and `btnFinale` dispatches on it. Not a second finale button - that
-    row holds exactly one, which is Jon's 2026-12-27 report.
+  - On the panel: `Start the Master Adept`, the one button on the finale
+    row. An `Ending  <name>` toggle sat on the LAST row for one day and
+    is the lesson below.
+
+AND A CHOICE ON ANOTHER ROW IS A CHOICE NOBODY MAKES. The toggle was put
+on the Pack-up row rather than beside the finale button, because that row
+holds exactly one control and a second had been reported once already -
+"There are two finale buttons", 2026-12-27. Both halves of that placement
+were wrong:
+
+  - IT WAS THREE ROWS FROM THE THING IT GOVERNED, next to Pack up, while
+    every other cycling dial on this panel - `Difficulty`, `NRJ Tier`,
+    `Apprentice` - sits in the middle block. A dial filed with the
+    furniture does not read as a dial.
+  - AND THE BUTTON WENT ON LYING. `FINALE[g][1]` is a fixed string, so
+    the button read `Start the Final Exam` whatever the toggle said. Even
+    a player who found the control got no confirmation from the one
+    place they were about to press.
+
+SO THE REPORT WAS "still wrong" WITH NOTHING WRONG IN ANY OWNER. That is
+the fourth time this project has shipped a component every check agreed
+about and no player could reach - no button, then no rulebook, then a
+rulebook the script had no name for, now a control nobody would find. The
+three before it were things that were ABSENT; this one was PRESENT and
+unreadable, which is worse, because there is nothing missing to notice.
+WHEN A CONTROL CHOOSES WHAT ANOTHER CONTROL WILL DO, THE SECOND ONE SAYS
+SO IN ITS LABEL - or there is no choice to make.
+
+AND NOTHING IN THE REPOSITORY COULD HAVE CAUGHT IT. `test_setup.py`
+asserted the toggle existed, that it was NAP's alone, that it cycled both
+ways, that its label fit its bubble, and that each setting dealt the right
+ending. Every one passed. A panel harness can check that a control is
+there and that it works; it cannot check that the row it sits on is the
+row a player looks at. THE TABLE IS STILL THE ONLY TEST OF AN AFFORDANCE.
 
 AND THE DEAL IS ONE ROW, NOT ONE STACK A ROW, since the day after it
 shipped. It dealt a stack into the first Assignment space of each of the
@@ -1328,6 +1383,13 @@ the only thing that licenses it. AoS's attrition book went because the
 ending was the real one and `aos.html` was the stale one; `nap.html` is
 NOT stale. A second book is the right shape for a DRAFT ending beside a
 shipped one and the wrong shape for THE ending.
+  AND SINCE 2026-12-28 IT IS BOTH AT ONCE, which is the uncomfortable
+part. The Master Adept is the only ending the button deals, so by that
+sentence's own test it should be a chapter of `nap.html` - and `nap.html`
+is still the calibrated game, so by the other half it should not. The
+licence above has run out and nothing has replaced it. Read the paragraph
+at the head of this section for which way it can close; do not resolve it
+by editing this sentence.
 
 NOTHING MODELS THE MASTER ADEPT. Every NAP figure in this repository is
 the Final Exam's. The design's own numbers are arithmetic from its rules,

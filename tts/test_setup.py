@@ -3343,7 +3343,12 @@ def finale_assertions():
     Splices, and AoS still reveals a Limitation per Program. So every
     case below checks a keeper as well as a leaver.
     """
-    FIN = {"NAP": ("Start the Final Exam", "setupNAP"),
+    # NAP'S IS THE MASTER ADEPT SINCE 2026-12-28. It was the Final
+    # Exam, behind a toggle, for one day; Jon dropped the choice after
+    # pressing the button and getting the ending he had not asked for.
+    # startExam is kept and reached by nothing, like AoS's
+    # startAdvanced, and master_adept_assertions calls it directly.
+    FIN = {"NAP": ("Start the Master Adept", "setupNAP"),
            "BAT": ("Start the Tyrant Battle", "setupBAT"),
            "AoS": ("Start the Finale", "setupAoS")}
 
@@ -3384,7 +3389,8 @@ def finale_assertions():
         # alone. READ FROM AOS_OFFER, because it was a literal 6 until
         # 2026-12-15 and the offer is the one thing about AoS setup that
         # has moved twice.
-        dealt = {"NAP": ("Final Exams", 3), "BAT": ("Tyrant Attacks", 7),
+        dealt = {"NAP": ("Master Adept Examinations", 9),
+                 "BAT": ("Tyrant Attacks", 7),
                  "AoS": ("Assemblies", int(g.AOS_OFFER))}[game]
         want("%s: the finale deals %d %s" % (game, dealt[1], dealt[0]),
              out(w, dealt[0]), dealt[1])
@@ -3445,7 +3451,14 @@ def finale_assertions():
                  # the button swapped the corner to "AoS Attrition Rules".
                  # It is a chapter of rules/aos.html now, like BAT's and
                  # NAP's, so all three keep the book they set up with.
-                 {"NAP": ["NAP Rules", "Credit Record",
+                 # AND NAP'S MOVES, 2026-12-28: the Master Adept is a
+                 # DRAFT ending beside a calibrated one, so it keeps a
+                 # book of its own in the NAP box and the finale swaps
+                 # the corner to it. That is the shape AoS retired - and
+                 # it is right here and was wrong there, because
+                 # rules/aos.html had gone stale and rules/nap.html has
+                 # not: it still describes the game nap.LEVELS measures.
+                 {"NAP": ["Master Adept Rules", "Credit Record",
                           "Banked Opportunities"],
                   "BAT": ["BAT Rules", "Health Readout"],
                   "AoS": ["AoS Rules"]}[game])))
@@ -3483,7 +3496,15 @@ def finale_assertions():
     coupon = take_from(w, g, "Assignment",
                        float(g.PILE_X),
                        float(g.NAP_ROW_Z) - 2 * float(g.NAP_GAP))
-    g.btnFinale()
+    # CALLED DIRECTLY SINCE 2026-12-28, because no button reaches it any
+    # more: NAP's finale button is the Master Adept. startExam is kept
+    # for the reason startAdvanced is - it is the ending rules/nap.html
+    # describes and simulation/nap.py models, so it is the only NAP
+    # finale any figure in this repository is about - and everything
+    # below is why keeping it untested would be keeping a corpse: the
+    # sweep, the face-down deal and the Time Slots that stay out are
+    # rules nothing else in this file asserts.
+    g.startExam()
     drain(w)
     want("the Completed Credits pile survives the exam",
          done is not None and done.guid in w.table, True)
@@ -3827,7 +3848,7 @@ def draft_finale_assertions():
     g.refreshPanel()
     want("a bare table offers no finale", shipped(g.PANEL), [])
     for game, setup, label in (("BAT", "setupBAT", "Start the Tyrant Battle"),
-                               ("NAP", "setupNAP", "Start the Final Exam")):
+                               ("NAP", "setupNAP", "Start the Master Adept")):
         w, g = start("Standard", 0, Panel())
         getattr(g, setup)()
         drain(w)
@@ -4025,22 +4046,22 @@ def draft_finale_assertions():
 
 
 def master_adept_assertions():
-    """NAP's SECOND ending: the Master Adept draft finale.
+    """NAP's ONE ending since 2026-12-28: the Master Adept.
 
-    WHAT THIS BLOCK IS REALLY FOR IS REACHABILITY, for the third time.
+    WHAT THIS BLOCK IS REALLY FOR IS REACHABILITY, for the fourth time.
     The AoS kit shipped with no button, then with no rulebook, then with
-    a rulebook the script had no name for, and each time every registry
-    agreed and a player could not get at the thing. So the first claims
-    here are that the control exists, that it is NAP's alone, and that
-    pressing the finale button after it actually deals a different
-    ending - not that the cards are in the box.
+    a rulebook the script had no name for; the Master Adept shipped
+    behind a toggle nobody found. Each time every registry agreed and a
+    player could not get at the thing. So the first claims here are
+    about the BUTTON - that it exists, that it names this ending, and
+    that pressing it deals it - and not that the cards are in the box.
 
-    AND THE CONTROL IS A TOGGLE, NOT A SECOND BUTTON. AoS carried two
-    finale buttons for three days and Jon's report was "There are two
-    finale buttons". NAP genuinely has two endings, so the choice had to
-    go somewhere; it is on the last panel row, and the assertion that
-    the finale row still holds exactly one button is in
-    draft_finale_assertions above.
+    AND THE TOGGLE IS GONE, which is most of what this block now
+    guards. For one day the finale button read `Start the Final Exam`
+    whatever an `Ending` control on the Pack-up row was set to, so the
+    panel both hid the choice and lied about it. `no_ending_toggle`
+    below fails if any such control comes back without the label
+    following it.
     """
     def on_table(w, deckname, cardname):
         n = 0
@@ -4051,57 +4072,45 @@ def master_adept_assertions():
                 n += 1
         return n
 
-    def toggles(pan):
-        return [b["label"] for b in pan.buttons if b["fn"] == "btnEnding"]
+    def finale_buttons(pan):
+        return [b["label"] for b in pan.buttons if b["fn"] == "btnFinale"]
 
-    # NO ENDING TOGGLE WITHOUT A NAP GAME, and none for anybody else.
+    def no_ending_toggle(pan):
+        return [b["label"] for b in pan.buttons
+                if b["fn"] not in ("btnFinale",) and "Ending" in b["label"]]
+
+    # THE BUTTON NAMES THE ENDING IT WILL DEAL. One button on that row,
+    # as every game has had since AoS's two were reported, and its words
+    # are the ones a player needs: this is the control that was missing.
     w, g = start("Standard", 0, Panel())
-    g.refreshPanel()
-    want("a bare table offers no ending toggle", toggles(g.PANEL), [])
-    for setup in ("setupBAT", "setupAoS"):
+    g.setupNAP()
+    drain(w)
+    want("NAP's finale button names the Master Adept",
+         finale_buttons(g.PANEL), ["Start the Master Adept"])
+    want("...and it is the only button on that row",
+         len(finale_buttons(g.PANEL)), 1)
+    want("...and no ending toggle came back", no_ending_toggle(g.PANEL), [])
+    want("...and nothing overlaps it", g.PANEL.overlaps(), [])
+    want("...and its label fits its button", g.PANEL.overflowing(), [])
+
+    # AND THE OTHER GAMES STILL NAME THEIRS.
+    for setup, label in (("setupBAT", "Start the Tyrant Battle"),
+                         ("setupAoS", "Start the Finale")):
         w, g = start("Standard", 0, Panel())
         getattr(g, setup)()
         drain(w)
-        want("%s offers no ending toggle -- it is NAP's" % setup,
-             toggles(g.PANEL), [])
+        want("%s still names its own ending" % setup,
+             len(finale_buttons(g.PANEL)), 1)
 
-    w, g = start("Standard", 0, Panel())
-    g.setupNAP()
-    drain(w)
-    want("NAP offers the ending toggle, shipped ending first",
-         toggles(g.PANEL), ["Ending  Final Exam"])
-    want("...and nothing overlaps it", g.PANEL.overlaps(), [])
-    want("...and its label fits its button", g.PANEL.overflowing(), [])
-    g.btnEnding()
-    want("...and it toggles to the draft ending",
-         toggles(g.PANEL), ["Ending  Master Adept"])
-    want("...whose label also fits", g.PANEL.overflowing(), [])
-    g.btnEnding()
-    want("...and back again", toggles(g.PANEL), ["Ending  Final Exam"])
-
-    # THE DEFAULT STILL DEALS THE CALIBRATED ENDING. This is the
-    # assertion that fails if the toggle is ever defaulted the other way,
-    # which would quietly make the draft the game NAP plays.
+    # PRESSING IT DEALS THE MASTER ADEPT, with no toggle touched first.
+    # That is the whole of the 2026-12-28 report: the deal was right and
+    # the button had never been armed.
     w, g = start("Standard", 0, Panel())
     g.setupNAP()
     drain(w)
     g.btnFinale()
     drain(w)
-    want("untouched, the finale button still deals the Final Exam",
-         on_table(w, "Final Exams", "Final Exam") > 0, True)
-    want("...and no Master Adept Examination is out",
-         on_table(w, "Master Adept Examinations", "Examination"), 0)
-    want("...and the corner still wants the shipped NAP book",
-         g.rulesWanted(), "NAP")
-
-    # AND THE TOGGLE DEALS THE OTHER ONE.
-    w, g = start("Standard", 0, Panel())
-    g.setupNAP()
-    drain(w)
-    g.btnEnding()
-    g.btnFinale()
-    drain(w)
-    want("toggled, it deals nine Master Adept Examinations",
+    want("the finale button deals nine Master Adept Examinations",
          on_table(w, "Master Adept Examinations", "Examination"), 9)
     want("...and the two reference cards",
          on_table(w, "Master Adept Reference", "Adept Card"), 2)
@@ -4109,9 +4118,12 @@ def master_adept_assertions():
     # cannot prove: a finale that dealt both would read as nine too.
     want("...and leaves the shipped Final Exams in the bag",
          on_table(w, "Final Exams", "Final Exam"), 0)
-    want("...and the corner wants the draft book", g.rulesWanted(), "NAPM")
+    want("...and the corner wants the Master Adept book",
+         g.rulesWanted(), "NAPM")
     want("...which is a real book in the mod",
          "Master Adept Rules" in list(g.RULES_NICK.values()), True)
+    want("...and the button has gone, as every finale button does",
+         finale_buttons(g.PANEL), [])
 
     # THE TIME SLOT CARDS ARE GONE, which the shipped exam keeps out on
     # purpose. This finale puts nine cards across ONE row, so the column
@@ -4158,20 +4170,37 @@ def master_adept_assertions():
     want("...covering all four subjects", sorted(subj),
          ["Anatomy", "Engineering", "Procedure", "Theory"])
 
-    # AND A FRESH SETUP PUTS THE SHIPPED BOOK BACK. napm is cleared
-    # beside finale in every setup; without that, a new NAP game would
-    # keep the draft rules in the corner, because refreshPanel reloads
-    # from rulesWanted() on every call.
+    # AND A FRESH SETUP PUTS THE SHIPPED BOOK BACK. The corner follows
+    # STATE.finale now rather than a flag of its own, and every setup
+    # clears that - without it a new NAP game would keep the Master
+    # Adept rules up, because refreshPanel reloads from rulesWanted() on
+    # every call.
     g.setupNAP()
     drain(w)
     want("a fresh NAP game wants the shipped book again",
          g.rulesWanted(), "NAP")
-    # AND THE CHOICE ITSELF SURVIVES, which is the opposite of napm and
-    # deliberate: `ending` is a preference like `difficulty`, so a player
-    # who set up a second game still has the ending they picked. Only the
-    # flag saying the draft was STARTED is cleared.
-    want("...while the ending you chose is still chosen",
-         toggles(g.PANEL), ["Ending  Master Adept"])
+    want("...and offers the finale button again",
+         finale_buttons(g.PANEL), ["Start the Master Adept"])
+
+    # AND startExam IS KEPT THOUGH NO BUTTON REACHES IT, exactly as
+    # startAdvanced is for AoS. It is the ending rules/nap.html
+    # describes and simulation/nap.py models, so it is the only NAP
+    # finale any figure in this repository is about; an unreachable
+    # function with no test is one nobody can bring back. Called
+    # DIRECTLY here for that reason - there is no longer a path to it
+    # through btnFinale.
+    w, g = start("Standard", 0, Panel())
+    g.setupNAP()
+    drain(w)
+    g.startExam()
+    drain(w)
+    want("startExam still deals the shipped Final Exams",
+         on_table(w, "Final Exams", "Final Exam") > 0, True)
+    want("...and no Master Adept Examination with it",
+         on_table(w, "Master Adept Examinations", "Examination"), 0)
+    want("...and it still keeps the Time Slot cards out",
+         len([o for o in w.table.values()
+              if o.name.startswith("Time Slot")]) > 0, True)
 
 
 def save_state_assertions():
@@ -4230,16 +4259,20 @@ def save_state_assertions():
         k += 1
     want("the STATE literal still has the fields this asserts",
          sorted(keys),
-         # `draft` was here until 2026-12-27: which ENDING had been
-         # started, saved because AoS's finale had a rulebook of its own
-         # and refreshPanel reloads the corner on every call. AoS has one
-         # book again - and NAP HAS TWO SINCE 2026-12-28, so the same
-         # problem came back under two names: `ending` is which NAP finale
-         # the button will deal, and `napm` is whether the draft one was
-         # started. Both default to a value and not to nil, which is what
-         # this assertion is really guarding.
-         ["backdoors", "chip", "credits", "dial", "difficulty", "ending",
-          "finale", "game", "napm", "pick", "rules", "session", "splices",
+         # THIS LIST HAS BEEN THREE LENGTHS IN THREE DAYS, and the
+         # reason is always a second ending. `draft` was here until
+         # 2026-12-27 - which AoS ending had been started, saved because
+         # that finale had a rulebook of its own and refreshPanel reloads
+         # the corner on every call. `ending` and `napm` were here for
+         # 2026-12-28 alone, when NAP had two endings and a toggle to
+         # pick between them. Each game has ONE ending again, so the
+         # corner follows STATE.finale and nothing else is needed. What
+         # this assertion is really guarding is that every field in the
+         # literal defaults to a VALUE and not to nil - a nil default is
+         # a key that does not exist, so restoreState's pairs(STATE) loop
+         # would never yield it.
+         ["backdoors", "chip", "credits", "dial", "difficulty",
+          "finale", "game", "pick", "rules", "session", "splices",
           "tier"])
 
     # A WHOLE GAME, MID-PLAY. Every scalar moved off its default and off
@@ -4254,13 +4287,12 @@ def save_state_assertions():
     # with the attrition cards on the felt. AoS has one book now. `finale`
     # is NOT in this dict for a different reason - setupAoS clears it, and
     # the list above is fields that survive a setup.
-    # `ending` IS HERE AND `napm` IS NOT, which is the same split as
-    # `finale`: a setup clears napm (all five of them do, beside finale,
-    # or a fresh NAP game would keep the draft book in the corner), while
-    # `ending` is a preference like `difficulty` and survives one.
+    # `ending` AND `napm` WERE HERE FOR 2026-12-28 ALONE, while NAP
+    # offered two endings; `ending` survived a setup like `difficulty`
+    # and `napm` was cleared by one like `finale`. One NAP ending means
+    # neither field exists.
     moved = {"difficulty": "Hard", "tier": 2, "splices": 4, "credits": 9,
-             "session": 3, "backdoors": 5, "chip": 7, "dial": 13,
-             "ending": "Master Adept"}
+             "session": 3, "backdoors": 5, "chip": 7, "dial": 13}
     for k, v in moved.items():
         g.STATE[k] = v
     g.STATE.pick.AoS = 3

@@ -41,17 +41,12 @@ STATE = { game = nil, difficulty = 'Standard', tier = 0,
           -- That is exactly what happened to `game`, which needs a
           -- line of its own down there to this day.
           finale = false,
-          -- WHICH NAP ENDING IS ARMED, and whether the draft one was
-          -- started. NAP has two endings since 2026-12-28: the shipped
-          -- Final Exam and the Master Adept draft finale, which has a
-          -- book of its own in the NAP box.
-          --
-          -- A STRING AND A FALSE, never nil, for the reason the comment
-          -- above `finale` gives: a nil default is a key that does not
-          -- EXIST, so restoreState's pairs(STATE) loop never yields it
-          -- and it does not survive a reload.
-          ending = 'Final Exam',
-          napm = false,
+          -- `ending` AND `napm` SAT HERE FOR ONE DAY, 2026-12-28, and
+          -- are worth a line: which NAP ending the finale button would
+          -- deal, and whether the draft one had been started. NAP has
+          -- one ending again - the Master Adept - so there is nothing
+          -- for the first to choose between, and STATE.finale is the
+          -- second. `draft` went the same way for AoS on 2026-12-27.
           -- `draft` SAT HERE UNTIL 2026-12-27, and it is worth saying
           -- what it was for: which ENDING had been started, because the
           -- attrition finale had a rulebook of its own and refreshPanel
@@ -2854,7 +2849,6 @@ function packUp(quiet)
     if not quiet then
       STATE.game = nil
       STATE.finale = false
-      STATE.napm = false
       resetCounters()
       refreshPanel()
     end
@@ -2872,7 +2866,6 @@ function setupBAT()
   packUp(true)
   STATE.game = 'BAT'
   STATE.finale = false
-  STATE.napm = false
   local spec, rounds = BAT_DIFF[STATE.difficulty][1],
                        BAT_DIFF[STATE.difficulty][2]
   local PROTO_HP = BAT_PROTO_HP
@@ -3140,7 +3133,6 @@ function setupNAP()
   packUp(true)
   STATE.game = 'NAP'
   STATE.finale = false
-  STATE.napm = false
   local goal, sb = NAP_DIFF[STATE.difficulty][1], NAP_DIFF[STATE.difficulty][2]
   -- TIER I IS ONE FOR ONE: three Following Setbacks in, three base ones
   -- out, so the deck still holds the number the difficulty asks for. The
@@ -3267,7 +3259,6 @@ function setupAoS()
   packUp(true)
   STATE.game = 'AoS'
   STATE.finale = false
-  STATE.napm = false
   local mix = AOS_MIX[STATE.difficulty]
   local prog, lim
 
@@ -3749,7 +3740,6 @@ function setupImposter()
   packUp(true)
   STATE.game = 'IMP'
   STATE.finale = false
-  STATE.napm = false
   local t = IMP_TIRED[STATE.difficulty]
   local ex
 
@@ -5071,252 +5061,10 @@ function startAttritionFinale()
   run()
 end
 
--- WHAT EACH GAME'S LAST BUTTON SAYS AND DOES. Below the functions,
--- because it holds references to them: a table built above them holds
--- three nils. The Imposter scenario has no entry - it IS the finale.
--- EACH ONE IS ITS GAME'S COLOUR, the same as the setup button that
--- dealt it: NAP's moved with its cards on 2026-12-09, and a finale
--- button left on the old purple beside a setup button on the new one
--- is two shades of one game on one mat.
-FINALE = {
-  NAP = {'Start the Final Exam', startExam, {0.29, 0.23, 0.42}},
-  BAT = {'Start the Tyrant Battle', startBattle, {0.17, 0.37, 0.29}},
-  -- AND AoS's IS THE ATTRITION ONE SINCE 2026-12-27. For three days
-  -- this row carried TWO AoS buttons, because the attrition ending
-  -- arrived as a draft kit beside the shipped one and both were offered.
-  -- Jon: "There are two finale buttons." They are one again, and the one
-  -- is the attrition finale - which is what "get rid of all the old
-  -- stuff" meant for the panel as well as for the cards.
-  --
-  -- startAdvanced IS NOW REACHED BY NOTHING, and is kept anyway. It is
-  -- the stages finale: the one simulation/aos.py models and the one the
-  -- Program mixes were calibrated against. Deleting it would throw away
-  -- the only ending in this repository that any measurement is about.
-  --
-  -- THE GAP IT USED TO NAME IS CLOSED AND A WORSE ONE IS OPEN. Until
-  -- 2026-12-27 the price of keeping this button off was that the table
-  -- did not play what the shipped rulebook said; aos.html describes the
-  -- attrition finale now, so the table and the book agree. What no
-  -- longer agrees is the LADDER: 66.3 / 49.8 / 38.2 / 24.3 was measured
-  -- through the stages ending, which is now the ending nothing
-  -- describes, and nothing models the one every game ends in.
-  AoS = {'Start the Finale', startAttritionFinale, {0.48, 0.13, 0.21}},
-}
-
--- ONCE. Pressing it twice would deal a second set of Final Exams onto
--- the first and put the Tyrant's Attack deck back through a shuffle it
--- has already had, so the button goes once it has been used and comes
--- back with the next setup.
-function btnFinale()
-  local f = FINALE[STATE.game]
-  if not f or STATE.finale then return end
-  STATE.finale = true
-  -- A BOOK IS CHOSEN HERE AGAIN, 2026-12-28. The line that did this was
-  -- removed when AoS folded its draft ending into rules/aos.html and
-  -- every game had exactly one book; NAP has two again, because the
-  -- Master Adept finale is a DRAFT beside a shipped ending and the
-  -- shipped NAP book must stay in the corner until the draft is started.
-  --
-  -- IT IS STATE AND NOT A LOCAL, for the reason the removed version
-  -- recorded: refreshPanel reloads the corner from rulesWanted() on
-  -- EVERY call, so a difficulty click after the finale started would
-  -- otherwise swap the book straight back to the shipped one. The
-  -- feature would work once and then undo itself.
-  if STATE.game == 'NAP' and STATE.ending == 'Master Adept' then
-    STATE.napm = true
-    refreshPanel()
-    startMasterAdept()
-    return
-  end
-  refreshPanel()
-  f[2]()
-end
-
--- ------------------------------------------------------------------ panel
--- THE TILE IS WIDE AND SHALLOW. ControlPanel.png is 1473x520 and the tile
--- is "Stretch": true, so the panel's local space is about x +/-2.6 by
--- z +/-1.0. Every row below lives inside that. The layout used to run from
--- z -4.3 to -0.6 in rows 0.9 apart, which put four of its five rows off
--- the top edge of the tile, hanging in the air.
--- WIDTH IS A HALF-EXTENT. A button's `width` and `height` are thousandths
--- of a local unit measured from its CENTRE, so width 1000 is two local
--- units across, not one. The first layout read them as full extents and
--- every button came out at twice its intended size: four setup buttons of
--- 1080 on a 1.15 pitch, which is 2.16 units of button in 1.15 units of
--- room. They overlapped in a row, and height 250 against a 0.40 row pitch
--- overlapped the rows as well.
---
--- So: half-width in local units = width / 1000, and the tile is 2.833 by
--- 1.0 (ControlPanel.png is 1473x520, stretched). One glyph is about
--- 0.00095 * font_size local units wide, which is what keeps a label inside
--- its own button. check_app_sync.py holds all three, and tts/test_setup.py
--- draws every panel state and fails on any two buttons that overlap.
-PANEL_UNIT = 500          -- width units per local unit
-
-function refreshPanel()
-  -- THE BOOK ITSELF, NOT JUST ITS LABEL. The button has always named
-  -- the game you set up, and clicking it loaded that game's PDF - so
-  -- the corner showed whichever book was last CLICKED FOR, not the
-  -- game on the table. Set up BAT after reading the NAP rules and the
-  -- NAP rules stayed in the corner under a button reading "Rules: BAT",
-  -- which is worse than no swap at all: the label says it is right.
-  --
-  -- showRules does nothing when the right book is already loaded, so
-  -- this is one respawn on the setup that changes game and a no-op on
-  -- every counter bump. No camera move - nobody asked to be flown to
-  -- the corner because they pressed Set up.
-  if STATE.game then showRules(rulesWanted())
-  elseif RULES_OBJ then drawRulesButton(RULES_OBJ) end
-  if not PANEL then return end
-  PANEL.clearButtons()
-  local y = 0.2
-  local function btn(label, fn, x, z, w, col, fs)
-    PANEL.createButton({click_function = fn, function_owner = self, label = label,
-      position = {x, y, z}, width = w or 660, height = 150, font_size = fs or 92,
-      color = col or {0.16, 0.15, 0.13}, font_color = {1, 1, 1}})
-  end
-  -- FIVE ROWS AT A 0.36 PITCH, which is what a half-height of 0.15 allows
-  -- inside a tile that is 1.0 deep from its middle. The tile art already
-  -- prints THE NOBULOUS SET, so no row repeats it.
-  -- A BUTTON IS ITS GAME'S CARD COLOUR, gen.ACCENT at two decimals -
-  -- #2c5f4a, #4a3b6b, #7b2235, #1f4e6b - because the row of four is
-  -- how you tell the games apart before anything is on the table, and
-  -- a button that is not the colour of the cards it deals is teaching
-  -- the wrong thing. check_app_sync holds the four against the
-  -- palette; decks.py's GAME_COLOR is the same four numbers for the
-  -- boxes on the rail.
-  --
-  -- NAP MOVED WITH ITS CARDS ON 2026-12-09, off the brighter #6b3f8c.
-  --
-  -- AND THE IMPOSTER BUTTON IS NRJ'S BLUE, NOT ITS OWN CARDS' PURPLE,
-  -- which is the one deliberate exception. Jon's call, same day: the
-  -- Imposter scenario is the NRJ campaign's finale and ships in its
-  -- supplement, and now that NAP prints the purple those cards carry,
-  -- a purple Imposter button sat beside a purple NAP button reading
-  -- as the same game.
-  btn('Set up BAT', 'btnBAT', -3.43, -0.72, 660, {0.17, 0.37, 0.29})
-  btn('Set up NAP', 'btnNAP', -1.15, -0.72, 660, {0.29, 0.23, 0.42})
-  btn('Set up AoS', 'btnAoS', 1.15, -0.72, 660, {0.48, 0.13, 0.21})
-  btn('Imposter', 'btnIMP', 3.43, -0.72, 660, {0.12, 0.31, 0.42})
-
-  -- THE READOUT IS THE BUTTON. A pale label beside a dark `cycle`
-  -- button made you read two things to change one, and the pale half
-  -- was the half that said what it was. Dark means clickable here, so
-  -- these are dark.
-  --
-  -- The tier NAME lives in the setup message; the panel has room for
-  -- its numeral and nothing more.
-  -- SAME BUBBLE AS THE SETUP ROW: height 150 and font 92, like every
-  -- other button on the mat. Only the width differs, because the text
-  -- is longer - 'Difficulty  Nobulous' does not fit in 660.
-  btn('Difficulty  ' .. STATE.difficulty, 'btnDiff', -2.60, -0.36, 1080)
-  btn('NRJ Tier  ' .. (STATE.tier == 0 and 'off' or
-      ({'I', 'II', 'III'})[STATE.tier]), 'btnTier', 0.50, -0.36, 820)
-
-  -- THE MIDDLE ROW IS THE DEALT GAME'S OWN OPTIONS, and it is empty
-  -- until a setup has run. These two move cards that are on the table,
-  -- so there is nothing for them to do before there is a table; the
-  -- difficulty and the tier stay in the row above, because those are
-  -- read BY a setup and have to be set before one.
-  --
-  -- NOTHING COUNTS ON THIS PANEL ANY MORE. Splices, Credits, Backdoors
-  -- and Session all sat here as a number and a +/-, which counted
-  -- presses rather than what was on the table and sat at the far end of
-  -- it from the thing being counted. bump() and resetCounters() are
-  -- still here and still drive STATE, so a row can go back on a button
-  -- or on a plate over the pile it describes - which is what the Credit
-  -- Record above the Completed Credits pile already does.
-  local g = STATE.game
-  if CHAR_LIST[g] then
-    btn(CHAR_WORD[g] .. '  ' .. charOf(g).name, 'btnChar', -2.44, 0.00, 1240)
-  end
-  -- ONE WAY TO CHOOSE A CHARACTER, not two.
-  --
-  -- Keep 1/2/3 used to stand here beside the character button: it took
-  -- a card out of the stack and left the side to you, which is a
-  -- second way to choose that knows nothing about the first. Press it
-  -- and the panel still named whoever the button last dealt, on a side
-  -- nobody had chosen. NAP had already dropped it for exactly that
-  -- reason; AoS and the Imposter scenario now have the same button
-  -- NAP has, so the argument applies to them too and the row goes.
-  --
-  -- NOTHING ON THIS PANEL IS A LABEL. A pale strip reading "set up
-  -- NAP, AoS or Imposter to choose a character" stood in this row
-  -- whenever the game on the table had no character to cycle. Every
-  -- other row is a thing you press, so a row you cannot press is a row
-  -- you try to press - and it said nothing a player could not read off
-  -- the four setup buttons an inch below it. lbl() went with it: the
-  -- only thing on this mat is buttons.
-  --
-  -- WHAT STANDS HERE NOW IS THE LAST BUTTON OF A GAME: the Final Exam,
-  -- the Tyrant Battle, Advanced Programming. In the game's own colour,
-  -- because it belongs to that game and to no other, and only once
-  -- there is a game on the table to finish.
-  if FINALE[g] and not STATE.finale then
-    btn(FINALE[g][1], 'btnFinale', -2.44, 0.36, 1240, FINALE[g][3])
-  end
-  -- AND NOTHING BESIDE IT. A second button sat at 0.46 on this row for
-  -- three days, while AoS offered two endings; the position above is
-  -- exactly the one this row had before that, so taking it away
-  -- restores the panel rather than leaving a hole. Panel.overflowing
-  -- and Panel.overlaps in tts/test_setup.py are what hold the fit, NOT
-  -- check_app_sync.py whatever the comment above btnDiff implies - all
-  -- check_app_sync does is assert those two assertions still exist. So
-  -- a label that outgrows its bubble fails in a suite somebody RUNS.
-
-  -- WHICH NAP ENDING THE FINALE BUTTON WILL DEAL, on the LAST row and
-  -- deliberately not beside the finale button. The row above holds one
-  -- control and the comment there says why: a second button sat next to
-  -- it for three days while AoS offered two endings and was reported as
-  -- "There are two finale buttons". Two endings still need choosing
-  -- between, so the choice is a toggle on another row rather than a
-  -- rival button on that one - and the shipped Final Exam is the
-  -- default, so a table that never touches this plays the calibrated
-  -- game.
-  if g == 'NAP' and not STATE.finale then
-    btn('Ending  ' .. STATE.ending, 'btnEnding', -1.15, 0.72, 1240)
-  end
-  btn('Pack up', 'btnPack', -3.80, 0.72, 420, {0.42, 0.18, 0.15})
-end
-
-function nop() end
-function btnBAT() setupBAT() end
-function btnNAP() setupNAP() end
-function btnIMP() setupImposter() end
-function btnAoS() setupAoS() end
-function btnPack() packUp(false); run() end
-function btnReset() resetCounters() end
-
-function btnDiff()
-  local i = 1
-  for n, v in ipairs(LEVELS) do if v == STATE.difficulty then i = n end end
-  STATE.difficulty = LEVELS[(i % #LEVELS) + 1]
-  refreshPanel()
-  say('Difficulty: ' .. STATE.difficulty .. '. Press a setup button to deal it.')
-end
-
--- NAP'S TWO ENDINGS. The shipped one first, so a table that has never
--- touched this control plays the game rules/nap.html describes.
-NAP_ENDINGS = {'Final Exam', 'Master Adept'}
-
 -- WHICH SLOT EACH FORMAT'S STACK SITS IN, left to right along the top
 -- row. It is an order and not a set: startMasterAdept walks it with ipairs
 -- and the index IS the slot, so reordering this line moves the stacks.
 NAPM_ORDER = {'Written', 'Practical', 'Demonstration'}
-
-function btnEnding()
-  local i = 1
-  for n, v in ipairs(NAP_ENDINGS) do if v == STATE.ending then i = n end end
-  STATE.ending = NAP_ENDINGS[(i % #NAP_ENDINGS) + 1]
-  refreshPanel()
-  if STATE.ending == 'Master Adept' then
-    say('Ending: the Master Adept DRAFT finale. Its own rulebook comes out' ..
-        ' with it. Nothing in it has been simulated -- the shipped Final' ..
-        ' Exam is the calibrated one.')
-  else
-    say('Ending: the Final Exam, as rules/nap.html describes it.')
-  end
-end
 
 -- THE MASTER ADEPT DRAFT FINALE, 2026-12-28. Three stacks of three, one
 -- per FORMAT, with all four subjects among the nine, and the top card of
@@ -5489,6 +5237,248 @@ function startMasterAdept()
   -- with this line.
   run()
 end
+
+-- WHAT EACH GAME'S LAST BUTTON SAYS AND DOES. Below the functions,
+-- because it holds references to them: a table built above them holds
+-- three nils. The Imposter scenario has no entry - it IS the finale.
+-- EACH ONE IS ITS GAME'S COLOUR, the same as the setup button that
+-- dealt it: NAP's moved with its cards on 2026-12-09, and a finale
+-- button left on the old purple beside a setup button on the new one
+-- is two shades of one game on one mat.
+FINALE = {
+  -- NAP'S IS THE MASTER ADEPT SINCE 2026-12-28, and this is the AoS
+  -- move of the day before, for the same reason. The Master Adept
+  -- shipped that morning behind an `Ending` toggle on the bottom row,
+  -- with the Final Exam armed by default; the report was that the
+  -- finale does not work, and the table's own saved state said why -
+  -- ending "Final Exam", napm false, finale true. The button had done
+  -- exactly what it was told. A control three rows from the thing it
+  -- governs, on the row that holds Pack up, is a control nobody finds,
+  -- and the button went on reading `Start the Final Exam` whatever the
+  -- toggle said, so even finding it taught you nothing. Jon's answer
+  -- was to drop the choice: one ending, named on the button.
+  --
+  -- startExam IS REACHED BY NOTHING NOW AND IS KEPT, exactly as
+  -- startAdvanced is kept below. It is the ending rules/nap.html
+  -- describes, the one simulation/nap.py models, and the one
+  -- nap.LEVELS and 64.7 / 50.2 / 41.2 / 21.3 were measured through -
+  -- so it is the only NAP finale any figure in this repository is
+  -- about. tts/test_setup.py calls it directly for that reason: an
+  -- unreachable function with no test is one nobody can bring back.
+  --
+  -- AND THE PRICE IS THE ONE AoS PAID FOR THREE WEEKS: the table no
+  -- longer plays what the shipped NAP rulebook describes. That gap is
+  -- open deliberately and nap.html is NOT stale - the Master Adept is
+  -- a draft with nothing modelling it, so rewriting the book around it
+  -- would throw away the ladder without putting one back.
+  NAP = {'Start the Master Adept', startMasterAdept, {0.29, 0.23, 0.42}},
+  BAT = {'Start the Tyrant Battle', startBattle, {0.17, 0.37, 0.29}},
+  -- AND AoS's IS THE ATTRITION ONE SINCE 2026-12-27. For three days
+  -- this row carried TWO AoS buttons, because the attrition ending
+  -- arrived as a draft kit beside the shipped one and both were offered.
+  -- Jon: "There are two finale buttons." They are one again, and the one
+  -- is the attrition finale - which is what "get rid of all the old
+  -- stuff" meant for the panel as well as for the cards.
+  --
+  -- startAdvanced IS NOW REACHED BY NOTHING, and is kept anyway. It is
+  -- the stages finale: the one simulation/aos.py models and the one the
+  -- Program mixes were calibrated against. Deleting it would throw away
+  -- the only ending in this repository that any measurement is about.
+  --
+  -- THE GAP IT USED TO NAME IS CLOSED AND A WORSE ONE IS OPEN. Until
+  -- 2026-12-27 the price of keeping this button off was that the table
+  -- did not play what the shipped rulebook said; aos.html describes the
+  -- attrition finale now, so the table and the book agree. What no
+  -- longer agrees is the LADDER: 66.3 / 49.8 / 38.2 / 24.3 was measured
+  -- through the stages ending, which is now the ending nothing
+  -- describes, and nothing models the one every game ends in.
+  AoS = {'Start the Finale', startAttritionFinale, {0.48, 0.13, 0.21}},
+}
+
+-- ONCE. Pressing it twice would deal a second set of Final Exams onto
+-- the first and put the Tyrant's Attack deck back through a shuffle it
+-- has already had, so the button goes once it has been used and comes
+-- back with the next setup.
+function btnFinale()
+  local f = FINALE[STATE.game]
+  if not f or STATE.finale then return end
+  STATE.finale = true
+  -- THE BOOK FOLLOWS THE FLAG, and needs no second one. A `napm`
+  -- field sat in STATE for one day, saying whether the draft NAP
+  -- ending had been started, because the toggle meant the finale
+  -- could be either. With one NAP ending, STATE.finale IS that
+  -- answer: rulesWanted() reads it and swaps the corner to the
+  -- Master Adept book. `draft` went the same way for AoS.
+  --
+  -- IT STILL HAS TO BE STATE, for the reason that field recorded:
+  -- refreshPanel reloads the corner from rulesWanted() on EVERY
+  -- call, so a difficulty click after the finale started would
+  -- otherwise swap the book straight back to the shipped one, and
+  -- the feature would work once and then undo itself.
+  refreshPanel()
+  f[2]()
+end
+
+-- ------------------------------------------------------------------ panel
+-- THE TILE IS WIDE AND SHALLOW. ControlPanel.png is 1473x520 and the tile
+-- is "Stretch": true, so the panel's local space is about x +/-2.6 by
+-- z +/-1.0. Every row below lives inside that. The layout used to run from
+-- z -4.3 to -0.6 in rows 0.9 apart, which put four of its five rows off
+-- the top edge of the tile, hanging in the air.
+-- WIDTH IS A HALF-EXTENT. A button's `width` and `height` are thousandths
+-- of a local unit measured from its CENTRE, so width 1000 is two local
+-- units across, not one. The first layout read them as full extents and
+-- every button came out at twice its intended size: four setup buttons of
+-- 1080 on a 1.15 pitch, which is 2.16 units of button in 1.15 units of
+-- room. They overlapped in a row, and height 250 against a 0.40 row pitch
+-- overlapped the rows as well.
+--
+-- So: half-width in local units = width / 1000, and the tile is 2.833 by
+-- 1.0 (ControlPanel.png is 1473x520, stretched). One glyph is about
+-- 0.00095 * font_size local units wide, which is what keeps a label inside
+-- its own button. check_app_sync.py holds all three, and tts/test_setup.py
+-- draws every panel state and fails on any two buttons that overlap.
+PANEL_UNIT = 500          -- width units per local unit
+
+function refreshPanel()
+  -- THE BOOK ITSELF, NOT JUST ITS LABEL. The button has always named
+  -- the game you set up, and clicking it loaded that game's PDF - so
+  -- the corner showed whichever book was last CLICKED FOR, not the
+  -- game on the table. Set up BAT after reading the NAP rules and the
+  -- NAP rules stayed in the corner under a button reading "Rules: BAT",
+  -- which is worse than no swap at all: the label says it is right.
+  --
+  -- showRules does nothing when the right book is already loaded, so
+  -- this is one respawn on the setup that changes game and a no-op on
+  -- every counter bump. No camera move - nobody asked to be flown to
+  -- the corner because they pressed Set up.
+  if STATE.game then showRules(rulesWanted())
+  elseif RULES_OBJ then drawRulesButton(RULES_OBJ) end
+  if not PANEL then return end
+  PANEL.clearButtons()
+  local y = 0.2
+  local function btn(label, fn, x, z, w, col, fs)
+    PANEL.createButton({click_function = fn, function_owner = self, label = label,
+      position = {x, y, z}, width = w or 660, height = 150, font_size = fs or 92,
+      color = col or {0.16, 0.15, 0.13}, font_color = {1, 1, 1}})
+  end
+  -- FIVE ROWS AT A 0.36 PITCH, which is what a half-height of 0.15 allows
+  -- inside a tile that is 1.0 deep from its middle. The tile art already
+  -- prints THE NOBULOUS SET, so no row repeats it.
+  -- A BUTTON IS ITS GAME'S CARD COLOUR, gen.ACCENT at two decimals -
+  -- #2c5f4a, #4a3b6b, #7b2235, #1f4e6b - because the row of four is
+  -- how you tell the games apart before anything is on the table, and
+  -- a button that is not the colour of the cards it deals is teaching
+  -- the wrong thing. check_app_sync holds the four against the
+  -- palette; decks.py's GAME_COLOR is the same four numbers for the
+  -- boxes on the rail.
+  --
+  -- NAP MOVED WITH ITS CARDS ON 2026-12-09, off the brighter #6b3f8c.
+  --
+  -- AND THE IMPOSTER BUTTON IS NRJ'S BLUE, NOT ITS OWN CARDS' PURPLE,
+  -- which is the one deliberate exception. Jon's call, same day: the
+  -- Imposter scenario is the NRJ campaign's finale and ships in its
+  -- supplement, and now that NAP prints the purple those cards carry,
+  -- a purple Imposter button sat beside a purple NAP button reading
+  -- as the same game.
+  btn('Set up BAT', 'btnBAT', -3.43, -0.72, 660, {0.17, 0.37, 0.29})
+  btn('Set up NAP', 'btnNAP', -1.15, -0.72, 660, {0.29, 0.23, 0.42})
+  btn('Set up AoS', 'btnAoS', 1.15, -0.72, 660, {0.48, 0.13, 0.21})
+  btn('Imposter', 'btnIMP', 3.43, -0.72, 660, {0.12, 0.31, 0.42})
+
+  -- THE READOUT IS THE BUTTON. A pale label beside a dark `cycle`
+  -- button made you read two things to change one, and the pale half
+  -- was the half that said what it was. Dark means clickable here, so
+  -- these are dark.
+  --
+  -- The tier NAME lives in the setup message; the panel has room for
+  -- its numeral and nothing more.
+  -- SAME BUBBLE AS THE SETUP ROW: height 150 and font 92, like every
+  -- other button on the mat. Only the width differs, because the text
+  -- is longer - 'Difficulty  Nobulous' does not fit in 660.
+  btn('Difficulty  ' .. STATE.difficulty, 'btnDiff', -2.60, -0.36, 1080)
+  btn('NRJ Tier  ' .. (STATE.tier == 0 and 'off' or
+      ({'I', 'II', 'III'})[STATE.tier]), 'btnTier', 0.50, -0.36, 820)
+
+  -- THE MIDDLE ROW IS THE DEALT GAME'S OWN OPTIONS, and it is empty
+  -- until a setup has run. These two move cards that are on the table,
+  -- so there is nothing for them to do before there is a table; the
+  -- difficulty and the tier stay in the row above, because those are
+  -- read BY a setup and have to be set before one.
+  --
+  -- NOTHING COUNTS ON THIS PANEL ANY MORE. Splices, Credits, Backdoors
+  -- and Session all sat here as a number and a +/-, which counted
+  -- presses rather than what was on the table and sat at the far end of
+  -- it from the thing being counted. bump() and resetCounters() are
+  -- still here and still drive STATE, so a row can go back on a button
+  -- or on a plate over the pile it describes - which is what the Credit
+  -- Record above the Completed Credits pile already does.
+  local g = STATE.game
+  if CHAR_LIST[g] then
+    btn(CHAR_WORD[g] .. '  ' .. charOf(g).name, 'btnChar', -2.44, 0.00, 1240)
+  end
+  -- ONE WAY TO CHOOSE A CHARACTER, not two.
+  --
+  -- Keep 1/2/3 used to stand here beside the character button: it took
+  -- a card out of the stack and left the side to you, which is a
+  -- second way to choose that knows nothing about the first. Press it
+  -- and the panel still named whoever the button last dealt, on a side
+  -- nobody had chosen. NAP had already dropped it for exactly that
+  -- reason; AoS and the Imposter scenario now have the same button
+  -- NAP has, so the argument applies to them too and the row goes.
+  --
+  -- NOTHING ON THIS PANEL IS A LABEL. A pale strip reading "set up
+  -- NAP, AoS or Imposter to choose a character" stood in this row
+  -- whenever the game on the table had no character to cycle. Every
+  -- other row is a thing you press, so a row you cannot press is a row
+  -- you try to press - and it said nothing a player could not read off
+  -- the four setup buttons an inch below it. lbl() went with it: the
+  -- only thing on this mat is buttons.
+  --
+  -- WHAT STANDS HERE NOW IS THE LAST BUTTON OF A GAME: the Final Exam,
+  -- the Tyrant Battle, Advanced Programming. In the game's own colour,
+  -- because it belongs to that game and to no other, and only once
+  -- there is a game on the table to finish.
+  if FINALE[g] and not STATE.finale then
+    btn(FINALE[g][1], 'btnFinale', -2.44, 0.36, 1240, FINALE[g][3])
+  end
+  -- AND NOTHING BESIDE IT. A second button sat at 0.46 on this row for
+  -- three days, while AoS offered two endings; the position above is
+  -- exactly the one this row had before that, so taking it away
+  -- restores the panel rather than leaving a hole. Panel.overflowing
+  -- and Panel.overlaps in tts/test_setup.py are what hold the fit, NOT
+  -- check_app_sync.py whatever the comment above btnDiff implies - all
+  -- check_app_sync does is assert those two assertions still exist. So
+  -- a label that outgrows its bubble fails in a suite somebody RUNS.
+
+  -- AN `Ending` TOGGLE SAT HERE FOR ONE DAY, 2026-12-28, choosing which
+  -- NAP ending the finale button would deal. It is gone with the
+  -- choice, and the lesson is why this row is bare again: it was three
+  -- rows from the button it governed, on the row that holds Pack up,
+  -- while every other cycling dial on this panel sits in the middle -
+  -- and the finale button named the other ending whatever it was set
+  -- to. Jon pressed the finale button, got the shipped exam, and
+  -- reported the finale as broken. It was not: it had never been
+  -- armed, and nothing on the panel said so.
+  btn('Pack up', 'btnPack', -3.80, 0.72, 420, {0.42, 0.18, 0.15})
+end
+
+function nop() end
+function btnBAT() setupBAT() end
+function btnNAP() setupNAP() end
+function btnIMP() setupImposter() end
+function btnAoS() setupAoS() end
+function btnPack() packUp(false); run() end
+function btnReset() resetCounters() end
+
+function btnDiff()
+  local i = 1
+  for n, v in ipairs(LEVELS) do if v == STATE.difficulty then i = n end end
+  STATE.difficulty = LEVELS[(i % #LEVELS) + 1]
+  refreshPanel()
+  say('Difficulty: ' .. STATE.difficulty .. '. Press a setup button to deal it.')
+end
+
 
 function btnTier()
   STATE.tier = (STATE.tier + 1) % 4
@@ -5904,7 +5894,7 @@ RULES_OBJ = nil
 function rulesWanted()
   -- THE DRAFT FINALE'S OWN BOOK, once it has been started. Keyed by BOOK
   -- and not by game - RULES_NICK is too - so NAPM is not a fifth game.
-  if STATE.game == 'NAP' and STATE.napm then return 'NAPM' end
+  if STATE.game == 'NAP' and STATE.finale then return 'NAPM' end
   return STATE.game
 end
 

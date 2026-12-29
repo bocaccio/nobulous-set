@@ -1,10 +1,30 @@
 # The NAP Master Adept finale
 
-**STATUS: DESIGN ONLY. NOTHING IMPLEMENTS ANY OF IT.** No card, rule, deck,
-mix or model. `simulation/nap.py` carries the shipped Final Exam and cannot
-represent this one: it has no knowledge requirement, no format stacks, no
-rotation timer and no persistent examination progress. A model is
-`simulation/napm.py`, beside `nap.py`, and it does not exist.
+**STATUS, 2026-12-28: BUILT AND PLAYED, NOT MEASURED.** The header below
+said "DESIGN ONLY, nothing implements any of it" for a few hours and was
+true when written; what is true now is narrower and worse.
+
+What EXISTS: `generator/build_napmaster.py` renders `NAPM_Examinations`
+(12) and `NAPM_MasterAdept` (2); `rules/nap_finale_master.html` ->
+`rules/NAP_Finale_Master_Adept.pdf` is the book, a fifth Custom_PDF in the
+NAP box; `startMasterAdept` in `tts/lua.lua` deals it, and `FINALE.NAP`
+points at it, so **this is the only ending the NAP finale button starts**.
+
+What DOES NOT: **no model, and therefore no figure.** `simulation/napm.py`
+does not exist. `simulation/nap.py` carries the shipped Final Exam and
+cannot represent this one - no knowledge requirement, no format stacks, no
+rotation timer, no persistent examination progress - so nothing here can
+be reached by setting a dial in it. Every number in this document is
+arithmetic from its own rules or unset.
+
+**SO THE TABLE AND THE BOOK DISAGREE.** `rules/nap.html` still describes
+the Final Exam, and `nap.LEVELS` with 64.7/50.2/41.2/21.3 was measured
+through it - that is the whole of NAP's calibration, and it is about an
+ending no button now deals. `startExam` is kept, reached by nothing, for
+exactly that reason. The gap closes by modelling this finale and rewriting
+`nap.html` around it, or by putting the Final Exam back on the button.
+Neither has been chosen; do not treat the first as settled because the
+cards are printed.
 
 It comes out of a conversation on 2026-12-28: a prototype specification,
 a design review against what NAP actually prints, and Jon's response to
