@@ -368,6 +368,12 @@ HDR_STYLES = {
     '':    (((11.0, ''), (9.2, ' long'), (8.2, ' xlong')), 6.4, 0.0),
     'aos': (((11.6, ''), (9.2, ' long'), (8.2, ' xlong')), 6.8, 0.0),
     'dot': (((11.0, ''), (9.2, ' long'), (8.2, ' xlong')), 6.4, 7.6),
+    # A ROTATING CARD KEEPS BOTH TOP CORNERS CLEAR. The NAP Master Adept
+    # card is turned a quarter turn each roll and prints a Rotation number
+    # in each corner, so two of the four sit in the title band - one at
+    # each end - and the title has 7.4mm less room at BOTH sides. 'dot'
+    # reserves one end for one marker; this reserves two.
+    'rot': (((11.0, ''), (9.2, ' long'), (8.2, ' xlong')), 6.4, 14.8),
 }
 TITLE_LADDER = HDR_STYLES[''][0]
 

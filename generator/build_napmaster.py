@@ -3,8 +3,9 @@
 A DRAFT KIT, AND DELIBERATELY NOT THE SHIPPED GAME. Every deck here is new
 and named `NAPM_*`:
 
-    NAPM_Examinations  the twelve exams, reclassified into three formats
-    NAPM_MasterAdept   2 cards - the rotation cycle, and the rung values
+    NAPM_Examinations  the twelve Final Exams, in three formats
+    NAPM_MasterAdept   2 DOUBLE-SIDED cards, one side a difficulty rung,
+                       rotated a quarter turn a roll to run the clock
 
 `NAP_FinalExams` is UNTOUCHED, `rules/nap.html` still describes the shipped
 Final Exam it was calibrated for, and `simulation/nap.py` still models that
@@ -50,7 +51,7 @@ import re
 import subprocess
 import sys
 
-from gen import (render_deck, make_back, hdr_fit, title_cls, subj_icon,
+from gen import (render_deck, render_duplex, make_back, hdr_fit, title_cls, subj_icon,
                  DOT_NAP as DOT, LANDSCAPE, ACCENT, OUT)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
@@ -223,66 +224,168 @@ def exam_card(name, subj, dot, fmt, know, restriction, flavor):
                NUM % ('#6b2f5a', know, 'Knowledge'),
                NUM % (ACC, FORMAT_SUCCESSES[fmt], 'Successes'),
                restriction))
-    return C(name, '%s Examination &middot; %s' % (fmt, subj), body,
+    # THE SUBTITLE NAMES THE EXAM AND THE BACK AGREES. It read
+    # "<format> Examination - <subject>", which is true and says nothing
+    # about what these cards are; the Master Adept administers the FINAL
+    # EXAM, so that is what a card of it is called.
+    return C(name, 'Final Exam &middot; %s &middot; %s' % (fmt, subj), body,
              EXAM_FTR, acc=ACC, flavor=flavor)
 
 
 # -------------------------------------------------------- the Master Adept
 #
-# TWO CARDS, BOTH SINGLE-SIDED. The design calls for two; a double-sided
-# pair would make the back a game face, and `duplex-deck-faces` is the note
-# that says a deck dealt face down then shows a wrong state and hides
-# nothing. The rotation is tracked with the dial chip on the printed track,
-# which is a component the set already prints.
+# TWO CARDS, BOTH DOUBLE-SIDED, ONE SIDE A RUNG - Jon, 2026-12-28. The
+# first version was two single-sided reference cards, one holding a
+# rotation table qualified rung by rung ("Exhaust 1 die - Hard, Nobulous")
+# and the other a four-row difficulty table. A side per rung prints what
+# YOUR game does and nothing else, which is the whole gain: no row of the
+# table is about somebody else's difficulty.
+#
+# AND THE CARD IS THE TIMER. It was a dial chip on a printed track; Jon's
+# word is that the Master Adept card ROTATES, which is NAP's own idiom -
+# rules/nap.html turns a completed Task 90 degrees and an unresolved
+# Opportunity 180. So the four Rotation numbers are printed one to an
+# edge, each drawn so it READS UPRIGHT WHEN ITS EDGE IS AT THE TOP, and
+# the rule is direction-free: turn the card a quarter turn so the next
+# number is at the top. A player cannot turn it the wrong way.
+#
+# THE NUMBERS GO ROUND CLOCKWISE - 1 top, 2 right, 3 bottom, 4 left - so
+# each is rotated by the angle that brings it upright when it arrives at
+# the top: the right edge needs +90, the bottom 180, the left 270. Get
+# that backwards and the card still "works" while every number but the
+# first is upside down at the moment you read it.
+#
 # A LANDSCAPE CARD'S BODY IS ABOUT 85 x 45mm, and the first draft of these
-# two held an intro paragraph, a four-row table, a footer AND flavour text.
-# It did not paginate - `.card` is position:absolute with overflow:hidden,
-# so WeasyPrint OVERLAPPED the runs instead, and pdftotext read back
+# held an intro paragraph, a four-row table, a footer AND flavour text. It
+# did not paginate - `.card` is position:absolute with overflow:hidden, so
+# WeasyPrint OVERLAPPED the runs instead, and pdftotext read back
 # "1onlyEoxuhtaruuns.t 1 available die". That is the same overflow family
 # build_aosfinale.py's verify() exists for, seen from its ugliest side: the
-# deck rendered, the face count was right, and the card was unreadable.
-ROTATION_TEXT = [
-    "Exhaust 1 die &mdash; Hard, Nobulous",
-    "Exhaust 1 die &mdash; Standard, Hard, Nobulous",
-    "Exhaust 1 die &mdash; Nobulous",
-    "<b>Lose %d Health.</b> Reset to Rotation 1." % ROTATION_HP,
-]
+# deck rendered, the face count was right, and the card was unreadable. So
+# a side carries the four rows, one line of Credit values and nothing else.
+
+# WHICH ROTATIONS COST A DIE, BY RUNG. Derived from the `exhaust` column of
+# RUNGS rather than typed a second time: Standard spends its one on
+# Rotation 2, Hard adds Rotation 1, Nobulous adds Rotation 3. Easy spends
+# none, so its first three Rotations are empty and its card says so - an
+# empty row is the rung telling you where its pressure is not.
+EXHAUST_ORDER = (2, 1, 3)
 
 
-def adept_cards():
+def rotation_rows(exhaust):
+    """What each of the four Rotations does at a rung with this many dice."""
+    hit = set(EXHAUST_ORDER[:exhaust])
+    out = []
+    for r in (1, 2, 3):
+        out.append('Exhaust 1 available die.' if r in hit else '&mdash;')
+    out.append('<b>Lose %d Health.</b>' % ROTATION_HP)
+    return out
+
+
+# EACH NUMBER READS UPRIGHT WHEN ITS OWN EDGE IS AT THE TOP. `pos` is the
+# CSS that pins it there; `turn` is how far it is pre-rotated so that the
+# quarter turn brings it upright.
+#
+# AT THE CLOCKWISE END OF ITS EDGE, NOT THE MIDDLE. The first version put
+# all four at edge midpoints, which is the obvious reading of "one to an
+# edge" and collided head-on with the title: the top mark sits on the
+# header band, the band's text is left-aligned and long, and a centred
+# number landed in the middle of "The Master Adept". Walking the border
+# clockwise instead - top-right, right-bottom, bottom-left, left-top -
+# keeps every mark out of the title AND makes the turn exact: a rotation
+# maps the border onto itself preserving that walk, so each mark lands
+# precisely where the one before it was. The number you read is always in
+# the same corner of the card.
+#
+# MARK 1 IS WHITE AND THE REST ARE NOT, which is a fact about the CARD and
+# not about the current Rotation: the header band is always at the card's
+# own top edge, so mark 1 is always the one on it, whichever way round the
+# card is lying.
+# IN THE FOUR CORNERS, CLOCKWISE FROM TOP-RIGHT. Two earlier placements
+# failed on the same thing - the card has no clear border. Edge MIDPOINTS
+# put the top mark through the middle of the title. Walking the border
+# "clockwise end of each edge" is the same four corners but reached in an
+# order that leaves mark 4 in the top-left, under the title's first
+# letter, where it also rendered accent-on-accent and was invisible.
+# Corners in clockwise order work because a quarter turn maps the corners
+# onto each other: mark n lands exactly where mark n-1 was, so the number
+# you read is always in the same corner of the card.
+#
+# MARKS 1 AND 4 ARE THE TOP TWO AND ARE WHITE, which is a fact about the
+# CARD and not the Rotation: the title band is always at the card's own
+# top edge, so those two are always the ones on it whichever way round
+# the card is lying. That is why this face reserves 7.4mm at BOTH ends of
+# the header and of the body - and why gen.HDR_STYLES has a 'rot' entry,
+# so title_cls and hdr_fit measure the header this card actually has.
+EDGE_MARKS = (
+    (1, 'top:1.4mm;right:2.2mm', 0, True),
+    (2, 'bottom:1.4mm;right:2.2mm', 90, False),
+    (3, 'bottom:1.4mm;left:2.2mm', 180, False),
+    (4, 'top:1.4mm;left:2.2mm', 270, True),
+)
+MARK_PAD_MM = 7.4
+ADEPT_TITLE = 'The Master Adept'
+
+
+def edge_numbers(acc):
+    """The four Rotation markers, one to a corner.
+
+    POSITIONED AGAINST `.card` ITSELF, which is the only positioned box on
+    the face; `.body` is a flex column and would lay them out in the flow.
+    `.nrjtag` does the same thing for the NRJ foot band.
+    """
+    return ''.join(
+        '<div style="position:absolute;%s;font-size:9.4pt;font-weight:bold;'
+        'color:%s;line-height:1;z-index:3">'
+        '<span style="display:inline-block;transform:rotate(%ddeg)">%d</span>'
+        '</div>' % (pos, '#ffffff' if band else acc, turn, n)
+        for n, pos, turn, band in EDGE_MARKS)
+
+
+def adept_side(rung, aligned, other, exhaust, surcharge):
+    """One rung's face of the Master Adept card."""
     rows = ''.join(
-        '<tr><td style="font-weight:bold;color:%s;font-size:8.6pt;'
-        'padding:.3mm 1.8mm .3mm 0;vertical-align:top">%d</td>'
-        '<td style="font-size:7.4pt;line-height:1.2;padding:.3mm 0">%s</td></tr>'
-        % (ADEPT_ACCENT, i + 1, t) for i, t in enumerate(ROTATION_TEXT))
-    cycle = C("The Master Adept", "Master Adept &middot; Rotation cycle",
-              '<table style="width:100%%;border-collapse:collapse">%s</table>' % rows,
-              'Advance the chip one Rotation after each strategy roll. '
-              'No success target: it cannot be attacked, only outrun.',
-              acc=ADEPT_ACCENT)
-    th = ('font-size:5.6pt;letter-spacing:.08em;text-transform:uppercase;'
-          'color:#8a8272;font-weight:normal;padding-bottom:.4mm')
-    hdr = ('<tr><th style="text-align:left;%s">Rung</th>'
-           '<th style="%s">Align</th><th style="%s">Other</th>'
-           '<th style="%s">Exhaust</th><th style="%s">Extra</th></tr>'
-           % (th, th, th, th, th))
-    body = ''.join(
-        '<tr><td style="font-size:7.4pt;padding:.25mm 0;%s">%s</td>'
-        '<td style="text-align:center;font-size:8pt;font-weight:bold;color:%s">%d</td>'
-        '<td style="text-align:center;font-size:7.4pt">%d</td>'
-        '<td style="text-align:center;font-size:7.4pt">%d</td>'
-        '<td style="text-align:center;font-size:7.4pt">%s</td></tr>'
-        % ('font-weight:bold' if r == 'Standard' else '', r, ADEPT_ACCENT,
-           a, n, x, ('+%d' % su) if su else '&mdash;')
-        for r, a, n, x, su in RUNGS)
-    values = C("Preparation", "Master Adept &middot; Difficulty",
-               '<table style="width:100%%;border-collapse:collapse">%s%s</table>'
-               '<div class="txt sm" style="margin-top:1mm">A Credit is '
-               '<b>Aligned</b> when its subject matches the examination. '
-               'A committed die is worth %d.</div>' % (hdr, body, KNOWLEDGE_DIE),
-               'Credits buy knowledge and nothing else.',
-               acc=ADEPT_ACCENT)
-    return [cycle, values]
+        '<tr><td style="font-weight:bold;color:%s;font-size:8.4pt;'
+        'padding:.25mm 1.8mm .25mm 0;vertical-align:top;width:4mm">%d</td>'
+        '<td style="font-size:7.2pt;line-height:1.2;padding:.25mm 0">%s</td></tr>'
+        % (ADEPT_ACCENT, i + 1, t)
+        for i, t in enumerate(rotation_rows(exhaust)))
+    extra = ((' Every examination costs <b>+%d</b> knowledge at this rung.'
+              % surcharge) if surcharge else '')
+    body = ('<table style="width:100%%;border-collapse:collapse">%s</table>'
+            '<div class="txt sm" style="margin-top:1.2mm">Aligned Credit '
+            '<b>%d</b> &middot; any other Credit <b>%d</b> &middot; a '
+            'committed die <b>%d</b>.%s</div>'
+            % (rows, aligned, other, KNOWLEDGE_DIE, extra))
+    # ITS OWN FRAME AND NOT C(), because both ends of the header and of
+    # the body have to stay clear of a Rotation mark. gen.py's own note
+    # says it: a script that overrides a header's padding in its own
+    # stylesheet must register a style and pass its name, or the title is
+    # measured against a card that does not exist and wraps.
+    cls = title_cls(ADEPT_TITLE, CARD_SIZE, 'rot')
+    fit = hdr_fit(ADEPT_TITLE, cls, CARD_SIZE, 'rot')
+    pad = 'padding-left:%.1fmm;padding-right:%.1fmm' % (MARK_PAD_MM, MARK_PAD_MM)
+    return ('<div class="card" style="--a:%s">'
+            '<div class="hdr" style="%s;%s">'
+            '<div class="t%s">%s</div><div class="s">%s &middot; Final Exam</div>'
+            '</div>'
+            '<div class="body" style="%s">%s<div class="spacer"></div>'
+            '<div class="ftr">Turn this card a quarter turn after each '
+            'strategy roll, so the next Rotation number is at the top.</div>'
+            '</div>%s</div>'
+            % (ADEPT_ACCENT, pad, fit, cls, ADEPT_TITLE, rung, pad, body,
+               edge_numbers(ADEPT_ACCENT)))
+
+
+def adept_sides():
+    """The four rung faces, as (fronts, backs) for a two-card duplex deck.
+
+    EASY WITH STANDARD AND HARD WITH NOBULOUS, which is the pairing a
+    player can act on: the two cards are "the gentle half" and "the hard
+    half", so the one you pick up is decided before you look at it.
+    """
+    faces = [adept_side(*r) for r in RUNGS]
+    return [faces[0], faces[2]], [faces[1], faces[3]]
 
 
 # ----------------------------------------------------------------- checks
@@ -295,8 +398,17 @@ def _norm(t):
     own name - a failure that looks like a render bug and is not one.
     And the collapse keeps a phrase from encoding where a line wrapped,
     which is the trap build_aosfinale.py's _book_check fell into.
+
+    AND THE CASE FOLD IS THE SAME KIND OF THING. `.hdr .s` carries
+    text-transform:uppercase, so a card whose subtitle reads "Easy &middot;
+    Final Exam" comes back from pdftotext as "EASY . FINAL EXAM" and a
+    case-sensitive test reports the rung missing from its own card. The
+    case a phrase is printed in is a stylesheet's business, not a
+    check's; what these comparisons are for is that the WORDS reached
+    the page.
     """
-    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', '', t))).strip()
+    return re.sub(r'\s+', ' ',
+                  html.unescape(re.sub(r'<[^>]+>', '', t))).strip().lower()
 
 
 def _flat(path):
@@ -346,8 +458,18 @@ def verify(label, faces, required):
 # be described, which is harder than it sounds and is why the first draft
 # of one usually fires on its author. Proved below to still reject the real
 # regression.
+#
+# AND THE CHIP TRACK IS IN HERE SINCE 2026-12-28, for the other reason a
+# thing gets banned: the component went. The rotation was a dial chip
+# moved along a printed track and is now the card itself, turned a
+# quarter turn a roll. A positive check cannot see the old description
+# sitting two sections above the new one - the AoS payload shipped
+# described twice, disagreeing, with every check green - so when a
+# component changes, its vocabulary goes in this tuple in the same edit.
 _RETIRED = ('target by 1 for each', 'base Target', 'Base successes',
-            'lose 1 Health for each success')
+            'lose 1 Health for each success',
+            'dial chip on', 'Move the chip', 'Advance the Master Adept',
+            'return the chip')
 
 
 def _book_check():
@@ -366,6 +488,13 @@ def _book_check():
         ('<b>%d</b> stacks' % STACKS, 'the stack count'),
         ('Rotation <b>%d</b>' % ROTATIONS, 'the rotation that costs Health'),
         ('lose <b>%d</b> Health' % ROTATION_HP, 'the Health price'),
+        # THE COMPONENT AND THE GESTURE, both printed on the card. A book
+        # that still described a chip on a track would pass every number
+        # above it and send the player looking for a piece that is not in
+        # the box.
+        ('quarter turn', 'the gesture that runs the clock'),
+        ('double-sided <b>Master Adept</b> cards, one side per difficulty',
+         'what the Master Adept card is'),
     ]
     for phrase, what in says:
         if re.sub(r'\s+', ' ', phrase) not in flat:
@@ -405,15 +534,31 @@ if __name__ == '__main__':
     faces = [exam_card(*e) for e in EXAMS]
     verify('Examinations', faces,
            [(n, '%d' % k, '%d' % FORMAT_SUCCESSES[f]) for n, _s, _d, f, k, _r, _fl in EXAMS])
-    adept = adept_cards()
-    verify('MasterAdept', adept, [('Master Adept',), ('Preparation', 'Aligned')])
+    fronts, backs = adept_sides()
+    # BOTH SIDES VERIFIED, which a duplex deck needs and a single-sided one
+    # does not: render_duplex builds two sheets, and a face that overflowed
+    # on the back sheet is a face nothing else in this file ever reads.
+    verify('MasterAdept (fronts)', fronts,
+           [('The Master Adept', 'Easy', 'Lose 1 Health'),
+            ('The Master Adept', 'Hard', 'Exhaust 1 available die')])
+    verify('MasterAdept (backs)', backs,
+           [('The Master Adept', 'Standard', 'Lose 1 Health'),
+            ('The Master Adept', 'Nobulous', 'knowledge at this rung')])
 
-    make_back('CardBack_NAPM_Exam', 'Master Adept', 'Examination', ACC, LANDSCAPE)
+    # THE BACK SAYS FINAL EXAM - Jon, 2026-12-28: "The Master Adept is the
+    # one administering the final exam." These nine cards ARE the Final
+    # Exam; the Master Adept is who sets it. The back read "Master Adept /
+    # Examination", which named the examiner where the exam should be.
+    make_back('CardBack_NAPM_Exam', 'Final Exam', 'Master Adept', ACC, LANDSCAPE)
     print("Examinations", render_deck('NAPM_Examinations', faces, 'NAP', LANDSCAPE,
                                       back='CardBack_NAPM_Exam'))
-    make_back('CardBack_NAPM_Adept', 'Master Adept', 'Reference', ADEPT_ACCENT, LANDSCAPE)
-    print("Master Adept", render_deck('NAPM_MasterAdept', adept, 'NAP', LANDSCAPE,
-                                     back='CardBack_NAPM_Adept'))
+    # AND THE ADEPT DECK HAS NO BACK OF ITS OWN ANY MORE. Every side is a
+    # rung's face, so `back='unique'` in tts/decks.py and the old
+    # CardBack_NAPM_Adept is gone - deploy.py --prune takes the sheet once
+    # this stops writing it, and the mod must be rebuilt before that prune
+    # or images/ keeps it against the mod's own baked URLs.
+    print("Master Adept", render_duplex('NAPM_MasterAdept', fronts, backs,
+                                        'NAP', LANDSCAPE), 'two-sided')
 
     # ONE BOOKLET, BUILT HERE AND NOT BY pack.py, which is the AoS draft
     # kit's arrangement and for its reason: adding NAPM to pack.GAMES makes

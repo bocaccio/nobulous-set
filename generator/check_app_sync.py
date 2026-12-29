@@ -6825,14 +6825,17 @@ _bagged = [d for o in _sv["ObjectStates"] if o["Name"] == "Bag"
 # about which book should move: the ending was the real one and aos.html
 # was the stale one, so on 2026-12-27 the finale went into aos.html and the
 # second book went.
-#   AND IT IS FIVE AGAIN SINCE 2026-12-28, for NAP - and the difference is
-# the whole of why this one stays. rules/nap.html is NOT stale: the Final
-# Exam is the ending NAP's ladder was measured through and the one the
-# finale button deals by default, while the Master Adept is a DRAFT beside
-# it that nothing has simulated. A second book is the right shape for a
-# draft ending beside a shipped one and the wrong shape for THE ending,
-# which is exactly what the AoS case decided; the two cases differ in which
-# of those they are.
+#   AND IT IS FIVE AGAIN SINCE 2026-12-28, for NAP - and that one is
+# UNCOMFORTABLE rather than decided. rules/nap.html is not stale: the
+# Final Exam is the ending NAP's ladder was measured through, and
+# simulation/nap.py models it. But the Master Adept is the only ending the
+# finale button deals, so by the AoS test - a second book is right for a
+# DRAFT ending beside a shipped one and wrong for THE ending - this book
+# should be a chapter of nap.html, and by the other half of it nap.html is
+# the calibrated game and should not be rewritten around something nothing
+# has simulated. The licence has run out and nothing has replaced it;
+# AGENTS.md says which way it can close. Do not resolve it by editing this
+# comment.
 # The two numbers are what they are because exactly one stands on the rail
 # at a time.
 check("there are five rulebooks, and one of them starts out",
@@ -6853,6 +6856,35 @@ check("the script names a rulebook for every game",
 # moment a player presses the button. There were two such keys while the
 # attrition finale had a book - AoSF went home to the AoS box - which is
 # what made RULES_BOX a table rather than an `if`.
+# AND EVERY RUNG IS ON ITS OWN SIDE OF THE RIGHT MASTER ADEPT CARD. The
+# deck is two DOUBLE-SIDED cards over four difficulties, so a player's
+# card is a (card, face) pair and three of the four rungs are wrong if
+# only the card is right. build_napmaster.adept_sides() renders RUNGS in
+# order as fronts [0, 2] and backs [1, 3], so rung i is card i//2 + 1,
+# face up when i is even; tts/lua.lua types that pairing out as two
+# tables, and NOTHING ELSE COMPARES THEM. A face off by one deals a player
+# somebody else's difficulty and every count on the table still reads
+# right - the same shape as a card losing its text to another card, which
+# is the failure the AoS book check could not see.
+_rungs = [r[0] for r in (py_tables("generator/build_napmaster.py").get("RUNGS") or [])]
+_pair = re.search(r"return \[faces\[0\], faces\[2\]\], \[faces\[1\], faces\[3\]\]",
+                  text("generator/build_napmaster.py"))
+check("build_napmaster.py still renders RUNGS as fronts 0,2 over backs 1,3",
+      bool(_pair) and len(_rungs) == 4, "rungs %r" % (_rungs,))
+def _lua_table(name, pattern):
+    m = re.search(r"%s = \{([^}]*)\}" % name, _sv["LuaScript"])
+    return dict(re.findall(pattern, m.group(1))) if m else {}
+
+_acard = dict((k, int(v)) for k, v in _lua_table(
+    "NAPM_ADEPT_CARD", r"(\w+) = (\d+)").items())
+_aface = _lua_table("NAPM_ADEPT_FACE", r"(\w+) = (FACEUP|FACEDOWN)")
+_want_pair = dict((r, (i // 2 + 1, "FACEUP" if i % 2 == 0 else "FACEDOWN"))
+                  for i, r in enumerate(_rungs))
+_got_pair = dict((r, (_acard.get(r), _aface.get(r))) for r in _rungs)
+check("the mod deals each rung its own side of the Master Adept",
+      bool(_rungs) and _got_pair == _want_pair,
+      "want %r, got %r" % (_want_pair, _got_pair))
+
 _hmap = dict(re.findall(r"\['([^']+)'\] = '([^']+)'",
                         re.search(r"HOME = \{(.*?)\}",
                                   _sv["LuaScript"], re.S).group(1)))

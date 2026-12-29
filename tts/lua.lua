@@ -1048,7 +1048,7 @@ IN_THE_BAG = { 'Final Exams', 'Prototyrant Systems (A / B)',
                'Tyrant Attacks', 'Wake-Up',
                'Attrition Missions', 'Attrition Threats',
                'Attrition Payload',
-               'Master Adept Examinations', 'Master Adept Reference' }
+               'Final Examinations', 'Master Adept' }
 
 -- The printed layout under the cards. One per game, each its own tile
 -- in its own bag, which is what lets them be different felts.
@@ -5066,6 +5066,18 @@ end
 -- and the index IS the slot, so reordering this line moves the stacks.
 NAPM_ORDER = {'Written', 'Practical', 'Demonstration'}
 
+-- WHICH OF THE TWO MASTER ADEPT CARDS A RUNG IS ON, AND WHICH WAY UP.
+-- build_napmaster.adept_sides() renders fronts [Easy, Hard] against backs
+-- [Standard, Nobulous], so card 1 is the gentle half and card 2 the hard
+-- half, and a rung's FACE is which side of its card is up. These two
+-- tables are the only place that pairing is written on this side of the
+-- repository; check_app_sync.py holds them against the generator, because
+-- a face that is off by one deals a player somebody else's difficulty and
+-- every count on the table still reads right.
+NAPM_ADEPT_CARD = {Easy = 1, Standard = 1, Hard = 2, Nobulous = 2}
+NAPM_ADEPT_FACE = {Easy = FACEUP, Standard = FACEDOWN,
+                   Hard = FACEUP, Nobulous = FACEDOWN}
+
 -- THE MASTER ADEPT DRAFT FINALE, 2026-12-28. Three stacks of three, one
 -- per FORMAT, with all four subjects among the nine, and the top card of
 -- each turned face up.
@@ -5118,9 +5130,9 @@ function startMasterAdept()
   local pick, subjects, byName = nil, '', nil
   step(function() clearBoxes(napMasterBoxes()) end)
   step(function()
-    exams = deckOut('Master Adept Examinations', OFF, FACEDOWN)
+    exams = deckOut('Final Examinations', OFF, FACEDOWN)
     if not exams then
-      say('No Master Adept Examinations in the NAP box.')
+      say('No Final Examinations in the NAP box.')
       return
     end
     -- THREE OF EACH FORMAT, REDEALT UNTIL ALL FOUR SUBJECTS APPEAR. The
@@ -5172,7 +5184,7 @@ function startMasterAdept()
   for n = 1, #NAPM_ORDER do
     step(function()
       if not exams or not pick then return end
-      local base = CARD_NAME['Master Adept Examinations'] or 'Examination'
+      local base = CARD_NAME['Final Examinations'] or 'Examination'
       if not byName then
         byName = {}
         for _, e in ipairs(exams.getObjects()) do
@@ -5200,25 +5212,46 @@ function startMasterAdept()
     -- than staying on the felt beside the stacks, where a fourth pile
     -- reads as a fourth stack.
     if exams then putHome(exams) end
-    -- THE REFERENCE PAIR HEADS THE ROW, in the space the top row's Time
-    -- Slot card has just left: Jon's layout of 2026-12-28, "in the
-    -- leftmost slot of the top row put the adept card and place the three
-    -- exam stacks in the next three slots". It reads as one line now -
-    -- what you are being examined on, then the three examinations - where
-    -- it sat on the old Assignment-deck space before, a row up and with
-    -- nothing beside it.
-    adept = deckOut('Master Adept Reference', OFF, FACEUP)
+    -- THE EXAMINER HEADS THE ROW, in the space the top row's Time Slot
+    -- card has just left: Jon's layout of 2026-12-28, "in the leftmost
+    -- slot of the top row put the adept card and place the three exam
+    -- stacks in the next three slots". It reads as one line - who is
+    -- examining you, then the three papers in front of you.
+    --
+    -- ONE CARD, ONE SIDE, AND IT IS THE DIFFICULTY'S. The deck is two
+    -- DOUBLE-SIDED cards covering the four rungs, so the card the player
+    -- wants is a (card, face) pair and the other card is not theirs. A
+    -- deck dealt whole would put two cards and three wrong rungs on the
+    -- felt, which is `duplex-deck-faces` exactly: the back is a game
+    -- face, so there is no state in which dealing the pile is right.
+    adept = deckOut('Master Adept', OFF, FACEUP)
     if adept then
-      adept.setPosition({napMasterSlotX(0), 3, napRowZ(1)})
-      adept.setRotation(FACEUP)
+      local n, side = NAPM_ADEPT_CARD[STATE.difficulty] or 1,
+                      NAPM_ADEPT_FACE[STATE.difficulty] or FACEUP
+      local base = CARD_NAME['Master Adept'] or 'Adept Card'
+      local want, spare = nil, {}
+      for _, c in ipairs(adept.getObjects() or {}) do
+        if c.nickname == base .. ' ' .. n then want = c.guid
+        else table.insert(spare, c.guid) end
+      end
+      local card = want and adept.takeObject({
+        guid = want, position = {napMasterSlotX(0), 3, napRowZ(1)},
+        rotation = side, smooth = false })
+      if card then card.setRotation(side) end
+      -- AND THE OTHER CARD GOES HOME. It carries two rungs nobody is
+      -- playing; left on the felt beside the stacks it reads as a
+      -- component of this game, which it is not today.
+      putHome(adept)
     end
   end)
   step(function()
-    say('THE MASTER ADEPT -- DRAFT FINALE. The Time Slot cards are back in' ..
+    say('THE FINAL EXAM -- DRAFT ENDING. The Time Slot cards are back in' ..
         ' the box: the day is over. The top row reads left to right -- the' ..
-        ' Master Adept reference, then three stacks of three, one per' ..
-        ' format. The top card of each stack is the active examination;' ..
-        ' the two under it stay face down.' ..
+        ' Master Adept, who is setting this exam, then three stacks of' ..
+        ' three, one per format. The top card of each stack is the active' ..
+        ' paper; the two under it stay face down. The Master Adept card' ..
+        ' shows YOUR difficulty: turn it a quarter turn after each' ..
+        ' strategy roll, so the next Rotation number is at the top.' ..
         ' ' .. subjects .. '.' ..
         ' NOTHING HERE HAS BEEN SIMULATED: the shipped Final Exam is the' ..
         ' calibrated ending, and this one is a draft. Its rulebook is out' ..

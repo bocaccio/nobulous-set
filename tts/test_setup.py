@@ -1907,8 +1907,8 @@ def in_the_bag_assertions():
     # draft finale dealt nothing at all and every other owner agreed.
     want("nine decks are declared as staying in the bag", bagged,
          ["Attrition Missions", "Attrition Payload", "Attrition Threats",
-          "Final Exams", "Master Adept Examinations",
-          "Master Adept Reference", "Prototyrant Systems (A / B)",
+          "Final Examinations", "Final Exams",
+          "Master Adept", "Prototyrant Systems (A / B)",
           "Tyrant Attacks", "Wake-Up"])
     for which, tier in (("BAT", 0), ("BAT", 3), ("NAP", 0), ("NAP", 3),
                         ("AoS", 0), ("AoS", 3)):
@@ -3389,7 +3389,7 @@ def finale_assertions():
         # alone. READ FROM AOS_OFFER, because it was a literal 6 until
         # 2026-12-15 and the offer is the one thing about AoS setup that
         # has moved twice.
-        dealt = {"NAP": ("Master Adept Examinations", 9),
+        dealt = {"NAP": ("Final Examinations", 9),
                  "BAT": ("Tyrant Attacks", 7),
                  "AoS": ("Assemblies", int(g.AOS_OFFER))}[game]
         want("%s: the finale deals %d %s" % (game, dealt[1], dealt[0]),
@@ -4111,9 +4111,12 @@ def master_adept_assertions():
     g.btnFinale()
     drain(w)
     want("the finale button deals nine Master Adept Examinations",
-         on_table(w, "Master Adept Examinations", "Examination"), 9)
-    want("...and the two reference cards",
-         on_table(w, "Master Adept Reference", "Adept Card"), 2)
+         on_table(w, "Final Examinations", "Examination"), 9)
+    # ONE ADEPT CARD, NOT TWO. The deck is two DOUBLE-SIDED cards
+    # covering the four rungs, so a player's card is a (card, face) pair
+    # and the other card carries two rungs nobody is playing.
+    want("...and exactly one Master Adept card, not the pair",
+         on_table(w, "Master Adept", "Adept Card"), 1)
     # THE SHIPPED EXAM MUST STAY IN THE BOX, which counting the nine
     # cannot prove: a finale that dealt both would read as nine too.
     want("...and leaves the shipped Final Exams in the bag",
@@ -4155,7 +4158,7 @@ def master_adept_assertions():
     # AND THE REFERENCE PAIR HEADS THE ROW, in the space the Time Slot
     # card just left.
     ad = [o for o in w.table.values() if o.name.startswith("Adept Card")
-          or o.name == "Master Adept Reference"]
+          or o.name == "Master Adept"]
     want("the Master Adept reference heads the row",
          sorted(set((round(float(o.pos[0]), 2), round(float(o.pos[2]), 2))
                     for o in ad)),
@@ -4169,6 +4172,25 @@ def master_adept_assertions():
     subj = set(str(g.NAPM_SUBJECT[i]) for i in idx)
     want("...covering all four subjects", sorted(subj),
          ["Anatomy", "Engineering", "Procedure", "Theory"])
+
+    # AND EVERY RUNG GETS ITS OWN SIDE. This is the assertion that would
+    # catch the pairing being off by one, which no count can see: the
+    # table would hold one Adept card at every rung either way, and the
+    # player would simply be reading somebody else's difficulty. Card 1
+    # is Easy over Standard and card 2 is Hard over Nobulous, so the FACE
+    # is half the answer - three of the four rungs are wrong if only the
+    # card is right.
+    for rung, card, down in (("Easy", 1, False), ("Standard", 1, True),
+                             ("Hard", 2, False), ("Nobulous", 2, True)):
+        w2, g2 = start(rung, 0, Panel())
+        g2.setupNAP()
+        drain(w2)
+        g2.btnFinale()
+        drain(w2)
+        got = [(o.name, bool(o.is_face_down)) for o in w2.table.values()
+               if o.name.startswith("Adept Card")]
+        want("%s is dealt its own side of the Master Adept" % rung,
+             got, [("Adept Card %d" % card, down)])
 
     # AND A FRESH SETUP PUTS THE SHIPPED BOOK BACK. The corner follows
     # STATE.finale now rather than a flag of its own, and every setup
@@ -4197,7 +4219,7 @@ def master_adept_assertions():
     want("startExam still deals the shipped Final Exams",
          on_table(w, "Final Exams", "Final Exam") > 0, True)
     want("...and no Master Adept Examination with it",
-         on_table(w, "Master Adept Examinations", "Examination"), 0)
+         on_table(w, "Final Examinations", "Examination"), 0)
     want("...and it still keeps the Time Slot cards out",
          len([o for o in w.table.values()
               if o.name.startswith("Time Slot")]) > 0, True)

@@ -5,10 +5,20 @@ said "DESIGN ONLY, nothing implements any of it" for a few hours and was
 true when written; what is true now is narrower and worse.
 
 What EXISTS: `generator/build_napmaster.py` renders `NAPM_Examinations`
-(12) and `NAPM_MasterAdept` (2); `rules/nap_finale_master.html` ->
+(12) and `NAPM_MasterAdept` (2, **double-sided**); `rules/nap_finale_master.html` ->
 `rules/NAP_Finale_Master_Adept.pdf` is the book, a fifth Custom_PDF in the
 NAP box; `startMasterAdept` in `tts/lua.lua` deals it, and `FINALE.NAP`
 points at it, so **this is the only ending the NAP finale button starts**.
+
+**AND IT IS THE FINAL EXAM, ADMINISTERED BY THE MASTER ADEPT** - Jon,
+2026-12-28, correcting the framing the first build shipped with: "The
+Master Adept is the one administering the final exam. The cards should
+have Final Exam on the back (and the label)." So the twelve are Final Exam
+cards and the Master Adept is the examiner, not the deck. The TTS deck is
+`Final Examinations` and not `Final Exams`, because the shipped
+`NAP_FinalExams` already answers to both `Final Exams` and `Final Exam`
+and `check_app_sync.py` refuses two decks one nickname - a naming
+constraint from the mod, visible nowhere on a printed card.
 
 What DOES NOT: **no model, and therefore no figure.** `simulation/napm.py`
 does not exist. `simulation/nap.py` carries the shipped Final Exam and
@@ -162,6 +172,21 @@ subject's Credits to one stack, and keeps all four subjects live.
   It needed a component the set does not print: at Easy it was four points
   committable separately across three examinations and persisting across
   rolls, which one dial chip cannot hold.
+- [DECIDED, 2026-12-28] **And the rotation timer stopped needing one too.**
+  It was a chip walked along a printed track; it is now the Master Adept
+  card ITSELF, given a quarter turn after each strategy roll, with a
+  Rotation number in each corner and the one at the top being the current
+  one. Jon: "Master Adept card rotates. There should be two double-sided
+  cards (one side for each difficulty level)." That is 2 cards for 4
+  rungs, each side printing only its own rung's exhaust pattern and Credit
+  values, so the card in front of a player describes their game and no
+  other - and the whole finale now prints inside `components-are-cards`
+  with no token at all.
+- [DECIDED, 2026-12-28] The pairing is **card 1 Easy over Standard, card 2
+  Hard over Nobulous**, which is RUNGS order as fronts 0,2 over backs 1,3.
+  `check_app_sync.py` holds `tts/lua.lua`'s two lookup tables against that,
+  because a face off by one deals a player somebody else's difficulty and
+  every count on the table still reads right.
 - [DECIDED] Its job passes to **difficulty-specific Credit values printed
   on the Master Adept card**, which needs no new component.
 - [PROPOSED] The values. Jon marked these provisional.

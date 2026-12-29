@@ -66,35 +66,49 @@ DECKS = [
     # 9 wide for the same reason as NAP_Tasks above.
     dict(key='NAP_FinalExams', count=12, w=9, h=2, back='CardBack_NAP_FinalExam',
          land=True, game='NAP', label='Final Exams', card='Final Exam'),
-    # THE MASTER ADEPT DRAFT FINALE, 2026-12-28. Both decks are NAPM_*, and
-    # NAP_FinalExams above is untouched: this is a draft ending beside a
-    # shipped one, so both are on the table and the player chooses.
+    # THE MASTER ADEPT'S FINAL EXAM, 2026-12-28. Both decks are NAPM_*, and
+    # NAP_FinalExams above is untouched: it is the ending rules/nap.html
+    # describes and simulation/nap.py models, kept and reached by nothing.
     #
-    # `card` IS 'Examination' AND NOT 'Final Exam'. Both decks can be out at
-    # once, and build_mod.py nicknames a deck's cards '<card> N' - so
-    # sharing a base would put two different 'Final Exam 3' objects on one
-    # table, which is the collision AoSF_Assemblies made against
-    # AoS_Assemblies on 2026-12-27. check_app_sync.py counts distinct deck
-    # keys per nickname now and is the only thing that would ever say so.
+    # 'FINAL EXAMINATIONS' AND NOT 'FINAL EXAMS', which is what these cards
+    # ARE - Jon, 2026-12-28: "The Master Adept is the one administering the
+    # final exam." The printed back says Final Exam and so does every
+    # card's subtitle; this label cannot, because NAP_FinalExams two
+    # entries up already answers to 'Final Exams' and to 'Final Exam', and
+    # check_app_sync.py refuses two decks one nickname.
+    #
+    # `card` IS 'Examination' FOR THE SAME REASON. build_mod.py nicknames
+    # a deck's cards '<card> N', so sharing a base would put two different
+    # 'Final Exam 3' objects in one box - the collision AoSF_Assemblies
+    # made against AoS_Assemblies on 2026-12-27, which nothing in the
+    # repository would have reported until that check was written.
     dict(key='NAPM_Examinations', count=12, w=9, h=2, back='CardBack_NAPM_Exam',
-         land=True, game='NAP', label='Master Adept Examinations',
+         land=True, game='NAP', label='Final Examinations',
          card='Examination'),
-    # TWO CARDS UNDER ONE BASE NAME, positionally 'Adept Card 1' and
-    # 'Adept Card 2' - the rotation cycle and the difficulty table. A
-    # `names` list would read better and there is no longer any: that
-    # mechanism was added for AoSD_Missions and deleted with the kit, so
-    # using it here would mean re-adding it to build_mod.py for two cards.
-    # The base name needs a HOME entry or putHome does nothing at all,
-    # silently, which is the trap that list came with.
-    # 'MASTER ADEPT REFERENCE' AND NOT 'MASTER ADEPT', which was the first
-    # label and is a literal PREFIX of the deck above it. check_app_sync.py
-    # refuses that outright: a card matched by another deck's name fails
-    # SILENTLY, which is how BAT Tier II once looked for "Upgrades " among
-    # cards called "Upgrade N", removed nothing, and added six cards to a
-    # deck that was already full. Neither of these two labels is a prefix
-    # of the other now.
-    dict(key='NAPM_MasterAdept', count=2, w=2, h=1, back='CardBack_NAPM_Adept',
-         land=True, game='NAP', label='Master Adept Reference',
+    # TWO CARDS, FOUR SIDES, ONE SIDE A DIFFICULTY - Jon, 2026-12-28:
+    # "There should be two double-sided cards (one side for each
+    # difficulty level)". 'Adept Card 1' is Easy over Standard and
+    # 'Adept Card 2' is Hard over Nobulous, which is the order
+    # build_napmaster.adept_sides() renders and the order startMasterAdept
+    # reads - positional, like every deck here, so moving a rung in RUNGS
+    # deals the wrong card at the wrong difficulty.
+    #
+    # back='unique' BECAUSE THE BACK IS A GAME FACE. render_duplex writes
+    # NAPM_MasterAdept_TTS_back.png, and dealing this deck face DOWN is
+    # how the finale shows Standard and Nobulous - it hides nothing and
+    # reveals nothing, which is what `duplex-deck-faces` means. The old
+    # CardBack_NAPM_Adept is gone: every side is somebody's rung.
+    #
+    # 'MASTER ADEPT' IS FREE ONLY BECAUSE THE DECK ABOVE GAVE IT UP. It
+    # was 'Master Adept Reference' for exactly one day, because
+    # 'Master Adept ' is a literal PREFIX of 'Master Adept Examinations'
+    # and check_app_sync.py refuses that outright: a card matched by
+    # another deck's name fails SILENTLY, which is how BAT Tier II once
+    # looked for "Upgrades " among cards called "Upgrade N", removed
+    # nothing, and added six cards to a deck that was already full. If
+    # these labels ever move again, check that pair first.
+    dict(key='NAPM_MasterAdept', count=2, w=2, h=1, back='unique',
+         land=True, game='NAP', label='Master Adept',
          card='Adept Card'),
     # THREE TIME SLOTS, ONE BACK, AND NO SLICING. This was NAP_SlotsFINF,
     # 6x1, under TWO decks sharing one face - the Slots wanting the Time

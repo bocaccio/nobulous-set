@@ -1309,14 +1309,69 @@ put the Final Exam back on the button. Until one of them happens, a second
 book in the NAP box is the shape AGENTS.md itself calls wrong for THE
 ending, and it is carried knowingly.
 
+AND IT IS THE FINAL EXAM, THE MASTER ADEPT IS THE EXAMINER. Jon,
+2026-12-28, the day it shipped: "The Master Adept is the one administering
+the final exam. The cards should have Final Exam on the back (and the
+label). The card that gets rotated is missing." The first build had named
+the whole ending after the examiner and had printed no rotating card at
+all - the book moved a dial chip along a track, which is a COMPONENT THE
+SET DOES NOT MAKE, and the design document had said so in as many words
+about supplemental knowledge while quietly asking for one here.
+  THE LABEL COULD NOT BE 'FINAL EXAMS'. The shipped `NAP_FinalExams`
+already answers to both `Final Exams` and `Final Exam`, and
+`check_app_sync.py` refuses two decks one nickname, so the TTS deck is
+`Final Examinations` and the cards are `Examination N`. The printed back
+and every card's subtitle say Final Exam; only the mod's label cannot.
+That constraint is invisible on the card itself, so the deck's own
+comment in `tts/decks.py` is where it is written down.
+
+AND THE ROTATING CARD IS THE CARD, 2026-12-28. Jon: "Master Adept card
+rotates. There should be two double-sided cards (one side for each
+difficulty level)." So `NAPM_MasterAdept` is DUPLEX, `back='unique'`,
+2 cards over 4 rungs - card 1 Easy over Standard, card 2 Hard over
+Nobulous, which is RUNGS order as fronts 0,2 over backs 1,3. Each side
+prints only its own rung's exhaust pattern and Credit values, so the card
+in front of a player describes their game and no other, and the dial chip
+is gone: the finale prints inside `components-are-cards` with no token.
+  A (CARD, FACE) PAIR IS NOT A DECK TO DEAL. `startMasterAdept` takes ONE
+card by nickname and sends the rest of the deck home. Dealing the pile
+would put two cards and three wrong rungs on the felt, which is
+`duplex-deck-faces` exactly - the back IS a game face, so there is no
+state in which dealing it whole is right.
+  AND NOTHING COMPARED THE PAIRING UNTIL THE SAME DAY. An off-by-one face
+deals a player somebody else's difficulty AND EVERY COUNT ON THE TABLE
+STILL READS RIGHT: one Adept card, nine examinations, three stacks. So
+`check_app_sync.py` reads `build_napmaster.py`'s RUNGS and holds
+`tts/lua.lua`'s `NAPM_ADEPT_CARD` / `NAPM_ADEPT_FACE` against it, and
+`test_setup.py` deals all four rungs and asserts the pair; both were
+proved to reject a swapped face and a wrong card rather than assumed to.
+  AND THE BOOK'S OLD COMPONENT WENT INTO `_RETIRED`. A positive phrase
+check cannot see a chip-and-track description sitting two sections above
+the new one - the AoS payload shipped described twice, disagreeing, with
+every check green - so when a component changes, its vocabulary goes in
+that tuple in the same edit.
+
+AND A HEADER PADDING IS gen.py's TO GIVE. Both top corners of this card
+carry a Rotation mark, so the title has 7.4mm less room at each side.
+`gen.HDR_STYLES` has a `'rot'` entry for it and `build_napmaster.py`
+passes that name to `title_cls` and `hdr_fit` - the thing this file tells
+you to do, and the thing the first two attempts did not: edge MIDPOINTS
+put the top mark through the middle of the title, and walking the border
+clockwise put mark 4 under the title's first letter AND accent-on-accent,
+where it was simply invisible. Two of the four marks are white because
+they are the two at the CARD's top, which is a fact about the card and
+not about the Rotation - the band is always at the top whichever way
+round the card is lying.
+
 WHAT THE MASTER ADEPT IS, as a parallel kit that touches no shipped deck,
 rule, mix or model:
 
   - `generator/build_napmaster.py` -> `NAPM_Examinations` (12) and
-    `NAPM_MasterAdept` (2), both landscape, plus `out/NAPM_Kit_PnP.pdf`.
-    `NAP_FinalExams` IS UNTOUCHED. The twelve are the shipped twelve
-    reclassified into Written / Practical / Demonstration, three per
-    subject, with knowledge costs 4/2/3 and successes 2/4/3.
+    `NAPM_MasterAdept` (2, DOUBLE-SIDED), both landscape, plus
+    `out/NAPM_Kit_PnP.pdf`. `NAP_FinalExams` IS UNTOUCHED. The twelve are
+    the shipped twelve reclassified into Written / Practical /
+    Demonstration, three per subject, with knowledge costs 4/2/3 and
+    successes 2/4/3.
   - `rules/nap_finale_master.html` -> `rules/NAP_Finale_Master_Adept.pdf`,
     the FIFTH Custom_PDF, in the NAP box under the key `NAPM`.
   - `rules/NAP_FINALE_MASTER_ADEPT.md` is the design, 21 [DECIDED] and 7
