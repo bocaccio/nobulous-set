@@ -5229,10 +5229,9 @@ function startMasterAdept()
       local n, side = NAPM_ADEPT_CARD[STATE.difficulty] or 1,
                       NAPM_ADEPT_FACE[STATE.difficulty] or FACEUP
       local base = CARD_NAME['Master Adept'] or 'Adept Card'
-      local want, spare = nil, {}
+      local want = nil
       for _, c in ipairs(adept.getObjects() or {}) do
-        if c.nickname == base .. ' ' .. n then want = c.guid
-        else table.insert(spare, c.guid) end
+        if c.nickname == base .. ' ' .. n then want = c.guid end
       end
       local card = want and adept.takeObject({
         guid = want, position = {napMasterSlotX(0), 3, napRowZ(1)},
