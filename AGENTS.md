@@ -1441,16 +1441,45 @@ rung pair needs no edit.
   AND THE STUB HAD KEPT THAT CARD INSIDE A LIVE DECK since it was written,
 which is why 2880 assertions passed over a deal that left a card on the
 felt. `World.collapse` models the destruction and `Obj.takeObject` honours
-it; it is ON FOR THE MASTER ADEPT ALONE, and that is a scope and not a
-dodge. Turning it on for the whole suite fails 25 assertions across six
-other setups, and they are NOT this bug in other hats: NAP strands a
-Following Setback in the air and loses a Time Slot on the second deal, AoS
-leaves an Element Mat in the staging band, BAT leaves an unnamed deck
-nothing can stow, and all three character decks keep a card back when every
-put is refused. WIDENING THAT DIAL IS THE NEXT PIECE OF WORK ON
-`tts/test_setup.py`, with the list in `World.collapse`'s own comment as the
-place to start. The guard was proved: with the old one-line put back, all
-four rungs report two Adept cards on the table instead of one.
+it. IT IS ON FOR THE WHOLE SUITE SINCE THE SAME DAY, on Jon's word, and
+turning it on cost 64 assertions across six setups - every one of them a
+real thing the table does that nothing here could see:
+
+  - `moveN` filed a corpse whenever it left a remainder of ONE, so NAP left
+    a Setback standing in the air at every rung. THIS WAS THE ONE CASE
+    `lua.lua` HAD WRITTEN DOWN AND DECLINED TO FIX, on the grounds that the
+    alternative duplicated a FINF card - and FINF left the game on
+    2026-12-10, so the reason had expired and nothing said so. A refusal
+    with a reason attached needs re-reading when the reason dies.
+  - `deckOut`'s `setName` is REFUSED on a deck TTS built in the same frame,
+    so a rebuilt deck was nameless; `CARD_NAME['']` is nil, the label was
+    '', every `label .. ' ' .. i` missed, and `column` dealt NOTHING AND
+    SAID NOTHING - three Time Slots became none on the second setup of a
+    session, and the nameless deck was one no box would take. `cardLabel`
+    reads the CARDS rather than the container now.
+  - `snapFirst` hunted the card a deal leaves behind BY POSITION, within
+    6.0 of a slot a rebuilt deck can never reach, so Time Slot 1, Lab Rat 1
+    and Element Mat 1 sat in the staging band. It takes the kept card's
+    GUID now, which `column` and `lineUp` know because they deal from the
+    far end back precisely so card one is the one left standing.
+  - and the stub would file a DESTROYED deck into a bag, which TTS cannot
+    do: what came back out was an empty husk under the dead deck's
+    nickname, counting as a card of a family that was really in the bag -
+    four Apprentices in a game that has three.
+
+WHAT IS LEFT IS ONE CARD UNDER TOTAL REFUSAL. With every put refused
+nothing can be filed anywhere, so the last card of a character stack - the
+one TTS respawns loose - stays at `OFF`. It DOES NOT ACCUMULATE (the same
+single card at 8, 14 and 24 presses, where the bug that assertion was
+written for stacked one per press), one working press clears it through
+`deckOut`'s own table sweep, and the realistic 1-in-3 and 1-in-2 refusal
+loads leave the band clean. So that assertion dropped from "nothing" to "at
+most one", with the clearing press asserted beside it.
+  FIVE OF THE SIX FIXES WERE PROVED by putting the old line back and
+counting: 44, 12, 8, 8 and 3 failures. THE SIXTH WAS NOT AND WAS REMOVED -
+a deferred second `setName` in `deckOut` read 0 either way, because
+`putHome`'s `nameIt` already waits that refusal out. A guard no test can
+reject is a guard nobody can trust.
 
 AND THE BUTTON SAYS `Start the Final Exam` AGAIN, WHICH IS NOT A REVERT.
 The retired `Ending` toggle's button said that while dealing the shipped

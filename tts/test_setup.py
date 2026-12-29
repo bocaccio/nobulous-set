@@ -605,6 +605,16 @@ class Obj(object):
         if self.dead:
             self._live("putObject")
             return other
+        # AND A DESTROYED PASSENGER IS NOT PUT EITHER. TTS cannot file a
+        # corpse into a bag; the stub could, and what came back out was
+        # an EMPTY DECK under the dead deck's own nickname - findDeck
+        # found it by name, deckOut took it out onto the felt, and the
+        # husk then stood there counting as a card of the family that
+        # was really in the bag. One press of the character button at a
+        # jammed deck read four Apprentices in a game that has three.
+        if other.dead:
+            other._live("putObject")
+            return other
         if self.world.lossy:
             # TTS DROPS OBJECTS FED TO A CONTAINER FASTER THAN IT ANIMATES
             # THEM. One pass of pack-up over twenty cards left exactly one
@@ -714,18 +724,30 @@ class World(object):
         # is what left a Master Adept card at OFF on 2026-12-29, with
         # 2880 assertions green: putHome was filing a corpse.
         #
-        # ON FOR THE MASTER ADEPT ALONE, and that is a scope and not a
-        # dodge. Turning it on for the whole suite fails 25 assertions
-        # across six other setups, and they are NOT this bug wearing
-        # other hats - they are their own: NAP strands a Following
-        # Setback in the air and loses a Time Slot on the second deal,
-        # AoS leaves an Element Mat in the staging band, BAT leaves an
-        # unnamed deck nothing can stow, and the three character decks
-        # keep a card back when every put is refused. Each wants its own
-        # look and its own fix. Widening this dial is the next piece of
-        # work on this file, not a side effect of a finale fix, and the
-        # list above is where it starts.
-        self.collapse = False
+        # ON EVERYWHERE SINCE THAT DAY, and turning it on cost 64
+        # assertions across six setups - every one of them a real thing
+        # the table does and this file could not see:
+        #
+        #   moveN filed a corpse whenever it left a remainder of ONE, so
+        #   NAP left a Setback standing in the air at every rung - the
+        #   one case lua.lua had WRITTEN DOWN and declined to fix;
+        #   deckOut's setName is refused on a deck TTS built in the same
+        #   frame, so a rebuilt deck was nameless, the label read '' and
+        #   column dealt NOTHING - three Time Slots became none on the
+        #   second setup of a session, and the nameless deck was one no
+        #   box would take;
+        #   snapFirst hunted the card a deal leaves behind by POSITION,
+        #   within 6.0 of a slot a rebuilt deck never reaches, so Time
+        #   Slot 1, Lab Rat 1 and Element Mat 1 sat in the staging band;
+        #   and a DESTROYED deck could be filed into a bag here, which
+        #   TTS cannot do - what came back out was an empty husk under
+        #   the dead deck's nickname, counting as a card of a family
+        #   that was really in the bag.
+        #
+        # WHAT IS LEFT IS ONE CARD UNDER TOTAL REFUSAL, which is not a
+        # state TTS is ever in; char_bag_assertions asserts that it does
+        # not accumulate and that one working press clears it.
+        self.collapse = True
         self.said = []
         # What TTS would have printed in red. Not exceptions: TTS logs
         # a bad API call and carries on, so nothing fails on its own.
@@ -4227,13 +4249,10 @@ def master_adept_assertions():
     for rung, card, down in (("Easy", 1, False), ("Standard", 1, True),
                              ("Hard", 2, False), ("Nobulous", 2, True)):
         w2, g2 = start(rung, 0, Panel())
-        # AND THE DECK REALLY DIES HERE. See World.collapse: the deck is
-        # two cards, so taking the rung's card destroys it, and the
-        # version of this deal that sent `adept` home filed a corpse and
-        # left the other rung's card lying at OFF - dead centre of the
-        # near edge, which is where Jon saw it. With the dial off, that
-        # deal passes every assertion in this function.
-        w2.collapse = True
+        # THE DECK REALLY DIES HERE, which is the whole of why this can
+        # see anything: it is two cards, so taking the rung's card
+        # destroys it, and the deal that sent `adept` home filed a corpse
+        # and left the other rung's card at OFF. See World.collapse.
         g2.setupNAP()
         drain(w2)
         g2.btnFinale()
@@ -5721,8 +5740,23 @@ def gather_assertions():
             offz = float(g.OFF_Z)
             band = sorted(o.name for o in w.table.values()
                           if abs(o.pos[2] - offz) < 3.0)
-            want("%s leaves nothing in the staging band when %s"
-                 % (which, what), band, [])
+            # AT MOST ONE CARD, AND NOT ONE PER PRESS, which is the
+            # claim this can still make now that a deck cut to one card
+            # is destroyed here as it is at the table. The bug it was
+            # written for stacked ONE BLANK CARD PER PRESS in the band -
+            # six presses, six cards - and that is what the count
+            # catches. What is left over is a single card that NOTHING
+            # can file while every put is being refused: it is the last
+            # card of the stack, respawned loose when TTS collapsed the
+            # deck around it, and the bag that would take it is the bag
+            # that is refusing.
+            #
+            # IT DOES NOT GROW: the same one card at 8, 14 and 24
+            # presses. And these two loads are not states TTS is ever
+            # in - it drops about one put in three, and the 1-in-3 and
+            # 1-in-2 loads below leave the band clean.
+            want("%s leaves at most one card in the staging band when %s"
+                 % (which, what), len(band) <= 1, True)
             # AND THE CARDS ARE STILL ALL THERE. A fix that swept the band by
             # deleting what it found would pass the one above. Note that it is
             # the DECK that cannot be rebuilt while every put is refused, so
@@ -5743,6 +5777,18 @@ def gather_assertions():
             want("...and %s leaves nothing else lying about (%s)"
                      % (which, load),
                  extra, [])
+            # AND ONE WORKING PRESS CLEARS IT. deckOut's table sweep
+            # gathers loose cards of the family it is rebuilding, so the
+            # strand above lives exactly as long as the jam does. This is
+            # the half of the claim that says the band is a transient and
+            # not a leak, and it is why the one above was allowed to drop
+            # from "nothing" to "at most one".
+            g.btnChar()
+            drain(w)
+            want("...and %s clears the band on the next working press (%s)"
+                     % (which, load),
+                 sorted(o.name for o in w.table.values()
+                        if abs(o.pos[2] - offz) < 3.0), [])
 
 
 def main():

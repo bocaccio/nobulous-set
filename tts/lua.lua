@@ -1693,6 +1693,39 @@ function contents(obj)
   return nil
 end
 
+-- THE NAME THE CARDS OF A DECK CARRY, which is not the deck's own: a
+-- card of Time Slots is a Time Slot.
+--
+-- AND A DECK CAN HAVE NO NAME AT ALL. deckOut builds one out of loose
+-- cards whenever the box holds no deck under that label, which is what a
+-- played game leaves behind once TTS has collapsed a dealt deck into its
+-- last card - and setName is REFUSED on a deck TTS built in this frame,
+-- so what deckOut hands back is nameless however carefully it asked.
+-- CARD_NAME[''] is then nil, the label is '', every `label .. ' ' .. i`
+-- misses, and the deal places NOTHING AND SAYS NOTHING: three Time Slots
+-- became none on the second setup of a session, and the nameless deck sat
+-- in the staging band where no box would take it. So fall back to what
+-- the cards inside it call themselves.
+-- THE GUID OF ONE NAMED CARD INSIDE A DECK, asked while the deck is still
+-- alive. What it is for is holding on to the card a deal means to LEAVE
+-- BEHIND, since that card is the one TTS will respawn under this GUID when
+-- the deck collapses around it.
+function cardGuid(deck, nick)
+  if not deck then return nil end
+  for _, e in ipairs(deck.getObjects() or {}) do
+    if e.nickname == nick then return e.guid end
+  end
+  return nil
+end
+
+function cardLabel(deck)
+  local n = (deck and deck.getName()) or ''
+  local lab = CARD_NAME[n] or n
+  if lab ~= '' then return lab end
+  local fc = firstCard(deck)
+  return (fc and fc:gsub(' %d+$', '')) or ''
+end
+
 -- The first card inside something, or nil if it holds none.
 function firstCard(obj)
   local kids = contents(obj)
@@ -1989,6 +2022,80 @@ function inBox(b, gid)
   return false
 end
 
+-- WHAT A DECK IS MADE OF, CAPTURED BEFORE ANYTHING IS TAKEN OUT OF IT.
+--
+-- A DECK CUT TO ONE CARD IS NOT A DECK. TTS destroys it and respawns that
+-- last card under the CARD's own GUID, so from that moment the handle a
+-- setup is holding is a corpse: putHome(deck) files nothing at all and
+-- says nothing, and the card stands wherever the deck stood - which is
+-- OFF, dead centre of the near edge. That is why column() ends in
+-- snapFirst(label, ...) and looks its last card up BY NAME rather than
+-- through the deck it came out of.
+--
+-- SO ASK THE DECK WHAT IT HOLDS WHILE IT IS STILL ALIVE. Calling
+-- getObjects() after the takes is the same mistake one step on: it logs
+-- "object has been destroyed" in red and hands back nothing.
+function cardIds(deck)
+  local was = {gid = deck.getGUID(), ids = {}}
+  for _, c in ipairs(deck.getObjects() or {}) do
+    table.insert(was.ids, c.guid)
+  end
+  return was
+end
+
+-- PUT HOME WHATEVER IS LEFT OF THAT DECK, by GUID and a few frames later.
+--
+-- BOTH HANDLES ARE ASKED FOR BY GUID because only one of them is alive and
+-- which one depends on how many cards are left: at one card the deck is
+-- gone and the card is loose, at two or more the deck survives with the
+-- cards inside it. getObjectFromGUID answers nil for whichever is not
+-- there - and for a card that is INSIDE something, which is what keeps
+-- this from filing the cards the deal just dealt.
+--
+-- DEFERRED, because the respawn is not guaranteed to have happened in the
+-- frame the take was made in. putHome has its own retry for a refused
+-- put; it has none for an object it cannot find at all.
+--
+-- AND `keep` IS NOT OPTIONAL POLISH. A card the deal put INTO something -
+-- moveN's keepers go into dst - is inside a container, and
+-- getObjectFromGUID answers nil for those, so they need no naming. A card
+-- the deal left LOOSE ON THE TABLE is one this would cheerfully file back
+-- into the box: that is startMasterAdept exactly, where the single card
+-- the player is meant to read sits alone at the head of the top row.
+function putRestHome(was, keep)
+  if not was then return end
+  local skip = {}
+  if type(keep) == 'table' then
+    for _, g in ipairs(keep) do skip[g] = true end
+  elseif keep then
+    skip[keep] = true
+  end
+  -- THE LIVING DECK GOES HOME IN THIS FRAME, and that is not an
+  -- optimisation. A deck dropped at OFF a step ago is FALLING, and TTS
+  -- merges a falling container wrongly - see putObject's own note in
+  -- tts/test_setup.py, and the Imposter setup that found it. Waiting two
+  -- frames to file a deck that was never destroyed introduces exactly
+  -- that hazard, which the suite catches as "merged into a falling deck"
+  -- at every rung of NAP and AoS.
+  local d = getObjectFromGUID(was.gid)
+  if d then putHome(d) end
+  -- AND THE SWEEP RUNS EITHER WAY, a few frames later, because the only
+  -- case it has to cover is the one where the deck is GONE: either it
+  -- just went into the box, and its cards are inside it where
+  -- getObjectFromGUID cannot reach them, or TTS collapsed it and the last
+  -- card is loose under its own GUID. Both answers are read off the same
+  -- sweep, so this does not have to know which happened - and a put that
+  -- was merely REFUSED leaves the deck out, which putHome's own retry is
+  -- already holding.
+  Wait.frames(function()
+    if getObjectFromGUID(was.gid) then return end
+    for _, g in ipairs(was.ids) do
+      local o = (not skip[g]) and getObjectFromGUID(g)
+      if o then putHome(o) end
+    end
+  end, 2)
+end
+
 -- A RETRY THAT OUTLIVES ITS CARD FILES SOMEBODY ELSE'S.
 --
 -- This used to post the card to its bag, always schedule a look six
@@ -2155,6 +2262,16 @@ function deckOut(label, pos, rot)
   -- object itself, so the next setting had to build one - and the
   -- remainder sat in the staging band at dead centre of the bottom
   -- edge, face down and wearing the Assignment back.
+  --
+  -- AND THIS NAME IS REFUSED WHENEVER IT MATTERS MOST, which is worth
+  -- knowing rather than patching here: setName does not take on a deck
+  -- TTS built in THIS frame, and the deck gatherInto has just made out
+  -- of loose cards is exactly that deck. Asking again a few frames later
+  -- was tried on 2026-12-29 and reverted - it is not load-bearing, and
+  -- a guard no test can reject is a guard nobody can trust. putHome's
+  -- nameIt already waits that refusal out before it files anything, and
+  -- cardLabel reads the cards rather than the container, so the two
+  -- things the name was wanted for are both covered without it.
   if count(d) > 1 and d.getName() ~= label then d.setName(label) end
   d.setLock(false)
   d.setPosition(pos)
@@ -2239,32 +2356,34 @@ function moveN(src, dst, n)
     if dst then dst = gatherInto(dst, src) else dst = src end
     return dst
   end
-  -- A REMAINDER OF ONE IS A CARD, NOT A DECK, and the putHome below
-  -- cannot cope with it: TTS collapses a deck of one into the card
-  -- inside it, so the Deck handle this is holding is destroyed in the
-  -- same frame and the card stays standing wherever the deck was. That
-  -- is the staging band, which is the bottom edge of the felt.
+  -- A REMAINDER OF ONE IS A CARD, NOT A DECK, and the plain putHome this
+  -- used to end on could not cope with it: TTS collapses a deck of one
+  -- into the card inside it, so the Deck handle this is holding is
+  -- destroyed and the card stays standing wherever the deck was. That is
+  -- the staging band, the bottom edge of the felt.
   --
-  -- IT IS NOT FIXED HERE, deliberately. Sending the one surplus card
-  -- home instead and giving the keepers as a deck does fix it, and it
-  -- also changes what the BOX ends up holding - a loose card rather
-  -- than a named deck - which NAP's FINF cards travel in and out of
-  -- three times a game. Measured 2026-11-22: that change duplicates a
-  -- FINF card by the third setting. FINF went out of the game on
-  -- 2026-12-10; nothing else travels in and out of a box like that
-  -- today, which makes this the only record of why the fix was refused.
+  -- IT WAS NOT FIXED HERE FOR A YEAR, deliberately, and the reason has
+  -- expired. The fix considered in 2026-11-22 was to send the one surplus
+  -- card home and give the KEEPERS as a deck, which also changes what the
+  -- BOX ends up holding - a loose card rather than a named deck - and
+  -- that duplicated a FINF card by the third setting, FINF travelling in
+  -- and out of its box three times a game. FINF left the game on
+  -- 2026-12-10.
   --
-  -- SO THE ONE CALLER THAT CAN LEAVE A REMAINDER OF ONE CUTS ITS OWN
-  -- DECK FIRST - setupBAT's Specimens, one card per frame, the way the
-  -- Splices surplus right below it already goes home. Anything new
-  -- that calls this with count - n == 1 strands a card; tts/
-  -- test_setup.py fails on a card left in the band, which is how this
-  -- one was finally caught.
+  -- AND THE FIX HERE IS NOT THAT ONE ANYWAY. Nothing about which cards go
+  -- where changes: the same n are dealt and the same remainder goes home.
+  -- What changed is that the remainder is now asked for BY GUID a few
+  -- frames later, so a remainder of one is filed as the CARD it has
+  -- become instead of through a handle that no longer exists. The box
+  -- ends up holding exactly what TTS left to be filed, which for a
+  -- remainder of one is a loose card either way - the old code simply
+  -- did not file it.
+  local was = cardIds(src)
   for _ = 1, n do
     local c = src.takeObject({position = OFF, smooth = false})
     if c and dst then dst = gatherInto(dst, c) end
   end
-  putHome(src)
+  putRestHome(was)
   return dst
 end
 
@@ -2375,10 +2494,21 @@ end
 -- card it will be left holding - the prefix is the only handle, and it
 -- matches both the card ('Time Slot 1') and the deck it came from
 -- ('Time Slots') for the case where no collapse happened at all.
-function snapFirst(label, x, z, rot)
+--
+-- AND BY GUID WHERE THE CALLER KNOWS IT, which column, lineUp and the
+-- Element Mats all do: they deal from the far end back precisely so that
+-- card ONE is the one left standing. Position is a weak handle and the
+-- 6.0 window is why: a deck deckOut had to BUILD out of loose cards
+-- cannot take a transform in the frame it was built in - the same refusal
+-- putHome waits out before it can name one - so on the second setup of a
+-- session the deck never reaches the slot at all, it collapses at OFF,
+-- and the search finds nothing within 6.0 of a slot the deck never
+-- visited. The card then sits in the staging band and nothing says so.
+-- The GUID does not care where anything is.
+function snapFirst(label, x, z, rot, gid)
   Wait.frames(function()
-    local best, bd = nil, 6.0
-    for _, o in ipairs(getAllObjects()) do
+    local best, bd = (gid and getObjectFromGUID(gid)) or nil, 6.0
+    for _, o in ipairs(best and {} or getAllObjects()) do
       local n = o.getName() or ''
       if n ~= '' and string.sub(n, 1, #label) == label then
         local p = o.getPosition()
@@ -2396,9 +2526,8 @@ end
 function column(deck, n, x, z0, rot, gap)
   if not deck then return end
   gap = gap or (CARD_W + 0.6)
-  -- The cards are named for ONE of them, which is not always the deck's
-  -- own name: a card of Time Slots is a Time Slot.
-  local label = CARD_NAME[deck.getName()] or deck.getName()
+  local label = cardLabel(deck)
+  local keep = cardGuid(deck, label .. ' 1')
   deck.setPosition({x, 3, z0})
   deck.setRotation(rot or FACEUP)
   for i = n, 2, -1 do
@@ -2412,7 +2541,7 @@ function column(deck, n, x, z0, rot, gap)
       end
     end
   end
-  snapFirst(label, x, z0, rot)
+  snapFirst(label, x, z0, rot, keep)
 end
 
 -- THE SAME DEAL TURNED SIDEWAYS, for a row of characters rather than
@@ -2421,7 +2550,8 @@ end
 function lineUp(deck, n, x0, z, rot, gap)
   if not deck then return end
   gap = gap or (CARD_L + 0.6)
-  local label = CARD_NAME[deck.getName()] or deck.getName()
+  local label = cardLabel(deck)
+  local keep = cardGuid(deck, label .. ' 1')
   deck.setPosition({x0, 3, z})
   deck.setRotation(rot or FACEUP)
   for i = n, 2, -1 do
@@ -2435,7 +2565,7 @@ function lineUp(deck, n, x0, z, rot, gap)
       end
     end
   end
-  snapFirst(label, x0, z, rot)
+  snapFirst(label, x0, z, rot, keep)
 end
 
 function spread(deck, n, z, rot, gap)
@@ -2444,11 +2574,14 @@ function spread(deck, n, z, rot, gap)
   local x0 = -((n - 1) * gap) / 2
   deck.setPosition({x0, 3, z})
   deck.setRotation(rot or FACEUP)
+  -- WHICH CARD IS LEFT IS TTS'S BUSINESS HERE, unlike column and lineUp:
+  -- this deals off the TOP rather than by name, so there is no guid to
+  -- hold on to and the position search is the only handle there is.
   for i = 1, n - 1 do
     deck.takeObject({position = {x0 + i * gap, 3, z}, rotation = rot or FACEUP,
                      smooth = false})
   end
-  snapFirst(CARD_NAME[deck.getName()] or deck.getName(), x0, z, rot)
+  snapFirst(cardLabel(deck), x0, z, rot)
 end
 
 -- The Assignment spaces beside each Time Slot. Snap points rather than
@@ -3404,6 +3537,7 @@ function setupAoS()
     local mats = deckOut('Element Mats',
                          {aosMid(1, AOS_MATS), 3, AOS_ROW3}, FACEUP)
     if mats then
+      local keep = cardGuid(mats, 'Element Mat 1')
       for k = AOS_MATS, 2, -1 do
         takeNamed(mats, 'Element Mat ' .. k,
                   {aosMid(k, AOS_MATS), 3, AOS_ROW3}, FACEUP)
@@ -3411,7 +3545,7 @@ function setupAoS()
       mats.setPosition({aosMid(1, AOS_MATS), 3, AOS_ROW3})
       mats.setRotation(FACEUP)
       snapFirst(CARD_NAME['Element Mats'] or 'Element Mat',
-                aosMid(1, AOS_MATS), AOS_ROW3, FACEUP)
+                aosMid(1, AOS_MATS), AOS_ROW3, FACEUP, keep)
       -- AND LOCKED ONCE THEY HAVE LANDED, Jon's call 2026-12-16, for
       -- NAP's reason the other way round. The Time Slots are locked
       -- because nothing is ever put ON them; these are locked because
@@ -3676,7 +3810,7 @@ end
 function cutOut(d, n, where, z)
   if not d or n <= 0 then return end
   d.shuffle()
-  local one = CARD_NAME[d.getName()] or d.getName()
+  local one = cardLabel(d)
   local p = d.getPosition()
   for k = 1, math.min(n, #where) do
     if count(d) <= 1 then break end
@@ -5128,7 +5262,7 @@ function napMasterSlotX(k) return ASSIGN_X + k * ASSIGN_PITCH end
 function startMasterAdept()
   local exams, adept = nil, nil
   local pick, subjects, byName = nil, '', nil
-  local adeptGuid, spare = nil, nil
+  local spare, adeptKeep = nil, nil
   step(function() clearBoxes(napMasterBoxes()) end)
   step(function()
     exams = deckOut('Final Examinations', OFF, FACEDOWN)
@@ -5231,27 +5365,23 @@ function startMasterAdept()
                       NAPM_ADEPT_FACE[STATE.difficulty] or FACEUP
       local base = CARD_NAME['Master Adept'] or 'Adept Card'
       local want = nil
+      -- EVERY CARD BY GUID, BECAUSE THE HANDLE WILL NOT SURVIVE. This
+      -- deck is TWO cards, so taking one destroys it and respawns the
+      -- other under that card's own GUID: `adept` is a corpse the moment
+      -- the take lands, and the putHome that used to stand here filed
+      -- nothing at all, silently, leaving the spare at OFF - dead centre
+      -- of the near edge, which is where Jon saw it on 2026-12-29.
+      -- cardIds/putRestHome is that fix generalised; see cardIds.
+      spare = cardIds(adept)
       for _, c in ipairs(adept.getObjects() or {}) do
         if c.nickname == base .. ' ' .. n then want = c.guid end
       end
-      -- EVERY OTHER CARD BY GUID, BECAUSE THE HANDLE WILL NOT SURVIVE.
-      -- Taking the second-to-last card out of a deck destroys the deck
-      -- and respawns its last card under that card's own GUID, so the
-      -- `adept` reference is a corpse the moment the take lands and
-      -- putHome(adept) files nothing at all, silently. The spare stayed
-      -- at OFF - dead centre of the near edge, which is where Jon saw
-      -- it on 2026-12-29: 'one of the adept cards is appearing at the
-      -- bottom of the table'. test_setup.py could not see it, because
-      -- its stub kept the last card inside a live deck object.
-      adeptGuid = adept.getGUID()
-      spare = {}
-      for _, c in ipairs(adept.getObjects() or {}) do
-        if c.nickname == base .. ' ' .. n then
-          want = c.guid
-        else
-          table.insert(spare, c.guid)
-        end
-      end
+      -- AND THE ONE CARD THE PLAYER READS IS NAMED AS A KEEPER. It is
+      -- dealt LOOSE into the top row rather than into a deck, so without
+      -- this putRestHome finds it on the table and files it straight back
+      -- into the box - which reads as a finale that deals no Adept card
+      -- at all.
+      adeptKeep = want
       local card = want and adept.takeObject({
         guid = want, position = {napMasterSlotX(0), 3, napRowZ(1)},
         rotation = side, smooth = false })
@@ -5259,23 +5389,11 @@ function startMasterAdept()
     end
   end)
   step(function()
-    -- AND THE OTHER CARD GOES HOME, A STEP LATER AND BY GUID. It
-    -- carries two rungs nobody is playing; left on the felt it reads as
-    -- a component of this game, which it is not today.
-    --
-    -- BOTH HANDLES ARE ASKED FOR BY GUID because only one of them is
-    -- alive, and which one depends on how many cards the deck held: at
-    -- two cards the deck is destroyed and the spare is out on its own,
-    -- and at three or more the deck survives with the spares still
-    -- inside it. getObjectFromGUID answers nil for whichever is not
-    -- there, so this files exactly what is loose without knowing which
-    -- case it is in - and a third rung pair would need no edit here.
-    local d = adeptGuid and getObjectFromGUID(adeptGuid)
-    if d then putHome(d) end
-    for _, g in ipairs(spare or {}) do
-      local o = getObjectFromGUID(g)
-      if o then putHome(o) end
-    end
+    -- AND THE OTHER CARD GOES HOME. It carries two rungs nobody is
+    -- playing; left on the felt it reads as a component of this game,
+    -- which it is not today. A third rung pair would need no edit:
+    -- putRestHome files a surviving deck or a respawned card alike.
+    putRestHome(spare, adeptKeep)
   end)
   step(function()
     say('THE FINAL EXAM -- DRAFT ENDING. The Time Slot cards are back in' ..
