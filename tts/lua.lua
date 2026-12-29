@@ -5290,6 +5290,13 @@ FINALE = {
   -- toggle said, so even finding it taught you nothing. Jon's answer
   -- was to drop the choice: one ending, named on the button.
   --
+  -- AND IT SAYS `Start the Final Exam` AGAIN SINCE 2026-12-28, which
+  -- is not a revert. The toggle's button said that while dealing the
+  -- shipped exam; this one says it because the ending IS the Final
+  -- Exam and the Master Adept is the examiner who sets it - Jon's
+  -- correction the same day. The label was briefly `Start the Master
+  -- Adept`, which named the examiner and not the thing being started.
+  --
   -- startExam IS REACHED BY NOTHING NOW AND IS KEPT, exactly as
   -- startAdvanced is kept below. It is the ending rules/nap.html
   -- describes, the one simulation/nap.py models, and the one
@@ -5303,7 +5310,7 @@ FINALE = {
   -- open deliberately and nap.html is NOT stale - the Master Adept is
   -- a draft with nothing modelling it, so rewriting the book around it
   -- would throw away the ladder without putting one back.
-  NAP = {'Start the Master Adept', startMasterAdept, {0.29, 0.23, 0.42}},
+  NAP = {'Start the Final Exam', startMasterAdept, {0.29, 0.23, 0.42}},
   BAT = {'Start the Tyrant Battle', startBattle, {0.17, 0.37, 0.29}},
   -- AND AoS's IS THE ATTRITION ONE SINCE 2026-12-27. For three days
   -- this row carried TWO AoS buttons, because the attrition ending

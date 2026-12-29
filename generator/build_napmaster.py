@@ -46,13 +46,14 @@ through KIT_PREFIXES - the mechanism that exists for exactly this and whose
 comment keeps its history.
 """
 import html
+import math
 import os
 import re
 import subprocess
 import sys
 
 from gen import (render_deck, render_duplex, make_back, hdr_fit, title_cls, subj_icon,
-                 DOT_NAP as DOT, LANDSCAPE, ACCENT, OUT)
+                 DOT_NAP as DOT, LANDSCAPE, CARD_INSET_MM, ACCENT, OUT)
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'simulation'))
@@ -275,106 +276,137 @@ EXHAUST_ORDER = (2, 1, 3)
 def rotation_rows(exhaust):
     """What each of the four Rotations does at a rung with this many dice."""
     hit = set(EXHAUST_ORDER[:exhaust])
-    out = []
-    for r in (1, 2, 3):
-        out.append('Exhaust 1 available die.' if r in hit else '&mdash;')
-    out.append('<b>Lose %d Health.</b>' % ROTATION_HP)
+    out = [('EXHAUST 1 DIE' if r in hit else '&mdash;') for r in (1, 2, 3)]
+    out.append('&minus;%d HP' % ROTATION_HP)
     return out
 
 
-# EACH NUMBER READS UPRIGHT WHEN ITS OWN EDGE IS AT THE TOP. `pos` is the
-# CSS that pins it there; `turn` is how far it is pre-rotated so that the
-# quarter turn brings it upright.
+# THE CARD IS THE CLOCK, SO THE CARD IS LAID OUT ROUND ITS OWN CENTRE.
+# Jon's sketch of 2026-12-28: a Rotation block on each of the four edges,
+# a hub in the middle holding what the rung is worth, and the diagonals
+# drawn in so each block owns a quarter of the face. Whichever edge is at
+# the top is the current Rotation, and a quarter turn brings the next one
+# up - there is nothing to move and nothing to remember.
 #
-# AT THE CLOCKWISE END OF ITS EDGE, NOT THE MIDDLE. The first version put
-# all four at edge midpoints, which is the obvious reading of "one to an
-# edge" and collided head-on with the title: the top mark sits on the
-# header band, the band's text is left-aligned and long, and a centred
-# number landed in the middle of "The Master Adept". Walking the border
-# clockwise instead - top-right, right-bottom, bottom-left, left-top -
-# keeps every mark out of the title AND makes the turn exact: a rotation
-# maps the border onto itself preserving that walk, so each mark lands
-# precisely where the one before it was. The number you read is always in
-# the same corner of the card.
-#
-# MARK 1 IS WHITE AND THE REST ARE NOT, which is a fact about the CARD and
-# not about the current Rotation: the header band is always at the card's
-# own top edge, so mark 1 is always the one on it, whichever way round the
-# card is lying.
-# IN THE FOUR CORNERS, CLOCKWISE FROM TOP-RIGHT. Two earlier placements
-# failed on the same thing - the card has no clear border. Edge MIDPOINTS
-# put the top mark through the middle of the title. Walking the border
-# "clockwise end of each edge" is the same four corners but reached in an
-# order that leaves mark 4 in the top-left, under the title's first
-# letter, where it also rendered accent-on-accent and was invisible.
-# Corners in clockwise order work because a quarter turn maps the corners
-# onto each other: mark n lands exactly where mark n-1 was, so the number
-# you read is always in the same corner of the card.
-#
-# MARKS 1 AND 4 ARE THE TOP TWO AND ARE WHITE, which is a fact about the
-# CARD and not the Rotation: the title band is always at the card's own
-# top edge, so those two are always the ones on it whichever way round
-# the card is lying. That is why this face reserves 7.4mm at BOTH ends of
-# the header and of the body - and why gen.HDR_STYLES has a 'rot' entry,
-# so title_cls and hdr_fit measure the header this card actually has.
-EDGE_MARKS = (
-    (1, 'top:1.4mm;right:2.2mm', 0, True),
-    (2, 'bottom:1.4mm;right:2.2mm', 90, False),
-    (3, 'bottom:1.4mm;left:2.2mm', 180, False),
-    (4, 'top:1.4mm;left:2.2mm', 270, True),
-)
-MARK_PAD_MM = 7.4
-ADEPT_TITLE = 'The Master Adept'
+# IT REPLACES A TABLE OF FOUR ROWS, which was the first build and read as
+# a reference card rather than as a clock: all four Rotations were legible
+# at once and none of them was THE one, so the card did not change when
+# the game did. A card you turn should look different after you turn it.
+ADEPT_BG = '#523a32'        # leather
+ADEPT_RULE = '#b6a078'      # the gold rule and the diagonals
+ADEPT_LABEL = '#d9c8a5'     # ROTATION n, and the hub's small print
+ADEPT_INK = '#ffffff'
+ADEPT_WARN = '#ffaaaa'      # the Health rotation, and only that one
+
+FACE_W = CARD_SIZE[0] - 2 * CARD_INSET_MM
+FACE_H = CARD_SIZE[1] - 2 * CARD_INSET_MM
+BLOCK_D = 8.6               # how deep a Rotation block is
+HUB_D = 39.0                # the medallion's diameter
+
+# EACH BLOCK READS UPRIGHT WHEN ITS OWN EDGE IS AT THE TOP, and the turn
+# that brings the next one up is ANTICLOCKWISE - a block pre-rotated
+# clockwise by 90n sits on the edge that n anticlockwise turns bring to
+# the top. The card is LANDSCAPE, not square, so the top and bottom
+# blocks have 84.9mm of edge and the left and right ones 59.5mm: the
+# wording has to fit the SHORT pair, which is why a Rotation says
+# "EXHAUST 1 DIE" and not the book's "Exhaust 1 available die".
+def _edges():
+    """(centre x, centre y, block length, pre-rotation) for Rotations 1-4."""
+    return (
+        (FACE_W / 2.0, BLOCK_D / 2.0, FACE_W, 0),              # top
+        (FACE_W - BLOCK_D / 2.0, FACE_H / 2.0, FACE_H, 90),    # right
+        (FACE_W / 2.0, FACE_H - BLOCK_D / 2.0, FACE_W, 180),   # bottom
+        (BLOCK_D / 2.0, FACE_H / 2.0, FACE_H, 270),            # left
+    )
 
 
-def edge_numbers(acc):
-    """The four Rotation markers, one to a corner.
+def rotation_blocks(rows):
+    out = []
+    for i, ((cx, cy, length, turn), text) in enumerate(zip(_edges(), rows)):
+        colour = ADEPT_WARN if i == 3 else ADEPT_INK
+        out.append(
+            '<div style="position:absolute;left:%.2fmm;top:%.2fmm;width:%.2fmm;'
+            'margin-left:%.2fmm;margin-top:%.2fmm;transform:rotate(%ddeg);'
+            'text-align:center;z-index:2">'
+            '<div style="font-size:4.4pt;letter-spacing:.16em;color:%s;'
+            'line-height:1">ROTATION %d</div>'
+            '<div style="font-size:7.6pt;font-weight:bold;color:%s;'
+            'line-height:1;margin-top:1.1mm">%s</div>'
+            '</div>'
+            % (cx, cy, length, -length / 2.0, -BLOCK_D / 2.0, turn,
+               ADEPT_LABEL, i + 1, colour, text))
+    return ''.join(out)
 
-    POSITIONED AGAINST `.card` ITSELF, which is the only positioned box on
-    the face; `.body` is a flex column and would lay them out in the flow.
-    `.nrjtag` does the same thing for the NRJ foot band.
-    """
+
+def diagonals():
+    """Corner to corner, so every Rotation owns a quarter of the face."""
+    ang = math.degrees(math.atan2(FACE_H, FACE_W))
+    span = math.hypot(FACE_W, FACE_H)
     return ''.join(
-        '<div style="position:absolute;%s;font-size:9.4pt;font-weight:bold;'
-        'color:%s;line-height:1;z-index:3">'
-        '<span style="display:inline-block;transform:rotate(%ddeg)">%d</span>'
-        '</div>' % (pos, '#ffffff' if band else acc, turn, n)
-        for n, pos, turn, band in EDGE_MARKS)
+        '<div style="position:absolute;left:%.2fmm;top:%.2fmm;width:%.2fmm;'
+        'height:.22mm;margin-left:%.2fmm;background:%s;opacity:.3;'
+        'transform:rotate(%.2fdeg);z-index:1"></div>'
+        % (FACE_W / 2.0, FACE_H / 2.0, span, -span / 2.0, ADEPT_RULE, a)
+        for a in (ang, -ang))
+
+
+def hub(rung, aligned, other, surcharge):
+    """What a Credit and a die are worth here, and whose card this is.
+
+    THE HUB IS A CIRCLE BECAUSE THE CARD TURNS. It is the one shape that
+    looks the same at every Rotation, so the thing that does NOT change
+    with the clock is drawn as the thing that does not change.
+    """
+    cells = ((aligned, 'ALIGNED'), (other, 'OTHER'), (KNOWLEDGE_DIE, 'DIE'))
+    # THE BOOK'S OWN WORDS. The sketch said GENERAL for the second column;
+    # rules/nap_finale_master.html says "any other Credit", and a card that
+    # names a quantity differently from the book is how a rule ends up with
+    # two vocabularies and one of them unexplained.
+    cols = ''.join(
+        '<td style="padding:0 1.3mm;text-align:center">'
+        '<div style="font-size:13pt;font-weight:bold;color:%s;line-height:1">%d</div>'
+        '<div style="font-size:4.2pt;letter-spacing:.1em;color:%s;'
+        'margin-top:.5mm">%s</div></td>' % (ADEPT_INK, v, ADEPT_LABEL, k)
+        for v, k in cells)
+    extra = ('<div style="font-size:4.4pt;letter-spacing:.06em;color:%s;'
+             'margin-top:1.1mm">EVERY EXAM COSTS +%d KNOWLEDGE</div>'
+             % (ADEPT_WARN, surcharge)) if surcharge else ''
+    return ('<div style="position:absolute;left:%.2fmm;top:%.2fmm;'
+            'width:%.2fmm;height:%.2fmm;margin-left:%.2fmm;margin-top:%.2fmm;'
+            'border-radius:50%%;background:rgba(0,0,0,.25);'
+            'border:.25mm solid %s;z-index:2;display:flex;'
+            'flex-direction:column;align-items:center;justify-content:center;'
+            'text-align:center">'
+            '<div style="font-size:7.2pt;font-weight:bold;color:%s;'
+            'letter-spacing:.04em;line-height:1">MASTER ADEPT</div>'
+            '<div style="font-size:5pt;letter-spacing:.09em;color:%s;'
+            'margin-top:.7mm">%s</div>'
+            '<table style="border-collapse:collapse;margin-top:1.4mm">'
+            '<tr>%s</tr></table>%s'
+            '<div style="font-size:4pt;letter-spacing:.08em;color:%s;'
+            'margin-top:1.4mm;opacity:.85">TURN A QUARTER AFTER EACH ROLL</div>'
+            '</div>'
+            % (FACE_W / 2.0, FACE_H / 2.0, HUB_D, HUB_D, -HUB_D / 2.0,
+               -HUB_D / 2.0, ADEPT_RULE, ADEPT_INK, ADEPT_LABEL,
+               rung.upper(), cols, extra, ADEPT_LABEL))
 
 
 def adept_side(rung, aligned, other, exhaust, surcharge):
-    """One rung's face of the Master Adept card."""
-    rows = ''.join(
-        '<tr><td style="font-weight:bold;color:%s;font-size:8.4pt;'
-        'padding:.25mm 1.8mm .25mm 0;vertical-align:top;width:4mm">%d</td>'
-        '<td style="font-size:7.2pt;line-height:1.2;padding:.25mm 0">%s</td></tr>'
-        % (ADEPT_ACCENT, i + 1, t)
-        for i, t in enumerate(rotation_rows(exhaust)))
-    extra = ((' Every examination costs <b>+%d</b> knowledge at this rung.'
-              % surcharge) if surcharge else '')
-    body = ('<table style="width:100%%;border-collapse:collapse">%s</table>'
-            '<div class="txt sm" style="margin-top:1.2mm">Aligned Credit '
-            '<b>%d</b> &middot; any other Credit <b>%d</b> &middot; a '
-            'committed die <b>%d</b>.%s</div>'
-            % (rows, aligned, other, KNOWLEDGE_DIE, extra))
-    # ITS OWN FRAME AND NOT C(), because both ends of the header and of
-    # the body have to stay clear of a Rotation mark. gen.py's own note
-    # says it: a script that overrides a header's padding in its own
-    # stylesheet must register a style and pass its name, or the title is
-    # measured against a card that does not exist and wraps.
-    cls = title_cls(ADEPT_TITLE, CARD_SIZE, 'rot')
-    fit = hdr_fit(ADEPT_TITLE, cls, CARD_SIZE, 'rot')
-    pad = 'padding-left:%.1fmm;padding-right:%.1fmm' % (MARK_PAD_MM, MARK_PAD_MM)
-    return ('<div class="card" style="--a:%s">'
-            '<div class="hdr" style="%s;%s">'
-            '<div class="t%s">%s</div><div class="s">%s &middot; Final Exam</div>'
-            '</div>'
-            '<div class="body" style="%s">%s<div class="spacer"></div>'
-            '<div class="ftr">Turn this card a quarter turn after each '
-            'strategy roll, so the next Rotation number is at the top.</div>'
-            '</div>%s</div>'
-            % (ADEPT_ACCENT, pad, fit, cls, ADEPT_TITLE, rung, pad, body,
-               edge_numbers(ADEPT_ACCENT)))
+    """One rung's face: four edges, two diagonals and a hub.
+
+    NOT C(), AND NO HEADER BAND AT ALL. Every other card in the set is
+    read one way up and gets the house header; this one has no one way up,
+    so a band along one edge would be a title for Rotation 1 and clutter
+    for the other three.
+    """
+    return ('<div class="card" style="background:%s;border:.5mm solid %s;'
+            'border-radius:2mm;padding:0;overflow:hidden">'
+            '<div style="position:absolute;left:1.9mm;top:1.9mm;right:1.9mm;'
+            'bottom:1.9mm;border:.2mm solid %s;opacity:.5;border-radius:1mm;'
+            'z-index:1"></div>%s%s%s</div>'
+            % (ADEPT_BG, ADEPT_RULE, ADEPT_RULE, diagonals(),
+               rotation_blocks(rotation_rows(exhaust)),
+               hub(rung, aligned, other, surcharge)))
 
 
 def adept_sides():
@@ -439,10 +471,21 @@ def verify(label, faces, required):
     bad = []
     if len(pages) - 1 != len(faces):
         bad.append('%d faces produced %d pages' % (len(faces), len(pages) - 1))
+    # SPACING IS NOT WHAT THIS CHECK IS ABOUT, so it compares with the
+    # whitespace taken out. A LETTER-SPACED word comes back from pdftotext
+    # with spaces inside it - the Master Adept hub prints STANDARD tracked
+    # out and gets back "S TA N D A R D", while NOBULOUS beside it at the
+    # same size and tracking comes back whole, which is font metrics and
+    # nothing a card could be wrong about. The question here is whether a
+    # card's words reached ITS OWN PAGE; a face that overflowed is still
+    # caught, because its text is missing from that page however it is
+    # spaced.
+    def _squash(t):
+        return ''.join(_norm(t).split())
     for i, want in enumerate(required):
-        got = _norm(pages[i]) if i < len(pages) else ''
+        got = _squash(pages[i]) if i < len(pages) else ''
         for w in want:
-            if _norm(w) not in got:
+            if _squash(w) not in got:
                 bad.append('card %d is missing %r' % (i, _norm(w)[:48]))
     os.remove(p)
     if bad:
@@ -538,12 +581,16 @@ if __name__ == '__main__':
     # BOTH SIDES VERIFIED, which a duplex deck needs and a single-sided one
     # does not: render_duplex builds two sheets, and a face that overflowed
     # on the back sheet is a face nothing else in this file ever reads.
+    # THE ROTATION BLOCKS ARE ROTATED TEXT, so what pdftotext gives back
+    # for them is not guaranteed to be in reading order - what verify asks
+    # is that each card's own words reached its own PAGE, which is the
+    # overflow question and holds whatever the order is.
     verify('MasterAdept (fronts)', fronts,
-           [('The Master Adept', 'Easy', 'Lose 1 Health'),
-            ('The Master Adept', 'Hard', 'Exhaust 1 available die')])
+           [('MASTER ADEPT', 'EASY', 'ROTATION 4'),
+            ('MASTER ADEPT', 'HARD', 'EXHAUST 1 DIE')])
     verify('MasterAdept (backs)', backs,
-           [('The Master Adept', 'Standard', 'Lose 1 Health'),
-            ('The Master Adept', 'Nobulous', 'knowledge at this rung')])
+           [('MASTER ADEPT', 'STANDARD', 'EXHAUST 1 DIE'),
+            ('MASTER ADEPT', 'NOBULOUS', 'EVERY EXAM COSTS +1 KNOWLEDGE')])
 
     # THE BACK SAYS FINAL EXAM - Jon, 2026-12-28: "The Master Adept is the
     # one administering the final exam." These nine cards ARE the Final

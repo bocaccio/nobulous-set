@@ -3348,7 +3348,7 @@ def finale_assertions():
     # pressing the button and getting the ending he had not asked for.
     # startExam is kept and reached by nothing, like AoS's
     # startAdvanced, and master_adept_assertions calls it directly.
-    FIN = {"NAP": ("Start the Master Adept", "setupNAP"),
+    FIN = {"NAP": ("Start the Final Exam", "setupNAP"),
            "BAT": ("Start the Tyrant Battle", "setupBAT"),
            "AoS": ("Start the Finale", "setupAoS")}
 
@@ -3848,7 +3848,7 @@ def draft_finale_assertions():
     g.refreshPanel()
     want("a bare table offers no finale", shipped(g.PANEL), [])
     for game, setup, label in (("BAT", "setupBAT", "Start the Tyrant Battle"),
-                               ("NAP", "setupNAP", "Start the Master Adept")):
+                               ("NAP", "setupNAP", "Start the Final Exam")):
         w, g = start("Standard", 0, Panel())
         getattr(g, setup)()
         drain(w)
@@ -4086,7 +4086,7 @@ def master_adept_assertions():
     g.setupNAP()
     drain(w)
     want("NAP's finale button names the Master Adept",
-         finale_buttons(g.PANEL), ["Start the Master Adept"])
+         finale_buttons(g.PANEL), ["Start the Final Exam"])
     want("...and it is the only button on that row",
          len(finale_buttons(g.PANEL)), 1)
     want("...and no ending toggle came back", no_ending_toggle(g.PANEL), [])
@@ -4202,7 +4202,7 @@ def master_adept_assertions():
     want("a fresh NAP game wants the shipped book again",
          g.rulesWanted(), "NAP")
     want("...and offers the finale button again",
-         finale_buttons(g.PANEL), ["Start the Master Adept"])
+         finale_buttons(g.PANEL), ["Start the Final Exam"])
 
     # AND startExam IS KEPT THOUGH NO BUTTON REACHES IT, exactly as
     # startAdvanced is for AoS. It is the ending rules/nap.html

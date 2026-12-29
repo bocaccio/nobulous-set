@@ -187,6 +187,19 @@ subject's Credits to one stack, and keeps all four subjects live.
   `check_app_sync.py` holds `tts/lua.lua`'s two lookup tables against that,
   because a face off by one deals a player somebody else's difficulty and
   every count on the table still reads right.
+- [DECIDED, 2026-12-28] **The face is radial**, to Jon's sketch: a Rotation
+  block on each of the four edges, a circular hub with the rung's Credit
+  and die values, the diagonals drawn corner to corner, and no header
+  band. Whichever edge is at the top is the current Rotation. It replaced
+  a four-row table in which all four Rotations were equally legible at
+  every moment - the card did not change when the game did, which is the
+  one thing a clock has to do.
+- [OPEN] **Which Rotations cost a die.** `EXHAUST_ORDER` is `(2, 1, 3)`, so
+  Standard spends its one on Rotation 2, Hard adds Rotation 1, Nobulous
+  adds Rotation 3. Jon's sketch showed a HARD card costing on Rotations 2
+  and 3 - a different order. The sketch was read as a layout and the order
+  left alone, because nothing models this finale and neither value has a
+  measurement behind it. Worth asking rather than assuming.
 - [DECIDED] Its job passes to **difficulty-specific Credit values printed
   on the Master Adept card**, which needs no new component.
 - [PROPOSED] The values. Jon marked these provisional.

@@ -1351,17 +1351,50 @@ the new one - the AoS payload shipped described twice, disagreeing, with
 every check green - so when a component changes, its vocabulary goes in
 that tuple in the same edit.
 
-AND A HEADER PADDING IS gen.py's TO GIVE. Both top corners of this card
-carry a Rotation mark, so the title has 7.4mm less room at each side.
-`gen.HDR_STYLES` has a `'rot'` entry for it and `build_napmaster.py`
-passes that name to `title_cls` and `hdr_fit` - the thing this file tells
-you to do, and the thing the first two attempts did not: edge MIDPOINTS
-put the top mark through the middle of the title, and walking the border
-clockwise put mark 4 under the title's first letter AND accent-on-accent,
-where it was simply invisible. Two of the four marks are white because
-they are the two at the CARD's top, which is a fact about the card and
-not about the Rotation - the band is always at the top whichever way
-round the card is lying.
+AND THE CARD IS LAID OUT ROUND ITS OWN CENTRE, SINCE THE SAME DAY. Jon's
+sketch: a Rotation block on each of the four EDGES, a circular hub holding
+what the rung is worth, the diagonals drawn corner to corner so each block
+owns a quarter of the face, and no header band at all. Whichever edge is
+at the top is the current Rotation.
+  WHAT IT REPLACED IS THE ARGUMENT FOR IT. The first build printed a
+four-row TABLE with a Rotation number in each corner, and all four rows
+were equally legible at every moment - so the card did not change when the
+game did, which is the one thing a clock has to do. A card you turn should
+look different after you turn it.
+  AND IT TOOK THREE GOES TO PLACE A MARK ON A CARD WITH NO CLEAR BORDER.
+Edge MIDPOINTS put the top mark through the middle of the title; walking
+the border clockwise put mark 4 under the title's first letter AND
+accent-on-accent, invisible; `gen.HDR_STYLES` grew a `'rot'` entry
+reserving 7.4mm at both ends so `title_cls` and `hdr_fit` measured the
+header that card actually had. All of that was in service of keeping the
+house header on a card that turns, and the answer was that it should not
+have one: a band along one edge is a title for Rotation 1 and clutter for
+the other three. `'rot'` is retired.
+  THE CARD IS LANDSCAPE AND NOT SQUARE, which is the real constraint on
+the wording: the top and bottom blocks have 84.9mm of edge and the left
+and right ones 59.5mm, so every Rotation has to fit the SHORT pair. That
+is why a Rotation reads `EXHAUST 1 DIE` and not the book's "Exhaust 1
+available die".
+  AND THE HUB USES THE BOOK'S WORDS, not the sketch's. The sketch labelled
+the second Credit column GENERAL and the book says "any other Credit", so
+the card says OTHER. A card that names a quantity differently from the
+book is how a rule ends up with two vocabularies and one of them
+unexplained - the same failure as a card losing its text to another card,
+one size down.
+  AND `verify()` COMPARES WITH THE SPACING TAKEN OUT NOW. Rotated text
+extracts fine, but a LETTER-SPACED word does not: the hub prints STANDARD
+tracked out and `pdftotext` returns "S TA N D A R D", while NOBULOUS
+beside it at the same size and tracking comes back whole. That is font
+metrics and nothing a card could be wrong about, and the question that
+check asks - did this card's words reach ITS OWN PAGE - is unaffected,
+because an overflowed face is still missing from its page however it is
+spaced.
+
+AND THE BUTTON SAYS `Start the Final Exam` AGAIN, WHICH IS NOT A REVERT.
+The retired `Ending` toggle's button said that while dealing the shipped
+exam; this one says it because the ending IS the Final Exam. It read
+`Start the Master Adept` for one day, which named the examiner and not the
+thing being started.
 
 WHAT THE MASTER ADEPT IS, as a parallel kit that touches no shipped deck,
 rule, mix or model:
@@ -1372,6 +1405,15 @@ rule, mix or model:
     the shipped twelve reclassified into Written / Practical /
     Demonstration, three per subject, with knowledge costs 4/2/3 and
     successes 2/4/3.
+  - `EXHAUST_ORDER` IS (2, 1, 3) AND THE SKETCH IMPLIED OTHERWISE. Which
+    Rotations cost a die is derived from that tuple, so Standard spends
+    its one on Rotation 2, Hard adds Rotation 1 and Nobulous adds
+    Rotation 3. Jon's layout sketch showed a HARD card costing on
+    Rotations 2 and 3, which is a different order. It was read as a
+    LAYOUT sketch and the order was left alone - nothing models this
+    finale, so the tuple is a free parameter with no measurement behind
+    either value, and a game number is not changed on the strength of a
+    picture. It is an open question and not a settled one.
   - `rules/nap_finale_master.html` -> `rules/NAP_Finale_Master_Adept.pdf`,
     the FIFTH Custom_PDF, in the NAP box under the key `NAPM`.
   - `rules/NAP_FINALE_MASTER_ADEPT.md` is the design, 21 [DECIDED] and 7
