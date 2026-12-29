@@ -4194,19 +4194,21 @@ def master_adept_assertions():
     want("...and the button has gone, as every finale button does",
          finale_buttons(g.PANEL), [])
 
-    # THE TIME SLOT CARDS ARE GONE, which the shipped exam keeps out on
-    # purpose. Nine cards across ONE row ran straight over the column
-    # those cards head, and leaving them in while the stacks ran over
-    # them is what was reported on 2026-12-28 as the finale not working.
+    # THE TIME SLOT CARDS STAY, Jon's call of 2026-12-29, which is the
+    # shipped exam's own rule of 2026-11-30 applied to this ending: the day
+    # you studied in is on the felt while you sit the examination.
     #
-    # THE COLLISION IS GONE AND THE SWEEP IS NOT, since the row moved one
-    # space right on 2026-12-29 and nothing of this finale reaches that
-    # column any more. So this is now a claim about what the table shows
-    # at the end of the apprenticeship, and the assertion is kept on that
-    # footing rather than because the geometry forces it.
-    want("the Time Slot cards go back in the box",
+    # THEY WERE SWEPT FOR ONE DAY AND THE REASON WAS GEOMETRY. The row
+    # started at ASSIGN_X, the Time Slot column itself, so nine cards ran
+    # straight over the three cards heading it - the 2026-12-28 report that
+    # the finale does not work. Moving the row one space right took the
+    # collision away and the sweep went with it; this assertion is the
+    # other side of that, and it is the one that fails if a sweep is ever
+    # put back for a collision that no longer exists.
+    want("the Time Slot cards stay on the table",
          sorted(o.name for o in w.table.values()
-                if o.name.startswith("Time Slot")), [])
+                if o.name.startswith("Time Slot")),
+         ["Time Slot 1", "Time Slot 2", "Time Slot 3"])
 
     # THREE STACKS OF THREE, side by side in the TOP row. Counting nine
     # cards cannot see nine in a heap, and a heap is what a deal that

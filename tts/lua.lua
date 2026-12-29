@@ -5233,24 +5233,32 @@ NAPM_ADEPT_FACE = {Easy = FACEUP, Standard = FACEDOWN,
 -- where the other three subjects run Written / Demonstration / Practical,
 -- so a table typed here would be wrong on two cards and every count would
 -- still be right.
--- WHAT THIS FINALE SWEEPS: everything the exam sweeps, AND the three Time
--- Slot cards. The exam keeps them out deliberately - Jon's call of
--- 2026-11-30, so that Morning, Afternoon and Evening say which exam is
--- which - and the Master Adept does not, because its nine cards are three
--- stacks in ONE row rather than one card in each of three. Leaving the
--- column out while the stacks ran across it is what the table looked like
--- on 2026-12-28, and the report was that the finale does not work.
+-- WHAT THIS FINALE SWEEPS: exactly what the exam sweeps, and the THREE
+-- TIME SLOT CARDS STAY ON THE TABLE - Jon's call of 2026-12-29, which is
+-- the shipped exam's own rule of 2026-11-30 applied here. The day you
+-- studied in stays on the felt while you sit the examination.
 --
--- clearBoxes ALREADY HANDLES THE LOCK. The Time Slots are locked when
--- they are dealt and a locked card cannot go in a bag, which that
--- function has known since it was written.
+-- IT SWEPT THEM FOR ONE DAY AND THE REASON IS GONE. This finale puts its
+-- cards in ONE row rather than one card in each of three, and until
+-- 2026-12-29 that row started at ASSIGN_X - the Time Slot column itself -
+-- so the stacks ran straight over the cards heading it. That is what the
+-- table looked like on 2026-12-28 and the report was that the finale does
+-- not work. Moving the row one space right onto the four painted
+-- Assignment spaces took the collision away, and the sweep with it: there
+-- is nothing to clear out of the way any more.
+--
+-- SO THIS IS A FORWARDER AND IT IS KEPT. napMasterBoxes and napExamBoxes
+-- return the same list today, and the name is what startMasterAdept reads:
+-- what this finale clears is a decision of its own that happens to agree
+-- with the exam's, not the exam's list borrowed. Collapsing the two would
+-- make the next change to either silently a change to both.
+--
+-- clearBoxes HANDLES THE LOCK, STILL, and nothing here needs it. The Time
+-- Slots are locked when they are dealt and a locked card cannot go in a
+-- bag; that function has known it since it was written, and it is the
+-- reason a sweep of this column was ever possible.
 function napMasterBoxes()
-  local out = napExamBoxes()
-  local hw, hd = CARD_L / 2 - 0.15, CARD_W / 2 - 0.15
-  for r = 1, NAP_ROWS do
-    table.insert(out, {x = ASSIGN_X, z = napRowZ(r), hw = hw, hd = hd})
-  end
-  return out
+  return napExamBoxes()
 end
 
 -- THE TOP ROW, SLOT BY SLOT, AND THEY ARE THE PAINTED SPACES SINCE
