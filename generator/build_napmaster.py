@@ -64,7 +64,7 @@ _BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 
 CARD_SIZE = LANDSCAPE
 ACC = '#241f1a'          # the shipped Final Exam accent; these replace them
-ADEPT_ACCENT = '#6b2f5a'
+ADEPT_ACCENT = '#6b2f5a'  # the plum the Knowledge number is set in
 
 # ---------------------------------------------------------------- numbers
 #
@@ -261,7 +261,7 @@ def exam_card(name, subj, dot, fmt, know, restriction, flavor):
             '<div style="width:.6pt;height:11mm;background:#c9c0ae"></div>%s</div>'
             '<div class="txt">%s</div>'
             % (subj_icon(subj, '5.2mm'), dotspan(dot),
-               NUM % ('#6b2f5a', know, 'Knowledge'),
+               NUM % (ADEPT_ACCENT, know, 'Knowledge'),
                NUM % (ACC, FORMAT_SUCCESSES[fmt], 'Successes'),
                restriction))
     # THE SUBTITLE NAMES THE EXAM AND THE BACK AGREES. It read
@@ -331,7 +331,24 @@ def rotation_rows(exhaust):
 # a reference card rather than as a clock: all four Rotations were legible
 # at once and none of them was THE one, so the card did not change when
 # the game did. A card you turn should look different after you turn it.
-ADEPT_BG = '#523a32'        # leather
+# AND IT IS NAP'S OWN PURPLE, NOT LEATHER, since 2026-12-29. It was
+# '#523a32', a brown chosen to read as an examiner's desk, and Jon's
+# word is that it should match the purple card backs.
+#
+# SO IT IS THE FAMILY COLOUR ITSELF AND NOT A PURPLE LIKE IT.
+# gen.ACCENT['NAP'] is what every NAP back is printed in, so taking the
+# value from there makes the match exact and keeps it exact: build_nap.py
+# reads its backs from the same place, with a note above them saying why
+# - the two were the same literal in two files and NAP's colour moved on
+# 2026-12-09. A card is one more place for that literal to be stale.
+#
+# A DARKENED VARIANT WAS TRIED AND HAD A FALSE REASON. The thought was
+# that the sheet is painted in ACCENT['NAP'] too, so a card at exactly
+# that value would lose its own edge; it is not - gen.page() passes the
+# accent as the CSS variable the HEADER BAND reads, and this card has no
+# header band at all. The sheet gutter is the house cream, which the
+# card's gold border sits on perfectly well.
+ADEPT_BG = ACCENT['NAP']    # the purple every NAP back is printed in
 ADEPT_RULE = '#b6a078'      # the gold rule and the diagonals
 ADEPT_LABEL = '#d9c8a5'     # ROTATION n, and the hub's small print
 ADEPT_INK = '#ffffff'
