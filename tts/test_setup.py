@@ -507,8 +507,32 @@ class Obj(object):
         # the cards takeObject itself placed were exact. That offset is
         # reproduced here so the correction is tested rather than
         # assumed.
-        if len(self.kids) == 1:
+        if len(self.kids) == 1 and not self.bag:
             self.pos = (self.pos[0] - 2.22, self.pos[1], self.pos[2] - 0.10)
+            if self.world.collapse:
+                # AND THE DECK IS GONE, NOT MERELY SHORTER. The handle a
+                # script is holding is a corpse from here on: TTS destroys
+                # the deck and respawns that last card under the card's own
+                # GUID and nickname, which is why column() ends in
+                # snapFirst(label, ...) and looks the card up by NAME.
+                #
+                # THE STUB KEPT THE CARD INSIDE A LIVE DECK for as long as
+                # it has existed, so anything a setup did with the handle
+                # afterwards - putHome above all - passed here and did
+                # nothing at the table. That is what left a Master Adept
+                # card at OFF on 2026-12-29 with 2880 assertions green.
+                last = self.kids[0]
+                last.pos, last.rot = self.pos, self.rot
+                last.bagged = False
+                self.kids = []
+                self.dead = True
+                self.world.byguid[last.guid] = last
+                if self.world.byguid.get(self.guid) is self:
+                    del self.world.byguid[self.guid]
+                if self.world.table.get(self.guid) is self:
+                    del self.world.table[self.guid]
+                if last.guid not in self.world.markers:
+                    self.world.table[last.guid] = last
         if "position" in keys:
             k.setPosition(spec["position"])
             # DEALT ONTO SOMETHING THAT IS ALREADY THERE. A card
@@ -682,6 +706,26 @@ class World(object):
         self.lua = lua
         self.byguid = {}
         self.table = {}        # guid -> object currently out on the table
+        # DOES A DECK CUT TO ONE CARD STOP BEING A DECK? It does at the
+        # table - TTS destroys it and respawns the last card under that
+        # card's own GUID - and this stub kept the card inside a live
+        # deck for as long as it has existed, so every script that held
+        # the handle afterwards passed here and did nothing there. That
+        # is what left a Master Adept card at OFF on 2026-12-29, with
+        # 2880 assertions green: putHome was filing a corpse.
+        #
+        # ON FOR THE MASTER ADEPT ALONE, and that is a scope and not a
+        # dodge. Turning it on for the whole suite fails 25 assertions
+        # across six other setups, and they are NOT this bug wearing
+        # other hats - they are their own: NAP strands a Following
+        # Setback in the air and loses a Time Slot on the second deal,
+        # AoS leaves an Element Mat in the staging band, BAT leaves an
+        # unnamed deck nothing can stow, and the three character decks
+        # keep a card back when every put is refused. Each wants its own
+        # look and its own fix. Widening this dial is the next piece of
+        # work on this file, not a side effect of a finale fix, and the
+        # list above is where it starts.
+        self.collapse = False
         self.said = []
         # What TTS would have printed in red. Not exceptions: TTS logs
         # a bad API call and carries on, so nothing fails on its own.
@@ -4183,6 +4227,13 @@ def master_adept_assertions():
     for rung, card, down in (("Easy", 1, False), ("Standard", 1, True),
                              ("Hard", 2, False), ("Nobulous", 2, True)):
         w2, g2 = start(rung, 0, Panel())
+        # AND THE DECK REALLY DIES HERE. See World.collapse: the deck is
+        # two cards, so taking the rung's card destroys it, and the
+        # version of this deal that sent `adept` home filed a corpse and
+        # left the other rung's card lying at OFF - dead centre of the
+        # near edge, which is where Jon saw it. With the dial off, that
+        # deal passes every assertion in this function.
+        w2.collapse = True
         g2.setupNAP()
         drain(w2)
         g2.btnFinale()

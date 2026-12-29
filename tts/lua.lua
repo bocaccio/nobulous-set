@@ -5128,6 +5128,7 @@ function napMasterSlotX(k) return ASSIGN_X + k * ASSIGN_PITCH end
 function startMasterAdept()
   local exams, adept = nil, nil
   local pick, subjects, byName = nil, '', nil
+  local adeptGuid, spare = nil, nil
   step(function() clearBoxes(napMasterBoxes()) end)
   step(function()
     exams = deckOut('Final Examinations', OFF, FACEDOWN)
@@ -5233,14 +5234,47 @@ function startMasterAdept()
       for _, c in ipairs(adept.getObjects() or {}) do
         if c.nickname == base .. ' ' .. n then want = c.guid end
       end
+      -- EVERY OTHER CARD BY GUID, BECAUSE THE HANDLE WILL NOT SURVIVE.
+      -- Taking the second-to-last card out of a deck destroys the deck
+      -- and respawns its last card under that card's own GUID, so the
+      -- `adept` reference is a corpse the moment the take lands and
+      -- putHome(adept) files nothing at all, silently. The spare stayed
+      -- at OFF - dead centre of the near edge, which is where Jon saw
+      -- it on 2026-12-29: 'one of the adept cards is appearing at the
+      -- bottom of the table'. test_setup.py could not see it, because
+      -- its stub kept the last card inside a live deck object.
+      adeptGuid = adept.getGUID()
+      spare = {}
+      for _, c in ipairs(adept.getObjects() or {}) do
+        if c.nickname == base .. ' ' .. n then
+          want = c.guid
+        else
+          table.insert(spare, c.guid)
+        end
+      end
       local card = want and adept.takeObject({
         guid = want, position = {napMasterSlotX(0), 3, napRowZ(1)},
         rotation = side, smooth = false })
       if card then card.setRotation(side) end
-      -- AND THE OTHER CARD GOES HOME. It carries two rungs nobody is
-      -- playing; left on the felt beside the stacks it reads as a
-      -- component of this game, which it is not today.
-      putHome(adept)
+    end
+  end)
+  step(function()
+    -- AND THE OTHER CARD GOES HOME, A STEP LATER AND BY GUID. It
+    -- carries two rungs nobody is playing; left on the felt it reads as
+    -- a component of this game, which it is not today.
+    --
+    -- BOTH HANDLES ARE ASKED FOR BY GUID because only one of them is
+    -- alive, and which one depends on how many cards the deck held: at
+    -- two cards the deck is destroyed and the spare is out on its own,
+    -- and at three or more the deck survives with the spares still
+    -- inside it. getObjectFromGUID answers nil for whichever is not
+    -- there, so this files exactly what is loose without knowing which
+    -- case it is in - and a third rung pair would need no edit here.
+    local d = adeptGuid and getObjectFromGUID(adeptGuid)
+    if d then putHome(d) end
+    for _, g in ipairs(spare or {}) do
+      local o = getObjectFromGUID(g)
+      if o then putHome(o) end
     end
   end)
   step(function()

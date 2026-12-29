@@ -1390,6 +1390,32 @@ check asks - did this card's words reach ITS OWN PAGE - is unaffected,
 because an overflowed face is still missing from its page however it is
 spaced.
 
+AND A DECK CUT TO ONE CARD IS A CORPSE, 2026-12-29. `startMasterAdept`
+took the rung's card out of the two-card deck and then called
+`putHome(adept)` on the handle - and TTS destroys a deck the moment a take
+leaves one card in it, respawning that last card under the CARD's own GUID.
+So the put filed nothing, silently, and the other rung's card sat at `OFF`,
+dead centre of the near edge: Jon's "one of the adept cards is appearing at
+the bottom of the table". The deal now records every card's GUID before the
+take and files the leftovers a STEP LATER by GUID, asking for the deck's own
+GUID too - at two cards the deck is gone and the spare is loose, at three or
+more the deck survives with the spares inside it, and `getObjectFromGUID`
+answers nil for whichever is not there, so one block covers both and a third
+rung pair needs no edit.
+  AND THE STUB HAD KEPT THAT CARD INSIDE A LIVE DECK since it was written,
+which is why 2880 assertions passed over a deal that left a card on the
+felt. `World.collapse` models the destruction and `Obj.takeObject` honours
+it; it is ON FOR THE MASTER ADEPT ALONE, and that is a scope and not a
+dodge. Turning it on for the whole suite fails 25 assertions across six
+other setups, and they are NOT this bug in other hats: NAP strands a
+Following Setback in the air and loses a Time Slot on the second deal, AoS
+leaves an Element Mat in the staging band, BAT leaves an unnamed deck
+nothing can stow, and all three character decks keep a card back when every
+put is refused. WIDENING THAT DIAL IS THE NEXT PIECE OF WORK ON
+`tts/test_setup.py`, with the list in `World.collapse`'s own comment as the
+place to start. The guard was proved: with the old one-line put back, all
+four rungs report two Adept cards on the table instead of one.
+
 AND THE BUTTON SAYS `Start the Final Exam` AGAIN, WHICH IS NOT A REVERT.
 The retired `Ending` toggle's button said that while dealing the shipped
 exam; this one says it because the ending IS the Final Exam. It read
