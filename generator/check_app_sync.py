@@ -4175,16 +4175,25 @@ check("...and BAT no longer prints a reroll rule of its own",
 # number was right and the page was empty. rules/build.py now asks the
 # question this cannot, by rendering each book again with the footer cut
 # out and failing if that drops a page.
-# AoS IS SIX AND ITS NEIGHBOURS ARE THREE, since 2026-12-27, and that is a
-# budget raised deliberately rather than a book that grew. The attrition
-# finale was a second book - four pages of its own - for as long as it was a
-# DRAFT ending beside the shipped stages one, and for that whole time the
-# book in the AoS bag described an ending no button had started. Folding it
-# in costs three pages here and saves a whole book; AoS is also the one game
-# in the set with two reference tables to print, the eight missions and the
-# nine Assembly effects.
+# AoS IS FIVE AND ITS NEIGHBOURS ARE THREE, and that is a budget raised
+# deliberately rather than a book that grew. The attrition finale was a
+# second book - four pages of its own - for as long as it was a DRAFT
+# ending beside the shipped stages one, and for that whole time the book in
+# the AoS bag described an ending no button had started. Folding it in on
+# 2026-12-27 cost three pages here and saved a whole book; AoS is also the
+# one game in the set with two reference tables to print, the eight
+# missions and the nine Assembly effects.
+# IT WAS SIX UNTIL 2026-12-30, when the finale section was cut from 1,650
+# words to 1,306 - a four-paragraph framing passage that restated the
+# numbered steps below it, two sidebars' worth of why-it-is-shaped-this-way,
+# and the hand-worked derivation of a row this file's neighbour derives. NO
+# RULE WENT: both book checks (build_aosfinale._book_check and
+# aosatt.check) passed untouched across the cut, which is what licensed it -
+# every sentence either of them pins is a sentence the trim could not
+# reach. A PAGE BUDGET IS A CEILING ON PROSE AND NOT ON RULES, so lower it
+# when the prose goes or it stops being a budget.
 _PAGES = {"BAT_Rulebook.pdf": 3, "NAP_Rulebook.pdf": 3,
-          "AoS_Rulebook.pdf": 6, "NRJ_Campaign_Supplement.pdf": 3}
+          "AoS_Rulebook.pdf": 5, "NRJ_Campaign_Supplement.pdf": 3}
 try:
     import pypdf
 except ImportError:

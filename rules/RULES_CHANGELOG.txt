@@ -1,3 +1,30 @@
+2026-12-30  AoS: the finale section is cut a fifth, and it printed one
+            thing that was measured false
+  THE BOOK WAS OUT OF FAMILY.  3,898 words and 6 pages against ~2,350 and 3
+  for BAT, NAP and NRJ, with the finale alone at 1,650 - 42% of the book, and
+  twice BAT's whole Tyrant battle.  It is 1,306 now and the book is 5 pages.
+  WHAT WENT IS PROSE.  A four-paragraph framing passage that restated the
+  numbered steps below it; two sidebars re-doing arithmetic already in the
+  step above them; the hand-worked derivation of the 10 / 7 / 5 / 4 row,
+  which simulation/aosatt.py derives from the dials; and the paragraph
+  explaining why the payload stack needs no marker, which is a design
+  argument and not an instruction.  Three rules that lived only in the
+  framing - Programs keep the side construction left them, nothing is
+  swapped at the boundary, missions are faced one at a time - moved into the
+  setup steps that do the work.
+  AND ONE SENTENCE WAS WRONG.  "Dice pay roughly two thirds of a typical
+  mission and a Program the other third" opened Attempting a mission.  Take
+  the Programs away in simulation/aosatt.py and the rungs read 56.0 / 13.5 /
+  1.1 / 0.1: a Program is not a third of a mission, it is most of one at the
+  hard end.  The one sentence telling a player what a Program is worth told
+  them it was a third, and nothing could have caught it - every check on this
+  book asks whether it agrees with the CARDS, and no card prices a Program
+  against a mission.
+  NO RULE CHANGED.  Both book checks passed untouched across the cut, which
+  is what licensed it: every sentence build_aosfinale._book_check or
+  aosatt.check pins is one the trim could not reach.  No card, target or
+  ladder moved.
+
 2026-12-30  THE AoS MISSION DRAFT BOOK IS RETIRED - AND IT WAS SHIPPING
   rules/AoS_Rulebook_MISSION_DRAFT.pdf is deleted and rules/build.py no longer
   builds it.  The HTML stays as a design document; no book is made from it.

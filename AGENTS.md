@@ -403,6 +403,28 @@ and `audit_pnp.py` (cell by cell, backs colour checked); what nothing asks
 is `check_cards.py`'s own ink pass. Closing it means extracting that
 script's card-HTML construction into a function the loop can call.
 
+AND THE FINALE SECTION WAS CUT A FIFTH ON 2026-12-30, Jon's call, after an
+audit found `aos.html` at 3,898 words and 6 pages against ~2,350 and 3 for
+every other book in the set - its finale alone 1,650 words, 42% of the book,
+against BAT's whole Tyrant battle at 814. It is 1,306 now and the book is 5
+pages, so `_PAGES` came down with it.
+  WHAT WENT WAS PROSE AND NOT RULES, and the licence was that BOTH book
+checks passed untouched across the cut: `build_aosfinale._book_check` pins
+eight mission texts, nine Assembly effects and six numbers, and
+`aosatt.check` pins the turns-the-row-gives row and the gaining threshold -
+so every sentence either of them holds is a sentence the trim could not
+reach. Four things came out: a four-paragraph framing passage that restated
+the numbered steps below it, two sidebars that re-did arithmetic already in
+the step above them, the hand-worked derivation of the 10 / 7 / 5 / 4 row
+that `aosatt.turns_before_loss()` derives anyway, and the paragraph
+explaining why the payload stack needs no marker - which is an argument for
+`AoS_FINALE_ATTRITION_V2.md` and not an instruction to a player. Three rules
+that were only in the framing moved into the steps that do the work, rather
+than going with it.
+  A PAGE BUDGET IS A CEILING ON PROSE AND NOT ON RULES. Lower it when the
+prose goes, or it stops being a budget and becomes a record of how long the
+book happens to be.
+
 AND AoS HAS ONE FINALE BUTTON, SINCE 2026-12-27. It had two for three
 days - `Start the Finale` and `Attrition Finale` side by side - and Jon's
 report was "There are two finale buttons". `FINALE.AoS` points at
@@ -797,6 +819,13 @@ roughly two thirds of a typical mission and a Program the other third";
 taking the Programs away reads 56.0 / 13.5 / 1.1 / 0.1. The Assembly effects
 carry the HARD END and only the hard end, -15.6 and -13.7 at Hard and
 Nobulous against -0.7 and +1.2 at Easy and Standard.
+  AND THE BOOK PRINTED THAT WRONG CLAIM UNTIL 2026-12-30, in as many words,
+as the opening line of "Attempting a mission" - so the one sentence telling a
+player what a Program is worth told them it was a third. It is gone; what is
+left is the rule it was wrapped around, "Spending a Program is optional". A
+MEASURED-FALSE SENTENCE IN A RULEBOOK IS WORSE THAN NO SENTENCE, and nothing
+could have caught this one: every check on that book asks whether it agrees
+with the CARDS, and no card prices a Program against a mission.
 
 AND TWO POLICY BUGS CAME OUT OF ITS OWN CHECKS, both the shapes this file
 already names. The Long Haul set itself aside FOR EVER once it was the last
