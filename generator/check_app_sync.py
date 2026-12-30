@@ -918,6 +918,24 @@ check("...and that its Assembly fronts are still pinned to the shipped ones",
       "_assert_shipped_fronts" in text("generator/build_aosfinale.py")
       and "from aos import ASSEMBLIES as SHIPPED"
           in text("generator/build_aosfinale.py"))
+# A KIT BOOKLET REACHES print-and-play/ OR IT IS NOT PRINTABLE, 2026-12-30.
+# deploy.py builds its PnP copy list from pack.GAMES, and a kit deck is
+# outside GAMES on purpose, so NAPM_Kit_PnP.pdf sat in generator/out/ for
+# four days while the Master Adept's 14 cards were in the mod, on the
+# sheets and in every manifest - the Wake-Up card one level up, right in
+# every source and in no list that decides what a player can print.
+#   WHAT IS CHECKED IS THE WIRING, not the files: print-and-play/ is
+# gitignored, so this offline check cannot look at the box. deploy.py has
+# to NAME the booklets, GUARD them before it copies anything, KEEP them
+# from --prune and carry them into release/print, and pack.py has to write
+# them into the contents file a player reads. Drop any one of the five and
+# the booklet silently stops shipping again.
+check("kit booklets are wired into deploy.py and the contents file",
+      "KIT_PNP = (" in text("generator/deploy.py")
+      and "def _check_kits(" in text("generator/deploy.py")
+      and "if _check_kits():" in text("generator/deploy.py")
+      and "set(KIT_PNP)" in text("generator/deploy.py")
+      and "_Kit_PnP.pdf" in text("generator/pack.py"))
 # THE MISSION DRAFT BOOK IS RETIRED, 2026-12-30. This check used to ask
 # the OPPOSITE - that rules/build.py still knew how to rebuild it, since a
 # draft outside BOOKS is a draft nobody rebuilds and AoS_Rulebook.pdf

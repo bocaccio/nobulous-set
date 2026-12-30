@@ -192,6 +192,26 @@ if __name__ == '__main__':
         report.append('%s  (%d pages)' % (os.path.basename(out), pages))
         report += lines
         report.append('')
+    # AND THE KIT BOOKLETS A PLAYER CAN ALSO PRINT. A kit deck is in no
+    # GAMES above on purpose - being in GAMES makes check_app_sync.py
+    # require a catalog.json entry, and catalog.json is written into the
+    # FROZEN lab - so its booklet is merged by its own build script into
+    # out/. This file is the only place that tells a player it exists, and
+    # for four days it did not: the Master Adept's 14 cards were in the mod
+    # and in no printable booklet. deploy.py's _check_kits() refuses to
+    # promote a kit booklet this file does not name, so run pack.py AFTER
+    # the kit builders.
+    kits = sorted(f for f in os.listdir(OUT) if f.endswith('_Kit_PnP.pdf'))
+    if kits:
+        report.append('KIT BOOKLETS - draft components, printed the same way')
+        for f in kits:
+            try:
+                from pypdf import PdfReader
+                pages = len(PdfReader(os.path.join(OUT, f)).pages)
+                report.append('%s  (%d pages)' % (f, pages))
+            except Exception:
+                report.append('%s' % f)
+        report.append('')
     with open(os.path.join(OUT, 'PNP_CONTENTS.txt'), 'w') as f:
         f.write('PRINT AND PLAY CONTENTS\n'
                 'Letter paper, 9 cards per page (3 x 3), poker size 63.5 x 88.9 mm.\n'

@@ -1929,6 +1929,33 @@ exempts sections 1 and 2, section 3 still colour checks the backs, and
 section 4 simply never reaches them. `build_napmaster.py`'s `verify()` -
 each card's words on its own page - is what stands in its place.
 
+AND THE BOOKLET REACHES `print-and-play/` SINCE 2026-12-30, and for four
+days it did not. `deploy.py` builds its PnP copy list from `pack.GAMES`, and
+a kit deck is outside `GAMES` on purpose, so `out/NAPM_Kit_PnP.pdf` was
+merged, promoted nowhere and shipped to no box: the Master Adept's 14 cards
+were in the mod, on the sheets and in every manifest, and in no booklet a
+player could print. THE WAKE-UP CARD ONE LEVEL UP - that deck was right in
+every source and in no `pack.GAMES`; this booklet was right in `out/` and in
+no copy list.
+  `KIT_PNP` IS A NAMED LIST AND NOT A GLOB, for the reason this file gives
+about `--prune`: a glob of `out/*_Kit_PnP.pdf` would go on shipping a retired
+kit's leftover booklet for ever, because stopping a render does not delete
+the file. The price of naming them is that the next kit needs an edit in
+`deploy.py` - which is exactly what went wrong here - so `_check_kits()`
+makes that edit A RED CHECK INSTEAD OF A MISSING BOOKLET: it refuses to
+promote when a kit booklet in `out/` is unlisted, when a listed one was never
+built, or when `PNP_CONTENTS.txt` does not name one that is shipping. All
+three arms were proved to reject. It runs BEFORE anything is copied, because
+a guard that lets the promote finish and prints success underneath is not a
+guard.
+  AND `pack.py` WRITES THEM INTO THE CONTENTS FILE, which is the only thing
+that tells a player the booklet is there. So run `pack.py` AFTER the kit
+builders; the third arm above is what says so when you don't.
+  `check_app_sync.py` HOLDS THE WIRING AND NOT THE FILES, since
+`print-and-play/` is gitignored and that check is offline: five places -
+the list, the guard, the call, the prune keep-set and `pack.py`'s section -
+and dropping any one of them stops the booklet shipping silently.
+
 AND THE BOOKLET IS THE PRICE OF STAYING OUT OF `pack.GAMES`. Being in
 `GAMES` makes `check_app_sync.py` require a `catalog.json` entry, and
 `catalog.json` is written into `playtest/dist/`, the FROZEN lab - the AoS

@@ -1,3 +1,24 @@
+2026-12-30  THE MASTER ADEPT KIT IS PRINTABLE
+  FOR FOUR DAYS IT WAS NOT.  deploy.py builds its print-and-play copy list
+  from pack.GAMES, and a kit deck is outside GAMES on purpose, so
+  out/NAPM_Kit_PnP.pdf was merged by build_napmaster.py and promoted
+  nowhere.  The Master Adept's 14 cards were in the mod, on the sheets and
+  in every manifest, and in no booklet a player could print - the Wake-Up
+  card one level up, right in every source and in no list that decides what
+  gets printed.
+  deploy.KIT_PNP names them, ships them to print-and-play/ and release/
+  print, and keeps them from --prune.  pack.py writes them into
+  PNP_CONTENTS.txt, which is the only thing that tells a player the
+  booklet exists - so run pack.py AFTER the kit builders.
+  A NAMED LIST, NOT A GLOB: stopping a render does not delete the file, so
+  a glob would ship a retired kit's leftover booklet for ever.  The price
+  is that the next kit needs an edit in deploy.py, which is what went wrong
+  here, so _check_kits() makes that edit a RED CHECK instead of a missing
+  booklet - unlisted booklet, listed-but-unbuilt booklet, or a shipping
+  booklet the contents file does not name.  All three arms proved to
+  reject, and it runs before anything is copied.
+  No card, rule or number changed.
+
 2026-12-30  AoS: the finale section is cut a fifth, and it printed one
             thing that was measured false
   THE BOOK WAS OUT OF FAMILY.  3,898 words and 6 pages against ~2,350 and 3

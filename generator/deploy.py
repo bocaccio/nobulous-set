@@ -16,9 +16,10 @@ What goes where:
   images/                 every deck sheet and card back, plus ControlPanel.
                           This is what the TTS mod's BASE_URL serves.
   playtest/dist/assets/   the same sheets, plus the rule PDFs the lab links.
-  print-and-play/         the four PnP PDFs and the contents file. NOT
-                          committed and NOT published - see .gitignore.
-                          They live on Jon's machine and are rebuilt here.
+  print-and-play/         the four PnP PDFs, any KIT booklet, and the
+                          contents file. NOT committed and NOT published -
+                          see .gitignore. They live on Jon's machine and
+                          are rebuilt here.
 
 The set of sheets is not hardcoded: it is read out of the *_cards.json
 manifests that render_deck writes, so a deck that is renamed, added or
@@ -102,6 +103,55 @@ EXTRA_IMAGES = _tts_images()
 ASSET_KEEP = ()
 GAMES = ("BAT", "NAP", "AoS", "NRJ")
 
+# A KIT BOOKLET IS NOT A GAME, AND FOR FOUR DAYS IT WAS ALSO NOT PRINTABLE.
+# The PnP file list above is built from GAMES, so a deck outside pack.GAMES
+# reaches images/ and playtest/dist/assets/ (both derived from the card
+# manifests) and reaches print-and-play/ NEVER. build_napmaster.py merged
+# NAPM_Kit_PnP.pdf into out/ on 2026-12-28 and it sat there: the Master
+# Adept's 14 cards were in the mod, in the manifests and on the sheets, and
+# in no booklet a player could print. THE WAKE-UP CARD EXACTLY, one level
+# up - that deck was right in every source and in no pack.GAMES; this
+# booklet is right in out/ and in no copy list.
+#   A NAMED LIST WITH ITS REASON, not a glob of out/. AGENTS.md: --prune
+# "CANNOT DROP A DECK YOU ONLY STOPPED RENDERING", so a glob would go on
+# shipping a retired kit's leftover booklet for ever. The cost of naming
+# them is that the next kit needs an edit here, which is the thing that
+# went wrong in the first place - so _check_kits() below makes that edit
+# a RED CHECK rather than a missing booklet.
+KIT_PNP = ("NAPM_Kit_PnP.pdf",)
+
+
+def _check_kits():
+    """Refuse to promote if a kit booklet is unlisted, unbuilt or unlisted
+    in the contents file a player reads.
+
+    ALL THREE ARMS ARE THE SAME BUG SEEN FROM DIFFERENT SIDES: a booklet
+    that exists and nothing ships, a booklet listed here and never built,
+    and a booklet shipped that PNP_CONTENTS.txt does not name. The third
+    one matters because pack.py writes that file, so running pack.py
+    before the kit builders leaves a booklet in the box with nothing
+    telling the player it is there.
+    """
+    bad = []
+    found = {f for f in os.listdir(OUT) if f.endswith("_Kit_PnP.pdf")}
+    for f in sorted(found - set(KIT_PNP)):
+        bad.append("out/%s is a kit booklet no copy list names: add it to "
+                   "KIT_PNP in deploy.py" % f)
+    for f in KIT_PNP:
+        if f not in found:
+            bad.append("KIT_PNP names %s and out/ does not hold it: build "
+                       "its kit, or drop it from the list" % f)
+    contents = os.path.join(OUT, "PNP_CONTENTS.txt")
+    if os.path.exists(contents):
+        text = open(contents, encoding="utf-8").read()
+        for f in KIT_PNP:
+            if f in found and f not in text:
+                bad.append("out/PNP_CONTENTS.txt does not name %s: re-run "
+                           "pack.py after building the kit" % f)
+    for line in bad:
+        print("  KIT  %s" % line)
+    return len(bad)
+
 
 def sheets():
     """Every PNG the decks need, read from the manifests render_deck wrote."""
@@ -165,6 +215,8 @@ def promote(doit_prune):
     for g in GAMES:
         f = "NobulousSet_%s_PnP.pdf" % g
         n += copy(os.path.join(OUT, f), os.path.join(PNP, f), report)
+    for f in KIT_PNP:
+        n += copy(os.path.join(OUT, f), os.path.join(PNP, f), report)
     n += copy(os.path.join(OUT, "PNP_CONTENTS.txt"),
               os.path.join(PNP, "PNP_CONTENTS.txt"), report)
 
@@ -173,7 +225,7 @@ def promote(doit_prune):
     stale += prune(ASSETS, want | rule_pdfs | set(ASSET_KEEP), report,
                    doit_prune)
     stale += prune(PNP, {"NobulousSet_%s_PnP.pdf" % g for g in GAMES}
-                   | {"PNP_CONTENTS.txt"}, report, doit_prune)
+                   | set(KIT_PNP) | {"PNP_CONTENTS.txt"}, report, doit_prune)
 
     print("promote: %d sheet(s) and file(s) written, %d stale"
           % (n, len(stale)))
@@ -199,6 +251,8 @@ def release(want):
         big += os.path.getsize(os.path.join(pr, f))
     for g in GAMES:
         f = "NobulousSet_%s_PnP.pdf" % g
+        shutil.copyfile(os.path.join(PNP, f), os.path.join(pr, f))
+    for f in KIT_PNP:
         shutil.copyfile(os.path.join(PNP, f), os.path.join(pr, f))
     shutil.copyfile(os.path.join(PNP, "PNP_CONTENTS.txt"),
                     os.path.join(pr, "PNP_CONTENTS.txt"))
@@ -247,10 +301,17 @@ def main():
     for d in (IMAGES, ASSETS, PNP):
         if not os.path.isdir(d):
             os.makedirs(d)
+    # BEFORE ANYTHING IS COPIED. A kit booklet that reaches no box is the
+    # defect this guards, and the fix is worthless if a promote that found
+    # one went on to ship everything else and printed success underneath.
+    if _check_kits():
+        print("promote: refused, the kit booklets above are not shippable")
+        return 1
     want = promote("--prune" in args)
     if "--release" in args:
         release(want)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
