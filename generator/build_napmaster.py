@@ -665,7 +665,12 @@ _RETIRED = ('target by 1 for each', 'base Target', 'Base successes',
             'return the chip',
             'one per format', 'top card of each stack', 'newly revealed',
             'Complete all', 'takes a Health', 'Exhaust per cycle',
-            'Rotation', 'stays there until that examination is')
+            'Rotation', 'stays there until that examination is',
+            # THE TURN BEFORE 2026-12-30: REC once at the end of a slot, and a
+            # strategy roll that was a single throw. A positive phrase check
+            # cannot see either of them left standing beside its replacement.
+            'you go straight to REC', 'Step 7, end of the time slot',
+            'Rolls and rerolls inside')
 
 
 def _book_check():
@@ -716,6 +721,17 @@ def _book_check():
         # so this is the entry that keeps it printed anywhere at all.
         ('committed as knowledge instead, worth <b>%d</b>' % KNOWLEDGE_DIE,
          'what a committed die is worth'),
+        # THE TURN'S OWN SHAPE, settled 2026-12-30. None of these three is a
+        # number on a card, so none of them can be checked against one - and
+        # that is exactly why they are pinned here. The day's whole dice
+        # budget rests on REC firing nine times rather than twice, and on the
+        # sweep that gives it something to recover; lose either sentence and
+        # the finale silently becomes a different game that no card, no
+        # count and no assertion anywhere would disagree with.
+        ('commit and roll up to <b>STR</b> times', 'what a strategy roll holds'),
+        ('Exhaust every die you committed to a paper',
+         'when committed dice exhaust'),
+        ('Which die is your choice', "who picks the Master Adept's die"),
     ]
     for phrase, what in says:
         if re.sub(r'\s+', ' ', phrase) not in flat:

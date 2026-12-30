@@ -80,6 +80,54 @@ That replaces the first build's reading, which put the Adept beside the
 MIDDLE row on the reasoning that an examiner presides over the whole day.
 It does not preside over the day; it walks through it.
 
+**SETTLED 2026-12-30: the turn, and what the dice budget then is.** Jon set
+the cycle: within one **strategy roll** you commit and roll up to **STR**
+times; at the end of it every die committed to a paper is **exhausted** and
+**REC** runs; then the Adept turns a quarter and the next strategy roll
+begins. Three a slot, nine a day, so REC fires nine times where the first
+build had it once at the end of a slot. Knowledge dice are exempt from the
+sweep and return *available* when their paper leaves the row - they are this
+finale's stored progress. The Adept's exhaust is the **player's choice** of
+any available die, made with the row face up. Special recovery **stays at the
+top of the period**, unmoved.
+
+Why special recovery does not move, since the tidy answer is that it should:
+the apprenticeship's version is steerable only because *you chose the
+colour* - you pick one of two revealed Assignments as Primary and that pick
+sets the dial, so the decision lives in the choosing and the recovery is its
+payoff. This finale deals the row. The same timing would hand the player the
+dump-one-colour line with no choice paying for it, and the Evening's would be
+dead besides. Leaving the colour unknown until it lands makes spreading
+exhaustion across colours the live decision instead.
+
+**And the arithmetic, part answered.** From `simulation/dice.py`'s own faces
+(purple 1.0, blue 0.83, green 0.67, yellow 0.5, red 1.17), the whole 17-dice
+pool thrown once is **13.2** successes, **17.6** if every die rerolls. The day
+asks **63**. Under the first build's one-REC-a-slot it reaches about **27**;
+under the turn above, **43.8**, or **54.5** with rerolls.
+
+Three things follow, none of them modelled - `simulation/napm.py` still does
+not exist:
+
+- **Recovery alone cannot close it.** Recovery returns only dice already
+  exhausted, and at the top of the day almost none are. The Morning is the
+  best period this game will ever have and it is 13.2 (11.7 after parking
+  knowledge) against a row asking 21.
+- **Completion-gated recovery is the wrong shape.** REC fired when a paper
+  resolves pays out when you are doing well and nothing when you are behind,
+  so the slot that most needs dice cannot trigger it. That was the first
+  proposal and it is why REC went per-turn.
+- **The targets are where the rest of it is.** Nine papers ask 63 at the
+  printed 6 / 7 / 8, 36 at 3 / 4 / 5, 27 at the 2 / 3 / 4 the cards carried
+  until 2026-12-29 - and 27 is the old budget almost exactly, which is why
+  that table fit. 6 / 7 / 8 was adopted so the restriction clauses lifted
+  from the shipped Final Exam would mean something again. The clauses want
+  6 to 8 and the pool wants 3 to 4: a vice, not a slider, and open.
+
+`HP_START` is 2, capped at 3, and Evaluation costs 1 per unfinished
+examination - so one Evaluation two papers short ends the game. Survival
+rather than passing is not a softer bar at this Health.
+
 ---
 
 **STATUS, 2026-12-28: BUILT AND PLAYED, NOT MEASURED.** The header below

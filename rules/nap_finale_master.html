@@ -80,7 +80,9 @@
 
 <h2>A time slot</h2>
 <p>Each of the <b>3</b> time slots runs the same eight steps, and allows at most
-<b>3</b> strategy rolls. A full day is nine rolls and no more.</p>
+<b>3</b> strategy rolls. A full day is nine strategy rolls and no more &mdash;
+but each of them holds up to <b>STR</b> commitments, so a day is longer than nine
+throws of the dice.</p>
 <ol class="seq">
   <li><b>Reveal.</b> Turn all three examinations in this row face up. The rows
       below stay face down.</li>
@@ -90,24 +92,30 @@
   <li><b>Prepare knowledge.</b> Pay the knowledge cost of every examination in the
       row, in full, before you roll a single die. If you cannot or will not, you
       must forfeit &mdash; see below.</li>
-  <li><b>Sit the examinations.</b> Take up to <b>3</b> strategy rolls, allocating
-      successes among the three papers. Successes stay on a card between rolls
-      within this slot.</li>
-  <li><b>Turn the Master Adept.</b> After each <em>complete</em> strategy roll,
-      give the card a quarter turn so the next edge is at the top, and resolve what
-      it says. Rolls and rerolls inside one strategy roll do not turn it.</li>
+  <li><b>Sit the examinations.</b> Within one strategy roll you may commit and
+      roll up to <b>STR</b> times, allocating each roll&rsquo;s successes among the
+      three papers &mdash; so you see what one commitment bought before you decide
+      the next. Successes stay on a card for the rest of the slot.</li>
+  <li><b>End the strategy roll.</b> Exhaust every die you committed to a paper
+      during it, then perform <b>REC</b>: recover exhausted dice up to your REC
+      value, your choice of colors, exactly as in the apprenticeship. Dice
+      committed as <em>knowledge</em> are not touched &mdash; they stay on their
+      cards.</li>
+  <li><b>Turn the Master Adept.</b> Give the card a quarter turn so the next edge
+      is at the top, and resolve what it says. The commitments and rerolls inside
+      one strategy roll do not turn it. Then go back to step 4 for the next
+      strategy roll.</li>
   <li><b>Evaluation.</b> When the third roll is over, turn the card a last time to
       <b>Evaluation</b>: lose <b>1</b> Health for every unfinished examination in
       the row, then discard them.</li>
-  <li><b>Perform REC.</b> Recover exhausted dice up to your REC value, as in the
-      apprenticeship.</li>
   <li><b>Move on.</b> Move the Master Adept <em>down one row</em>, into the
       leftmost space of the next period, and set it back to <b>After Roll 1</b>.
       After the Evening it has nowhere left to go, and neither have you.</li>
 </ol>
 <p><b>Finish early and the slot ends.</b> If the last examination in the row is
-completed during a strategy roll, the slot ends at once: you skip the turn that
-roll would have cost you, you skip Evaluation, and you go straight to REC.</p>
+completed during a strategy roll, the slot ends at once: finish that strategy
+roll in the ordinary way, exhausting and performing REC, then skip the strategy
+rolls the slot had left and skip Evaluation.</p>
 
 <h2>Knowledge</h2>
 <p>Every examination prints a <b>knowledge</b> cost beside its success target. You
@@ -120,7 +128,8 @@ card by card, so a harsher restriction is paid for with a cheaper door.</p>
       the aligned value for your difficulty.</li>
   <li>Any other Credit is worth the smaller value beside it.</li>
   <li>An available die may be committed as knowledge instead, worth <b>1</b>. It is
-      not rolled, and it does not become exhausted.</li>
+      not rolled, it does not become exhausted, and the sweep at the end of a
+      strategy roll does not take it.</li>
 </ul>
 <p>A Credit or a die can only serve one examination at a time, and what is
 committed is locked to its card. It comes back the instant that examination
@@ -178,7 +187,9 @@ Evening &mdash; so the examiner is always level with the papers in front of you,
 and the spaces below it are how much day is left.</p>
 <p>The harder your rung, the earlier the turns start costing you an available die.
 Your own side of the card lists which of the three they are and says nothing about
-anybody else's game. <b>Evaluation</b> is the same at every rung.</p>
+anybody else's game. <b>Which die is your choice</b>, from any you have available:
+the row is face up in front of you, so choose knowing what the commitments still
+to come will have to meet. <b>Evaluation</b> is the same at every rung.</p>
 
 <h2>Winning and losing</h2>
 <p>Survive all three periods with at least <b>1</b> Health and you graduate. You are
@@ -191,8 +202,9 @@ examination's own printed effect.</p>
 <div class="box warn">
   <span class="lbl">Where the pressure actually is</span>
   Nothing is spent for ever. Credits come back every slot, knowledge dice come back
-  the moment a paper leaves the row, and one whole color of your exhausted dice
-  comes back at the top of every period. What you cannot get back is a turn.
+  the moment a paper leaves the row, REC returns dice at the end of every strategy
+  roll, and one whole color of your exhausted dice comes back at the top of every
+  period. What you cannot get back is a turn.
   <p><b>So the expensive mistake is a slot you half-finish.</b> Three papers
   prepared and two completed costs the same Health as three papers prepared and
   none, and the Evening arrives with whatever the Morning and the Afternoon left
@@ -206,7 +218,7 @@ examination's own printed effect.</p>
       <td>Every exhausted die matching the leftmost examination's dot</td></tr>
   <tr><td>Knowledge released</td><td>The moment a paper is completed or discarded</td>
       <td>Its committed dice, straight back to available</td></tr>
-  <tr><td>REC</td><td>Step 7, end of the time slot</td>
+  <tr><td>REC</td><td>Step 5, the end of every strategy roll</td>
       <td>Up to your REC value, your choice of dice</td></tr>
 </table>
 <p>The twelve examinations spread the recovery colors evenly &mdash; <b>3</b> cards

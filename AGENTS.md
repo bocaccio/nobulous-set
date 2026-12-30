@@ -1395,12 +1395,82 @@ subjects, three formats, four of each - because that is the only reading of
 build_napmaster.py's card table a machine without WeasyPrint's GTK
 libraries can do. A published table nothing reads is a leftover; a
 validator whose return value is one number is not.
-  AND THE ARITHMETIC IS THE OPEN QUESTION, UNANSWERED AND UNMODELLED. Nine
-cards average 63 successes and the day allows nine strategy rolls: 7 a roll,
-with nothing wasted and no surplus carried between papers. Whether a pool of
-17 that also parks about nine dice as knowledge every slot can pay that is
-the first thing to measure, and `simulation/napm.py` still does not exist.
-The revision's own playtest list asks it first, and nothing here answers it.
+  AND THE ARITHMETIC IS PART ANSWERED SINCE 2026-12-30, BY HAND, out of
+`simulation/dice.py`'s own faces - purple 1.0, blue 0.83, green 0.67, yellow
+0.5, red 1.17, so the whole 17-dice pool thrown once is 13.2 successes and
+17.6 if every die rerolls. `simulation/napm.py` STILL DOES NOT EXIST; none of
+this is modelled, and all of it is arithmetic anyone can redo.
+  THE FIRST PASS SAID THE DAY WAS HALF SHORT. REC once at the end of a time
+slot, two of the three useful, gives the day about 27 successes against the
+nine papers' 63. THE SECOND PASS, after Jon set the turn (see below), reads
+43.8, or 54.5 with rerolls. Most of the gap closed on a rule and not a
+number.
+  AND THE MORNING IS THE PROOF THAT RECOVERY ALONE CANNOT DO IT. Recovery
+returns only dice that are ALREADY EXHAUSTED, and at the top of the day
+almost nothing is - so the Morning is the best period this game will ever
+have, and it is 13.2 (11.7 after parking knowledge) against a row that asks
+21. No recovery rule reaches a period that starts full. A COMPLETION-GATED
+recovery is worse than that: it pays when you finish a paper and nothing when
+you are behind, so the slot that most needs dice is the one that cannot
+trigger it. That was the first shape proposed and it is why REC went
+per-turn instead.
+  AND THE TARGETS ARE WHERE THE REST OF IT IS. Nine papers ask 63 at the
+printed 6 / 7 / 8, 36 at 3 / 4 / 5 and 27 at the 2 / 3 / 4 the cards carried
+until 2026-12-29 - and 27 is the one-REC-a-slot budget almost exactly, which
+is why that table fit. The move to 6 / 7 / 8 was made so the restriction
+clauses LIFTED VERBATIM from the shipped Final Exam would mean something
+again, and it doubled the success side while the pool, REC, knowledge and
+`HP_START` = 2 all stood still. THAT IS A VICE AND NOT A SLIDER: the clauses
+want 6 to 8 and the pool wants 3 to 4. Nothing is placed; this is a
+diagnosis.
+  AND HEALTH CANNOT ABSORB THE SHORTFALL. `HP_START` is 2, capped at 3, and
+Evaluation costs 1 per unfinished examination - so one Evaluation two papers
+short ends the game. "Survival, not passing every paper" is not a softer bar
+at this Health; it is the same bar.
+  AND THE TURN IS COMMIT, ROLL, SWEEP, REC, ROTATE, SINCE 2026-12-30, Jon's
+call. One STRATEGY ROLL holds up to STR commit-and-roll steps; at the end of
+it every die committed to a PAPER is exhausted and REC runs; then the Master
+Adept turns a quarter and the next strategy roll begins. Three a slot, nine a
+day, so REC fires NINE times where the book had it once at the end of a slot.
+  THE SWEEP IS WHAT MAKES REC WORTH ANYTHING. A die sitting committed on a
+paper is not exhausted, so without the end-of-turn sweep REC finds an empty
+pool and recovers nothing. The two sentences are one rule and have to move
+together.
+  AND STR BUYS INFORMATION, NOT VOLUME. More commits inside a turn does not
+add dice - you cannot commit what you do not hold - so the day's budget is
+set by how often REC fires and how much is available between firings. What
+the split buys is seeing what one commitment bought before deciding the next,
+which is the apprenticeship's own texture. Do not reach for STR as a
+difficulty dial on this ending.
+  AND KNOWLEDGE IS THIS FINALE'S STORED PROGRESS. Knowledge dice are parked,
+not exhausted, the sweep does not take them, and they return AVAILABLE when
+their paper leaves the row. That is the apprenticeship's stored-dice carve-out
+("exhaust the NON-STORED dice you committed"), and it is the reason the sweep
+can be written as bluntly as it is.
+  AND SPECIAL RECOVERY STAYS AT THE TOP OF THE PERIOD, asked and answered the
+same day. The obvious tidy is to move it to the end, where the apprenticeship
+has it - and that is wrong, because the apprenticeship's recovery is
+STEERABLE ONLY BECAUSE YOU CHOSE THE COLOUR: step 1 reveals two Assignments,
+you pick one as Primary, and that pick sets the dial. The decision lives in
+the choosing and the recovery is its payoff. This finale DEALS the row, so
+the same timing would hand the player the dump-one-colour line with no choice
+paying for it; leaving the colour unknown until it arrives makes spreading
+exhaustion across colours the live decision instead. ALSO the Evening's would
+be dead, since nothing after the last Evaluation uses dice. SAME COMPONENT,
+DIFFERENT INFORMATION STRUCTURE, SO THE SAME TIMING WOULD BE A DIFFERENT GAME.
+  AND THE ADEPT'S DIE IS THE PLAYER'S CHOICE, which the book did not say and
+badly needed to: the one place that names an exhaust ORDER is Preparation's
+Credit shortfall, "Red, Purple, Blue, Green, Yellow, looping", four lines
+above. A player reading in order imports it, the game picks for them from the
+same end every time, and the spread-your-colours decision is gone. The row is
+face up when the choice is made, which is what makes it an informed one.
+  THREE OF THOSE ARE PINNED IN `_book_check` AND THREE RETIRED PHRASES BAN
+THE OLD TURN, all six proved to reject rather than assumed to. NONE OF THE
+THREE IS A NUMBER ON A CARD, which is exactly why they are pinned: the day's
+whole dice budget rests on REC firing nine times and on the sweep feeding it,
+and lose either sentence and this becomes a different game that no card, no
+count and no assertion anywhere would disagree with.
+
   AND THE GRID TURNS A FIXED MIX INTO A DRAW. The format stacks always put
 one of each in front of the player, so a live set always cost about 9
 knowledge for about 21 successes. A random row can be three Writtens - 13
