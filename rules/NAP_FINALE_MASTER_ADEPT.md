@@ -66,10 +66,19 @@ What it did **not answer**:
   one morning - about four at the printed values. Beyond that they are
   dead for knowledge, which makes the aligned/other spread the dial that
   rewards breadth, not the level.
-- **The examiner's place on the felt.** The layout sketch puts the Master
-  Adept below the grid beside the Apprentice, where this table paints no
-  space at all. It is dealt to painted Assignment space 4 of the middle
-  row instead.
+**SETTLED THE SAME DAY: the examiner walks down the left column.** The
+overlay is a 3 x 4 grid of Assignment spaces. The nine papers take the
+RIGHT-HAND three of every row and the Master Adept takes the LEFT one,
+starting in the Morning and moved down a row by the player at the end of
+each period. So the card carries two states at once - which way up it is
+says how much of the period is spent, which row it sits in says which
+period you are in - and the spaces below it are how much day is left. The
+Time Slot cards keep their own column, further left again, outside the
+painted spaces.
+
+That replaces the first build's reading, which put the Adept beside the
+MIDDLE row on the reasoning that an examiner presides over the whole day.
+It does not preside over the day; it walks through it.
 
 ---
 

@@ -4226,10 +4226,10 @@ def master_adept_assertions():
     grid = sorted((round(float(o.pos[0]), 2), round(float(o.pos[2]), 2))
                   for o in w.table.values()
                   if o.name.startswith("Examination "))
-    want("the nine fill a three by three grid", grid,
+    want("the nine fill the right-hand three spaces of every row", grid,
          sorted((round(float(g.napMasterSlotX(k)), 2),
                  round(float(g.napRowZ(r)), 2))
-                for r in (1, 2, 3) for k in (1, 2, 3)))
+                for r in (1, 2, 3) for k in (2, 3, 4)))
 
     # AND EVERY ONE OF THEM IS FACE DOWN. Only the row whose time slot has
     # come up is turned over, and the player turns it: a deal that revealed
@@ -4241,17 +4241,40 @@ def master_adept_assertions():
                     if o.name.startswith("Examination "))),
          [True])
 
-    # AND THE EXAMINER SITS BESIDE THE AFTERNOON, on the one painted space
-    # of the middle row the grid does not use. The revision's own sketch
-    # puts it below the grid beside the Apprentice, where this table paints
-    # nothing at all.
+    # AND THE EXAMINER STARTS IN THE MORNING'S LEFT SLOT - Jon's layout of
+    # 2026-12-29, reading the overlay as the 3 x 4 grid it is. It sat
+    # beside the MIDDLE row for one commit, on the reasoning that an
+    # examiner presides over the whole day; it does not preside over the
+    # day, it walks through it, so where it sits is which period is live
+    # and which way up it is is which roll. The player moves it down.
     ad = [o for o in w.table.values() if o.name.startswith("Adept Card")
           or o.name == "Master Adept"]
-    want("the Master Adept sits beside the middle row",
+    want("the Master Adept starts in the Morning's left slot",
          sorted(set((round(float(o.pos[0]), 2), round(float(o.pos[2]), 2))
                     for o in ad)),
-         [(round(float(g.napMasterSlotX(g.ASSIGN_SLOTS)), 2),
+         [(round(float(g.napMasterSlotX(g.NAPM_ADEPT_SLOT)), 2),
            round(float(g.napRowZ(g.NAPM_ADEPT_ROW)), 2))])
+
+    # AND THE TWO SPACES NOBODY FILLS ARE THE REST OF ITS JOURNEY. Three
+    # rows of four painted Assignment spaces is twelve; nine papers and one
+    # examiner is ten. The two the deal leaves empty are the left slots of
+    # the Afternoon and the Evening, so an empty space here is not a gap in
+    # the layout - it is where the Master Adept is going.
+    #
+    # THIS IS THE ASSERTION THAT WOULD CATCH THEM COLLIDING. The two above
+    # each check one group's own positions and would both pass if the grid
+    # ran over the Adept's column, or if the Adept landed in a grid cell -
+    # ten cards on nine spaces still reads as nine cards in a grid and one
+    # examiner somewhere sensible.
+    used = set(grid) | set((round(float(o.pos[0]), 2),
+                            round(float(o.pos[2]), 2)) for o in ad)
+    spaces = set((round(float(g.napMasterSlotX(k)), 2),
+                  round(float(g.napRowZ(r)), 2))
+                 for r in (1, 2, 3) for k in (1, 2, 3, 4))
+    want("the only empty Assignment spaces are the Adept's later rows",
+         sorted(spaces - used),
+         sorted((round(float(g.napMasterSlotX(g.NAPM_ADEPT_SLOT)), 2),
+                 round(float(g.napRowZ(r)), 2)) for r in (2, 3)))
 
     # AND EVERY ONE OF THE TEN IS ON A PAINTED SPACE, which is the claim
     # the two assertions above cannot make: they read napMasterSlotX,

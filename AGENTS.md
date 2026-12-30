@@ -1362,13 +1362,30 @@ position with two names is a position described twice. Evaluation is now
 1 Health PER UNFINISHED examination rather than a flat toll every fourth
 turn, so a slot cleared clean costs nothing - that is what pays for early
 completion without a separate reward.
-  AND THE EXAMINER IS NOT WHERE THE SKETCH PUT IT. The layout has the
-Master Adept below the grid beside the Apprentice, and this table paints no
-space anywhere down there. It is dealt to painted Assignment space 4 of the
-MIDDLE row - free, clear of the nine, level with the day it presides over -
-and `NAPM_ADEPT_ROW` plus one index is the whole of moving it. A card
-arriving on unpainted felt is the complaint this table has had twice this
-month.
+  AND THE OVERLAY IS A 3 x 4 GRID, which is Jon's own reading of it and the
+one that makes the layout fall out. The nine papers take the RIGHT-HAND
+three Assignment spaces of every row and the Master Adept takes the LEFT
+one, starting in the Morning and MOVED DOWN A ROW BY THE PLAYER at the end
+of each period; the Time Slot cards keep their own column further left
+again, outside the painted spaces - Jon, 2026-12-29, asked directly,
+because "put the time slot cards back" has two live readings and this file
+had already spent a commit on the wrong one. ASKING COST ONE ROUND TRIP AND
+GUESSING COST A COMMIT, which is the whole of that lesson.
+  SO THE ADEPT CARD CARRIES TWO STATES AT ONCE: which way up it is says how
+much of the period is spent, which ROW it sits in says which period you are
+in, and the spaces below it are how much day is left. For one commit it sat
+beside the MIDDLE row on the reasoning that an examiner presides over the
+whole day. It does not preside over the day; it walks through it - and
+nothing in `startMasterAdept` follows it down, because nothing there knows
+a period has ended.
+  AND TWELVE PAINTED SPACES HOLD TEN CARDS, which is what makes the empty
+ones legible. Nine papers and one examiner leave the left slots of the
+Afternoon and the Evening free, and those are not gaps in the layout - they
+are where the card is going. `test_setup.py` asserts exactly that set, and
+it is the only assertion of the three that would catch the grid running
+over the Adept's column or the Adept landing in a grid cell: each of the
+others checks one group's own positions and both would pass with ten cards
+on nine spaces.
   AND `NAPM_FORMATS` / `NAPM_SUBJECT` WENT, `NAPM_PER_ROW` CAME. Those two
 published tables existed so the deal could put three named stacks on the
 felt with all four subjects guaranteed; a random grid needs none of it, so

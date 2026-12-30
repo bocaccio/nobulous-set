@@ -5248,14 +5248,28 @@ end
 -- anyway, so the offset is gone and the indices are the painted spaces'
 -- own numbers again.
 --
--- AND THE EXAMINER IS NOT WHERE THE SKETCH PUT IT. The revision's layout
--- has the Master Adept below the grid beside the Apprentice; there is no
--- painted space anywhere down there, and a card arriving on unpainted felt
--- is the complaint this table has had twice this month - the AoS threat
--- row on 2026-12-26, and this finale's own reference card on 2026-12-28.
--- Space 4 of the middle row is painted, free, clear of the nine and level
--- with the day it presides over. Moving it is NAPM_ADEPT_ROW and one index.
-NAPM_ADEPT_ROW = 2
+-- AND THE OVERLAY IS A 3 x 4 GRID, which is Jon's reading of it and the
+-- one that makes the layout fall out: the exams take the RIGHT-HAND three
+-- spaces of every row and the Master Adept takes the LEFT one. Four
+-- painted spaces a row, three rows, one Adept column and nine papers -
+-- an exact fit with nothing left over and nothing on bare felt.
+--
+-- SO THE ADEPT CARD CARRIES TWO STATES AT ONCE. Its ROTATION says which
+-- strategy roll the slot has reached and its ROW says which period of the
+-- day you are in: the player moves it down a row as Morning becomes
+-- Afternoon becomes Evening. That is why it starts at NAPM_ADEPT_ROW 1
+-- and not beside the middle row, where it sat for one commit on the
+-- reasoning that the examiner presides over the whole day. It does not
+-- preside over the day; it walks through it.
+--
+-- AND THE TIME SLOT CARDS KEEP THEIR OWN COLUMN, left of space 1 - Jon,
+-- 2026-12-29, asked directly, because "put the time slot cards back" has
+-- two live readings and this file has already spent a commit on the wrong
+-- one. ASSIGN_X is not an Assignment space: napSnaps lays no snap there
+-- and the mat paints no box, which is right for a card that labels a row
+-- rather than filling a slot.
+NAPM_ADEPT_SLOT = 1
+NAPM_ADEPT_ROW = 1
 function napMasterSlotX(k) return ASSIGN_X + k * ASSIGN_PITCH end
 
 function startMasterAdept()
@@ -5291,7 +5305,11 @@ function startMasterAdept()
       -- for them. The nine land on nine separate spaces, so TTS never
       -- merges any of them into a deck - a grid is nine cards, not three
       -- piles, and nine piles of one is what a pitch-less deal produces.
-      for k = 1, NAPM_PER_ROW do
+      -- THE RIGHT-HAND THREE SPACES OF THE ROW. Space 1 is the Master
+      -- Adept's column, so the grid runs from the slot after it; the row
+      -- holds ASSIGN_SLOTS spaces and NAPM_ADEPT_SLOT + NAPM_PER_ROW is
+      -- exactly that many, which is the invariant this loop rests on.
+      for k = NAPM_ADEPT_SLOT + 1, NAPM_ADEPT_SLOT + NAPM_PER_ROW do
         exams.takeObject({position = {napMasterSlotX(k), 3, napRowZ(r)},
                           rotation = FACEDOWN, smooth = false})
       end
@@ -5304,8 +5322,11 @@ function startMasterAdept()
     -- deal and this is an ordinary putHome - see cardIds for the case
     -- where it does not.
     if exams then putHome(exams) end
-    -- THE EXAMINER SITS BESIDE THE AFTERNOON, on the one painted space of
-    -- the middle row the grid does not use.
+    -- THE EXAMINER STARTS IN THE MORNING'S LEFT SLOT and is moved down a
+    -- row by hand as the day goes on, so where it sits says which period
+    -- is live and which way up it is says which roll. The script places
+    -- it once; nothing here follows it down, because nothing here knows a
+    -- period has ended.
     --
     -- ONE CARD, ONE SIDE, AND IT IS THE DIFFICULTY'S. The deck is two
     -- DOUBLE-SIDED cards covering the four rungs, so the card the player
@@ -5338,7 +5359,7 @@ function startMasterAdept()
       adeptKeep = want
       local card = want and adept.takeObject({
         guid = want,
-        position = {napMasterSlotX(ASSIGN_SLOTS), 3,
+        position = {napMasterSlotX(NAPM_ADEPT_SLOT), 3,
                     napRowZ(NAPM_ADEPT_ROW)},
         rotation = side, smooth = false })
       if card then card.setRotation(side) end
@@ -5353,16 +5374,17 @@ function startMasterAdept()
   end)
   step(function()
     say('FINAL EXAMINATION DAY -- DRAFT ENDING. Nine of the twelve' ..
-        ' examinations are face down, three beside each Time Slot card:' ..
-        ' Morning, Afternoon and Evening are the three periods of the' ..
-        ' day, and the cards stay where the apprenticeship left them.' ..
-        ' Turn over ONLY the row you are sitting. Then recover EVERY' ..
-        ' exhausted die matching the dot on that row LEFTMOST card, pay' ..
-        ' the knowledge on all three papers, and take up to three' ..
-        ' strategy rolls. The Master Adept beside the Afternoon shows' ..
-        ' YOUR difficulty: turn it a quarter turn after each complete' ..
-        ' roll, and the fourth edge is Evaluation -- 1 Health for every' ..
-        ' paper you did not finish.' ..
+        ' examinations are face down in the three right-hand spaces of' ..
+        ' each row: Morning, Afternoon and Evening are the three periods' ..
+        ' of the day, and the cards stay where the apprenticeship left' ..
+        ' them. Turn over ONLY the row you are sitting. Then recover' ..
+        ' EVERY exhausted die matching the dot on that row LEFTMOST' ..
+        ' card, pay the knowledge on all three papers, and take up to' ..
+        ' three strategy rolls. The Master Adept is in the left slot of' ..
+        ' the Morning and shows YOUR difficulty: turn it a quarter turn' ..
+        ' after each complete roll, and the fourth edge is Evaluation --' ..
+        ' 1 Health for every paper you did not finish. MOVE IT DOWN A' ..
+        ' ROW yourself at the end of each period.' ..
         ' NOTHING HERE HAS BEEN SIMULATED: the shipped Final Exam is the' ..
         ' calibrated ending, and this one is a draft. Its rulebook is out' ..
         ' in the corner -- read it, because no Credit reduces a target any' ..
