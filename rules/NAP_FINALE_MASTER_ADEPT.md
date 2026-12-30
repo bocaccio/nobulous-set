@@ -1,5 +1,78 @@
 # The NAP Master Adept finale
 
+**REVISED 2026-12-29: FINAL EXAMINATION DAY.** Jon's revision of that day
+replaced the structure this document was written around. Everything below
+is the ARGUMENT BEHIND IT and is superseded wherever the two disagree;
+`rules/nap_finale_master.html` is the procedure, and the cards are built
+to the revision.
+
+What the revision changed:
+
+- **The day is three time slots of three**, not three format stacks of
+  three. Nine of the twelve are dealt **face down** into a 3 x 3 grid, one
+  row beside each Time Slot card, **at random** - no format rule, no
+  subject rule, no redeal. Three are never seen. A row is revealed when
+  its period comes up; the rows below stay down.
+- **The Time Slot cards stay on the table.** Each one heads a period. That
+  reverses the sweep of six days earlier by retiring its reason: the sweep
+  existed because the old deal put everything in one row, so Afternoon and
+  Evening headed rows with nothing beside them.
+- **A whole row is prepared at once.** Every examination in the row has to
+  have its knowledge paid in full before a single die is rolled, which is
+  the change that gives Credits teeth - they can no longer be spent on one
+  paper, recovered, and spent on the next within a slot.
+- **Forfeiture**, during knowledge preparation only, of the examination
+  with the **lowest printed success target** among those left. 1 Health
+  each, repeatable. The restriction is what stops the player dumping the
+  hardest paper, and it bites the Written - the card that asks the fewest
+  successes and the most knowledge.
+- **Victory is survival**: at least 1 Health after three periods. Passing
+  every paper is not required, and a failed one costs a flat 1 Health
+  whatever the progress on it.
+- **Special recovery**: the **leftmost** card of the revealed row recovers
+  *every* exhausted die of its dot's colour, once, before preparation.
+- **The Master Adept is a per-slot clock.** Its four edges are After Roll
+  1, 2, 3 and **Evaluation**, and it resets every period - twelve quarter
+  turns in a day where it used to cycle continuously.
+- **Evaluation is 1 Health per UNFINISHED examination**, not a flat toll
+  every fourth turn. A slot cleared clean costs nothing, which is what
+  pays for early completion without a separate reward.
+- **`EXHAUST_ORDER` is (3, 2, 1)**, from the revision's own table:
+  Standard after roll 3, Hard after 2 and 3, Nobulous after all three. It
+  was (2, 1, 3). See the open question below, which this closes.
+
+What it did **not** change: the twelve cards' numbers. They already print
+knowledge 4 / 3 / 2 by format and targets 6 / 7 / 8, which is the
+revision's own format table, and their dots are already three each of
+Blue, Yellow, Purple and Green with no Red - the distribution it asks for,
+arriving for free because the dots are the shipped Final Exam's own. The
+faces gained a label on the dot and nothing else.
+
+What it did **not answer**:
+
+- **The arithmetic.** Nine cards average 63 successes, and the day allows
+  nine strategy rolls: 7 a roll, with nothing wasted and no surplus
+  carried between papers. Whether a pool of 17 that also parks about nine
+  dice as knowledge every slot can pay that is the first thing to measure,
+  and `simulation/napm.py` still does not exist.
+- **The grid's spread.** A random row can be three Writtens - 13 knowledge
+  to prepare for 18 successes, near-unpayable without forfeiting twice -
+  or three Practicals, about 5 knowledge for 24 successes in three rolls.
+  The two tails fail for opposite reasons, so one constraint cannot fix
+  both. This is the revision's own playtest priority 9.
+- **How many Credits are worth having.** Everything committed is released
+  at the end of every slot, completed or discarded, so the same Credits
+  are re-spent each period and what matters is how many can be fielded in
+  one morning - about four at the printed values. Beyond that they are
+  dead for knowledge, which makes the aligned/other spread the dial that
+  rewards breadth, not the level.
+- **The examiner's place on the felt.** The layout sketch puts the Master
+  Adept below the grid beside the Apprentice, where this table paints no
+  space at all. It is dealt to painted Assignment space 4 of the middle
+  row instead.
+
+---
+
 **STATUS, 2026-12-28: BUILT AND PLAYED, NOT MEASURED.** The header below
 said "DESIGN ONLY, nothing implements any of it" for a few hours and was
 true when written; what is true now is narrower and worse.

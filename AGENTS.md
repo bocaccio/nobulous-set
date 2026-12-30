@@ -1309,6 +1309,95 @@ put the Final Exam back on the button. Until one of them happens, a second
 book in the NAP box is the shape AGENTS.md itself calls wrong for THE
 ending, and it is carried knowingly.
 
+
+AND THE ENDING IS FINAL EXAMINATION DAY SINCE 2026-12-29, Jon's revision of
+the whole structure. Nine of the twelve examinations are dealt FACE DOWN
+into a 3 x 3 grid, one row beside each Time Slot card, AT RANDOM - no
+format rule, no subject rule, no redeal, and three cards never seen. A row
+is revealed when its period comes up, its LEFTMOST card's dot recovers
+EVERY exhausted die of that colour, and the whole row's knowledge must be
+paid before a single die is rolled. Three strategy rolls a slot, nine a
+day. Victory is SURVIVAL - at least 1 Health after three periods - and not
+passing every paper.
+  THE CARDS ALREADY FIT IT, which is why this was a rules change and not a
+reprint. The twelve print knowledge 4 / 3 / 2 by format (sums 16 / 12 / 8)
+against targets 6 / 7 / 8, which IS the revision's own table - a Written
+dearer and easier, a Practical cheaper and harder, a Demonstration between
+- and their dots are ALREADY three each of Blue, Yellow, Purple and Green
+with no Red, the exact distribution it asks for. Nothing was designed for
+it: the dots are the shipped Final Exam's own, held to `simulation/nap.py`
+by `_assert_shipped()`. AN INVARIANT THAT ARRIVES FOR FREE IS STILL
+UNGUARDED, so it has a check of its own now, proved to reject a Red dot and
+a colour gone to two. The faces gained a label on the dot and nothing else,
+because a decorative swatch became a mechanic and an unlabelled mark cannot
+ask to be acted on.
+  AND THE DOT DOES TWO JOBS DELIBERATELY. The revision calls the recovery
+colour independent of a card's execution requirements, and two cards'
+restrictions name the colour their own dot shows - Unexpected Policy Debate
+asks Purple on a Purple dot, Council Recognition Drill Blue on a Blue.
+Nothing is lost by letting it be both: every restriction SPELLS its colour
+out in words, so the dot is never the only place a clause is written.
+  THE TIME SLOT CARDS COME BACK, and the sweep went by RETIRING ITS REASON
+rather than by overruling the rule - the third position on those three
+cards in four days, and the first that cannot expire. The sweep stood on
+the deal: one row of four meant Afternoon and Evening headed rows with
+nothing beside them. Three rows of three gives all three a period to label,
+which is Jon's own argument of 2026-11-30 for keeping them out of the
+shipped exam, reaching the opposite answer because the deal moved under it.
+A RULE WHOSE REASON MOVED IS NOT A RULE THAT FLIPPED.
+  AND `EXHAUST_ORDER` WENT (2, 1, 3) TO (3, 2, 1), which closes the open
+question the bullet below used to carry: the revision prices Standard after
+roll 3, Hard after 2 and 3, Nobulous after all three, and the 2026-12-28
+layout sketch had implied the same thing. A picture is not a game number
+and a numbers table is. IT IS ALSO THE BETTER-FORMED ORDER - clearing a
+slot early skips the turns you never reach, so the LATEST penalty is the
+most avoidable: the lightest rung's single die is the one most often
+dodged and the hardest rung's first can never be. Severity and avoidability
+scale together out of one column.
+  AND THE FOUR POSITIONS ARE NAMED, NOT NUMBERED. They read AFTER ROLL 1 /
+2 / 3 and EVALUATION; the card said ROTATION 1 to 4 and left the player to
+map a number onto a moment, which is a lookup, which is a reference card.
+`_RETIRED` bans the word "Rotation" from the book outright, because a
+position with two names is a position described twice. Evaluation is now
+1 Health PER UNFINISHED examination rather than a flat toll every fourth
+turn, so a slot cleared clean costs nothing - that is what pays for early
+completion without a separate reward.
+  AND THE EXAMINER IS NOT WHERE THE SKETCH PUT IT. The layout has the
+Master Adept below the grid beside the Apprentice, and this table paints no
+space anywhere down there. It is dealt to painted Assignment space 4 of the
+MIDDLE row - free, clear of the nine, level with the day it presides over -
+and `NAPM_ADEPT_ROW` plus one index is the whole of moving it. A card
+arriving on unpainted felt is the complaint this table has had twice this
+month.
+  AND `NAPM_FORMATS` / `NAPM_SUBJECT` WENT, `NAPM_PER_ROW` CAME. Those two
+published tables existed so the deal could put three named stacks on the
+felt with all four subjects guaranteed; a random grid needs none of it, so
+`startMasterAdept` shuffles and takes nine off the top. `napm_formats()` is
+`napm_grid()` now and is KEPT for its assertions - twelve cards, four
+subjects, three formats, four of each - because that is the only reading of
+build_napmaster.py's card table a machine without WeasyPrint's GTK
+libraries can do. A published table nothing reads is a leftover; a
+validator whose return value is one number is not.
+  AND THE ARITHMETIC IS THE OPEN QUESTION, UNANSWERED AND UNMODELLED. Nine
+cards average 63 successes and the day allows nine strategy rolls: 7 a roll,
+with nothing wasted and no surplus carried between papers. Whether a pool of
+17 that also parks about nine dice as knowledge every slot can pay that is
+the first thing to measure, and `simulation/napm.py` still does not exist.
+The revision's own playtest list asks it first, and nothing here answers it.
+  AND THE GRID TURNS A FIXED MIX INTO A DRAW. The format stacks always put
+one of each in front of the player, so a live set always cost about 9
+knowledge for about 21 successes. A random row can be three Writtens - 13
+knowledge to prepare for 18 successes, near-unpayable without forfeiting
+twice - or three Practicals, about 5 knowledge for 24 successes in three
+rolls. The two tails fail for OPPOSITE reasons, so one constraint cannot
+fix both, and "completely randomized" is the revision's own word.
+  AND CREDITS CAP AT ABOUT FOUR. Everything committed is released at the end
+of every slot, completed or discarded, so the same Credits are re-spent
+each period and what matters is how many can be fielded in one morning, not
+how many were earned. Beyond that they are dead for knowledge - which makes
+the aligned/other SPREAD the dial that rewards studying broadly, and the
+level merely how many you need.
+
 AND IT IS THE FINAL EXAM, THE MASTER ADEPT IS THE EXAMINER. Jon,
 2026-12-28, the day it shipped: "The Master Adept is the one administering
 the final exam. The cards should have Final Exam on the back (and the
@@ -1495,16 +1584,17 @@ rule, mix or model:
     `out/NAPM_Kit_PnP.pdf`. `NAP_FinalExams` IS UNTOUCHED. The twelve are
     the shipped twelve reclassified into Written / Practical /
     Demonstration, three per subject, with knowledge costs 4/2/3 and
-    successes 2/4/3.
-  - `EXHAUST_ORDER` IS (2, 1, 3) AND THE SKETCH IMPLIED OTHERWISE. Which
-    Rotations cost a die is derived from that tuple, so Standard spends
-    its one on Rotation 2, Hard adds Rotation 1 and Nobulous adds
-    Rotation 3. Jon's layout sketch showed a HARD card costing on
-    Rotations 2 and 3, which is a different order. It was read as a
-    LAYOUT sketch and the order was left alone - nothing models this
-    finale, so the tuple is a free parameter with no measurement behind
-    either value, and a game number is not changed on the strength of a
-    picture. It is an open question and not a settled one.
+    successes 6/7/8 - 2/4/3 until Jon moved the targets back on
+    2026-12-29, see "a clause carries its target" below.
+  - `EXHAUST_ORDER` IS (3, 2, 1), AND IT WAS AN OPEN QUESTION FOR A DAY.
+    It read (2, 1, 3) - Standard on Rotation 2, Hard adding 1, Nobulous
+    adding 3 - while Jon's layout sketch of 2026-12-28 showed a HARD card
+    costing on Rotations 2 and 3, a different order. The sketch was read
+    as a LAYOUT sketch and the tuple left alone, on the grounds that
+    nothing models this finale and a game number does not move on the
+    strength of a picture. The 2026-12-29 revision states the same order
+    as a NUMBERS TABLE, which is not a picture, so it moved. See the
+    block above for why it is also the better-formed order.
   - `rules/nap_finale_master.html` -> `rules/NAP_Finale_Master_Adept.pdf`,
     the FIFTH Custom_PDF, in the NAP box under the key `NAPM`.
   - `rules/NAP_FINALE_MASTER_ADEPT.md` is the design, 21 [DECIDED] and 7
@@ -1545,7 +1635,13 @@ there and that it works; it cannot check that the row it sits on is the
 row a player looks at. THE TABLE IS STILL THE ONLY TEST OF AN AFFORDANCE.
 
 AND THE DEAL IS ONE ROW, NOT ONE STACK A ROW, since the day after it
-shipped. It dealt a stack into the first Assignment space of each of the
+shipped. READ THIS PARAGRAPH FOR ITS LESSONS AND NOT ITS LAYOUT: the
+2026-12-29 revision deals a 3 x 3 grid and the one-row deal it argues
+about is gone, along with `napMasterSlotX`'s `k + 1` offset and the Time
+Slot sweep. What it records that still holds is that a coordinate
+assertion deriving from the function under test is a tautology, that the
+snap list is the only second owner of a position, and that a rule left
+standing on a dead reason is a rule nobody has decided. It dealt a stack into the first Assignment space of each of the
 three Time Slot rows - the shipped exam's own shape, where Morning,
 Afternoon and Evening say which exam is which - and Jon's report was "The
 TTS NAP finale doesn't work". His layout: "remove the time slot cards, in

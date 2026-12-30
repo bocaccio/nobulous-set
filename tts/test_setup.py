@@ -4194,60 +4194,74 @@ def master_adept_assertions():
     want("...and the button has gone, as every finale button does",
          finale_buttons(g.PANEL), [])
 
-    # THE TIME SLOT CARDS GO BACK IN THE BOX, which the shipped exam does
-    # NOT do on purpose - Jon's call of 2026-11-30 there, and his call of
-    # 2026-12-29 here, asked directly. The deal is what separates them: the
-    # exam puts one card in each of the three rows so every Time Slot card
-    # labels a paper, and this finale puts everything in ONE row, so
-    # Afternoon and Evening would head rows with nothing beside them.
+    # THE TIME SLOT CARDS STAY ON THE TABLE, which reverses this suite's
+    # own sweep of six days earlier and reverses it by retiring the REASON
+    # rather than overruling the rule. The sweep stood on the deal: the
+    # finale put the Master Adept and all three stacks in ONE row, so
+    # Afternoon and Evening headed rows with nothing beside them. The
+    # revision deals three rows of three, so each card heads a period of
+    # the examination again - which is Jon's own argument of 2026-11-30 for
+    # keeping them out of the shipped exam, reaching the opposite answer
+    # because the deal moved under it.
     #
-    # IT WAS GEOMETRY FIRST. The row started at ASSIGN_X, the Time Slot
-    # column itself, so nine cards ran straight over the three cards
-    # heading it - the 2026-12-28 report that the finale does not work.
-    # Moving the row one space right took that collision away and left the
-    # sweep standing on a dead reason, and for one commit it was taken out
-    # on a misread of the answer. So this assertion guards the same three
-    # cards it always did and the reason underneath it is now the one that
-    # cannot expire.
-    want("the Time Slot cards go back in the box",
+    # AND THE SWEEP WAS GEOMETRY BEFORE IT WAS EITHER. Until 2026-12-29 the
+    # row started at ASSIGN_X, the Time Slot column itself, so nine cards
+    # ran straight over the three cards heading it - the 2026-12-28 report
+    # that the finale does not work. Nothing of this layout reaches that
+    # column: the grid starts at Assignment space 1.
+    want("the Time Slot cards stay on the table",
          sorted(o.name for o in w.table.values()
-                if o.name.startswith("Time Slot")), [])
+                if o.name.startswith("Time Slot")),
+         ["Time Slot 1", "Time Slot 2", "Time Slot 3"])
 
-    # THREE STACKS OF THREE, side by side in the TOP row. Counting nine
+    # THREE ROWS OF THREE, ONE BESIDE EACH TIME SLOT CARD. Counting nine
     # cards cannot see nine in a heap, and a heap is what a deal that
     # ignores the slot pitch produces.
-    cols = {}
-    for o in w.table.values():
-        if o.name.startswith("Examination "):
-            want("...every examination is in the top row",
-                 round(float(o.pos[2]), 2), round(float(g.napRowZ(1)), 2))
-            cols.setdefault(round(float(o.pos[0]), 2), []).append(o.name)
-    want("the nine sit in three stacks", len(cols), 3)
-    want("...three to a stack", sorted(len(v) for v in cols.values()),
-         [3, 3, 3])
-    # AND IN THE THREE SLOTS AFTER THE LEFTMOST, which is the layout
-    # itself and not a consequence of it.
-    want("...in the top row's last three Assignment spaces",
-         sorted(cols), sorted(round(float(g.napMasterSlotX(k)), 2)
-                              for k in (1, 2, 3)))
+    #
+    # IT IS CHECKED AS A SET OF POSITIONS AND NOT CARD BY CARD, because the
+    # revision deals the grid at random - no format rule, no subject rule,
+    # no redeal - so WHICH card is where is not a claim anybody can make
+    # any more. The three stacks it replaced were named, and that is what
+    # NAPM_FORMATS was for.
+    grid = sorted((round(float(o.pos[0]), 2), round(float(o.pos[2]), 2))
+                  for o in w.table.values()
+                  if o.name.startswith("Examination "))
+    want("the nine fill a three by three grid", grid,
+         sorted((round(float(g.napMasterSlotX(k)), 2),
+                 round(float(g.napRowZ(r)), 2))
+                for r in (1, 2, 3) for k in (1, 2, 3)))
 
-    # AND THE REFERENCE PAIR HEADS THE ROW, on the row's first Assignment
-    # space - not on the column the Time Slot card just left.
+    # AND EVERY ONE OF THEM IS FACE DOWN. Only the row whose time slot has
+    # come up is turned over, and the player turns it: a deal that revealed
+    # the Morning would be playing step 1 of the time slot for them. This
+    # is also the assertion that would catch a deal which let TTS merge the
+    # nine into piles, since a deck reports no face of its own.
+    want("...and all nine are face down",
+         sorted(set(bool(o.is_face_down) for o in w.table.values()
+                    if o.name.startswith("Examination "))),
+         [True])
+
+    # AND THE EXAMINER SITS BESIDE THE AFTERNOON, on the one painted space
+    # of the middle row the grid does not use. The revision's own sketch
+    # puts it below the grid beside the Apprentice, where this table paints
+    # nothing at all.
     ad = [o for o in w.table.values() if o.name.startswith("Adept Card")
           or o.name == "Master Adept"]
-    want("the Master Adept reference heads the row",
+    want("the Master Adept sits beside the middle row",
          sorted(set((round(float(o.pos[0]), 2), round(float(o.pos[2]), 2))
                     for o in ad)),
-         [(round(float(g.napMasterSlotX(0)), 2),
-           round(float(g.napRowZ(1)), 2))])
+         [(round(float(g.napMasterSlotX(g.ASSIGN_SLOTS)), 2),
+           round(float(g.napRowZ(g.NAPM_ADEPT_ROW)), 2))])
 
     # AND EVERY ONE OF THE TEN IS ON A PAINTED SPACE, which is the claim
-    # the two assertions above cannot make: they read napMasterSlotX and
-    # agree with it whatever it returns. The mat prints a box for every
-    # snap point the NAP setup lays, so the snap list is what says
-    # whether there is anything under a card - and until 2026-12-29 the
-    # reference pair was dealt at ASSIGN_X, which has no snap, so it
-    # stood on bare felt beside a row whose fourth space was empty.
+    # the two assertions above cannot make: they read napMasterSlotX,
+    # ASSIGN_SLOTS and NAPM_ADEPT_ROW and agree with all three whatever
+    # they return. The mat prints a box for every snap point the NAP setup
+    # lays, so the snap list is the only second owner here - and until
+    # 2026-12-29 the reference card was dealt at ASSIGN_X, which has no
+    # snap, so it stood on bare felt beside a row whose fourth space was
+    # empty. An assertion that derives its expected value from the function
+    # under test is a tautology.
     def snapped(x, z):
         return any(abs(float(s[0]) - x) < 0.05 and abs(float(s[1]) - z) < 0.05
                    for s in w.snaps)
@@ -4261,13 +4275,12 @@ def master_adept_assertions():
                                 round(float(o.pos[2]), 2))),
          [])
 
-    # ALL FOUR SUBJECTS AMONG THE NINE, which is a setup rule in the book
-    # and a redeal loop in startMasterAdept. The subject of a card is its
-    # INDEX, published by build_mod.py out of the card table.
-    idx = [int(n.rsplit(" ", 1)[1]) for v in cols.values() for n in v]
-    subj = set(str(g.NAPM_SUBJECT[i]) for i in idx)
-    want("...covering all four subjects", sorted(subj),
-         ["Anatomy", "Engineering", "Procedure", "Theory"])
+    # THE ALL-FOUR-SUBJECTS ASSERTION WENT ON 2026-12-29 WITH ITS RULE. The
+    # book asked for every subject among the nine while the deal was three
+    # stacks by format; the revision says "completely randomized. No
+    # subject-specific or format-specific placement restrictions", so there
+    # is no rule left to keep and NAPM_SUBJECT has no reader. A check kept
+    # after its rule is a check that fails on the correct behaviour.
 
     # AND EVERY RUNG GETS ITS OWN SIDE. This is the assertion that would
     # catch the pairing being off by one, which no count can see: the

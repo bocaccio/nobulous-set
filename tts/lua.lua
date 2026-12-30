@@ -5195,11 +5195,6 @@ function startAttritionFinale()
   run()
 end
 
--- WHICH SLOT EACH FORMAT'S STACK SITS IN, left to right along the top
--- row. It is an order and not a set: startMasterAdept walks it with ipairs
--- and the index IS the slot, so reordering this line moves the stacks.
-NAPM_ORDER = {'Written', 'Practical', 'Demonstration'}
-
 -- WHICH OF THE TWO MASTER ADEPT CARDS A RUNG IS ON, AND WHICH WAY UP.
 -- build_napmaster.adept_sides() renders fronts [Easy, Hard] against backs
 -- [Standard, Nobulous], so card 1 is the gentle half and card 2 the hard
@@ -5212,86 +5207,59 @@ NAPM_ADEPT_CARD = {Easy = 1, Standard = 1, Hard = 2, Nobulous = 2}
 NAPM_ADEPT_FACE = {Easy = FACEUP, Standard = FACEDOWN,
                    Hard = FACEUP, Nobulous = FACEDOWN}
 
--- THE MASTER ADEPT DRAFT FINALE, 2026-12-28. Three stacks of three, one
--- per FORMAT, with all four subjects among the nine, and the top card of
--- each turned face up.
+-- THE MASTER ADEPT'S FINAL EXAMINATION DAY, 2026-12-29. Nine of the twelve
+-- examinations dealt FACE DOWN into a 3 x 3 grid, one row of three beside
+-- each Time Slot card, and the Master Adept card beside the middle row.
 --
--- IT REUSES THE THREE TIME SLOT SPACES, which is Jon's own layout decision
--- of 2026-11-30 for the shipped exam: "one exam is dealt into the first
--- Assignment space of each row, so Morning, Afternoon and Evening are what
--- say which exam is which". A stack of three sits where a single card did.
--- That is why this finale paints no new boxes and needs no change to
--- make_template.py - a space construction already reaches is a space the
--- felt already shows.
+-- IT WAS THREE STACKS BY FORMAT FOR ONE DAY. Jon's revision deals the grid
+-- AT RANDOM - no subject rule, no format rule, no redeal - so the script
+-- has nothing left to know about which card is which: it shuffles the deck
+-- and takes nine off the top. NAPM_FORMATS and NAPM_SUBJECT went with the
+-- stacks, because a table build_mod.py publishes and no Lua reads is a
+-- leftover, and this kit has already shipped three of those.
 --
--- THE STACKS ARE BUILT BY GUID, not by taking from the top. takeObject
--- with no guid takes whatever card is uppermost, which is fine when a deal
--- does not care which card goes where and useless here: each stack must
--- hold one named format. The nicknames come from NAPM_FORMATS, which
--- build_mod.py reads out of build_napmaster.py rather than letting this
--- file type them - Engineering runs Written / Practical / Demonstration
--- where the other three subjects run Written / Demonstration / Practical,
--- so a table typed here would be wrong on two cards and every count would
--- still be right.
--- WHAT THIS FINALE SWEEPS: everything the exam sweeps, AND the three Time
--- Slot cards. The exam keeps them out - Jon's call of 2026-11-30, so that
--- Morning, Afternoon and Evening say which exam is which - and this ending
--- puts them away, HIS CALL OF 2026-12-29, asked directly.
+-- THE TIME SLOT CARDS STAY, which reverses this file's own sweep of six
+-- days earlier and does it by retiring the REASON rather than overruling
+-- the rule. The sweep stood on this: the finale put the Master Adept and
+-- all three stacks in ONE row, so Afternoon and Evening would head rows
+-- with nothing beside them. The day is three rows of three now, so all
+-- three label a period of the examination - which is the same argument
+-- Jon made for keeping them out of the shipped exam on 2026-11-30,
+-- reaching the opposite answer because the deal changed under it.
 --
--- THE TWO ENDINGS DIFFER BECAUSE THE DEAL DOES. The exam puts one card in
--- each of the three rows, so each Time Slot card labels a paper; this
--- finale puts the Master Adept and all three stacks in ONE row, so
--- Afternoon and Evening would head rows with nothing beside them. A card
--- that labelled something during the apprenticeship and labels nothing
--- during the examination is clutter, and the apprenticeship is over.
---
--- IT WAS GEOMETRY BEFORE IT WAS A DECISION, and that is the only reason
--- this comment is long. Until 2026-12-29 the row started at ASSIGN_X - the
--- Time Slot column itself - so the stacks ran straight over the cards
--- heading it; leaving them in is what the table looked like on 2026-12-28
--- and the report was that the finale does not work. Moving the row one
--- space right onto the four painted Assignment spaces took that collision
--- away and left the sweep standing on a dead reason. Asked, Jon kept it.
--- So it is the same three boxes it always was, resting on something that
--- cannot expire.
---
--- clearBoxes ALREADY HANDLES THE LOCK. The Time Slots are locked when
--- they are dealt and a locked card cannot go in a bag, which that
--- function has known since it was written.
+-- SO napMasterBoxes IS napExamBoxes AGAIN, and it is kept as a named
+-- forwarder rather than inlined: the deal and test_setup.py both call it,
+-- and a finale that one day sweeps something the exam does not should have
+-- somewhere to say so. napExamBoxes clears the twelve Assignment spaces
+-- and leaves the Time Slot column alone, which is now exactly right.
 function napMasterBoxes()
-  local out = napExamBoxes()
-  local hw, hd = CARD_L / 2 - 0.15, CARD_W / 2 - 0.15
-  for r = 1, NAP_ROWS do
-    table.insert(out, {x = ASSIGN_X, z = napRowZ(r), hw = hw, hd = hd})
-  end
-  return out
+  return napExamBoxes()
 end
 
--- THE TOP ROW, SLOT BY SLOT, AND THEY ARE THE PAINTED SPACES SINCE
--- 2026-12-29. Slot 0 holds the Master Adept reference and slots 1 to 3
--- the three stacks, and all four sit on Assignment spaces now: the row
--- fills spaces 1 to 4 and the Time Slot column at ASSIGN_X is left
--- empty. Four cards against four painted spaces is an exact fit.
+-- THE PAINTED ASSIGNMENT SPACES, 1 TO 4, IN EVERY ROW. The grid takes
+-- spaces 1 to 3 of each of the three rows and the Master Adept takes space
+-- 4 of the middle one, so all ten cards land on felt the mat has painted:
+-- napSnaps lays a snap at every one of these and make_template.py draws a
+-- box for every snap NAP makes.
 --
--- IT HAD THE REFERENCE ON BARE FELT. The card was dealt at ASSIGN_X
--- itself, the space the Time Slot card had just been swept out of -
--- which is not an Assignment space. napSnaps makes no snap there, and
--- the mat draws a box for every snap point NAP makes, so there was
--- nothing under it: the head of the row sat BESIDE the row while the
--- row's fourth painted space stood empty. A card arriving on unpainted
--- felt is the complaint this table has had before, which is why the AoS
--- threats and payload got spaces of their own on 2026-12-26.
+-- IT WAS (k + 1) * ASSIGN_PITCH FOR SIX DAYS, because one row of four had
+-- to start at space 1 rather than at ASSIGN_X - the Time Slot column,
+-- which has no snap and no box. A grid of three per row starts at space 1
+-- anyway, so the offset is gone and the indices are the painted spaces'
+-- own numbers again.
 --
--- AND THE TIME SLOT SWEEP IS NO LONGER FORCED BY THE GEOMETRY. It went
--- in because nine cards across one row ran straight through that
--- column; nothing of this finale reaches it now. napMasterBoxes still
--- clears it, which is a choice about what the table shows at the end of
--- the apprenticeship and no longer a collision.
-function napMasterSlotX(k) return ASSIGN_X + (k + 1) * ASSIGN_PITCH end
+-- AND THE EXAMINER IS NOT WHERE THE SKETCH PUT IT. The revision's layout
+-- has the Master Adept below the grid beside the Apprentice; there is no
+-- painted space anywhere down there, and a card arriving on unpainted felt
+-- is the complaint this table has had twice this month - the AoS threat
+-- row on 2026-12-26, and this finale's own reference card on 2026-12-28.
+-- Space 4 of the middle row is painted, free, clear of the nine and level
+-- with the day it presides over. Moving it is NAPM_ADEPT_ROW and one index.
+NAPM_ADEPT_ROW = 2
+function napMasterSlotX(k) return ASSIGN_X + k * ASSIGN_PITCH end
 
 function startMasterAdept()
   local exams, adept = nil, nil
-  local pick, subjects, byName = nil, '', nil
   local spare, adeptKeep = nil, nil
   step(function() clearBoxes(napMasterBoxes()) end)
   step(function()
@@ -5300,120 +5268,78 @@ function startMasterAdept()
       say('No Final Examinations in the NAP box.')
       return
     end
-    -- THREE OF EACH FORMAT, REDEALT UNTIL ALL FOUR SUBJECTS APPEAR. The
-    -- book asks for that in as many words. A player could check it by eye;
-    -- the script knows every card's subject, so a rule it can keep is a
-    -- rule it should keep. The loop is bounded because an unbounded retry
-    -- inside a step() would hang the table rather than report anything.
-    -- A `while`, for no reason but that it is the idiom this file uses:
-    -- the first form was the only repeat/until in lua.lua. It was NOT the
-    -- bug, whatever a comment here claimed for an hour - test_setup.py
-    -- embeds a real Lua through lupa, so both forms run.
-    local tries = 0
-    while tries < 100 do
-      tries = tries + 1
-      pick = {}
-      local seen, n = {}, 0
-      for _, f in ipairs(NAPM_ORDER) do
-        local ids = {}
-        for _, i in ipairs(NAPM_FORMATS[f]) do table.insert(ids, i) end
-        table.remove(ids, math.random(#ids))
-        pick[f] = ids
-        for _, i in ipairs(ids) do seen[NAPM_SUBJECT[i]] = true end
-      end
-      for _s, _v in pairs(seen) do n = n + 1 end
-      if n == 4 then
-        local names = {}
-        for _, f in ipairs(NAPM_ORDER) do
-          local row = {}
-          for _, i in ipairs(pick[f]) do table.insert(row, NAPM_SUBJECT[i]) end
-          table.insert(names, f .. ': ' .. table.concat(row, ', '))
-        end
-        subjects = table.concat(names, ' | ')
-        break
-      end
-    end
   end)
-  -- ONE ROW OF THREE STACKS, in the top row's first three Assignment
-  -- spaces. They were one stack per ROW until 2026-12-28, down the column
-  -- the Time Slot cards head, which put the nine cards across three rows
-  -- of a table whose own column was still out.
-  --
-  -- AND ONE STEP PER STACK, not one step for all nine. takeObject spawns
+  -- SHUFFLED, AND THAT IS THE WHOLE OF THE SELECTION RULE NOW. Nine of the
+  -- twelve in no order, three never seen: a take with no guid lifts
+  -- whatever is uppermost, so one shuffle IS the deal. The bounded redeal
+  -- loop that guaranteed all four subjects appeared went with the format
+  -- stacks - the book asked for that and no longer does.
+  step(function() if exams then exams.shuffle() end end)
+  -- ONE STEP PER ROW, not one step for all nine. takeObject spawns
   -- asynchronously, and nine calls on one deck inside a single frame is
-  -- far more than anything else in this file asks for - the shipped exam
+  -- far more than anything else in this file asks for; the shipped exam
   -- takes three. pump() leaves 8 frames between steps, so three takes a
-  -- step gives each stack time to settle into a deck before the next one
-  -- is pulled. This is the half of the 2026-12-28 report that the layout
-  -- change does not explain on its own.
-  for n = 1, #NAPM_ORDER do
+  -- step gives each card time to settle before the next row is pulled.
+  -- That is the half of the 2026-12-28 report a layout change never
+  -- explained on its own.
+  for r = 1, NAP_ROWS do
     step(function()
-      if not exams or not pick then return end
-      local base = CARD_NAME['Final Examinations'] or 'Examination'
-      if not byName then
-        byName = {}
-        for _, e in ipairs(exams.getObjects()) do
-          byName[e.nickname] = e.guid
-        end
-      end
-      local ids, x = pick[NAPM_ORDER[n]], napMasterSlotX(n)
-      for k, i in ipairs(ids) do
-        local guid = byName[base .. ' ' .. i]
-        if guid then
-          -- The LAST card of each stack lands face UP: it is the active
-          -- examination, and the two beneath it are the ones you do not
-          -- get to look at. They go down at rising heights so TTS merges
-          -- them into one deck as they settle.
-          exams.takeObject({guid = guid,
-                            position = {x, 3 + (k - 1) * 0.4, napRowZ(1)},
-                            rotation = (k == #ids) and FACEUP or FACEDOWN,
-                            smooth = false})
-        end
+      if not exams then return end
+      -- EVERY ONE FACE DOWN, AND THEY STAY LOOSE. Only the row whose time
+      -- slot has come up is turned over, and the player turns it: a deal
+      -- that revealed the Morning would be playing step 1 of the time slot
+      -- for them. The nine land on nine separate spaces, so TTS never
+      -- merges any of them into a deck - a grid is nine cards, not three
+      -- piles, and nine piles of one is what a pitch-less deal produces.
+      for k = 1, NAPM_PER_ROW do
+        exams.takeObject({position = {napMasterSlotX(k), 3, napRowZ(r)},
+                          rotation = FACEDOWN, smooth = false})
       end
     end)
   end
   step(function()
     -- WHAT IS LEFT IS THE THREE CARDS NOBODY DREW. They go home rather
-    -- than staying on the felt beside the stacks, where a fourth pile
-    -- reads as a fourth stack.
+    -- than staying on the felt beside the grid, where a fourth pile reads
+    -- as a fourth row. Twelve less nine is three, so the deck survives the
+    -- deal and this is an ordinary putHome - see cardIds for the case
+    -- where it does not.
     if exams then putHome(exams) end
-    -- THE EXAMINER HEADS THE ROW, in the space the top row's Time Slot
-    -- card has just left: Jon's layout of 2026-12-28, "in the leftmost
-    -- slot of the top row put the adept card and place the three exam
-    -- stacks in the next three slots". It reads as one line - who is
-    -- examining you, then the three papers in front of you.
+    -- THE EXAMINER SITS BESIDE THE AFTERNOON, on the one painted space of
+    -- the middle row the grid does not use.
     --
     -- ONE CARD, ONE SIDE, AND IT IS THE DIFFICULTY'S. The deck is two
     -- DOUBLE-SIDED cards covering the four rungs, so the card the player
     -- wants is a (card, face) pair and the other card is not theirs. A
     -- deck dealt whole would put two cards and three wrong rungs on the
-    -- felt, which is `duplex-deck-faces` exactly: the back is a game
-    -- face, so there is no state in which dealing the pile is right.
+    -- felt, which is `duplex-deck-faces` exactly: the back is a game face,
+    -- so there is no state in which dealing the pile is right.
     adept = deckOut('Master Adept', OFF, FACEUP)
     if adept then
       local n, side = NAPM_ADEPT_CARD[STATE.difficulty] or 1,
                       NAPM_ADEPT_FACE[STATE.difficulty] or FACEUP
       local base = CARD_NAME['Master Adept'] or 'Adept Card'
       local want = nil
-      -- EVERY CARD BY GUID, BECAUSE THE HANDLE WILL NOT SURVIVE. This
-      -- deck is TWO cards, so taking one destroys it and respawns the
-      -- other under that card's own GUID: `adept` is a corpse the moment
-      -- the take lands, and the putHome that used to stand here filed
-      -- nothing at all, silently, leaving the spare at OFF - dead centre
-      -- of the near edge, which is where Jon saw it on 2026-12-29.
+      -- EVERY CARD BY GUID, BECAUSE THE HANDLE WILL NOT SURVIVE. This deck
+      -- is TWO cards, so taking one destroys it and respawns the other
+      -- under that card's own GUID: `adept` is a corpse the moment the
+      -- take lands, and the putHome that used to stand here filed nothing
+      -- at all, silently, leaving the spare at OFF - dead centre of the
+      -- near edge, which is where Jon saw it on 2026-12-29.
       -- cardIds/putRestHome is that fix generalised; see cardIds.
       spare = cardIds(adept)
       for _, c in ipairs(adept.getObjects() or {}) do
         if c.nickname == base .. ' ' .. n then want = c.guid end
       end
       -- AND THE ONE CARD THE PLAYER READS IS NAMED AS A KEEPER. It is
-      -- dealt LOOSE into the top row rather than into a deck, so without
+      -- dealt LOOSE beside the grid rather than into a deck, so without
       -- this putRestHome finds it on the table and files it straight back
       -- into the box - which reads as a finale that deals no Adept card
       -- at all.
       adeptKeep = want
       local card = want and adept.takeObject({
-        guid = want, position = {napMasterSlotX(0), 3, napRowZ(1)},
+        guid = want,
+        position = {napMasterSlotX(ASSIGN_SLOTS), 3,
+                    napRowZ(NAPM_ADEPT_ROW)},
         rotation = side, smooth = false })
       if card then card.setRotation(side) end
     end
@@ -5426,14 +5352,17 @@ function startMasterAdept()
     putRestHome(spare, adeptKeep)
   end)
   step(function()
-    say('THE FINAL EXAM -- DRAFT ENDING. The Time Slot cards are back in' ..
-        ' the box: the day is over. The top row reads left to right -- the' ..
-        ' Master Adept, who is setting this exam, then three stacks of' ..
-        ' three, one per format. The top card of each stack is the active' ..
-        ' paper; the two under it stay face down. The Master Adept card' ..
-        ' shows YOUR difficulty: turn it a quarter turn after each' ..
-        ' strategy roll, so the next Rotation number is at the top.' ..
-        ' ' .. subjects .. '.' ..
+    say('FINAL EXAMINATION DAY -- DRAFT ENDING. Nine of the twelve' ..
+        ' examinations are face down, three beside each Time Slot card:' ..
+        ' Morning, Afternoon and Evening are the three periods of the' ..
+        ' day, and the cards stay where the apprenticeship left them.' ..
+        ' Turn over ONLY the row you are sitting. Then recover EVERY' ..
+        ' exhausted die matching the dot on that row LEFTMOST card, pay' ..
+        ' the knowledge on all three papers, and take up to three' ..
+        ' strategy rolls. The Master Adept beside the Afternoon shows' ..
+        ' YOUR difficulty: turn it a quarter turn after each complete' ..
+        ' roll, and the fourth edge is Evaluation -- 1 Health for every' ..
+        ' paper you did not finish.' ..
         ' NOTHING HERE HAS BEEN SIMULATED: the shipped Final Exam is the' ..
         ' calibrated ending, and this one is a draft. Its rulebook is out' ..
         ' in the corner -- read it, because no Credit reduces a target any' ..
@@ -5443,12 +5372,11 @@ function startMasterAdept()
   -- AND run(), WITHOUT WHICH NONE OF THE ABOVE HAPPENS. step() does
   -- nothing but table.insert into QUEUE; run() is what starts the pump.
   -- Leaving it off dealt NOTHING, silently and with no error anywhere:
-  -- the four steps sat in the queue, and because pump() is also what
-  -- reports a step's error, a function that never pumps cannot even
-  -- complain. The symptom was a finale button that set its flag, swapped
-  -- the rulebook and left the table untouched, which reads exactly like
-  -- a deal that was never written. Every other setup in this file ends
-  -- with this line.
+  -- the steps sat in the queue, and because pump() is also what reports a
+  -- step's error, a function that never pumps cannot even complain. The
+  -- symptom was a finale button that set its flag, swapped the rulebook
+  -- and left the table untouched, which reads exactly like a deal that
+  -- was never written. Every other setup in this file ends with this line.
   run()
 end
 

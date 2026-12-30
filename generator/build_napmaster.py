@@ -72,12 +72,22 @@ ADEPT_ACCENT = '#6b2f5a'  # the plum the Knowledge number is set in
 # They are typed here because the components precede the model, exactly as
 # build_aosfinale.py's did, and _book_check() compares all of them against
 # the rulebook so the two cannot drift.
-STACKS = 3               # one per FORMAT, not per subject
-PER_STACK = 3            # three of the four examinations of that format
-EXAMINATIONS = 9         # STACKS * PER_STACK, at every difficulty
-ROTATIONS = 4            # the Master Adept's cycle
-ROTATION_HP = 1          # Health lost on Rotation 4, at every rung
+#
+# THE DAY IS THREE TIME SLOTS OF THREE SINCE 2026-12-29, not three stacks
+# of three by format. The grid is dealt from the twelve AT RANDOM, with no
+# subject or format restriction at all - Jon's revision says so in as many
+# words - so a row can be three Practicals or three Writtens, and those two
+# fail for opposite reasons. That is the revision's own open question 9 and
+# it is recorded, not answered, here.
+SLOTS = 3                # Morning, Afternoon, Evening - one row each
+PER_SLOT = 3             # examinations revealed when that row comes up
+EXAMINATIONS = 9         # SLOTS * PER_SLOT, at every difficulty
+SPARE = 3                # dealt from twelve, so three are never seen
+ROLLS = 3                # strategy rolls a time slot allows
+ROTATIONS = 4            # three rolls, then evaluation
+ROTATION_HP = 1          # Health lost per UNFINISHED examination
 KNOWLEDGE_DIE = 1        # a committed die is worth this much knowledge
+RECOVERY_EACH = 3        # cards carrying each recovery colour; Red gets none
 
 # aligned Credit, nonaligned Credit, dice exhausted a cycle, knowledge
 # surcharge per examination. The surcharge is the [PROPOSED] fix for
@@ -220,6 +230,23 @@ def _assert_shipped():
         got = sum(e[4] for e in EXAMS if e[3] == fmt)
         if got != want:
             bad.append('%s knowledge sums to %d, the design says %d' % (fmt, got, want))
+    # THE RECOVERY COLOURS, WHICH ARE A RULE NOW AND WERE A COINCIDENCE
+    # BEFORE. The revision asks for three cards of each colour and none at
+    # all for Red, on the ground that there is only one red die - and the
+    # dots ALREADY SATISFY IT, exactly, because they are the shipped Final
+    # Exam's own and _assert_shipped holds them to nap.py. Nothing was
+    # designed for this; the distribution arrived for free. So it needs a
+    # check of its own the moment it carries weight: an invariant every
+    # existing case satisfies by accident is unwritten and unguarded, and
+    # the dot cannot be moved to fix it either.
+    for c in 'BYPG':
+        got = sum(1 for e in EXAMS if e[2] == c)
+        if got != RECOVERY_EACH:
+            bad.append('%s is the recovery colour of %d cards, not %d'
+                       % (c, got, RECOVERY_EACH))
+    if any(e[2] == 'R' for e in EXAMS):
+        bad.append('a card carries Red as its recovery colour, and there is '
+                   'only one red die')
     # Written must still be the lowest shipped Target in every subject
     for s in (ANA, ENG, PRO, THE):
         tgt = {e[3]: nap.EXAMS[i][2] for i, e in enumerate(EXAMS) if e[1] == s}
@@ -248,19 +275,40 @@ def dotspan(c):
             'background:%s;border:.4pt solid #6b6459;vertical-align:-.4mm"></span>' % DOT[c])
 
 
+# AND THE DOT IS LABELLED SINCE 2026-12-29, because it became a rule. It
+# was a bare swatch beside the subject icon, which is all a decorative
+# colour needs; under the revision the leftmost card of a row recovers ALL
+# exhausted dice of its colour, so the dot is a mechanic a player has to
+# read and act on. An unlabelled mark cannot ask to be acted on.
+#
+# ONE DOT, TWO JOBS, AND THAT IS DELIBERATE. Two cards' restrictions name
+# the colour their own dot shows - Unexpected Policy Debate asks Purple on
+# a Purple dot, Council Recognition Drill Blue on a Blue - which the
+# revision calls independent of execution requirements. Nothing is lost by
+# letting it be both: every restriction SPELLS its colour out in words, so
+# the dot is never the only place a clause is written. A card that demands
+# a colour and refunds it when it leads the row is one card, not two rules.
+def dotblock(c):
+    return ('<div style="text-align:center">%s'
+            '<div style="font-size:4.6pt;letter-spacing:.1em;'
+            'text-transform:uppercase;color:#8a8272;margin-top:.9mm;'
+            'line-height:1">Recovery</div></div>' % dotspan(c))
+
+
 NUM = ('<div style="text-align:center"><div style="font-size:21pt;font-weight:bold;'
        'color:%s;line-height:1">%d</div><div style="font-size:5.8pt;letter-spacing:.12em;'
        'text-transform:uppercase;color:#8a8272">%s</div></div>')
 
-EXAM_FTR = ('Pay the knowledge before committing dice. Committed knowledge stays '
-            'until this examination is complete, then returns at full value.')
+EXAM_FTR = ('Pay the knowledge before committing dice; it returns in full when this '
+            'examination is completed or discarded. Leftmost in its row, the dot is '
+            'that time slot&rsquo;s special recovery color.')
 
 
 def exam_card(name, subj, dot, fmt, know, restriction, flavor):
     body = ('<div class="row" style="gap:3.4mm;align-items:center">%s%s%s'
             '<div style="width:.6pt;height:11mm;background:#c9c0ae"></div>%s</div>'
             '<div class="txt">%s</div>'
-            % (subj_icon(subj, '5.2mm'), dotspan(dot),
+            % (subj_icon(subj, '5.2mm'), dotblock(dot),
                NUM % (ADEPT_ACCENT, know, 'Knowledge'),
                NUM % (ACC, FORMAT_SUCCESSES[fmt], 'Successes'),
                restriction))
@@ -304,19 +352,46 @@ def exam_card(name, subj, dot, fmt, know, restriction, flavor):
 # deck rendered, the face count was right, and the card was unreadable. So
 # a side carries the four rows, one line of Credit values and nothing else.
 
-# WHICH ROTATIONS COST A DIE, BY RUNG. Derived from the `exhaust` column of
-# RUNGS rather than typed a second time: Standard spends its one on
-# Rotation 2, Hard adds Rotation 1, Nobulous adds Rotation 3. Easy spends
-# none, so its first three Rotations are empty and its card says so - an
-# empty row is the rung telling you where its pressure is not.
-EXHAUST_ORDER = (2, 1, 3)
+# THE FOUR POSITIONS ARE NAMED, NOT NUMBERED, SINCE 2026-12-29. They read
+# AFTER ROLL 1 / 2 / 3 and EVALUATION, which is what Jon's revision calls
+# them; the card used to say ROTATION 1 to 4 and leave the player to map a
+# number onto a moment. A clock whose faces need a lookup is a reference
+# card. Nothing on this side of the repository says "Rotation" now, and
+# _RETIRED bans the word from the book, because a position with two names
+# is a position described twice.
+ROTATION_NAMES = ('AFTER ROLL 1', 'AFTER ROLL 2', 'AFTER ROLL 3',
+                  'EVALUATION')
+
+# WHICH ROLLS COST A DIE, BY RUNG. Derived from the `exhaust` column of
+# RUNGS rather than typed a second time: Standard spends its one after roll
+# 3, Hard adds roll 2, Nobulous adds roll 1. Easy spends none, so its first
+# three positions are empty and its card says so - an empty block is the
+# rung telling you where its pressure is not.
+#
+# THE ORDER REVERSED ON 2026-12-29, from (2, 1, 3), and the revision's own
+# table is why: it prices Standard after roll 3, Hard after 2 and 3,
+# Nobulous after all three. Jon's layout sketch of 2026-12-28 had implied
+# the same thing and was left alone then, on the grounds that a game number
+# does not move on the strength of a picture - a numbers table is not a
+# picture.
+#
+# AND IT IS THE BETTER-FORMED ORDER, which is why it is worth a paragraph.
+# Clearing a slot early skips the positions you never reach, so the LATEST
+# penalty is the most avoidable: the lightest rung's single die is the one
+# most often dodged and the hardest rung's first is the one that can never
+# be. Severity and avoidability scale together out of one column.
+EXHAUST_ORDER = (3, 2, 1)
 
 
 def rotation_rows(exhaust):
-    """What each of the four Rotations does at a rung with this many dice."""
+    """What each of the four positions does at a rung with this many dice."""
     hit = set(EXHAUST_ORDER[:exhaust])
     out = [('EXHAUST 1 DIE' if r in hit else '&mdash;') for r in (1, 2, 3)]
-    out.append('&minus;%d HP' % ROTATION_HP)
+    # EVALUATION IS PER UNFINISHED EXAMINATION, not a flat toll. The card
+    # charged 1 Health every cycle whatever the player had done; under the
+    # revision a slot cleared clean costs nothing, which is what makes
+    # early completion worth something without a separate reward.
+    out.append('&minus;%d HP EACH UNFINISHED' % ROTATION_HP)
     return out
 
 
@@ -385,12 +460,12 @@ def rotation_blocks(rows):
             'margin-left:%.2fmm;margin-top:%.2fmm;transform:rotate(%ddeg);'
             'text-align:center;z-index:2">'
             '<div style="font-size:4.4pt;letter-spacing:.16em;color:%s;'
-            'line-height:1">ROTATION %d</div>'
+            'line-height:1">%s</div>'
             '<div style="font-size:7.6pt;font-weight:bold;color:%s;'
             'line-height:1;margin-top:1.1mm">%s</div>'
             '</div>'
             % (cx, cy, length, -length / 2.0, -BLOCK_D / 2.0, turn,
-               ADEPT_LABEL, i + 1, colour, text))
+               ADEPT_LABEL, ROTATION_NAMES[i], colour, text))
     return ''.join(out)
 
 
@@ -565,10 +640,22 @@ def verify(label, faces, required):
 # sitting two sections above the new one - the AoS payload shipped
 # described twice, disagreeing, with every check green - so when a
 # component changes, its vocabulary goes in this tuple in the same edit.
+#
+# AND THE THREE-STACK EXAM WENT IN HERE ON 2026-12-29, the same way: the
+# book described three stacks by format with the top card of each turned
+# up, and the revision deals nine face down into a 3 x 3 grid at random.
+# Every one of these sentences was TRUE of the book it was written for,
+# which is the whole danger - a positive check cannot see a true sentence
+# about a retired component sitting two sections above its replacement.
+# 'Rotation' is banned outright because the card's four positions are
+# named now, and a position with two names is a position described twice.
 _RETIRED = ('target by 1 for each', 'base Target', 'Base successes',
             'lose 1 Health for each success',
             'dial chip on', 'Move the chip', 'Advance the Master Adept',
-            'return the chip')
+            'return the chip',
+            'one per format', 'top card of each stack', 'newly revealed',
+            'Complete all', 'takes a Health', 'Exhaust per cycle',
+            'Rotation', 'stays there until that examination is')
 
 
 def _book_check():
@@ -584,9 +671,19 @@ def _book_check():
     bad = []
     says = [
         ('<b>%d</b> examinations' % EXAMINATIONS, 'the examination count'),
-        ('<b>%d</b> stacks' % STACKS, 'the stack count'),
-        ('Rotation <b>%d</b>' % ROTATIONS, 'the rotation that costs Health'),
-        ('lose <b>%d</b> Health' % ROTATION_HP, 'the Health price'),
+        ('<b>%d</b> time slots' % SLOTS, 'the time slot count'),
+        ('<b>%d</b> of the twelve' % EXAMINATIONS,
+         'how many of the twelve are dealt'),
+        ('<b>%d</b> you never see' % SPARE, 'the cards nobody draws'),
+        ('<b>%d</b> strategy rolls' % ROLLS, 'the rolls a time slot allows'),
+        ('lose <b>%d</b> Health for every unfinished examination'
+         % ROTATION_HP, 'the Health price'),
+        # THE RECOVERY COLOUR, which is the one wholly new mechanic and the
+        # one that cannot be inferred from a card: the dot says WHICH
+        # colour and only the book says what a dot does.
+        ('<b>%d</b> cards of each' % RECOVERY_EACH,
+         'how the recovery colours are spread'),
+        ('leftmost', 'which card sets the recovery colour'),
         # THE COMPONENT AND THE GESTURE, both printed on the card. A book
         # that still described a chip on a track would pass every number
         # above it and send the player looking for a piece that is not in
@@ -631,8 +728,9 @@ def _book_check():
     if bad:
         raise AssertionError('rules/nap_finale_master.html disagrees with the cards:\n  '
                              + '\n  '.join(bad))
-    print('   rulebook agrees with the cards: %d examinations, %d rungs, '
-          '%d names, no retired wording' % (EXAMINATIONS, len(RUNGS), len(EXAMS)))
+    print('   rulebook agrees with the cards: %d examinations in %d slots, '
+          '%d rungs, %d names, no retired wording'
+          % (EXAMINATIONS, SLOTS, len(RUNGS), len(EXAMS)))
 
 
 if __name__ == '__main__':
@@ -652,7 +750,7 @@ if __name__ == '__main__':
     # is that each card's own words reached its own PAGE, which is the
     # overflow question and holds whatever the order is.
     verify('MasterAdept (fronts)', fronts,
-           [('MASTER ADEPT', 'EASY', 'ROTATION 4'),
+           [('MASTER ADEPT', 'EASY', 'EVALUATION'),
             ('MASTER ADEPT', 'HARD', 'EXHAUST 1 DIE')])
     verify('MasterAdept (backs)', backs,
            [('MASTER ADEPT', 'STANDARD', 'EXHAUST 1 DIE'),

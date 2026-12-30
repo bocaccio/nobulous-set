@@ -372,45 +372,44 @@ def nap_exam_subjects():
     return out
 
 
-def napm_formats():
-    """({'Written': [1, 4, 7, 10], ...}, {1: 'Anatomy', ...}).
+def napm_grid():
+    """How many examinations go in each time slot's row - PER_SLOT, as an int.
 
-    The formats by card index, and each card's subject. TWO RETURNS AND NOT
-    ONE DICT WITH A '_subject' KEY: that was the first shape, and the very
-    next line - "is this 12 cards?", summing the values - counted the
-    subject map's twelve keys as well and refused its own table. A
-    collection that has to be filtered at every use is the wrong shape.
+    IT USED TO PUBLISH TWO LUA TABLES. NAPM_FORMATS and NAPM_SUBJECT fed a
+    deal that laid three stacks on the table, one per format, with all four
+    subjects guaranteed among the nine. The 2026-12-29 revision deals the
+    grid AT RANDOM - no format rule, no subject rule, no redeal - so
+    startMasterAdept shuffles the deck and takes nine off the top, and
+    neither table has a reader any more. A table this file publishes and no
+    Lua reads is a leftover, and the kit has shipped three of those. What
+    the Lua needs from here is one number.
 
-    READ OUT OF build_napmaster.py, NEVER TYPED HERE. build_mod.py nicknames
-    a deck's cards '<card> N' by POSITION, so a card's index in that file's
-    EXAMS table IS the name startMasterAdept() deals it by - the same
-    invariant AoSF_Assemblies took on the day setupAoS started dealing it,
-    and the reason _assert_shipped_fronts() holds an order and not just a set.
+    AND IT STILL VALIDATES THE CARD TABLE, which is the other half of why
+    the function is kept rather than deleted with its tables: twelve cards,
+    four subjects, three formats, four of each. That is a claim about
+    build_napmaster.py made from OUTSIDE it, and it is the only reading of
+    that table a machine without GTK can do - every check inside the
+    generator imports gen, and gen needs WeasyPrint.
 
-    AND THE PATTERN IS NOT A REPEAT, which is the whole argument for reading
-    it. Three subjects run Written / Demonstration / Practical and
-    ENGINEERING RUNS Written / Practical / Demonstration, because its
-    Practical is the card with the dice floor and its Demonstration is the
-    one with the `need` clause. A Lua table typed as 1,4,7,10 / 2,5,8,11 /
-    3,6,9,12 would be wrong on exactly two cards and would deal a Practical
-    onto the Demonstration stack with every count correct.
-
-    Parsed rather than imported because build_napmaster.py imports gen,
-    which needs WeasyPrint's GTK libraries on PATH - build_mod.py must run
-    without them.
+    Parsed rather than imported for exactly that reason: build_napmaster.py
+    imports gen, and build_mod.py must run without WeasyPrint's libraries.
     """
     src = io.open(os.path.join(GENERATOR, 'build_napmaster.py'),
                   encoding='utf-8').read()
-    out, subj = {}, {}
+    out, subj, per_row = {}, {}, None
     names = {'ANA': 'Anatomy', 'ENG': 'Engineering',
              'PRO': 'Procedure', 'THE': 'Theory'}
     for n in ast.parse(src).body:
-        if (isinstance(n, ast.Assign) and len(n.targets) == 1
-                and getattr(n.targets[0], 'id', None) == 'EXAMS'):
+        if not isinstance(n, ast.Assign) or len(n.targets) != 1:
+            continue
+        name = getattr(n.targets[0], 'id', None)
+        if name == 'EXAMS':
             for i, el in enumerate(n.value.elts, 1):
                 fmt = el.elts[3].value
                 out.setdefault(fmt, []).append(i)
                 subj[i] = names[el.elts[1].id]
+        elif name == 'PER_SLOT':
+            per_row = n.value.value
     if sorted(set(subj.values())) != sorted(names.values()):
         raise SystemExit('build_napmaster.py no longer names four subjects')
 
@@ -422,7 +421,9 @@ def napm_formats():
     for f, v in out.items():
         if len(v) != 4:
             raise SystemExit('%s holds %d cards, not 4' % (f, len(v)))
-    return out, subj
+    if not isinstance(per_row, int) or per_row < 1:
+        raise SystemExit('build_napmaster.py has no PER_SLOT to deal by')
+    return per_row
 
 
 def nap_subject_names():
@@ -604,7 +605,7 @@ def lua_header(box_guids):
     """The generated block prepended to lua.lua: GUIDs and card indices."""
     # Both names map home: a deck is found by its label, a card by its
     # own name with the number stripped off.
-    _NAPM_FMT, _NAPM_SUBJ = napm_formats()
+    _NAPM_PER_ROW = napm_grid()
     home = {}
     for d in DECKS:
         g = 'NRJ' if d['game'] == 'IMP' else d['game']
@@ -764,21 +765,17 @@ def lua_header(box_guids):
         # kit's own bug for the third time.
         'RULES_NICK = { %s }' % j("%s = '%s'" % (g, RULES_NICK[g])
                                   for g in sorted(RULES_NICK)),
-        # WHICH CARD INDICES HOLD EACH FORMAT, read out of
-        # build_napmaster.py by napm_formats(). startMasterAdept deals
-        # three stacks by these names, and the pattern is NOT a repeat -
-        # Engineering runs Written / Practical / Demonstration where the
-        # other three subjects run Written / Demonstration / Practical, so
-        # a table typed in Lua would be wrong on two cards with every
-        # count still correct. See napm_formats' own docstring.
-        'NAPM_FORMATS = { %s }'
-        % j("%s = {%s}" % (f, ', '.join(str(i) for i in _NAPM_FMT[f]))
-            for f in sorted(_NAPM_FMT)),
-        # AND WHICH SUBJECT EACH CARD IS, for the setup rule that all four
-        # must appear among the nine. Same reason as the formats: it is a
-        # property of the card table, so it is read and not typed.
-        'NAPM_SUBJECT = { %s }'
-        % j("'%s'" % _NAPM_SUBJ[i] for i in range(1, 13)),
+        # HOW MANY EXAMINATIONS GO IN EACH TIME SLOT'S ROW, read out of
+        # build_napmaster.py's PER_SLOT by napm_grid(). The grid is three
+        # rows of this, dealt at random from the twelve; the generator
+        # prints the number in the rulebook and the Lua deals by it, so
+        # typing it here would give one shape two owners.
+        #
+        # IT REPLACED NAPM_FORMATS AND NAPM_SUBJECT on 2026-12-29. Those
+        # fed a deal of three stacks by format with all four subjects
+        # guaranteed; the revision has no format rule, no subject rule and
+        # no redeal, so both tables lost their only reader. See napm_grid.
+        'NAPM_PER_ROW = %d' % _NAPM_PER_ROW,
         'RULES_POS = {%.2f, %.3f, %.3f}' % RULES_POS,
         'RULES_ROT = {%d, %d, %d}' % RULES_ROT,
         # Where the four one-of-a-kind markers live when nothing has
