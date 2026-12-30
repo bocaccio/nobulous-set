@@ -1,3 +1,27 @@
+2026-12-30  NAP FINALE: the Master Adept turns after each STR PHASE
+  THE CARD NAMED THE WRONG MOMENT.  Its four edges read AFTER ROLL 1 / 2 /
+  3 and EVALUATION, named on 2026-12-29 - and the turn moved under them the
+  next day, when one position became a whole strategy roll holding up to
+  STR commit-and-roll steps.  So "after roll 1" named the first of several
+  throws INSIDE a position rather than the position's own end, and a player
+  following it turns the card up to three times where the game turns it
+  once, spending the period in a third of the time.
+  A CLOCK THAT NAMES THE WRONG MOMENT IS WORSE THAN ONE THAT NAMES A
+  NUMBER, which is what these labels replaced.  They read AFTER STR PHASE 1
+  / 2 / 3 now, Jon's words, and the book moved with them in the same edit -
+  it named the positions in three places and said "when the third roll is
+  over" in a fourth.  One sentence in step 6 ties the card's label to the
+  book's term: one strategy roll is one STR phase.
+  AND THE HUB SAID THE OLD MOMENT TOO.  The line in the middle of the card
+  telling a player when to turn still read TURN A QUARTER AFTER EACH ROLL
+  after the edges were renamed - the card contradicting itself across 20mm,
+  with every check green, because nothing read two strings of one FACE
+  against each other.  verify() renders the hub and holds it to the blocks
+  now.
+  _RETIRED bans "After Roll" and "the third roll is over", and caught the
+  fourth book reference after the other three were edited by hand.  All
+  three new guards proved to reject.  No number, target or ladder moved.
+
 2026-12-30  THE MASTER ADEPT KIT IS PRINTABLE
   FOR FOUR DAYS IT WAS NOT.  deploy.py builds its print-and-play copy list
   from pack.GAMES, and a kit deck is outside GAMES on purpose, so

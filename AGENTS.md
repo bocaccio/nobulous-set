@@ -1421,9 +1421,27 @@ slot early skips the turns you never reach, so the LATEST penalty is the
 most avoidable: the lightest rung's single die is the one most often
 dodged and the hardest rung's first can never be. Severity and avoidability
 scale together out of one column.
-  AND THE FOUR POSITIONS ARE NAMED, NOT NUMBERED. They read AFTER ROLL 1 /
-2 / 3 and EVALUATION; the card said ROTATION 1 to 4 and left the player to
-map a number onto a moment, which is a lookup, which is a reference card.
+  AND THE FOUR POSITIONS ARE NAMED, NOT NUMBERED. They read AFTER STR PHASE
+1 / 2 / 3 and EVALUATION; the card said ROTATION 1 to 4 and left the player
+to map a number onto a moment, which is a lookup, which is a reference card.
+  THEY SAID AFTER ROLL N FOR A DAY AND A HALF, and the turn moved under them
+on 2026-12-30: a position now holds up to STR commit-and-roll steps, so
+"after roll 1" named the FIRST OF SEVERAL THROWS INSIDE a position rather
+than the position's own end. A player following it turns the card up to
+three times where the game turns it once, which spends the period in a
+third of the time. A CLOCK THAT NAMES THE WRONG MOMENT IS WORSE THAN ONE
+THAT NAMES A NUMBER. Jon's words were "rotate after each STR phase" and
+they are the card's words now, in the book as well, since a card label and
+the book that explains it are one owner - four places in the book, one of
+which `_RETIRED` caught after the other three were edited by hand.
+  AND THE HUB SAID THE OLD MOMENT FOR TWO MINUTES LONGER. The four edges
+were renamed and the one line in the MIDDLE of the card telling a player
+when to turn still read TURN A QUARTER AFTER EACH ROLL - the card
+contradicting itself across 20mm, with every check green, because nothing
+in the generator reads two strings of ONE FACE against each other. It does
+now: `verify()` renders the hub and asserts it names the same moment as
+the blocks. THE RENDERED FACE IS WHERE A CARD'S TWO HALVES MEET, so a
+check that reads only tables cannot see them disagree.
 `_RETIRED` bans the word "Rotation" from the book outright, because a
 position with two names is a position described twice. Evaluation is now
 1 Health PER UNFINISHED examination rather than a flat toll every fourth

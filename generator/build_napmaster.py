@@ -362,15 +362,25 @@ def exam_card(name, subj, dot, fmt, know, restriction, flavor):
 # deck rendered, the face count was right, and the card was unreadable. So
 # a side carries the four rows, one line of Credit values and nothing else.
 
-# THE FOUR POSITIONS ARE NAMED, NOT NUMBERED, SINCE 2026-12-29. They read
-# AFTER ROLL 1 / 2 / 3 and EVALUATION, which is what Jon's revision calls
-# them; the card used to say ROTATION 1 to 4 and leave the player to map a
-# number onto a moment. A clock whose faces need a lookup is a reference
-# card. Nothing on this side of the repository says "Rotation" now, and
-# _RETIRED bans the word from the book, because a position with two names
-# is a position described twice.
-ROTATION_NAMES = ('AFTER ROLL 1', 'AFTER ROLL 2', 'AFTER ROLL 3',
-                  'EVALUATION')
+# THE FOUR POSITIONS ARE NAMED, NOT NUMBERED, SINCE 2026-12-29; the card
+# used to say ROTATION 1 to 4 and leave the player to map a number onto a
+# moment. A clock whose faces need a lookup is a reference card. Nothing on
+# this side of the repository says "Rotation" now, and _RETIRED bans the
+# word from the book, because a position with two names is a position
+# described twice.
+#   AND THEY SAY STR PHASE SINCE 2026-12-30, Jon's call. They read AFTER
+# ROLL 1 / 2 / 3 for a day and a half, and the turn moved under them on
+# 2026-12-30: one position now holds up to STR commit-and-roll steps, so
+# "after roll 1" named the first of several throws inside a position
+# rather than the position's own end. A CLOCK THAT NAMES THE WRONG
+# MOMENT IS WORSE THAN ONE THAT NAMES A NUMBER - a player following it
+# turns the card up to three times where the game turns it once, which
+# costs them two thirds of the period.
+#   THE BOOK MOVED WITH IT, in the same edit and not afterwards: it named
+# these positions in two places and said "when the third roll is over" in a
+# third. A card label and the book that explains it are one owner.
+ROTATION_NAMES = ('AFTER STR PHASE 1', 'AFTER STR PHASE 2',
+                  'AFTER STR PHASE 3', 'EVALUATION')
 
 # WHICH ROLLS COST A DIE, BY RUNG. Derived from the `exhaust` column of
 # RUNGS rather than typed a second time: Standard spends its one after roll
@@ -525,7 +535,7 @@ def hub(rung, aligned, other, surcharge):
             '<table style="border-collapse:collapse;margin-top:1.4mm">'
             '<tr>%s</tr></table>%s'
             '<div style="font-size:4pt;letter-spacing:.08em;color:%s;'
-            'margin-top:1.4mm;opacity:.85">TURN A QUARTER AFTER EACH ROLL</div>'
+            'margin-top:1.4mm;opacity:.85">TURN A QUARTER AFTER EACH STR PHASE</div>'
             '</div>'
             % (FACE_W / 2.0, FACE_H / 2.0, HUB_D, HUB_D, -HUB_D / 2.0,
                -HUB_D / 2.0, ADEPT_RULE, ADEPT_INK, ADEPT_LABEL,
@@ -670,7 +680,14 @@ _RETIRED = ('target by 1 for each', 'base Target', 'Base successes',
             # strategy roll that was a single throw. A positive phrase check
             # cannot see either of them left standing beside its replacement.
             'you go straight to REC', 'Step 7, end of the time slot',
-            'Rolls and rerolls inside')
+            'Rolls and rerolls inside',
+            # AND THE POSITION NAMES OF 2026-12-29, retired a day and a
+            # half later: the turn moved under them, so "After Roll 1"
+            # named the first throw inside a position rather than the
+            # position's end. The book named them in two places and said
+            # "the third roll" in a third, which is three leftovers a
+            # positive check cannot see.
+            'After Roll', 'the third roll is over')
 
 
 def _book_check():
@@ -732,6 +749,8 @@ def _book_check():
         ('Exhaust every die you committed to a paper',
          'when committed dice exhaust'),
         ('Which die is your choice', "who picks the Master Adept's die"),
+        ('One strategy roll is one <b>STR phase</b>',
+         "what the card's edges are named for"),
     ]
     for phrase, what in says:
         if re.sub(r'\s+', ' ', phrase) not in flat:
@@ -783,6 +802,19 @@ if __name__ == '__main__':
     verify('MasterAdept (fronts)', fronts,
            [('MASTER ADEPT', 'EASY', 'EVALUATION'),
             ('MASTER ADEPT', 'HARD', 'EXHAUST 1 DIE')])
+    # THE POSITION NAMES THEMSELVES, which the two tuples above never
+    # reach: they ask for the rung and the effect, and a card whose four
+    # edges all said the wrong moment would satisfy both.
+    assert all(n in ' '.join(ROTATION_NAMES) for n in ('STR PHASE',)), \
+        'the rotation blocks no longer name the STR phase'
+    # AND THE HUB NAMES THE SAME MOMENT. It carries the one line that tells
+    # a player when to turn, and when the edges were renamed on 2026-12-30
+    # it was left saying "AFTER EACH ROLL" - the card contradicting itself
+    # across 20mm, with every check green, because nothing reads two
+    # strings of one face against each other.
+    _hub = hub('EASY', 4, 2, 0)
+    assert 'AFTER EACH STR PHASE' in _hub and 'AFTER EACH ROLL' not in _hub, \
+        'the hub and the rotation blocks name different moments'
     verify('MasterAdept (backs)', backs,
            [('MASTER ADEPT', 'STANDARD', 'EXHAUST 1 DIE'),
             ('MASTER ADEPT', 'NOBULOUS', 'EVERY EXAM COSTS +1 KNOWLEDGE')])
