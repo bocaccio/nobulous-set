@@ -424,6 +424,17 @@ than going with it.
   A PAGE BUDGET IS A CEILING ON PROSE AND NOT ON RULES. Lower it when the
 prose goes, or it stops being a budget and becomes a record of how long the
 book happens to be.
+  AND `Carrying AoS forward` WENT 404 WORDS TO 333 THE SAME DAY, against
+BAT's 113 and NAP's 70 for the same job. It is longer than theirs for a
+REASON - the ninth Assembly has setup rules no other game's section has to
+carry - so what came out was the commentary around it and one structural
+fault: the Backdoor Routine's claim limit was in one paragraph and what a
+claim is FOR was in another, with the Covert Sensor Array's paragraph
+between them, so a reader met the limit, then a different card, then the
+point. BAT and NAP tell a Routine's whole life in one paragraph and this
+one does now. The sidebar kept its RULING - which NRJ cards still act in
+the finale - and lost the three-clause proof of it, which is in this file.
+The book stayed at 5 pages, so `_PAGES` did not move again.
 
 AND AoS HAS ONE FINALE BUTTON, SINCE 2026-12-27. It had two for three
 days - `Start the Finale` and `Attrition Finale` side by side - and Jon's
