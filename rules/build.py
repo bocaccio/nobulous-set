@@ -104,11 +104,25 @@ BOOKS = {
     # so the finale moved into rules/aos.html and the book went. That is
     # also why AoS_Rulebook.pdf is 6 pages where its neighbours are 3:
     # check_app_sync.py's _PAGES carries the new budget with this reason.
-    # The whole rework written out as rules prose, construction phase
-    # included, with the design argument beside it. Longer, and not a book
-    # to play from - the construction half needs a reprint that is approved
-    # and not printed.
-    'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf',
+    # THE MISSION DRAFT IS RETIRED, 2026-12-30, Jon's call. It was
+    # keyed aos_mission_draft here, the whole mission rework written out as
+    # rules prose - and the attrition finale
+    # replaced that ending on 2026-12-26 while its construction half, the
+    # three-element reprint, is approved and still unprinted. So half of it
+    # described a game nobody plays and half a game nobody has printed, and
+    # BOTH HALVES SHIPPED: deploy.py promotes rules/*.pdf, so the draft sat
+    # in release/print and playtest/dist/assets beside AoS_Rulebook.pdf,
+    # asking the reader for "8 Assembly cards - double-sided, the design on
+    # the front and the Advanced Program it becomes on the back", which left
+    # the print on 2026-12-27. Two AoS rulebooks in one release folder, the
+    # longer one wrong about the components.
+    #
+    # THE HTML STAYS AND THE PDF GOES, which is the whole of the fix. The
+    # hazard this comment used to warn about - an HTML drifting ahead of a
+    # PDF nobody rebuilds - needs a PDF to drift ahead of. With no book
+    # built from it the file is a design document like rules/AoS_REWORK.md,
+    # and the reprint it argues for keeps its prose until the day aos.html
+    # absorbs it.
     # THE NAP MASTER ADEPT DRAFT FINALE, 2026-12-28. A draft ending BESIDE
     # a shipped one, which is the shape a second book is right for - see the
     # AoS note above for the shape it is wrong for. It is here and NOT in

@@ -1,3 +1,33 @@
+2026-12-30  THE AoS MISSION DRAFT BOOK IS RETIRED - AND IT WAS SHIPPING
+  rules/AoS_Rulebook_MISSION_DRAFT.pdf is deleted and rules/build.py no longer
+  builds it.  The HTML stays as a design document; no book is made from it.
+  IT WAS IN release/print AND playtest/dist/assets, which nobody had looked
+  for.  deploy.py promotes rules/*.pdf by listing, so the draft rode along
+  with the four real books from the day it joined BOOKS on 2026-12-24 - a
+  reader opening the release folder found TWO AoS rulebooks, and the longer
+  one (5,984 words against 3,898) asked for "8 Assembly cards - double-sided,
+  the design on the front and the Advanced Program it becomes on the back".
+  Those cards left the print on 2026-12-27.
+  BOTH HALVES OF IT ARE OUT OF DATE IN DIFFERENT DIRECTIONS.  Its finale is
+  the mission deck, which the attrition finale replaced on 2026-12-26; its
+  construction half is the three-element reprint, approved 2026-12-22 and
+  still unprinted.  Half describes a game nobody plays and half a game
+  nobody has printed.
+  THE OLD CHECK ASKED THE OPPOSITE QUESTION.  check_app_sync.py held that
+  rules/build.py still knew how to rebuild the draft, on the grounds that a
+  draft outside BOOKS is a draft nobody rebuilds and AoS_Rulebook.pdf shipped
+  a version behind its own HTML on 2026-11-25.  That argument needs a PDF to
+  go stale.  With no PDF the HTML is a design document and the hazard is
+  gone, so the check now asserts the retirement: no registration in BOOKS,
+  no PDF in rules/, and the HTML still present.  All three arms were proved
+  to reject.
+  AND THE CHECK CAUGHT ITS OWN COMMENT FIRST.  The replacement comment in
+  rules/build.py quoted the retired key and its value verbatim to explain
+  what had gone, which is a registration as far as a substring is concerned
+  - the same trap AGENTS.md records from the AoSD kit sweep, firing from the
+  other side.  The comment names the key without the punctuation now.
+  No card, rule, target or ladder changed in any of the four games.
+
 2026-12-27  AoS: the finale's turn-sequence sidebar taught a losing line,
             and it is corrected
   THE SIDEBAR SAID "Two or more is what moves the clock".  It is break-even

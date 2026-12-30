@@ -918,14 +918,23 @@ check("...and that its Assembly fronts are still pinned to the shipped ones",
       "_assert_shipped_fronts" in text("generator/build_aosfinale.py")
       and "from aos import ASSEMBLIES as SHIPPED"
           in text("generator/build_aosfinale.py"))
-# THE BOOK IS THE ONE ITS HTML BUILDS, asked the only way that is cheap:
-# rules/build.py knows how to build it, so a draft that is not in BOOKS
-# is a draft nobody rebuilds. AoS_Rulebook.pdf shipped a version behind
-# its own HTML on 2026-11-25 for exactly this reason, and both draft
-# books were rendered by hand until 2026-12-24.
-check("...and rules/build.py knows how to rebuild the draft book",
-      "'aos_mission_draft': 'AoS_Rulebook_MISSION_DRAFT.pdf'"
-          in text("rules/build.py"))
+# THE MISSION DRAFT BOOK IS RETIRED, 2026-12-30. This check used to ask
+# the OPPOSITE - that rules/build.py still knew how to rebuild it, since a
+# draft outside BOOKS is a draft nobody rebuilds and AoS_Rulebook.pdf
+# shipped a version behind its own HTML on 2026-11-25 for exactly that
+# reason. That argument needs a PDF to go stale. The PDF is gone, the HTML
+# stays as a design document, and what is checked now is that no registry
+# builds one again: deploy.py promotes rules/*.pdf by listing, so a PDF
+# back in that folder is a second AoS rulebook back in release/print.
+# A SUBSTRING CANNOT TELL A COMMENT FROM A REGISTRATION - this file and
+# rules/build.py both EXPLAIN the retirement by name - so what is read is
+# the REGISTRATION, a key with a value after it.
+check("the AoS mission draft book is retired everywhere",
+      "'aos_mission_draft':" not in text("rules/build.py")
+      and not os.path.exists(os.path.join(ROOT, "rules",
+                                          "AoS_Rulebook_MISSION_DRAFT.pdf"))
+      and os.path.exists(os.path.join(ROOT, "rules",
+                                      "aos_mission_draft.html")))
 # AND THE SECOND AoS BOOK IS GONE FROM EVERY OWNER. It is not enough for
 # rules/build.py to stop building it: the file, the PDF, the mod's RULEBOOK
 # map and its RULES_NICK nickname are four places, and a book left in any

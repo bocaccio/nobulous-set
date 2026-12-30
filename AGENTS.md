@@ -221,6 +221,33 @@ against a finale whose own ladder is out by 3 to 6 points answers nothing.
 The reprint waits on the finale landing, not on another rulebook change and
 not on the model existing.
 
+AND THE MISSION DRAFT BOOK IS RETIRED, 2026-12-30, Jon's call - AND IT HAD
+BEEN SHIPPING. `rules/AoS_Rulebook_MISSION_DRAFT.pdf` is deleted and
+`rules/build.py` no longer builds it; `rules/aos_mission_draft.html` STAYS as
+a design document beside `AoS_REWORK.md`, with a retired banner on its cover.
+`deploy.py` PROMOTES `rules/*.pdf` BY LISTING, which nobody had looked for, so
+from the day it joined `BOOKS` the draft rode into `release/print` and
+`playtest/dist/assets` beside the four real books: a reader opening the
+release folder found TWO AoS rulebooks, and the longer one (5,984 words
+against 3,898) asked for the double-sided Assembly cards that left the print
+on 2026-12-27. BOTH HALVES ARE OUT OF DATE IN OPPOSITE DIRECTIONS - its
+finale is the mission deck the attrition ending replaced, its construction
+half the three-element reprint that is approved and unprinted.
+  AND THE CHECK FLIPPED RATHER THAN WENT. `check_app_sync.py` held that
+`build.py` still knew how to rebuild the draft, because a draft outside
+`BOOKS` is a draft nobody rebuilds. THAT ARGUMENT NEEDS A PDF TO GO STALE:
+with no book built from it the HTML is a design document, so the check now
+asserts the retirement instead - no registration, no PDF, HTML still there -
+and all three arms were proved to reject. A GUARD WHOSE PREMISE DIES IS
+TURNED AROUND, NOT DELETED.
+  AND IT CAUGHT ITS OWN COMMENT FIRST. The replacement comment in `build.py`
+quoted the retired key AND its value verbatim to explain what had gone, which
+is a registration as far as a substring is concerned - this file's own AoSD
+sweep lesson firing from the other side, and the only reason it was found in
+a minute is that the check was written before the comment was read back. When
+you explain a retirement, name the key WITHOUT the punctuation that makes it
+a registration.
+
 THE DRAFT KIT BELOW IS GONE, AND EVERYTHING AFTER THIS PARAGRAPH ABOUT IT
 IS HISTORY. Jon retired it on 2026-12-26 - "get rid of all the old stuff" -
 and the ATTRITION FINALE took its place at the table. Deleted outright:
