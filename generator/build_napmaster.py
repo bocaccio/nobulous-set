@@ -59,8 +59,17 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 '..', 'simulation'))
 import nap                                                    # noqa: E402
 
+# THE BOOK IS rules/nap.html ITSELF, SINCE 2026-12-30. It was
+# rules/nap_finale_master.html -> rules/NAP_Finale_Master_Adept.pdf, a fifth
+# Custom_PDF in the NAP bag under the key NAPM, for as long as this was a
+# DRAFT ending beside the shipped Final Exam - and from 2026-12-28, when
+# FINALE.NAP started dealing this one, the book filed under NAP Rules
+# described an ending no button started. A second book is the right shape
+# for a draft ending BESIDE a shipped one and the wrong shape for THE
+# ending; AoS paid the same price for three weeks and closed it the same
+# way on 2026-12-27.
 _BOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                     '..', 'rules', 'nap_finale_master.html')
+                     '..', 'rules', 'nap.html')
 
 CARD_SIZE = LANDSCAPE
 ACC = '#241f1a'          # the shipped Final Exam accent; these replace them
@@ -850,22 +859,8 @@ if __name__ == '__main__':
     # out of GAMES is deliberate; being unprintable is not, so the booklet
     # is the price of the exemption and is built in the same breath as it.
     #
-    # If the Master Adept is ever adopted, these decks join pack.GAMES in
-    # the same change that rewrites rules/nap.html - and this merge goes,
-    # exactly as the AoS one did on 2026-12-27.
-    parts = ['NAPM_Examinations', 'NAPM_MasterAdept']
-    try:
-        from pypdf import PdfWriter
-    except ImportError:
-        print('Kit booklet SKIPPED (pypdf not installed); print the two '
-              'per-deck _PnP.pdf files instead')
-    else:
-        w = PdfWriter()
-        for stem in parts:
-            src = os.path.join(OUT, '%s_PnP.pdf' % stem)
-            assert os.path.exists(src), 'no PnP for %s' % stem
-            w.append(src)
-        dst = os.path.join(OUT, 'NAPM_Kit_PnP.pdf')
-        with open(dst, 'wb') as fh:
-            w.write(fh)
-        print('Kit booklet', len(w.pages), 'pages ->', dst)
+    # THAT IS ALL HISTORY SINCE 2026-12-30. These decks are in pack.GAMES
+    # now, so they are in the NAP booklet like any other deck and the merge
+    # that stood in its place is gone - exactly as the AoS kit's did on
+    # 2026-12-27, and the paragraph above is kept because the argument for
+    # ever naming an exemption is the record of what it cost.

@@ -578,8 +578,8 @@
     "backLabel": "Card back"
    },
    {
-    "title": "Final Exams",
-    "sheet": "NAP_FinalExams_TTS.png",
+    "title": "Final Examinations",
+    "sheet": "NAPM_Examinations_TTS.png",
     "cols": 9,
     "rows": 2,
     "landscape": true,
@@ -592,56 +592,82 @@
     "cards": [
      {
       "name": "Cranial Integrity Inspection",
-      "kind": "Final Exam card · Anatomy"
+      "kind": "Examination card · Written"
      },
      {
       "name": "Fine Motor Assessment",
-      "kind": "Final Exam card · Anatomy"
+      "kind": "Examination card · Demonstration"
      },
      {
       "name": "Physiological Stress Test",
-      "kind": "Final Exam card · Anatomy"
+      "kind": "Examination card · Practical"
      },
      {
       "name": "Council Etiquette Simulation",
-      "kind": "Final Exam card · Theory"
+      "kind": "Examination card · Written"
      },
      {
       "name": "Identity Recall Demonstration",
-      "kind": "Final Exam card · Theory"
+      "kind": "Examination card · Demonstration"
      },
      {
       "name": "Final Imposter Examination",
-      "kind": "Final Exam card · Theory"
+      "kind": "Examination card · Practical"
      },
      {
       "name": "Neural Response Screening",
-      "kind": "Final Exam card · Engineering"
+      "kind": "Examination card · Written"
      },
      {
       "name": "Adaptive Reasoning Trial",
-      "kind": "Final Exam card · Engineering"
+      "kind": "Examination card · Practical"
      },
      {
       "name": "Council Recognition Drill",
-      "kind": "Final Exam card · Engineering"
+      "kind": "Examination card · Demonstration"
      },
      {
       "name": "Procedural Knowledge Review",
-      "kind": "Final Exam card · Procedure"
+      "kind": "Examination card · Written"
      },
      {
       "name": "Unexpected Policy Debate",
-      "kind": "Final Exam card · Procedure"
+      "kind": "Examination card · Demonstration"
      },
      {
-      "name": "Nobulous' Comprehensive Review",
-      "kind": "Final Exam card · Procedure"
+      "name": "Nobulous&rsquo; Comprehensive Review",
+      "kind": "Examination card · Practical"
      }
     ],
-    "back": "CardBack_NAP_FinalExam.png",
+    "back": "CardBack_NAPM_Exam.png",
     "backIsSheet": false,
     "backLabel": "Card back"
+   },
+   {
+    "title": "Master Adept",
+    "sheet": "NAPM_MasterAdept_TTS.png",
+    "cols": 2,
+    "rows": 1,
+    "landscape": true,
+    "cell": [
+     1050,
+     750
+    ],
+    "gutter": 24,
+    "hdr": "",
+    "cards": [
+     {
+      "name": "Easy / Hard",
+      "kind": "Master Adept card · front"
+     },
+     {
+      "name": "Standard / Nobulous",
+      "kind": "Master Adept card · front"
+     }
+    ],
+    "back": "NAPM_MasterAdept_TTS_back.png",
+    "backIsSheet": true,
+    "backLabel": "Master Adept card · back"
    },
    {
     "title": "Apprentices",

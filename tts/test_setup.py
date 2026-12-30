@@ -3517,14 +3517,16 @@ def finale_assertions():
                  # the button swapped the corner to "AoS Attrition Rules".
                  # It is a chapter of rules/aos.html now, like BAT's and
                  # NAP's, so all three keep the book they set up with.
-                 # AND NAP'S MOVES, 2026-12-28: the Master Adept is a
-                 # DRAFT ending beside a calibrated one, so it keeps a
-                 # book of its own in the NAP box and the finale swaps
-                 # the corner to it. That is the shape AoS retired - and
-                 # it is right here and was wrong there, because
-                 # rules/aos.html had gone stale and rules/nap.html has
-                 # not: it still describes the game nap.LEVELS measures.
-                 {"NAP": ["Master Adept Rules", "Credit Record",
+                 # AND NAP'S MOVED FOR TWO DAYS, 2026-12-28 to
+                 # 2026-12-30, while the Master Adept was a DRAFT ending
+                 # beside a calibrated one and kept a book of its own in
+                 # the NAP box. Jon folded it into rules/nap.html on the
+                 # 30th and that book went, so all three games now keep
+                 # the book they set up with - which is what this
+                 # assertion is really for: a finale that swaps the
+                 # corner is a finale with a second book, and this set
+                 # has had three of those and retired every one.
+                 {"NAP": ["NAP Rules", "Credit Record",
                           "Banked Opportunities"],
                   "BAT": ["BAT Rules", "Health Readout"],
                   "AoS": ["AoS Rules"]}[game])))
@@ -4187,10 +4189,16 @@ def master_adept_assertions():
     # cannot prove: a finale that dealt both would read as nine too.
     want("...and leaves the shipped Final Exams in the bag",
          on_table(w, "Final Exams", "Final Exam"), 0)
-    want("...and the corner wants the Master Adept book",
-         g.rulesWanted(), "NAPM")
-    want("...which is a real book in the mod",
-         "Master Adept Rules" in list(g.RULES_NICK.values()), True)
+    # AND THE CORNER KEEPS NAP'S OWN BOOK, since 2026-12-30: the Master
+    # Adept is a chapter of rules/nap.html now, so there is no second book
+    # to swap to. This assertion is TURNED AROUND rather than dropped,
+    # because the failure it guards is a live one - a finale that wants a
+    # book the mod does not carry gives the player MISSING RULEBOOK at the
+    # moment they press the button, and that is how AoSF's key was caught.
+    want("...and the corner keeps NAP's own book",
+         g.rulesWanted(), "NAP")
+    want("...and no second NAP book is left in the mod",
+         [n for n in g.RULES_NICK.values() if "Master Adept" in n], [])
     want("...and the button has gone, as every finale button does",
          finale_buttons(g.PANEL), [])
 

@@ -1887,6 +1887,66 @@ asynchronously, `pump()` leaves 8 frames between steps, and the shipped
 exam takes three cards. It is one step per stack now - three takes a step,
 each stack settling into a deck before the next is pulled.
 
+AND THE MASTER ADEPT IS IN `rules/nap.html` SINCE 2026-12-30, Jon's call,
+which closes the open question the paragraphs below carried for two days.
+The second book is deleted - `rules/nap_finale_master.html` and
+`rules/NAP_Finale_Master_Adept.pdf` - `RULES_NICK` is four entries again,
+`RULES_BOX`, `RULES_DESC` and `rulesWanted`'s NAPM arm are gone, and NAP's
+book is 5 pages where it was 3. It is the AoS move of 2026-12-27 exactly:
+a second book is the right shape for a DRAFT ending beside a shipped one
+and the wrong shape for THE ending.
+  THE FOLD WAS A TRIM TOO, 1,985 words standing alone to 1,579 inside
+`nap.html`. A standalone book carries its own Components, Difficulty and
+cover; folded in, those merge or go. What else went was commentary - why
+you may only abandon the easiest paper, what the card says at once, and
+the three-row "Recovery, in one place" index whose every row restated a
+numbered step above it. A BOOK THAT STATES A RULE TWICE HAS TWO PLACES TO
+EDIT IT. `_book_check` passed untouched across the fold, which is what
+licensed it: twelve names, four rung rows, every pinned sentence.
+  AND `NAP_FinalExams` IS A REPRINT, which is what made the deck question
+answerable rather than a judgement call. `NAPM_Examinations` carries THE
+SAME TWELVE NAMES with new formats, targets and knowledge costs - proved
+by comparing the two build scripts, not assumed - so printing both would
+put two versions of one card in the booklet. It left `pack.GAMES` and the
+print; NAP is 58 cards, 7 decks. It STAYS in `tts/decks.py` and in
+`simulation/nap.py`, because `startExam` is kept and reached by nothing
+exactly as `startAdvanced` is, and that ending is the only NAP figure in
+this repository that means anything. `audit_pnp.NOT_PRINTED` names it with
+the reason attached, which is the shape AGENTS.md asks for.
+  AND THE PRICE IS THE ONE AoS PAID: NOTHING MODELS THE MASTER ADEPT.
+`simulation/nap.py` still models the shipped Final Exam, so
+64.7/50.2/41.2/21.3 is now a figure about an ending no book describes -
+precisely AoS's position between 2026-12-27 and the day `aosatt.py` was
+written. `simulation/napm.py` DOES NOT EXIST. The arithmetic recorded
+above - 43.8 successes a day against 63 asked, a Morning that no recovery
+rule can reach, HP_START 2 against 1 Health per unfinished paper - is all
+anyone has, and all of it is arithmetic rather than measurement. THE
+LADDER IS NOT A CLAIM ABOUT THE SHIPPED GAME UNTIL THAT MODEL EXISTS.
+  AND THIRTEEN CHECKS WENT RED AT ONCE, every one of them holding
+`nap.html` to the shipped exam. They were TURNED AROUND, not deleted: the
+pool and the waiver are now model-against-mod with the book arm asserted
+FALSE (a book printing those sentences again would mean somebody had put
+the old ending back), the draw check reads `pool[:3]` out of
+`simulation/nap.py` because the model's draw is a SLICE AND NOT A
+CONSTANT, and "the book still prints the draw" became "the book describes
+the Master Adept and not the shipped draw", two-armed because a positive
+phrase check cannot see a leftover. A GUARD WHOSE PREMISE DIES IS TURNED
+AROUND, NOT DELETED - and thirteen at once is what it looks like when an
+owner moves out from under a whole block of them.
+  AND `build_catalog.py` HAD NEVER IMPORTED THE KIT. It imports the four
+build scripts and `build_aosfinale`, so the two NAPM decks were in no
+`catalog.json` - the list `check_app_sync.py` reads to ask whether a deck
+`pack.GAMES` prints actually exists. Its `gen` stub needed three more
+names (`CARD_INSET_MM`, `render_duplex`, `subj_icon`); a missing one is an
+ImportError at the top of a build script and NO CATALOG AT ALL.
+  `check_cards.py` STILL CANNOT SEE THESE CARDS, which is now a bigger
+hole than it was: it imports the build scripts and `build_napmaster.py`
+renders under `if __name__ == '__main__'`, so its ink pass misses 14 cards
+that are no longer a draft kit. `build_catalog.py` proves the import is
+possible. Closing it means extracting that script's card-HTML
+construction into a function the loop can call - the same fix
+`build_aosfinale.py` needs.
+
 A SECOND BOOK IS RIGHT HERE AND WAS WRONG FOR AoS, and the difference is
 the only thing that licenses it. AoS's attrition book went because the
 ending was the real one and `aos.html` was the stale one; `nap.html` is

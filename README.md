@@ -8,7 +8,7 @@ that ties them together.
 | | | |
 |---|---|---|
 | **BAT** — Build-a-Tyrant | 58 cards | *Four scientists, one boss, and every failure makes it stronger.* |
-| **NAP** — Nobulous Apprenticeship Program | 56 cards | *A prestigious opportunity. Terms and conditions apply.* |
+| **NAP** — Nobulous Apprenticeship Program | 58 cards | *A prestigious opportunity. Terms and conditions apply.* |
 | **AoS** — Automaton of Shale | 69 cards | *Commit everything before you know anything.* |
 | **NRJ** — Nobulous Research Journal | 80 cards | Optional overlay for each game, plus the Imposter finale. |
 

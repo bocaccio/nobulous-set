@@ -118,7 +118,12 @@ GAMES = ("BAT", "NAP", "AoS", "NRJ")
 # them is that the next kit needs an edit here, which is the thing that
 # went wrong in the first place - so _check_kits() below makes that edit
 # a RED CHECK rather than a missing booklet.
-KIT_PNP = ("NAPM_Kit_PnP.pdf",)
+# EMPTY SINCE 2026-12-30: NAPM_Kit_PnP.pdf was the only entry and
+# the Master Adept joined pack.GAMES, so its cards are in the NAP
+# booklet now. The machinery stays - a kit is a thing this set has
+# had twice - and _check_kits() still refuses a booklet in out/ that
+# nothing names, which is what would happen to the next one.
+KIT_PNP = ()
 
 
 def _check_kits():

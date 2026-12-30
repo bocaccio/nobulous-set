@@ -2502,7 +2502,11 @@ rulenum("nap", r"the (\d+) Final Exams\b", len(_gnap["EXAMS"]),
         "the Final Exam count")
 rulenum("nap", r"maximum of (\d+) Assignments", _nap["ROW_MAX"],
         "the row limit")
-rulenum("nap", r"draw (\d+) Final Exams", 3, "how many exams are sat")
+# THE BOOK NO LONGER DRAWS THREE EXAMS, 2026-12-30. rules/nap.html
+# describes the Master Adept's day - nine examinations in a 3 x 3 grid -
+# so there is no such sentence to read a number out of. The shipped draw
+# is still in simulation/nap.py and in startExam, and the checks below
+# hold those two to each other instead of to the book.
 
 # -- AoS ---------------------------------------------------------------------
 _aos = sa
@@ -2970,8 +2974,15 @@ _pool_say = _says("Randomly select <b>1 Final Exam card from each subject</b>")
 _pool_sim = sn.get("EXAM_POOL_BY_CREDITS") is False
 _pool_lab = "pool.push(shuffle(ofSubject)[0])" in text("playtest/dist/suite.js")
 _pool_mod = "EXAM_POOL_PER_SUBJECT = 1" in text("tts/lua.lua")
-check("the exam pool is 1 card per subject in the book, model, lab and mod",
-      _pool_say and _pool_sim and _pool_mod,
+# THE BOOK LEFT THIS AGREEMENT ON 2026-12-30 and the other three did not.
+# rules/nap.html describes the Master Adept now, so it says nothing about a
+# per-subject pool; the model, the lab and startExam still play the shipped
+# Final Exam, and holding THEM together is what keeps the published NAP
+# ladder meaningful. _pool_say is kept and asserted FALSE, because a book
+# that started printing this sentence again would mean somebody had put the
+# retired ending back without saying so.
+check("the exam pool is 1 card per subject in the model and the mod",
+      _pool_sim and _pool_mod and not _pool_say,
       "book=%s model=%s mod=%s" % (_pool_say, _pool_sim, _pool_mod))
 
 # A RESTRICTION THE POOL CANNOT ANSWER, printed 2026-11-25. Jon sat a Fine
@@ -2993,9 +3004,11 @@ _waive_say = _says("<b>one you cannot meet is waived at no cost.</b>")
 _waive_sim = sn.get("EXAM_WAIVER_COST") == 0
 _waive_mod = ("A RESTRICTION YOU CANNOT MEET is waived for free"
               in text("tts/build_mod.py"))
-check("an unmeetable exam restriction is waived free in the book, "
-      "the model and the mod",
-      _waive_say and _waive_sim and _waive_mod,
+# SAME SPLIT AS THE POOL ABOVE, same day, same reason: the sentence left
+# rules/nap.html with the rest of the shipped Final Exam, and the dial and
+# the mod that still play it are held to each other.
+check("an unmeetable exam restriction is waived free in the model and the mod",
+      _waive_sim and _waive_mod and not _waive_say,
       "book=%s model=%s (cost=%r) mod=%s"
       % (_waive_say, _waive_sim, sn.get("EXAM_WAIVER_COST"), _waive_mod))
 # AND THE BOOK PRINTS THE RULE, NOT THE REASONING, because NAP's book has
@@ -3028,8 +3041,16 @@ check("the mod says a clause demanding a COUNT needs no waiver",
 # THE 75% IS GONE, 2026-11-25, with every other figure in the rulebooks.
 # The draw it described is still printed and still checked above; what the
 # figure added was the consequence, which is commentary.
-check("...and the book still prints the draw that gives it",
-      _says("Each subject can appear at most once"))
+# AND THE BOOK NO LONGER PRINTS THE DRAW, 2026-12-30 - this check is
+# TURNED AROUND rather than deleted, which is what this file does with a
+# guard whose premise dies. What it asserts now is the retirement itself:
+# the shipped Final Exam's draw is gone from rules/nap.html and the Master
+# Adept's day is there in its place. A positive phrase check cannot see a
+# leftover, so both arms are needed.
+check("rules/nap.html describes the Master Adept and not the shipped draw",
+      not _says("Each subject can appear at most once")
+      and not _says("Building the Final Exam pool")
+      and _says("set by the <b>Master Adept</b>"))
 
 # BOTH FACES PAY, in the model and in the lab. The model's call site was
 # gated on `not card.on_demand` and the lab's on `a.demandSide`, because a
@@ -4210,7 +4231,12 @@ check("...and BAT no longer prints a reroll rule of its own",
 # every sentence either of them pins is a sentence the trim could not
 # reach. A PAGE BUDGET IS A CEILING ON PROSE AND NOT ON RULES, so lower it
 # when the prose goes or it stops being a budget.
-_PAGES = {"BAT_Rulebook.pdf": 3, "NAP_Rulebook.pdf": 3,
+# AND NAP IS FIVE SINCE 2026-12-30, when the Master Adept was folded
+# into rules/nap.html and the second book went. Two pages of that is
+# a whole third phase - setup, turn, knowledge economy, a rotating
+# clock and a second loss condition - and the finale section was
+# trimmed on the way in, from 1,985 words standing alone to 1,579.
+_PAGES = {"BAT_Rulebook.pdf": 3, "NAP_Rulebook.pdf": 5,
           "AoS_Rulebook.pdf": 5, "NRJ_Campaign_Supplement.pdf": 3}
 try:
     import pypdf
@@ -4680,11 +4706,22 @@ check("tts/lua.lua's examPoolSize answers 1 at every Credit count",
       "examPoolSize still reads the Credit count")
 # \s+ because this sentence wraps, and a rewrap is not a rules change -
 # the lesson the _napflat block further up already paid for twice.
-_draw = re.search(r"draw\s+<b>(\d+)</b> Final Exams", _nap_rules)
-check("...and draws as many Final Exams as the book says",
-      _draw is not None
-      and ("EXAM_DRAW = %s" % _draw.group(1)) in _lua,
-      "book %r" % (_draw and _draw.group(1),))
+# THE MODEL'S DRAW IS A SLICE AND NOT A CONSTANT - `pool[:3]` in
+# simulation/nap.py's final_exam - so it is read out of the source rather
+# than typed here a third time. DERIVE, NEVER TYPE is this file's own rule
+# and it bites hardest where the other owner has no name to offer.
+_m = re.search(r"for subject, dot, base, printed in pool\[:(\d+)\]",
+               text("simulation/nap.py"))
+_EXAM_DRAW = int(_m.group(1)) if _m else None
+check("simulation/nap.py still says how many exams it draws",
+      _EXAM_DRAW is not None,
+      "final_exam's pool slice is not where this check expects it")
+# THE BOOK WAS THIS NUMBER'S SECOND OWNER UNTIL 2026-12-30. It stopped
+# describing the shipped exam, so the mod's EXAM_DRAW is held to the model
+# that still plays it rather than to prose that is no longer there.
+check("...and startExam draws as many Final Exams as the model does",
+      ("EXAM_DRAW = %d" % _EXAM_DRAW) in _lua,
+      "model %r" % (_EXAM_DRAW,))
 # ...AND YOU DO NOT SEE THEM COMING, 2026-11-24. The mod dealt the
 # three drawn exams FACE-UP in a row, so the whole exam was on the
 # table before the first roll and a player could plan three exams'
@@ -4695,9 +4732,12 @@ check("...and draws as many Final Exams as the book says",
 # measured through, and nothing compared the two. The lab already
 # rendered one exam at a time; what this holds together is the book
 # and the mod, each read for what it does rather than for a word.
-check("the exams are turned over one at a time, in the book and the mod",
-      _says("turning each over only as you come to it")
-      and "are dealt FACE-DOWN, one" in _lua
+# THE BOOK'S ARM WENT ON 2026-12-30 with the rest of the shipped exam;
+# what is left is the mod read for what it DOES, which was always the half
+# that could go wrong - the face-up row of 2026-11-24 was a different game
+# from the one every published NAP figure was measured through.
+check("the exams are turned over one at a time in the mod",
+      "are dealt FACE-DOWN, one" in _lua
       and "rotation = FACEDOWN, smooth = false" in _lua
       and "snapFirst(CARD_NAME['Final Exams'] or 'Final Exam', ex,"
           " napRowZ(1)," in _lua
@@ -5918,10 +5958,12 @@ _quoted_rules = (
     # -- NAP ---------------------------------------------------------
     ("nap", "place one into the row as your Primary assignment",
      "tts/lua.lua"),
-    # FOUR cards, one per subject, and three of them drawn - which is
-    # what examDraw() builds. The old quote said "shuffle the pool",
-    # and the pool is the 12 the setup sets aside.
-    ("nap", "draw 3 Final Exams one at a time", "tts/lua.lua"),
+    # examDraw()'S COMMENT QUOTED rules/nap.html UNTIL 2026-12-30, when
+    # the book stopped describing the shipped Final Exam. startExam is
+    # kept and reached by nothing, exactly as AoS's startAdvanced is, so
+    # the sentence it implements now has only one owner that prints it -
+    # simulation/nap.py - and the check two blocks up holds the two of
+    # them together on the draw instead. A quote tuple needs a book.
     # THE ROW CAP, RE-QUOTED 2026-12-10. This was FINF Increase's
     # sentence and it left the book when FINF did. The Skulls box is
     # the only place nap.html prints the number now, and a Skull is
@@ -6874,8 +6916,15 @@ _bagged = [d for o in _sv["ObjectStates"] if o["Name"] == "Bag"
 # comment.
 # The two numbers are what they are because exactly one stands on the rail
 # at a time.
-check("there are five rulebooks, and one of them starts out",
-      (len(_pdf), len(_bagged)) == (1, 4),
+#   AND IT IS FOUR AGAIN SINCE 2026-12-30. That discomfort closed the way
+# AoS's did: Jon put the Master Adept into rules/nap.html and the second
+# book went. THE PRICE IS NAMED RATHER THAN HIDDEN - simulation/nap.py
+# still models the shipped Final Exam, so NAP's published ladder is now a
+# figure about an ending no book describes, exactly as AoS's was between
+# 2026-12-27 and the day aosatt.py was written. Nothing models the Master
+# Adept.
+check("there are four rulebooks, and one of them starts out",
+      (len(_pdf), len(_bagged)) == (1, 3),
       "%d on the table, %d in boxes" % (len(_pdf), len(_bagged)))
 _books = dict((o["Nickname"], o["CustomPDF"]["PDFUrl"])
               for o in _pdf + _bagged)
@@ -6883,7 +6932,7 @@ _nick = re.search(r"RULES_NICK = \{([^}]*)\}", _sv["LuaScript"])
 _want = dict(re.findall(r"(\w+) = '([^']+)'",
                         _nick.group(1))) if _nick else {}
 check("the script names a rulebook for every game",
-      sorted(_want) == ["AoS", "BAT", "IMP", "NAP", "NAPM"],
+      sorted(_want) == ["AoS", "BAT", "IMP", "NAP"],
       "got %r" % (sorted(_want),))
 # ONE OF THOSE KEYS IS NOT A GAME, and it is a trap of its own: IMP reads
 # NRJ's supplement and goes home to the NRJ box. A key that is taken for a

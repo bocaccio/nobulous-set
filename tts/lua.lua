@@ -6063,9 +6063,12 @@ RULES_OBJ = nil
 -- book is a thing this set has had twice and may have again, and the two
 -- call sites should not have to learn the difference.
 function rulesWanted()
-  -- THE DRAFT FINALE'S OWN BOOK, once it has been started. Keyed by BOOK
-  -- and not by game - RULES_NICK is too - so NAPM is not a fifth game.
-  if STATE.game == 'NAP' and STATE.finale then return 'NAPM' end
+  -- NAP HAD A FIFTH BOOK HERE UNTIL 2026-12-30 - the Master Adept's, keyed
+  -- NAPM, swapped in once its finale had been started. It is folded into
+  -- rules/nap.html now, so every game's book is its own again and this
+  -- function has nothing left to decide. It is STILL NOT INLINED: a second
+  -- book is a thing this set has had three times and may have again, and
+  -- the two call sites should not have to learn the difference.
   return STATE.game
 end
 
@@ -6079,7 +6082,6 @@ function rulesLabel()
   local g = STATE.rules
   if not g then return 'Rules: BAT' end
   if g == 'IMP' then return 'Rules: NRJ' end
-  if g == 'NAPM' then return 'Rules: Master Adept' end
   return 'Rules: ' .. g
 end
 

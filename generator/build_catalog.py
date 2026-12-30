@@ -74,11 +74,23 @@ stub.DOT_NAP = _Dots()
 # ImportError at the top of that script and no catalog at all.
 stub.page = lambda *a, **k: ''
 stub.OUT = OUT
+# AND build_napmaster.py READS THREE MORE, 2026-12-30. CARD_INSET_MM is a
+# real geometry constant, so it comes out of gen.py's own source like the
+# rest; render_duplex and subj_icon only have to exist.
+stub.CARD_INSET_MM = GEN['CARD_INSET_MM']
+stub.render_duplex = lambda *a, **k: 0
+stub.subj_icon = lambda *a, **k: ''
 sys.modules['gen'] = stub
 sys.path.insert(0, HERE)
 
 import build_bat, build_nap, build_aos, build_nrj  # noqa: E402
 import build_aosfinale as aosf  # noqa: E402
+# AND THE MASTER ADEPT, SINCE 2026-12-30. It renders under __main__ like
+# build_aosfinale.py, so importing it here builds nothing - and leaving it
+# out left two decks rules/nap.html describes out of the lab's catalog,
+# which is the list check_app_sync.py reads to ask whether a deck
+# pack.GAMES prints actually exists.
+import build_napmaster as napm  # noqa: E402
 import aos as aos_data  # noqa: E402
 
 
@@ -202,9 +214,18 @@ CATALOG['nap']['decks'] += [
          'Opportunity card', 'CardBack_NAP_Assignment.png'),
     deck('Setbacks', 'NAP_Setbacks_TTS.png', names(build_nap.SETBACKS),
          'Setback card', 'CardBack_NAP_Assignment.png'),
-    deck('Final Exams', 'NAP_FinalExams_TTS.png', names(build_nap.EXAMS),
-         lambda n, i: 'Final Exam card · %s' % build_nap.EXAMS[i][1],
-         'CardBack_NAP_FinalExam.png'),
+    # THE REPRINTED TWELVE. NAP_FinalExams is the same twelve names with
+    # the shipped Final Exam's targets; it is still in the mod and still
+    # modelled, and it is not printed - see pack.py.
+    deck('Final Examinations', 'NAPM_Examinations_TTS.png',
+         [e[0] for e in napm.EXAMS],
+         lambda n, i: 'Examination card · %s' % napm.EXAMS[i][3],
+         'CardBack_NAPM_Exam.png'),
+    deck('Master Adept', 'NAPM_MasterAdept_TTS.png',
+         ['%s / %s' % (napm.RUNGS[0][0], napm.RUNGS[2][0]),
+          '%s / %s' % (napm.RUNGS[1][0], napm.RUNGS[3][0])],
+         'Master Adept card · front', 'NAPM_MasterAdept_TTS_back.png',
+         'Master Adept card · back'),
     deck('Apprentices', 'NAP_Apprentices_TTS.png', names(build_nap.APPS[0::2]),
          'Apprentice card · front', 'NAP_Apprentices_TTS_back.png',
          'Apprentice card · back', names(build_nap.APPS[1::2])),

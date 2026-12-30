@@ -376,6 +376,8 @@ DECK SHEETS AND BACKS
   BAT_Upgrades                   10x2    portrait   CardBack_BAT_Upgrade
   NAP_Apprentices                3x1     landscape  NAP_Apprentices_TTS_back.png  (Unique Backs)
   NAP_FinalExams                 9x2     landscape  CardBack_NAP_FinalExam
+  NAPM_Examinations              9x2     landscape  CardBack_NAPM_Exam
+  NAPM_MasterAdept               2x1     landscape  NAPM_MasterAdept_TTS_back.png  (Unique Backs)
   NAP_Opportunities              6x1     landscape  CardBack_NAP_Assignment
   NAP_Setbacks                   6x1     landscape  CardBack_NAP_Assignment
   NAP_Slots                      3x1     landscape  CardBack_NAP_TimeSlot

@@ -1011,13 +1011,15 @@ def url(name):
 # rulebook again, as BAT and NAP are.
 RULEBOOK = {'BAT': 'BAT_Rulebook.pdf', 'NAP': 'NAP_Rulebook.pdf',
             'AoS': 'AoS_Rulebook.pdf', 'IMP': 'NRJ_Campaign_Supplement.pdf',
-            # THE MASTER ADEPT DRAFT FINALE'S BOOK, 2026-12-28. A fifth
-            # Custom_PDF, in the NAP bag, under a key that is NOT a game -
-            # the same shape AoSF had for its one day, and right for the
-            # same reason: this is a draft ending BESIDE a shipped one, so
-            # the shipped NAP book must stay in the corner until the draft
-            # finale is actually started.
-            'NAPM': 'NAP_Finale_Master_Adept.pdf'}
+            }
+# THE MASTER ADEPT'S BOOK WAS A FIFTH Custom_PDF HERE, 2026-12-28 to
+# 2026-12-30, in the NAP bag under a key that is not a game. That was the
+# right shape while this was a DRAFT ending beside the shipped Final Exam,
+# and the wrong one from the moment FINALE.NAP started dealing it: the book
+# filed under NAP Rules then described an ending no button started. It is
+# folded into rules/nap.html now, exactly as AoSF was folded into
+# rules/aos.html on 2026-12-27, and the key is named here WITHOUT the
+# punctuation that would make this comment a registration.
 RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 
 # FOUR BOOKS, NOT ONE BOOK THAT CHANGES.
@@ -1037,8 +1039,7 @@ RULEBOOK_DIR = os.path.join(_REPO, 'rules')
 # a thing out of a bag and putting it back is the one piece of
 # machinery in this mod that has never let us down.
 RULES_NICK = {'BAT': 'BAT Rules', 'NAP': 'NAP Rules',
-              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules',
-              'NAPM': 'Master Adept Rules'}
+              'AoS': 'AoS Rules', 'IMP': 'NRJ Rules'}
 # WHICH BOX EACH BOOK GOES HOME TO, which is NOT the key. One book lives
 # in a box named something else - NRJ's supplement, under the key IMP -
 # and before this map existed the HOME loop below said
@@ -1048,11 +1049,9 @@ RULES_NICK = {'BAT': 'BAT Rules', 'NAP': 'NAP Rules',
 # not exist, and a deckOut for it finds nothing and says MISSING RULEBOOK.
 # AoSF is gone again, so the map is once more doing a job one `if` could
 # do - and it is kept, because the `if` is the version that was wrong.
-RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ',
-             'NAPM': 'NAP'}
+RULES_BOX = {'BAT': 'BAT', 'NAP': 'NAP', 'AoS': 'AoS', 'IMP': 'NRJ'}
 # WHAT THE BOOK SAYS IT IS, when the key is not a word a player knows.
-RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement',
-              'NAPM': 'the Master Adept draft finale, in the NAP box'}
+RULES_DESC = {'IMP': 'the Imposter Scenario, in the NRJ supplement'}
 # WHERE JON PUT IT, read off his table rather than guessed at.
 RULES_POS = (30.10, 3.622, 19.092)
 RULES_ROT = (0, 180, 0)

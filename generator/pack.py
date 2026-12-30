@@ -51,7 +51,23 @@ GAMES = {
         ('NAP_Tasks', 'Tasks'),
         ('NAP_Opportunities', 'Opportunities'),
         ('NAP_Setbacks', 'Setbacks'),
-        ('NAP_FinalExams', 'Final Exams'),
+        # NAP_FinalExams WAS HERE AND IS A REPRINT, 2026-12-30.
+        # NAPM_Examinations carries the same twelve exam names with new
+        # formats, targets and knowledge costs, so printing both would put
+        # two versions of one card in the booklet - the AoS Assembly decks
+        # of 2026-12-27 exactly. It stays in tts/decks.py and in
+        # simulation/nap.py, because startExam is kept and the published
+        # NAP ladder was measured through it; it is simply not printed.
+        # THE MASTER ADEPT'S TWO DECKS, ADOPTED 2026-12-30. They were a kit
+        # with a booklet of their own for two days, out of this list on
+        # purpose: being in GAMES makes check_app_sync.py require a
+        # catalog.json entry, and catalog.json is written into the FROZEN
+        # lab, which is not worth moving for a draft ending. rules/nap.html
+        # describes this ending now, so the exemption's reason is gone and
+        # a deck the book describes that a player cannot print is the
+        # Wake-Up card again.
+        ('NAPM_Examinations', 'Final Examinations'),
+        ('NAPM_MasterAdept', 'Master Adept (2, double-sided)'),
         ('NAP_Apprentices', 'Apprentices (2 per card)'),
         ('NAP_Slots', 'Time Slots'),
     ],

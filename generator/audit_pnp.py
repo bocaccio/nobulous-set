@@ -122,7 +122,26 @@ def ok(msg):
 # asserted to be on its own page. That catches the thing section 4 is for -
 # a card whose text overflowed onto its neighbour - and catches nothing
 # about where a cell sits on a sheet.
-KIT_PREFIXES = ("NAPM_",)
+KIT_PREFIXES = ()
+
+# RENDERED, IN THE MOD, AND DELIBERATELY NOT PRINTED - a named list with the
+# reason attached, which is what AGENTS.md asks for in place of widening a
+# derived one.
+#   NAP_FinalExams carries the SAME TWELVE exam names as NAPM_Examinations
+# with the shipped Final Exam's targets and restrictions. rules/nap.html
+# describes the Master Adept's day since 2026-12-30, so printing both would
+# put two versions of one card in the NAP booklet - the AoS Assembly decks
+# of 2026-12-27 exactly. It still RENDERS because tts/decks.py still carries
+# it: startExam is kept and reached by nothing, as AoS's startAdvanced is,
+# and simulation/nap.py models that ending, so it is the only NAP figure in
+# this repository that means anything.
+#   SO THE DECK IS NOT A LEFTOVER AND THIS IS NOT AN EXEMPTION FROM THE
+# QUESTION - it is the answer to it, written down. Delete the entry the day
+# the deck stops being rendered, and the inventory arm will say so.
+NOT_PRINTED = {
+    "NAP_FinalExams": "the shipped Final Exam, modelled and in the mod, "
+                      "reprinted as NAPM_Examinations",
+}
 
 
 def is_kit(stem):
@@ -288,6 +307,10 @@ for stem in sorted(MF):
         if is_kit(stem):
             note("%s is a draft-kit deck: its own booklet, not pack.GAMES"
                  % stem)
+            continue
+        if stem in NOT_PRINTED:
+            note("%s is rendered and not printed: %s"
+                 % (stem, NOT_PRINTED[stem]))
             continue
         bad("inventory", "%s is rendered (%d card(s)) but is in NO print-and-play"
             % (stem, MF[stem]["count"]))

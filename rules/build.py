@@ -131,7 +131,6 @@ BOOKS = {
     # being here buys is that `python build.py` rebuilds it, so its HTML
     # cannot drift ahead of its PDF the way AoS_Rulebook.pdf did on
     # 2026-11-25, and it gets the footer-orphan question asked of it.
-    'nap_finale_master': 'NAP_Finale_Master_Adept.pdf',
 }
 
 FOOT = re.compile(r'<div class="foot">.*?</div>', re.S)

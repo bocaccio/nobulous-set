@@ -1,3 +1,34 @@
+2026-12-30  NAP: the Master Adept is rules/nap.html, and the second book
+            is retired
+  THE OPEN QUESTION CLOSED.  From 2026-12-28 the finale button dealt the
+  Master Adept and the book filed under NAP Rules described the Final Exam
+  it replaced; the Master Adept had a book of its own in the NAP box.  That
+  is the right shape for a DRAFT ending beside a shipped one and the wrong
+  shape for THE ending - the AoS position of three weeks earlier, closed
+  the same way.  rules/nap_finale_master.html and
+  rules/NAP_Finale_Master_Adept.pdf are deleted, RULES_NICK is four entries
+  again, and the NAP rulebook is 5 pages where it was 3.
+  THE FOLD WAS A TRIM: 1,985 words standing alone, 1,579 inside nap.html.
+  A standalone book carries its own Components, Difficulty and cover, and
+  those merged or went.  What else went was commentary and one duplicated
+  index - "Recovery, in one place", whose every row restated a numbered
+  step above it.  No rule went: build_napmaster._book_check passed
+  untouched across the fold, twelve names and four rung rows included.
+  AND NAP_FinalExams IS A REPRINT.  NAPM_Examinations carries the same
+  twelve exam names with new formats, targets and knowledge costs, so
+  printing both would put two versions of one card in the booklet.  It
+  leaves the print; NAP is 58 cards in 7 decks, and the booklet is 14
+  pages.  It stays in the mod and in simulation/nap.py, because startExam
+  is kept and reached by nothing and that ending is what NAP's published
+  ladder was measured through.  audit_pnp.NOT_PRINTED names it with the
+  reason.
+  THE PRICE IS NAMED: NOTHING MODELS THE MASTER ADEPT.  64.7/50.2/41.2/
+  21.3 is now a figure about an ending no book describes.  simulation/
+  napm.py does not exist, and until it does the ladder is not a claim
+  about the shipped game.
+  Thirteen checks were turned around rather than deleted.  check_app_sync
+  0 failed, test_setup 2877/0, audit_pnp 0 findings.
+
 2026-12-30  NAP FINALE: the Master Adept turns after each STR PHASE
   THE CARD NAMED THE WRONG MOMENT.  Its four edges read AFTER ROLL 1 / 2 /
   3 and EVALUATION, named on 2026-12-29 - and the turn moved under them the
