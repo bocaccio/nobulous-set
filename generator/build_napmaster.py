@@ -86,7 +86,17 @@ SPARE = 3                # dealt from twelve, so three are never seen
 ROLLS = 3                # strategy rolls a time slot allows
 ROTATIONS = 4            # three rolls, then evaluation
 ROTATION_HP = 1          # Health lost per UNFINISHED examination
-KNOWLEDGE_DIE = 1        # a committed die is worth this much knowledge
+KNOWLEDGE_DIE = 1        # a committed die is worth this much knowledge.
+                         # NOT ON THE CARD SINCE 2026-12-30, Jon's call: the
+                         # hub held ALIGNED, OTHER and DIE, and the DIE cell
+                         # was the one number of the three that is the same
+                         # at every rung. A card printed per rung should
+                         # carry what the rung changes; a constant on it
+                         # reads as a dial the player has to check. The book
+                         # states it, and _book_check now holds that - a
+                         # number that leaves a card and is in no rulebook
+                         # is a number nobody can look up, which is the
+                         # format Targets of 2026-12-29 the other way round.
 RECOVERY_EACH = 3        # cards carrying each recovery colour; Red gets none
 
 # aligned Credit, nonaligned Credit, dice exhausted a cycle, knowledge
@@ -482,13 +492,13 @@ def diagonals():
 
 
 def hub(rung, aligned, other, surcharge):
-    """What a Credit and a die are worth here, and whose card this is.
+    """What a Credit is worth here, and whose card this is.
 
     THE HUB IS A CIRCLE BECAUSE THE CARD TURNS. It is the one shape that
     looks the same at every Rotation, so the thing that does NOT change
     with the clock is drawn as the thing that does not change.
     """
-    cells = ((aligned, 'ALIGNED'), (other, 'OTHER'), (KNOWLEDGE_DIE, 'DIE'))
+    cells = ((aligned, 'ALIGNED'), (other, 'OTHER'))
     # THE BOOK'S OWN WORDS. The sketch said GENERAL for the second column;
     # rules/nap_finale_master.html says "any other Credit", and a card that
     # names a quantity differently from the book is how a rule ends up with
@@ -701,6 +711,11 @@ def _book_check():
                                     FORMAT_SUCCESSES['Demonstration'],
                                     FORMAT_SUCCESSES['Practical']),
          'what each format asks'),
+        # AND WHAT A COMMITTED DIE IS WORTH, which the hub printed until
+        # 2026-12-30 and no card prints now. The book is its only owner,
+        # so this is the entry that keeps it printed anywhere at all.
+        ('committed as knowledge instead, worth <b>%d</b>' % KNOWLEDGE_DIE,
+         'what a committed die is worth'),
     ]
     for phrase, what in says:
         if re.sub(r'\s+', ' ', phrase) not in flat:

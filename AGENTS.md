@@ -1487,6 +1487,16 @@ the card says OTHER. A card that names a quantity differently from the
 book is how a rule ends up with two vocabularies and one of them
 unexplained - the same failure as a card losing its text to another card,
 one size down.
+  AND THE HUB HOLDS TWO CELLS SINCE 2026-12-30, not three. It printed
+ALIGNED, OTHER and DIE, and DIE was `KNOWLEDGE_DIE` - the one number of the
+three that is the SAME AT EVERY RUNG. A card printed per rung should carry
+what the rung changes; a constant sitting beside two dials reads as a third
+dial the player has to check, and every face spent space saying 1. THE
+NUMBER DID NOT GO, IT MOVED: `rules/nap_finale_master.html` states what a
+committed die is worth and `_book_check` now holds that sentence, which is
+the format Targets of 2026-12-29 run the other way - a number that leaves a
+card and is in no rulebook is a number nobody can look up. Proved sensitive
+rather than assumed: take the phrase out and the render refuses.
   AND `verify()` COMPARES WITH THE SPACING TAKEN OUT NOW. Rotated text
 extracts fine, but a LETTER-SPACED word does not: the hub prints STANDARD
 tracked out and `pdftotext` returns "S TA N D A R D", while NOBULOUS
