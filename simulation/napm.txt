@@ -1,0 +1,184 @@
+FINAL EXAMINATION DAY - the figures, 2026-12-30
+================================================
+
+Every figure here is simulation/napm.py's, measured the day it was written.
+Read `python napm.py check` first: 0 failed is the licence for anything
+below it, and all eleven of its arms were PROVED to reject rather than
+assumed to.
+
+THE SHORT VERSION: the day as printed cannot be passed. Not one row of
+three examinations is ever completed, at any rung, and every game ends at
+Evaluation. The ladder is 0.0 / 0.0 / 0.0 / 0.0 against a peg of
+71.0 / 48.1 / 36.2 / 17.7, so |off| is 43.25 against a 2.10 bar.
+
+IT IS NOT THE PLAYER. The model wins when it is given slack - 70.5% at
+Standard with HP_START 12, 13.0% at the pre-2026-12-29 Targets of 2/3/4 -
+so the zero is the game and not a broken policy. And at the printed numbers
+EVERY policy reads 0.0%, which is the second proof of the same thing: the
+gap between playing the row well and refusing to look at it is the price of
+the decision (AGENTS.md, "a decision is an interval"), and here it is zero
+because no policy can win. Nothing in the `policy` arm is a statement about
+the policy.
+
+
+THE PEG, 1200 games a rung, six Apprentices a cell
+--------------------------------------------------
+
+  rung           peg     got     off   reach  clear  forfeit  unfin
+  Easy         71.0%    0.0%  -71.0    87.8%   0.00    1.02   1.43
+  Standard     48.1%    0.0%  -48.1    71.1%   0.00    0.89   1.58
+  Hard         36.2%    0.0%  -36.2    64.2%   0.00    0.83   1.73
+  Nobulous     17.7%    0.0%  -17.7    51.0%   0.00    0.61   1.97
+
+`clear` is rows of three completed, out of three. `reach` is the share of
+games that get out of the apprenticeship at all, and it is the HEALTHY
+half of this measurement: 51 to 88% is the apprenticeship doing its job.
+
+
+WHERE IT IS LOST, 1200 games a rung
+------------------------------------
+
+  rung         reach  forfeit  evaluat   Morning  Aftern Evening    kcred  kdice
+  Easy         87.8%     0.0%    87.8%     69.4%   18.3%    0.0%     3.56   0.70
+  Standard     71.1%     0.0%    71.1%     58.9%   12.2%    0.0%     4.28   0.53
+  Hard         64.2%     0.0%    64.2%     54.8%    9.4%    0.0%     4.47   0.36
+  Nobulous     51.0%     0.0%    51.0%     48.8%    2.2%    0.0%     3.34   0.05
+
+EVERY DEATH IS AN EVALUATION, and two thirds of them are the MORNING's. The
+Evening is reached by nobody at any rung. A day leaves 1.4 to 2.0 papers
+unaccounted for in its FIRST period, each costing 1 Health, against the
+1.93 Health a player arrives with.
+
+FORFEITS ARE 0.0% OF DEATHS because of NAPM_FORFEIT_GUARD, and that dial is
+worth its own line: forfeiting and leaving a paper unfinished cost the SAME
+1 Health, and a forfeit hands its knowledge back, so a forfeit is never the
+dearer of the two - EXCEPT that it is paid NOW and Evaluation at the end of
+the slot. Without the guard the model forfeited 1.88 papers a day at 1.93
+Health and died in preparation, before a single die was thrown; it was
+reporting a player committing suicide by triage and calling the result the
+game's.
+
+
+THE BOUNDARY HANDS BACK NOTHING, which is the first surprise
+-------------------------------------------------------------
+
+A player arrives at the Morning with 3.1 AVAILABLE DICE of 17. nap.py's own
+comment has said for weeks that "you arrive at the exam having spent
+everything"; the shipped Final Exam answers that with a free Preparation
+die, the queued Special Recovery and a recover_color plus REC between every
+exam. The Master Adept's step 1 says only "Recover 1 further exhausted die
+per Credit above your goal" - and most players finish AT their goal, so
+that clause pays ZERO - and step 2 says in as many words that "Nothing is
+topped up and nothing is taken away".
+
+So the book is not ambiguous here. It says the day begins with a fifth of a
+pool, and it means it.
+
+AND FIXING IT IS WORTH NOTHING ON ITS OWN:
+
+  printed - nothing is topped up            0.0%  0.0%  0.0%  0.0%
+  + the shipped free Preparation die        0.0%  0.0%  0.0%  0.0%
+  + the queued Special Recovery too         0.0%  0.0%  0.0%  0.0%
+  all 17 dice available, AoS-style          0.0%  0.0%  0.0%  0.0%
+
+A one-off refill cannot answer a per-turn shortfall. What the 17 dice DO
+buy is visible one column over - rows cleared go 0.00 to 0.47 and strategy
+rolls taken 0.4 to 2.1 - so the pool is real and it is second order.
+
+
+WHAT IS BINDING: ONE AXIS AT A TIME, 1200 games a rung
+-------------------------------------------------------
+
+                                              Easy     Std    Hard   Nobul   |off|  clear unfin
+  printed                                     0.0%    0.0%    0.0%    0.0%  43.25  0.00 1.64
+  REC 5 (the Apprentice card, both phases)    0.1%    0.0%    0.0%    0.0%  43.23  0.01 1.47
+  REC 7 (the Apprentice card, both phases)   12.5%    8.6%    3.8%    0.8%  36.83  0.22 1.75
+  REC 9 (the Apprentice card, both phases)   62.0%   47.8%   36.6%   13.4%   3.48  1.22 1.16
+  REC 11 (the Apprentice card, both phases)  87.9%   77.0%   69.6%   43.8%  26.31  2.23 0.48
+  the DAY alone recovers 6                    0.4%    0.2%    0.1%    0.0%  43.06  0.02 1.51
+  the DAY alone recovers 8                   16.7%    8.7%    4.4%    0.7%  35.65  0.26 1.50
+  the DAY alone recovers 10                  44.7%   30.0%   18.9%    7.0%  18.10  0.82 1.06
+  Targets 5 / 6 / 7                           0.0%    0.0%    0.0%    0.0%  43.25  0.00 1.57
+  Targets 4 / 5 / 6                           0.1%    0.1%    0.0%    0.0%  43.21  0.01 1.49
+  Targets 3 / 4 / 5                           3.2%    3.5%    0.5%    0.0%  41.46  0.11 1.46
+  HP_START 4                                  0.0%    0.0%    0.0%    0.0%  43.25  0.00 1.74
+  HP_START 6                                  1.8%    1.1%    0.3%    0.0%  42.44  0.00 1.76
+  HP_START 8                                 43.6%   29.2%   15.8%    6.2%  19.58  0.00 1.42
+  STR 3 - commitments inside a roll            0.0%    0.0%    0.0%    0.0%  43.25  0.00 1.58
+  STR 4 - commitments inside a roll            0.0%    0.0%    0.0%    0.0%  43.25  0.00 1.57
+  5 strategy rolls a slot                     0.8%    0.4%    0.2%    0.0%  42.92  0.02 1.40
+  all 17 dice at the boundary                 0.0%    0.0%    0.1%    0.0%  43.23  0.02 1.60
+
+RECOVERY IS THE ONLY AXIS THAT REACHES THE LADDER. REC 9 reads
+62.0 / 47.8 / 36.6 / 13.4, |off| 3.48, and clears 1.22 rows of three - the
+only single change in this table that both lands near the peg AND has the
+papers actually being passed. Standard sits 0.3 off its peg on it.
+
+AND READ |off| TO ABOUT A POINT AND NO FINER HERE. That same REC 9 arm reads
+3.48 over 1200 games a rung and 5.39 over 600 of them, on the same stream.
+The 600-game figures are in the `fix` table below and are not comparable
+with these to better than that.
+
+STR IS MEASURABLY INERT - 2, 3 and 4 read 0.0% at every rung with the same
+unfinished count - which CONFIRMS the design's own claim that STR buys
+information and not volume: you cannot commit what you do not hold. Do not
+reach for it as a difficulty dial on this ending.
+
+THE TARGETS BARELY MOVE IT, AND THAT CORRECTS A HAND-WORKED READING. The
+arithmetic recorded in AGENTS.md said the clauses want Targets of 6 to 8
+and the pool wants 3 to 4, and read that as a vice with two jaws. Only one
+jaw bites: even Targets of 3 / 4 / 5 read 4.2% at Standard. Cutting the
+Targets is not the fix.
+
+HP_START BUYS SURVIVAL AND NOT PASSES. At HP_START 8 the game reads 27.2%
+at Standard while clearing 0.00 rows - the player survives by absorbing
+nine failed papers. "Survival, not passing every paper" turns into
+"survival, and passing none", which is not the ending anybody designed.
+
+A DAY-ONLY RECOVERY IS MUCH WEAKER THAN THE APPRENTICE CARD'S, by about 35
+points at Standard (REC 9 global 52.5%, day-only 17.0%). The Apprentice
+card's REC does double duty: it feeds the apprenticeship too, so a player
+arrives with more dice, more Credits and more Health. That matters because
+raising REC_START re-ladders the apprenticeship - the half every published
+NAP figure's construction was measured through - and a finale-only rule
+does not.
+
+
+CANDIDATES, NEVER PLACEMENTS, 600 games a rung
+-----------------------------------------------
+
+                                              Easy     Std    Hard   Nobul  |off|  clear
+  printed                                     0.0%    0.0%    0.0%    0.0%  43.25  0.00
+  17 dice at the boundary + day REC 8        66.2%   51.5%   28.5%   12.8%   5.20  1.66
+  17 dice at the boundary + day REC 10       80.8%   65.7%   55.3%   33.0%  15.46  2.45
+  day REC 8 + Targets 4 / 5 / 6              63.7%   46.2%   30.7%   14.7%   4.46  1.35
+  day REC 10 + Targets 5 / 6 / 7             67.5%   47.3%   33.7%   15.0%   2.38  1.39
+  17 dice + day REC 8 + Targets 5 / 6 / 7    85.3%   66.5%   55.3%   30.7%  16.21  2.46
+
+The closest cell is `day REC 10 + Targets 5 / 6 / 7` at |off| 2.38, just
+outside the bar, clearing 1.39 rows of three. IT IS A CANDIDATE AND NOT A
+PLACEMENT: a sweep cannot place a cell, cheap cells misorder by more than
+the gap between them, and every row here is a printed number or a line of
+rules/nap.html. Two of the six also hand the Easy rung 80 to 85%, which is
+over its peg and the wrong shape.
+
+
+WHAT THIS FILE DOES NOT SAY
+----------------------------
+
+It says nothing about the shipped Final Exam. simulation/nap.py still
+models that ending and peg.LADDERS still publishes its ladder; this is a
+FIRST measurement of a different ending against the same peg, and nothing
+here confirms or refutes that one.
+
+It does not model the NRJ overlay at the day. Every figure above is
+tier="none". NAP's six Devious Opportunities act in the apprenticeship and
+the campaign carry-over is unchanged, but nothing has asked what Tier III
+does to a day that cannot be passed at all - which is the wrong question to
+ask before the day can be passed.
+
+And it measures ONE reading of three sentences the book does not fix:
+NAPM_PREP_FREE, NAPM_PREP_QUEUED and NAPM_EARLY_TURN all default to the
+book as WRITTEN rather than to the reading that flatters it. The first two
+are in the `dials` arm above and are worth 0.0 points; the third is worth
+less.

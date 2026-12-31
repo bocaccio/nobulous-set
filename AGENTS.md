@@ -1913,7 +1913,10 @@ print; NAP is 58 cards, 7 decks. It STAYS in `tts/decks.py` and in
 exactly as `startAdvanced` is, and that ending is the only NAP figure in
 this repository that means anything. `audit_pnp.NOT_PRINTED` names it with
 the reason attached, which is the shape AGENTS.md asks for.
-  AND THE PRICE IS THE ONE AoS PAID: NOTHING MODELS THE MASTER ADEPT.
+  AND THE PRICE IS THE ONE AoS PAID, AND IT WAS PAID OFF THE SAME DAY:
+`simulation/napm.py` exists since 2026-12-30 - see the block below for what
+it says, which is that the day cannot be passed. For the hours between, the
+state of things was this:
 `simulation/nap.py` still models the shipped Final Exam, so
 64.7/50.2/41.2/21.3 is now a figure about an ending no book describes -
 precisely AoS's position between 2026-12-27 and the day `aosatt.py` was
@@ -1946,6 +1949,82 @@ that are no longer a draft kit. `build_catalog.py` proves the import is
 possible. Closing it means extracting that script's card-HTML
 construction into a function the loop can call - the same fix
 `build_aosfinale.py` needs.
+
+AND IT IS MODELLED SINCE 2026-12-30 - `simulation/napm.py`, beside `nap.py`
+and not a dial inside it, with `simulation/napm.txt` for the figures. It
+SUBCLASSES `nap.Game` and overrides ONE method, `final_exam()`, which
+`play()` already called polymorphically - so `nap.py` needed NO dial, which
+is one better than AoS's `FINALE_MODE`, and the apprenticeship that runs is
+byte-for-byte the shipped one. `check()` proves that over 80 seeds by
+comparing the Health, Credits and dice both classes arrive at the boundary
+with. `nap.py` gained ONE pure refactor: `_leave_apprenticeship(free,
+queued)`, because the boundary is the same under both endings and the two
+disagree only about Preparation.
+  AND IT REUSES THE CLAUSES, which matters more than the structure. The
+twelve carry the shipped restrictions VERBATIM, so their semantics have one
+owner - `nap.exam_commit`, `nap.exam_need_met`, `nap.crit_worth`, read live
+through `nap.EXAM_NEED` - and `CLAUSE_OVERRIDE` names the TWO that diverge,
+with `check()` asserting the set is exactly those two. An override table is
+how a "verbatim" column quietly stops being verbatim.
+
+AND THE FIRST THING IT SAYS IS THAT THE DAY CANNOT BE PASSED. 0.0 / 0.0 /
+0.0 / 0.0 against the peg, |off| 43.25 against a 2.10 bar, and NOT ONE ROW
+of three examinations completed at any rung. Every death is an Evaluation,
+two thirds of them in the MORNING, and the Evening is reached by nobody.
+  IT IS NOT THE PLAYER, and that is checkable rather than asserted: the
+model reads 70.5% at Standard with `HP_START` 12 and 13.0% at the
+pre-2026-12-29 Targets of 2/3/4, so it wins when given slack. AND EVERY
+POLICY READS 0.0% - concentrate, spread, row-order, triage, never - which is
+the same proof from the other side: the price of a decision is the gap
+between playing it well and refusing to look, and here that gap is zero.
+Nothing in the `policy` arm is a statement about the policy.
+
+AND THE BOUNDARY HANDS BACK NOTHING, which no one had noticed. A player
+arrives at the Morning with 3.1 AVAILABLE DICE OF 17. `nap.py`'s own comment
+has said for weeks that "you arrive at the exam having spent everything";
+the shipped exam answers that with a free Preparation die, the queued
+Special Recovery and a `recover_color` plus REC between every exam, and the
+Master Adept's step 1 says only "Recover 1 further exhausted die per Credit
+above your goal" - which pays ZERO for a player who finishes AT their goal -
+while step 2 says "Nothing is topped up and nothing is taken away". The book
+is not ambiguous: it says the day starts on a fifth of a pool and means it.
+  AND PUTTING THE POOL BACK IS WORTH NOTHING ON ITS OWN. The free die, the
+queued recovery and a full 17 dice all read 0.0% at every rung. A ONE-OFF
+REFILL CANNOT ANSWER A PER-TURN SHORTFALL - what the 17 dice buy is visible
+one column over, rows cleared 0.00 to 0.47 and strategy rolls taken 0.4 to
+2.1, so the pool is real and second order.
+
+AND RECOVERY IS THE ONLY AXIS THAT REACHES THE LADDER. One at a time, 600
+games a rung: REC 9 reads 62.0 / 47.8 / 36.6 / 13.4, |off| 3.48, and clears
+1.22 rows - the only single change that lands near the peg AND has the
+papers actually being passed, with Standard 0.3 off its own peg. THREE ZEROS
+BESIDE IT ARE THE FINDING:
+
+  - STR IS MEASURABLY INERT. 2, 3 and 4 read 0.0% at every rung with the
+    same unfinished count, which CONFIRMS the design's own claim that STR
+    buys information and not volume - you cannot commit what you do not
+    hold. Do not reach for it as a difficulty dial on this ending.
+  - THE TARGETS BARELY MOVE IT, AND THAT CORRECTS THE HAND ARITHMETIC
+    RECORDED ABOVE. The vice was read as having two jaws, the clauses
+    wanting 6 to 8 and the pool wanting 3 to 4. Only one jaw bites: even
+    Targets of 3 / 4 / 5 read 3.5% at Standard. Cutting the Targets is not
+    the fix, and the 2026-12-29 move back to 6 / 7 / 8 cost far less than
+    this file feared.
+  - HP BUYS SURVIVAL AND NOT PASSES. `HP_START` 8 reads 29.2% at Standard
+    while clearing 0.00 rows - nine failed papers absorbed. "Survival, not
+    passing every paper" becomes "survival, and passing none".
+
+AND A DAY-ONLY RECOVERY IS 35 POINTS WEAKER THAN THE APPRENTICE CARD'S at
+Standard (600 games a rung, one stream: REC 9 global 52.5%, `NAPM_REC` 9
+day-only 17.0%; the 1200-game arm carries 6 / 8 / 10 and not 9), because the
+card's REC does double duty: it feeds the apprenticeship too, so a player
+arrives with more dice, more Credits and more Health. THAT IS THE AWKWARD
+PART - the lever that works is the one printed on six cards and shared with
+the phase every published NAP figure's construction was measured through,
+and the lever that is safely finale-only is the weak one. The closest cell
+found is `day REC 10 + Targets 5 / 6 / 7` at |off| 2.38, clearing 1.39 rows.
+NOTHING IS PLACED: a sweep cannot place a cell, and every candidate is a
+printed number or a line of `rules/nap.html`.
 
 A SECOND BOOK IS RIGHT HERE AND WAS WRONG FOR AoS, and the difference is
 the only thing that licenses it. AoS's attrition book went because the

@@ -1,3 +1,38 @@
+2026-12-30  NAP: Final Examination Day is modelled, and it cannot be passed
+  simulation/napm.py, beside nap.py and not a dial inside it.  It subclasses
+  nap.Game and overrides ONE method, final_exam(), which play() already
+  called polymorphically - so nap.py needed no dial at all, and the
+  apprenticeship that runs is byte-for-byte the shipped one.  nap.py gained
+  one pure refactor, _leave_apprenticeship(free, queued), because the
+  boundary is the same under both endings and they differ only in
+  Preparation.  The twelve examinations' restrictions are read through
+  nap.exam_commit and nap.exam_need_met, so a clause has one owner; the two
+  cards that diverge are named in CLAUSE_OVERRIDE and check() asserts the set
+  is exactly those two.
+  NO RULE, CARD OR NUMBER CHANGED.  This is a measurement.
+  THE DAY AS PRINTED CANNOT BE PASSED: 0.0 / 0.0 / 0.0 / 0.0 against the peg,
+  and not one row of three examinations completed at any rung.  Every death
+  is an Evaluation, two thirds of them in the Morning; the Evening is reached
+  by nobody.  It is not the player - the model reads 70.5% at Standard with
+  HP_START 12 - and every policy reads 0.0%, so there is no decision in the
+  phase to price.
+  A PLAYER ARRIVES WITH 3.1 OF 17 AVAILABLE DICE.  The book is not ambiguous:
+  step 1 recovers only "1 further exhausted die per Credit above your goal",
+  which pays zero for a player finishing at their goal, and step 2 says
+  "Nothing is topped up and nothing is taken away".  Putting the pool back is
+  worth 0.0 points on its own - a one-off refill cannot answer a per-turn
+  shortfall - though it does lift rows cleared from 0.00 to 0.47.
+  RECOVERY IS THE ONLY AXIS THAT REACHES THE LADDER.  REC 9 reads 62.0 / 47.8
+  / 36.6 / 13.4, |off| 3.48, clearing 1.22 rows.  Beside it: STR is
+  measurably inert at 2, 3 and 4, which confirms the design's own claim that
+  STR buys information and not volume; the Targets barely move it, even at
+  3 / 4 / 5, which CORRECTS the hand arithmetic that read the Target table as
+  half the problem; and HP buys survival without passes - HP_START 8 reads
+  29.2% at Standard while clearing 0.00 rows.
+  NOTHING IS PLACED.  The closest cell is a day-only REC 10 with Targets
+  5 / 6 / 7 at |off| 2.38, and every candidate is a printed number or a line
+  of rules/nap.html.  simulation/napm.txt has the tables.
+
 2026-12-30  NAP: the Master Adept is rules/nap.html, and the second book
             is retired
   THE OPEN QUESTION CLOSED.  From 2026-12-28 the finale button dealt the

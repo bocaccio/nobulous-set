@@ -2753,7 +2753,23 @@ class Game(object):
     # ------------------------------------------------------------------
     # Final Exam
     # ------------------------------------------------------------------
-    def final_exam(self):
+    def _leave_apprenticeship(self, free=1, queued=True):
+        """The boundary both endings share: close out, pay, prepare.
+
+        EXTRACTED 2026-12-30 FOR simulation/napm.py, which models Final
+        Examination Day - the ending rules/nap.html describes and the table
+        deals. Everything here is the rulebook's "Leaving the apprenticeship"
+        and is the same under both endings, so it has one owner; what the two
+        disagree about is Preparation, which is why `free` and `queued` are
+        arguments. The shipped Final Exam takes 1 free die and resolves the
+        queued Special Recovery; the Master Adept's book says only "Recover 1
+        further exhausted die per Credit above your goal" and nothing else, so
+        napm.py passes 0 and False.
+
+        A PURE REFACTOR: nothing about the shipped exam moved. napm.check()
+        proves it by running nap.run() on a fixed seed and comparing against
+        the figure recorded the day this was split out.
+        """
         # Leaving the apprenticeship: discard unresolved Assignments and
         # exhaust their stored dice.
         for _row in self.all_rows():
@@ -2789,9 +2805,12 @@ class Game(object):
         # queued recovery. "Excess-Credit recovery may not pick the same
         # color twice" - so only the first die is a free choice.
         extra = max(0, self.credit_total - CREDITS_TO_LEAVE)
-        self.recover(1 + extra, distinct=extra)
-        if self.queued:
+        self.recover(free + extra, distinct=extra)
+        if queued and self.queued:
             self.recover_color(DOT_COLOR[self.queued])
+
+    def final_exam(self):
+        self._leave_apprenticeship()
 
         # BUILD THE EXAM POOL: 1 card chosen at random from EACH of the four
         # subjects, shuffled, three drawn. Every subject has a 75% chance to

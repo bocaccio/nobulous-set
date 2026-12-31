@@ -38,13 +38,15 @@ import bat
 import batrev
 import finale
 import nap
+import napm
 import nrj
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CATALOG = os.path.join(HERE, os.pardir, "playtest", "dist", "catalog.json")
 
 # The sim module that owns each game's cards, for the report header only.
-OWNER = {"BAT": "bat.py", "NAP": "nap.py", "AoS": "aos.py / aosatt.py",
+OWNER = {"BAT": "bat.py", "NAP": "nap.py / napm.py",
+         "AoS": "aos.py / aosatt.py",
          "NRJ": "bat.py / nap.py / aos.py / aosatt.py / finale.py"}
 
 
@@ -562,7 +564,7 @@ CLAIMS = [
                "gap until 2026-11-06, which was the same over-count the "
                "audit made on the Exhibit courtesies: a card with no "
                "printed effect is not an unmodelled effect"),
-    Claim("NAP", "Final Exams", 12,
+    Claim("NAP", "Final Examinations", 12,
           lambda: sum(1 for e in nap.EXAMS
                       if any(k in e[3] for k in EXAM_KEYS)),
           note="TWELVE OF TWELVE SINCE 2026-11-08. Eleven went in on "
@@ -581,7 +583,31 @@ CLAIMS = [
                "there is no way to commit FOR a Crit. It now prints \"each "
                "Crit counts as 1 success instead of 2\", which is the "
                "idiom the other two Crit cards already use, and "
-               "EXAM_CRIT_GATE restores the printed gate"),
+               "EXAM_CRIT_GATE restores the printed gate.\n"
+               "  THE DECK IS NAPM_Examinations SINCE 2026-12-30 and the "
+               "claim did not move with it by accident: these are the SAME "
+               "twelve cards reprinted, so the restriction column is the "
+               "same column and nap.EXAMS is still the only owner of what "
+               "each clause means. simulation/napm.py reads those dicts "
+               "live through nap.exam_commit and nap.exam_need_met rather "
+               "than re-typing them, and CLAUSE_OVERRIDE names the two "
+               "cards whose text the Master Adept changed. What the DECK "
+               "asks has moved - format Targets 6 / 7 / 8 and a knowledge "
+               "cost - and napm.check() holds both against the generator"),
+    Claim("NAP", "Master Adept", 2,
+          lambda: 2 * min(reads(napm, "RUNGS[self.rung]"),
+                          reads(napm, "EXHAUST_ORDER[:self.dice_out]")),
+          note="TWO DOUBLE-SIDED CARDS OVER FOUR RUNGS, and what they print "
+               "is a rung's aligned Credit value, its other-Credit value, "
+               "which of the three turns after a strategy roll exhaust an "
+               "available die, and the knowledge surcharge. All four are "
+               "simulation/napm.py's RUNGS and EXHAUST_ORDER, and the "
+               "predicate asks for the two CALL SITES that consume them - "
+               "a table of rung values is exactly the kind of claim a NAME "
+               "can satisfy, which AGENTS.md warns about by name, so "
+               "counting len(RUNGS) would pass while nothing read it. "
+               "napm.check() holds both tables against "
+               "generator/build_napmaster.py as source"),
     Claim("NAP", "Apprentices", 6,
           lambda: sum(1 for v in nap.ABILITIES.values() if v),
           note="SIX OF SIX SINCE 2026-11-06, and Prodigy is the clearest "
