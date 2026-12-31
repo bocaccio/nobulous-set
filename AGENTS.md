@@ -2070,10 +2070,18 @@ AND THAT ONE IS NOT ABOUT THIS ENDING AT ALL. The same probe on the SHIPPED
 Final Exam reads 64.6 / 52.8 / 38.4 / 18.8 as `nap.py` has it and 77.5 / 62.8
 / 52.5 / 28.0 for a player who chooses - |off| 3.60 to 11.94, +9 to +14 at
 EVERY rung, more than a whole difficulty step. SO NAP'S PUBLISHED LADDER IS A
-FIGURE ABOUT A PLAYER WHO DOES NOT TAKE A CHOICE THE RULES GRANT. Nothing
-settles which way that falls - either the published figure is right because
-real players do not optimise their recovery, or it is optimistic and the model
-should choose - and it is a question about the shipped game, waiting on Jon.
+FIGURE ABOUT A PLAYER WHO DOES NOT TAKE A CHOICE THE RULES GRANT.
+  AND JON LEFT IT AS IT IS ON 2026-12-31, ASKED DIRECTLY. So this is a CLOSED
+question and not an open one: `nap.recover()` keeps its pop, `NAPM_REC_PICK`
+keeps its "any" default, 64.7 / 50.2 / 41.2 / 21.3 stands, and the published
+figure is the claim that real players do not optimise their recovery. DO NOT
+RE-OPEN IT ON THE STRENGTH OF THE SAME SWEEP, which any later recovery sweep
+will reproduce - the +9 to +14 is still there and is still not a reason. Same
+shape as `FINALE_COMMIT_MARGIN` at 1.0: a sweep that reproduces a measured
+gap has not reproduced the decision about it.
+  WHAT IS STILL LIVE IS THE INTERVAL, not the default. "best" and "worst" stay
+as measuring arms, because the 61-point span at Standard is what prices the
+PHASE's skill gradient and that question was never the one asked.
 
 AND STEP 5 IS THE OTHER SIDE OF THE SAME BUDGET. Sparing the dice that SCORED
 is worth +34 at Standard (REC 9: 91.8 / 82.3 / 72.8 / 42.9) and sparing the

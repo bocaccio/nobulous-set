@@ -242,7 +242,8 @@ NAPM_PREP_POOL = False
 # "best" is not a rules change and costs nothing to print: it is the player
 # exercising what they already have.
 #
-# AND "any" IS THE DEFAULT ANYWAY, DELIBERATELY. It is nap.recover()'s own
+# AND "any" IS THE DEFAULT, JON'S CALL OF 2026-12-31, asked directly - so
+# this is settled and not merely defensible. It is nap.recover()'s own
 # behaviour, so every figure here stays comparable with the shipped exam's
 # published ladder - and defaulting to "best" would be TUNING THE PLAYER to
 # make the day look less broken, which is the move AGENTS.md names about

@@ -9,8 +9,11 @@
             untouched - a CANDIDATE and not a placement. Separately, and
             about the shipped game: nap.recover() pops the end of the
             exhausted pile where the book grants "your choice of colors",
-            and a player who chooses reads +9 to +14 at every rung. Open,
-            and Jon's. Figures in simulation/napm.txt.
+            and a player who chooses reads +9 to +14 at every rung. Jon left
+            that as it is on 2026-12-31, asked directly: the pop stays, the
+            "any" default stays, and 64.7/50.2/41.2/21.3 stands as a claim
+            about a player who does not optimise their recovery. CLOSED.
+            Figures in simulation/napm.txt.
 
 2026-12-30  NAP: Final Examination Day is modelled, and it cannot be passed
   simulation/napm.py, beside nap.py and not a dial inside it.  It subclasses

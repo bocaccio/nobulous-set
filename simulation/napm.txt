@@ -309,11 +309,18 @@ Final Exam, 1200 games a rung:
 
 NAP'S PUBLISHED LADDER IS A FIGURE ABOUT A PLAYER WHO DOES NOT TAKE A CHOICE
 THE RULES GRANT.  +12.9 / +10.0 / +14.1 / +9.2 - more than a whole difficulty
-step at every rung, over no change to any card.  Nothing here says which way
-that should fall: either the published figure is the right claim because real
-players do not optimise their recovery, or it is optimistic and the model
-should choose.  It is open, it is Jon's, and it is about the shipped game and
-not about the Master Adept.
+step at every rung, over no change to any card.
+
+JON LEFT IT AS IT IS ON 2026-12-31, asked directly.  CLOSED, not open:
+nap.recover() keeps its pop, NAPM_REC_PICK keeps its "any" default, and
+64.7 / 50.2 / 41.2 / 21.3 stands as a claim about a player who does not
+optimise their recovery.  A later recovery sweep will reproduce the +9 to +14
+- it is a real measurement - and reproducing it is not reproducing the
+decision.  Do not re-open it on the strength of this table.
+
+The measuring arms STAY.  "best" and "worst" are how the 61-point span at
+Standard is priced, and that span is the phase's skill gradient rather than a
+proposal about the default.
 
 
 THE SHAPE DIALS ARE ALL ZERO AT THE PRINTED REC AND ALL OVERSHOOT AT A LIVE
