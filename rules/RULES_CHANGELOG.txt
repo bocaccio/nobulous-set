@@ -1,3 +1,17 @@
+2026-12-30  NAP - recovery swept on every carrier it has (no rule changed).
+            simulation/napm.py gains NAPM_REC_PICK, NAPM_SPECIAL_WHEN,
+            NAPM_SPECIAL_COLOR, NAPM_SLOT_REFILL, NAPM_REC_FLOOR and
+            NAPM_SWEEP, and a `recovery` arm. The global carrier
+            (nap.REC_START, printed on the Apprentice cards) is
+            disqualified: REC 9 lands the exam day at |off| 3.48 and takes
+            the SHIPPED Final Exam to 90.8/83.2/76.0/56.0. The candidate is
+            a finale-only recovery of 12, |off| 2.33, apprenticeship
+            untouched - a CANDIDATE and not a placement. Separately, and
+            about the shipped game: nap.recover() pops the end of the
+            exhausted pile where the book grants "your choice of colors",
+            and a player who chooses reads +9 to +14 at every rung. Open,
+            and Jon's. Figures in simulation/napm.txt.
+
 2026-12-30  NAP: Final Examination Day is modelled, and it cannot be passed
   simulation/napm.py, beside nap.py and not a dial inside it.  It subclasses
   nap.Game and overrides ONE method, final_exam(), which play() already

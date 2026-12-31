@@ -2014,6 +2014,87 @@ BESIDE IT ARE THE FINDING:
     while clearing 0.00 rows - nine failed papers absorbed. "Survival, not
     passing every paper" becomes "survival, and passing none".
 
+AND RECOVERY IS SWEPT SINCE 2026-12-30 - `napm.py recovery` - WHICH
+DISQUALIFIES THE GLOBAL CARRIER OUTRIGHT. `nap.REC_START` is printed on all
+six Apprentice cards, so it re-ladders the APPRENTICESHIP, and nobody had
+asked what that does to the ending still being measured. Both ladders, 1200
+games a rung:
+
+  REC          the exam day                  the SHIPPED Final Exam
+  3 (printed)   0.0  0.0  0.0  0.0  43.25    64.6 52.8 38.4 18.8   3.60
+  8            33.8 26.0 15.7  3.2  23.58    91.2 83.5 71.8 54.1  31.90
+  9            62.0 47.8 36.6 13.4   3.48    90.8 83.2 76.0 56.0  33.27
+  11           87.9 77.0 69.6 43.8  26.31    92.7 85.7 79.2 63.0  36.90
+
+REC 9 IS THE BEST CELL IN THE SWEEP AND THE WORST BARGAIN IN IT: it lands the
+day at |off| 3.48 and takes the shipped exam to 90.8 / 83.2 / 76.0 / 56.0,
+which is not a ladder. The budget arm reported the left column and nothing
+had asked for the right one. A LEVER THAT LANDS ONE PHASE BY WRECKING THE
+OTHER HAS NOT LANDED ANYTHING.
+  SO THE CANDIDATE IS FINALE-ONLY AND IT IS 12: `the day alone recovers 12`
+reads 69.7 / 50.3 / 32.9 / 15.2, |off| 2.33 against the 2.10 bar, every rung
+within 3.3 points, 1.44 rows of three cleared, apprenticeship untouched - the
+only cell found anywhere that lands the ladder without moving a number the
+shipped ending is measured through. NOTHING IS PLACED: 2.33 is outside the
+bar, five arms sit within two points of each other, and 12 of 17 dice handed
+back nine times a day is a REFILL and not a recovery value. Its shape as a
+rule is the open question, not its level.
+  AND A FLOOR IS THE WEAKER FAMILY BY ARITHMETIC, not by judgement. "Recover
+until you hold N" reads better as a rule and returns `N - held` where a flat N
+returns N, so it is a SUBSET at every value; a floor of 14 does not reach a
+flat 12, because mid-day the player is holding dice and the floor stops paying
+exactly then. A floor caps the pool, a count refills it.
+
+AND WHICH DICE COME BACK IS WORTH A WHOLE STEP OF REC, FOR FREE. `nap.html`
+grants "your choice of colors" and `nap.recover()` pops the END of the
+exhausted pile, which is append order and not a choice. At REC 9 the day
+reads 5.5 / 47.8 / 66.7% at Standard picking worst / any / best - A 61-POINT
+SPAN over no change to any card, number or rule, which is this phase's whole
+skill gradient and larger than anything else in the sweep. It trades against
+the level at about one pick for one and a half REC, so every cell quoted is a
+PAIR.
+  `NAPM_REC_PICK` DEFAULTS TO "any" DELIBERATELY: it is `nap.recover()`'s own
+behaviour, so the figures stay comparable with the shipped ladder, and
+defaulting to "best" would be TUNING THE PLAYER to make the day look less
+broken - the ATT_THREAT_WHEN move exactly, and worth 19 points at Standard.
+  AND recover() IS NOT ADVERSE, which was the first guess and was wrong. Over
+7,970 calls it returns purple 31.9% against 22.7% of the pile and yellow
+16.5% against 23.3%, mean EV 0.801 against the pile's own 0.778 - a slight
+tilt TOWARDS the strong dice, because strong dice are committed more often and
+sit nearer the end of the pile. The gap to "best" is a choice going
+UNEXERCISED, not one being made badly. Nor is "best" free: it concentrates the
+pool to 75% purple-and-blue against 65% and the restriction clauses push back,
+1.15 unanswerable clauses a roll against 1.05.
+
+AND THAT ONE IS NOT ABOUT THIS ENDING AT ALL. The same probe on the SHIPPED
+Final Exam reads 64.6 / 52.8 / 38.4 / 18.8 as `nap.py` has it and 77.5 / 62.8
+/ 52.5 / 28.0 for a player who chooses - |off| 3.60 to 11.94, +9 to +14 at
+EVERY rung, more than a whole difficulty step. SO NAP'S PUBLISHED LADDER IS A
+FIGURE ABOUT A PLAYER WHO DOES NOT TAKE A CHOICE THE RULES GRANT. Nothing
+settles which way that falls - either the published figure is right because
+real players do not optimise their recovery, or it is optimistic and the model
+should choose - and it is a question about the shipped game, waiting on Jon.
+
+AND STEP 5 IS THE OTHER SIDE OF THE SAME BUDGET. Sparing the dice that SCORED
+is worth +34 at Standard (REC 9: 91.8 / 82.3 / 72.8 / 42.9) and sparing the
+dice on a paper you FINISHED +32 - far too strong beside a landed level, and
+nowhere near enough on its own at the printed REC (10.2 / 6.2 / 2.3 / 0.8).
+Read them as WHY the level has to be so high: step 5 takes everything, so REC
+is paying for a sweep that spares nothing.
+  AND THE INVARIANT IS PRINTED BECAUSE IT CAUGHT A BUG. A narrower sweep can
+never read worse than `all`. The first version of those readings sent a spared
+die to NEITHER pile - the commitment had already taken it out of `available` -
+so it was deleted, and a strictly more generous rule measured 0.0% against the
+printed sweep's 66.7%. A dial that can only be generous and measures as
+ruinous is a bug report and not a finding.
+
+AND EVERY SHAPE DIAL IS RUN TWICE, at the printed REC 3 and again at a live
+REC 9, because all six read 0.0% at the printed one. A dial measured in a game
+nobody wins has not been measured. Priced at REC 9, Special Recovery every
+phase is +14 at Standard and letting the player choose its colour +16, and
+both stack ON TOP of a level rather than replacing one - so no shape dial
+substitutes for the level.
+
 AND A DAY-ONLY RECOVERY IS 35 POINTS WEAKER THAN THE APPRENTICE CARD'S at
 Standard (600 games a rung, one stream: REC 9 global 52.5%, `NAPM_REC` 9
 day-only 17.0%; the 1200-game arm carries 6 / 8 / 10 and not 9), because the

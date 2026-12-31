@@ -232,6 +232,76 @@ NAPM_REC = None
 # income are not substitutes, and measuring them apart is the only way to
 # see that the refill alone is worth nothing.
 NAPM_PREP_POOL = False
+
+# ------ the SHAPE of recovery, as against its level ------
+#
+# WHICH DICE REC TAKES BACK. "recover exhausted dice up to your REC value,
+# YOUR CHOICE OF COLORS" - and nap.recover() pops off the end of the
+# exhausted pile, which is whatever order the sweep happened to append in.
+# That is not a rule, it is the model declining a choice the book grants, so
+# "best" is not a rules change and costs nothing to print: it is the player
+# exercising what they already have.
+#
+# AND "any" IS THE DEFAULT ANYWAY, DELIBERATELY. It is nap.recover()'s own
+# behaviour, so every figure here stays comparable with the shipped exam's
+# published ladder - and defaulting to "best" would be TUNING THE PLAYER to
+# make the day look less broken, which is the move AGENTS.md names about
+# AoS's ATT_THREAT_WHEN: re-defaulting to the better arm "would have taken
+# |off| from 3.94 to 2.81 without changing one card, which is clearing a
+# check by tuning the player". It is worth 19 points at Standard at a live
+# recovery, so this is not a small preference.
+#   AND recover() IS NOT ADVERSE, which was the first guess and was wrong.
+# Measured over 7,970 calls: it returns purple 31.9% against 22.7% of the
+# pile and yellow 16.5% against 23.3%, mean EV 0.801 against the pile's own
+# 0.778 - a slight tilt TOWARDS the strong dice, because strong dice are
+# committed more often and so sit nearer the end of the pile. So it is a
+# near-neutral pick and not a bad one, and the gap to "best" is the choice
+# going unexercised rather than being made badly.
+NAPM_REC_PICK = "any"
+NAPM_REC_PICKS = ("best", "any", "worst")
+
+# WHEN SPECIAL RECOVERY FIRES. "slot" is the book: once, at the top of a
+# period, from the LEFTMOST examination's dot. "phase" fires it before every
+# strategy roll instead, which is a rulebook line and not a dial.
+NAPM_SPECIAL_WHEN = "slot"
+NAPM_SPECIAL_WHENS = ("slot", "phase")
+
+# WHICH COLOUR SPECIAL RECOVERY READS. "leftmost" is the card's dot, which is
+# the printed rule and the reason the colour is unknown until the row turns
+# over. "best" lets the player pick the colour they have most of exhausted -
+# a different game, because it deletes the spread-your-exhaustion decision
+# the design document argues this timing exists to create.
+NAPM_SPECIAL_COLOR = "leftmost"
+NAPM_SPECIAL_COLORS = ("leftmost", "best")
+
+# A FLAT REFILL AT THE TOP OF EACH PERIOD, which the book has none of. 0 is
+# printed. It is the per-SLOT carrier, between the per-phase REC and the
+# once-a-day boundary, and it exists in this sweep because stock and flow
+# are different things and the boundary arm already proved the stock end
+# worth nothing.
+NAPM_SLOT_REFILL = 0
+
+# RECOVERY TO A FLOOR, rather than a flat count. 0 is off. A flat "recover
+# 12" is most of the pool and reads as a big number; "recover until you hold
+# N" says the same thing as a rule a player can follow without counting what
+# they spent, and it SELF-REGULATES - a cheap roll recovers little, an
+# expensive one recovers a lot - which is the shape of a rule rather than the
+# shape of a dial. Measured because the flat form landed first.
+NAPM_REC_FLOOR = 0
+
+# WHAT THE SWEEP TAKES, which is the other side of recovery's budget and
+# belongs in the same sweep: REC's workload is set by step 5, not by step 5's
+# value. "all" is the book - "Exhaust every die you committed to a paper
+# during it". The other two are rulebook lines:
+#   missed      only dice that rolled a blank exhaust. A die that scored is
+#               a die you answered with, and it stays.
+#   unfinished  only dice on papers still in the row exhaust, so completing
+#               a paper hands its dice back - which rewards the one
+#               behaviour the day wants and currently cannot afford.
+# BOTH ARE NARROWER THAN "all", so neither can make the day harder; what the
+# sweep answers is whether either is ENOUGH, and at what shape.
+NAPM_SWEEP = "all"
+NAPM_SWEEPS = ("all", "missed", "unfinished")
 NAPM_ADEPT_DIE = "weakest"
 NAPM_ADEPT_DICE = ("weakest", "strongest")
 
@@ -386,7 +456,9 @@ class Day(object):
         # because you chose the colour, and this row is DEALT, so leaving the
         # colour unknown until it arrives is what makes spreading exhaustion
         # across colours the live decision.
-        g.recover_color(nap.DOT_COLOR[row[0].dot])
+        self._special(row)
+        if _d("NAPM_SLOT_REFILL"):
+            self._rec(_d("NAPM_SLOT_REFILL"))
 
         # 3. Prepare knowledge, in full, for the whole row - or forfeit.
         gave = self.forfeits
@@ -400,6 +472,8 @@ class Day(object):
         for phase in range(1, _d("NAPM_PHASES") + 1):
             if not live:
                 break
+            if phase > 1 and _d("NAPM_SPECIAL_WHEN") == "phase":
+                self._special(live)
             self._phase(live)
             for p in [q for q in live if q.done]:
                 self._release(p)
@@ -563,11 +637,62 @@ class Day(object):
         return (sum(EV[c] for c in g.available)
                 + _d("NAPM_PHASES") * g.rec * mean)
 
+    def _rec(self, n):
+        """REC, with the colour choice the book grants actually exercised.
+
+        nap.recover() pops the END of the exhausted pile, which is append
+        order and not a choice. Under "best" the strongest exhausted dice
+        come back first, which is what a player reading their own row does.
+        """
+        g = self.g
+        floor = _d("NAPM_REC_FLOOR")
+        if floor:
+            n = max(n, floor - len(g.available))
+        if n <= 0:
+            return
+        pick = _d("NAPM_REC_PICK")
+        if pick == "any":
+            g.recover(n)
+            return
+        back = sorted(g.exhausted, key=lambda c: EV[c],
+                      reverse=(pick == "best"))[:n]
+        for c in back:
+            g.exhausted.remove(c)
+            g.available.append(c)
+
+    def _special(self, row):
+        """Special Recovery: every exhausted die of one colour."""
+        if _d("NAPM_SPECIAL_COLOR") == "best" and self.g.exhausted:
+            # ONLY A COLOUR A DOT CAN SHOW, derived from the deck rather
+            # than typed: the twelve print three each of Purple, Blue, Green
+            # and Yellow and NONE for Red, because there is one red die to
+            # recover. Letting this pick red also walks straight into
+            # nap.recover_color's Savant branch, which indexes NEIGHBOURS -
+            # a dict with no red key - and takes the whole arm down with a
+            # KeyError. An alternative rule has to stay inside the printed
+            # vocabulary even when it is only a sweep arm.
+            dots = set(nap.DOT_COLOR.values())
+            counts = collections.Counter(c for c in self.g.exhausted
+                                         if c in dots)
+            if not counts:
+                return
+            # the colour worth most in successes, not merely the commonest
+            colour = max(counts, key=lambda c: counts[c] * EV[c])
+        else:
+            live = [p for p in row if not p.done]
+            colour = nap.DOT_COLOR[(live or row)[0].dot]
+        self.g.recover_color(colour)
+
     # -- the rolling ------------------------------------------------------
 
     def _phase(self, live):
         """One strategy roll: up to STR commitments, then sweep and REC."""
         g = self.g
+        # (colour, value, paper) a commitment at a time. A DIE IS A COLOUR
+        # STRING AND NOT AN OBJECT, and Python interns those, so id() is
+        # shared by every die of a colour - the first version of the sweep
+        # readings below matched on it and spared dice at random. Carry the
+        # paper and the value with the colour instead.
         spent = []
         for _ in range(g.str_):
             p = self._pick(live)
@@ -584,7 +709,7 @@ class Day(object):
             p.used += used
             p.values += values
             p.waived |= set(waived)
-            spent += used
+            spent += list(zip(used, values, [p] * len(used)))
             if p.need() == 0 and p.met():
                 p.done = True
             if all(q.done for q in live):
@@ -593,8 +718,27 @@ class Day(object):
         # perform REC." Dice committed as KNOWLEDGE are not touched - they
         # are on their cards, not in `spent`, which is what the carve-out
         # means and the reason the sweep can be written this bluntly.
-        g.exhausted += spent
-        g.recover(g.rec)
+        mode = _d("NAPM_SWEEP")
+        if mode == "missed":
+            spare = lambda c, v, q: bool(v)
+        elif mode == "unfinished":
+            spare = lambda c, v, q: q.done
+        else:
+            spare = lambda c, v, q: False
+        # A DIE THE SWEEP SPARES GOES BACK TO `available`, NOT NOWHERE. The
+        # commitment already took it out of the pool, so leaving it off both
+        # piles DELETES it - and the first version of these readings did
+        # exactly that, which is why a strictly NARROWER sweep read 0.0%
+        # against the printed sweep's 66.7%. A dial that can only be
+        # generous and measures as ruinous is a bug report and not a
+        # finding; AGENTS.md says so under "a monotone dial is a bug
+        # report", and the invariant was cheap enough to check by hand.
+        for c, v, q in spent:
+            if spare(c, v, q):
+                g.available.append(c)
+            else:
+                g.exhausted.append(c)
+        self._rec(g.rec)
         self.strategy_rolls += 1
 
     def _pick(self, live):
@@ -992,6 +1136,163 @@ def _row(label, games, targets=None, **kw):
     return got
 
 
+def _rowoff(label, games, targets=None, rec_start=None, **kw):
+    """As _row, but printing the FOUR OFFSETS and not just their mean.
+
+    A recovery arm needs them. |off| 3.48 can be four rungs a little out or
+    two spot on and two badly out, and the REC sweep turns out to be the
+    second - so the mean would have hidden the only thing wrong with the
+    arm that lands.
+    """
+    configure(**kw)
+    saved = (dict(FORMAT_SUCCESSES), nap.REC_START)
+    if targets:
+        FORMAT_SUCCESSES.update(targets)
+    if rec_start is not None:
+        nap.REC_START = rec_start
+    st = fresh()
+    got = [cell(l, games, 20, "none", st) for l in ORDER]
+    offs = peg.off(got)
+    per = float(max(1, st["reached"]))
+    print("  %-30s %6.1f%% %6.1f%% %6.1f%% %6.1f%%   %+5.1f %+5.1f %+5.1f "
+          "%+5.1f  %5.2f  %.2f"
+          % ((label,) + tuple(got) + tuple(offs)
+             + (sum(abs(o) for o in offs) / len(offs),
+                st["cleared"] / per)))
+    sys.stdout.flush()
+    FORMAT_SUCCESSES.clear()
+    FORMAT_SUCCESSES.update(saved[0])
+    nap.REC_START = saved[1]
+    configure()
+    return got
+
+
+def _offhead():
+    print("  %-30s %7s %7s %7s %7s   %5s %5s %5s %5s  %6s  %s"
+          % ("", "Easy", "Std", "Hard", "Nobul",
+             "E", "S", "H", "N", "|off|", "clear"))
+
+
+def arm_recovery(games):
+    """RECOVERY, every axis it has. The one lever the budget arm left alive.
+
+    READ THE PER-RUNG OFFSETS AND NOT THE MEAN. The arm that lands on |off|
+    does it with two rungs spot on and the two ENDS out, which is a shape
+    problem a mean cannot show.
+
+    AND READ THE ZEROS AT A LIVE SETTING. Every shape dial is measured at a
+    recovery where games are actually won as well as at the printed one: a
+    dial that reads 0.0% in a game nobody wins has not been measured, it has
+    been asked a question with no answer - AGENTS.md's "a zero means it did
+    not act here, never that it cannot".
+    """
+    print("  recovery, every axis. %d games a rung." % games)
+    print()
+    print("  THE LEVEL, on the carrier that feeds BOTH phases")
+    print("  (nap.REC_START, printed on all six Apprentice cards)")
+    _offhead()
+    _rowoff("printed - REC 3", games)
+    for r in (7, 8, 9, 10, 11):
+        _rowoff("REC %d" % r, games, rec_start=r)
+    print()
+    print("  THE LEVEL, on a FINALE-ONLY rule (the apprenticeship untouched)")
+    _offhead()
+    for r in (8, 10, 12, 14, 16):
+        _rowoff("the day alone recovers %d" % r, games, NAPM_REC=r)
+    print()
+    print("  THE SHAPE, at the printed REC 3 and again at a live REC 9")
+    _offhead()
+    for rs, tag in ((None, "REC 3"), (9, "REC 9")):
+        for pick in ("best", "worst"):
+            _rowoff("%s, REC picks %s" % (tag, pick), games,
+                    rec_start=rs, NAPM_REC_PICK=pick)
+        _rowoff("%s, Special every phase" % tag, games, rec_start=rs,
+                NAPM_SPECIAL_WHEN="phase")
+        _rowoff("%s, Special picks the colour" % tag, games, rec_start=rs,
+                NAPM_SPECIAL_COLOR="best")
+        for n in (3, 6):
+            _rowoff("%s, +%d at the top of a period" % (tag, n), games,
+                    rec_start=rs, NAPM_SLOT_REFILL=n)
+    print()
+    print("  WHAT THE SWEEP TAKES, which sets recovery's workload.")
+    print("  A NARROWER SWEEP CAN NEVER READ WORSE than `all`, and that")
+    print("  invariant is printed rather than assumed: it is what caught a")
+    print("  leak that deleted every die the sweep spared.")
+    _offhead()
+    for rs, tag in ((None, "REC 3"), (9, "REC 9")):
+        _rowoff("%s, sweep all (printed)" % tag, games, rec_start=rs)
+        _rowoff("%s, sweep only the misses" % tag, games, rec_start=rs,
+                NAPM_SWEEP="missed")
+        _rowoff("%s, sweep only unfinished" % tag, games, rec_start=rs,
+                NAPM_SWEEP="unfinished")
+    print()
+    print("  AND THE SAME CHOICE IN THE SHIPPED FINAL EXAM, which is where")
+    print("  it stops being about this ending. nap.recover() pops the END of")
+    print("  the exhausted pile - append order - and rules/nap.html grants")
+    print("  the player 'your choice of colors'. So NAP's published ladder")
+    print("  is a figure about a player who does not take that choice.")
+    print("  %-30s %7s %7s %7s %7s  %6s"
+          % ("the SHIPPED exam, recovery...", "Easy", "Std", "Hard", "Nobul",
+             "|off|"))
+    _real_rec = nap.Game.recover
+
+    def _choosing(self, n, distinct=0):
+        if distinct:                      # excess-Credit recovery is already
+            return _real_rec(self, n, distinct)   # a no-repeat rule
+        for c in sorted(self.exhausted, key=lambda c: EV[c],
+                        reverse=True)[:n]:
+            self.exhausted.remove(c)
+            self.available.append(c)
+
+    for label, fn in (("as nap.py has it", _real_rec),
+                      ("a player who chooses", _choosing)):
+        nap.Game.recover = fn
+        try:
+            got = []
+            for l in ORDER:
+                o = (nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK)
+                nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK = nap.LEVELS[l]
+                each = max(1, games // len(APPS))
+                got.append(100.0 * sum(nap.run(a, "-1", each, 20)
+                                       for a in APPS) / len(APPS))
+                nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK = o
+        finally:
+            nap.Game.recover = _real_rec
+        offs = peg.off(got)
+        print("  %-30s %6.1f%% %6.1f%% %6.1f%% %6.1f%%  %5.2f"
+              % (label, got[0], got[1], got[2], got[3],
+                 sum(abs(o) for o in offs) / len(offs)))
+        sys.stdout.flush()
+    print()
+    print("  WHAT THE GLOBAL CARRIER COSTS. REC is printed on the Apprentice")
+    print("  cards, so raising it re-ladders the APPRENTICESHIP - the phase")
+    print("  every published NAP figure's construction was measured through.")
+    print("  %-30s %7s %7s %7s %7s  %6s"
+          % ("the SHIPPED Final Exam at...", "Easy", "Std", "Hard", "Nobul",
+             "|off|"))
+    import nap as _n
+    for r in (3, 7, 8, 9, 10, 11):
+        old = _n.REC_START
+        _n.REC_START = r
+        try:
+            got = []
+            for l in ORDER:
+                o = (_n.CREDITS_TO_LEAVE, _n.SETBACKS_IN_DECK)
+                _n.CREDITS_TO_LEAVE, _n.SETBACKS_IN_DECK = _n.LEVELS[l]
+                each = max(1, games // len(APPS))
+                got.append(100.0 * sum(_n.run(a, "-1", each, 20)
+                                       for a in APPS) / len(APPS))
+                _n.CREDITS_TO_LEAVE, _n.SETBACKS_IN_DECK = o
+        finally:
+            _n.REC_START = old
+        offs = peg.off(got)
+        print("  %-30s %6.1f%% %6.1f%% %6.1f%% %6.1f%%  %5.2f"
+              % ("REC %d%s" % (r, "  (printed)" if r == 3 else ""),
+                 got[0], got[1], got[2], got[3],
+                 sum(abs(o) for o in offs) / len(offs)))
+        sys.stdout.flush()
+
+
 def _head():
     print("  %-40s %7s %7s %7s %7s  %6s  %s"
           % ("", "Easy", "Std", "Hard", "Nobul", "|off|", "clear unfin"))
@@ -1102,8 +1403,10 @@ def main():
         arm_budget(games or 600)
     elif what == "fix":
         arm_fix(games or 600)
+    elif what == "recovery":
+        arm_recovery(games or 1200)
     else:
-        print("arms: check peg shape policy budget fix dials")
+        print("arms: check peg shape policy budget recovery fix dials")
         return 2
     print()
     print("  %.0fs" % (time.time() - started))
