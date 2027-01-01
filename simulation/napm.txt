@@ -580,13 +580,19 @@ TWO OF THOSE GUARDS CAUGHT ME WRITING THEM.
   running the other way: there an arm that named nothing inherited the last
   arm's dials, here an arm that named something had it taken away.
 
-ONE THING THIS DID NOT TOUCH, and it is a real loose end.  An ad-hoc probe of
-nap.py reads Nobulous Tier III at 24.04% against a solo 21.79%, which is a tier
-ABOVE its own solo cell - while napgrid.txt records 21.1% / 21.3% and nap.py's
-own comment says "20.6 against a solo 21.8".  It is PRE-EXISTING: HEAD and the
-working copy agree to the decimal, so nothing here caused it, and
-DEVIOUS_IGNORE_SETBACK does not explain it (24.04 against 24.12, inert).  The
-probe is not the harness that produced that table, so the likeliest answer is
-that it differs from the recording harness in some step - but until somebody
-runs the harness of record, the 0.2-point margin this file leans on is a figure
-nobody has reproduced.
+THAT LOOSE END IS CLOSED, 2027-01-01, AND THE PROBE WAS THE WRONG THING.  It
+read Nobulous Tier III at 24.04% against a solo 21.79% - a tier ABOVE its own
+solo cell - against napgrid.txt's 21.1% / 21.3%.  napgrid.cell() is THE MEAN OF
+THE SIX APPRENTICES and the probe was PRODIGY ALONE at 2400 games, where the
+band is 4.33 points.  Re-run through napgrid's own cell(), the Nobulous row
+reads 21.3 / 20.8 / 14.8 / 21.1 - all four cells to the decimal.  A PROBE THAT
+MEASURES ONE APPRENTICE HAS NOT MEASURED A CELL.
+  AND THE MARGIN IS WIDER THAN RECORDED, not narrower.  At 20,004 games an
+Apprentice on two independent seeds - 120,024 a cell, band 1.50 - the mean
+reads -0.5 and -0.6 against the grid's -0.2, and NOT ONE of the six stands
+above its own solo cell outside the band.  Prodigy's own +1.6 at the grid's
+sample becomes -0.3 and -0.8.  napgrid.txt carries both tables.
+  WHAT WAS ACTUALLY STALE WAS nap.py's COMMENT.  "20.6 against a solo 21.8"
+is the FINF-era row of 2026-11-30, still in napgrid.txt marked "FINF Reduce
+1"; FINF left the game on 2026-12-10 and the comment went on quoting it in the
+present tense for three weeks.  Corrected the same day.

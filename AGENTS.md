@@ -768,14 +768,34 @@ arm's dials, here an arm that named something had it taken away.
 defect since fixed, so the quotes are accurate AS HISTORY. Rewriting a dated
 record to match today's card falsifies the record; the place for the new text
 is the current section.
-  AND ONE LOOSE END IS OPEN AND IS NOT FROM THIS CHANGE. An ad-hoc probe reads
-NAP Nobulous Tier III at 24.04% against a solo 21.79% - a tier ABOVE its own
-solo cell - where `napgrid.txt` records 21.1% / 21.3% and `nap.py`'s comment
-says 20.6 against 21.8. HEAD and the working copy agree to the decimal, so
-nothing here caused it, and `DEVIOUS_IGNORE_SETBACK` does not explain it (24.04
-against 24.12, inert). The probe is not the harness that produced that table.
-UNTIL SOMEBODY RUNS THE HARNESS OF RECORD, THE 0.2-POINT MARGIN THIS PROJECT
-LEANS ON IS A FIGURE NOBODY HAS REPRODUCED.
+  AND THAT LOOSE END IS CLOSED, 2027-01-01 - THE GRID REPRODUCES AND THE
+COMMENT DOES NOT. An ad-hoc probe had read NAP Nobulous Tier III at 24.04%
+against a solo 21.79%, a tier ABOVE its own solo cell, where `napgrid.txt`
+records 21.1% / 21.3%. `napgrid.cell()` IS THE MEAN OF THE SIX APPRENTICES and
+the probe was PRODIGY ALONE at 2400 games, where `peg.noise_band` is 4.33
+points. Re-run through that cell() - imported, not transcribed - the Nobulous
+row reads 21.3 / 20.8 / 14.8 / 21.1, all four cells to the decimal. A PROBE
+THAT MEASURES ONE APPRENTICE HAS NOT MEASURED A CELL.
+  AND THE MARGIN IS WIDER THAN RECORDED. At 20,004 games an Apprentice on two
+independent seeds - 120,024 a cell, band 1.50 - the mean reads -0.5 and -0.6
+against the grid's -0.2, and NOT ONE of the six stands above its own solo cell
+outside the band; Prodigy's own +1.6 at the grid's sample becomes -0.3 and
+-0.8. Opportunist and Lab Rat sit fractionally above at BOTH seeds, inside the
+band both times, which is the consistent small tilt a printed table can see and
+no per-cell assertion can.
+  WHAT WAS STALE WAS `simulation/nap.py`'s OWN COMMENT, which said "20.6
+against a solo 21.8, so it clears its own solo cell by 1.2 points" - the
+FINF-era row of 2026-11-30, still in `napgrid.txt` marked "FINF Reduce 1".
+FINF left the game on 2026-12-10 and the comment quoted a pre-FINF pair as the
+live margin, in the present tense, in the module the grid is measured from. A
+FIGURE IN A COMMENT HAS NO DATE ON IT: a re-measure that moves a published row
+has to go and find the prose that quotes it.
+  AND NOTHING GUARDS THE PER-APPRENTICE AXIS UNDER A TIER. `napm.tier_inversions`
+reads the same six-Apprentice mean and `napgrid.py`'s per-Apprentice band check
+runs at STANDARD with NO TIER, so an Apprentice that really did invert would
+pass every check in the tree - `aostech.py`'s situation in NAP, and the reason
+that file exists. The axis is clean at a sample that could see it; nothing is
+placed.
 
 AND THE BOOK WAS STILL NAMING THE OLD BUTTON - "Press Start the Attrition
 Finale" - an hour after that label stopped existing. `_book_check` is

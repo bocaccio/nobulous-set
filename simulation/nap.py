@@ -1246,10 +1246,22 @@ CREDITS_TO_LEAVE = 4      # Easy 3, Standard 4, Hard 5, Nobulous 7
 # for exactly this reason.
 #
 # WHAT IS THIN IS THE SHAPE MARGIN AT NOBULOUS, and it is the only thin
-# thing left. Tier III there is 20.6 against a solo 21.8, so it clears its
-# own solo cell by 1.2 points - the narrowest margin on the NAP board, and
-# a tier standing ABOVE its solo cell is the one shape a tier may never
-# have. 6/6 would have left 2.4 points of margin at a cost of +0.8 rather
+# thing left. Tier III there is 21.0 against a solo 21.5, so it clears its
+# own solo cell by about half a point - the narrowest margin on the NAP
+# board, and a tier standing ABOVE its solo cell is the one shape a tier may
+# never have.
+#   THIS COMMENT SAID 20.6 AGAINST 21.8 UNTIL 2027-01-01, and that pair is
+# the FINF-era row of 2026-11-30 - still in napgrid.txt, marked "FINF Reduce
+# 1". FINF left the game on 2026-12-10, the published row moved to 21.3 /
+# 20.8 / 14.8 / 21.1, and this sentence went on quoting the old pair in the
+# PRESENT TENSE for three weeks, in the module that row is measured from.
+# The figures above are 20,004 games an Apprentice on two independent seeds
+# (120,024 a cell, peg.noise_band 1.50), which read -0.5 and -0.6; the
+# grid's own 3334 an Apprentice cannot resolve better than 3.67. A FIGURE IN
+# A COMMENT HAS NO DATE ON IT, so a re-measure that moves a published row
+# has to go and find the prose that quotes it. 6/6's "2.4 points of margin"
+# below is from the same stale row.
+#   6/6 would have left 2.4 points of margin at a cost of +0.8 rather
 # than +0.6; it was not chosen, and it would have spent the sixth Setback
 # card. The other three margins are 12.9 / 9.1 / 5.2, and Easy's is the
 # widest on the board - another way of saying the same thing about 2/2,
