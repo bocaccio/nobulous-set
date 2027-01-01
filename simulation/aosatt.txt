@@ -736,3 +736,111 @@ and a FIN column that moves is either the player reallocating or a bug".
 That was a claim about a hole in the model wearing the clothes of a claim
 about the cards.  It now says tier III and tier III alone is expected to lift
 FIN, which is a prediction that can fail.
+
+
+TIER III ON THE ASSEMBLIES, ANSWERED - 2027-01-01
+=================================================
+
+THE PROPOSAL.  The tiers do not stack (AGENTS.md, 2026-12-31): AoS reads I /
+II / III within 2 points at Easy, Standard and Hard over a dial that is
+cumulative by definition, because all three modules tax construction only.
+The proposal was to re-cut them by WHAT THEY TOUCH rather than by WHEN they
+act - Tier I the Programs, Tier II the missions, Tier III the Assemblies -
+and the Assembly arm was the strongest of the three, because since the cards
+went single-sided on 2026-12-27 an Assembly is THE ONLY OBJECT THAT SITS IN
+BOTH PHASES, and because the game already prints one Tier III Assembly swap.
+
+IT IS ANSWERED BY ONE ROW, AND THE ANSWER IS NO.  `aosatt.py assembly 200`,
+1200 games a cell, one stream per game so REACH is identical down each block
+and is the control.  Blanking EVERY Assembly's finale effect - which is the
+CEILING of any swap, since a replacement whose effect is merely worse costs
+less - reads:
+
+  tier III     win (none -> all blanked)      FIN        dFIN
+  Easy          62.9% -> 62.9%          99.2 -> 99.2     +0.0
+  Standard      41.3% -> 40.2%          98.0 -> 95.3     -2.8
+  Hard          26.6% -> 22.2%          86.4 -> 72.1    -14.4
+  Nobulous       7.9% ->  1.6%          43.6 ->  8.7    -34.9
+
+  no tier
+  Easy          71.1% -> 70.6%          98.7 -> 98.0     -0.7
+  Standard      54.5% -> 52.6%          98.2 -> 94.7     -3.5
+  Hard          41.4% -> 30.8%          88.0 -> 65.5    -22.5
+  Nobulous      15.5% ->  2.3%          55.9 ->  8.4    -47.4
+
+AT EASY IT IS EXACTLY NOTHING.  62.9% against 62.9%, and at Standard 1.1
+points of win rate against a 6.1-point noise band.  So a Tier III built on
+Assembly swaps adds nothing at the two rungs where Tier II and Tier III
+currently add nothing - which is the complaint it was proposed to fix.
+
+AND IT GENERALISES PAST THIS PROPOSAL.  The channel's ceiling at each rung is
+bounded by what the finale has left to lose: FIN is 99.2 / 98.0 / 86.4 / 43.6%
+at tier III, so there are 0.8 / 2.0 / 13.6 / 56.4 points of finale there at
+all, and the measured ALL row is a fraction of each.  NO FINALE-SIDE TIER CAN
+LADDER THIS GAME.  Same root as `stdfin` (the finale's own dials are exhausted
+at Standard, and the two that could move it are unplaceable) and as `phases`
+(99.2 / 97.4 / 87.1 / 55.6 - the attrition finale only grows teeth at the
+bottom two rungs).  This is not an argument about Assemblies.
+
+SO THE ASSEMBLIES ARE THE RIGHT OBJECT AND THE FINALE EFFECT IS THE WRONG
+HALF OF THEM.  The other half is the Build front, and construction is 11 to 17
+points TOO HARD at every rung (REACH 73 / 57 / 43 / 28 against a wanted 84 /
+69 / 60 / 42), so it cannot be made harder either.  That is the vice, and it
+is the same vice the whole game has: one phase with no room to take anything
+away and one with no room to add anything.
+
+THE PRICE LIST, which stands whatever is done with it (dFIN, 1200 games a cell,
+the card's finale effect blanked and its Build front left alone):
+
+  card                 Easy   Std    Hard   Nobul      tier III: Hard  Nobul
+  Sensor Array         +0.0   +0.0   -5.5  -15.6            (displaced)
+  Load Frame           +0.0   +0.0   -3.2  -12.3             -4.9  -19.3
+  Power Regulator      -0.2   -0.9   -3.4   -8.4             -1.9   -3.7
+  Drive Train          +0.0   -0.2   -3.4   -8.1             -4.6  -10.1
+  Control Array        -0.2   -0.3   -1.8   -3.6             -1.9   -3.7
+  Articulated Arm      +0.0   -0.2   -0.9   -2.4             -2.4   -0.9
+  Traction Module      -0.1   -0.9   -0.7   -0.9             +0.0   -1.4
+  Balance Gyro         +0.0   -0.3   -0.4   -0.3             -0.3   +0.0
+  Covert Sensor Array        (not in the game)               -1.6   -2.3
+
+THE COVERT SENSOR ARRAY IS MEASURED AT LAST, and it sharpens the finding of
+2026-12-31 rather than repeating it.  "Erase the Audit Trail" is worth -0.1 /
+-0.4 / -1.6 / -2.3 - the third cheapest effect in the game - against Early
+Warning's -15.6 at Nobulous.  So the card does not trade row control for a
+weaker kind of value; it trades a 15.6-point effect for a 2.3-point one.  The
+effect was chosen on thematic grounds ("the one effect of the nine that undoes
+a permanent loss") and nothing had measured it.  NOTHING IS PLACED - this is a
+printed card and a ruling - but a re-cut now has a list to cut against.
+
+AND THE ROW-CONTROL EFFECTS ARE SUBSTITUTES, which is a second finding and the
+one that matters most to any future swap.  With the Sensor Array displaced at
+tier III, the LOAD FRAME becomes the dearest card in the game: -19.3 at
+Nobulous, up from -12.3 at no tier.  Taking one row-control effect away makes
+the other more load-bearing.  And they SUB-ADD: ALL NINE at Nobulous tier III
+is -34.9 against a sum of individual dFINs of -41.4.  So a Tier III that
+replaced several of them would compound rather than add, and a design cut from
+the single-card column would over-charge itself.
+
+WHAT IT WOULD HAVE COST TO BUILD, found in the guards rather than guessed:
+every additional Tier III Assembly is another allowed look-alike pair in
+check_app_sync.py, which today pins `_dups == [("Covert Sensor Array",
+"Sensor Array")]` and says "any OTHER collision is a duplicate option,
+whatever it is called"; and another `dropCard(asm, 'Assembly N')` by INDEX in
+tts/lua.lua, with the index invariant asserted per card.  Both generalise
+cleanly from the Covert card - a replacement is a forgery of the card it
+displaces and the two are never in one offer - so the design IS coherent.  It
+is simply coherent and worth nothing at half the ladder.
+
+
+WHAT THIS SECTION DOES NOT SAY
+
+It does not say the tiers should stay as they are.  It says the Assembly arm
+of the proposal is answered and the other two are not: Tier I on the Programs
+reaches the finale already, through the Overheat ring, and that channel is
+the Program payment (3 Regulated, 2 Overheated) rather than an effect.
+
+It does not place a re-cut of the Covert card.  It prices one.
+
+It does not measure a swap, only the ceiling of one.  A replacement whose
+effect is merely worse costs strictly less than its row above, which is why
+the ceiling is the only number needed to answer a proposal in the negative.

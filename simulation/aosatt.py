@@ -235,12 +235,28 @@ ATT_REC = None            # None = whatever construction left; a number override
 ATT_ROOT = "spend"
 ATT_ROOTS = ("spend", "last", "none")
 
+# WHAT AN ASSEMBLY BECOMES AT THE FINALE, per card. {name: effect key or
+# None} overriding EFFECTS for one game, which is the shape a TIER III
+# ASSEMBLY SWAP has: the Build front is untouched - construction is 11 to 17
+# points too hard at every rung, so a swap that moved a Build slot would move
+# the wrong phase - and only the finale stage the card becomes differs. That
+# is generator/aos.py's own description of the Covert Sensor Array, the one
+# swap the game already prints.
+#
+# ONE DIAL FOR BOTH JOBS. None blanks the effect, which is the CEILING of a
+# swap and prices the card's whole contribution; a key substitutes another of
+# the nine, which is a swap proper. EFFECTS itself is untouched, so the
+# distinctness that check() asserts still holds and a swap is free to collide
+# at run time - a collision is exactly what the Covert Sensor Array's first
+# attrition version was, and what this dial is for measuring.
+ATT_EFFECT_SWAP = {}
+
 _DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=3,
                  ATT_SURVIVE_WANT=1, ATT_GRIND_HP=0,
                  ATT_PROGRAM="cheapest", ATT_EFFECTS=True, ATT_CLAUSES=True,
                  ATT_POLICY="read", ATT_THREAT_FLOOR=1,
                  ATT_THREAT_WHEN="last", ATT_RATCHET_FLOOR=1,
-                 ATT_POOL=None, ATT_ROOT="spend",
+                 ATT_POOL=None, ATT_ROOT="spend", ATT_EFFECT_SWAP={},
                  ATT_REC=None, ATT_MISSIONS=dict(ATT_MISSIONS),
                  ATT_APPROACH=dict(ATT_APPROACH), ATT_FLIP_COST=4,
                  ATT_PAYLOAD=3, ATT_PROG_REG=3, ATT_PROG_OVER=2,
@@ -342,8 +358,12 @@ class Finale(object):
                 self.fuel.append({"asm": ix, "pid": pid,
                                   "over": bool(game.slots_over[ix][k])})
         self.removed = []
-        self.effects = {ix: EFFECTS.get(aos.ALL_ASSEMBLIES[ix][0])
-                        for ix in self.adv}
+        swap = _d("ATT_EFFECT_SWAP")
+        self.effects = {}
+        for ix in self.adv:
+            name = aos.ALL_ASSEMBLIES[ix][0]
+            self.effects[ix] = (swap[name] if name in swap
+                                else EFFECTS.get(name))
         self.used = set()
         self.extra_programs = 0
         # ---- the row: True is Approaching, False is Imminent.
@@ -1455,6 +1475,120 @@ def by_carry(games=400):
     print("clause is worth to a finale that reaches it.")
 
 
+def by_assembly(games=200):
+    """WHAT EACH ASSEMBLY EFFECT IS WORTH, one blanked at a time.
+
+    THE PRICE LIST A TIER III ASSEMBLY SWAP NEEDS, and the reason to build it
+    before designing a card. "Tier III replaces the Assemblies" is a proposal
+    about the only object that sits in BOTH phases since the cards went
+    single-sided, and the only measurement anyone had for it was the Covert
+    Sensor Array's accidental one: swap row control for Program recovery and
+    Nobulous FIN moves 22 points. One data point says the channel is live; it
+    does not say what a swap costs, and a design cannot be cut from it.
+
+    BLANKING IS THE CEILING AND NOT THE DESIGN. A replacement Assembly whose
+    finale effect is merely WORSE costs less than this; one whose effect is
+    dead costs exactly this. So read each row as the budget a swap of that
+    card has to spend inside, and ALL NINE as the budget the whole channel
+    has.
+
+    BOTH TIERS, BECAUSE THE PALETTE IS NOT THE SAME - AND IT IS A SWAP, SO
+    EACH TIER IS MISSING A DIFFERENT CARD. At no tier the Covert Sensor
+    Array is not in the game; at tier III the standard Sensor Array is the
+    card it displaces, so THAT one is not. Blanking a card nobody holds
+    reads +0.0 for a structural reason and not a measured one, and this arm
+    printed ONE SUCH ZERO IN EACH BLOCK before it was fixed: the first
+    version beside eight real zeros at no tier, and the second beside nine
+    at tier III. The same lesson about reading a zero, twice, in one
+    harness, in opposite directions - which is what a swap does to a palette
+    and is the reason `pool()` below derives the list from aos.py's own
+    offer rule rather than naming cards.
+
+    THE `ALL` ROW WAS RIGHT THROUGHOUT, because blanking a card nobody holds
+    changes nothing, so only the per-card row was misleading. That is the
+    uncomfortable part: a structural zero does not corrupt a total, so
+    nothing downstream goes wrong and nothing goes red.
+
+    ONE STREAM PER GAME, so REACH is identical down each block BY
+    CONSTRUCTION - these are finale dials and a moving REACH would be stream
+    divergence, which is what the first `carry` arm measured by accident.
+    """
+    print("WHAT EACH ASSEMBLY EFFECT IS WORTH. Each row blanks ONE card's")
+    print("finale effect and leaves its Build front alone, which is the")
+    print("CEILING of a Tier III swap: a replacement whose effect is merely")
+    print("worse costs less. %d games a technician, %d a cell."
+          % (games, games * len(aos.TECHS)))
+    print("REACH is the control and must not move.")
+    print()
+    covert = aos.ALL_ASSEMBLIES[len(aos.ASSEMBLIES)][0]
+
+    def pool(tier):
+        """The Assemblies this tier can actually offer, from aos.py's rule.
+
+        DERIVED AND NOT NAMED, because the swap moves in both directions: a
+        list written out by hand would have to be edited in two places the
+        day a second card is displaced, and the failure mode is a printed
+        zero that no check can see.
+        """
+        base = [n for n, _s, _b, _e in aos.ALL_ASSEMBLIES]
+        if tier == "III":
+            return [n for n in base if n != "Sensor Array"]
+        return [n for n in base if n != covert]
+
+    for tier in ("none", "III"):
+        here = pool(tier)
+        gone = [n for n, _s, _b, _e in aos.ALL_ASSEMBLIES if n not in here]
+        print("=== tier %s ===" % tier)
+        print("    not in this tier's offer, so not blankable: %s"
+              % ", ".join(gone))
+        for rung in RUNGS:
+            comp = aos.LEVELS[rung]
+
+            def cell(swap):
+                configure(ATT_EFFECT_SWAP=swap)
+                wins = n = fin = 0
+                st = collections.Counter()
+                for ti, t in enumerate(aos.TECHS):
+                    for k in range(games):
+                        g = Game(rung,
+                                 random.Random(SEED * 1000 + ti * 100000 + k),
+                                 tier, composition=comp, tech=t)
+                        if g.play():
+                            wins += 1
+                        n += 1
+                        s_ = getattr(g, "_att_stat", None)
+                        if s_ is not None:
+                            fin += 1
+                            st.update(s_)
+                per = float(max(1, fin))
+                return (100.0 * wins / n, 100.0 * fin / n,
+                        100.0 * st["won"] / per, st["effects"] / per)
+
+            print("  %s" % rung)
+            print("    %-22s %7s %7s %7s  %5s  %s"
+                  % ("blanked", "win", "REACH", "FIN", "fx", "dFIN"))
+            base = cell({})
+            print("    %-22s %6.1f%% %6.1f%% %6.1f%%  %5.2f"
+                  % (("none",) + base))
+            rows = []
+            for nm in here:
+                got = cell({nm: None})
+                rows.append((got[2] - base[2], nm, got))
+            for d, nm, got in sorted(rows):
+                print("    %-22s %6.1f%% %6.1f%% %6.1f%%  %5.2f  %+5.1f"
+                      % ((nm,) + got + (d,)))
+            allout = cell(dict((nm, None) for nm in here))
+            print("    %-22s %6.1f%% %6.1f%% %6.1f%%  %5.2f  %+5.1f"
+                  % (("ALL %d" % len(here),) + allout
+                     + (allout[2] - base[2],)))
+            print()
+            sys.stdout.flush()
+    configure()
+    print("Rows are sorted dearest first. THE ALL ROW IS THE ANSWER TO THE")
+    print("PROPOSAL: it is the most any swap of every card could ever take")
+    print("away, and at Easy and Standard it is a point or three.")
+
+
 def reached_finale(g):
     """True if this game got past construction, under any FINALE_MODE."""
     return hasattr(g, "_finale_cat")
@@ -1904,6 +2038,52 @@ def check():
     # by_tiers'. That the guard rejects a bent table, and that a tier is not
     # INERT in this model - a guard over a dial that cannot act is a guard
     # over nothing, and this file passed "none" as a literal until today.
+    # 10. THE SWAP DIAL IS INERT BY DEFAULT AND LIVE WHEN SET. A sweep dial
+    # with no assertion is how aosrow.py's baseline silently inherited the
+    # previous arm's row size - the tell was a baseline line and an arm line
+    # agreeing to the decimal - so the default has to be provably nothing.
+    # AND IT MUST BE MEASURED WHERE THE CARD EXISTS: the Covert Sensor Array
+    # is offered only at tier III, so a no-tier arm blanking it reads +0.0
+    # for a structural reason, which by_assembly's own first version printed
+    # in a table beside eight real zeros.
+    def _fin(tier, swap, rung="Hard", seeds=120):
+        configure(ATT_EFFECT_SWAP=swap)
+        won = fin = 0
+        for k in range(seeds):
+            g = Game(rung, random.Random(8800 + k), tier,
+                     composition=aos.LEVELS[rung], tech="architect")
+            g.play()
+            st = getattr(g, "_att_stat", None)
+            if st is not None:
+                fin += 1
+                won += st["won"]
+        return won, fin
+
+    a = _fin("none", {})
+    b = _fin("none", dict((n, EFFECTS[n]) for n in EFFECTS))
+    configure()
+    if a != b:
+        bad.append("ATT_EFFECT_SWAP is not inert when it names each card's "
+                   "own effect: %r against %r" % (a, b))
+    c = _fin("none", {"Sensor Array": None})
+    configure()
+    if c[1] != a[1]:
+        bad.append("ATT_EFFECT_SWAP moved construction: %d finales against %d"
+                   % (c[1], a[1]))
+    if c[0] >= a[0]:
+        bad.append("blanking the dearest effect cost nothing: %d wins "
+                   "against %d" % (c[0], a[0]))
+    # And the ninth card is reachable ONLY at tier III, which is the claim
+    # that makes by_assembly skip its no-tier row rather than print a zero.
+    name = aos.ALL_ASSEMBLIES[len(aos.ASSEMBLIES)][0]
+    if _fin("none", {name: None}) != a:
+        bad.append("%s acts at no tier, so by_assembly should not skip it"
+                   % name)
+    if _fin("III", {name: None}) == _fin("III", {}):
+        bad.append("%s does nothing at tier III either, so its row there is "
+                   "not a measurement" % name)
+    configure()
+
     bad += prove_tiers()
     comp = aos.LEVELS["Standard"]
     got = {}
@@ -2000,5 +2180,6 @@ if __name__ == "__main__":
           "dials": by_dials, "dead": by_dead, "floor": by_floor,
           "pace": by_pace, "grind": by_grind, "phases": by_phases,
           "stdmix": by_stdmix, "stdfin": by_stdfin,
-          "tiers": by_tiers, "carry": by_carry}[what]
+          "tiers": by_tiers, "carry": by_carry,
+          "assembly": by_assembly}[what]
     fn(**({"games": g} if g else {}))

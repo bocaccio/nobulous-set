@@ -659,6 +659,57 @@ DICE OF ONE NON-RED COLOR"; `nap.final_exam()` implements the first half only
 and the exam day implements exactly what it does, so the second half is
 unmodelled in both and every NAP figure here was measured that way.
 
+AND TIER III ON THE ASSEMBLIES IS ANSWERED, 2027-01-01, AND THE ANSWER IS NO.
+It was the strongest of the three re-cut proposals - by WHAT a tier touches
+rather than by WHEN it acts - because since the cards went single-sided an
+Assembly is THE ONLY OBJECT IN BOTH PHASES and the game already prints one
+Tier III Assembly swap. `aosatt.py assembly` blanks each card's finale effect
+and leaves its Build front alone, which is the CEILING of a swap: a
+replacement whose effect is merely worse costs less. Blanking ALL NINE at
+tier III reads +0.0 / -2.8 / -14.4 / -34.9 of FIN, so at EASY IT IS EXACTLY
+NOTHING - 62.9% against 62.9% - and at Standard 1.1 points of win rate
+against a 6.1-point band. A Tier III built on Assembly swaps adds nothing at
+the two rungs where Tier II and Tier III already add nothing, which is the
+complaint it was proposed to fix.
+  AND IT GENERALISES PAST THE PROPOSAL. The channel's ceiling at each rung is
+bounded by what the finale has left to lose: FIN is 99.2 / 98.0 / 86.4 / 43.6
+at tier III, so NO FINALE-SIDE TIER CAN LADDER THIS GAME. Same root as
+`stdfin` and `phases`, and not an argument about Assemblies. SO THE ASSEMBLIES
+ARE THE RIGHT OBJECT AND THE FINALE EFFECT IS THE WRONG HALF OF THEM - the
+other half is the Build front, and construction is 11 to 17 points TOO HARD at
+every rung, so it cannot be made harder either. One phase with nothing left to
+take away and one with no room to add.
+  AND THE COVERT SENSOR ARRAY IS MEASURED AT LAST, which sharpens 2026-12-31
+rather than repeating it. "Erase the Audit Trail" is worth -0.1 / -0.4 / -1.6
+/ -2.3, the third cheapest effect in the game, against Early Warning's -15.6
+at Nobulous. The card does not trade row control for a weaker kind of value;
+it trades a 15.6-point effect for a 2.3-point one. NOTHING IS PLACED - it is a
+printed card and a ruling - but a re-cut now has a price list to cut against.
+  AND THE ROW-CONTROL EFFECTS ARE SUBSTITUTES. With the Sensor Array
+displaced at tier III the LOAD FRAME becomes the dearest card in the game,
+-19.3 at Nobulous against -12.3 at no tier, and the nine SUB-ADD: -34.9
+together against -41.4 summed. A swap of several row effects compounds rather
+than adds, so a design cut from the single-card column would over-charge
+itself.
+  AND A SWAP MAKES A PALETTE TIER-DEPENDENT IN BOTH DIRECTIONS, which this
+arm got wrong ONCE IN EACH BLOCK before it was fixed. At no tier the Covert
+card is not in the game; at tier III the standard Sensor Array is the card it
+displaces. Blanking a card nobody holds reads +0.0 for a structural reason,
+and the arm printed one such zero beside eight real ones at no tier and
+another beside nine at tier III - the same lesson about reading a zero, twice,
+in one harness, in opposite directions. THE `ALL` ROW WAS RIGHT THROUGHOUT,
+because blanking a card nobody holds changes nothing, so no total was
+corrupted and nothing went red. `pool()` derives the list from `aos.py`'s own
+offer rule now instead of naming cards.
+  AND WHAT IT WOULD HAVE COST TO BUILD WAS IN THE GUARDS, not in a guess:
+every additional Tier III Assembly is another allowed look-alike pair in
+`check_app_sync.py` - which pins `_dups == [("Covert Sensor Array", "Sensor
+Array")]` and says any OTHER collision is a duplicate option - and another
+`dropCard(asm, 'Assembly N')` by INDEX in `tts/lua.lua`. Both generalise
+cleanly from the Covert card, a replacement being a forgery of the card it
+displaces with the two never in one offer, so the design IS coherent. It is
+coherent and worth nothing at half the ladder.
+
 AND THE BOOK WAS STILL NAMING THE OLD BUTTON - "Press Start the Attrition
 Finale" - an hour after that label stopped existing. `_book_check` is
 positive-only and the phrase was in no list, so nothing said so. Same family
