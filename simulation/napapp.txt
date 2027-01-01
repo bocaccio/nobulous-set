@@ -1,0 +1,116 @@
+THE PER-APPRENTICE TIER AXIS, 2027-01-01.  simulation/napapp.py.
+
+WHY IT EXISTS.  The campaign's rule is that a tier must never make its own
+game easier, and two harnesses assert it - napm.tier_inversions and aosatt's
+tier guard - but BOTH READ A CELL, and NAP's cell is the MEAN OF THE SIX
+APPRENTICES.  napgrid.cell() defines it that way and napm.cell() says in as
+many words that it has to match or the figures are not comparable.  So an
+Apprentice whose Tier III stands above its own solo cell passes every check in
+the tree while the mean reads clean.  napgrid.py's own per-Apprentice band
+check is the other half of the gap: it runs at STANDARD with NO TIER.
+
+That is aostech.py's situation in NAP, and it was found the same way aostech's
+was - by a cheap probe that measured one member and was read as a cell.
+
+
+HOW IT WAS FOUND.  An ad-hoc probe of nap.py put Nobulous Tier III at 24.04%
+against a solo 21.79% - an inversion - where napgrid.txt records 21.1 / 21.3.
+The probe was PRODIGY ALONE at 2400 games, where peg.noise_band is 4.33
+points, and napgrid.cell() is the mean of six.  Re-run through napgrid's own
+cell(), the Nobulous row reads 21.3 / 20.8 / 14.8 / 21.1 - all four cells to
+the decimal.  A PROBE THAT MEASURES ONE APPRENTICE HAS NOT MEASURED A CELL.
+
+  napgrid's own sample, 3334 games an Apprentice, band 3.67
+
+  Apprentice       no NRJ   Tier I  Tier II Tier III   III - none
+  Prodigy           19.6%    19.6%    13.7%    21.2%     +1.6
+  Slacker           19.8%    19.5%    13.6%    17.8%     -1.9
+  Technician        23.3%    22.0%    15.4%    23.1%     -0.3
+  Savant            20.9%    19.4%    13.7%    19.0%     -1.9
+  Opportunist       20.8%    21.3%    15.5%    22.0%     +1.3
+  Lab Rat           23.2%    22.8%    16.6%    23.3%     +0.1
+  MEAN = the cell    21.3%    20.8%    14.8%    21.1%     -0.2
+
+THREE OF THE SIX LOOK INVERTED THERE AND NONE OF THEM IS.  At 3334 games an
+Apprentice nothing under 3.67 points can be told from noise, and every one of
+those gaps is under it.  Re-run at 20,004 an Apprentice - 120,024 a cell, six
+times the grid's sample, band 1.50 - on the grid's own seed and one
+independent one, 581s:
+
+  Apprentice       no NRJ Tier III  III-none  |  seed 7701   III-none
+  Prodigy           20.3%    20.0%     -0.3   |  20.4  19.6     -0.8
+  Slacker           18.8%    18.5%     -0.3   |  19.4  18.4     -1.1
+  Technician        23.4%    22.2%     -1.3   |  23.7  22.1     -1.6
+  Savant            21.4%    19.6%     -1.7   |  21.2  19.7     -1.5
+  Opportunist       21.6%    22.0%     +0.4   |  21.9  22.1     +0.2
+  Lab Rat           23.2%    23.6%     +0.3   |  22.9  23.8     +1.0
+  MEAN              21.5%    21.0%     -0.5   |  21.6  21.0     -0.6
+
+NOT ONE APPRENTICE INVERTS OUTSIDE THE BAND at either seed, Prodigy's +1.6
+becomes -0.3 and -0.8, and THE MARGIN IS WIDER THAN THE GRID RECORDS rather
+than narrower: -0.5 and -0.6 against -0.2.  What is consistent across both
+seeds is that Opportunist and Lab Rat sit fractionally above, inside the band
+both times, and a consistent small tilt across arms is the thing a printed
+table can see and no per-cell assertion can.  It is not an inversion.
+
+
+THE GUARD.  `python napapp.py check` - Nobulous, all four tiers, 3000 games an
+Apprentice a tier, 93s, band 3.9.  It PROVES ITS OWN GUARD BEFORE IT MEASURES
+ANYTHING, because a silent assertion nobody has seen reject is not evidence.
+
+  Apprentice       no NRJ   Tier I  Tier II Tier III   III - none
+  Prodigy           20.5%    18.9%    12.8%    19.7%     -0.8
+  Slacker           18.9%    19.2%    12.7%    19.9%     +1.0
+  Technician        23.3%    21.4%    15.0%    21.1%     -2.2
+  Savant            21.1%    18.9%    12.1%    18.4%     -2.7
+  Opportunist       22.2%    22.1%    15.2%    22.3%     +0.1
+  Lab Rat           23.7%    21.5%    15.7%    24.2%     +0.5
+  MEAN = the cell    21.6%    20.3%    13.9%    20.9%     -0.7
+
+  0 failure(s).
+
+IT IS A RULE GUARD AND NOT AN ACCEPTED-STATE GUARD, which is the one place it
+parts company with aostech.py.  That file pins a spread Jon BLESSED, at the
+figures he blessed it at, because a spread is a design property somebody has
+to rule on.  An inversion is not - rules/nrj.html states the tiers make the
+game harder - so there is no figure to bless, and THE GUARD PINS NO MARGIN.
+
+AND WHICH APPRENTICE SITS NEAREST THE LINE DOES NOT REPRODUCE, which is the
+argument for pinning nothing.  Three arms, three answers: Slacker +1.0 in the
+guard's own run, Prodigy +1.6 in napgrid's, Opportunist and Lab Rat at 20,004.
+A pin on a figure that moves by a point between seeds is peg.noise_band's own
+false-positive story over again, and aostech.py can pin one only because Jon
+named it.
+
+ONE STREAM PER GAME, where nap.run() draws a whole cell from ONE Random.  That
+pairs the first game and nothing after it: once a tier consumes a different
+amount of randomness, every later game diverges.  Seeding per game makes an
+Apprentice's four tier columns THE SAME GAMES under different overlays, which
+is what makes a solo-against-tier comparison readable, and it costs nothing -
+the figures match napgrid's in expectation, they are simply not the same
+sequence (solo mean 21.6 here against napgrid's 21.3, inside the band).  The
+band is used UNDISCOUNTED even so, because peg.noise_band says in its own
+docstring that there is no general way to price the pairing.
+
+WHAT IT CANNOT SEE, and the limit is the price of running in a minute and a
+half rather than six:
+
+  - AN INVERSION AT EASY, STANDARD OR HARD.  It reads Nobulous alone, where
+    the margin is thin: the mean margins are about 12.6 / 8.8 / 7.2 at the
+    other three rungs against about 0.5 here.  `python napapp.py <games>
+    <rungs...>` reads any of them.
+  - ANYTHING UNDER ABOUT 3.9 POINTS at its own sample.  Lab Rat's +1.0 on one
+    seed would pass, and should, since it reads +0.3 on another.  To resolve a
+    point you need about 45,000 games a cell, which is the full reading.
+  - THE SPREAD ITSELF.  Nothing here says what a per-Apprentice spread at
+    Nobulous may be, because the 47-57 band is a STANDARD band and no figure
+    has ever been placed at the bottom rung.  The table prints it; nobody has
+    ruled on it.
+
+THE PROOF WAS PROVED.  prove() feeds the guard a flat table, two bent ones at
+HALF the band and TWICE it, on both a Tier III and a Tier I arm, and a cell
+sunk four bands BELOW its solo cell which must never complain.  Then the proof
+itself was checked against five broken guards rather than trusted: one that
+never fires reads 2 complaints, one that always fires 4, one with no band 2,
+one that reads only Tier III 1, one with the sign flipped 3, and the real one
+0.  A PROOF THAT HAS NEVER BEEN SEEN TO FAIL IS NO BETTER THAN THE ASSERTION.

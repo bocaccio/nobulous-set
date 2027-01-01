@@ -130,6 +130,14 @@ cd generator && python audit_pnp.py        # exit code = failures; do NOT pipe i
 # FIGURES and not in general - this is what holds him to them. ~1 minute.
 cd simulation && python aostech.py check
 
+# Check the NAP per-Apprentice spread UNDER A TIER, which no tier guard can
+# see: napm.tier_inversions and aosatt's both read a CELL, and NAP's cell is
+# the MEAN of the six Apprentices - so one Apprentice inverting passes
+# everything. napgrid.py's own per-Apprentice check runs at Standard with NO
+# tier, which is the other half of the gap. It proves its own guard before it
+# measures. Nobulous only; ~90 seconds.
+cd simulation && python napapp.py check
+
 # Check the generator still prints what the reprint manifest calls "before"
 # (the three-element cut lives as a RUNTIME MUTATION, so check_app_sync.py
 #  cannot see it at all - see the paragraph below the commands)
@@ -790,12 +798,32 @@ FINF left the game on 2026-12-10 and the comment quoted a pre-FINF pair as the
 live margin, in the present tense, in the module the grid is measured from. A
 FIGURE IN A COMMENT HAS NO DATE ON IT: a re-measure that moves a published row
 has to go and find the prose that quotes it.
-  AND NOTHING GUARDS THE PER-APPRENTICE AXIS UNDER A TIER. `napm.tier_inversions`
-reads the same six-Apprentice mean and `napgrid.py`'s per-Apprentice band check
-runs at STANDARD with NO TIER, so an Apprentice that really did invert would
-pass every check in the tree - `aostech.py`'s situation in NAP, and the reason
-that file exists. The axis is clean at a sample that could see it; nothing is
-placed.
+  AND THE PER-APPRENTICE AXIS UNDER A TIER WAS GUARDED BY NOTHING, which is
+`aostech.py`'s situation in NAP and the reason that file exists:
+`napm.tier_inversions` and `aosatt`'s guard both read a CELL, NAP's cell is the
+six-Apprentice mean, and `napgrid.py`'s own per-Apprentice band check runs at
+STANDARD with NO TIER. An Apprentice that really did invert passed everything.
+`simulation/napapp.py` is that guard, written the same day - `python napapp.py
+check`, Nobulous, 3000 games an Apprentice a tier, ~90 seconds, 0 failures.
+  IT IS A RULE GUARD AND NOT AN ACCEPTED-STATE ONE, which is where it parts
+company with `aostech.py`. That file pins a spread Jon BLESSED, at his figures,
+because a spread is a design property somebody must rule on. An inversion is
+not - `rules/nrj.html` says the tiers make the game harder - so there is no
+figure to bless and the guard PINS NO MARGIN. Which Apprentice sits nearest the
+line does not even reproduce: Slacker at +1.0 in the guard's own run, Prodigy at
++1.6 in the grid's, Opportunist and Lab Rat at 20,004. A pin on a figure that
+moves between seeds is `peg.noise_band`'s own false-positive story again.
+  AND IT SEEDS PER GAME where `nap.run` draws a whole cell from ONE Random -
+which pairs the first game and nothing after it, since a tier consuming a
+different amount of randomness moves every later game. So an Apprentice's four
+tier columns are the SAME GAMES under different overlays. The figures match
+`napgrid`'s in expectation and are not the same sequence, and the band stays
+undiscounted because `peg.noise_band` says there is no general way to price the
+pairing.
+  WHAT IT CANNOT SEE is an inversion at Easy, Standard or Hard - it reads
+Nobulous alone, where the margin is thin (about 0.5 against 12.6 / 8.8 / 7.2) -
+and anything under about 3.9 points at its own sample. The full reading takes
+the rungs as arguments. `simulation/napapp.txt` has the figures.
 
 AND THE BOOK WAS STILL NAMING THE OLD BUTTON - "Press Start the Attrition
 Finale" - an hour after that label stopped existing. `_book_check` is
