@@ -1038,6 +1038,24 @@ def check():
     if st["kcred"] == 0 and st["kdice"] == 0:
         bad.append("no knowledge was ever paid")
 
+    # 8. THE TIER GUARD, ported from batrev.py's tiers() - the only place in
+    # this repository that has ever asserted "a tier must never make its own
+    # game easier". Two things are checked here and the table is the arm's:
+    # that the guard rejects a bent table, and that a tier is not INERT in
+    # this model, since a guard over a dial that cannot act is a guard over
+    # nothing. A zero means did not act, never cannot act.
+    bad += prove_tiers()
+    st_none, st_iii = fresh(), fresh()
+    run("Standard", "Prodigy", 120, 901, "none", st_none)
+    run("Standard", "Prodigy", 120, 901, "III", st_iii)
+    r_none = 100.0 * st_none["reached"] / max(1, st_none["games"])
+    r_iii = 100.0 * st_iii["reached"] / max(1, st_iii["games"])
+    if abs(r_none - r_iii) < 0.01:
+        bad.append("tier III changes nothing: both reach %.1f%%" % r_none)
+    if r_iii > r_none + noise_band(120):
+        bad.append("tier III reaches %.1f%% against %.1f%% at no tier"
+                   % (r_iii, r_none))
+
     print("napm.check: %d failed" % len(bad))
     for b in bad:
         print("   - %s" % b)
@@ -1384,6 +1402,175 @@ def arm_fix(games):
          targets={"Written": 5, "Demonstration": 6, "Practical": 7})
 
 
+# ---------------------------------------------------------------------------
+# THE NRJ OVERLAY TIERS. Ported from batrev.py's tiers() on 2026-12-31.
+#
+# A TIER MUST NEVER MAKE ITS OWN GAME EASIER. That is the campaign's own
+# rule - rules/nrj.html records NAP's Tier I doing exactly that and being
+# fixed for it - and batrev.py has been the ONLY harness in this repository
+# that ever checked it. Its tiers() prints a rung-by-tier table and a human
+# reads the column, and that is how BAT caught a real inversion: an arm
+# reading 27.2% at one Note against 26.2% at no tier.
+#
+# SO THE PORT ASSERTS IT INSTEAD OF PRINTING IT. This file's own standard is
+# that a guard no test can reject is a guard nobody can trust, so
+# tier_inversions() returns complaints, check() calls it, and prove_tiers()
+# feeds it a bent table to show it rejects. The printed arm stays, because a
+# complaint says THAT a tier inverted and the table says by how much.
+#
+# AND THE MEASURE IS REACH, NOT THE WIN RATE - which is the one thing that
+# could not be copied across. Final Examination Day reads 0.0% at every rung
+# as printed, so a win-rate comparison between two tiers is 0.0 against 0.0,
+# and an assertion that cannot fail is not an assertion. What CAN see NAP's
+# tiers is the rate at which a player survives the apprenticeship to reach
+# the day at all - which is where Tier I's Following Setbacks and Tier II's
+# Imposter Tasks act in the first place, so it is not a proxy, it is the
+# phase the cards are in. Both columns are reported and both are asserted;
+# the win one only starts carrying weight the day the day is winnable.
+#
+# WHAT THIS GUARD CANNOT SEE is the finale carryover, because there is none.
+# Four Tier III Devious Opportunities print "Final Exam:" and all four still
+# read correctly against this ending, and nap.final_exam() is where they are
+# spent - a method Day replaces wholesale. So every figure this file has ever
+# printed is a no-tier figure in the finale even when a tier is set, and that
+# is a hole in the MODEL rather than in the cards. See arm_tiers' footer.
+
+TIERS = ("none", "I", "II", "III")
+
+
+def tier_cells(games, seed=20, stats=None):
+    """Win and reach at every (rung, tier), one stream per rung.
+
+    Every tier of a rung draws from the SAME seed, because a tier is read
+    against its own solo cell and two streams would put noise between the
+    two figures being compared. That is shared-seed-correlates-sweeps from
+    the other side: here the correlation is the point, not the hazard.
+    """
+    out = {}
+    for lvl in ORDER:
+        for tier in TIERS:
+            st = fresh()
+            win = cell(lvl, games, seed, tier, st)
+            reach = 100.0 * st["reached"] / max(1, st["games"])
+            per = float(max(1, st["reached"]))
+            out[(lvl, tier)] = (win, reach, st["cleared"] / per,
+                               st["unfinished"] / per)
+            if stats is not None:
+                stats[(lvl, tier)] = st
+    return out
+
+
+def noise_band(games, sigma=3.0):
+    """How far two cells of `games` games may differ on noise alone.
+
+    THE FIRST VERSION OF THIS GUARD USED A FLAT 2.0 POINTS AND CRIED WOLF ON
+    ITS FIRST RUN - it reported Nobulous tier II reaching 54.0% against
+    49.3%, and the gap did not reproduce: +2.0 at 2400 games on the same
+    seed and -2.5 on another. A fixed slack cannot be right at two sample
+    sizes, because what it is really standing in for is sampling error, so
+    it is computed instead. Worst case p = 0.5, two cells, independent -
+    conservative on purpose, since a guard that fires on noise is a guard
+    that gets ignored, which is how a check ends up permanently red.
+    """
+    return sigma * (0.5 / max(1.0, games ** 0.5)) * 100.0 * (2 ** 0.5)
+
+
+def tier_inversions(cells, games, sigma=3.0):
+    """THE GUARD. No tier may stand above its own solo cell.
+
+    IT CATCHES GROSS INVERSIONS AND NOT FINE ONES, and that is a limit worth
+    stating rather than hiding: at 600 games a cell the band is about 8.7
+    points, so BAT's own historical +1.0 would pass here. batrev.py's tiers()
+    is a human reading a table, and a human who sees a consistent +1.0 across
+    several arms is doing something no per-cell test can do. So the printed
+    arm is not redundant with this - the assertion catches the kind of
+    inversion that is a BUG, the table catches the kind that is a tuning
+    question, and only the first can live in check().
+    """
+    slack = noise_band(games, sigma)
+    bad = []
+    for lvl in ORDER:
+        base_win, base_reach = cells[(lvl, "none")][:2]
+        for tier in TIERS[1:]:
+            win, reach = cells[(lvl, tier)][:2]
+            if reach > base_reach + slack:
+                bad.append("%s tier %s REACHES the day %.1f%% against %.1f%%"
+                           " at no tier (band %.1f)"
+                           % (lvl, tier, reach, base_reach, slack))
+            if win > base_win + slack:
+                bad.append("%s tier %s WINS %.1f%% against %.1f%% at no tier"
+                           " (band %.1f)" % (lvl, tier, win, base_win, slack))
+    return bad
+
+
+def prove_tiers():
+    """Feed the guard a flat table and two bent ones, so its silence in
+    check() means something. Proved to reject rather than assumed to."""
+    flat = dict(((l, t), (10.0, 50.0, 1.0, 1.0))
+                for l in ORDER for t in TIERS)
+    out = []
+    n = 2400
+    if tier_inversions(flat, n):
+        out.append("the tier guard complains about a flat table")
+    # INSIDE the band must pass and OUTSIDE it must fail, because a guard
+    # proved only on a gross case says nothing about where its edge is.
+    band = noise_band(n)
+    for d, want in ((band * 0.5, False), (band * 2.0, True)):
+        bent = dict(flat)
+        bent[("Hard", "III")] = (10.0, 50.0 + d, 1.0, 1.0)
+        if bool(tier_inversions(bent, n)) is not want:
+            out.append("the tier guard %s a reach gap of %.1f (band %.1f)"
+                       % ("misses" if want else "fires on", d, band))
+        bent = dict(flat)
+        bent[("Easy", "I")] = (10.0 + d, 50.0, 1.0, 1.0)
+        if bool(tier_inversions(bent, n)) is not want:
+            out.append("the tier guard %s a win gap of %.1f (band %.1f)"
+                       % ("misses" if want else "fires on", d, band))
+    return out
+
+
+def arm_tiers(games):
+    """The NRJ overlay modules against Final Examination Day.
+
+    Read the REACH column. The win column is 0.0 across the board as this
+    ending is printed, and a table of zeroes says nothing about a tier.
+    """
+    print("  a tier must never make its own game easier."
+          " %d games a cell, seed 20." % games)
+    print("  two cells of this size differ by up to %.1f points on noise"
+          " alone, so read" % noise_band(games))
+    print("  a smaller gap as nothing. THE TABLE IS THE POINT; the"
+          " assertion below only catches gross ones.")
+    print("  %-10s %-6s %8s %8s   %6s %6s"
+          % ("rung", "tier", "win", "reach", "clear", "unfin"))
+    cells = tier_cells(games)
+    for lvl in ORDER:
+        for tier in TIERS:
+            win, reach, clear, unfin = cells[(lvl, tier)]
+            base = cells[(lvl, "none")][1]
+            mark = "" if tier == "none" else "  %+5.1f" % (reach - base)
+            print("  %-10s %-6s %7.1f%% %7.1f%% %7.2f %6.2f%s"
+                  % (lvl, tier, win, reach, clear, unfin, mark))
+        print()
+        sys.stdout.flush()
+    bad = tier_inversions(cells, games)
+    if bad:
+        print("  INVERTED - a tier is standing above its own solo cell:")
+        for b in bad:
+            print("    - %s" % b)
+    else:
+        print("  no tier stands above its own solo cell at any rung.")
+    print()
+    print("  AND THE FINALE CARRIES NO TIER. The four Tier III coupons that")
+    print("  print \"Final Exam:\" are spent in nap.final_exam(), which Day")
+    print("  replaces, so the reach column above is the whole of what a tier")
+    print("  does to this ending. That is a hole in the model: all four read")
+    print("  correctly against these nine papers, and two of them - the")
+    print("  colour recovery and the ignore-a-restriction - are worth far")
+    print("  more here than they were in the exam they were priced against.")
+    return cells
+
+
 def main():
     what = sys.argv[1] if len(sys.argv) > 1 else "check"
     games = int(sys.argv[2]) if len(sys.argv) > 2 else None
@@ -1406,8 +1593,10 @@ def main():
         arm_fix(games or 600)
     elif what == "recovery":
         arm_recovery(games or 1200)
+    elif what == "tiers":
+        arm_tiers(games or 600)
     else:
-        print("arms: check peg shape policy budget recovery fix dials")
+        print("arms: check peg shape policy budget recovery tiers fix dials")
         return 2
     print()
     print("  %.0fs" % (time.time() - started))
