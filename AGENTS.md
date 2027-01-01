@@ -522,6 +522,64 @@ It is "Erase the Audit Trail - Return 1 Program removed from the game to its
 Assembly, Overheated" now: the one effect of the nine that undoes a
 PERMANENT loss, which is what a finale built on attrition has and the stages
 one did not.
+  AND THAT EFFECT COSTS 22 POINTS OF FINALE AT NOBULOUS, measured 2026-12-31,
+the first time anything in this repository ran AoS with a tier set. The
+Covert card DISPLACES the standard Sensor Array, and the two do not do the
+same job: "Early Warning" flips 2 Imminent threats to Approaching, which is
+ROW CONTROL, and "Erase the Audit Trail" returns a Program. Give the Covert
+card Early Warning back and Nobulous FIN goes 32.8% to 55.1% with REACH
+unmoved at 16.9% - so the swap touches the finale and only the finale - and
+at Hard 81.9% to 87.8%. THE GRADIENT IS THE MECHANISM: dFIN reads -1.0 /
+-2.0 / -5.7 / -20.7 up the ladder, which is exactly where the threat row is
+a loss condition at all, since the row is INERT at Easy and Standard. Trading
+row control for Program recovery is free where the row does nothing and
+ruinous where it is the clock, so Tier III wins 5.5% of Nobulous games
+against 14.7% at no tier.
+  THE ARGUMENT FOR THE EFFECT WAS THEMATIC AND IS STILL THE ONLY ARGUMENT
+FOR IT. "The one effect of the nine that undoes a permanent loss, which is
+what a finale built on attrition has" is a claim about fit, not about the
+ladder, and nothing measured it. NOTHING IS PLACED - this is a printed card
+and a ruling, and a guard is not a licence to re-cut one. What it says is
+that the nine-distinct decision of 2026-12-15 and the attrition rewrite of
+2026-12-26 have an interaction at the hard end that NEITHER was measured
+against.
+
+AND THE NRJ TIERS ARE GUARDED SINCE 2026-12-31, in `simulation/napm.py` and
+`simulation/aosatt.py`, ported from `batrev.py`'s `tiers()` - which had been
+the ONLY harness here that ever asserted the campaign's own rule that a tier
+must never make its own game easier. Three things came out of the port:
+  THE MEASURE IS NOT ALWAYS THE WIN RATE. Final Examination Day reads 0.0% at
+every rung, so a win-rate comparison between two tiers is 0.0 against 0.0,
+and an assertion that cannot fail is not an assertion. NAP's guard reads
+REACH instead, which is where its tiers act anyway. AoS can afford all three
+columns and NEEDS all three: a published rung is the PRODUCT of the phases,
+so a tier that made construction harder and the ending easier would net out
+to nothing in the win column while having broken the rule in one phase.
+  A FIXED SLACK CRIED WOLF ON THE FIRST RUN. At a flat 2.0 points the NAP
+guard reported Nobulous Tier II reaching 54.0% against 49.3%, and the gap did
+not reproduce - +2.0 at 2400 games on the same seed and -2.5 on another. The
+band is computed from the sample now (`peg.noise_band`, shared because two
+harnesses needed it and neither should own it), and `prove_tiers()` proves
+BOTH EDGES in each file: inside the band must pass, outside must fail. The
+limit is written down rather than hidden - at 600 games a cell the band is
+8.7 points, so BAT's own historical +1.0 would pass. batrev.py's tiers() is a
+HUMAN READING A TABLE, and a human who sees a consistent tilt across several
+arms is doing something no per-cell test can do.
+  AND THE TIERS DO NOT STACK, which the table says and no assertion could.
+AoS reads I / II / III within 2 points of each other at Easy, Standard and
+Hard - 63.2 / 62.2 / 63.9, then 43.7 / 41.2 / 43.2, then 25.3 / 25.6 / 25.1 -
+over a dial that is CUMULATIVE by definition, each tier including the ones
+before it. Tier II and Tier III between them add twelve cards and buy about
+nothing for three rungs of four, because all three modules tax the SAME PHASE:
+every Tier II Corrupted Limitation is allocation geometry across element
+positions, and every Tier III Backdoor CLAIM CONDITION reads a Program run
+element by element, so neither can act after construction. Only Tier I
+crosses the boundary, and only through the Overheat ring - three of its six
+Agendas reach the attrition finale untouched. That is
+substitutes-not-complements at the level of a whole campaign axis.
+  THE GUARD FOUND NO INVERSION AND THE TABLE FOUND THE COVERT CARD. A tier
+standing BELOW its solo cell breaks no rule, so the assertion is silent and
+right. KEEP A PRINTED ARM BESIDE EVERY ASSERTION.
 
 AND `_book_check` HELD NO ASSEMBLY EFFECT AT ALL until that day, which is how
 the duplicate survived. It read the missions and the six numbers - the parts

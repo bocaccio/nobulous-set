@@ -554,3 +554,106 @@ WHAT IS STILL OPEN
   Either the row has to get faster at the top of the ladder or it is
   components those two rungs do not use.
 - NOTHING HERE PLACES A RUNG, and no figure above should be read as one.
+
+THE NRJ TIERS, MEASURED AT LAST - 2026-12-31
+============================================
+
+aosatt.py had NO TIER until today: run() passed the literal "none", so every
+figure above this section is a no-tier figure and nothing said so.  The guard
+is batrev.py's tiers(), ported, and checked in BOTH PHASES because a published
+rung is the product of the two - a tier that made construction harder and the
+ending easier would net out to nothing in the win column.
+
+1200 games a cell over the six technicians, seed 70000, bands 6.1 points on
+win and REACH and wider on FIN (its denominator is only the games that got
+there):
+
+  rung       tier        win    REACH      FIN     dREACH    dFIN
+  Easy       none      74.1%    74.7%    99.2%
+  Easy       I         63.2%    64.5%    97.9%     -10.2    -1.3
+  Easy       II        62.2%    62.8%    99.1%     -11.8    -0.1
+  Easy       III       63.9%    65.1%    98.2%      -9.6    -1.0
+  Standard   none      53.9%    54.8%    98.3%
+  Standard   I         43.7%    44.8%    97.6%     -10.1    -0.7
+  Standard   II        41.2%    42.8%    96.3%     -12.0    -2.0
+  Standard   III       43.2%    44.8%    96.3%     -10.0    -2.0
+  Hard       none      38.5%    44.3%    86.8%
+  Hard       I         25.3%    30.0%    84.4%     -14.3    -2.4
+  Hard       II        25.6%    30.2%    84.8%     -14.2    -2.0
+  Hard       III       25.1%    30.9%    81.1%     -13.4    -5.7
+  Nobulous   none      15.5%    28.6%    54.2%
+  Nobulous   I          9.8%    18.1%    53.9%     -10.5    -0.3
+  Nobulous   II         8.0%    16.8%    47.5%     -11.8    -6.7
+  Nobulous   III        5.8%    17.2%    33.5%     -11.4   -20.7
+
+NO TIER STANDS ABOVE ITS OWN SOLO CELL, in either phase, at any rung.  That
+is the rule satisfied and it is the least interesting thing here.
+
+AND THE TIERS DO NOT STACK.  I, II and III read within 2 points of each other
+at Easy, Standard and Hard - 63.2 / 62.2 / 63.9, then 43.7 / 41.2 / 43.2,
+then 25.3 / 25.6 / 25.1 - over a dial that is meant to be cumulative, since
+each tier INCLUDES the ones before it.  Tier II and Tier III between them add
+twelve cards and buy about nothing for three rungs out of four.  That is
+substitutes-not-complements: three modules all taxing the SAME PHASE do not
+add up, and the phase they all tax is construction.
+
+AND THE WHOLE TAX IS IN CONSTRUCTION, WHICH IS WHAT THE CARDS SAY.  dREACH is
+-10 to -14 everywhere; dFIN is -0.1 to -2.4 except at the bottom two rungs.
+Card by card that is exactly right:
+  - Tier I's six Agendas: THREE already cross the boundary untouched, all
+    through the Overheat ring - "Begin all Programs Overheated" and "Nobulous
+    Was Here" cost a success per Program spent, because the finale pays 3
+    Regulated and 2 Overheated, and "Legacy Hardware" banishes a die from a
+    pool that now depletes.  The other three are element-allocation rules.
+  - Tier II's six Corrupted Limitations: ALL SIX are allocation geometry
+    across element positions, and the finale runs no Programs that way.
+  - Tier III's six Backdoor Routines: every CLAIM CONDITION reads a Program
+    run element by element, so a Routine can only be claimed in construction.
+    Only Root Access's reward names the finale.
+
+SO NOBULOUS TIER III AT dFIN -20.7 IS THE ONE CELL THAT SHOULD NOT EXIST, and
+it took two wrong guesses before the right one.  It is NOT the Backdoor claim
+cost: at Nobulous, 1500 games a cell, FIN reads 32.8% printed, 32.9% with
+BACKDOOR_COSTS_REWARD off and 34.9% with no Backdoor claims at all.  Nor is
+it what arrives - Programs carried is 3.00 at every tier and effects used
+1.94 / 1.88 / 1.88 / 1.89.
+
+IT IS THE NINTH ASSEMBLY, AND IT COSTS 22 POINTS OF FINALE AT NOBULOUS.
+Tier III's Covert Sensor Array DISPLACES the standard Sensor Array, and the
+two do not do the same job: "Early Warning" flips 2 Imminent threats to
+Approaching - row control - and "Erase the Audit Trail" returns a Program
+removed from the game.  Give the Covert card Early Warning and the cell comes
+back, 250 games a technician:
+
+                                          win    REACH      FIN
+  Hard    no tier                       37.7%    43.5%    86.8%
+  Hard    tier III, printed             25.9%    31.6%    81.9%
+  Hard    tier III, Covert keeps E.W.   26.5%    30.1%    87.8%
+  Nobul   no tier                       14.7%    27.7%    53.1%
+  Nobul   tier III, printed              5.5%    16.9%    32.8%
+  Nobul   tier III, Covert keeps E.W.    9.3%    16.9%    55.1%
+
+REACH IS 16.9% UNDER BOTH, which is the control: the swap touches the finale
+and only the finale.  And the gradient across the ladder is the mechanism -
+-1.0 / -2.0 / -5.7 / -20.7 tracks exactly where the threat row is a loss
+condition at all, since the row is INERT at Easy and Standard (0.00 threat
+turns a finale, a payload that kills nobody).  Trading row control for Program
+recovery is free where the row does nothing and ruinous where it is the clock.
+
+WHICH MAKES A DESIGN DECISION OF 2026-12-27 MEASURABLE FOR THE FIRST TIME.
+"Erase the Audit Trail" was chosen because it is the one effect of the nine
+that undoes a PERMANENT loss, "which is what a finale built on attrition
+has".  That is an argument about thematic fit and nothing measured it.  The
+measurement says it is the wrong effect at the only rungs where this finale
+is a ladder, and that Tier III therefore wins 5.5% of Nobulous games against
+14.7% at no tier - a 63% relative drop where Easy loses 14%.
+
+NOTHING IS PLACED.  The Covert card's effect is a printed card and a ruling,
+not a dial, and a guard is not a licence to re-cut one.  What this says is
+that the nine-distinct decision and the attrition rewrite have an interaction
+at the hard end that neither was measured against.
+
+AND THE GUARD DID NOT CATCH THIS - THE TABLE DID.  A tier standing BELOW its
+solo cell breaks no rule, so the assertion is silent and correct.  This is the
+argument for keeping a printed arm beside every assertion, written down before
+the arm was run rather than after.

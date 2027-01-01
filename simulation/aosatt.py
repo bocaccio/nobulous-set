@@ -138,6 +138,16 @@ MISSIONS = (
 
 # name -> the printed finale effect. Keyed by the Assembly's own name so the
 # table is readable beside the card; aos.ALL_ASSEMBLIES is the order.
+#
+# AND THE COVERT SENSOR ARRAY'S ENTRY IS WORTH 22 POINTS OF FINALE AT
+# NOBULOUS, measured 2026-12-31 by by_tiers(). It DISPLACES the standard
+# Sensor Array at Tier III, and "erase" is not the job "earlywarning" was
+# doing: Early Warning is row control and the threat row is the Nobulous
+# loss condition. Give the Covert card earlywarning and FIN goes 32.8% to
+# 55.1% with REACH unmoved at 16.9%. The gradient is the proof - dFIN -1.0
+# / -2.0 / -5.7 / -20.7 up the ladder, which is exactly where the row bites.
+# The effect is a printed card and a ruling of 2026-12-27, so nothing here
+# places anything; see aosatt.txt.
 EFFECTS = {
     "Drive Train":        "momentum",    # skip Advance, recover 2
     "Control Array":      "finecontrol",  # +1 STR for the rest
@@ -809,7 +819,7 @@ class Game(aos.Game):
 
 # ---------------------------------------------------------------------------
 
-def run(rung, games=GAMES, seed=SEED, techs=None):
+def run(rung, games=GAMES, seed=SEED, techs=None, tier="none"):
     """One rung, over every technician, as the shipped ladder is measured.
 
     aosship.py and aostech.py both sweep aos.TECHS and divide, because the
@@ -824,7 +834,7 @@ def run(rung, games=GAMES, seed=SEED, techs=None):
     for ti, t in enumerate(techs or aos.TECHS):
         rng = random.Random(seed * 1000 + ti)
         for _ in range(games):
-            g = Game(rung, rng, "none", composition=comp, tech=t)
+            g = Game(rung, rng, tier, composition=comp, tech=t)
             if g.play():
                 wins += 1
             n += 1
@@ -835,12 +845,12 @@ def run(rung, games=GAMES, seed=SEED, techs=None):
     return wins, n, fin, stat
 
 
-def ladder(label, games=GAMES, **kw):
+def ladder(label, games=GAMES, tier="none", **kw):
     """One arm's four rungs, and its mean |off| against the peg."""
     got, shares = [], []
     for rung in RUNGS:
         configure(**kw)
-        w, n, fin, s = run(rung, games=games)
+        w, n, fin, s = run(rung, games=games, tier=tier)
         got.append(100.0 * w / n)
         shares.append((100.0 * s["lost_payload"] / max(1, fin),
                        100.0 * s["lost_health"] / max(1, fin),
@@ -1131,6 +1141,175 @@ def by_grind(games=400):
 # WHY THERE IS A FIGURE HERE AT ALL, so it stays in: a REACH probe that
 # undercounts reports the finale as harder than it is, which is the
 # direction this whole command is arguing about.
+# ---------------------------------------------------------------------------
+# THE NRJ OVERLAY TIERS. Ported from batrev.py's tiers() on 2026-12-31, the
+# same day napm.py got it, and this file had NO TIER AT ALL until then: run()
+# passed the literal "none", so every figure aosatt.py has ever printed is a
+# no-tier figure and nothing said so.
+#
+# A TIER MUST NEVER MAKE ITS OWN GAME EASIER. rules/nrj.html's own rule.
+#
+# AND HERE IT IS CHECKED IN BOTH PHASES, WHICH IS THE WHOLE POINT. batrev.py
+# reads one column and napm.py reads reach, because the day is unwinnable;
+# AoS can afford all three, and all three are needed. A published rung is the
+# PRODUCT of construction and the finale - by_phases() is this file's own
+# statement of the rule of 2026-12-17 - so a tier that makes construction
+# harder and the ending easier nets out to nothing in the product while
+# having broken the rule in one phase. Nothing in this repository has ever
+# looked at a tier one phase at a time.
+#
+# WHAT THE TIERS ACTUALLY REACH, which the table cannot show and is the
+# reason to read it sceptically:
+#   - Tier I's six Agendas: THREE already cross the boundary untouched, all
+#     through the Overheat ring, which is the only thing this finale knows
+#     about how construction went. "Begin all Programs Overheated" and
+#     "Nobulous Was Here" cost a success per Program spent, because a
+#     Program pays 3 Regulated and 2 Overheated; "Legacy Hardware" banishes
+#     a die and the pool depletes. The other three are element-allocation
+#     rules and die at the boundary.
+#   - Tier II's six Corrupted Limitations: ALL SIX are allocation geometry
+#     across element positions. The finale runs no Programs element by
+#     element, so none of them acts after construction.
+#   - Tier III's six Backdoor Routines: every CLAIM CONDITION reads a
+#     Program run element by element, so a Routine can only be claimed in
+#     construction. Only Root Access's reward names the finale.
+# So a tier's effect on the FIN column is expected to be nil, and a FIN
+# column that moves is either the player reallocating or a bug.
+
+TIERS = ("none", "I", "II", "III")
+
+
+def tier_cells(games, seed=SEED):
+    """Win, REACH and FIN at every (rung, tier), one stream per technician.
+
+    Every tier of a rung draws the SAME seeds, because a tier is read
+    against its own solo cell and two streams would put noise between the
+    two figures being compared - shared-seed-correlates-sweeps from the
+    other side, where the correlation is wanted rather than a hazard.
+
+    Returns (win%, reach%, fin%, n, n_fin). BOTH COUNTS ARE RETURNED because
+    FIN's denominator is not the cell's: only about half of games reach the
+    finale at all, and 27% at Nobulous, so FIN is the noisiest column on the
+    table and a guard that used one n for all three would be wrong about it.
+    """
+    out = {}
+    for rung in RUNGS:
+        comp = aos.LEVELS[rung]
+        for tier in TIERS:
+            wins = n = fin = 0
+            for ti, t in enumerate(aos.TECHS):
+                rng = random.Random(seed * 1000 + ti)
+                for _ in range(games):
+                    g = Game(rung, rng, tier, composition=comp, tech=t)
+                    won = g.play()
+                    wins += bool(won)
+                    fin += reached_finale(g)
+                    n += 1
+            out[(rung, tier)] = (100.0 * wins / n, 100.0 * fin / n,
+                                 100.0 * wins / max(1, fin), n, fin)
+    return out
+
+
+def tier_inversions(cells, sigma=3.0):
+    """THE GUARD. No tier may stand above its own solo cell, in EITHER phase.
+
+    The band comes from peg.noise_band and from each column's own n, so the
+    finale column - whose denominator is only the games that got there - is
+    judged more loosely than the other two, which is correct and not a
+    concession.
+    """
+    bad = []
+    for rung in RUNGS:
+        base = cells[(rung, "none")]
+        for tier in TIERS[1:]:
+            cur = cells[(rung, tier)]
+            for i, (what, which_n) in enumerate(
+                    (("WINS", 3), ("REACHES construction", 3),
+                     ("WINS THE FINALE", 4))):
+                n = min(base[which_n], cur[which_n])
+                slack = peg.noise_band(n, sigma)
+                if cur[i] > base[i] + slack:
+                    bad.append("%s tier %s %s %.1f%% against %.1f%% at no "
+                               "tier (band %.1f on n=%d)"
+                               % (rung, tier, what, cur[i], base[i],
+                                  slack, n))
+    return bad
+
+
+def prove_tiers():
+    """Feed the guard a flat table and bent ones, so its silence in check()
+    means something. Both EDGES are proved - inside the band must pass and
+    outside it must fail - because a guard proved only on a gross case says
+    nothing about where its edge is."""
+    n, nf = 1200, 600
+    flat = dict(((r, t), (40.0, 50.0, 80.0, n, nf))
+                for r in RUNGS for t in TIERS)
+    out = []
+    if tier_inversions(flat):
+        out.append("the aos tier guard complains about a flat table")
+    for col, which_n in ((0, n), (1, n), (2, nf)):
+        band = peg.noise_band(which_n)
+        for mult, want in ((0.5, False), (2.0, True)):
+            bent = dict(flat)
+            row = list(flat[("Hard", "III")])
+            row[col] += band * mult
+            bent[("Hard", "III")] = tuple(row)
+            if bool(tier_inversions(bent)) is not want:
+                out.append("the aos tier guard %s column %d at %.1f x band"
+                           % ("misses" if want else "fires on", col, mult))
+    return out
+
+
+def by_tiers(games=200):
+    """The NRJ overlay modules against the attrition finale, phase by phase.
+
+    READ REACH AND FIN SEPARATELY. The win column is their product, and a
+    tier that moved construction one way and the ending the other would show
+    nothing there at all.
+    """
+    configure()
+    cells = tier_cells(games)
+    n = cells[(RUNGS[0], "none")][3]
+    print("THE NRJ TIERS against the attrition finale. %d games a technician"
+          % games)
+    print("a cell, %d a cell over the six, seed %d. REACH is the share of"
+          % (n, SEED))
+    print("games reaching the finale, FIN the share of those that win.")
+    print("Bands: %.1f points on win and REACH, wider on FIN - its"
+          % peg.noise_band(n))
+    print("denominator is only the games that got there.")
+    print()
+    print("%-10s %-6s %8s %8s %8s   %8s %7s"
+          % ("rung", "tier", "win", "REACH", "FIN", "dREACH", "dFIN"))
+    for rung in RUNGS:
+        base = cells[(rung, "none")]
+        for tier in TIERS:
+            c = cells[(rung, tier)]
+            if tier == "none":
+                print("%-10s %-6s %7.1f%% %7.1f%% %7.1f%%"
+                      % (rung, tier, c[0], c[1], c[2]))
+            else:
+                print("%-10s %-6s %7.1f%% %7.1f%% %7.1f%%   %+7.1f %+7.1f"
+                      % (rung, tier, c[0], c[1], c[2],
+                         c[1] - base[1], c[2] - base[2]))
+        print()
+        sys.stdout.flush()
+    bad = tier_inversions(cells)
+    if bad:
+        print("INVERTED - a tier is standing above its own solo cell:")
+        for b in bad:
+            print("  - %s" % b)
+    else:
+        print("No tier stands above its own solo cell, in either phase.")
+    print()
+    print("THE FIN COLUMN IS THE ONE TO ARGUE WITH. Nothing in any tier acts")
+    print("after construction except Root Access's reward, so a tier moving")
+    print("FIN is the player arriving with a different machine - which is a")
+    print("real effect and not a finale effect. The tiers do not reach this")
+    print("ending; see the note above this function for card by card.")
+    return cells
+
+
 def reached_finale(g):
     """True if this game got past construction, under any FINALE_MODE."""
     return hasattr(g, "_finale_cat")
@@ -1576,6 +1755,27 @@ def check():
         if gone in prose:
             bad.append("rules/aos.html still says %r" % gone)
 
+    # THE TIER GUARD, ported from batrev.py. Two things here; the table is
+    # by_tiers'. That the guard rejects a bent table, and that a tier is not
+    # INERT in this model - a guard over a dial that cannot act is a guard
+    # over nothing, and this file passed "none" as a literal until today.
+    bad += prove_tiers()
+    comp = aos.LEVELS["Standard"]
+    got = {}
+    for tier in ("none", "III"):
+        rng = random.Random(4242)
+        fin = n = 0
+        for _ in range(150):
+            g = Game("Standard", rng, tier, composition=comp,
+                     tech="architect")
+            g.play()
+            fin += reached_finale(g)
+            n += 1
+        got[tier] = 100.0 * fin / n
+    if abs(got["none"] - got["III"]) < 0.01:
+        bad.append("tier III changes nothing: both reach %.1f%%"
+                   % got["none"])
+
     for line in bad:
         print("  FAIL  %s" % line)
     print("%d check(s) failed" % len(bad))
@@ -1590,5 +1790,6 @@ if __name__ == "__main__":
     fn = {"peg": by_peg, "shape": by_shape, "policy": by_policy,
           "dials": by_dials, "dead": by_dead, "floor": by_floor,
           "pace": by_pace, "grind": by_grind, "phases": by_phases,
-          "stdmix": by_stdmix, "stdfin": by_stdfin}[what]
+          "stdmix": by_stdmix, "stdfin": by_stdfin,
+          "tiers": by_tiers}[what]
     fn(**({"games": g} if g else {}))

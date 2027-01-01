@@ -1460,19 +1460,10 @@ def tier_cells(games, seed=20, stats=None):
     return out
 
 
-def noise_band(games, sigma=3.0):
-    """How far two cells of `games` games may differ on noise alone.
-
-    THE FIRST VERSION OF THIS GUARD USED A FLAT 2.0 POINTS AND CRIED WOLF ON
-    ITS FIRST RUN - it reported Nobulous tier II reaching 54.0% against
-    49.3%, and the gap did not reproduce: +2.0 at 2400 games on the same
-    seed and -2.5 on another. A fixed slack cannot be right at two sample
-    sizes, because what it is really standing in for is sampling error, so
-    it is computed instead. Worst case p = 0.5, two cells, independent -
-    conservative on purpose, since a guard that fires on noise is a guard
-    that gets ignored, which is how a check ends up permanently red.
-    """
-    return sigma * (0.5 / max(1.0, games ** 0.5)) * 100.0 * (2 ** 0.5)
+# noise_band LIVES IN peg.py, because aosatt.py's tier guard needs the same
+# answer and a statistical helper copied into two harnesses is two helpers.
+# Its docstring carries the story of this file's own false positive.
+noise_band = peg.noise_band
 
 
 def tier_inversions(cells, games, sigma=3.0):

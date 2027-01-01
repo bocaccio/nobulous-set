@@ -660,6 +660,33 @@ def in_band(pct):
     return "in band"
 
 
+def noise_band(n, sigma=3.0):
+    """How far two sampled win rates of n games each may differ on noise.
+
+    HERE BECAUSE TWO HARNESSES NEEDED IT AND NEITHER SHOULD OWN IT. napm.py
+    and aosatt.py both assert the campaign's rule that a tier must never
+    make its own game easier, and both had to answer "is this gap real?".
+    A guard that answers it with a FIXED number is wrong at every sample
+    size but one - napm.py's first version used a flat 2.0 points and
+    reported an inversion on its first run that did not reproduce (+4.7 at
+    600 games a cell, +2.0 at 2400 on the same seed, -2.5 on another).
+
+    Worst case p = 0.5, two cells, treated as INDEPENDENT even where they
+    share a stream. That is deliberately conservative: a shared stream
+    cancels some of the noise and there is no general way to say how much,
+    and a guard that fires on noise is a guard that gets ignored - which is
+    how audit_pnp.py got to twelve standing complaints.
+
+    IT CATCHES GROSS INVERSIONS ONLY, and that limit belongs in the open.
+    At 600 games the band is 8.7 points, so batrev.py's own historical +1.0
+    would pass it. batrev.py's tiers() is a human reading a table, and a
+    human who sees a consistent tilt across several arms is doing something
+    no per-cell test can do. The printed tables are not redundant with the
+    assertions.
+    """
+    return sigma * (2 ** 0.5) * (0.5 / max(1.0, float(n) ** 0.5)) * 100.0
+
+
 def provenance():
     """Every ladder's figures must be findable in the file it names.
 
