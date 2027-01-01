@@ -463,6 +463,19 @@ class Day(object):
         self.adept_dice = 0
         self.knowledge_dice = 0
         self.knowledge_credits = 0
+        # WHAT WAS SPENT IS NOT WHAT WAS AVAILABLE. knowledge_credits and
+        # knowledge_dice have been reported by arm_shape since this file was
+        # written and say the mix - about 4 Credits to half a die - while
+        # saying nothing about whether a row COULD be paid. These four are
+        # the constraint rather than the spend: how much a row asked, how
+        # much was held, and whether Credits alone could have covered it
+        # both as dealt and at perfect alignment.
+        self.rows_met = 0
+        self.knowledge_asked = 0
+        self.credits_at_row = 0
+        self.dice_at_row = 0
+        self.rows_credit_cover = 0
+        self.rows_aligned_cover = 0
         self.coupons = collections.Counter()   # the NRJ carryover, spent
         self.dead = None            # which step took the game
         self.dead_slot = None       # 0 Morning, 1 Afternoon, 2 Evening
@@ -720,6 +733,39 @@ class Day(object):
         """
         return sorted(live, key=lambda p: (p.target, -p.cost))[0]
 
+    def _note_row(self, live):
+        """Record what this row asked and what was held to pay it.
+
+        Credits-only, twice: AS DEALT, walking the same aligned-then-other
+        order _pay() walks, and at PERFECT ALIGNMENT, where every Credit in
+        hand pays the aligned rate. The second is a ceiling no play can beat,
+        so a row short of it is short by arithmetic and not by allocation.
+        """
+        g = self.g
+        need = sum(0 if p.vouched else p.cost + self.surcharge for p in live)
+        held = sum(g.credits.values())
+        c2 = dict(g.credits)
+        short = 0
+        for p in live:
+            cost = 0 if p.vouched else p.cost + self.surcharge
+            while cost > 0 and c2.get(p.subject, 0) > 0:
+                c2[p.subject] -= 1
+                cost -= self.aligned
+            if cost > 0:
+                for s in nap.SUBJECT_LIST:
+                    while cost > 0 and c2.get(s, 0) > 0:
+                        c2[s] -= 1
+                        cost -= self.other
+                    if cost <= 0:
+                        break
+            short += max(0, cost)
+        self.rows_met += 1
+        self.knowledge_asked += need
+        self.credits_at_row += held
+        self.dice_at_row += len(g.available)
+        self.rows_credit_cover += 1 if short == 0 else 0
+        self.rows_aligned_cover += 1 if held * self.aligned >= need else 0
+
     def _pay(self, live, partial=False, dry=False):
         """Pay every paper's knowledge, or pay none of it.
 
@@ -735,6 +781,8 @@ class Day(object):
         rolled and the strong ones are worth keeping for the throwing.
         """
         g = self.g
+        if not dry and not partial and live:
+            self._note_row(live)
         cred = dict(g.credits)
         dice = sorted(g.available, key=lambda c: EV[c])
         reserve = _d("NAPM_DIE_RESERVE")
@@ -1014,6 +1062,12 @@ def _tally(stats, g, won):
     stats["adept"] += day.adept_dice
     stats["kdice"] += day.knowledge_dice
     stats["kcred"] += day.knowledge_credits
+    stats["rows_met"] += day.rows_met
+    stats["asked"] += day.knowledge_asked
+    stats["cred_at_row"] += day.credits_at_row
+    stats["dice_at_row"] += day.dice_at_row
+    stats["cover"] += day.rows_credit_cover
+    stats["cover_aligned"] += day.rows_aligned_cover
     for k, v in day.coupons.items():
         stats["coupon_" + k] += v
     stats["coupons"] += sum(day.coupons.values())
@@ -1428,6 +1482,54 @@ def arm_shape(games):
                  100 * s["slot_0"] / g, 100 * s["slot_1"] / g,
                  100 * s["slot_2"] / g,
                  s["kcred"] / per, s["kdice"] / per))
+
+
+def arm_knowledge(games):
+    """STEP 3: what the row asks and what the player holds to pay it.
+
+    WRITTEN BECAUSE THE RECORD BLAMED THE WRONG RESOURCE. napm.txt said the
+    day "IS SHORT OF DICE FROM THE MORNING ON - 3.1 available of 17 at the
+    boundary", and 3.1 is the ROLLING pool at the construction boundary,
+    before the period's own Special Recovery. Knowledge is paid from
+    CREDITS - aligned first, then other, dice only as a fallback above
+    NAPM_DIE_RESERVE - and arm_shape has always printed that mix at about 4
+    Credits to half a die. A figure about the wrong resource, quoted beside
+    a table that disagreed with it.
+
+    THE CEILING COLUMN IS THE POINT. "Credits cover" walks the same order
+    _pay() walks; "at perfect alignment" gives every Credit in hand the
+    aligned rate, which no play can beat. A rung short of THAT is short by
+    arithmetic, and no policy, deal or recovery rule reaches it.
+    """
+    print("  step 3, the knowledge wall. %d games a rung, seed 20." % games)
+    print("  a row is every non-dry call on _pay(), so a period can show"
+          " more than one.")
+    print("  %-10s %6s %7s %8s %8s  %9s %11s"
+          % ("rung", "al/oth", "asks", "Credits", "dice", "Credits",
+             "at perfect"))
+    print("  %-10s %6s %7s %8s %8s  %9s %11s"
+          % ("", "", "", "held", "held", "cover", "alignment"))
+    for l in ORDER:
+        s = fresh()
+        cell(l, games, 20, "none", s)
+        rows = float(max(1, s["rows_met"]))
+        al, oth, _dice_out, sur = RUNGS[l]
+        print("  %-10s  %d/%d%-2s %7.1f %8.1f %8.1f  %8.0f%% %10.0f%%"
+              % (l, al, oth, ("%+d" % sur) if sur else "",
+                 s["asked"] / rows, s["cred_at_row"] / rows,
+                 s["dice_at_row"] / rows,
+                 100.0 * s["cover"] / rows,
+                 100.0 * s["cover_aligned"] / rows))
+        sys.stdout.flush()
+    print()
+    print("  dice held is what was IN HAND at the row, not what was spent -"
+          " arm_shape's")
+    print("  kdice is the spend, about half a die a day, because"
+          " NAPM_DIE_RESERVE holds")
+    print("  the rest back. Reserve 3 and 10 both read 0.0% at every rung in"
+          " arm_dials,")
+    print("  so the fallback is inert either way and the reserve is not what"
+          " binds.")
 
 
 def arm_policy(games):
@@ -1971,6 +2073,8 @@ def main():
         arm_shape(games or 1200)
     elif what == "policy":
         arm_policy(games or 600)
+    elif what == "knowledge":
+        arm_knowledge(games or 600)
     elif what == "dials":
         arm_dials(games or 600)
     elif what == "budget":
@@ -1985,7 +2089,7 @@ def main():
         arm_carry(games or 600)
     else:
         print("arms: check peg shape policy budget recovery tiers carry "
-              "fix dials")
+              "fix dials knowledge")
         return 2
     print()
     print("  %.0fs" % (time.time() - started))

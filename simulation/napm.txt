@@ -11,6 +11,80 @@ three examinations is ever completed, at any rung, and every game ends at
 Evaluation. The ladder is 0.0 / 0.0 / 0.0 / 0.0 against a peg of
 71.0 / 48.1 / 36.2 / 17.7, so |off| is 43.25 against a 2.10 bar.
 
+
+AND THE WALL IS CREDITS AND NOT DICE, 2027-01-01 - A CORRECTION
+---------------------------------------------------------------
+
+Jon asked where the 3.1 came from, and the answer is that it was doing work
+it cannot support. The section below headed "THE BOUNDARY HANDS BACK
+NOTHING" is accurate about the DICE POOL and was quoted throughout this file
+as the diagnosis of step 3. It is not. Two things are wrong with using it
+that way:
+
+  - WRONG RESOURCE. Knowledge is paid from CREDITS - a paper's own subject
+    first, then any other, and available dice only as a fallback above
+    NAPM_DIE_RESERVE. _pay() has always done exactly that, and says so in
+    its own docstring.
+  - WRONG MOMENT. 3.1 is the pool at the CONSTRUCTION boundary, before the
+    period's Special Recovery. When a row is actually met the player holds
+    6.8 / 6.4 / 5.8 / 4.5 dice.
+
+AND THE HARNESS HAD BEEN PRINTING THE REFUTATION ALL ALONG. arm_shape's
+kcred and kdice columns read about 4 Credits to half a die a day, every
+rung, and have since this file was written. A figure about the wrong
+resource sat quoted in the prose beside a table that disagreed with it, and
+nothing compared the two because nothing had to: both were right about their
+own question.
+
+`python napm.py knowledge 600`, written the same day, asks the question the
+spend columns cannot - not what was paid, but whether the row COULD be:
+
+  rung       al/oth    asks  Credits     dice    Credits  at perfect
+                                held     held      cover   alignment
+  Easy        4/2       7.0      2.4      6.8        37%         72%
+  Standard    3/2       7.0      2.8      6.4        40%         66%
+  Hard        2/1       7.0      3.8      5.8        30%         63%
+  Nobulous    2/1+1    10.0      4.1      4.5        15%         39%
+
+"Credits cover" walks the same aligned-then-other order _pay() walks. "At
+perfect alignment" gives every Credit in hand the ALIGNED rate, which no
+play, deal or policy can beat - so a row short of that column is short by
+arithmetic.
+
+SO BETWEEN A QUARTER AND THREE FIFTHS OF ROWS ARE UNPAYABLE BY CREDITS AT
+ANY ALIGNMENT. Read that column and not the means: 4.1 Credits at 2 aligned
+is 8.2 against a 10.0 ask, which looks like "Nobulous is unpayable outright"
+and is a statement about MEANS. Per row it is payable 39% of the time. The
+distinction is the whole difference between a number to fix and a number to
+print.
+
+AND THE RUNG MOVES BOTH HANDLES AT ONCE, which is why Easy and Hard sit so
+close. The aligned rate falls 4 / 3 / 2 / 2 while nap.CREDITS_TO_LEAVE
+rises 3 / 4 / 5 / 7, so Easy holds 2.4 Credits worth 4 each and Hard holds
+3.8 worth 2 - 9.6 against 7.6 of knowledge, for a row asking 7.0 either way.
+
+TWO ESCAPES ARE CLOSED, MEASURED RATHER THAN ARGUED:
+
+  - THE DICE FALLBACK IS INERT. arm_dials reads die reserve 3 and die
+    reserve 10 at 0.0% on every rung, |off| 43.25 both, identical to
+    printed. So the reserve of 6 is not what shuts the fallback; opening it
+    entirely changes nothing.
+  - AND REFUSING COSTS MORE THAN PAYING. A forfeit is 1 Health a paper
+    against HP_START 2, so "forfeit down to 0 Health (the control)" also
+    reads 0.0% - it drives unfinished from 1.66 to 0.05 by giving the whole
+    row up, and dies doing it.
+
+So the shape is that you cannot pay the row and you cannot decline it.
+
+AND IT MOVES WHERE A FIX WOULD GO. The whole of the recovery sweep below -
+and the candidate it lands on, `the day alone recovers 12` at |off| 2.33 -
+is about the DICE pool, which is not the resource step 3 spends. That does
+not make the sweep wrong (dice are what rolls against a Target, and the
+Targets are 63 successes against a day's ~44), but it does mean the wall and
+the shortfall are TWO problems and the sweep only ever addressed the second.
+The Credit-to-knowledge exchange rate and the subject match of a randomly
+dealt row are untouched by every arm in this file.
+
 IT IS NOT THE PLAYER. The model wins when it is given slack - 70.5% at
 Standard with HP_START 12, 13.0% at the pre-2026-12-29 Targets of 2/3/4 -
 so the zero is the game and not a broken policy. And at the printed numbers
@@ -61,6 +135,10 @@ game's.
 
 THE BOUNDARY HANDS BACK NOTHING, which is the first surprise
 -------------------------------------------------------------
+
+READ THIS AS A FACT ABOUT THE DICE POOL AND NOT ABOUT STEP 3 - see the
+correction at the head of this file, 2027-01-01. Knowledge is paid from
+Credits; this section is about what there is to ROLL.
 
 A player arrives at the Morning with 3.1 AVAILABLE DICE of 17. nap.py's own
 comment has said for weeks that "you arrive at the exam having spent
@@ -449,8 +527,9 @@ NEARLY EVERY COUPON THAT ARRIVES IS SPENT - 0.53 of 0.55 at Easy, 0.60 of 0.63
 at Nobulous.  The gates are final_exam's own wherever the structure allowed
 it, and the one that had to be re-derived is the recovery: final_exam spends
 it when the pool is shorter than the Target it is about to pay, and THIS DAY
-IS SHORT OF DICE FROM THE MORNING ON - 3.1 available of 17 at the boundary -
-so the same wording would fire on the first strategy roll of every game and
+IS SHORT OF DICE FROM THE MORNING ON - 3.1 available of 17 at the boundary,
+6.4 by the time a row is met - so the same wording would fire on the first
+strategy roll of almost every game and
 turn a rescue into a one-off refill.  The gate kept is a pool that cannot
 finish ANYTHING: fewer dice than the cheapest open paper still needs.
 

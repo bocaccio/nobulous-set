@@ -138,6 +138,14 @@ cd simulation && python aostech.py check
 # measures. Nobulous only; ~90 seconds.
 cd simulation && python napapp.py check
 
+# Where Final Examination Day is actually lost: step 3, the knowledge wall.
+# Knowledge is paid from CREDITS (a paper's own subject first, then any
+# other, dice only as a fallback above NAPM_DIE_RESERVE) - arm_shape's
+# kcred/kdice print the SPEND and cannot ask whether a row could be paid at
+# all. The "at perfect alignment" column is the ceiling no play, deal or
+# policy can beat, so a row short of it is short by arithmetic. ~3 seconds.
+cd simulation && python napm.py knowledge 600
+
 # Check the generator still prints what the reprint manifest calls "before"
 # (the three-element cut lives as a RUNTIME MUTATION, so check_app_sync.py
 #  cannot see it at all - see the paragraph below the commands)
@@ -2286,6 +2294,59 @@ queued recovery and a full 17 dice all read 0.0% at every rung. A ONE-OFF
 REFILL CANNOT ANSWER A PER-TURN SHORTFALL - what the 17 dice buy is visible
 one column over, rows cleared 0.00 to 0.47 and strategy rolls taken 0.4 to
 2.1, so the pool is real and second order.
+
+AND 3.1 IS A FACT ABOUT THE DICE AND WAS QUOTED AS THE DIAGNOSIS OF STEP 3,
+which it is not - corrected 2027-01-01, on Jon's question, and the correction
+is bigger than the figure. KNOWLEDGE IS PAID FROM CREDITS: a paper's own
+subject first, then any other, and available dice only as a fallback above
+`NAPM_DIE_RESERVE`. `napm._pay()` has always done exactly that. So the
+paragraph above is accurate about the POOL and says nothing about the wall,
+and 3.1 is in any case the pool at the CONSTRUCTION boundary - by the time a
+row is met the player holds 6.8 / 6.4 / 5.8 / 4.5 dice.
+  AND THE HARNESS HAD BEEN PRINTING THE REFUTATION SINCE IT WAS WRITTEN.
+`arm_shape`'s `kcred` and `kdice` columns read about 4 Credits to half a die
+a day at every rung. A figure about the wrong resource sat quoted in the
+prose beside a table that disagreed with it, and nothing compared the two
+because nothing had to - both were right about their own question. THE SPEND
+COLUMNS CANNOT ASK WHETHER A ROW COULD BE PAID, only what paid it, which is
+why `python napm.py knowledge` was written the same day:
+
+    rung       al/oth    asks  Credits     dice    Credits  at perfect
+                                    held     held      cover   alignment
+    Easy        4/2       7.0      2.4      6.8        37%         72%
+    Standard    3/2       7.0      2.8      6.4        40%         66%
+    Hard        2/1       7.0      3.8      5.8        30%         63%
+    Nobulous    2/1+1    10.0      4.1      4.5        15%         39%
+
+"At perfect alignment" gives every Credit in hand the ALIGNED rate, which no
+play, deal or policy can beat, so a row short of that column is short by
+ARITHMETIC: between a quarter and three fifths of rows are unpayable by
+Credits however they are allocated.
+  AND READ THAT COLUMN AND NOT THE MEANS. 4.1 Credits at 2 aligned is 8.2
+against a 10.0 ask, which reads as "Nobulous is unpayable outright" and is a
+statement about MEANS; per row it is payable 39% of the time. A MEAN CANNOT
+SAY A ROW IS IMPOSSIBLE - it can only say the average one is short, which is
+a number to print rather than a number to fix.
+  AND THE RUNG MOVES BOTH HANDLES AT ONCE, which is why Easy and Hard sit so
+close. The aligned rate falls 4 / 3 / 2 / 2 while `nap.CREDITS_TO_LEAVE`
+rises 3 / 4 / 5 / 7, so Easy holds 2.4 Credits worth 4 each and Hard 3.8
+worth 2 - 9.6 against 7.6 of knowledge, for a row asking 7.0 either way.
+  TWO ESCAPES ARE CLOSED, MEASURED. The dice fallback is INERT - `die
+reserve 3` and `die reserve 10` both read 0.0% at every rung, identical
+|off| 43.25, so the reserve of 6 is not what shuts it and opening it
+entirely changes nothing. And REFUSING COSTS MORE THAN PAYING: a forfeit is
+1 Health a paper against `HP_START` 2, so `forfeit down to 0 Health (the
+control)` also reads 0.0%, driving unfinished from 1.66 to 0.05 by giving
+the whole row up and dying of it. You cannot pay the row and you cannot
+decline it.
+  AND IT MOVES WHERE A FIX WOULD GO. Everything below this paragraph - the
+recovery sweep, the shape dials, and the candidate `the day alone recovers
+12` at |off| 2.33 - is about the DICE pool, which is not the resource step 3
+spends. That does not make the sweep wrong, since dice are what rolls
+against a Target and the Targets are 63 against a day's ~44. It means the
+WALL and the SHORTFALL are two problems and every arm in that file addresses
+only the second. The Credit-to-knowledge exchange rate and the subject match
+of a randomly dealt row are untouched by all of it.
 
 AND RECOVERY IS THE ONLY AXIS THAT REACHES THE LADDER. One at a time, 600
 games a rung: REC 9 reads 62.0 / 47.8 / 36.6 / 13.4, |off| 3.48, and clears
