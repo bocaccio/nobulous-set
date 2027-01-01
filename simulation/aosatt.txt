@@ -657,3 +657,82 @@ AND THE GUARD DID NOT CATCH THIS - THE TABLE DID.  A tier standing BELOW its
 solo cell breaks no rule, so the assertion is silent and correct.  This is the
 argument for keeping a printed arm beside every assertion, written down before
 the arm was run rather than after.
+
+
+THE CARRYOVER, IMPLEMENTED AT LAST - 2027-01-01
+===============================================
+
+ROOT ACCESS IS THE ONLY NRJ CARD WHOSE TEXT NAMES THIS FINALE, and for the
+five days between the card gaining the word "mission" (2026-12-27) and this
+entry it reached nothing.  aos.py spends the charge at `deck == "Advanced"`,
+this ending runs no Advanced Program, and nothing else touched bkd["root"]:
+a Routine claimed in construction arrived at the boundary held and unspent
+and sat there for the whole finale.
+
+NOTHING WAS WRONG IN ANY OWNER.  The card prints the clause, check_app_sync
+passed, coverage.py counted Root Access as modelled - correctly, against a
+call site in a phase the table does not play - and aosatt.check() had nothing
+to say.  That is the shape: a clause can be printed, registered, covered and
+dead.
+
+WHAT IT IS WORTH (aosatt.py carry, 250 games a technician, 1500 a cell,
+tier III, ONE STREAM PER GAME so construction is bit-identical down each
+block and REACH is the control):
+
+  rung      root     win    REACH     FIN    held  spent  fail   dFIN
+  Easy      none    61.3%   62.7%   97.8%    0.00   0.00  0.20
+  Easy      last    62.0%   62.7%   98.9%    0.72   0.01  0.19   +1.2
+  Easy      spend   62.1%   62.7%   99.1%    0.72   0.10  0.07   +1.4
+  Standard  none    41.7%   42.8%   97.4%    0.00   0.00  0.27
+  Standard  last    42.1%   42.8%   98.4%    0.58   0.01  0.26   +1.1
+  Standard  spend   42.1%   42.8%   98.4%    0.58   0.12  0.12   +1.1
+  Hard      none    24.6%   30.2%   81.5%    0.00   0.00  0.42
+  Hard      last    24.7%   30.2%   81.9%    0.49   0.02  0.40   +0.4
+  Hard      spend   26.2%   30.2%   86.8%    0.49   0.14  0.24   +5.3
+  Nobulous  none     6.8%   17.5%   38.9%    0.00   0.00  0.58
+  Nobulous  last     7.1%   17.5%   40.5%    0.38   0.06  0.54   +1.5
+  Nobulous  spend    7.7%   17.5%   44.3%    0.38   0.16  0.33   +5.3
+
+REACH IS IDENTICAL DOWN EVERY BLOCK, which is the control and not a
+coincidence: seeded per game, a finale dial cannot reach construction, so FIN
+is the only column that can move.  The first version of this arm shared one
+stream per technician and read REACH 61.7 / 64.3 / 64.7 across three settings
+of a dial that cannot touch construction - a few points of divergence against
+an effect of a few points is not a measurement.
+
+THE CLAUSE CARRIES THE HARD END AND ONLY THE HARD END: +1.4 / +1.1 / +5.3 /
++5.3 of FIN.  Same shape as every other finale lever here, for the same
+reason - the threat row is inert at Easy and Standard, so a finale with no
+real loss pressure cannot be improved.
+
+AND IT HALVES THE FAILED MISSIONS OF A FINALE: 0.20 -> 0.07, 0.27 -> 0.12,
+0.42 -> 0.24, 0.58 -> 0.33.  A whole finale averages well under one mission
+failure, so one charge covers most of what there is to cover.  That is why
+`held` matters more than `spent`: the charge arrives in 38-72% of finales
+(claiming needs a completed Program with Optimal Implementation on at least
+two elements, which is harder at the hard rungs, so the card is SCARCEST
+where it is worth most) and is spent in 10-16%.
+
+HOLDING IT IS THE WORSE POLICY, which is not obvious.  `last` keeps the
+charge for the failure that would end the game and therefore usually never
+spends it at all - 0.01 to 0.06 a finale - because at the hard rungs the
+game ends some other way, the payload or the grind, while the charge is
+being saved.  `spend` buys a MISSION and the win condition is every mission;
+`last` buys a life in a phase where lives are not the binding constraint.
+The default is `spend`, which is also aos.py's own idiom for this card and
+spend_backdoor()'s default: the rulebook teaches no policy here, so the
+model follows the owner that already had one.
+
+WHAT IT DOES TO THE TIER TABLE (aosatt.py tiers 200, 1200 a cell).  Tier III's
+dFIN was -1.0 / -2.0 / -5.7 / -20.7 on 2026-12-31 and is +0.1 / +0.2 / +1.6 /
+-18.9 now.  So the carryover recovers about a tenth of what the Covert Sensor
+Array costs at Nobulous and slightly more than all of it at the top three
+rungs.  No tier stands above its own solo cell in either phase; the guard is
+still silent and still right.
+
+AND IT TURNED A NOTE AROUND RATHER THAN DELETING ONE.  The comment above
+tier_cells() said "a tier's effect on the FIN column is expected to be nil,
+and a FIN column that moves is either the player reallocating or a bug".
+That was a claim about a hole in the model wearing the clothes of a claim
+about the cards.  It now says tier III and tier III alone is expected to lift
+FIN, which is a prediction that can fail.

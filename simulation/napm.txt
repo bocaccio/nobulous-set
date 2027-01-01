@@ -382,3 +382,87 @@ the shipped exam unladderable, which is a different claim and a fatal one.
 It does not price the pick and the level as separate levers.  They trade
 against each other at roughly one pick for one and a half REC, so any cell
 quoted here is a PAIR.
+
+
+THE CARRYOVER, IMPLEMENTED AT LAST - 2027-01-01
+===============================================
+
+FOUR TIER III DEVIOUS OPPORTUNITIES PRINT "Final Exam:" and all four reached
+nothing for as long as this model existed.  Raid the Supply Cabinet (recover
+up to 3 dice of different colours), Helpful Test Subject (reroll the misses
+of one roll), Nobulous Owes You One (reduce one Target by 3) and Definitely
+Curriculum-Approved (ignore one printed restriction) are spent inside
+nap.final_exam(), which this file's Game replaces WHOLESALE.  A player who
+bought the overlay, earned a coupon and carried it past Preparation arrived
+at a day with no moment to spend it in.
+
+NOTHING WAS WRONG IN ANY OWNER, which is why it sat there: the cards say
+"Final Exam", the ending IS the Final Exam, coverage.py counted all six as
+modelled against real call sites in nap.py, and check() passed.
+
+NOTHING HAD TO BE REWORDED, which is the finding.  The nine papers ARE the
+twelve examinations - same names, same restriction clauses, read through
+nap.EXAM_NEED - so "one exam's Target" is one paper's Target and "one exam's
+printed restriction" is one paper's rule.  The unit moved from an exam to a
+paper and the cards did not have to move with it.  nap.ignore_worth() was
+EXTRACTED rather than copied, because the clauses are not the only thing with
+one owner: so is the policy that reads them.  Proved pure over all fifteen
+rules either function can see.
+
+WHAT THEY ARE WORTH (napm.py carry, 300 games a cell, tier III, one stream
+per game so `reach` is the control):
+
+  printed REC 3            win    reach   clear  unfin   held  spent
+  Easy      none          0.0%    73.3%    0.00   1.54   0.55   0.00
+  Easy      spend         0.0%    73.3%    0.00   1.50   0.55   0.53
+  Standard  none          0.0%    63.3%    0.00   1.66   0.62   0.00
+  Standard  spend         0.0%    63.3%    0.00   1.64   0.62   0.61
+  Hard      none          0.0%    58.0%    0.00   1.84   0.69   0.00
+  Hard      spend         0.0%    58.0%    0.00   1.75   0.69   0.67
+  Nobulous  none          0.0%    48.0%    0.00   2.05   0.63   0.00
+  Nobulous  spend         0.0%    48.0%    0.00   1.92   0.63   0.60
+
+  NAPM_REC 12              win    reach   clear  unfin   held  spent
+  Easy      none         49.3%    73.3%    1.58   0.49   0.55   0.00
+  Easy      spend        52.0%    73.3%    1.67   0.45   0.55   0.45   +2.7
+  Standard  none         38.7%    63.3%    1.37   0.65   0.62   0.00
+  Standard  spend        40.3%    63.3%    1.49   0.56   0.62   0.55   +1.7
+  Hard      none         26.7%    58.0%    1.10   0.64   0.69   0.00
+  Hard      spend        28.7%    58.0%    1.21   0.59   0.69   0.62   +2.0
+  Nobulous  none          7.7%    48.0%    0.48   0.89   0.63   0.00
+  Nobulous  spend        10.3%    48.0%    0.64   0.81   0.63   0.63   +2.7
+
+MEASURED TWICE, AT THE PRINTED REC AND AT A LIVE ONE, which is this file's own
+standing rule applied to its own carryover: at the printed REC 3 no rung wins
+at all, so the win column cannot move however much the coupons do, and a dial
+measured in a game nobody wins has not been measured.  The printed block shows
+them acting anyway - `unfin` falls 1.54 -> 1.50, 1.66 -> 1.64, 1.84 -> 1.75,
+2.05 -> 1.92 - which is the right reading of a zero: they act, and the day is
+beyond them.
+
+AT A LIVE REC THEY ARE +2.7 / +1.7 / +2.0 / +2.7.  Flat across the ladder, so
+they shift the level and do not re-ladder it, and +2.7 at Nobulous is 7.7% to
+10.3%, a third more games.  `reach` is identical down every block: the coupons
+are spent after Preparation and do not touch it.
+
+NEARLY EVERY COUPON THAT ARRIVES IS SPENT - 0.53 of 0.55 at Easy, 0.60 of 0.63
+at Nobulous.  The gates are final_exam's own wherever the structure allowed
+it, and the one that had to be re-derived is the recovery: final_exam spends
+it when the pool is shorter than the Target it is about to pay, and THIS DAY
+IS SHORT OF DICE FROM THE MORNING ON - 3.1 available of 17 at the boundary -
+so the same wording would fire on the first strategy roll of every game and
+turn a rescue into a one-off refill.  The gate kept is a pool that cannot
+finish ANYTHING: fewer dice than the cheapest open paper still needs.
+
+A HALF-CLAUSE IS INHERITED AND IS NAMED HERE RATHER THAN FIXED QUIETLY.  Raid
+the Supply Cabinet prints "recover up to 3 dice of different colors OR ALL
+DICE OF ONE NON-RED COLOR".  nap.final_exam() implements the first half only,
+and this day implements exactly what nap.py does, so the second half is
+unmodelled in both.  Every NAP figure in this repository was measured that
+way; it is a real gap and not a new one.
+
+WHAT THIS DOES NOT SAY.  It does not land the day: +2.7 against a 43-point
+miss is nothing, and the candidate is still `the day alone recovers 12`.
+What it changes is that the one NRJ lever this ending has is now in the
+measurement rather than outside it, so every tier III figure dated before
+2027-01-01 was measured with NAP's only carryover switched off.

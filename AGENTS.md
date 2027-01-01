@@ -486,10 +486,12 @@ elements and no Limitations: a Program is spent for a flat 3 or 2
 successes. FOUR CONSEQUENCES, each checkable:
 
   - `Root Access` is the ONLY NRJ card whose text names the finale, and its
-    reward is "treat one failed element as successful". There are no
-    elements, so it CANNOT BE SPENT. In the campaign that is not merely a
-    dead card: the Research Pool scores claimed-and-spent at -1 and
-    claimed-and-still-held at -2, so claiming it is now a guaranteed -2.
+    reward was "treat one failed element as successful". There are no
+    elements, so it COULD NOT BE SPENT. BOTH HALVES OF THAT ARE NOW UNDONE -
+    the card gained "or mission" on 2026-12-27 and `aosatt.py` implements
+    the mission clause since 2027-01-01 - so read this bullet as the
+    diagnosis that led there and not as the state of things. It is the one
+    NRJ card that reaches this ending.
   - `Resource Fork` and `Garbage Collection` recover dice, which the stages
     finale measured as LITERALLY INERT - recovery 2 and recovery 0 gave the
     same 565 wins of 1200 on identical seeds. Dice deplete by design here,
@@ -589,6 +591,73 @@ asserts nine effects, nine names, nine texts and NO REPEATS, and was proved
 to reject a duplicated text, a duplicated name and an effect the book never
 mentions. A CHECK THAT READS ONLY THE NUMBERS CANNOT SEE A CARD LOSE ITS TEXT
 TO ANOTHER CARD.
+
+AND THE TWO CARRYOVERS WERE PRINTED AND UNIMPLEMENTED UNTIL 2027-01-01, in
+both new finale models at once, and NOTHING IN THE REPOSITORY WAS RED. AoS's
+`Root Access` prints "treat one failed element or mission as successful";
+`aos.py` spends the charge at `deck == "Advanced"` and the attrition ending
+runs no Advanced Program, so a Routine claimed in construction arrived at the
+boundary held and sat there. NAP's four Devious Opportunities print
+"Final Exam:" and are spent inside `nap.final_exam()`, which `napm.Day`
+replaces WHOLESALE. In both cases the card was right, the ending really is
+the one the card names, every registry agreed, and THE MODEL SIMPLY HAD NO
+CODE. This is `reachable-not-just-registered` one layer down: the player can
+reach the component and the MODEL cannot.
+  AND `coverage.py` SAID BOTH WERE MODELLED, correctly, against real call
+sites in a phase the table does not play. That is the hole that let it sit:
+"write a coverage claim as a predicate that a NAME cannot satisfy" was
+satisfied - these were call sites, not table entries - and the call sites
+were IN THE WRONG GAME. Both predicates now ask the ending THE BUTTON DEALS,
+and fall 6 to 2 and 5 to 4 when it stops reading the card. A CLAIM SATISFIED
+IN THE WRONG PHASE IS THE SAME CLASS OF ERROR AS A CLAIM SATISFIED BY A NAME.
+  NOTHING WAS REWORDED, which is the finding and the reason this was a model
+fix rather than a reprint. NAP's nine papers ARE the twelve examinations -
+same names, same restriction clauses, read live through `nap.EXAM_NEED` - so
+"one exam's Target" is one paper's Target and "one exam's printed
+restriction" is one paper's rule. `nap.ignore_worth()` was EXTRACTED rather
+than copied, because the clauses are not the only thing with one owner: so is
+the policy that reads them. Proved pure over all fifteen rules either
+function can see.
+  WHAT THEY ARE WORTH. Root Access is +1.4 / +1.1 / +5.3 / +5.3 of AoS FIN at
+tier III and halves a finale's failed missions (0.20 to 0.07 at Easy, 0.58 to
+0.33 at Nobulous); it arrives in 38-72% of finales and is SCARCEST WHERE IT IS
+WORTH MOST, since claiming needs Optimal Implementation on two elements. NAP's
+four are worth nothing at the printed REC - no rung wins there, so the win
+column cannot move - and +2.7 / +1.7 / +2.0 / +2.7 at the live REC 12, which
+is this file's own rule that a dial measured in a game nobody wins has not
+been measured. Both arms were run at BOTH, and `unfin` falls at the printed
+REC (1.54 to 1.50, 2.05 to 1.92), which is how a zero should be read: they
+act, and the day is beyond them.
+  AND HOLDING ROOT ACCESS IS THE WORSE POLICY, which is not obvious. `last`
+keeps the charge for the failure that would end the game and therefore
+usually never spends it at all - 0.01 to 0.06 a finale against `spend`'s 0.10
+to 0.16 - because at the hard rungs the game ends some other way, the payload
+or the grind, while the charge is being saved. `spend` buys a MISSION and the
+win condition is every mission; `last` buys a life where lives are not the
+binding constraint. The default is `spend`, which is `aos.py`'s own idiom for
+this card and `spend_backdoor()`'s default: the rulebook teaches no policy
+here, so the model follows the owner that already had one.
+  ONE STREAM PER GAME, AND THAT IS WHAT MAKES EITHER ARM READABLE. Both files
+play a cell off one Random, so a finale consuming a different amount of
+randomness moves every LATER game's construction - the first `carry` arm read
+REACH 61.7 / 64.3 / 64.7 across three settings of a dial that cannot touch
+construction. Seeded per game, REACH (AoS) and `reach` (NAP) are identical
+down every block BY CONSTRUCTION, which turns them into the control: the only
+column left that can move is the one the dial owns.
+  AND A NOTE WAS TURNED AROUND RATHER THAN DELETED. `aosatt.py`'s comment
+above `tier_cells()` said "a tier's effect on the FIN column is expected to be
+nil, and a FIN column that moves is either the player reallocating or a bug" -
+a claim about a hole in the model wearing the clothes of a claim about the
+cards. It now predicts that tier III and tier III ALONE lifts FIN, which is a
+prediction that can fail. Tier III's dFIN went -1.0 / -2.0 / -5.7 / -20.7 to
++0.1 / +0.2 / +1.6 / -18.9, so the carryover recovers about a tenth of what
+the Covert Sensor Array costs at Nobulous. No tier stands above its own solo
+cell in either phase; the guard is still silent and still right.
+  AND A HALF-CLAUSE IS INHERITED AND NAMED RATHER THAN FIXED QUIETLY. Raid
+the Supply Cabinet prints "recover up to 3 dice of different colors OR ALL
+DICE OF ONE NON-RED COLOR"; `nap.final_exam()` implements the first half only
+and the exam day implements exactly what it does, so the second half is
+unmodelled in both and every NAP figure here was measured that way.
 
 AND THE BOOK WAS STILL NAMING THE OLD BUTTON - "Press Start the Attrition
 Finale" - an hour after that label stopped existing. `_book_check` is

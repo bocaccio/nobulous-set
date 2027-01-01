@@ -126,6 +126,59 @@ def _aos_covert_sides():
     return 1 if (offered and fired) else 0
 
 
+def _nap_devious():
+    """Six of six - and the four EXAM coupons must reach the day on the button.
+
+    THIS PREDICATE ASKED nap.py ALONE UNTIL 2027-01-01, which is how four
+    printed clauses reached nothing for as long as napm.py existed. Every
+    coupon had a call site in nap.final_exam(); the ending the NAP button
+    deals is napm.Day, which replaces that method WHOLESALE, so all six
+    counted as modelled and four of them could not be spent at the table.
+    Nothing went red: the cards were right, the ending really is called the
+    Final Exam, and the model simply had no code.
+
+    SO A CARD WHOSE TEXT NAMES THE FINAL EXAM IS MODELLED WHEN THE FINAL
+    EXAM THE BUTTON DEALS SPENDS IT. The four are asked of napm as well;
+    free_task and credit are not, because they pay out during the
+    apprenticeship and napm inherits that phase unchanged. The napm site
+    asked for is the REMOVE and not a membership test - a coupon is modelled
+    when the day takes it off the player, and two of the four read their
+    membership as `not in` inside a guard clause, which a membership
+    template would have missed while the code was right.
+    """
+    n = 0
+    for _t, p in nap.DEVIOUS:
+        here = (reads(nap, '"%s" in self.devious_coupons' % p)
+                or reads(nap, 'payout == "%s"' % p))
+        if p in nap.EXAM_COUPONS:
+            here = here and reads(napm, 'g.devious_coupons.remove("%s")' % p)
+        n += bool(here)
+    return n
+
+
+def _aos_backdoors():
+    """Five of six, and Root Access has to reach the finale it names.
+
+    THE SAME HOLE AS _nap_devious, ONE CARD WIDE. Root Access is the only
+    Backdoor Routine whose reward names the finale - "treat one failed
+    element or mission as successful" - and aos.py spends it at
+    `deck == "Advanced"`, which the attrition ending never runs. So the
+    claim passed on a call site in a phase the table does not play, for the
+    five days between the card gaining the word "mission" and aosatt.py
+    implementing it. A claim satisfied in the wrong phase is the "predicate
+    a NAME cannot satisfy" lesson one level up: the call site was real and
+    it was in the wrong game.
+
+    Packet Sniffer is the standing gap and is unchanged - see the Claim's
+    own note.
+    """
+    n = fires(aos, 'self.bkd.get("%s")', aos.BACKDOOR_ORDER)
+    if not (reads(aosatt, 'game.bkd.get("root")')
+            and reads(aosatt, 'self.stat["root_spent"]')):
+        n -= reads(aos, 'self.bkd.get("root")')
+    return n
+
+
 def _aosf_missions():
     """The eight mission cards: a Target and a clause that acts.
 
@@ -805,10 +858,15 @@ CLAIMS = [
                "only Unscheduled Demonstration prints a weaker version of "
                "it. FOLLOWING_EFFECTS = False restores the flat upkeep"),
     Claim("NRJ", "NAP Devious Opportunities", 6,
-          lambda: sum(1 for _, p in nap.DEVIOUS
-                      if reads(nap, '"%s" in self.devious_coupons' % p)
-                      or reads(nap, 'payout == "%s"' % p)),
-          note="SIX OF SIX SINCE 2026-11-06. Definitely Curriculum-Approved "
+          _nap_devious,
+          note="SIX OF SIX SINCE 2026-11-06, AND SIX IN THE ENDING THE "
+               "BUTTON DEALS ONLY SINCE 2027-01-01 - this predicate asked "
+               "nap.py alone until then, and the four cards printing "
+               "\"Final Exam:\" were spent in a method napm.Day replaces "
+               "wholesale. Worth +2.7 / +1.7 / +2.0 / +2.7 points of win "
+               "rate at a live REC (napm.py carry), and nothing at the "
+               "printed one, where no rung wins at all. SIX OF SIX SINCE "
+               "2026-11-06. Definitely Curriculum-Approved "
                "ignores one exam's printed restriction and there was no "
                "restriction to ignore: earned in 153 of 6000 Tier III games "
                "and paid in 0 of them. With all twelve now modelled it is "
@@ -836,7 +894,7 @@ CLAIMS = [
                "scoring corruption and element_values applies it. "
                "CORRUPT_MODE = \"generic\" restores the stand-in"),
     Claim("NRJ", "AoS Backdoor Routines", 5,
-          lambda: fires(aos, 'self.bkd.get("%s")', aos.BACKDOOR_ORDER),
+          _aos_backdoors,
           gaps=["Packet Sniffer"],
           note="\"look at the next Limitation before selecting a Program\" "
                "and play() takes Programs off a shuffled queue, so there is "

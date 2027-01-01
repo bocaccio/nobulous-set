@@ -204,12 +204,43 @@ ATT_THREAT_WHENS = ("soon", "last")
 ATT_POOL = None           # None = the printed 17; a number overrides it
 ATT_REC = None            # None = whatever construction left; a number overrides
 
+# ROOT ACCESS, THE ONE NRJ CARD WHOSE TEXT NAMES THIS FINALE. Tier III's
+# sixth Backdoor Routine prints "In the finale, treat one failed element OR
+# MISSION as successful" - the second half added 2026-12-27 - and until
+# 2027-01-01 it reached nothing. aos.py spends the charge at
+# `deck == "Advanced"`, this ending runs no Advanced Program, and nothing
+# else touches bkd["root"]: a Routine claimed in construction arrived at the
+# boundary held and unspent and sat there for the whole finale. The card was
+# printed, the clause was live at the table, and the model played a game in
+# which it did not exist. THAT IS NOT A TUNING QUESTION - it is the one place
+# the campaign reaches this ending, so every tier III figure recorded before
+# today was measured with AoS's only carryover switched off.
+#
+# A MISSION IS WORTH FAR MORE HERE THAN AN ELEMENT IS THERE. aos.py prices
+# the element half at +1.6 against a Tier II trough of 28.2%; a mission
+# treated as successful LEAVES THE DEMAND, fires its own clause AND its
+# Assembly effect, and does not charge ATT_FAIL_HP from a floor of 3. One
+# charge, one mission, and the win condition is every mission - so the same
+# card is a Health saver in construction and a whole turn in the finale.
+#
+#   spend  the first failed mission becomes a completion. aos.py's own
+#          idiom for this card, and spend_backdoor()'s default.
+#   last   hold it until the Health this failure costs would end the game,
+#          which is spend_backdoor()'s "last" arm. A card with only a greedy
+#          policy has no interval, and a decision is priced by the gap
+#          between playing it well and not looking.
+#   none   the clause never reaches. What every figure in aosatt.txt dated
+#          before 2027-01-01 was measured through, so it is how one of them
+#          is reproduced - not a design option.
+ATT_ROOT = "spend"
+ATT_ROOTS = ("spend", "last", "none")
+
 _DEFAULTS = dict(ATT_COMMIT_MARGIN=1.0, ATT_THREAT_WANT=3,
                  ATT_SURVIVE_WANT=1, ATT_GRIND_HP=0,
                  ATT_PROGRAM="cheapest", ATT_EFFECTS=True, ATT_CLAUSES=True,
                  ATT_POLICY="read", ATT_THREAT_FLOOR=1,
                  ATT_THREAT_WHEN="last", ATT_RATCHET_FLOOR=1,
-                 ATT_POOL=None,
+                 ATT_POOL=None, ATT_ROOT="spend",
                  ATT_REC=None, ATT_MISSIONS=dict(ATT_MISSIONS),
                  ATT_APPROACH=dict(ATT_APPROACH), ATT_FLIP_COST=4,
                  ATT_PAYLOAD=3, ATT_PROG_REG=3, ATT_PROG_OVER=2,
@@ -341,6 +372,16 @@ class Finale(object):
         self.empty_turn = None
         self.stat = collections.Counter()
         self.stat["dealt"] = len(self.todo)
+        # ROOT ACCESS CARRIES OVER, AND IT IS THE ONLY NRJ CARD THAT DOES.
+        # claim_backdoor() is gated on tier III, so bkd is empty at every
+        # other tier and this reads 0 without a test for the tier here -
+        # which is the right shape: the gate belongs to the card, not to the
+        # finale. `held` is counted separately from `spent` because a charge
+        # that arrives and is never used is a different finding from one
+        # that never arrives.
+        self.root = 1 if (_d("ATT_ROOT") != "none"
+                          and game.bkd.get("root")) else 0
+        self.stat["root_held"] += self.root
 
     # -------------------------------------------------------------- the row
 
@@ -553,12 +594,23 @@ class Finale(object):
         got, _n = self.attempt(target - paid, rolls, ban=ban)
         self.stat["missions"] += 1
         if got + paid < target:
-            self.stat["failed"] += 1
-            self.hp -= 2 if clause == "noreturn" else _d("ATT_FAIL_HP")
-            if self.hp <= 0:
-                self.stat["lost_health"] = 1
-                return False
-            return True
+            # ROOT ACCESS: "treat one failed ... mission as successful." The
+            # dice and the Program are spent either way - the charge buys the
+            # OUTCOME and not the attempt - so the card leaves the demand and
+            # its clause and Assembly effect fire below exactly as a real
+            # completion's do. That is what "as successful" says, and it is
+            # why one charge is worth a whole mission here rather than the
+            # 1 Health the failure would have cost.
+            if self.root and self._root_now(clause):
+                self.root = 0
+                self.stat["root_spent"] += 1
+            else:
+                self.stat["failed"] += 1
+                self.hp -= 2 if clause == "noreturn" else _d("ATT_FAIL_HP")
+                if self.hp <= 0:
+                    self.stat["lost_health"] = 1
+                    return False
+                return True
         # Complete. The card leaves the demand; its on-success clause and the
         # Assembly effect both fire now.
         self.todo.pop(0)
@@ -577,6 +629,24 @@ class Finale(object):
             self.recover(3)
         if _d("ATT_EFFECTS") and spent:
             self.fire(spent[0]["asm"])
+        return True
+
+    def _root_now(self, clause):
+        """Spend the Root Access charge on THIS failed mission?
+
+        "last" is not obviously the cautious arm. Holding the charge for the
+        failure that would end the game saves a life; spending it on the
+        first failure saves a MISSION, and the win condition is every
+        mission - so the greedy arm buys progress and the patient one buys
+        survival, which is the same trade the payload stack is. Measured in
+        `carry`.
+        """
+        how = _d("ATT_ROOT")
+        if how == "none":
+            return False
+        if how == "last":
+            cost = 2 if clause == "noreturn" else _d("ATT_FAIL_HP")
+            return self.hp - cost <= 0
         return True
 
     def reveal(self):
@@ -1172,9 +1242,15 @@ def by_grind(games=400):
 #     element, so none of them acts after construction.
 #   - Tier III's six Backdoor Routines: every CLAIM CONDITION reads a
 #     Program run element by element, so a Routine can only be claimed in
-#     construction. Only Root Access's reward names the finale.
-# So a tier's effect on the FIN column is expected to be nil, and a FIN
-# column that moves is either the player reallocating or a bug.
+#     construction. Only Root Access's reward names the finale - AND IT
+#     REACHES IT SINCE 2027-01-01. For as long as this file existed before
+#     that the clause was printed and unimplemented, so the sentence that
+#     stood here - "a tier's effect on the FIN column is expected to be nil"
+#     - was a claim about a hole in the model dressed up as a claim about
+#     the cards. A guard whose premise dies is turned around, not deleted:
+#     the expectation now is that tier III and tier III ALONE lifts FIN, by
+#     about a point at Easy and Standard and 1.6 at Hard, and that I and II
+#     still move it only through the machine the player arrives with.
 
 TIERS = ("none", "I", "II", "III")
 
@@ -1302,12 +1378,81 @@ def by_tiers(games=200):
     else:
         print("No tier stands above its own solo cell, in either phase.")
     print()
-    print("THE FIN COLUMN IS THE ONE TO ARGUE WITH. Nothing in any tier acts")
-    print("after construction except Root Access's reward, so a tier moving")
-    print("FIN is the player arriving with a different machine - which is a")
-    print("real effect and not a finale effect. The tiers do not reach this")
-    print("ending; see the note above this function for card by card.")
+    print("THE FIN COLUMN IS THE ONE TO ARGUE WITH. Tier I and tier II")
+    print("still reach nothing after construction, so their FIN is the")
+    print("player arriving with a different machine - a real effect and not")
+    print("a finale effect. TIER III IS NOW BOTH: Root Access's reward acts")
+    print("in the finale since 2027-01-01, worth about a point of FIN at")
+    print("Easy and Standard and 1.6 at Hard (`carry` prices it). What is")
+    print("left of Nobulous III's deficit is the Covert Sensor Array, which")
+    print("trades row control for Program recovery where the row IS the")
+    print("clock; see the note at EFFECTS.")
     return cells
+
+
+def by_carry(games=400):
+    """ROOT ACCESS, the one NRJ card that reaches this ending.
+
+    TIER III ONLY, BECAUSE THE CARD ONLY EXISTS THERE. claim_backdoor() is
+    gated on the tier, so an arm run at no tier measures nothing and would
+    read as the clause being worthless - the zero that means "did not act
+    here" and never "cannot act". Every line below is tier III.
+
+    ONE STREAM PER GAME, WHICH THE REST OF THIS FILE DOES NOT DO. run()
+    plays a technician's games off one Random, so a finale that consumes a
+    different amount of randomness shifts every LATER game's construction -
+    and the first version of this arm read REACH 61.7 / 64.3 / 64.7 across
+    three settings of a dial that cannot touch construction. A few points of
+    divergence against an effect of a few points is not a measurement. Seeded
+    per game, REACH is identical down the three arms BY CONSTRUCTION, which
+    makes it the control: FIN is then the only column that can move, and the
+    dial is a finale dial.
+
+    READ `held` BEFORE `spent`. A charge that never arrives and a charge
+    that arrives and is never used are different findings with the same win
+    rate, and only the first is a reason to leave the clause alone.
+    """
+    print("ROOT ACCESS AT TIER III: the only NRJ carryover this ending has.")
+    print("`none` is the clause switched off - every aosatt.txt figure")
+    print("dated before 2027-01-01 was measured through it.")
+    print("ONE STREAM PER GAME, so REACH is identical across the three arms")
+    print("and FIN is the only column the dial can move. held/spent are")
+    print("PER FINALE; `fail` is failed missions per finale.")
+    print()
+    print("  %-8s %-7s %7s %7s %7s  %6s %6s %6s  %s"
+          % ("rung", "root", "win", "REACH", "FIN", "held", "spent",
+             "fail", "dFIN"))
+    comp_of = {r: aos.LEVELS[r] for r in RUNGS}
+    for rung in RUNGS:
+        base = None
+        for how in ATT_ROOTS[::-1]:
+            configure(ATT_ROOT=how)
+            wins = n = fin = 0
+            stat = collections.Counter()
+            for ti, t in enumerate(aos.TECHS):
+                for k in range(games):
+                    g = Game(rung, random.Random(SEED * 1000 + ti * 100000 + k),
+                             "III", composition=comp_of[rung], tech=t)
+                    if g.play():
+                        wins += 1
+                    n += 1
+                    st = getattr(g, "_att_stat", None)
+                    if st is not None:
+                        fin += 1
+                        stat.update(st)
+            per = float(max(1, fin))
+            f = 100.0 * stat["won"] / per
+            tail = "" if base is None else "%+5.1f" % (f - base)
+            if base is None:
+                base = f
+            print("  %-8s %-7s %6.1f%% %6.1f%% %6.1f%%  %6.2f %6.2f %6.2f  %s"
+                  % (rung, how, 100.0 * wins / n, 100.0 * fin / n, f,
+                     stat["root_held"] / per, stat["root_spent"] / per,
+                     stat["failed"] / per, tail))
+    configure()
+    print()
+    print("`none` is the baseline of each block, so dFIN is what the printed")
+    print("clause is worth to a finale that reaches it.")
 
 
 def reached_finale(g):
@@ -1776,6 +1921,70 @@ def check():
         bad.append("tier III changes nothing: both reach %.1f%%"
                    % got["none"])
 
+    # 8. ROOT ACCESS REACHES THIS FINALE. Three arms, because the clause was
+    # printed on the card for five days while reaching nothing at all and
+    # every local invariant held - the model simply never looked at
+    # bkd["root"] after construction. A clause is implemented when it CHANGES
+    # SOMETHING at the tier that prints it and NOTHING at the tiers that do
+    # not, so both halves are asserted, and the card is read as source to
+    # make sure the words are still on it.
+    nrj = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       os.pardir, "generator", "build_nrj.py")
+    try:
+        cards = open(nrj, encoding="utf-8").read()
+    except IOError:
+        cards = ""
+        bad.append("build_nrj.py is not where this check expects it")
+    if cards and ("treat one failed element or mission as successful"
+                  not in cards):
+        bad.append("Root Access no longer prints the mission clause this "
+                   "finale implements")
+
+    def _root(tier, how, seeds=90):
+        """FIN and the charge counters at one tier under one setting.
+
+        ONE STREAM PER GAME, for by_carry's reason: a finale that consumes a
+        different amount of randomness would move construction in the later
+        games of a shared stream, and this assertion is about a few points.
+        """
+        configure(ATT_ROOT=how)
+        fin = 0
+        st = collections.Counter()
+        for k in range(seeds):
+            g = Game("Hard", random.Random(31337 + k), tier,
+                     composition=aos.LEVELS["Hard"], tech="architect")
+            g.play()
+            s_ = getattr(g, "_att_stat", None)
+            if s_ is not None:
+                fin += 1
+                st.update(s_)
+        return fin, st
+
+    f_on, s_on = _root("III", "spend")
+    f_off, s_off = _root("III", "none")
+    configure()
+    if f_on != f_off:
+        bad.append("ATT_ROOT moved construction: %d finales against %d"
+                   % (f_on, f_off))
+    if s_on["root_held"] == 0:
+        bad.append("no tier III finale ever arrives holding Root Access, so "
+                   "the carryover cannot be measured")
+    if s_on["root_spent"] == 0:
+        bad.append("Root Access is never spent in %d tier III finales" % f_on)
+    if s_on["failed"] >= s_off["failed"]:
+        bad.append("Root Access saved no mission: %d failures with the "
+                   "clause, %d without" % (s_on["failed"], s_off["failed"]))
+    # AND IT IS THE CARD'S TIER AND NOT THE FINALE'S. claim_backdoor() gates
+    # on tier III, so at every other tier the charge must never arrive - a
+    # carryover that leaked would hand six games' worth of NRJ content to a
+    # player who bought none of it.
+    for tier in ("none", "I", "II"):
+        _f, st = _root(tier, "spend", seeds=40)
+        if st["root_held"]:
+            bad.append("Root Access arrived at tier %s, which does not print "
+                       "it" % tier)
+    configure()
+
     for line in bad:
         print("  FAIL  %s" % line)
     print("%d check(s) failed" % len(bad))
@@ -1791,5 +2000,5 @@ if __name__ == "__main__":
           "dials": by_dials, "dead": by_dead, "floor": by_floor,
           "pace": by_pace, "grind": by_grind, "phases": by_phases,
           "stdmix": by_stdmix, "stdfin": by_stdfin,
-          "tiers": by_tiers}[what]
+          "tiers": by_tiers, "carry": by_carry}[what]
     fn(**({"games": g} if g else {}))

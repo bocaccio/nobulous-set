@@ -306,6 +306,29 @@ NAPM_SWEEPS = ("all", "missed", "unfinished")
 NAPM_ADEPT_DIE = "weakest"
 NAPM_ADEPT_DICE = ("weakest", "strongest")
 
+# THE NRJ CARRYOVER. Four Tier III Devious Opportunities - Raid the Supply
+# Cabinet, Helpful Test Subject, Nobulous Owes You One and Definitely
+# Curriculum-Approved - print "spend it once during the Final Exam, or
+# discard it during the apprenticeship to ignore one Setback's restrictions
+# for the rest of the game". All four are spent inside nap.final_exam(),
+# which this file's Game REPLACES WHOLESALE, so until 2027-01-01 a player
+# who bought the overlay, earned a coupon and carried it past Preparation
+# reached a day with no moment to spend it in.
+#
+# NOTHING WAS WRONG IN ANY OWNER, which is why it sat there. The cards print
+# "Final Exam", the ending IS the Final Exam, check() passed, and the model
+# simply had no code for them. So every tier III figure in napm.txt dated
+# before today was measured with NAP's only carryover switched off - and
+# that matters more here than in AoS, because this day reads 0.0% at every
+# rung and the coupons are among the few things that could put slack into
+# it.
+#
+#   spend  the four act, on the papers final_exam() would have chosen
+#   none   they reach nothing, which is how a figure recorded before
+#          2027-01-01 is reproduced. Not a design option.
+NAPM_COUPONS = "spend"
+NAPM_COUPON_MODES = ("spend", "none")
+
 _DEFAULTS = dict((k, v) for k, v in list(globals().items())
                  if k.startswith("NAPM_"))
 
@@ -423,6 +446,7 @@ class Day(object):
         self.adept_dice = 0
         self.knowledge_dice = 0
         self.knowledge_credits = 0
+        self.coupons = collections.Counter()   # the NRJ carryover, spent
         self.dead = None            # which step took the game
         self.dead_slot = None       # 0 Morning, 1 Afternoon, 2 Evening
         self.low_water = len(game.available)
@@ -460,6 +484,7 @@ class Day(object):
         self._special(row)
         if _d("NAPM_SLOT_REFILL"):
             self._rec(_d("NAPM_SLOT_REFILL"))
+        self._coupons(row)
 
         # 3. Prepare knowledge, in full, for the whole row - or forfeit.
         gave = self.forfeits
@@ -510,6 +535,104 @@ class Day(object):
         # 8. Move on. Nothing follows the Adept down - the model has no use
         # for its position, only for which turns of a slot cost a die.
         return True
+
+    # -- the NRJ carryover ------------------------------------------------
+
+    def _coupons(self, row):
+        """The two Devious Opportunities that act on a revealed paper.
+
+        NOTHING IS REWORDED, AND THAT IS THE FINDING. The nine papers ARE
+        the twelve examinations - same names, same restriction clauses, read
+        through nap.EXAM_NEED - so "one exam's Target" is one paper's Target
+        and "one exam's printed restriction" is one paper's rule. The unit
+        moved from an exam to a paper and the cards did not have to move
+        with it, which is why this is a model fix and not a reprint.
+
+        AND THE ROW IS REVEALED TOGETHER, which is the one place this is not
+        a transcription. nap.final_exam() turns its exams over one at a time
+        and spends on the FIRST that qualifies, because it cannot look
+        ahead; here three arrive at once, so spending on the dearest of the
+        three is a choice this table actually offers - and is still blind to
+        the two rows behind it.
+
+        BEFORE KNOWLEDGE, NOT AFTER. _prepare() forfeits from the cheap end
+        by printed Target, so a Target cut here can save a paper from being
+        given up - and the book's own order is that the row is revealed,
+        then paid for, then rolled.
+        """
+        g = self.g
+        if _d("NAPM_COUPONS") == "none" or not g.devious_coupons:
+            return
+        # "Ignore one Final Exam's printed restriction." Worth it on the
+        # same restrictions final_exam() spends it on - nap.ignore_worth is
+        # that predicate, extracted rather than copied, because a second
+        # reading here would be a second owner of what the card is for.
+        if "exam_ignore" in g.devious_coupons:
+            worth = [p for p in row if nap.ignore_worth(p.rule)]
+            if worth:
+                p = max(worth, key=lambda q: q.target)
+                g.devious_coupons.remove("exam_ignore")
+                p.rule = {}
+                self.coupons["ignore"] += 1
+        # "Reduce one exam's Target by 3", gated at 3 as final_exam() gates
+        # it. Every printed Target here is 6, 7 or 8, so the gate never
+        # binds - it is kept because the Targets are a dial and an arm that
+        # lowers them must not start paying this coupon out in full.
+        if "exam_target" in g.devious_coupons:
+            worth = [p for p in row if p.target >= 3]
+            if worth:
+                p = max(worth, key=lambda q: q.target)
+                g.devious_coupons.remove("exam_target")
+                p.target = max(1, p.target - 3)
+                self.coupons["target"] += 1
+
+    def _recover_coupon(self, live):
+        """"Recover 3 exhausted dice of different colors before any exam."
+
+        THE GATE IS THE DIFFICULT PART. final_exam() spends this when the
+        pool is shorter than the Target it is about to pay; this day is
+        SHORT OF DICE FROM THE MORNING ON - 3.1 available of 17 at the
+        boundary - so the same wording would fire on the first strategy
+        roll of every game and the coupon would become a one-off refill
+        rather than a rescue. The analogue kept here is a pool that cannot
+        finish ANYTHING: fewer dice than the cheapest open paper still
+        needs.
+        """
+        g = self.g
+        if _d("NAPM_COUPONS") == "none":
+            return
+        if "exam_recover" not in g.devious_coupons:
+            return
+        short = min([p.need() for p in live if not p.done] or [0])
+        if not short or len(g.available) >= short:
+            return
+        g.devious_coupons.remove("exam_recover")
+        seen = set()
+        for c in list(g.exhausted):
+            if c not in seen and len(seen) < 3:
+                g.exhausted.remove(c)
+                g.available.append(c)
+                seen.add(c)
+        self.coupons["recover"] += 1
+
+    def _reroll_coupon(self, p, used, values):
+        """"After rolling one exam, reroll any number of failed dice."
+
+        ON THE RAW VALUES AND BEFORE REPRICING, which is final_exam()'s own
+        order: a Crit a restriction reads down is still a Crit on the die,
+        and rerolling a hit to chase a better reading is not what the card
+        says. The gate is final_exam()'s too - this commitment came up
+        short of what the paper still needed.
+        """
+        g = self.g
+        if (_d("NAPM_COUPONS") == "none"
+                or "exam_reroll" not in g.devious_coupons
+                or sum(values) >= p.need() or 0 not in values):
+            return values
+        g.devious_coupons.remove("exam_reroll")
+        self.coupons["reroll"] += 1
+        return [roll(c, g.rng) if v == 0 else v
+                for c, v in zip(used, values)]
 
     # -- knowledge --------------------------------------------------------
 
@@ -695,6 +818,7 @@ class Day(object):
         # readings below matched on it and spared dice at random. Carry the
         # paper and the value with the colour instead.
         spent = []
+        self._recover_coupon(live)
         for _ in range(g.str_):
             p = self._pick(live)
             if p is None:
@@ -705,8 +829,10 @@ class Day(object):
                 break
             for c in used:
                 g.available.remove(c)
-            values = self._reprice(p.rule, used,
-                                   [roll(c, g.rng) for c in used])
+            values = self._reprice(
+                p.rule, used,
+                self._reroll_coupon(p, used,
+                                    [roll(c, g.rng) for c in used]))
             p.used += used
             p.values += values
             p.waived |= set(waived)
@@ -841,6 +967,10 @@ def _tally(stats, g, won):
     stats["adept"] += day.adept_dice
     stats["kdice"] += day.knowledge_dice
     stats["kcred"] += day.knowledge_credits
+    for k, v in day.coupons.items():
+        stats["coupon_" + k] += v
+    stats["coupons"] += sum(day.coupons.values())
+    stats["coupons_held"] += len(g.devious_coupons) + sum(day.coupons.values())
     stats["hp_in"] += g.hp + day.forfeits + day.unfinished
     if day.dead:
         stats["dead_" + day.dead] += 1
@@ -1044,6 +1174,86 @@ def check():
     # that the guard rejects a bent table, and that a tier is not INERT in
     # this model, since a guard over a dial that cannot act is a guard over
     # nothing. A zero means did not act, never cannot act.
+    # 9. THE FOUR COUPONS REACH THIS DAY. They printed "Final Exam:" and
+    # reached nothing for as long as this model existed, and every check in
+    # this file passed throughout - the cards were right, the ending really
+    # is the Final Exam, and there was simply no code. So assert the two
+    # halves a clause needs to be implemented: it must CHANGE SOMETHING at
+    # the tier that prints it and NOTHING at the tiers that do not, and
+    # EVERY ONE OF THE FOUR must fire, because four counters is the only
+    # thing that can tell one implemented coupon from four.
+    nrj = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                       os.pardir, "generator", "build_nrj.py")
+    try:
+        cards = open(nrj, encoding="utf-8").read()
+    except IOError:
+        cards = ""
+        bad.append("build_nrj.py is not where this check expects it")
+    # THE FOUR CARD TEXTS, not the shared footer - the footer is wrapped
+    # across two source lines and a phrase that encodes where a line broke
+    # is a check that fails when somebody reflows a paragraph. Each clause
+    # below is the one this day implements, so losing any of them should
+    # stop the model reading it.
+    for want in (
+            "Final Exam: before an exam roll, recover up to 3 dice of "
+            "different colors",
+            "Final Exam: after an exam roll, reroll any number of misses.",
+            "Final Exam: before an exam roll, reduce its Target by 3.",
+            "Final Exam: ignore one exam's printed restriction."):
+        if cards and want not in cards:
+            bad.append("no Devious Opportunity prints %r any more" % want)
+    if set(nap.EXAM_COUPONS) != set(("exam_recover", "exam_reroll",
+                                     "exam_target", "exam_ignore")):
+        bad.append("nap.EXAM_COUPONS is no longer the four cards this day "
+                   "spends: %r" % (nap.EXAM_COUPONS,))
+
+    def _coup(tier, how, seeds=150):
+        """The day's own progress at one tier under one coupon setting.
+
+        ONE STREAM PER GAME, for arm_carry's reason: a day that consumes a
+        different amount of randomness would move the apprenticeship of
+        every later game on a shared stream, and `reached` is the control
+        this assertion leans on.
+        """
+        configure(NAPM_COUPONS=how, NAPM_REC=12)
+        st = fresh()
+        old = (nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK)
+        nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK = nap.LEVELS["Hard"]
+        try:
+            for k in range(seeds):
+                g = Game("Prodigy", "-1", random.Random(77000 + k), tier)
+                _tally(st, g, g.play())
+        finally:
+            nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK = old
+        return st
+
+    # AT A LIVE REC, because at the printed REC 3 nothing wins at any rung
+    # and a dial measured in a game nobody wins has not been measured. This
+    # file's own standing rule, applied to its own assertion.
+    on, off = _coup("III", "spend"), _coup("III", "none")
+    configure()
+    if on["reached"] != off["reached"]:
+        bad.append("the coupons moved the apprenticeship: %d days against %d"
+                   % (on["reached"], off["reached"]))
+    if on["coupons"] == 0:
+        bad.append("no coupon was spent in %d tier III days" % on["reached"])
+    for k in ("ignore", "target", "recover", "reroll"):
+        if not on["coupon_" + k]:
+            bad.append("the %s coupon never fires: implemented and "
+                       "unreachable" % k)
+    if on["cleared"] <= off["cleared"]:
+        bad.append("the coupons cleared no extra row: %d against %d"
+                   % (on["cleared"], off["cleared"]))
+    # AND THEY ARE THE CARDS' TIER AND NOT THE DAY'S. The coupons are earned
+    # off Devious Opportunities, which are Tier III's deck, so a day at any
+    # other tier must never spend one.
+    for tier in ("none", "I", "II"):
+        st = _coup(tier, "spend", seeds=60)
+        if st["coupons"]:
+            bad.append("a coupon was spent at tier %s, which does not print "
+                       "one" % tier)
+    configure()
+
     bad += prove_tiers()
     st_none, st_iii = fresh(), fresh()
     run("Standard", "Prodigy", 120, 901, "none", st_none)
@@ -1552,14 +1762,87 @@ def arm_tiers(games):
     else:
         print("  no tier stands above its own solo cell at any rung.")
     print()
-    print("  AND THE FINALE CARRIES NO TIER. The four Tier III coupons that")
-    print("  print \"Final Exam:\" are spent in nap.final_exam(), which Day")
-    print("  replaces, so the reach column above is the whole of what a tier")
-    print("  does to this ending. That is a hole in the model: all four read")
-    print("  correctly against these nine papers, and two of them - the")
-    print("  colour recovery and the ignore-a-restriction - are worth far")
-    print("  more here than they were in the exam they were priced against.")
+    print("  THE FINALE CARRIES THE TIER SINCE 2027-01-01, and the reach")
+    print("  column is no longer the whole of what a tier does here. The")
+    print("  four Tier III coupons that print \"Final Exam:\" reached")
+    print("  nothing until then - they are spent in nap.final_exam(), which")
+    print("  Day replaces - so every tier III figure above this date was")
+    print("  measured with NAP's only carryover switched off. `carry` is")
+    print("  what they are worth; NAPM_COUPONS = \"none\" reproduces the old")
+    print("  reading.")
     return cells
+
+
+def arm_carry(games):
+    """THE NRJ CARRYOVER: the four coupons whose text names the Final Exam.
+
+    TWICE, AT THE PRINTED REC AND AT A LIVE ONE, which is this file's own
+    standing rule: every shape dial here reads 0.0% at the printed REC
+    because nothing wins at the printed REC, and a dial measured in a game
+    nobody wins has not been measured. The live block runs NAPM_REC 12, the
+    one cell found anywhere that lands this ladder.
+
+    TIER III ONLY, BECAUSE THE CARDS ONLY EXIST THERE. A coupon arm at
+    another tier measures nothing and would read as the clause being
+    worthless - the zero that means "did not act here" and never "cannot
+    act".
+
+    ONE STREAM PER GAME, NOT ONE PER APPRENTICE. run() plays a whole cell
+    off one Random, so a day that consumes a different amount of randomness
+    moves every LATER game's apprenticeship; seeded per game, `reach` is
+    identical down each block BY CONSTRUCTION, which makes it the control.
+    The coupons are spent after Preparation and must not touch what comes
+    before it.
+    """
+    print("  Tier III, %d games a cell, one stream per game." % games)
+    print("  `reach` is the control: it must not move. `clear` is rows of")
+    print("  three completed per day and `unfin` papers left at Evaluation,")
+    print("  which are what can move when the win column cannot.")
+    print("  held/spent are coupons PER DAY REACHED.")
+    print()
+    for label, kw in (("printed REC 3", {}),
+                      ("NAPM_REC 12 - the landing cell", {"NAPM_REC": 12})):
+        print("  %s" % label)
+        print("    %-7s %8s %8s  %6s %6s  %6s %6s"
+              % ("coupons", "win", "reach", "clear", "unfin",
+                 "held", "spent"))
+        for lvl in ORDER:
+            base = None
+            for how in NAPM_COUPON_MODES[::-1]:
+                configure(NAPM_COUPONS=how, **kw)
+                st = fresh()
+                wins = n = 0
+                old = (nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK)
+                nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK = nap.LEVELS[lvl]
+                try:
+                    each = max(1, games // len(APPS))
+                    for ai, a in enumerate(APPS):
+                        for k in range(each):
+                            g = Game(a, "-1",
+                                     random.Random(20000 + ai * 1000 + k),
+                                     "III")
+                            won = g.play()
+                            wins += bool(won)
+                            n += 1
+                            _tally(st, g, won)
+                finally:
+                    nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK = old
+                per = float(max(1, st["reached"]))
+                w = 100.0 * wins / n
+                tail = "" if base is None else "  %+5.1f" % (w - base)
+                if base is None:
+                    base = w
+                print("    %-7s %7.1f%% %7.1f%%  %6.2f %6.2f  %6.2f %6.2f%s"
+                      % (how, w, 100.0 * st["reached"] / n,
+                         st["cleared"] / per, st["unfinished"] / per,
+                         st["coupons_held"] / per, st["coupons"] / per,
+                         tail))
+            print("    %-7s %s" % ("", "^ " + lvl))
+            sys.stdout.flush()
+        print()
+    configure()
+    print("  `none` is each block's baseline, so the signed column is what")
+    print("  four printed cards are worth to a day that reaches them.")
 
 
 def main():
@@ -1586,8 +1869,11 @@ def main():
         arm_recovery(games or 1200)
     elif what == "tiers":
         arm_tiers(games or 600)
+    elif what == "carry":
+        arm_carry(games or 600)
     else:
-        print("arms: check peg shape policy budget recovery tiers fix dials")
+        print("arms: check peg shape policy budget recovery tiers carry "
+              "fix dials")
         return 2
     print()
     print("  %.0fs" % (time.time() - started))

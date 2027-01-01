@@ -740,6 +740,23 @@ DEVIOUS_CASH_EARLY = ()
 # counts only the distance bought.
 EXAM_COUPONS = ("exam_recover", "exam_reroll", "exam_target", "exam_ignore")
 
+
+def ignore_worth(rule):
+    """Is this restriction worth the one "ignore a restriction" coupon?
+
+    EXTRACTED 2027-01-01, UNCHANGED, because the clauses are not the only
+    thing with one owner - so is the policy that reads them. napm.py's exam
+    day spends these same four coupons on these same twelve cards, and a
+    second copy of this predicate there would be a second owner of what the
+    card is FOR. The expression is final_exam()'s own, moved and not
+    rewritten: the exams that forbid Red, because Red is the best die in the
+    box; the ones that demand dice or colours a bare Target would not have
+    needed; and the one that reprices every Crit, which costs about as much.
+    """
+    return bool(rule) and bool(
+        rule.get("no_red") or rule.get("dice", 0) >= 4
+        or rule.get("colors", 0) >= 4 or crit_worth(rule) < 2)
+
 # AND THE FOUR EXAM CARDS DO PRINT IT, which is what the paragraph above
 # got backwards. Found by the card audit of 2026-11-30, now CARD_AUDIT.md.
 #
@@ -2855,9 +2872,7 @@ class Game(object):
             # Red, because Red is the best die in the box, the ones that
             # demand dice or colours a bare Target would not have needed, and
             # the one that reprices every Crit, which costs about as much.
-            if rule and "exam_ignore" in self.devious_coupons and (
-                    rule.get("no_red") or rule.get("dice", 0) >= 4
-                    or rule.get("colors", 0) >= 4 or crit_worth(rule) < 2):
+            if "exam_ignore" in self.devious_coupons and ignore_worth(rule):
                 self.devious_coupons.remove("exam_ignore")
                 rule = {}
             # "Reduce one exam's Target by 3" - spend it on the worst exam.
