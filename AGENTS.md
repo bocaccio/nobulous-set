@@ -654,10 +654,14 @@ prediction that can fail. Tier III's dFIN went -1.0 / -2.0 / -5.7 / -20.7 to
 the Covert Sensor Array costs at Nobulous. No tier stands above its own solo
 cell in either phase; the guard is still silent and still right.
   AND A HALF-CLAUSE IS INHERITED AND NAMED RATHER THAN FIXED QUIETLY. Raid
-the Supply Cabinet prints "recover up to 3 dice of different colors OR ALL
-DICE OF ONE NON-RED COLOR"; `nap.final_exam()` implements the first half only
-and the exam day implements exactly what it does, so the second half is
-unmodelled in both and every NAP figure here was measured that way.
+the Supply Cabinet printed a second half that returned a whole colour at once;
+`nap.final_exam()` implements the first half only and the exam day implements
+exactly what it does, so the second half was unmodelled in both and every NAP
+figure here was measured that way. IT WAS RETIRED ON 2027-01-01 RATHER THAN
+IMPLEMENTED, and naming it is what made that the easy call: a clause no figure
+was ever measured through can be cut for free, and this one had ALSO become a
+duplicate of the exam day's own step 2. Name the half-clause and the decision
+about it gets made; leave it unnamed and it ships for another month.
 
 AND TIER III ON THE ASSEMBLIES IS ANSWERED, 2027-01-01, AND THE ANSWER IS NO.
 It was the strongest of the three re-cut proposals - by WHAT a tier touches
@@ -709,6 +713,69 @@ Array")]` and says any OTHER collision is a duplicate option - and another
 cleanly from the Covert card, a replacement being a forgery of the card it
 displaces with the two never in one offer, so the design IS coherent. It is
 coherent and worth nothing at half the ladder.
+
+AND ALL SIX DEVIOUS OPPORTUNITIES WERE REVISED ON 2027-01-01, TEXT ONLY, Jon's
+call. Every name, colour dot, Target and the four-bank/two-resolve split is
+UNTOUCHED - the names key `finale.CLAUSE_WORTH` and `build_nrj.py`'s own `IMP`
+table, the Targets hold Tier III at 81-88% of its own solo cell - and NO RULE
+MOVED, because `rules/nrj.html` and `rules/nap.html` describe the MECHANIC and
+neither quotes a card.
+  THE CARDS NAMED A MOMENT THE RULEBOOK NO LONGER HAD. `rules/nap.html` was
+rewritten around Final Examination Day on 2026-12-30 and says "strategy roll"
+fourteen times and the cards' own word for it NOT ONCE - while the SAME CARDS'
+Imposter clauses in `IMP` have used the book's word since they were written. One
+face, two names for one kind of moment, which is the Master Adept hub's fault of
+2026-12-30 in a second deck. Nothing in the generator reads two strings of one
+face against each other.
+  AND "REDUCE ITS TARGET" HAD LOST ITS ANTECEDENT. A roll has no Target in this
+ending; examinations do, and one strategy roll allocates successes among THREE
+of them. The card named a quantity that had stopped existing, and every check
+passed, because no check compares a card's pronoun against the thing it points
+at.
+  THE ONE DESIGN CHANGE IS A KNOWLEDGE CLAUSE. All four exam coupons acted at
+step 4 or later and this day is lost at STEP 3 - pay the whole row's knowledge
+in full before a die is rolled, or forfeit at 1 Health each - with every death
+an Evaluation and two thirds of them in the Morning, the period no recovery can
+reach. Not one of the four could be spent on it. Nobulous Owes You One now can,
+as an alternative to its target cut, with `NAPM_OWED` choosing.
+  AND IT IS INERT IN THE SHIPPED EXAM, WHICH IS WHY IT WAS SAFE. `nap.py` has
+no knowledge step, so the clause names nothing there. PROVED RATHER THAN
+ARGUED: the same probe on HEAD's `nap.py` and the working copy reads Nobulous
+none 21.79% / III 24.04% in BOTH, identical to the decimal over 2400 games a
+cell, and the diff is twelve comment lines and no code. That is what protects
+NAP's published Tier III, recorded as clearing its own solo cell by 0.2 points.
+  THE REVISION IS VALUE-NEUTRAL TO WITHIN HALF A POINT: the four are worth
++3.3 / +2.0 / +1.7 / +2.7 at `NAPM_REC` 12 against +2.7 / +1.7 / +2.0 / +2.7
+before it. READ THAT AS THE POINT. A text revision that moved the ladder would
+have been a balance change wearing a rewrite's clothes.
+  AND TWO OF ITS OWN NEW GUARDS CAUGHT THE WRITING OF THEM. The retired-phrase
+ban fired twice on `build_nrj.py`'s new COMMENTS, which quoted the retired
+wording verbatim to explain what had gone - this file's own `build.py` lesson
+of 2026-12-30, earned again the same week - and then A THIRD TIME, when the
+inertness guard read the word "knowledge" anywhere in `nap.py` and went red on
+a comment added to `nap.py` saying the clause is inert there. It reads
+`inspect.getsource(nap.Game.final_exam)` with comments stripped now. NAME THE
+THING WITHOUT THE PUNCTUATION THAT MAKES IT A REGISTRATION, AND POINT A GUARD
+AT THE CODE AND NOT THE FILE.
+  AND A SWEEP MUST CARRY ITS DIAL THROUGH EVERY `configure()`. The two-arm
+assertion set `NAPM_OWED` outside `_coup` and that helper's own `configure()`
+put it straight back, so both arms read an identical (5, 13) and the dial
+looked INERT when it was being overwritten. `aosrow.py`'s baseline inheritance
+running the other way - there an arm that named nothing inherited the last
+arm's dials, here an arm that named something had it taken away.
+  AND THE HISTORICAL QUOTES WERE LEFT ALONE. `HANDOFF.md` and
+`simulation/RESULTS.txt` quote the old text inside dated findings about a
+defect since fixed, so the quotes are accurate AS HISTORY. Rewriting a dated
+record to match today's card falsifies the record; the place for the new text
+is the current section.
+  AND ONE LOOSE END IS OPEN AND IS NOT FROM THIS CHANGE. An ad-hoc probe reads
+NAP Nobulous Tier III at 24.04% against a solo 21.79% - a tier ABOVE its own
+solo cell - where `napgrid.txt` records 21.1% / 21.3% and `nap.py`'s comment
+says 20.6 against 21.8. HEAD and the working copy agree to the decimal, so
+nothing here caused it, and `DEVIOUS_IGNORE_SETBACK` does not explain it (24.04
+against 24.12, inert). The probe is not the harness that produced that table.
+UNTIL SOMEBODY RUNS THE HARNESS OF RECORD, THE 0.2-POINT MARGIN THIS PROJECT
+LEANS ON IS A FIGURE NOBODY HAS REPRODUCED.
 
 AND THE BOOK WAS STILL NAMING THE OLD BUTTON - "Press Start the Attrition
 Finale" - an hour after that label stopped existing. `_book_check` is

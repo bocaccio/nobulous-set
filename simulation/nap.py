@@ -418,8 +418,16 @@ IMPOSTER_EFFECTS = True
 #   credit         1 Credit now
 #   exam_recover   recover 3 dice before one exam
 #   exam_reroll    reroll the misses on one exam
-#   exam_target    one exam's Target drops by 3
-#   exam_ignore    ignore one exam's printed restriction. PAYABLE SINCE
+#   exam_target    one examination's success target drops by 3. The card
+#                  was REVISED 2027-01-01 and now offers a second half
+#                  instead - pay that examination's knowledge cost in full -
+#                  which is INERT HERE AND IMPLEMENTED IN napm.py, because
+#                  this exam has no knowledge step for it to pay. So the
+#                  coupon is worth strictly less in this ending than at the
+#                  table, and that is what keeps NAP's published Tier III
+#                  ladder where it is: the Nobulous rung clears its own solo
+#                  cell by 0.2 points and nothing here moved.
+#   exam_ignore    ignore one examination's printed restriction. PAYABLE SINCE
 #                  2026-11-06: eleven of the twelve restrictions went into
 #                  exam_commit then and the twelfth on 2026-11-08, so this
 #                  card - Definitely Curriculum-Approved - has something to
@@ -2875,7 +2883,8 @@ class Game(object):
             if "exam_ignore" in self.devious_coupons and ignore_worth(rule):
                 self.devious_coupons.remove("exam_ignore")
                 rule = {}
-            # "Reduce one exam's Target by 3" - spend it on the worst exam.
+            # The target half of Nobulous Owes You One - spend it on the
+            # worst exam. Its knowledge half cannot act in this ending.
             if "exam_target" in self.devious_coupons and target >= 3:
                 self.devious_coupons.remove("exam_target")
                 target = max(1, target - 3)

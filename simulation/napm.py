@@ -86,6 +86,7 @@ landed. EVERY ARM SHARES ITS SEEDS, so differences are paired, and nothing
 here places a cell.
 """
 import collections
+import inspect
 import random
 import sys
 import time
@@ -326,6 +327,16 @@ NAPM_ADEPT_DICE = ("weakest", "strongest")
 #   spend  the four act, on the papers final_exam() would have chosen
 #   none   they reach nothing, which is how a figure recorded before
 #          2027-01-01 is reproduced. Not a design option.
+# WHICH HALF Nobulous Owes You One BUYS. The card prints a choice - cut one
+# examination's success target by 3, or pay its knowledge cost in full - so
+# the model needs a policy, and a policy this repository can measure both
+# ways rather than a preference compiled in.
+#   "auto" asks the row: if it cannot be paid in full the coupon pays the
+# knowledge, otherwise it cuts the target. That is what the card is FOR -
+# it rescues a forfeit where knowledge is the binding constraint and buys
+# successes where it is not - and it is the only arm that reads the board.
+NAPM_OWED = "auto"
+NAPM_OWED_MODES = ("auto", "target", "knowledge")
 NAPM_COUPONS = "spend"
 NAPM_COUPON_MODES = ("spend", "none")
 
@@ -394,7 +405,8 @@ def knowledge_asked(rng=None):
 class Paper(object):
     """One examination on the felt, with what has been spent on it."""
     __slots__ = ("idx", "subject", "dot", "fmt", "cost", "rule", "target",
-                 "used", "values", "waived", "credits_on", "dice_on", "done")
+                 "used", "values", "waived", "vouched", "credits_on",
+                 "dice_on", "done")
 
     def __init__(self, idx):
         self.idx = idx
@@ -405,6 +417,11 @@ class Paper(object):
         self.used = []
         self.values = []
         self.waived = set()
+        # Nobulous Owes You One's knowledge half. NOT `waived`, which is
+        # taken and means a restriction clause the POOL cannot answer - a
+        # different thing that also forgives a cost, which is exactly why
+        # it gets its own name rather than a second meaning.
+        self.vouched = False
         self.credits_on = collections.Counter()
         self.dice_on = []
         self.done = False
@@ -574,17 +591,39 @@ class Day(object):
                 g.devious_coupons.remove("exam_ignore")
                 p.rule = {}
                 self.coupons["ignore"] += 1
-        # "Reduce one exam's Target by 3", gated at 3 as final_exam() gates
-        # it. Every printed Target here is 6, 7 or 8, so the gate never
-        # binds - it is kept because the Targets are a dial and an arm that
-        # lowers them must not start paying this coupon out in full.
+        # Nobulous Owes You One, REVISED 2027-01-01 and now two-sided:
+        # "reduce one examination's success target by 3, or pay its
+        # knowledge cost in full instead". The target half is gated at 3 as
+        # final_exam() gates it - every printed Target here is 6, 7 or 8, so
+        # it never binds, and it is kept because the Targets are a dial and
+        # an arm that lowers them must not start paying this out in full.
+        #   THE KNOWLEDGE HALF EXISTS ONLY HERE, and that is not an
+        # oversight: nap.py's shipped Final Exam has no knowledge step at
+        # all, so there is nothing for it to pay there. Both halves are
+        # implemented in the ending that owns the mechanic, which is the
+        # Root Access shape of the same morning - a clause inert in one
+        # ending because that ending does not have the thing it names.
         if "exam_target" in g.devious_coupons:
-            worth = [p for p in row if p.target >= 3]
-            if worth:
-                p = max(worth, key=lambda q: q.target)
-                g.devious_coupons.remove("exam_target")
-                p.target = max(1, p.target - 3)
-                self.coupons["target"] += 1
+            how = _d("NAPM_OWED")
+            if how == "auto":
+                # Blind to the rolls, as the card is: the only question it
+                # can ask here is whether step 3 is about to forfeit.
+                how = "target" if self._pay(row, dry=True) else "knowledge"
+            if how == "knowledge":
+                worth = [p for p in row
+                         if not p.vouched and p.cost + self.surcharge > 0]
+                if worth:
+                    p = max(worth, key=lambda q: q.cost)
+                    g.devious_coupons.remove("exam_target")
+                    p.vouched = True
+                    self.coupons["knowledge"] += 1
+            else:
+                worth = [p for p in row if p.target >= 3]
+                if worth:
+                    p = max(worth, key=lambda q: q.target)
+                    g.devious_coupons.remove("exam_target")
+                    p.target = max(1, p.target - 3)
+                    self.coupons["target"] += 1
 
     def _recover_coupon(self, live):
         """"Recover 3 exhausted dice of different colors before any exam."
@@ -681,8 +720,14 @@ class Day(object):
         """
         return sorted(live, key=lambda p: (p.target, -p.cost))[0]
 
-    def _pay(self, live, partial=False):
+    def _pay(self, live, partial=False, dry=False):
         """Pay every paper's knowledge, or pay none of it.
+
+        `dry` answers "could this row be paid?" and mutates NOTHING, which
+        _coupons needs before the row is paid for real. The plan was always
+        built before anything moved - a short row returned False having
+        touched nothing - so the dry arm is that same early return made
+        reachable on success too, and not a second copy of the arithmetic.
 
         Credits first - a paper's own subject (aligned, and worth more
         nowhere else) before any other - then available dice from the WEAK
@@ -696,7 +741,7 @@ class Day(object):
         per_die = _d("NAPM_KNOWLEDGE_DIE")
         plan = []
         for p in live:
-            cost = p.cost + self.surcharge
+            cost = 0 if p.vouched else p.cost + self.surcharge
             spend = collections.Counter()
             take = []
             while cost > 0 and cred.get(p.subject, 0) > 0:
@@ -718,6 +763,8 @@ class Day(object):
                 return False
             if cost <= 0:
                 plan.append((p, spend, take))
+        if dry:
+            return True
         for p, spend, take in plan:
             for s, k in spend.items():
                 g.credits[s] -= k
@@ -1195,27 +1242,51 @@ def check():
     # below is the one this day implements, so losing any of them should
     # stop the model reading it.
     for want in (
-            "Final Exam: before an exam roll, recover up to 3 dice of "
-            "different colors",
-            "Final Exam: after an exam roll, reroll any number of misses.",
-            "Final Exam: before an exam roll, reduce its Target by 3.",
-            "Final Exam: ignore one exam's printed restriction."):
+            "Final Exam: before a strategy roll, recover up to 3 exhausted "
+            "dice of different colors.",
+            "Final Exam: after a roll, reroll any number of its misses.",
+            "Final Exam: before a strategy roll, reduce one examination's "
+            "success target by 3, or pay its knowledge cost in full instead.",
+            "Final Exam: ignore one examination's printed restriction."):
         if cards and want not in cards:
             bad.append("no Devious Opportunity prints %r any more" % want)
+    # AND NOT THE WORDS THEY REPLACED, 2027-01-01. A positive phrase check
+    # cannot see a card left saying both - the AoS payload shipped described
+    # twice, two sections apart and disagreeing, with every check green - and
+    # the thing that moved here is a VOCABULARY, so the retired words are
+    # banned outright. "exam roll" is the moment rules/nap.html stopped
+    # having a name for; "reduce its Target" is the clause whose antecedent
+    # went when one strategy roll began allocating among three papers.
+    for gone in ("an exam roll", "reduce its Target",
+                 "all dice of one non-Red color", "one exam's printed"):
+        if cards and gone in cards:
+            bad.append("a Devious Opportunity still prints the retired "
+                       "%r" % gone)
     if set(nap.EXAM_COUPONS) != set(("exam_recover", "exam_reroll",
                                      "exam_target", "exam_ignore")):
         bad.append("nap.EXAM_COUPONS is no longer the four cards this day "
                    "spends: %r" % (nap.EXAM_COUPONS,))
 
-    def _coup(tier, how, seeds=150):
+    def _coup(tier, how, seeds=150, owed=None):
         """The day's own progress at one tier under one coupon setting.
+
+        IT TAKES `owed` BECAUSE configure() RESETS EVERY DIAL. The first
+        version of the two-arm assertion below set NAPM_OWED outside this
+        helper, and the helper's own configure() put it straight back to the
+        default - so both arms read an identical (5, 13) and the dial looked
+        inert when it was simply being overwritten. aosrow.py's baseline
+        inheritance, running the other way: there an arm that named nothing
+        inherited the last arm's dials, here an arm that named something had
+        it taken away. A HARNESS THAT SWEEPS A DIAL HAS TO CARRY IT THROUGH
+        EVERY configure() BETWEEN THE SWEEP AND THE GAME.
 
         ONE STREAM PER GAME, for arm_carry's reason: a day that consumes a
         different amount of randomness would move the apprenticeship of
         every later game on a shared stream, and `reached` is the control
         this assertion leans on.
         """
-        configure(NAPM_COUPONS=how, NAPM_REC=12)
+        configure(NAPM_COUPONS=how, NAPM_REC=12,
+                  **({} if owed is None else {"NAPM_OWED": owed}))
         st = fresh()
         old = (nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK)
         nap.CREDITS_TO_LEAVE, nap.SETBACKS_IN_DECK = nap.LEVELS["Hard"]
@@ -1237,10 +1308,51 @@ def check():
                    % (on["reached"], off["reached"]))
     if on["coupons"] == 0:
         bad.append("no coupon was spent in %d tier III days" % on["reached"])
-    for k in ("ignore", "target", "recover", "reroll"):
+    for k in ("ignore", "recover", "reroll"):
         if not on["coupon_" + k]:
             bad.append("the %s coupon never fires: implemented and "
                        "unreachable" % k)
+    # NOBULOUS OWES YOU ONE IS TWO COUNTERS SINCE IT BECAME TWO HALVES, and
+    # under "auto" the row decides which, so a single counter could read
+    # zero with the card working perfectly. Both halves are therefore proved
+    # to fire, each under the arm that forces it, and "auto" is proved to
+    # reach BOTH - which is the whole claim that the choice is a choice and
+    # not a compiled-in preference wearing a dial.
+    if not (on["coupon_target"] or on["coupon_knowledge"]):
+        bad.append("Nobulous Owes You One never fires on either half")
+    seen = {}
+    for how in ("target", "knowledge", "auto"):
+        st = _coup("III", "spend", seeds=120, owed=how)
+        seen[how] = (st["coupon_target"], st["coupon_knowledge"])
+    configure()
+    if not seen["target"][0] or seen["target"][1]:
+        bad.append("NAPM_OWED 'target' did not buy targets alone: %r"
+                   % (seen["target"],))
+    if not seen["knowledge"][1] or seen["knowledge"][0]:
+        bad.append("NAPM_OWED 'knowledge' did not buy knowledge alone: %r"
+                   % (seen["knowledge"],))
+    if not (seen["auto"][0] and seen["auto"][1]):
+        bad.append("NAPM_OWED 'auto' never reached both halves: %r"
+                   % (seen["auto"],))
+    # AND THE KNOWLEDGE HALF MUST BE INERT IN THE SHIPPED EXAM, which is the
+    # reason it was safe to add at all: nap.final_exam() has no knowledge
+    # step, so the clause names nothing there and NAP's published Tier III
+    # ladder - whose Nobulous rung clears its own solo cell by 0.2 points -
+    # cannot move. Asserted rather than trusted.
+    #   IT READS THE FUNCTION AND NOT THE FILE, and the first version read
+    # the file: it went red the moment a COMMENT was added to nap.py saying
+    # this clause is inert there. That is this repository's own lesson about
+    # explaining a retirement in words a substring check cannot tell from a
+    # registration - build.py quoting the retired book key, and this day's
+    # own build_nrj.py comments twice - so the predicate names the function
+    # whose absence of a knowledge step is the actual claim, and strips the
+    # comment lines out of it.
+    exam = inspect.getsource(nap.Game.final_exam)
+    exam = "\n".join(l for l in exam.splitlines()
+                      if not l.lstrip().startswith("#"))
+    if "knowledge" in exam.lower():
+        bad.append("nap.final_exam() has grown a knowledge step, so Nobulous "
+                   "Owes You One is no longer inert in the shipped exam")
     if on["cleared"] <= off["cleared"]:
         bad.append("the coupons cleared no extra row: %d against %d"
                    % (on["cleared"], off["cleared"]))

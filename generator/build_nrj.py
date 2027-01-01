@@ -404,13 +404,60 @@ FOLLOWING = [
 # BORROW THE MASTER'S NOTES says OPTIONAL, which rules out the four
 # Mandatory Imposter Tasks a Tier II deck is carrying. "Non-Credit" alone
 # would have let it clear one of those for free.
+# REVISED 2027-01-01, TEXT ONLY. Every name, colour dot, Target and the
+# now/exam split is UNTOUCHED: the names key finale.CLAUSE_WORTH and this
+# file's own IMP table, the Targets were raised to the base Opportunities'
+# on 2026-11-06 and hold Tier III at 81-88% of its own solo cell, and
+# "four bank, two resolve" is what rules/nrj.html describes. What moved is
+# the words, and why is below each card.
+#
+#   THE CARDS NAMED A MOMENT THE RULEBOOK NO LONGER HAS. rules/nap.html was
+# rewritten around Final Examination Day on 2026-12-30 and says "strategy
+# roll" fourteen times and "exam roll" NOT ONCE - and these cards' own
+# IMPOSTER clauses, in IMP below, have said "Strategy roll" since they were
+# written. So one face named one kind of moment two different ways, which is
+# the Master Adept hub's fault of 2026-12-30 ("TURN A QUARTER AFTER EACH
+# ROLL" beside edges reading AFTER STR PHASE) in a second deck. The exam
+# clause now uses the words the Imposter clause already used.
 DEVIOUS = [
- ("Borrow the Master's Notes", 'G', 4, "Exhaust 2 available dice to complete an optional, non-Credit Request here with printed Target 4 or less.", "now"),
- ("Raid the Supply Cabinet", 'Y', 4, "Final Exam: before an exam roll, recover up to 3 dice of different colors or all dice of one non-Red color.", "exam"),
- ("Extra Credit?", 'G', 5, "Gain 1 Credit in your last Credit Task's subject. Add the top Assignment here if there is room, ignoring its Skulls.", "now"),
- ("Helpful Test Subject", 'B', 5, "Final Exam: after an exam roll, reroll any number of misses.", "exam"),
- ("Nobulous Owes You One", 'P', 4, "Final Exam: before an exam roll, reduce its Target by 3.", "exam"),
- ("Definitely Curriculum-Approved", 'Y', 5, "Final Exam: ignore one exam's printed restriction.", "exam"),
+ # "an optional, non-Credit Request" is rules/nap.html's DEFINITION of an
+ # Opportunity, not its name, and "here" named no place. Same effect.
+ ("Borrow the Master's Notes", 'G', 4, "Exhaust 2 available dice to complete another Opportunity in this Time Slot with a printed Target of 4 or less.", "now"),
+ # THE SECOND HALF IS CUT - the one that returned a whole colour at once -
+ # and cutting it moves no figure in this repository. It was never
+ # implemented: nap.final_exam() does the first half only and napm.py's day
+ # implements exactly what it does, so every NAP figure ever published was
+ # measured without it. It had also become a DUPLICATE: Final Examination
+ # Day's step
+ # 2 reads the leftmost examination's dot and recovers every exhausted die
+ # of that colour, free, three times a day. What is left is the half the
+ # board does NOT grant - dice spread across colours, at a moment you pick.
+ ("Raid the Supply Cabinet", 'Y', 4, "Final Exam: before a strategy roll, recover up to 3 exhausted dice of different colors.", "exam"),
+ # "here" again.
+ ("Extra Credit?", 'G', 5, "Gain 1 Credit in your last Credit Task's subject. Add the top Assignment to this Time Slot if there is room, ignoring its Skulls.", "now"),
+ # THE OLD WORDING NAMED A ROLL AMBIGUOUSLY, in a way it had not been: one
+ # strategy roll holds up to STR commit-and-roll steps, so there are up to
+ # three throws inside one. "a roll" is rules/nap.html's coupon vocabulary ("Every
+ # coupon prints when it may be spent, before or after a roll"), and "its
+ # misses" names the throw whose misses are rerolled.
+ ("Helpful Test Subject", 'B', 5, "Final Exam: after a roll, reroll any number of its misses.", "exam"),
+ # "REDUCE ITS TARGET" HAD NO ANTECEDENT LEFT. A roll has no Target now -
+ # examinations do, and one strategy roll allocates successes among THREE
+ # of them - so the card named a quantity that had stopped existing. It
+ # names the examination.
+ #   AND IT REACHES THE STEP THE DAY IS LOST AT. All four coupons acted at
+ # step 4 or later while every death in napm.py is an Evaluation, two
+ # thirds of them in the Morning, and what kills is step 3: pay the whole
+ # row's knowledge in full before a die is rolled, or forfeit at 1 Health
+ # each. Not one of the four could be spent on it. This one can.
+ #   BOTH HALVES ARE IMPLEMENTED, each in the ending that has the mechanic:
+ # the target cut in nap.py and napm.py, the knowledge payment in napm.py,
+ # because nap.py's shipped exam HAS NO KNOWLEDGE (0 mentions against 29).
+ # That is also why this clause cannot move NAP's published Tier III
+ # ladder, whose Nobulous rung clears its own solo cell by 0.2 points.
+ ("Nobulous Owes You One", 'P', 4, "Final Exam: before a strategy roll, reduce one examination's success target by 3, or pay its knowledge cost in full instead.", "exam"),
+ # rules/nap.html's own noun for these twelve is "examination".
+ ("Definitely Curriculum-Approved", 'Y', 5, "Final Exam: ignore one examination's printed restriction.", "exam"),
 ]
 DEV_FOOTER = {
  "now": "Optional. No storage. Resolve immediately. Tier III &mdash; Exploitation.",

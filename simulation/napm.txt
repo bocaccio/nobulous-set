@@ -466,3 +466,127 @@ miss is nothing, and the candidate is still `the day alone recovers 12`.
 What it changes is that the one NRJ lever this ending has is now in the
 measurement rather than outside it, so every tier III figure dated before
 2027-01-01 was measured with NAP's only carryover switched off.
+
+
+THE SIX DEVIOUS OPPORTUNITIES, REVISED - 2027-01-01
+===================================================
+
+TEXT ONLY.  Every name, colour dot, Target and the four-bank/two-resolve split
+is untouched: the names key finale.CLAUSE_WORTH and build_nrj.py's own IMP
+table, the Targets were raised to the base Opportunities' on 2026-11-06 and
+hold Tier III at 81-88% of its own solo cell, and "four bank, two resolve" is
+what rules/nrj.html describes.  No rule in rules/nrj.html or rules/nap.html
+moved, because both describe the MECHANIC and neither quotes a card.
+
+WHY IT WAS NEEDED.  rules/nap.html was rewritten around Final Examination Day
+on 2026-12-30 and says "strategy roll" fourteen times and "exam roll" NOT
+ONCE.  Four of these cards said "exam roll", so they named a moment the
+rulebook no longer had a name for - and the SAME CARDS' Imposter clauses, in
+IMP, have said "Strategy roll" since they were written.  One face, two names
+for one kind of moment.  That is the Master Adept hub's fault of 2026-12-30
+("TURN A QUARTER AFTER EACH ROLL" printed 20mm from edges reading AFTER STR
+PHASE) appearing in a second deck, and nothing in the generator reads two
+strings of one face against each other.
+
+WHAT CHANGED, CARD BY CARD
+
+  Borrow the Master's Notes   "an optional, non-Credit Request" is
+                              rules/nap.html's DEFINITION of an Opportunity,
+                              not its name; "here" named no place.
+  Raid the Supply Cabinet     the whole-colour half is CUT.  See below.
+  Extra Credit?               "here" again.
+  Helpful Test Subject        one strategy roll holds up to STR throws, so
+                              the old wording named a roll ambiguously.  "a
+                              roll" is the book's own coupon vocabulary.
+  Nobulous Owes You One       "its Target" had lost its antecedent, and the
+                              card gained a knowledge half.  See below.
+  Definitely Curriculum-      "examination" is rules/nap.html's own noun for
+  Approved                    these twelve.
+
+THE CUT HALF MOVES NO FIGURE IN THIS REPOSITORY, which is the whole argument
+for cutting it rather than implementing it.  "or all dice of one non-Red
+color" was NEVER IMPLEMENTED - nap.final_exam() does the first half only and
+this file's day implements exactly what it does - so every NAP figure ever
+published was measured without it.  It had also become a DUPLICATE: Final
+Examination Day's step 2 reads the leftmost examination's dot and recovers
+every exhausted die of that colour, free, three times a day.  What is left is
+the half the board does not grant: dice spread across colours, at a moment the
+player picks.  A half-clause named and inherited on 2027-01-01 is a half-clause
+retired the same day, in the direction that makes the card and the model agree.
+
+THE KNOWLEDGE HALF IS THE ONE DESIGN CHANGE.  All four coupons acted at step 4
+or later, and this day is lost at step 3: pay the whole row's knowledge in
+full before a die is rolled, or forfeit at 1 Health each.  Every death here is
+an Evaluation and two thirds of them are in the Morning, which is the period no
+recovery rule can reach.  Not one of the four could be spent on it.  Nobulous
+Owes You One now can, as an alternative to its target cut, and NAPM_OWED picks
+which - "auto" asks whether the row can be paid at all, which is the only
+question the card can ask before the rolls.
+
+IT IS INERT IN THE SHIPPED EXAM, AND THAT IS WHY IT WAS SAFE.  nap.final_exam()
+has no knowledge step, so the clause names nothing there.  Proved rather than
+argued: the same probe on HEAD's nap.py and the working copy reads Nobulous
+none 21.79% / III 24.04% in BOTH, identical to the decimal on identical seeds
+over 2400 games a cell.  nap.py's diff is twelve comment lines and no code.
+That matters because NAP's published Tier III is recorded as clearing its own
+solo cell by 0.2 points, and a clause that lifted it would have broken "a tier
+standing ABOVE its solo cell is the one shape a tier may never have".
+
+WHAT THE FOUR ARE WORTH NOW (napm.py carry, 300 games a cell, tier III, one
+stream per game, so `reach` is identical down every block by construction):
+
+  NAPM_REC 12          none -> spend     was (before the revision)
+  Easy                49.3 -> 52.7  +3.3      +2.7
+  Standard            38.7 -> 40.7  +2.0      +1.7
+  Hard                26.7 -> 28.3  +1.7      +2.0
+  Nobulous             7.7 -> 10.3  +2.7      +2.7
+
+  printed REC 3: 0.0% at every rung under both, as before, with papers left
+  at Evaluation falling 1.54 -> 1.51, 1.66 -> 1.64, 1.84 -> 1.76, 2.05 -> 1.97.
+
+SO THE REVISION IS VALUE-NEUTRAL TO WITHIN HALF A POINT.  It cut a clause that
+was never implemented and added one that is, and the two came out level at
+every rung.  Read that as the point and not as a disappointment: this was a
+legibility and correctness change, and a text revision that moved the ladder
+would have been a balance change wearing a rewrite's clothes.
+
+AND THE TIER GUARD IS UNMOVED: "no tier stands above its own solo cell at any
+rung", 600 games a cell.  Nobulous Tier II still reads +4.7 of reach, inside
+the 8.7-point band, as it did before.
+
+WHAT IS GUARDED.  check() section 9 pins all four texts verbatim, BANS the four
+retired phrases outright (a positive check cannot see a card left saying both),
+proves each of the three unchanged coupons still fires, proves BOTH halves of
+Nobulous Owes You One fire under the arm that forces each and that "auto"
+reaches both, and asserts nap.final_exam() has no knowledge step.  Every one of
+those was proved to reject rather than assumed to.
+
+TWO OF THOSE GUARDS CAUGHT ME WRITING THEM.
+
+  A COMMENT EXPLAINING A RETIREMENT IS A REGISTRATION.  The ban fired twice on
+  build_nrj.py's own new comments, which quoted the retired wording verbatim to
+  explain what had gone.  That is AGENTS.md's build.py lesson of 2026-12-30,
+  earned again the same week, and then A THIRD TIME: the inertness guard read
+  the WORD "knowledge" anywhere in nap.py and went red the moment a comment was
+  added to nap.py saying this clause is inert there.  It reads
+  inspect.getsource(nap.Game.final_exam) with comment lines stripped now, which
+  is the claim it was always making.  NAME THE THING WITHOUT THE PUNCTUATION
+  THAT MAKES IT A REGISTRATION, and point a guard at the code and not the file.
+
+  A SWEEP MUST CARRY ITS DIAL THROUGH EVERY configure().  The two-arm assertion
+  set NAPM_OWED outside the _coup helper and the helper's own configure() put
+  it straight back, so both arms read an identical (5, 13) and the dial looked
+  inert when it was being overwritten.  aosrow.py's baseline inheritance,
+  running the other way: there an arm that named nothing inherited the last
+  arm's dials, here an arm that named something had it taken away.
+
+ONE THING THIS DID NOT TOUCH, and it is a real loose end.  An ad-hoc probe of
+nap.py reads Nobulous Tier III at 24.04% against a solo 21.79%, which is a tier
+ABOVE its own solo cell - while napgrid.txt records 21.1% / 21.3% and nap.py's
+own comment says "20.6 against a solo 21.8".  It is PRE-EXISTING: HEAD and the
+working copy agree to the decimal, so nothing here caused it, and
+DEVIOUS_IGNORE_SETBACK does not explain it (24.04 against 24.12, inert).  The
+probe is not the harness that produced that table, so the likeliest answer is
+that it differs from the recording harness in some step - but until somebody
+runs the harness of record, the 0.2-point margin this file leans on is a figure
+nobody has reproduced.
