@@ -151,6 +151,13 @@ cd simulation && python napm.py knowledge 600
 #  cannot see it at all - see the paragraph below the commands)
 cd simulation && python aosreprint.py check
 
+# What the approved reprint does to the ending the book NOW carries. One arm
+# per process: the cut mutates aos.PROGRAM_REQS and has no inverse. Reports
+# REACH and FIN separately, because the cut acts on construction and the
+# product cannot say which phase moved. ~3 minutes an arm.
+cd simulation && python aosship.py four 1500 61 attrition
+python aosship.py three 1500 61 attrition
+
 # Check the mod's baked URLs resolve - AFTER pushing, BEFORE loading in TTS
 cd tts && python check_published.py
 
@@ -236,6 +243,55 @@ ship into is not calibrated yet, and re-measuring an 18-point Program cut
 against a finale whose own ladder is out by 3 to 6 points answers nothing.
 The reprint waits on the finale landing, not on another rulebook change and
 not on the model existing.
+  AND THAT LAST CLAIM IS FALSIFIED, 2027-01-01 - IT ANSWERS SOMETHING
+PRECISE. `aosship.py` takes an ending argument now (`python aosship.py
+<four|three> 1500 61 attrition`, one arm per process because the cut is a
+mutation with no inverse) and reports BOTH PHASES, since the cut acts on
+construction and a product cannot say so:
+
+    rung      want    REACH four/three       FIN four/three    product
+    Easy      84.3    74.0 -> 83.3   +9.3   99.3 -> 99.4 +0.1  73.5 -> 82.8
+    Standard  69.4    56.8 -> 78.3  +21.5   97.3 -> 98.5 +1.2  55.3 -> 77.1
+    Hard      60.2    44.4 -> 67.6  +23.2   88.5 -> 91.6 +3.1  39.3 -> 61.9
+    Nobulous  42.1    28.2 -> 54.6  +26.4   54.4 -> 60.2 +5.8  15.3 -> 32.8
+    mean |off| against the house peg           3.77 -> 20.41,  bar 2.10
+
+  THE CUT IS 95 PER CENT CONSTRUCTION, which is the mechanism. REACH moves 9
+to 26 points and FIN 0.1 to 5.8 - and that small FIN lift is real and GROWS
+DOWN THE LADDER, because easier elements mean fewer Overheated Programs and
+an Overheated Program pays 2 successes where a Regulated one pays 3. It can
+only matter where the finale is a loss condition at all, which is the bottom
+two rungs.
+  AND IT IS NOT SMALLER HERE THAN THROUGH STAGES, it is slightly bigger:
++7.4 / +18.0 / +19.0 / +18.3 there against +9.3 / +21.8 / +22.6 / +17.5 here.
+The hope that an ending with teeth would absorb an 18-point construction cut
+is false, because the attrition finale is EASIER than stages at the top two
+rungs - there is less there to absorb it.
+  SO IT STILL CANNOT BE PRINTED, AND THE REASON HAS CHANGED. It is no longer
+"the ending is uncalibrated". It is that THE CUT IS THE RIGHT DIRECTION AND
+ABOUT TWICE THE RIGHT SIZE: against the rule of 2026-12-17 construction
+should reach 84.3 / 69.4 / 60.2 / 42.1, the shipped cards reach 74.0 / 56.8
+/ 44.4 / 28.2, and the cut reaches 83.3 / 78.3 / 67.6 / 54.6 - EASY LANDS
+THE RULE AT -1.0 and the other three OVERSHOOT by +8.9, +7.4 and +12.5.
+  AND IT IS THE FIRST CHANGE MEASURED ANYWHERE HERE THAT MOVES THE PHASE
+BALANCE THE RIGHT WAY. FIN minus REACH goes +25.3 / +40.5 / +44.1 / +26.2 to
++16.1 / +20.2 / +24.0 / +5.6. No finale dial can do that (`stdfin`: both
+printed dials exhausted, neither placeable), no mix can (`stdmix`: every
+landing cell makes the balance worse), and no finale-side tier can
+(`assembly`: the ceiling is what the finale has left to lose). THE CHANNEL
+THAT WORKS IS THE BUILD FRONT and this cut is the only thing ever measured
+down it.
+  SO THE OPEN QUESTION IS ITS SIZE, NOT ITS DIRECTION, and Easy landing
+while three rungs overshoot points at a PARTIAL cut - fewer than 24 cards,
+or fewer than three classes - rather than at the mixes, which were already
+measured as the wrong lever. NOTHING IS PLACED: these are two arms, not a
+sweep, and a partial cut is a design with 24 cards' worth of choices in it.
+  AND THE CONTROL IS LOOSER THAN THIS FILE'S USUAL AND SAYS SO. It
+reproduces `aosatt.py`'s own phases table to within 1.6 points of REACH and
+1.4 of FIN rather than the 0.7 the stages control claims, because it runs
+1500 games a technician against that table's 800. The effect is six to
+sixteen times the control's own disagreement, so the finding survives the
+slack; a tighter reading needs `peg.py`'s sample.
 
 AND THE MISSION DRAFT BOOK IS RETIRED, 2026-12-30, Jon's call - AND IT HAD
 BEEN SHIPPING. `rules/AoS_Rulebook_MISSION_DRAFT.pdf` is deleted and
