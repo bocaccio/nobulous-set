@@ -362,6 +362,40 @@ def _gen_dict(name):
     raise RuntimeError("%s not found in generator/build_nrj.py" % name)
 
 
+def _imp_names():
+    """Every Tier III card that prints an Imposter clause, from the scripts
+    that print them.
+
+    NINETEEN SINCE 2027-01-01, NOT EIGHTEEN. IMP in build_nrj.py holds the
+    six Routines, six Notes and six Opportunities; the Covert Sensor Array
+    is printed by build_aosfinale.py and carries COVERT_IMP, so a
+    denominator read off IMP alone would have said 18 of 18 while the
+    nineteenth clause was never asked about - which is this file's own
+    lesson about counting names, one layer out: the COUNT was derived and
+    the SET it was derived from was not complete.
+    """
+    import ast
+    names = list(_gen_dict("IMP"))
+    src = os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), "generator", "build_aosfinale.py")
+    with io.open(src, encoding="utf-8") as fh:
+        tree = ast.parse(fh.read())
+    nm = txt = None
+    for node in tree.body:
+        if not (isinstance(node, ast.Assign) and len(node.targets) == 1):
+            continue
+        who = getattr(node.targets[0], "id", "")
+        if who == "COVERT":
+            nm = node.value.elts[0].value
+        elif who == "COVERT_IMP":
+            txt = node.value.value
+    if not nm or not txt:
+        raise RuntimeError("build_aosfinale.py prints no Covert Imposter "
+                           "clause; drop it from this denominator or put "
+                           "it back on the card")
+    return names + [nm]
+
+
 # The restriction keys exam_commit and the scoring step actually honour -
 # DERIVED from the live source, not listed, so a key that stops being read
 # stops counting. A hand-kept list of keys is the same mistake as counting
@@ -1034,8 +1068,11 @@ FUNGIBLE = [
 # THE PREDICATE IS A CALL SITE, not a name. finale.py counts a clause as
 # modelled when it reaches for that card by its printed name - the same
 # rule that caught Packet Sniffer being in BACKDOOR_ORDER and nowhere
-# else. The names are read off build_nrj.IMP, so a clause that is added,
-# renamed or dropped on the card is reflected here with no edit.
+# else. The names are read off build_nrj.IMP AND build_aosfinale.COVERT_IMP
+# - nineteen since 2027-01-01 - so a clause that is added, renamed or
+# dropped on the card is reflected here with no edit. Reading IMP alone was
+# this file's own name-counting lesson one layer out: the count was derived
+# honestly from a set that was missing a card.
 # ---------------------------------------------------------------------------
 SECOND = [
     ("NRJ", "Imposter clauses", 'clause("%s")',
@@ -1104,7 +1141,7 @@ def main(verbose=False):
     print()
     print("  SECOND CLAUSES - a printed effect for another game")
     for game, what, template, why in SECOND:
-        names = _gen_dict("IMP")
+        names = _imp_names()
         done = fires(finale, template, names)
         print("    %-4s %-24s %d of %d modelled%s"
               % (game, what, done, len(names),

@@ -786,6 +786,75 @@ cleanly from the Covert card, a replacement being a forgery of the card it
 displaces with the two never in one offer, so the design IS coherent. It is
 coherent and worth nothing at half the ladder.
 
+AND THE COVERT SENSOR ARRAY HAS AN IMPOSTER CLAUSE SINCE 2027-01-01, Jon's
+call - AND THE BOOK HAD BEEN RIGHT ALL ALONG. `rules/nrj.html` lets a Tier III
+AoS player retain "2 Routine / Covert Array", so this card could always reach
+the Imposter scenario. FOUR OWNERS DISAGREED WITH IT AND NOTHING WAS RED: no
+clause was printed on the card, `build_nrj.IMP` had no entry, so
+`finale.CLAUSE_WORTH` had none either, and `finale.tier3_names()` builds the
+AoS pool out of `BACKDOOR` ALONE - so the seventh card the rulebook names
+could never be dealt into a Research Pool at all. Every check passed because
+every check asked whether the six Routines agreed with EACH OTHER.
+  THE CLAUSE IS THE THIRD MEMBER OF A TRIPLE THE RULES ALREADY HAD. A retained
+card answers a just-deployed Exhibit OF ITS OWN DOMAIN; `Nobulous Owes You One`
+licences its way past the DOMAIN and `Privilege Escalation` past the TIMING.
+The third way that rule strands you is that the card is already GONE, and
+nothing covered it - which is the same job this card does in AoS, where it is
+the one effect of the nine that undoes a permanent loss. It reads "Return a
+different card you have spent to your Research Pool. It no longer grants its
+Imposter clause."
+  NAMELESS IS OVERHEATED, and it needed no new state. `Card(game, value)` with
+no name is what the `CLAUSES = False` control already builds, and
+`CLAUSE_WORTH.get(name, _nil)` prices it at zero without being told - so the
+value comes back and the text does not, which is the AoS face's own word for
+what it gives back.
+  AND "A DIFFERENT CARD" IS WHERE THE DECISION IS, which `audit.py` caught. The
+first wording let the card return ITSELF - legal, since by the time the clause
+resolves it is on the spent pile like any other - and it fired in 100% of the
+sessions it was spent in. AN EFFECT THAT CAN NEVER BE DEAD IS A FLAT BONUS:
+spend it, take it back, it is a card worth 4 and nothing was decided.
+"A different" is `Controlled Failure`'s own word for the same exclusion, so it
+is the set's vocabulary and not a new one. It STILL reads bit 100% and now for
+the opposite reason - `CARD_PICK` "clause" scores it 0.0 with an empty pile, so
+the POLICY waits for it to work. Both halves are asserted directly rather than
+read off the firing rate, because one rate cannot tell those two apart.
+  WHAT IT MEASURES, 2000 games a seed over 8 seeds. `COVERT_IN_POOL = False`
+reproduces the published model EXACTLY - 48.99% against 48.99%, gap 0.00 -
+which is what licenses the rest, and is why that dial acts in `research()`
+where the Pool is DEALT and not in `tier3_names()`, which runs once at import.
+A dial that only reads at import is a dial `run()` cannot set.
+
+    the seventh card in the pool, net                +0.86
+    forced into the hand, against the other six AoS clauses:
+      Covert Sensor Array                            +4.37
+      Resource Fork                                  +2.24
+      Garbage Collection                             +0.67
+      Root Access                                    +0.34
+      Diagnostic Port                                -1.60
+      Privilege Escalation                           -2.06
+      Packet Sniffer                                 -2.23
+    choosing which domain comes back                  +0.51
+
+  IT IS THE STRONGEST CLAUSE IN THE SET BY A DISTANCE, and that is a design
+question rather than a finding to tune away. The other seventeen span -2.23 to
++2.24 and this one is nearly double the best of them, because `CARD_VALUE` is 2
+and returning a card is worth a whole second card - nothing else in the set buys
+one. NOTHING IS PLACED: the card is printed as asked and the number is reported.
+  AND +4.37 BESIDE +0.86 IS THE SHAPE OF THE ANSWER AND NOT TWO NUMBERS. Forced,
+it is the best card in the game; dealt, it arrives 2/7 of the time in one game of
+three, so the SET barely moves. A CLAUSE CAN BE TOO STRONG AS A CARD AND INVISIBLE
+AS A LADDER, and only the forced arm can see the first.
+  AND `coverage.py` WOULD HAVE READ 18 OF 18 FOR EVER. Its denominator was
+`build_nrj.IMP`, so the nineteenth clause was never asked about - this file's own
+name-counting lesson ONE LAYER OUT, since the count was derived honestly from a
+set that was missing a card. `_imp_names()` reads both generators now, reports 19
+of 19, and was PROVED to fall to 18 with `NOT PLAYED` when only the call site is
+removed and the `CLAUSE_WORTH` entry is left standing - which is the whole point
+of a predicate a name cannot satisfy.
+  AND A PRINTED CARD CHANGED, so this one needs the whole chain: `build_aosfinale.py`,
+then `deploy.py --prune --release`, then `build_mod.py --ref <sha> --install` AFTER
+pushing, then `check_published.py`, then load it in TTS.
+
 AND ALL SIX DEVIOUS OPPORTUNITIES WERE REVISED ON 2027-01-01, TEXT ONLY, Jon's
 call. Every name, colour dot, Target and the four-bank/two-resolve split is
 UNTOUCHED - the names key `finale.CLAUSE_WORTH` and `build_nrj.py`'s own `IMP`

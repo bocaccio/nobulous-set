@@ -194,6 +194,42 @@ COVERT = ("Covert Sensor Array", "BY", "Erase the Audit Trail",
           "Return 1 Program removed from the game to its Assembly, "
           "Overheated.")
 
+# AND IT IS A TIER III CARD, SO IT HAS AN IMPOSTER CLAUSE TOO - 2027-01-01,
+# Jon's call. rules/nrj.html lets a Tier III AoS player retain "2 Routine /
+# Covert Array", so this card can reach the Imposter scenario; it had no
+# printed clause, no entry in build_nrj.IMP and no entry in
+# simulation/finale.CLAUSE_WORTH, and finale.tier3_names() reads the AoS
+# pool out of BACKDOOR alone - so the one card the rulebook names beside the
+# six Routines could never be dealt into a Research Pool at all. Four owners
+# disagreeing with the book, and nothing red, because every check asked
+# whether the six Routines agreed with each other.
+#
+# THE CLAUSE IS THE THIRD MEMBER OF A TRIPLE THE RULES ALREADY HAVE. A
+# retained card answers a just-deployed Exhibit of its own domain, and two
+# cards licence their way out of that: Nobulous Owes You One ignores the
+# DOMAIN, Privilege Escalation ignores the TIMING. The third way the rule
+# strands you is that the card is already GONE, and nothing covered it -
+# which is the same job this card does in AoS, where it is the one effect of
+# the nine that undoes a permanent loss.
+#
+# AND IT COMES BACK OVERHEATED, which is the AoS face's own word. The
+# returned card keeps its value and loses its clause, and that is not a new
+# kind of object: Card(game, value) with no name is exactly what the
+# CLAUSES = False control already builds, so "no clause" needs no new state
+# and CLAUSE_WORTH.get(name, _nil) prices it at zero by itself.
+# AND IT RETURNS A DIFFERENT CARD, WHICH IS WHERE THE DECISION IS. The first
+# wording let it return ITSELF - legal, since by the time the clause resolves
+# this card is on the spent pile like any other - and audit.py read it firing
+# in 100% of the sessions it was spent in. An effect that can never be dead
+# is a flat bonus: spend it, take it back, it is a card worth 4 instead of 2
+# and there is nothing to decide. "A different card" is Controlled Failure's
+# own word for exactly this exclusion ("a DIFFERENT Exhibit you just
+# deployed"), so the clause is dead if you lead with it and worth a card if
+# you hold it - which is also what erasing an audit trail means: the evidence
+# of an earlier visit, not the one you are making now.
+COVERT_IMP = ("Return a different card you have spent to your Research "
+              "Pool. It no longer grants its Imposter clause.")
+
 FTR = ('Use once, after completing a mission with a Program from this Assembly. '
        'Turn this card sideways when used.')
 
@@ -232,7 +268,7 @@ def _assert_shipped_fronts():
 _assert_shipped_fronts()
 
 
-def card(name, slots, fx, text):
+def card(name, slots, fx, text, imp=None):
     assert len(set(slots)) == len(slots), '%s asks one color twice' % name
     cls = title_cls(name, PORTRAIT, 'aos')
     fit = hdr_fit(name, cls, PORTRAIT, 'aos')
@@ -244,9 +280,11 @@ def card(name, slots, fx, text):
             '<div class="sub" style="margin-top:2.6mm">Finale effect</div>'
             '<div class="fx"><b>%s</b><span>%s</span></div>'
             '<div class="spacer"></div><div class="flavor">%s</div>'
-            '<div class="ftr">%s</div></div></div>'
+            '%s<div class="ftr">%s</div></div></div>'
             % (ACC, ' style="%s"' % fit if fit else '', cls, name, len(slots),
-               rings, fx, text, ASSEMBLY_FLAVOR[name][0], FTR))
+               rings, fx, text, ASSEMBLY_FLAVOR[name][0],
+               '<div class="ftr"><b>Imposter:</b> %s</div>' % imp if imp
+               else '', FTR))
 
 
 # --------------------------------------------------------------- missions
@@ -578,8 +616,9 @@ if __name__ == '__main__':
                                     CSS, back='CardBack_AoSF_Assembly'),
           len(ASSEMBLIES))
 
-    _cov = [card(*COVERT)]
-    verify('Covert', _cov, PORTRAIT, [[COVERT[0], COVERT[2], COVERT[3]]], CSS)
+    _cov = [card(*(COVERT + (COVERT_IMP,)))]
+    verify('Covert', _cov, PORTRAIT,
+           [[COVERT[0], COVERT[2], COVERT[3], COVERT_IMP]], CSS)
     built('Covert', render_deck('AoSF_CovertAssembly', _cov, 'AoS', PORTRAIT,
                                 CSS, back='CardBack_AoSF_Assembly'), 1)
 

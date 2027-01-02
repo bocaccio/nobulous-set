@@ -770,6 +770,24 @@ def deck_cards():
 import io                                    # noqa: E402  (deck_cards needs it)
 
 
+# THE DIAL THAT RESTORES EVERY FIGURE PUBLISHED BEFORE 2027-01-01. The Covert
+# Sensor Array joining the AoS pool makes it seven cards, so each Routine is
+# drawn 2/7 of the time where it was 2/6 - which moves every AoS clause's
+# arrival rate whether or not the new clause is worth anything. Set it False
+# to reproduce the six-card pool exactly - and it acts in research(), where
+# the Pool is DEALT, not in tier3_names(), which runs once at import. A dial
+# that only reads at import is a dial run() cannot set, and every other dial
+# in this file can be set per arm.
+COVERT_IN_POOL = True
+COVERT_NAME = "Covert Sensor Array"   # replaced from the card at import
+# Which card comes back. It returns OVERHEATED - nameless, so every candidate
+# is identical but for the game whose Exhibits it can answer - so the only
+# decision is domain, and "diverse" takes the game your remaining Pool is
+# thinnest in. "any" is the control, and is this file's own idiom for a pick
+# it does not want to claim skill for.
+ERASE_PICK = "diverse"
+
+
 def tier3_names():
     """The six Tier III cards each game lays out, by the game that lays them.
 
@@ -795,6 +813,31 @@ def tier3_names():
             out[want[who]] = [r.elts[0].value for r in node.value.elts]
         elif who == "IMP":
             imp = [k.value for k in node.value.keys]
+    # AND THE COVERT SENSOR ARRAY, 2027-01-01, whose clause is printed by the
+    # script that prints the CARD. rules/nrj.html lets a Tier III AoS player
+    # retain "2 Routine / Covert Array", and this list was BACKDOOR alone -
+    # so the seventh card the book names could never be dealt into a Pool,
+    # had no entry in IMP and none in CLAUSE_WORTH. Read from
+    # build_aosfinale.py rather than copied, for the same reason the other
+    # eighteen are read from build_nrj.py.
+    cov = os.path.join(os.path.dirname(os.path.dirname(
+        os.path.abspath(__file__))), "generator", "build_aosfinale.py")
+    with io.open(cov, encoding="utf-8") as f:
+        ctree = ast.parse(f.read())
+    cname = cimp = None
+    for node in ctree.body:
+        if not (isinstance(node, ast.Assign) and len(node.targets) == 1):
+            continue
+        who = getattr(node.targets[0], "id", "")
+        if who == "COVERT":
+            cname = node.value.elts[0].value
+        elif who == "COVERT_IMP":
+            cimp = node.value.value
+    if not cname or not cimp:
+        raise RuntimeError("the Covert Sensor Array prints no Imposter clause")
+    globals()["COVERT_NAME"] = cname
+    out["AoS"] = out["AoS"] + [cname]
+    imp.append(cname)
     loose = [n for g in out.values() for n in g if n not in imp]
     if sorted(out) != ["AoS", "BAT", "NAP"] or loose:
         raise RuntimeError("Tier III names out of step with IMP: %r" % loose)
@@ -857,6 +900,44 @@ CLAUSE_WORTH = {
         lambda g, s: 1.5 if s["short"] and s["fresh"] > 1 else 0.0,
     "Packet Sniffer":
         lambda g, s: 0.5 if s["deck"] >= 3 else 0.0,
+    # THE THIRD LICENCE. A retained card answers a just-deployed Exhibit of
+    # its own domain; Nobulous Owes You One ignores the domain and Privilege
+    # Escalation the timing. This one ignores the card being GONE, which is
+    # the same job it does in AoS - the one effect of the nine that undoes a
+    # permanent loss. Worth nothing until a DIFFERENT card has been spent,
+    # which is face-up: your own spent cards are on the table. s["spent"]
+    # counts the pile this clause can actually draw from, so leading with
+    # this card scores it at zero - which is the decision it exists for.
+    #
+    # WHAT IT MEASURES, 2027-01-01, 2000 games a seed over 8 seeds. The
+    # COVERT_IN_POOL = False arm reproduces the published model EXACTLY -
+    # 48.99% against 48.99%, the gap 0.00 - which is what licenses the rest,
+    # and is why the dial acts in research() rather than at import.
+    #
+    #   the seventh card in the pool, net                +0.86
+    #   forced into the hand, against the other six AoS clauses:
+    #     Covert Sensor Array                            +4.37
+    #     Resource Fork                                  +2.24
+    #     Garbage Collection                             +0.67
+    #     Root Access                                    +0.34
+    #     Diagnostic Port                                -1.60
+    #     Privilege Escalation                           -2.06
+    #     Packet Sniffer                                 -2.23
+    #   choosing which domain comes back (vs ERASE_PICK any)  +0.51
+    #
+    # IT IS THE STRONGEST CLAUSE IN THE SET BY A DISTANCE and that is a
+    # design question, not a finding to be quietly tuned away. The other
+    # seventeen span -2.23 to +2.24; this one is nearly double the best of
+    # them, because CARD_VALUE is 2 and returning a card is worth a whole
+    # second card - nothing else in the set buys one. NOTHING IS PLACED:
+    # the number is reported and the card is printed as Jon asked for it.
+    #
+    # AND +4.37 HELD BESIDE +0.86 IS THE SHAPE OF THE ANSWER, not two
+    # numbers. Forced, it is the best card in the game; dealt, it arrives
+    # 2/7 of the time in one game of three, so the SET barely moves. A
+    # clause can be too strong as a card and invisible as a ladder.
+    "Covert Sensor Array":
+        lambda g, s: 1.5 if s["spent"] else 0.0,
     # The two that are a licence rather than an effect. They score in the
     # middle because the model only reaches for them when the right domain
     # has run out, so the number mostly breaks ties.
@@ -972,7 +1053,12 @@ def research(rng):
         # "the same seven the campaign would have let you choose" - so every
         # clause figure here is the AVERAGE hand and not a chosen one. A
         # campaign that chooses well does better than this file reports.
-        names = rng.sample(TIER3[game], min(n, len(TIER3[game])))
+        # THE SIX-CARD POOL IS THE SAME DRAW AS BEFORE, not merely the same
+        # cards: sample() consumes rng, so a seventh candidate would move the
+        # Dossier three lines later even in a game that never drew it.
+        pool = [x for x in TIER3[game]
+                if COVERT_IN_POOL or x != COVERT_NAME]
+        names = rng.sample(pool, min(n, len(pool)))
         out += [Card(game, CARD_VALUE, nm) for nm in names]
     if FORCE_CLAUSE:
         # Section 9 measures one clause at a time, so that card has to be in
@@ -1019,6 +1105,7 @@ class Game(object):
         self.hero = HERO
         self.once = collections.Counter()    # uses this finale
         self.sess = collections.Counter()    # uses this session
+        self.spent = []          # Pool cards already spent, face up
         self.live = set()        # clauses granted this session, by card name
         self.bit = collections.Counter()     # clauses that actually went off
 
@@ -1185,6 +1272,12 @@ class Game(object):
                 "deck": len(self.deck), "pressure": self.pressure(),
                 "short": self.short_handed(),
                 "standing": [e for e in self.active if e.left > 0],
+                # THE PILE THIS CLAUSE CAN DRAW FROM, which is not the whole
+                # spent pile: Erase the Audit Trail returns a DIFFERENT card,
+                # so counting itself would score it 1.5 in exactly the
+                # session where it does nothing.
+                "spent": sum(1 for c in self.spent
+                             if c.name != "Covert Sensor Array"),
                 "fresh": len(self.active)}
 
     def pick_card(self, cands, policy):
@@ -1253,6 +1346,38 @@ class Game(object):
         if not s["fork"] and self.exhausted and self.clause("Resource Fork"):
             s["fork"] = 1
             self.recover("next", 2)
+        # ERASE THE AUDIT TRAIL: "Return one card you have spent from your
+        # Research Pool. It no longer grants its Imposter clause."
+        #
+        # NAMELESS IS OVERHEATED, and it is not a new kind of object: the
+        # CLAUSES = False control already builds Card(game, value) with no
+        # name, and CLAUSE_WORTH.get(name, _nil) prices that at zero without
+        # being told to. So the value comes back and the text does not.
+        #
+        # A DIFFERENT CARD, WHICH IS THE WHOLE DECISION. Returning ITSELF is
+        # a legal reading of an earlier wording - by the time this fires the
+        # Covert card is on the spent pile like any other - and audit.py read
+        # that version firing in 100% of the sessions it was spent in, which
+        # is a flat bonus and not an effect: spend it, take it back, it is a
+        # card worth 4 and nothing was decided. Excluded, the clause is DEAD
+        # if you lead with it, so when to spend it is a real question.
+        #
+        # EVERY CANDIDATE COMES BACK NAMELESS, so the only thing that differs
+        # between them is the game whose Exhibits it can answer. There is no
+        # loop either way, because what comes back has no clause.
+        others = [c for c in self.spent if c.name != "Covert Sensor Array"]
+        if (not s["erase"] and others
+                and self.clause("Covert Sensor Array")):
+            s["erase"] = 1
+            if ERASE_PICK == "any":
+                back = others[0]
+            else:
+                held = collections.Counter(c.game for c in self.pool)
+                back = min(others, key=lambda c: (held[c.game], c.game))
+            self.spent.remove(back)
+            back.name = ""
+            self.pool.append(back)
+            self.bit["Covert Sensor Array"] += 1
         # ACCEPTABLE LOSSES: "Lose 1 Health to recover 2 exhausted dice."
         # Never down to 1 Health: the Exhibits still standing deal their
         # Damage at the end of this same session.
@@ -1375,6 +1500,7 @@ class Game(object):
                     self.bit[c.name] += 1
                 e.target = max(1, e.target - c.value)
                 self.pool.remove(c)
+                self.spent.append(c)
                 self.live.add(c.name)
                 self.fire_clause(e, fresh_exhibits)
                 if policy != "dump":
@@ -1400,6 +1526,7 @@ class Game(object):
                 e = max(older, key=lambda x: x.left)
                 e.target = max(1, e.target - c.value)
                 self.pool.remove(c)
+                self.spent.append(c)
                 self.live.add(c.name)
                 self.bit[c.name] += 1
 
@@ -1755,7 +1882,7 @@ DIALS = ("SESSIONS", "DEAL", "HEALTH", "STRAT", "REC_BASE", "BIG", "CARRY",
          "RESEARCH", "RETAIN", "CARD_VALUE", "LAID_OUT", "HERO",
          "START_TIRED", "TARGET_OFFSET", "WINDOW", "PAY_REWARDS",
          "CLAUSES", "CARD_PICK", "FORCE_CLAUSE", "DAMAGE_TRACKS_TARGET",
-         "HOLD_FLOOR", "HOLD_LAST")
+         "HOLD_FLOOR", "HOLD_LAST", "COVERT_IN_POOL", "ERASE_PICK")
 
 
 def run(games=GAMES, seed=11, **over):
